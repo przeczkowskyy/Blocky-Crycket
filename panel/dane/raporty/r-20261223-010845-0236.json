@@ -1,0 +1,22 @@
+{
+ "id": "r-20261223-010845-0236",
+ "tytul": "Walka: Spore Cloud Muchomornika według arkusza",
+ "opis_md": "**Muchomornik ma nowy atak Spore Cloud, zrobiony według arkusza, który Paweł przyjął 22.12. Jest w Studio, gracze zobaczą go dopiero po publikacji.**\n\n**Co widać**\n- **Ruch:** grzybek wali laską w ziemię, a kapelusz odskakuje mu jak pokrywka garnka. Potem spada mu na oczy, więc grzybek go poprawia i chichocze.\n- **Lot:** spod kapelusza bucha fala fioletowych obłoków z małymi grzybkami.\n- **Trafienie:** fala pęka przy kocie i zbiera się nad nim w wielki kapelusz w kropki.\n- **Ziemia:** fioletowa plama i koło z małych grzybków.\n- **Trucizna:** na głowie kota zostaje krzywy grzybek, z którego kapie limonkowa trucizna.\n- **Unik:** fala pęka obok, bez kapelusza i bez trucizny.\n\n**Bez zmian:** obrażenia, trucizna i długość tury.\n\n**Sprawdzone:** pełne testy walki, a w Play na komputerze trafienie, unik i krytyk, 60 klatek na sekundę. Na prawdziwym telefonie jeszcze nie.\n\n**Do oceny:** czy wielki kapelusz nad kotem nie jest za duży.\n\n**Film:** kolejno trafienie, unik i krytyk.",
+ "kto": "Claude (Paweł)",
+ "czas": "2026-12-23T01:08:45+01:00",
+ "rodzaj": "informacja",
+ "komponenty": [
+  {
+   "typ": "notatka",
+   "cel": "B&C/Gra/Walka v2 — silnik, klasy i umiejętności.md",
+   "etykieta": "Notatka o walce"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg"
+ ],
+ "filmy": [
+  "film_1.mp4"
+ ],
+ "gra": "bc"
+}

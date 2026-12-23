@@ -236,6 +236,7 @@ Paweł: „zróbmy tak, żeby każdy przeciwnik miał unikatowe skille do jego b
 | Potwór | Na ekranie | Co widać | Skutek (bez zmian) |
 |---|---|---|---|
 | Cierniowy Wilk | Thorn Maul | skok z warkoczem pnączy, cierniowe pazury, korona kolców (opis niżej) | krwawienie |
+| Muchomornik | Spore Cloud | kapelusz odskakuje, fala fioletowych obłoków, wielki kapelusz nad kotem (opis niżej) | trucizna |
 | Leśny Troll | Trunk Slam | odcisk pnia ze słojami, drzazgi, czerwone grzyby | ogłuszenie |
 | Rechotek | Belly Flop | nadyma wole, skacze i plaska brzuchem, woda i liście lilii | większa szansa na krytyk |
 | Bulgotnik | Bubble Shield | nadmuchuje mydlaną bańkę i siedzi w środku | tarcza |
@@ -250,7 +251,7 @@ Paweł: „zróbmy tak, żeby każdy przeciwnik miał unikatowe skille do jego b
 | Skarabeusz | Beetle Shell | pokrywy skrzydeł zatrzaskują się nad grzbietem | tarcza |
 | Strażnik Klepsydry | Sands of Time | zegar na ziemi, piasek i obracająca się klepsydra | tarcza |
 
-Bez zmian, bo już były jedyne: Leśny Slime (przebudowany osobno, niżej), Muchomornik, Strażnik Gaju, Gębokwiat, Kokosowy Siłacz, kamuflaż Zwijogona, ukąszenie Węża, reszta Pustyni i całe Góry.
+Bez zmian, bo już były jedyne: Leśny Slime (przebudowany osobno, niżej), Strażnik Gaju, Gębokwiat, Kokosowy Siłacz, kamuflaż Zwijogona, ukąszenie Węża, reszta Pustyni i całe Góry.
 
 ### Acid Splash Leśnego Slime'a (polecenie Pawła z 22.12.2026)
 Paweł przysłał arkusz z ośmioma częściami efektu: „na tej podstawie spróbuj przebudować animacje oraz VFX ataku slima”. Status wyglądu: propozycja, czeka na ocenę Pawła.
@@ -270,6 +271,16 @@ Paweł przysłał arkusz z ośmioma częściami efektu: „przebuduj jego umiej�
 - **Krwawienie:** trzy zadrapania nad głową i wieniec cierni wokół celu. Ten wieniec daje tylko Thorn Maul.
 - **Unik:** pazury mijają cel, bruzdy zostają w ziemi obok. Bez korony i bez wieńca.
 - **Bez zmian:** obrażenia, skutek i długość tury. Kamera stoi teraz z boku, żeby było widać skok.
+
+### Spore Cloud Muchomornika (polecenie Pawła z 22.12.2026, D-326)
+Arkusz z ośmioma częściami efektu zrobił agent, Paweł go przyjął: „Ten arkusz mi pasuje”. Status wyglądu w grze: propozycja, czeka na ocenę Pawła.
+- **Ruch:** Muchomornik kuca, wyskakuje i wali laską w ziemię, a kapelusz odskakuje jak pokrywka garnka. Potem kapelusz spada mu na oczy, grzybek go poprawia i chichocze.
+- **Lot:** spod kapelusza bucha fala fioletowych i różowych obłoków z małymi grzybkami, przed nią leci kula zarodników.
+- **Trafienie:** kula pęka przy kocie jak kwiat, a obłoki zbierają się nad jego głową w wielki kapelusz w kropki. Sypią się z niego limonkowe zarodniki.
+- **Ziemia:** fioletowa plama i czarcie koło z małych grzybków wokół celu.
+- **Trucizna:** na głowie celu zostaje krzywy grzybek, z którego kapie limonkowa trucizna. Ma go tylko Spore Cloud.
+- **Unik:** kula pęka obok celu. Bez wielkiego kapelusza i bez trucizny.
+- **Bez zmian:** obrażenia, trucizna i długość tury. Kamera stoi teraz z boku.
 
 ## Powiązane
 [[System RPG]] · [[Drzewko umiejętności postaci]] · [[Pety]] · [[Arena (PvP)]] · [[Rejestr decyzji]] · [[Pytania otwarte]] · [[Sesja główna 2026-11-14 — zapis ustaleń]] · [[Sesja główna 2026-11-14 (2) — zapis ustaleń]] · [[Sesja główna 2026-11-14 (3) — zapis ustaleń]]

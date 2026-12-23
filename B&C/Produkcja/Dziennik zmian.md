@@ -6,6 +6,16 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-23 01:08 · Claude Code u Pawła (Spore Cloud Muchomornika — D-326)
+- **Decyzja Pawła (22.12, czat):** każda umiejętność przeciwników i gracza dostaje najpierw arkusz w stylu Acid Splash, a potem nowy ruch i efekt według niego. Zaczynamy od Muchomornika: „Ten arkusz mi pasuje”.
+- **Co się zmieniło:** Muchomornik wali laską w ziemię, a kapelusz odskakuje mu jak pokrywka. Bucha fala fioletowych obłoków, pęka przy kocie i zbiera się nad nim w wielki kapelusz. Zostaje czarcie koło i krzywy grzybek trucizny na głowie. Kamera stoi z boku. Opis: [[Walka v2 — silnik, klasy i umiejętności]].
+- **Bez zmian:** obrażenia, trucizna i długość tury.
+- **Sprawdzone:** pełne testy walki. W Play na komputerze trafienie, unik i krytyk Wojownika, trafienie Maga i Zwiadowcy: 60 klatek na sekundę, konsola bez błędów. Najwięcej 107 brył naraz przy limicie 130.
+- **Niesprawdzone:** prawdziwy telefon.
+- **W grze:** jest w Studio, **nieopublikowane**. Do Roblox nic nie wgrywano, efekty są z brył. Film: raport `r-20261223-010845-0236`.
+- **Dalej:** pozostałe umiejętności, jedna kraina na sesję, potem umiejętności gracza.
+- **Pliki:** `swiat/postacie/muchomornik.py`, `swiat/test_walki2/` (nowy `ScenkaMuchomor.luau`, `Choreografie`, `OdtwarzaczWalki2`, `aktorzy.py`, `zbuduj.py`, dane, testy, README), `assets/refs/vfx_umiejetnosci/` (arkusze i opis metody), skill `animacje-i-efekty` (`references/walka.md`).
+
 ## 2026-12-23 00:41 · Claude Code u Karola (drzewko: ścieżki klas, 13 nowych heksów, jajka i pety — D-324, D-325)
 - **Okno:** trzy zakładki — klasa, HERO, PETS. Tabliczki grup, linie ze strzałkami, podpis pod każdym heksem, okienko wyboru ścieżki, guzik USE THIS PATH. Zakrytych heksów już nie ma.
 - **Ścieżki:** po dwie na klasę. Przełączanie za darmo, ale obie trzeba kupić. Umiejętności z obu można mieszać w slotach.

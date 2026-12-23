@@ -67,6 +67,17 @@ Dopisane przy Thorn Maul (Wilk, `ScenkaWilk.luau`):
 13. **Nowy klip = trzy moduły do wdrożenia:** `TabelaAktorow` (chwile i długości) i oba w `DaneAktorow`. Bez pierwszego klip gra w starym tempie.
 14. **Najpierw podgląd w Blenderze, potem Play.** Klatki z klipu i brył scenki obok siebie pokazują błędy kształtu bez czekania w kolejce do Play.
 
+Dopisane przy Spore Cloud (Muchomornik, `ScenkaMuchomor.luau`):
+15. **Efekt nad głową** zmieści się pod paskami życia do ok. 6,2 studa nad ziemią. Miejsce robi `zamach` we wpisie `Choreografie`, najwyżej ok. 4,4: przy większym kamera się cofa i kot maleje.
+16. **Wysokość celu licz od części `Head`** (jej środek jest na 2,5 studa, uszy na 4,0). `wpis.wysokosc` Maga obejmuje kostur.
+17. **Status widoczny w zbliżeniu:** kadr sięga do ok. 3,2 studa, a wolne miejsce jest między panelem życia a znakiem VS. Ozdoba ma wyrastać z tyłu głowy, nie z czubka uszu.
+18. **Barwy o ton cieplejsze niż na arkuszu.** Światło areny zjada czerwień: fiolet robi się granatowy, a limonkowy neon żółty. Fiolet przesuń ku różowi, neon limonki przyciemnij.
+19. **Fala i dym z elipsoid zachodzących na siebie** (co najmniej na połowę szerokości). Kule obok siebie wyglądają jak gąsienica albo baloniki. Tylne obłoki niech doganiają przednie.
+20. **Plama na ziemi co najmniej 0,1 studa nad gruntem**, bo krąg areny wystaje i ją zasłania.
+21. **Kropki dawaj na stronę ku widzowi** jako płaskie soczewki na powierzchni. Dwie kropki obok siebie wyglądają jak oczy.
+22. **Za dużo brył naraz?** Rozłóż pojawianie w czasie (`po`), zamiast usuwać elementy.
+23. **Po zmianie klipu puść `test_przenikania.py`.** Laska wchodziła w głowę, gdy ramię obracało się ponad ok. 90°.
+
 ## Nowy potwór w kilka minut
 - Kraina z własnymi wybuchami (Pustynia, Góry, później Lodowiec): dopisz scenkę składaną z opisu, `Scenki.nazwa = zloz({ zbiera = …, krag = …, fala = …, obloki = … })`, i wpis w `Choreografie.SCENKI_AKTORA`. `zWybuchem = true` zostawia dotychczasowy wybuch.
 - Klienci krain kopiują ogólny wpis umiejętności. Potwór z własnym pociskiem, wybuchem albo aurą **nie dziedziczy** scenki ogólnej, dopóki nie ma wpisu w `SCENKI_AKTORA`.

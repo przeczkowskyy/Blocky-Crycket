@@ -740,7 +740,7 @@ zgadza się z poprzednim zdarzeniem (licznik `OstatniaNiezgodnoscPaskow`, w test
 | Zwykły atak Maga | pocisk | mała fioletowa iskra z kostura (atak Maga jest magiczny) |
 | Kwaśny plusk (Slime), na ekranie Acid Splash | w klipie | od 22.12.2026 scenka `kwasny_plusk` w `ScenkaSlime.luau`: klip z wdechem, spłaszczeniem i wyciągnięciem (0,5 s zamachu), glut z liściem i grzybkiem leci 0,5 s po kości `Kula`, trafienie w ok. 1,0 s tury; korona, kałuża z bąblami, zacieki; zdarty pancerz = ozdoba `tarcza_peka` |
 | Rozszarpanie (Wilk), na ekranie Thorn Maul | wręcz | od 22.12.2026 scenka `cierniowe_pazury` w `ScenkaWilk.luau`: skok z warkoczem pnączy, dwa zamachy łap (0,87 s i ok. 0,2 s później), cierniowe pazury, rozorana ziemia, korona kolców; krwawienie = ozdoba `wieniec_cierni` |
-| Chmura zarodników (Muchomornik) | chmura | fioletowa chmura płynie z kapelusza i otula cel, potem trucizna |
+| Chmura zarodników (Muchomornik), na ekranie Spore Cloud | chmura | od 23.12.2026 scenka `chmura_muchomora` w `ScenkaMuchomor.luau`: kapelusz odskakuje, fala obłoków leci do celu, pęka i zbiera się nad głową w wielki kapelusz; trucizna = ozdoba `muchomor_na_glowie` |
 | Ogłuszające uderzenie (Troll) | wręcz | fala uderzeniowa, często spowolnienie (gwiazdki nad głową, utrata tury) |
 | Uścisk korzeni (Strażnik Gaju) | w klipie | klip modelu: ryk, pięści w ziemię, pięć korzeni z klipu wyrasta pod celem (przesunięte w biegu pod cel) i zaciska się; cel bez odrzutu, uniesiony, póki korzenie trzymają; spowolnienie = pnącza wokół nóg |
 
@@ -885,6 +885,7 @@ i czasy tur się nie zmieniły. Własne są nazwa, scenka i ozdoba statusu. Test
 | Potwór | Umiejętność silnika | Na ekranie | Scenka |
 |---|---|---|---|
 | Cierniowy Wilk | `rozszarpanie` | Thorn Maul | `cierniowe_pazury` (`ScenkaWilk.luau`): warkocz pnączy, dwa zestawy pazurów, bruzdy, korona kolców |
+| Muchomornik | `chmura_zarodnikow` | Spore Cloud | `chmura_muchomora` (`ScenkaMuchomor.luau`): fala obłoków z grzybkami, kula-kwiat, wielki kapelusz nad celem, czarcie koło |
 | Leśny Troll | `ogluszajace_uderzenie` | Trunk Slam | `pien`: stempel ze słojami, drzazgi, czerwone grzyby |
 | Rechotek | `uderzenie_z_gory` | Belly Flop | `plask`: nadęte wole, plask, korona wody, liście lilii |
 | Bulgotnik | `bariera` | Bubble Shield | `banka`: mydlana bańka z kija (ozdoba `banka_candy`) |
@@ -915,6 +916,13 @@ Pustynia i Góry tworzą wpis dopiero w Play, dlatego ich `nazwa` i `wyglady` st
   `Moduly/DaneAktorow/<potwór>`, bo inaczej klip gra w złym tempie.
 - Kształty kanciaste: „rog” = `CornerWedge` (kolec), „klin” = `Wedge` (dwa kliny = romb).
 - Szczyt scenki to 129 brył z 130 dozwolonych (`BRYL_NA_SZCZYCIE`), więc nowy element wymaga zabrania innego.
+
+**Spore Cloud (23.12.2026, `ScenkaMuchomor.luau`).** Ładowany po `ScenkaWilk`, dopisuje scenkę `chmura_muchomora` i ozdobę `muchomor_na_glowie`.
+- Wypuszczenie chmury to klatka 14 klipu: `KL_WYLOTU` w `muchomornik.py` i `chwile.umiejetnosc` w `aktorzy.py` muszą być równe.
+- Styl `chmura` ma stały lot 0,5 s. `wlasnyLot = true` wyłącza ogólną chmurę, bo falę rysuje scenka.
+- `zamach = 4` we wpisie `Choreografie`: tyle studów nad głowami zostaje w kadrze. Wielki kapelusz mieści się wtedy pod paskami życia. Powyżej ok. 4,4 kamera się cofa i postacie maleją.
+- Wysokość celu liczy `wzrostCelu` od środka części `Head`. `wpis.wysokosc` Maga obejmuje kostur, więc kapelusz wisiałby za wysoko.
+- Szczyt scenki to 107 brył.
 
 Pomiar i sprzątanie: `Efekty3D` liczy, ile instancji tworzy każdy rodzaj efektu (`fx:licznik()`, atrybut kontenera
 `OstatniKosztEfektow`, pole `efekty3D` w `Odtwarzacz.stan()`); `stan()` podaje też `kto`, `umiejetnosc`, `wyglad`

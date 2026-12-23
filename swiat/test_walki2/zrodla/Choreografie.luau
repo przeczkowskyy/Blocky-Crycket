@@ -174,11 +174,16 @@ Ch.EFEKTY = {
 	  dzwiekWbudowany     dźwięk z Ustawienia.DZWIEKI przy trafieniu, gdy katalog się nie wczytał (zamiast „wybuch”) ]]
 Ch.POLA_CZASU = { "styl", "predkosc", "luk", "kamera", "stronaKamery", "zamach", "wysokosc", "celPrzod", "puszcza", "punkt", "lot", "kaluza" }
 Ch.UMIEJETNOSCI_AKTORA = {
-	-- Las: wilk zostawia krąg jeżynowych kolców, Troll wbija pień (Slime, Grzybek i Strażnik Gaju są jedynymi właścicielami
-	-- wpisów ogólnych kwasny_plusk, chmura_zarodnikow i uscisk_korzeni)
+	-- Las: wilk zostawia krąg jeżynowych kolców, Grzybek stawia nad celem wielki kapelusz, Troll wbija pień (Slime i Strażnik
+	-- Gaju są jedynymi właścicielami wpisów ogólnych kwasny_plusk i uscisk_korzeni)
 	cierniowy_wilk = {
 		-- z boku widać skok, warkocz pnączy i koronę cierni (ScenkaWilk); czas jak we wpisie ogólnym
 		rozszarpanie = { styl = "wrecz", pazury = "#FF3B4F", wstrzas = 0.6, kamera = "boczny", nazwa = "Cierniowe szarpanie", wyglady = { krwawienie = "wieniec_cierni" } },
+	},
+	muchomornik = {
+		-- z boku widać kapelusz, który odskakuje jak pokrywka, falę i wielki kapelusz nad celem (ScenkaMuchomor); zamach = tyle
+		-- studów nad głowami zostaje w kadrze (kapelusz mieści się pod paskami życia). Czas jak we wpisie ogólnym
+		chmura_zarodnikow = { styl = "chmura", kolor = "#B07CFF", wybuch = "zarodniki", wstrzas = 0.45, kamera = "boczny", zamach = 4, wyglady = { trucizna = "muchomor_na_glowie" } },
 	},
 	lesny_troll = {
 		ogluszajace_uderzenie = { styl = "wrecz", fala = "#8B6A43", wstrzas = 0.85, kamera = "zaBroniacym", nazwa = "Cios pniem" },
@@ -317,6 +322,7 @@ Ch.KOLOR_OBRAZEN = { fizyczne = "#FFFFFF", magiczne = "#C08CFF" }
 -- powstaje dopiero w Play).
 Ch.SCENKI_AKTORA = {
 	cierniowy_wilk = { rozszarpanie = { scenka = "cierniowe_pazury", stop = 0.08 } }, -- arkusz Pawła 22.12.2026: ScenkaWilk
+	muchomornik = { chmura_zarodnikow = { scenka = "chmura_muchomora", stop = 0.07, wlasnyLot = true } }, -- arkusz przyjęty przez Pawła 22.12.2026: ScenkaMuchomor
 	lesny_troll = { ogluszajace_uderzenie = { scenka = "pien", stop = 0.1 } },
 	rechotek = { uderzenie_z_gory = { scenka = "plask", stop = 0.08 } },
 	bulgotnik = { bariera = { scenka = "banka" }, chmura_zarodnikow = { scenka = "ogniki", wlasnyLot = true } },

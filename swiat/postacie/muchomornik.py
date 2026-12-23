@@ -22,16 +22,17 @@ Szkielet (własny, typ „stwor”; L = lewa = +X, P = prawa = −X):
     Root > Biodra > {Tulow > {Glowa > {Kapelusz > Zarodnik0…9, Broda, Powieki},
                               RamieL > DlonL, RamieP > DlonP > Laska > ZarodekL0…2},
                      NogaL > StopaL, NogaP > StopaP}
-- Kapelusz ma własną kość: chwieje się z opóźnieniem, potrząsa nim w umiejętności, spada z głowy przy upadku;
-- Zarodnik0…9 siedzą w spoczynku schowane w środku kapelusza — w umiejętności wylatują w górę, opadają na ziemię
-  i wsiąkają w nią; ZarodekL0…2 krążą wokół bulwy laski;
+- Kapelusz ma własną kość: chwieje się z opóźnieniem, w umiejętności odskakuje jak pokrywka, spada z głowy przy upadku;
+- Zarodnik0…9 siedzą schowane w środku kapelusza (od 23.12.2026 także w umiejętności: chmurę i zarodniki rysuje
+  scenka walki); ZarodekL0…2 krążą wokół bulwy laski;
 - Laska jest kością modelu; w klipach może się przesuwać w dłoni wzdłuż swojej osi (chwyt bliżej końca przy ciosie);
 - Powieki chowają się w głowie pod kapeluszem (mrugnięcie, zmrużenie przy złośliwym śmiechu, zamknięte po upadku).
 
 Klipy (30 kl./s; postać patrzy w +Z i w tę stronę atakuje):
   idle (pętla 2,4 s), ruch (drobny, kołyszący chód, pętla 0,8 s), atak (laska w górę z prawej strony i „rąbnięcie”
-  z góry przed siebie, trafienie w kl. 12, 0,9 s), umiejetnosc (chmura zarodników: laska w bok, uderzenie
-  laską w ziemię, potrząsanie kapeluszem, dziesięć zarodników wylatuje z kapelusza i opada wokół, 2 s),
+  z góry przed siebie, trafienie w kl. 12, 0,9 s), umiejetnosc (Spore Cloud: kuca, wyskakuje z laską w górze,
+  wali nią w ziemię, a kapelusz odskakuje jak pokrywka — chmura wylatuje w kl. 14; potem kapelusz spada na oczy,
+  ludek go poprawia i chichocze, 2 s),
   trafienie (szarpnięcie w tył, kapelusz podskakuje, 0,6 s), unik (podskok w lewo i powrót, 0,9 s),
   upadek (zawroty głowy — kapelusz kręci się na głowie — klapnięcie na pupę z obrotem w bok, przewrót na plecy,
   kapelusz spada z głowy i zsuwa mu się na twarz, przechylony kopułą do widza; leży bokiem do kamery gry,
@@ -63,9 +64,9 @@ SLABOSCI = [
     "importuje się na własny rig; import do Roblox Studio nie był testowany.",
     "Bryły są sztywno przypięte do kości (jedna siatka na kość): ramiona lekko siedzą w tułowiu, broda dotyka "
     "brzucha, a laska przechodzi przez prawą dłoń-rękawicę (celowo — dłoń ją „obejmuje”).",
-    "Zarodniki to dziesięć małych brył na własnych kościach — w spoczynku schowane w środku kapelusza. Po wylądowaniu "
-    "wsiąkają w ziemię (schodzą pod nią w ostatnich klatkach umiejętności), więc w grze ziemia musi je zasłonić; "
-    "prawdziwej chmury (dymu, poświaty, trucizny) nie ma — dorobić efektem cząsteczek na ChmuraAttachment.",
+    "Zarodniki to dziesięć małych brył na własnych kościach, schowanych w środku kapelusza. Od 23.12.2026 klip umiejętności "
+    "ich nie wypuszcza: chmurę, kulę i limonkowe zarodniki rysuje scenka walki (swiat/test_walki2/zrodla/ScenkaMuchomor.luau), "
+    "więc film samego modelu pokazuje tylko ruch grzybka i odskakujący kapelusz.",
     "Świecenie bulwy i zarodników jest tylko w teksturze-palecie (emisja) — w grze trzeba je dać materiałem Neon "
     "albo PointLight.",
     "Laska przesuwa się w dłoni wzdłuż swojej osi (w ataku chwyt bliżej dolnego końca, przy uderzeniu w ziemię "
@@ -81,17 +82,15 @@ SLABOSCI = [
     "nóg i bioder.",
     "Powieki przy mrugnięciu na 1–2 klatki wysuwają się spod kapelusza przez czoło (szybko, z daleka nie widać).",
     "Kolizje sprawdzane w przybliżeniu skryptem poza modułem (punkty skrzynek brył w każdej klatce, kopuła jako "
-    "ośmiokąt): laska, zarodniki laski i dłonie nie wchodzą w głowę, kapelusz, brodę, tułów ani spodenki; zarodniki "
-    "kapelusza po wylocie (kl. 23–25 wychodzą przez kopułę — celowo) nie przelatują przez kapelusz ani ciało; "
+    "ośmiokąt): laska, zarodniki laski i dłonie nie wchodzą w głowę, kapelusz, brodę, tułów ani spodenki; "
     "stopy, ciało i laska nie schodzą pod ziemię. Ramiona, nogi i broda względem siebie nie były sprawdzane liczbowo. "
     "Przegląd 14.11.2026 powtórzył kontrolę drugim skryptem (walec i stożek jako elipsa w przekroju): laska, "
     "zarodki laski i dłonie bez wejścia w głowę, kapelusz, brodę i tułów we wszystkich klatkach ośmiu klipów.",
     "Atak widziany od przodu: cios idzie w stronę kamery, więc laska w trafieniu jest skrócona perspektywą, a "
     "przechylony do przodu kapelusz na 3–4 klatki zasłania twarz (to celowe „dobicie” ciężkim kapeluszem). Z boku "
     "łuk ciosu czyta się najlepiej.",
-    "Kadr filmów i arkuszy jest wspólny dla wszystkich klipów, a zarodniki wylatują do ok. 4,3 studa i lądują ok. "
-    "2 studów od niego — w filmach postać zajmuje mniej niż połowę wysokości kadru; bliżej: plansza i kadr "
-    "bohaterski.",
+    "W umiejętności (wersja 2 z 23.12.2026) kapelusz wciśnięty na oczy celowo zachodzi na głowę, a lewa dłoń sięga "
+    "ronda tylko w przybliżeniu (ręce są krótkie); kolizji laski w tym klipie nie liczono, sprawdzono ją na podglądzie.",
     "Klipy to szkice (0,6–2 s), nie gotowa animacja; mimika tylko z powiek i ruchu kapelusza.",
 ]
 
@@ -712,112 +711,95 @@ def atak(p, dl=27):
     return k
 
 
-def _spory_lot(fr, fs, fz, cele):
-    """Tor zarodników kapelusza (świat): start w kl. fr (gdzie akurat są w kapeluszu), szczyt w fs, lądowanie
-    w kl. cele[i][3], wsiąkanie do kl. fz. cele = [(x, z, wysokość szczytu, klatka lądowania)] — x, z = miejsce
-    lądowania względem środka kapelusza w chwili wylotu (postać jest wtedy pochylona do przodu). Najpierw
-    wystrzał pionowo ponad kapelusz, potem łuk na zewnątrz: szczyt jest już poza rondem, więc opadające
-    zarodniki nie przelatują przez kapelusz ani przez ciało."""
-    start = {}
-
-    def tor(i, f, poz, kap):
-        if f <= fr:
-            start[i] = (poz, kap)
-            return None
-        (sx, sy, sz), (kx, _, kz) = start[i]
-        gx, gz, hs, fl = cele[i]
-        gx, gz = gx + kx, gz + kz
-        px, pz = kx + (gx - kx) * 0.92, kz + (gz - kz) * 0.92        # szczyt: prawie nad miejscem lądowania
-        r = ZARODNIKI[i][1] * 0.72          # półprzekątna rombu: najniższy róg na ziemi
-        if f <= fs:
-            t = (f - fr) / float(fs - fr)
-            ey = 1 - (1 - t) ** 2           # w górę: szybko, potem zwalnia
-            eh = t ** 1.6                   # na boki: dopiero gdy jest już nad kapeluszem
-            return (sx + (px - sx) * eh, sy + (hs - sy) * ey, sz + (pz - sz) * eh)
-        if f <= fl:
-            t = (f - fs) / float(fl - fs)
-            e = t * t                        # opadanie: powoli, potem szybciej
-            ko = 0.08 * math.sin(t * math.pi * 3 + i) * (1 - t)      # lekkie kołysanie w locie
-            return (px + (gx - px) * t + ko, hs + (r - hs) * e, pz + (gz - pz) * t - ko)
-        t = min(1.0, max(0.0, (f - fl - 3) / float(fz - fl - 3)))    # chwilę leżą, potem wsiąkają
-        return (gx, r - (r + 0.3) * t * t, gz)
-    return tor
+KL_WYLOTU = 14                     # klatka klipu umiejetnosc, w której spod kapelusza wylatuje chmura (aktorzy.py: chwile)
 
 
 def umiejetnosc(p, dl=60):
-    """Chmura zarodników (2 s): laska w bok i w górę (kl. 10–16), uderzenie laską w ziemię przed sobą (kl. 20),
-    potrząsanie kapeluszem z zamkniętymi oczami (kl. 20–40) — dziesięć świecących zarodników wylatuje z kapelusza
-    (kl. 22), wznosi się do ok. 4–4,3 studa (kl. 31), rozsypuje półkolem przed nim i opada na ziemię ok. 2 studów
-    od niego (kl. 45–49),
-    a potem wsiąka (kl. 56). Zarodniki laski rozbiegają się i wracają. Na koniec prostuje się z uśmieszkiem."""
+    """Spore Cloud (2 s, wersja 2 z 23.12.2026 według arkusza przyjętego przez Pawła): kuca i naciąga kapelusz na
+    oczy (kl. 5), wyskakuje z laską w górze i odchyla się (kl. 10–11), wali laską w ziemię (kl. 13), a kapelusz
+    odskakuje jak pokrywka garnka (kl. 14–17) i trzęsie się nad głową, gdy spod niego bucha chmura; odrzut pcha go
+    w tył. Kapelusz spada krzywo na oczy i podskakuje (kl. 26–32), ludek poprawia go lewą ręką (kl. 36–42) i złośliwie
+    chichocze (kl. 44–53). Chmurę, kulę i limonkowe zarodniki rysuje scenka walki
+    (swiat/test_walki2/zrodla/ScenkaMuchomor.luau); zarodniki modelu zostają w tym klipie schowane w kapeluszu."""
     k = p.klip("umiejetnosc", dl, petla=False)
-    gora_kier = (-0.55, 0.82, 0.15)
-    zamach = _poza(p, {"Biodra": (0, -10, 0), "Tulow": (-8, -12, 0), "Glowa": (-8, 12, 0), "Kapelusz": (-5, 0, 5),
-                       "RamieP": (-30, 0, -58), "DlonP": (-15, 0, 0), "RamieL": (-30, 0, 55), "DlonL": (-20, 0, 0),
-                       "NogaL": (-6, 0, 6), "NogaP": (6, 0, -6), "Powieki": {"przes": PRZYMRUZ}},
-                   laska=gora_kier, s=0.25)
-    szczyt = _poza(p, {"Biodra": (0, -14, 0), "Tulow": (-12, -16, 0), "Glowa": (-12, 14, 0), "Kapelusz": (-8, 0, 7),
-                       "RamieP": (-45, 0, -70), "DlonP": (-20, 0, 0), "RamieL": (-45, 0, 70), "DlonL": (-25, 0, 0),
-                       "NogaL": (-8, 0, 8), "NogaP": (8, 0, -8), "Powieki": {"przes": PRZYMRUZ}, "Broda": (-10, 0, 0)},
-                   laska=(-0.62, 0.76, 0.2), s=0.1)
-    uderz = {"Biodra": {"obrot": (6, 4, 0), "przes": (0, 0, 0.08)}, "Tulow": (16, 4, 0), "Glowa": (12, -4, 0),
-             "Kapelusz": (10, 0, 0), "RamieP": (-42, 0, -16), "DlonP": (-10, 0, 0), "RamieL": (-10, 0, 40),
-             "NogaL": (-14, 0, 8), "NogaP": (8, 0, -8), "Broda": (10, 0, 0), "Powieki": {"przes": ZAMKNIETE}}
-    pionowo = ("ziemia", (-0.1, 1.0, 0.12))
-    pozy, czasy = [{}, zamach, szczyt, _poza(p, uderz, laska=pionowo)], [0, 10, 16, 20]
-    # potrząsanie kapeluszem: na przemian w lewo i w prawo, kapelusz podskakuje na głowie
-    for j, f in enumerate((23, 26, 29, 32, 35, 38)):
-        zn = 1 if j % 2 == 0 else -1
-        sila = 1.0 - 0.1 * j
-        pz = dict(uderz, Glowa=(8, zn * 6 * sila, zn * 9 * sila),
-                  Kapelusz={"obrot": (-4, zn * 14 * sila, -zn * 14 * sila), "przes": (0, 0.1 * sila, 0)},
-                  Tulow=(14, 4, -zn * 4 * sila), Broda=(4, 0, -zn * 10), RamieL=(-25, 0, 50 + zn * 20))
-        pozy.append(_poza(p, pz, laska=pionowo))
-        czasy.append(f)
-    spokoj = dict(uderz, Glowa=(4, 0, 0), Kapelusz=(0, 0, 0), Tulow=(10, 0, 0), Powieki={"przes": PRZYMRUZ},
-                  RamieL=(-10, 0, 25))
-    pozy.append(_poza(p, spokoj, laska=pionowo))
-    czasy.append(42)
-    wstaje = _poza(p, {"Tulow": (-4, 0, 0), "Glowa": (-8, -10, 4), "RamieP": (-20, 0, -8), "RamieL": (-30, 0, 15),
-                       "DlonL": (-40, 0, -10), "Kapelusz": (-3, 0, -3), "Powieki": {"przes": PRZYMRUZ}},
-                   laska=(-0.05, 1.0, 0.18), s=0.0)
-    pozy += [wstaje, {}]
-    czasy += [52, dl]
 
-    # zarodniki: 8 z kapelusza lecą wachlarzem przed nim; 3 z laski odskakują i wracają
-    cele = []
-    for i in range(len(ZARODNIKI)):
-        a = math.radians(-100 + 200 * i / (len(ZARODNIKI) - 1))
-        r = 1.7 + 0.3 * ((i * 5) % 3) / 2.0
-        cele.append((r * math.sin(a), r * math.cos(a), 3.95 + 0.3 * ((i * 3) % 4) / 3.0, 45 + (i * 3) % 5))
-    tor = _spory_lot(22, 31, 57, cele)
+    def kap(y, rx=0.0, rz=0.0, z=0.0, ry=0.0):
+        return {"obrot": (rx, ry, rz), "przes": (0, y, z)}
+
+    def glowa(rx, y=0.0, ry=0.0, rz=0.0):
+        return {"obrot": (rx, ry, rz), "przes": (0, y, 0)}
+
+    ziemia = ("ziemia", (-0.3, 1.0, 0.22))
+    rozkrok = {"NogaL": (-8, 0, 24), "NogaP": (6, 0, -24)}
+    # wdech: przysiad na szeroko, kapelusz wciśnięty na oczy, lewa dłoń przy brzuchu
+    wdech = dict(rozkrok, Biodra={"obrot": (4, 0, 0), "przes": (0, 0, -0.16)}, Tulow=(12, 6, 0), Glowa=glowa(8, -0.12),
+                 Kapelusz=kap(-0.34, 8, 0, 0.06), Broda=(12, 0, 0), RamieP=(-24, 0, -20), DlonP=(-10, 0, 0),
+                 RamieL=(-22, 0, 24), DlonL=(-50, 0, -10), Powieki={"przes": ZAMKNIETE})
+    # wyskok z laską w górze: ciało wygięte w tył, nóżki podkulone, kapelusz zostaje za ruchem
+    wyskok = {"Biodra": {"obrot": (-10, -8, 0), "przes": (0, 0, -0.2)}, "Tulow": (-14, -10, 0), "Glowa": glowa(-10, 0.08, 8),
+              "Kapelusz": kap(-0.1, 6), "Broda": (-16, 0, 0), "RamieP": (-52, 0, -42), "DlonP": (-10, 0, 0),
+              "RamieL": (-70, 0, 60), "DlonL": (-30, 0, 0), "NogaL": (-34, 0, 14), "NogaP": (-12, 0, -14),
+              "Powieki": {"przes": (0, 0, 0)}}
+    zawis = dict(wyskok, Biodra={"obrot": (-13, -10, 0), "przes": (0, 0, -0.24)}, Tulow=(-19, -12, 0),
+                 Glowa=glowa(-13, 0.1, 10), Kapelusz=kap(0.16, -8), RamieP=(-58, 0, -46), RamieL=(-88, 0, 66))
+    # uderzenie laską: złożony w pół, kapelusz jeszcze dociśnięty rozpędem
+    uderz = dict(rozkrok, Biodra={"obrot": (8, 4, 0), "przes": (0, 0, 0.14)}, Tulow=(18, 6, 0), Glowa=glowa(10, -0.12),
+                 Kapelusz=kap(-0.16, 6), Broda=(18, 0, 0), RamieP=(-52, 0, -32), DlonP=(-10, 0, 0), RamieL=(34, 0, 58),
+                 DlonL=(10, 0, 0), Powieki={"przes": ZAMKNIETE})
+    # pokrywka: kapelusz w górze, brzeg od strony kota wyżej; głowa wciśnięta w ramiona patrzy na niego wielkimi oczami
+    leci = dict(rozkrok, Biodra={"obrot": (2, 0, 0), "przes": (0, 0, 0.02)}, Tulow=(6, 2, 0), Glowa=glowa(-4, -0.12),
+                Kapelusz=kap(1.12, -24, 5, -0.16), Broda=(-22, 0, 0), RamieP=(-40, 0, -16), DlonP=(-10, 0, 0),
+                RamieL=(-74, 0, 74), DlonL=(-20, 0, 0), Powieki={"przes": (0, 0, 0)})
+    pozy = [{}, _poza(p, wdech, laska=ziemia), _poza(p, wyskok, h=0.36, laska=(-0.16, 0.95, 0.3), s=-0.2),
+            _poza(p, zawis, h=0.52, laska=(-0.18, 0.95, 0.3), s=-0.2), _poza(p, uderz, laska=ziemia),
+            _poza(p, leci, laska=ziemia)]
+    czasy = [0, 5, 9, 11, 13, 17]
+    # strumień trzęsie kapeluszem i spycha ludka w tył
+    for f, y, rx, rz, z, b in ((19, 0.98, -17, -9, -0.06, 0), (21, 1.14, -25, 9, -0.12, 1), (23, 1.02, -18, -7, -0.18, 0)):
+        pozy.append(_poza(p, dict(leci, Biodra={"obrot": (-2, 0, 0), "przes": (0, 0, z)}, Tulow=(2, 2, rz * 0.4),
+                                  Kapelusz=kap(y, rx, rz, -0.14), Broda=(-26, 0, rz), RamieL=(-74 - 16 * b, 0, 66 + 16 * b)),
+                          laska=ziemia))
+        czasy.append(f)
+    # kapelusz spada: klapnięcie na oczy (krzywo), odbicie, drugie klapnięcie
+    klap = dict(rozkrok, Biodra={"obrot": (4, 0, 0), "przes": (0, 0, -0.22)}, Tulow=(8, 0, 0), Glowa=glowa(8, -0.16),
+                Kapelusz=kap(-0.36, 14, -10, 0.08), Broda=(16, 0, 0), RamieP=(-26, 0, -14), RamieL=(-34, 0, 52),
+                DlonL=(-20, 0, 0), Powieki={"przes": ZAMKNIETE})
+    odbicie = dict(klap, NogaL=(-6, 0, 12), NogaP=(4, 0, -12), Tulow=(-2, 0, 0), Glowa=glowa(-4, 0.02),
+                   Kapelusz=kap(0.2, 2, -14), Broda=(-8, 0, 0), RamieL=(-24, 0, 44))
+    krzywo = dict(klap, NogaL=(-6, 0, 14), NogaP=(4, 0, -14), Biodra={"obrot": (2, 0, 0), "przes": (0, 0, -0.2)},
+                  Tulow=(4, 0, 0), Glowa=glowa(2, -0.06), Kapelusz=kap(-0.26, 12, -18, 0.06), RamieL=(-16, 0, 30))
+    # lewa ręka sięga do ronda i prostuje kapelusz, spod niego wyłazi złośliwe spojrzenie
+    siega = dict(krzywo, Biodra={"obrot": (0, 0, 0), "przes": (0, 0, -0.16)}, Glowa=glowa(0, -0.04, 0, 5),
+                 Kapelusz=kap(-0.24, 12, -19, 0.06), RamieL=(-128, 0, 34), DlonL=(-20, 0, 0))
+    prostuje = dict(siega, Tulow=(-4, 0, 0), Glowa=glowa(-6, 0.02, -8, 2), Kapelusz=kap(0.05, -6, 3),
+                    RamieL=(-138, 0, 46), Broda=(-6, 0, 0), Powieki={"przes": PRZYMRUZ})
+    pozy += [_poza(p, klap, laska=ziemia), _poza(p, odbicie, laska=ziemia), _poza(p, krzywo, laska=ziemia),
+             _poza(p, siega, laska=ziemia), _poza(p, prostuje, laska=ziemia)]
+    czasy += [26, 29, 32, 36, 41]
+    # chichot: ramiona i broda podskakują
+    for f, g in ((44, 1), (46, -1), (48, 1), (50, -1), (53, 0.4)):
+        pozy.append(_poza(p, {"Biodra": {"obrot": (0, 0, 0), "przes": (0, 0, -0.08)}, "NogaL": (-4, 0, 8), "NogaP": (2, 0, -8),
+                              "Tulow": (5 + 5 * g, -6, 0), "Glowa": glowa(-4 - 3 * g, -0.03 * g, -12, 4),
+                              "Kapelusz": kap(0.03 * g, -3 * g, -3), "Broda": (9 * g, 0, 0), "RamieP": (-20, 0, -8),
+                              "RamieL": (-30, 0, 14 + 5 * g), "DlonL": (-44, 0, -12), "Powieki": {"przes": PRZYMRUZ}},
+                          laska=(-0.05, 1.0, 0.16)))
+        czasy.append(f)
+    pozy.append({})
+    czasy.append(dl)
 
     def po(f, pz):
-        W = _fk(p, pz)
-        Rc, tc = W["Kapelusz"]
-        for i in range(len(ZARODNIKI)):
-            n = "Zarodnik%d" % i
-            st = p.kosci[n]["staw"]
-            spocz = tuple(st[j] - KAP[j] for j in range(3))
-            poz = tuple(tc[j] + razy_wektor(Rc, spocz)[j] for j in range(3))
-            cel = tor(i, f, poz, tc)
-            if cel is None:
-                pz[n] = {"obrot": (0, 0, 0), "przes": (0, 0, 0)}
-                continue
-            lok = razy_wektor(_T(Rc), tuple(cel[j] - tc[j] for j in range(3)))
-            pz[n] = {"obrot": (0, (f - 22) * 14.0 * (1 if i % 2 else -1), (f - 22) * 9.0),
-                     "przes": tuple(lok[j] - spocz[j] for j in range(3))}
+        # zarodniki laski rozbiegają się po uderzeniu i wracają
         for i in range(len(ZARODKI_L)):
             n = "ZarodekL%d" % i
-            if 20 <= f <= 50:
-                t = (f - 20) / 30.0
+            if 13 <= f <= 43:
+                t = (f - 13) / 30.0
                 e = math.sin(math.pi * t) * (1 - 0.3 * t)
                 kier = ((-0.7, 0.3, 0.5), (-0.7, 0.1, -0.4), (-0.3, -0.2, 0.7))[i]
                 pz[n] = {"obrot": (0, f * 20.0, 0), "przes": tuple(0.75 * e * c for c in kier)}
             else:
                 pz[n] = {"obrot": (0, 0, 0), "przes": (0, 0, 0)}
 
-    _sekwencja(k, czasy, pozy, wyg={2: "l"}, po=po)
+    _sekwencja(k, czasy, pozy, wyg={3: "l", 4: "l"}, po=po)
     return k
 
 

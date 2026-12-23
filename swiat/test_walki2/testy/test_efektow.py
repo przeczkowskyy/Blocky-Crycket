@@ -39,6 +39,7 @@ SCENKI = os.path.join(KATALOG, "zrodla", "ScenkiWalki.luau")
 SCENKI_DRZEWKA = os.path.join(KATALOG, "zrodla", "ScenkiDrzewka.luau")   # Karol 22.12 (zadanie: 13 nowych heksów, D-325)
 SCENKA_SLIME = os.path.join(KATALOG, "zrodla", "ScenkaSlime.luau")        # Acid Splash (22.12.2026)
 SCENKA_WILK = os.path.join(KATALOG, "zrodla", "ScenkaWilk.luau")          # Thorn Maul (22.12.2026)
+SCENKA_MUCHOMOR = os.path.join(KATALOG, "zrodla", "ScenkaMuchomor.luau")  # Spore Cloud (23.12.2026)
 LICZBY = {"X", "Y", "Z", "Magnitude"}          # pola atrapy, które są liczbami
 CZESCI = {"Part", "WedgePart"}
 
@@ -153,7 +154,8 @@ class Swiat:
         g["setmetatable"] = self.ustaw_meta
         m = g["math"]
         import math
-        m.set("clamp", lambda x, lo, hi: min(max(x, lo), hi))
+        # atrapa zamiast liczby (np. v:Dot(w)) = środek przedziału
+        m.set("clamp", lambda x, lo, hi: min(max((lo + hi) / 2 if x is ATR else x, lo), hi))
         m.set("sin", lambda x: math.sin(x))
         m.set("cos", lambda x: math.cos(x))
         m.set("exp", lambda x: math.exp(x))
@@ -177,6 +179,8 @@ class Swiat:
         I.wywolaj(I.wymagaj("ScenkaSlime").get("zarejestruj"), [self.E, self.scenki])
         I.laduj("ScenkaWilk", bez_rzutowan(czytaj(SCENKA_WILK)))
         I.wywolaj(I.wymagaj("ScenkaWilk").get("zarejestruj"), [self.E, self.scenki])
+        I.laduj("ScenkaMuchomor", bez_rzutowan(czytaj(SCENKA_MUCHOMOR)))
+        I.wywolaj(I.wymagaj("ScenkaMuchomor").get("zarejestruj"), [self.E, self.scenki])
         self.pociski_drzewka = sorted(set(self.E.get("POCISKI").d) - pociski)
         self.folder = self.nowa("Folder")
         self.fx = I.wywolaj(self.E.get("nowe"), [self.folder, LM.Tabela()])[0]
@@ -533,7 +537,7 @@ class TestEfektow(unittest.TestCase):
                     self.assertLess(s.kroki(tempo / 60) * tempo / 60, 2.0)
                     self.assertEqual(s.ostrzezenia, [])
                     self.assertEqual([t.get("Name") for t in s.zywe(od)], [])
-        for nazwa in list(s.scenki.get("WYGLADY").d) + ["sidla_candy", "tarcza_peka", "wieniec_cierni"]:
+        for nazwa in list(s.scenki.get("WYGLADY").d) + ["sidla_candy", "tarcza_peka", "wieniec_cierni", "muchomor_na_glowie"]:
             with self.subTest(ozdoba=nazwa):
                 od = len(s.inst)
                 o = s.wolaj("wyglad", nazwa, s.aktor())[0]

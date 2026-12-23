@@ -241,7 +241,7 @@ for id, wpis in D.aktorzy do
 end
 return "ok"
 '''
-MODULY_PROBY = ("Efekty3D", "ScenkiWalki", "ScenkiDrzewka", "ScenkaSlime", "ScenkaWilk", "Choreografie", "CandyWalki", "InterfejsWalki2", "OdtwarzaczWalki2")
+MODULY_PROBY = ("Efekty3D", "ScenkiWalki", "ScenkiDrzewka", "ScenkaSlime", "ScenkaWilk", "ScenkaMuchomor", "Choreografie", "CandyWalki", "InterfejsWalki2", "OdtwarzaczWalki2")
 
 
 def lua_tekst(t):
@@ -332,7 +332,7 @@ def main():
         for kr in sorted({x[1] for x in uzyte.values()}):
             if KRAINY[kr][1]:
                 log("aktorzy", kr + ":", s.luau(KLIENT_KRAINY.replace("__BAZA__", KRAINY[kr][1])))
-        grane = 0
+        grane, nazwy = 0, []
         for p, z in plan:
             s.steruj('"zamknij"')
             time.sleep(1.5)
@@ -368,6 +368,9 @@ def main():
             zapis = json.loads(s.call("video_capture", {"is_start": False, "datamodel_type": "Client"}, timeout=300)["text"])
             film = zapis["artifacts"]["video"]
             nazwa = os.path.join(a.folder, "%s_%s%s" % (a.znak, p[4].replace("@", ""), "_" + p[1] if len(p) > 5 and p[5] == "wrog" else ""))
+            nazwy.append(nazwa)
+            if nazwy.count(nazwa) > 1:                      # ta sama umiejętność z innym ziarnem albo klasą: _2, _3…
+                nazwa += "_%d" % nazwy.count(nazwa)
             json.dump({"start_ms": t0, "jazda_ms": ms, "capture": zapis}, open(nazwa + ".json", "w", encoding="utf-8"), indent=1)
             od = max(0.0, (ms[0] - t0) / 1000.0)
             subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", film, "-ss", "%.2f" % od, "-t", "%.2f" % ((ms[1] - ms[0]) / 1000.0),

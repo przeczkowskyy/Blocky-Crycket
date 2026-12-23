@@ -2275,3 +2275,12 @@ Gra: bc
 - **Jeden heks „obie ścieżki naraz”** po Strażniku Gór: stałe premie obu ścieżek działają razem.
 - **Po co:** umiejętności starczało na ok. 10 z 15 godzin gry, a w Górach i Lodowcu drzewko nie miało nic nowego.
 - **Co nie jest tym przyjęte:** nazwy, liczby, ceny i wygląd scenek — robocze, do oceny w grze.
+
+### D-326 Wszystkie umiejętności walki przebudowane według arkuszy w stylu Acid Splash
+✅ zatwierdzona · gra / walka / wygląd · 2026-12-22 · źródło: Paweł na czacie z agentem 22.12: „Arkusze mi pasują. Ten arkusz mi pasuje. Na tej podstawie przerabiamy wszystkie umiejętności w gierce, nie? Każdą.” · zdecydował: Paweł 2026-12-22
+Gra: bc
+- **Każda umiejętność** przeciwnika i gracza dostaje najpierw arkusz (Higgsfield, wzór: Acid Splash Slime'a), a potem ruch i efekt w grze według tego arkusza.
+- **Przyjęty arkusz:** Spore Cloud Muchomornika. Następne arkusze agent robi w tym samym stylu i od razu buduje według nich efekt.
+- **Podział:** kilka sesji naraz, jedna kraina na sesję, potem w tych samych sesjach umiejętności gracza. Na końcu tak samo animacje kota.
+- **Zostaje jak dotąd:** obrażenia, skutki i długość tur.
+- **Co nie jest tym przyjęte:** wygląd gotowych efektów w grze. Każdy ocenia Paweł.

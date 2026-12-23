@@ -183,6 +183,7 @@ AKTORZY = [
      "umiejetnosci": {"chmura_zarodnikow": "umiejetnosc"},
      "punkty": {"Bron": ("LaskaAttachment", (0, 0, 0)), "Pocisk": ("ChmuraAttachment", (0, 0, 0)),
                 "Piers": ("GlowaAttachment", (0, -1.4, 0))},
+     "chwile": {"umiejetnosc": round(14 / 30.0, 3)},      # Spore Cloud: kapelusz odskakuje i bucha chmura (KL_WYLOTU w module)
      "zastepcze_klipy": []},
     {"klucz": "lesny_troll", "rola": "przeciwnik", "nazwa": "Leśny Troll", "model": "lesny_troll", "przerobka": None,
      "zastepczy": None, "kolory": {},
