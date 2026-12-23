@@ -150,6 +150,16 @@ Dopisane przy Pustyni (`ScenkaKlepsydra`, `ScenkaSfinks`):
 78. **Lej albo klatka wokół kota:** cienkie pierścienie z przerwami, a w klatce luka od strony pyszczka. Gęste zasłaniają kota w chwili trafienia.
 79. **Zwierzę z kamienia (owca):** futro z kul w trzech odcieniach, śnieg na grzbiecie, ciemny łeb i nogi osobno, żeby galopowały. Sześciany wyglądają jak gruz, a jeden odcień jak kula.
 80. **Śnieg zamiast kurzu:** `K.kurz` jest brązowy. W śniegu daj własne bryły z dwóch obróconych klocków.
+81. **Duży przedmiot spadający na kota ma go okryć, a nie wisieć nad nim.** Nad uszami kota zaczyna się panel życia. Kamera umie tylko podjechać, nie cofnie się.
+82. **Kilka narzędzi naraz:** zatrzymaj je w pierścieniu wokół celu, trzonkami na zewnątrz. W środku robią stertę.
+83. **Długi zakrzywiony kształt (rogi, zwój, woń):** jedna gładka ścieżka z elipsoid (`K.sznur`), a barwa zależy od miejsca. Barwy na zmianę wyglądają jak koraliki.
+84. **Dwie ciemne plamki obok siebie robią twarz.** Wgniecenia na hełmie dawaj po jednej stronie i prawie równo z powierzchnią, bo wystające wyglądają jak guzy.
+85. **Róg barana:** gruby, ciasny zwój z elipsoid (`K.spirala`), czubek bliżej widza, złote obręcze. Cienki i luźny wygląda jak ramię robota.
+86. **Rozszerzana bryła (dzwon, klosz):** skośne ścianki od strony widza i opaska, która chowa ich górne rogi. Stos krążków robi schody.
+87. **Sople:** krótkie, grube, różnej długości. Długie i równe wyglądają jak nogi stołka.
+88. **Fale dźwięku przy bliskiej kamerze:** pierścienie przodem do widza, małe, znikają, zanim dojdą do brzegu kadru.
+89. **Dwa ruchy jednego przedmiotu:** drugi `K.ruch` zaczynaj w `K.po`. Uruchomiony od razu nadpisuje pierwszy i przedmiotu nie widać.
+90. **Barwy w Górach** przesuwają się tak jak na Pustyni. Sprawdzone w Play: złoto `#FFA03C`, stal `#8A98D4`, lód `#5AA2F0`, czerwień `#C2281C`, drewno `#C06A3A`, liliowy róg `#CBB6D4`. Biel śniegu bez zmian.
 
 ## Nowy potwór w kilka minut
 - Kraina z własnymi wybuchami (Pustynia, Góry, później Lodowiec): dopisz scenkę składaną z opisu, `Scenki.nazwa = zloz({ zbiera = …, krag = …, fala = …, obloki = … })`, i wpis w `Choreografie.SCENKI_AKTORA`. `zWybuchem = true` zostawia dotychczasowy wybuch.

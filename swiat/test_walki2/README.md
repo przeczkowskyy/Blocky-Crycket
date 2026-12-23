@@ -1010,6 +1010,17 @@ i czasy tur się nie zmieniły. Własne są nazwa, scenka i ozdoba statusu. Test
 | Strażnik Klepsydry | `miazdzacy_cios` | Sand Quake | `obeliski` (`ScenkaKlepsydra.luau`): podważone płyty, kamienne progi i cztery obeliski; napierśnik w kopczyku piasku |
 | Strażnik Klepsydry | `kula_ognia` | Sun Beam | `tarcza_slonca` (`ScenkaKlepsydra.luau`): słońce między rogami, słup światła z obręczami; lupa z płomykiem |
 | Strażnik Klepsydry | `kamienna_skora` | Sands of Time | `wielka_klepsydra` (`ScenkaKlepsydra.luau`): klepsydra się przekręca, sześć strug piasku, pierścień godzin tyka |
+| Baran Dzwonnik | `miazdzacy_cios` | Bell Charge | `szarza_rogow` (`ScenkaBaran.luau`): wielkie liliowe rogi ze złotymi obręczami, dwa zwoje śniegu po bokach; wgnieciony hełm z dzwonkiem |
+| Baran Dzwonnik | `ogluszajace_uderzenie` | Bell Slam | `wielki_dzwon` (`ScenkaBaran.luau`): złoty dzwon z kokardą spada na kota i podskakuje, trzy pierścienie, dzwonek zamiast czapki |
+| Świstak Skalnik | `rozszarpanie` | Pickaxe Flurry | `burza_kilofow` (`ScenkaSwistak.luau`): pięć kilofów bije dookoła kota, łupek i niebieskie kryształy, serce z kilofem |
+| Świstak Skalnik | `skupienie` | Piercing Whistle | `wielki_gwizdek` (`ScenkaSwistak.luau`): gwizdek przy pyszczku, fale dźwięku i nuty, czerwona opaska z klejnotem |
+| Orzeł Wichroskrzydły | `lodowy_pocisk` | Icicle Feathers | `orzel_lodowe_piora` (`ScenkaOrzel.luau`): klucz lodowych piór, wielkie pióro wbija się za kotem; zamarznięte skrzydła |
+| Orzeł Wichroskrzydły | `uscisk_korzeni` | Feather Cage | `orzel_klatka` (`ScenkaOrzel.luau`): klatka z piór ze złotą obręczą; karuzela na głowie |
+| Yeti Szronobrody | `lodowy_pocisk` | Frost Breath | `bryla_lodu` (`ScenkaYeti.luau`): kula szronu zamyka kota w bryle lodu, która pęka; zamarznięty szalik |
+| Yeti Szronobrody | `miazdzacy_cios` | Snow Boulder | `wielka_sniezka` (`ScenkaYeti.luau`): śnieg zwija się w śnieżkę z butem i choinką, yeti zgniata nią kota; tarcza ze śnieżką |
+| Kamienny Pasterz | `ogluszajace_uderzenie` | Bell Toll | `pasterz_hak_i_dzwon` (`ScenkaPasterz.luau`): laska wiruje jak bumerang, trzy złote obręcze; za duży kapelusz z dzwonkami |
+| Kamienny Pasterz | `miazdzacy_cios` | Stone Sheep | `pasterz_kamienna_owca` (`ScenkaPasterz.luau`): kamienna owca taranuje, trzy małe przeskakują; pogięta tarcza z owieczkami |
+| Kamienny Pasterz | `lodowy_pocisk` | Summit Wind | `pasterz_wiatr_ze_szczytu` (`ScenkaPasterz.luau`): trzy zwoje wiatru ze szczytu; śniegowa chmurka |
 
 Pustynia i Góry tworzą wpis dopiero w Play, dlatego ich `nazwa` i `wyglady` stoją w `SCENKI_AKTORA`. `wlasnyLot = true` znaczy,
 że scenka sama rysuje lot chmury.
@@ -1088,6 +1099,16 @@ Pustynia i Góry tworzą wpis dopiero w Play, dlatego ich `nazwa` i `wyglady` st
 - **Barwy:** światło tej areny przesuwa je w zieleń. Złoto `#F2932A` wychodziło cytrynowe, dlatego palety są bardziej czerwone i fioletowe niż arkusze (złoto `#FA8020`, lód `#5AA2F0`, granit `#927098`).
 - Klatka z piór ma przerwę od strony pyszczka kota, żeby pióra nie zasłaniały twarzy.
 - Szczyty: Orzeł 112–120 brył, Pasterz 93–126, krytyk do 130. Więcej (do 150) tylko wtedy, gdy na magu wiszą stany z poprzednich tur.
+
+**Umiejętności Gór: Baran, Świstak i Yeti (23.12.2026).** Sześć scenek w plikach `ScenkaBaran`, `ScenkaSwistak` i `ScenkaYeti`.
+- **Arena w filmach:** `film_umiejetnosci.py` gra potwory Gór na arenie `gory`. Gdy w logu stoi „arena stara”, film pokazuje las i barwy nie nadają się do oceny. Pierwsze ujęcie po starcie Play bywa puste, bo arena jeszcze się wczytuje. Ważne ujęcie dawaj jako drugie.
+- Panele życia zasłaniają wszystko nad uszami kota. Dzwon (Bell Slam) nie wisi więc nad głową, tylko okrywa kota do pasa i odskakuje po 0,2 s.
+- Dolną część dzwonu tworzą skośne ścianki tylko od strony widza, bo dzwon zawsze stoi przodem do kamery. Stos krążków wyglądał jak schody.
+- Rogi (Bell Charge) to dwa grube zwoje jak muszla ślimaka. Cienkie i luźne wyglądały jak ramiona robota.
+- Kilofy (Pickaxe Flurry) zatrzymują się w pierścieniu wokół kota. Gdy zbiegały się w środku, robiła się z nich sterta.
+- Śnieżka (Snow Boulder) trzyma się łap yeti dzięki dwóm fazom ruchu: toczenie po ziemi i osobno podniesienie.
+- Bryła lodu (Frost Breath) jest przezroczysta i ma tylko krawędzie, a przy ciosie kończącym pęka po 0,3 s.
+- Szczyty: Baran 82–119 brył, Świstak 84–112, Yeti 69–91.
 
 Pomiar i sprzątanie: `Efekty3D` liczy, ile instancji tworzy każdy rodzaj efektu (`fx:licznik()`, atrybut kontenera
 `OstatniKosztEfektow`, pole `efekty3D` w `Odtwarzacz.stan()`); `stan()` podaje też `kto`, `umiejetnosc`, `wyglad`

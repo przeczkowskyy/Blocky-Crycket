@@ -826,10 +826,15 @@ class Walka:
         self._pozy()
 
     def zdarzenie(self, umiejetnosc, kto):
-        """Pierwsze użycie umiejętności (albo zwykły cios „@cios”, „@krytyk”…) w dzienniku: (numer od 1, zdarzenie)."""
+        """Użycie umiejętności (albo zwykły cios „@cios”, „@krytyk”…) w dzienniku: (numer od 1, zdarzenie).
+        Pierwsze, a „umiejętność#2” = drugie."""
+        umiejetnosc, _, ktore = umiejetnosc.partition("#")
+        ktore = int(ktore or 1)
         for i, z in enumerate(self.walka["dziennik"], 1):
             if z["kto"] == kto and z["typ"] != "efekt_nalozony" and (z["umiejetnosc"] == umiejetnosc or (umiejetnosc.startswith("@") and not z["umiejetnosc"] and z["typ"] == umiejetnosc[1:])):
-                return i, z
+                ktore -= 1
+                if ktore == 0:
+                    return i, z
         return None, None
 
     def zagraj(self, od, do_, fps=30, chwile=None, co_kamera=3):

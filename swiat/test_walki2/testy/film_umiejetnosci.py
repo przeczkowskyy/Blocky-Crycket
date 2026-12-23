@@ -8,6 +8,7 @@
     ... --goraco --znak proba        # wersja z dysku bez wdrożenia do miejsca (kopia modułów tylko w tej sesji Play)
 
 Wpis: klasa:przeciwnik:poziom:ziarno:umiejętność[:kto]; zamiast umiejętności @atak, @blok, @unik, @krytyk, @wskrzeszenie.
+Umiejętność#2 = jej drugie użycie w walce (np. cios, który kończy walkę); bez numeru pierwsze.
 Potwory Bagna, Dżungli, Pustyni i Gór też działają: próba stawia w Play własny kontener ProbaWalka z kopią silnika. Chwilę umiejętności podaje silnik Pythona (ten sam dziennik co
 w Studio), scena stoi w czasie ręcznym do 0,6 s przed nią, a potem jedzie w PRAWDZIWYM tempie klatek (zwolnienia jak
 w grze), nagrywana narzędziem video_capture. Cząstki żyją w czasie rzeczywistym, więc tylko tak wyglądają jak u gracza.
@@ -41,7 +42,7 @@ KRAINY = {
     "bagno": ("swiat/bagno_pas_gra/przeciwnicy.py", None, "bagno"),
     "dzungla": ("swiat/dzungla_pas_gra/przeciwnicy.py", None, "dzungla"),
     "pustynia": ("swiat/pustynia_potwory/do_gry/walka.py", "PustyniaPotwory", "pustynia"),
-    "gory": ("swiat/gory_potwory/do_gry/walka.py", "GoryPotwory", None),
+    "gory": ("swiat/gory_potwory/do_gry/walka.py", "GoryPotwory", "gory"),
 }
 
 
@@ -306,6 +307,8 @@ def main():
         log("umiejętność ze ścieżki klasy: włączam --goraco (moduły z dysku; po wdrożeniu dają ten sam obraz)")
     for w in wpisy:
         p = w.split(":")
+        p[4], _, ktore = p[4].partition("#")
+        ktore = int(ktore or 1)
         kto = p[5] if len(p) > 5 else "gracz"
         walka = S.symuluj(bohater(p), {"potwor": p[1], "poziom": int(p[2])}, int(p[3]))
         if p[4].startswith("@pasywki-"):            # krótkie efekty pasywek na starcie walki, najwyżej trzy: @pasywki-kolos+furia
@@ -328,10 +331,11 @@ def main():
             uzyte[p[1]] = krainy.get(p[1], (None, "las"))
         elif p[1] in krainy:
             sys.exit("potwory innych krain: tylko z --goraco (moduły z dysku) — po wdrożeniu dają ten sam obraz")
-        if not zd:
-            sys.exit("w walce %s nie ma umiejętności %s (%s)" % (w, p[4], kto))
-        plan.append((p, zd[0]))
-        log("%s: t=%.2f s, trwa %.2f, krytyk %s" % (w, zd[0]["t"], zd[0]["trwa"], zd[0]["krytyk"]))
+        if len(zd) < ktore:
+            sys.exit("w walce %s nie ma umiejętności %s (%s), użycie %d" % (w, p[4], kto, ktore))
+        z = zd[ktore - 1]
+        plan.append((p, z))
+        log("%s: t=%.2f s, trwa %.2f, krytyk %s" % (w, z["t"], z["trwa"], z["krytyk"]))
     with SesjaPlay(a.studio, timeout=300) as s:
         time.sleep(4)
         s.przy_tablicy()

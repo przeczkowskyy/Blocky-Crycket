@@ -6,6 +6,21 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-23 09:18 · Claude Code u Pawła (sześć umiejętności Gór: Baran, Świstak i Yeti — D-326)
+- **Polecenie Pawła (22–23.12, czat):** nowe umiejętności budować na podstawie arkuszy, kraina po krainie.
+- **Góry są gotowe (11 z 11), a z nimi wszystkie 62 umiejętności z listy.** Ta sesja zrobiła sześć:
+  - **Bell Charge:** przed baranem pędzą wielkie rogi ze złotymi obręczami, po bokach zwijają się dwa zawijasy śniegu. Zdarta zbroja to wgnieciony hełm z dzwonkiem.
+  - **Bell Slam:** wielki złoty dzwon z kokardą spada na kota, bije i odskakuje. Potem zjeżdżają trzy obręcze, a na ziemi zostaje gong. Ogłuszenie to dzwonek zamiast czapki.
+  - **Pickaxe Flurry:** pięć kilofów bije dookoła kota, sypie się łupek z niebieskimi kryształami. Krwawienie to serce z wbitym kilofem.
+  - **Piercing Whistle:** świstak dmucha w wielki gwizdek, lecą fale dźwięku i krążą nuty. Skupienie to czerwona opaska z klejnotem.
+  - **Frost Breath:** kula szronu zamyka kota w bryle lodu, która pęka. Spowolnienie to zamarznięty szalik.
+  - **Snow Boulder:** yeti zwija śnieżkę z butem, marchewką i choinką i zgniata nią kota. Zdarta zbroja to pęknięta tarcza ze śnieżką.
+- **Bez zmian:** obrażenia, czasy tur, nazwy i ikony.
+- **Sprawdzone:** 97 testów i 27 ujęć z Play (trafienie, krytyk, unik, cios kończący), bez błędów w konsoli. W Studio, **nieopublikowane**. Niesprawdzone na prawdziwym telefonie.
+- **Narzędzia:** film i podgląd grają potwory Gór na ich arenie i umieją pokazać drugie użycie umiejętności w walce (`umiejętność#2`), na przykład cios kończący.
+- **Raport z filmami całych Gór:** `r-20261223-091752-7cc6`.
+- **Pliki:** `swiat/test_walki2/zrodla/ScenkaBaran.luau`, `ScenkaSwistak.luau`, `ScenkaYeti.luau`, `swiat/test_walki2/README.md`, testy (`film_umiejetnosci.py`, `walka_bez_studia.py`), skill `animacje-i-efekty`; [[Zadania]], [[Podział pracy — efekty umiejętności 2026-12-23]].
+
 ## 2026-12-23 09:09 · Claude Code u Pawła (pięć umiejętności Gór: Orzeł i Kamienny Pasterz — D-326)
 - **Polecenie Pawła (22–23.12, czat):** nowe umiejętności budować na podstawie arkuszy. Górami dzielą się dwie sesje: ta zrobiła orła i Pasterza, druga robi barana, świstaka i yeti.
 - **Gotowe 5 z 11:**
