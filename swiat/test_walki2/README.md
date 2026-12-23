@@ -1080,6 +1080,15 @@ Pustynia i Góry tworzą wpis dopiero w Play, dlatego ich `nazwa` i `wyglady` st
 - Skarabeusz i sfinks są szerocy, więc umiejętności na siebie kręci kamera od przodu (`odPrzodu`).
 - Szczyty: zwykłe trafienie 59–102 brył, `aura` 78–107, krytyk do 130.
 
+**Umiejętności Gór: Orzeł i Pasterz (23.12.2026).** Pięć scenek w plikach `ScenkaOrzel` i `ScenkaPasterz`.
+- **`dojazd` przy pocisku działa tylko wtedy, gdy wpis ma też liczbę w `zamach`** (i strzelec ma ponad 8 studów). Bez niej pole nic nie robi i nic o tym nie mówi. Pasterz ma `zamach = 0.4, dojazd = 0.62`, dzięki czemu kot jest dwa razy większy.
+- Pasterz ma 16 studów, więc `k.s` = 1,5. Rzeczy wokół kota mierzymy do kota (`przyKocie`), a tylko te przy Pasterzu do niego.
+- Kamienną owcę prowadzi po ziemi faza `wypuszczenie`. Pocisk `pasterz_owca` jest pusty i daje tylko czas lotu.
+- `K.kurz` ma brązowe kłęby. Na śniegu wyglądają jak ziemniaki, więc obaj mają własny śnieg z klocków.
+- **Barwy:** światło tej areny przesuwa je w zieleń. Złoto `#F2932A` wychodziło cytrynowe, dlatego palety są bardziej czerwone i fioletowe niż arkusze (złoto `#FA8020`, lód `#5AA2F0`, granit `#927098`).
+- Klatka z piór ma przerwę od strony pyszczka kota, żeby pióra nie zasłaniały twarzy.
+- Szczyty: Orzeł 112–120 brył, Pasterz 93–126, krytyk do 130. Więcej (do 150) tylko wtedy, gdy na magu wiszą stany z poprzednich tur.
+
 Pomiar i sprzątanie: `Efekty3D` liczy, ile instancji tworzy każdy rodzaj efektu (`fx:licznik()`, atrybut kontenera
 `OstatniKosztEfektow`, pole `efekty3D` w `Odtwarzacz.stan()`); `stan()` podaje też `kto`, `umiejetnosc`, `wyglad`
 bieżącego zdarzenia i `ozdoby` (strona:efekt → wygląd). Haczyk testowy `Sterowanie "wstrzymaj", tak` zatrzymuje czas

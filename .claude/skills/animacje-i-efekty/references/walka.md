@@ -145,6 +145,11 @@ Dopisane przy Pustyni (`ScenkaKlepsydra`, `ScenkaSfinks`):
 73. **Pamiątka na głowie bez stanu:** `K.pokaz` z `ruch`, który śledzi część `Head` celu (wzór: nakrycie faraona w `ScenkaSfinks`).
 74. **Szeroki potwór i przedmiot przed jego piersią:** kamera od przodu (`odPrzodu` 45–50).
 75. **Barwy na Pustyni:** arena podnosi zieleń o 30–40 (na 255), a niebieski o 20–50. Beż robi się biały, żółte złoto oliwkowe. Odejmij zieleń i niebieski: złoto `#FFA03C`, piaskowiec `#DC8A5C`, piasek `#FF9426`. W nowej krainie najpierw nagraj jedną umiejętność i zmierz barwy z filmu.
+76. **`dojazd` przy pocisku wymaga liczby w `zamach`.** Bez niej kamera nie podjeżdża i nic o tym nie mówi. Olbrzym (ponad 8 studów): `zamach = 0.4, dojazd = 0.6`.
+77. **Zwój wiatru:** jasna spirala na ciemniejszym krążku. Sama spirala ma dziury, a spirala w barwie krążka wygląda jak klejnot. Luźny haczyk z klocków rozpada się w oku.
+78. **Lej albo klatka wokół kota:** cienkie pierścienie z przerwami, a w klatce luka od strony pyszczka. Gęste zasłaniają kota w chwili trafienia.
+79. **Zwierzę z kamienia (owca):** futro z kul w trzech odcieniach, śnieg na grzbiecie, ciemny łeb i nogi osobno, żeby galopowały. Sześciany wyglądają jak gruz, a jeden odcień jak kula.
+80. **Śnieg zamiast kurzu:** `K.kurz` jest brązowy. W śniegu daj własne bryły z dwóch obróconych klocków.
 
 ## Nowy potwór w kilka minut
 - Kraina z własnymi wybuchami (Pustynia, Góry, później Lodowiec): dopisz scenkę składaną z opisu, `Scenki.nazwa = zloz({ zbiera = …, krag = …, fala = …, obloki = … })`, i wpis w `Choreografie.SCENKI_AKTORA`. `zWybuchem = true` zostawia dotychczasowy wybuch.

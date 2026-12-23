@@ -17,7 +17,7 @@ Polecenie Pawła (22.12.2026, D-326): efekt każdej umiejętności potworów i g
 | 2 | Bagno (7) | Zwiadowca (7) | gotowe 23.12 (zrobiła sesja 1) |
 | 3 | Dżungla (7) | Mag (7) | gotowe 23.12 (zrobiła sesja 1) |
 | 4 | Pustynia (11) | — | gotowe 23.12 (zrobiła sesja 1) |
-| 5 | Góry (11) | — | w toku od 08:30: orzeł i pasterz (sesja 5), baran, świstak i yeti (sesja 1) |
+| 5 | Góry (11) | — | 5 z 11: orzeł i pasterz gotowe 23.12 (sesja 5); baran, świstak i yeti w toku (sesja 1) |
 
 **Najlepiej dwie sesje naraz, najwyżej trzy.** Studio i kolejka do Play są jedne, a komputer liczy też podglądy. Sesja, która skończy, bierze następny wolny wiersz.
 
@@ -92,13 +92,13 @@ Wpis podaje się narzędziom podglądu i filmu, np. `wojownik:rechotek:15:1:uder
 | Bell Slam | `wojownik:baran_dzwonnik:78:2:ogluszajace_uderzenie:wrog` | `gory_bell_slam` | |
 | Pickaxe Flurry | `wojownik:swistak_skalnik:78:1:rozszarpanie:wrog` | `gory_pickaxe_flurry` | |
 | Piercing Whistle | `wojownik:swistak_skalnik:78:3:skupienie:wrog` | `gory_piercing_whistle` | |
-| Icicle Feathers | `wojownik:orzel_wichroskrzydly:78:1:lodowy_pocisk:wrog` | `gory_icicle_feathers` | |
-| Feather Cage | `wojownik:orzel_wichroskrzydly:78:3:uscisk_korzeni:wrog` | `gory_feather_cage` | |
+| Icicle Feathers | `wojownik:orzel_wichroskrzydly:78:1:lodowy_pocisk:wrog` | `gory_icicle_feathers` | ✅ 23.12 |
+| Feather Cage | `wojownik:orzel_wichroskrzydly:78:3:uscisk_korzeni:wrog` | `gory_feather_cage` | ✅ 23.12 |
 | Frost Breath | `wojownik:yeti_szronobrody:78:1:lodowy_pocisk:wrog` | `gory_frost_breath` | |
 | Snow Boulder | `wojownik:yeti_szronobrody:78:1:miazdzacy_cios:wrog` | `gory_snow_boulder` | |
-| Bell Toll | `wojownik:kamienny_pasterz:78:1:ogluszajace_uderzenie:wrog` | `gory_bell_toll` | |
-| Stone Sheep | `wojownik:kamienny_pasterz:78:4:miazdzacy_cios:wrog` | `gory_stone_sheep` | |
-| Summit Wind | `wojownik:kamienny_pasterz:78:4:lodowy_pocisk:wrog` | `gory_summit_wind` | |
+| Bell Toll | `wojownik:kamienny_pasterz:78:1:ogluszajace_uderzenie:wrog` | `gory_bell_toll` | ✅ 23.12 |
+| Stone Sheep | `wojownik:kamienny_pasterz:78:4:miazdzacy_cios:wrog` | `gory_stone_sheep` | ✅ 23.12 |
+| Summit Wind | `wojownik:kamienny_pasterz:78:4:lodowy_pocisk:wrog` | `gory_summit_wind` | ✅ 23.12 |
 
 ### Wojownik (sesja 1)
 | Na ekranie | Wpis | Arkusz | Stan |
@@ -161,7 +161,8 @@ Te same co w [[Podział pracy na cztery sesje 2026-12-22]]: kolejka do Play (`te
 
 ## Do przeniesienia do wspólnych
 Tu sesje dopisują brakujące klocki i znalezione błędy.
-- Na razie nic nie czeka.
+- **Śnieg zamiast kurzu (Góry, Lodowiec):** `K.kurz` ma na stałe brązowe kłęby. Własne wersje: `sniezek` w `ScenkaOrzel`, bryły śniegu w `ScenkaPasterz`. Propozycja: barwa jako argument `K.kurz`.
+- **Kamera:** `dojazd` przy pocisku bez liczby w `zamach` nic nie robi i nie ostrzega. Propozycja: test, który to wykryje.
 
 ## Powiązane
 - [[Rejestr decyzji]] (D-326), [[Zadania]], [[Podział pracy na cztery sesje 2026-12-22]]

@@ -6,6 +6,21 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-23 09:09 · Claude Code u Pawła (pięć umiejętności Gór: Orzeł i Kamienny Pasterz — D-326)
+- **Polecenie Pawła (22–23.12, czat):** nowe umiejętności budować na podstawie arkuszy. Górami dzielą się dwie sesje: ta zrobiła orła i Pasterza, druga robi barana, świstaka i yeti.
+- **Gotowe 5 z 11:**
+  - **Icicle Feathers:** klucz lodowych piór leci do kota, a wielkie pióro wbija się za nim. Spowolnienie to zamarznięte skrzydła na plecach.
+  - **Feather Cage:** pióra wbijają się dookoła kota i zamykają w klatkę ze złotą obręczą. Ogłuszenie to karuzela na głowie.
+  - **Bell Toll:** wielka laska wiruje jak bumerang i łapie kota hakiem, a dookoła stają trzy złote obręcze. Ogłuszenie to za duży kapelusz pasterza z dzwonkami.
+  - **Stone Sheep:** kamienna owca taranuje kota, a trzy małe przeskakują nad nim. Zdarta zbroja to pogięta tarcza, nad którą skaczą owieczki.
+  - **Summit Wind:** ze szczytu lecą trzy zwoje wiatru i kręcą się wokół kota. Spowolnienie to własna śniegowa chmurka.
+- **Kamera:** przy Pasterzu podjeżdża tuż przed trafieniem, więc kot jest około dwa razy większy niż wcześniej.
+- **Bez zmian:** obrażenia, czasy tur, nazwy i ikony.
+- **Sprawdzone:** 97 testów (bez trzech niedokończonych plików drugiej sesji) i 15 ujęć z Play (trafienie, krytyk i unik u trzech klas), bez błędów w konsoli. W Studio, **nieopublikowane**. Niesprawdzone na prawdziwym telefonie.
+- **Do wiedzy:** Feather Cage na magu z efektami z poprzednich tur ma do 150 klocków naraz, przy limicie 130.
+- **Raport z filmami** będzie jeden na całe Góry, gdy skończy druga sesja.
+- **Pliki:** `swiat/test_walki2/zrodla/ScenkaOrzel.luau`, `ScenkaPasterz.luau`, `swiat/test_walki2/README.md`, skill `animacje-i-efekty`; [[Zadania]], [[Podział pracy — efekty umiejętności 2026-12-23]].
+
 ## 2026-12-23 08:37 · Claude Code u Pawła (jedenaście umiejętności Pustyni według arkuszy — D-326)
 - **Polecenie Pawła (22–23.12, czat):** nowe umiejętności budować na podstawie arkuszy, kraina po krainie.
 - **Pustynia jest gotowa (11 z 11):**
