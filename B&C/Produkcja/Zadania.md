@@ -56,8 +56,9 @@ tags: [produkcja, zadania]
   - [ ] Paweł: ocena nowych umiejętności Zwiadowcy (film w raporcie `r-20261223-055323-3e9c`) · Paweł · #gra/bc
   - [x] Umiejętności Dżungli (7) według arkuszy: tęczowy kamuflaż, lepki język, senny kwiat, wielki kokos, skorupa świątyni, jad i kły węża — w Studio, próby w Play przeszły · agent Pawła, sesja 1 · #gra/bc · ✅ 2026-12-23
   - [ ] Paweł: ocena nowych umiejętności Dżungli (film w raporcie `r-20261223-064017-2609`) · Paweł · #gra/bc
-  - [ ] Mag (7) według arkuszy, [[Podział pracy — efekty umiejętności 2026-12-23]] · agent Pawła, sesja 1 · #gra/bc
-  - [ ] Pustynia (11) według arkuszy · agent Pawła, sesja 4 · #gra/bc
+  - [x] Umiejętności Maga (7) według arkuszy: kula ognia z językami, lodowy świder, kopuła z płytek, zaklęte lustro, łańcuch piorunów, czarna dziura, gwiazda z gwiazdozbioru łapki — w Studio, próby w Play przeszły · agent Pawła, sesja 1 · #gra/bc · ✅ 2026-12-23
+  - [ ] Paweł: ocena nowych umiejętności Maga (film w raporcie `r-20261223-073012-cc66`) · Paweł · #gra/bc
+  - [ ] Pustynia (11) według arkuszy, [[Podział pracy — efekty umiejętności 2026-12-23]] · agent Pawła, sesja 1 · #gra/bc
   - [ ] Góry (11) według arkuszy · agent Pawła, sesja 5 · #gra/bc
   - [ ] Test lotu pocisków (`test_dopieszczenia_play.py --tylko lot`): zamienić stałe numery zdarzeń na wyszukiwanie umiejętności, bo po zmianach balansu wskazują inne zdarzenia · agent Pawła · #niski #gra/bc
   - [ ] Paweł: ocena własnych umiejętności potworów (filmy w czacie i w raporcie `r-20261222-221754-defc`) · Paweł · #gra/bc

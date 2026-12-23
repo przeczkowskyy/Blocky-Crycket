@@ -1308,6 +1308,7 @@ function Sesja:zaplanuj(walka)
 		self.predkoscUpadku = math.max(1, dl / 1.9)
 		local koniecUpadku = tHit + dl / self.predkoscUpadku
 		self.tPokonany = tHit + 0.38
+		konczacy.konczy = true -- scenka skraca wtedy to, co zostałoby na środku zbliżenia
 		self.tRadosc = math.max(math.clamp(koniecUpadku + 0.3, self.tPokonany + 1.1, self.tPokonany + 1.8), ostatni.koniec + 0.05)
 		self.tempoFinaluOd = tHit - 0.25
 	else
@@ -1884,7 +1885,7 @@ function Sesja:kontekst(ev, czas: number, od: Vector3?)
 		ziemia = D:cfZiemi().Position,
 		-- wielkość od celu, ale cios wielkiego napastnika (Strażnik, Wąż) nie może być na kocie malutki: kamera stoi wtedy daleko
 		s = math.clamp(math.max(D.wpis.wysokosc, A.wpis.wysokosc * 0.72) / 5.5, 0.8, 1.5), krytyk = z.krytyk == true, unik = z.typ == "unik",
-		czas = czas, doskok = ev.tDoskoku or 0.3, wariant = ev.choreo and ev.choreo.wariant,
+		czas = czas, doskok = ev.tDoskoku or 0.3, wariant = ev.choreo and ev.choreo.wariant, konczy = ev.konczy == true,
 	}
 end
 

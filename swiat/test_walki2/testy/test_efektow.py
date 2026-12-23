@@ -154,7 +154,7 @@ class Swiat:
         m = g["math"]
         import math
         # atrapa zamiast liczby (np. v:Dot(w)) = środek przedziału
-        m.set("clamp", lambda x, lo, hi: min(max((lo + hi) / 2 if x is ATR else x, lo), hi))
+        m.set("clamp", lambda x, lo, hi: LM.zacisk((lo + hi) / 2 if x is ATR else x, lo, hi))
         m.set("sin", lambda x: math.sin(x))
         m.set("cos", lambda x: math.cos(x))
         m.set("deg", lambda x: math.degrees(x))
@@ -528,7 +528,7 @@ class TestEfektow(unittest.TestCase):
     def _scenki(self, czesc):
         """Każda faza każdej scenki, pocisk i ozdoba ScenkiWalki: kończy się przy ×1/×2/×4, nic nie zostawia poza pulą,
         nie przekracza budżetu brył na telefon; druga walka tą samą umiejętnością bierze bryły z puli. Trafienie i krytyk
-        w każdym tempie, unik (scenka rysuje wtedy pudło w fazie „start”) w jednym."""
+        w każdym tempie, unik (scenka rysuje wtedy pudło w fazie „start”) w jednym. Z tempem zmienia się rozmiar postaci."""
         s = self.s
         for nazwa in [x for x in sorted(s.scenki.get("SCENKI").d) if not JEDNA or x == JEDNA][czesc::4]:
             for krytyk, unik, tempa in ((False, False, TEMPA), (True, False, TEMPA), (False, True, TEMPA[1:2])):
@@ -537,7 +537,7 @@ class TestEfektow(unittest.TestCase):
                     for faza in s.scenki.get("SCENKI").d[nazwa].d:
                         with self.subTest(scenka=nazwa, faza=faza, tempo=tempo, krytyk=krytyk, unik=unik):
                             od = len(s.inst)
-                            self.assertTrue(s.wolaj("scenka", nazwa, faza, kontekst(s, krytyk, unik))[0])
+                            self.assertTrue(s.wolaj("scenka", nazwa, faza, kontekst(s, krytyk, unik, ROZMIARY[tempo]))[0])
                             kroki, szczyt = 0, 0
                             while s.indeksuj(s.fx, "aktywne").dlugosc() > 0:
                                 s.wolaj("krok", tempo / 60)
@@ -599,8 +599,14 @@ SZCZYTY = {}
 JEDNA = ""   # --scenka <nazwa>: tylko ta scenka (szybki test przy pracy nad jednym plikiem)
 
 
-def kontekst(s, krytyk, unik=False):
-    return s.tab(A=s.aktor(), D=s.aktor(6.0), kier=ATR, od=ATR, punkt=ATR, ziemia=ATR, s=1.1, krytyk=krytyk, unik=unik,
+# tempo → (k.s, wysokość atakującego, wysokość celu): średni, mały, olbrzym. Ogranicznik `math.clamp`, który przy trollu miał
+# odwrócone granice, przeszedł tu kiedyś bez śladu, bo testowaliśmy tylko średniego (Chain Lightning, 23.12.2026)
+ROZMIARY = dict(zip(TEMPA, ((1.1, 5.7, 6.0), (0.8, 3.2, 1.8), (1.5, 17.0, 17.0))))
+
+
+def kontekst(s, krytyk, unik=False, rozmiar=(1.1, 5.7, 6.0)):
+    skala, wysA, wysD = rozmiar
+    return s.tab(A=s.aktor(wysA), D=s.aktor(wysD), kier=ATR, od=ATR, punkt=ATR, ziemia=ATR, s=skala, krytyk=krytyk, unik=unik,
                  czas=0.6, doskok=0.25)
 
 

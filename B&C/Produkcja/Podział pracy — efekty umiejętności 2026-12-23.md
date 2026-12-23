@@ -15,8 +15,8 @@ Polecenie Pawła (22.12.2026, D-326): efekt każdej umiejętności potworów i g
 |---|---|---|---|
 | 1 | Las (2) | Wojownik (7) | gotowe 23.12 |
 | 2 | Bagno (7) | Zwiadowca (7) | gotowe 23.12 (zrobiła sesja 1) |
-| 3 | Dżungla (7) | Mag (7) | Dżungla gotowa 23.12, Mag w toku (robi go sesja 1, od 06:40) |
-| 4 | Pustynia (11) | — | wolna |
+| 3 | Dżungla (7) | Mag (7) | gotowe 23.12 (zrobiła sesja 1) |
+| 4 | Pustynia (11) | — | w toku (robi ją sesja 1, od 07:31) |
 | 5 | Góry (11) | — | wolna |
 
 **Najlepiej dwie sesje naraz, najwyżej trzy.** Studio i kolejka do Play są jedne, a komputer liczy też podglądy. Sesja, która skończy, bierze następny wolny wiersz.
@@ -125,13 +125,13 @@ Wpis podaje się narzędziom podglądu i filmu, np. `wojownik:rechotek:15:1:uder
 ### Mag (sesja 3)
 | Na ekranie | Wpis | Arkusz | Stan |
 |---|---|---|---|
-| Fireball | `mag:lesny_troll:10:1:kula_ognia` | `gracz_fireball` | |
-| Ice Bolt | `mag:lesny_troll:10:1:lodowy_pocisk` | `gracz_ice_bolt` | |
-| Barrier | `mag:lesny_troll:10:1:bariera` | `gracz_barrier` | |
-| Dark Curse | `mag:lesny_troll:10:1:klatwa` | `gracz_dark_curse` | |
-| Chain Lightning | `mag:lesny_troll:10:1:lancuch_blyskawic` | `gracz_chain_lightning` | |
-| Black Hole | `mag:lesny_troll:10:6:czarna_dziura` | `gracz_black_hole` | |
-| Falling Star | `mag:lesny_troll:10:6:spadajaca_gwiazda` | `gracz_falling_star` | |
+| Fireball | `mag:lesny_troll:10:1:kula_ognia` | `gracz_fireball` | ✅ 23.12 |
+| Ice Bolt | `mag:lesny_troll:10:1:lodowy_pocisk` | `gracz_ice_bolt` | ✅ 23.12 |
+| Barrier | `mag:lesny_troll:10:1:bariera` | `gracz_barrier` | ✅ 23.12 |
+| Dark Curse | `mag:lesny_troll:10:1:klatwa` | `gracz_dark_curse` | ✅ 23.12 |
+| Chain Lightning | `mag:lesny_troll:10:1:lancuch_blyskawic` | `gracz_chain_lightning` | ✅ 23.12 |
+| Black Hole | `mag:lesny_troll:10:6:czarna_dziura` | `gracz_black_hole` | ✅ 23.12 |
+| Falling Star | `mag:lesny_troll:10:6:spadajaca_gwiazda` | `gracz_falling_star` | ✅ 23.12 |
 
 ## Pliki
 | Sesja | Tworzy i zmienia | Nie rusza |

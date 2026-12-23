@@ -32,6 +32,13 @@ class BladLuau(Exception):
         self.slad = []                                 # funkcje, przez ktore blad przeszedl (od najglebszej)
 
 
+def zacisk(x, lo, hi):
+    """math.clamp jak w Luau: odwrocone granice to blad, a nie cicha liczba (dla atrap `math` w testach)."""
+    if hi < lo:
+        raise BladLuau("invalid argument #3 to 'clamp' (max must be greater than or equal to min)")
+    return min(max(x, lo), hi)
+
+
 # ------------------------------------------------------------------------------------------------ wartosci
 class Tabela:
     __slots__ = ("d",)

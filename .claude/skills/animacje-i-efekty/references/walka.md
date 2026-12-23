@@ -75,7 +75,7 @@ Dopisane przy Spore Cloud (Muchomornik, `ScenkaMuchomor.luau`):
 15. **Efekt nad głową** zmieści się pod paskami życia do ok. 6,2 studa nad ziemią. Miejsce robi `zamach` we wpisie `Choreografie`, najwyżej ok. 4,4: przy większym kamera się cofa i kot maleje.
 16. **Wysokość celu licz od części `Head`** (jej środek jest na 2,5 studa, uszy na 4,0). `wpis.wysokosc` Maga obejmuje kostur.
 17. **Status widoczny w zbliżeniu:** kadr sięga do ok. 3,2 studa, a wolne miejsce jest między panelem życia a znakiem VS. Ozdoba ma wyrastać z tyłu głowy, nie z czubka uszu.
-18. **Barwy o ton cieplejsze niż na arkuszu.** Światło areny zjada czerwień: fiolet robi się granatowy, a limonkowy neon żółty. Fiolet przesuń ku różowi, neon limonki przyciemnij.
+18. **Barwy o ton cieplejsze niż na arkuszu.** Światło areny zjada czerwień: fiolet robi się granatowy, a limonkowy neon żółty. Fiolet przesuń ku różowi, neon limonki przyciemnij. Zmierzone na ramie lustra Maga: `#63308F` wychodzi na ekranie granatowe (`#2F128D`), śliwkę z arkusza daje dopiero `#94608E`.
 19. **Fala i dym z elipsoid zachodzących na siebie** (co najmniej na połowę szerokości). Kule obok siebie wyglądają jak gąsienica albo baloniki. Tylne obłoki niech doganiają przednie.
 20. **Plama na ziemi co najmniej 0,1 studa nad gruntem**, bo krąg areny wystaje i ją zasłania.
 21. **Kropki dawaj na stronę ku widzowi** jako płaskie soczewki na powierzchni. Dwie kropki obok siebie wyglądają jak oczy.
@@ -122,6 +122,16 @@ Dopisane przy Dżungli (`ScenkaZwijogon`, `ScenkaGebokwiat`, `ScenkaKokosowy`, `
 54. **Potwór zmienia kolor:** kilka błysków `K.blysk` po kolei w różnych barwach.
 55. **Spirala tylko z `K.spirala`,** bo klocki muszą stać w równych odstępach.
 56. **Kurz (`K.kurz`) tylko przy nogach w szerokim kadrze.** Przy kamerze blisko (umiejętność na siebie) kłęby wyglądają jak kule albo jajka, więc zamiast nich daj odłamki z arkusza. Kłęby ruszają z obręczy; jej promień to ostatni argument.
+
+Dopisane przy Magu (`ScenkaMag`):
+57. **Wielki przedmiot i wróg naraz:** ciemne tło postaw za wrogiem i zrób je większe od niego, świecący pierścień puść wokół niego, a taflę przed nim daj półprzezroczystą. Za wysokim potworem mały przedmiot znika.
+58. **Cios kończący (`k.konczy`):** po 0,38 s kamera podjeżdża do pokonanego. Wszystko, co duże na środku, ma się skończyć wcześniej.
+59. **Gwiazdka to pięć elipsoid na liniach między czubkami.** Pięć elipsoid od środka daje kwiatek.
+60. **Skorupa ślimaka:** każdy następny krążek dotyka poprzedniego w innym miejscu, u dołu wystaje wylot. Krążki współśrodkowe wyglądają jak tarcza strzelnicza.
+61. **Twarz z przypadku:** dwie ciemne plamy albo trzy osobne kreski na kuli wyglądają jak buzia. Pęknięcie rób jedną łamaną.
+62. **Jasna plama na kuli** to elipsa szersza w głąb (Z), inaczej z boku jej nie widać.
+63. **Piorun:** trzy grube odcinki, każdy zaczyna się z boku poprzedniego, na końcu trójkąt; trzy warstwy (ciemny brzeg, barwa, biały środek).
+64. **Rzecz trzymaną przy broni pokazuj do `k.czas + 0.05`.** Pocisk rośnie od zera i bez tego przez chwilę nie ma nic.
 
 ## Nowy potwór w kilka minut
 - Kraina z własnymi wybuchami (Pustynia, Góry, później Lodowiec): dopisz scenkę składaną z opisu, `Scenki.nazwa = zloz({ zbiera = …, krag = …, fala = …, obloki = … })`, i wpis w `Choreografie.SCENKI_AKTORA`. `zWybuchem = true` zostawia dotychczasowy wybuch.

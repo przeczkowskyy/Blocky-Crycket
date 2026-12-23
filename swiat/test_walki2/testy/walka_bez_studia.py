@@ -468,7 +468,7 @@ class Swiat(sl.Swiat):
         g["type"] = rodzaj
         g["typeof"] = lambda x=None: "Vector3" if isinstance(x, V3) else "CFrame" if isinstance(x, CF) else "Color3" if isinstance(x, Kolor) else "Instance" if isinstance(x, Inst) else rodzaj(x)
         m = g["math"]
-        for n, f in (("clamp", lambda x, a, b: min(max(x, a), b)), ("sin", math.sin), ("cos", math.cos), ("tan", math.tan), ("asin", math.asin), ("acos", lambda x: math.acos(max(-1.0, min(1.0, x)))),
+        for n, f in (("clamp", LM.zacisk), ("sin", math.sin), ("cos", math.cos), ("tan", math.tan), ("asin", math.asin), ("acos", lambda x: math.acos(max(-1.0, min(1.0, x)))),
                      ("atan", math.atan), ("atan2", math.atan2), ("exp", math.exp), ("rad", math.radians), ("deg", math.degrees), ("pi", math.pi), ("noise", szum), ("pow", math.pow),
                      ("log", lambda x, p=None: math.log(x) if p is None else math.log(x, p)), ("sign", lambda x: float((x > 0) - (x < 0))), ("random", lambda *_a: rng.random()),
                      ("round", lambda x: float(math.floor(x + 0.5))), ("fmod", math.fmod)):

@@ -10,7 +10,8 @@
 
 	k (kontekst fazy): A, D = aktorzy (atakujący, cel); kier = poziomy kierunek A → D; punkt = miejsce trafienia na
 	powierzchni celu; ziemia = punkt ziemi pod celem; s = skala celu (1 = kot); krytyk; unik; czas = sekundy sceny od tej
-	fazy do trafienia („start”) albo lotu („wypuszczenie”); doskok = ile sekund przed trafieniem rusza doskok.
+	fazy do trafienia („start”) albo lotu („wypuszczenie”); doskok = ile sekund przed trafieniem rusza doskok;
+	konczy = cios kończący walkę (0,38 s po trafieniu kamera podjeżdża do pokonanego).
 	Użycie: require(ScenkiWalki).zarejestruj(Efekty3D)
 ]]
 if not game:GetService("RunService"):IsStudio() then
@@ -43,7 +44,7 @@ local TRUCIZNA = paleta({ "#E6FF7A", "#8CEB22", "#3DB53A", "#9A3BD6" })
 local GAZ = paleta({ "#A8E022", "#62C418", "#9A3BD6", "#6A2496" })
 local STAL = paleta({ "#FFE9A8", "#F59A12", "#E5361F", "#A81C38" })
 local BURSZTYN = hex("#F08A12") -- złoto na Neon: jaśniejsze wybiela się w świetle gry
-local KURZ = paleta({ "#E2CB9C", "#CDB07C", "#B8965F" })
+local KURZ = paleta({ "#CDB283", "#B89A66", "#9C7F50" })
 local SKALA = paleta({ "#A98C66", "#8A6E4E", "#C4A97F" })
 
 ------------------------------------------------------------------ krzywe

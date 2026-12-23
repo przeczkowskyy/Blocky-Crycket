@@ -906,6 +906,7 @@ Umiejętność klasy zależna od broni (dziś tylko `zatruta_strzala`) potrzebuj
 | Stan, który ładnie się kończy (bańka pęka) | metoda `o:koniec()`: odtwarzacz woła ją, gdy stan mija sam, tuż przed usunięciem ozdoby |
 | Woda, błoto, dym, ogon, język | `K.sznur(p, gl, gl2, z, barwy, dl, neon)`: łańcuch zachodzących na siebie elips wzdłuż punktów `{ x, y, grubość }` |
 | Spirala (ślad, ryt, zwinięty język) | `K.spirala(n, R0, R1, zwoje, od)` → punkty `{ x, y, kąt, u }` w równych odstępach i krok. Bez równych odstępów klocki rozjeżdżają się na zewnątrz |
+| Scenka ma wiedzieć, że to cios kończący | `k.konczy`: kamera podjeżdża do pokonanego 0,38 s po trafieniu, więc duże rzeczy na środku mają zniknąć wcześniej |
 | Pocisk z przedmiotów | `Efekty.POCISKI.<nazwa> = K.pocisk(function(b) … return function(cf, wiek, u) … end end)`, przód w +X. Nazwa od `strzala…` ma dźwięk łuku, od `kamyk…` dźwięk procy |
 | Jak duży zrobić efekt wokół wroga | `K.cialo(D)`: promień samego ciała, bez maczugi i ogona, najwyżej 3,5 |
 | Własny ruch | `K.ruch(fx, czas, function(b) local rys = K.bryly(b, PRZEDMIOT) … end)` |
@@ -1050,6 +1051,16 @@ Pustynia i Góry tworzą wpis dopiero w Play, dlatego ich `nazwa` i `wyglady` st
 - Pas tarcz pancernika krąży po elipsie, bo potwór jest długi (`w.szerokosc`, `w.glebokosc`).
 - Pole `luk` we wpisie zmienia czas lotu, więc musi zostać jak we wpisie ogólnym. Pocisk, który ma się wznosić, unosi się sam w `K.pocisk`.
 - Szczyty z podglądu: zwykłe trafienie 97–126 brył, krytyk 121–129; więcej tylko ze stanami z poprzednich tur.
+
+**Umiejętności Maga (23.12.2026, `ScenkaMag.luau`).** Siedem scenek i dziewięć ozdób stanu, każda umiejętność w osobnej funkcji.
+- Zaklęte lustro (Dark Curse) stoi **przed** wrogiem i ma półprzezroczystą taflę. Postawione za wrogiem ginęło za trollem.
+- Czarna dziura: ciemna kula stoi **za** wrogiem i jest od niego większa, świecący pierścień biegnie **wokół** niego. Wroga widać przez cały efekt.
+- Kopuła bariery jest otwarta od strony widza (kąt 0 w `naKopule`), więc kot zostaje widoczny.
+- Żywy piorun między dwoma punktami to funkcja `zywy` w `lancuch`: co 0,07 s układa się inaczej.
+- Ślimacza skorupa stoi przy końcu ciała (`w.glebokosc`), nie przy jego środku, bo ropucha i wilk są długie.
+- W teście bez Studia nie ma `math.random` ani `Vector3:Lerp`: bierz `K.r(a, b)` i `a + (b - a) * x`.
+- Test scenek bierze teraz trzy rozmiary postaci (mały, średni, olbrzym), a `math.clamp` z odwróconymi granicami jest w nim błędem jak w Roblox. Wcześniej taka pomyłka przeszła testy i przy trollu nie było pół Chain Lightning. Granice zależne od `k.s` licz dla 0,8 i 1,5.
+- Szczyty (troll): zwykłe trafienie 101–130 brył, krytyk do 130; więcej tylko ze stanami z poprzednich tur.
 
 Pomiar i sprzątanie: `Efekty3D` liczy, ile instancji tworzy każdy rodzaj efektu (`fx:licznik()`, atrybut kontenera
 `OstatniKosztEfektow`, pole `efekty3D` w `Odtwarzacz.stan()`); `stan()` podaje też `kto`, `umiejetnosc`, `wyglad`

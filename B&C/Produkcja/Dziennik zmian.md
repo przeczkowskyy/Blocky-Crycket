@@ -6,6 +6,24 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-23 07:31 · Claude Code u Pawła (siedem umiejętności Maga według arkuszy — D-326)
+- **Polecenie Pawła (22–23.12, czat):** nowe umiejętności budować na podstawie arkuszy, najpierw krainy, potem gracz.
+- **Mag jest gotowy (7 z 7), a z nim cały gracz (21 z 21):**
+  - **Fireball:** wielka kula z falującymi językami ognia pęka w wieniec kłębów. Podpalenie to pianka na patyku.
+  - **Ice Bolt:** lodowy świder wierci się we wroga, z ziemi wyrastają kryształy. Spowolnienie to lodowe buty.
+  - **Barrier:** sześciokątne płytki wstają spiralą i zatrzaskują się w kopułę. Potem krąży obręcz, która odbija ciosy.
+  - **Dark Curse:** przed wrogiem wyrasta zaklęte lustro i pęka zielonym ogniem. Trucizna to zatruty odłamek, podpalenie to zielone ogniki.
+  - **Chain Lightning:** wielki piorun z góry, potem prąd skacze między trzema kulami. Ogłuszenie to naelektryzowana czupryna.
+  - **Black Hole:** za wrogiem rośnie czarna kula, wokół niego pierścień jak u planety. Dziura wciąga graty, zwija się i pęka. Podpalenie to płonąca planeta.
+  - **Falling Star:** gwiazdozbiór w kształcie kociej łapki zamienia się w gwiazdę z tęczowym ogonem. Spowolnienie to skorupa ślimaka.
+- **Przy uniku** każdy pocisk ma własne pudło za wrogiem.
+- **Przy ciosie kończącym walkę** kamera szybko przechodzi na pokonanego wroga, więc duże efekty dostały znacznik `k.konczy` i zwijają się wcześniej. Używają go czarna dziura i spadająca gwiazda.
+- **Kurz spod nóg** (wspólny dla wszystkich umiejętności) ma ciemniejsze kolory, bo w Play wychodził prawie biały.
+- **Testy są ostrzejsze:** film pokazał, że przy trollu nie było pół Chain Lightning, a testy tego nie widziały. Sprawdzają teraz małą, średnią i ogromną postać i łapią odwrócone granice liczb tak jak Roblox. Pozostałe umiejętności przeszły.
+- **Bez zmian:** obrażenia, czasy tur, nazwy i ikony.
+- **Sprawdzone:** 97 testów i 23 ujęcia z Play (trafienie, krytyk, unik, cios kończący), po poprawkach bez błędów w konsoli. W Studio, **nieopublikowane**. Niesprawdzone na prawdziwym telefonie.
+- **Pliki:** `swiat/test_walki2/zrodla/ScenkaMag.luau`, `ScenkiWalki.luau`, `OdtwarzaczWalki2.luau`, `swiat/test_walki2/README.md`, testy (`test_efektow.py`, `walka_bez_studia.py`, `tools/walka/luau_mini.py`), skill `animacje-i-efekty`; [[Zadania]], [[Podział pracy — efekty umiejętności 2026-12-23]].
+
 ## 2026-12-23 06:40 · Claude Code u Pawła (siedem umiejętności Dżungli według arkuszy — D-326)
 - **Polecenie Pawła (22–23.12, czat):** nowe umiejętności budować na podstawie arkuszy, kraina po krainie.
 - **Dżungla jest gotowa (7 z 7):**
