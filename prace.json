@@ -2,6 +2,21 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-23T10:33:48+01:00",
- "prace": []
+ "aktualizacja": "2026-12-23T11:06:44+01:00",
+ "prace": [
+  {
+   "id": "publikacja-od-zera",
+   "tytul": "Publikacja: start od zera po samouczku",
+   "stan": "w_toku",
+   "start": "2026-12-23T11:06:44+01:00",
+   "koniec_szacowany": "2026-12-23T11:46:44+01:00",
+   "aktualizacja": "2026-12-23T11:06:44+01:00",
+   "obszary": [
+    "studio:Publikacja",
+    "studio:Play"
+   ],
+   "kto": "Claude (Karol)",
+   "komputer": "3f925810"
+  }
+ ]
 }
