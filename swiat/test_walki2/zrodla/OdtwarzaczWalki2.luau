@@ -3047,7 +3047,20 @@ function Sesja:ujecieSurowe(uj, tau: number): (Vector3, Vector3, number)
 			end
 		end
 		local lo, hi, gora = self:obrysPary(A, D, true)
+		-- `zamach` we wpisie: scenka rysuje coś wysoko nad głowami (kwiat nad kotem), więc kadr sięga o tyle wyżej
+		local zamach = ev.choreo.zamach
+		if type(zamach) == "number" then
+			gora = math.max(gora, hA + zamach)
+		end
 		local d1 = odlDlaPary(lo, hi, gora, 48) + 0.4 * math.max(wA, wD)
+		if type(zamach) == "number" and hA > DUZY then
+			-- olbrzym: zza ramienia nie widać jego paszczy, więc od początku widok z boku, a głowa pod tabliczkami życia;
+			-- `dojazd` jak w ujęciu z boku: tuż przed trafieniem kamera podjeżdża do celu
+			d1 = math.max(d1, odlDlaGory(gora, gora * 0.45, 48))
+			local srodek = (lo + hi) / 2
+			local poz, cel, kat = dojazdDoCelu(uj, tau, xD, hD, dir, Vector3.new(srodek - dir * g.S * 0.3, gora * 0.42 + 1, d1), Vector3.new(srodek + dir * g.S * 0.06, gora * 0.45, 0), 48)
+			return poz * Vector3.new(1, 1, s), cel, kat
+		end
 		local c1 = (lo + hi) / 2
 		local pos1 = Vector3.new(c1 - dir * g.S * 0.3, gora * 0.42 + 1.0, s * d1)
 		local cel1 = Vector3.new(c1 + dir * g.S * 0.06, gora * 0.45, 0)

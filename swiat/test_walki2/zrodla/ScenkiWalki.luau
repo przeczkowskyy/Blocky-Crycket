@@ -413,13 +413,15 @@ local function smugiPedu(fx, A, kier: Vector3, czas: number, kolory: { Color3 })
 	})
 end
 
--- kurz spod stóp: niskie kłęby na boki i w tył
-local function kurz(fx, ziemia: Vector3, kier: Vector3, ile: number, s: number, predkosc: number)
+-- kurz spod stóp: niskie kłęby na boki i w tył; ruszają z obręczy o promieniu `od` (nie ze środka: tam przez chwilę
+-- sklejały się w dwie jasne kule pod brzuchem potwora)
+local function kurz(fx, ziemia: Vector3, kier: Vector3, ile: number, s: number, predkosc: number, od: number?)
 	local lista = {}
 	for i = 1, ile do
 		local kat = (i / ile) * 2 * math.pi + r(-0.3, 0.3)
-		local v = Vector3.new(math.cos(kat), 0.18, math.sin(kat)) * predkosc * r(0.6, 1.1) + kier * predkosc * 0.5
-		lista[i] = { poz = ziemia + Vector3.new(0, 0.3 * s, 0), v = v, r = r(0.38, 0.72) * s, zycie = r(0.38, 0.62), paleta = KURZ }
+		local bok = Vector3.new(math.cos(kat), 0, math.sin(kat))
+		local v = (bok + Vector3.new(0, 0.18, 0)) * predkosc * r(0.6, 1.1) + kier * predkosc * 0.5
+		lista[i] = { poz = ziemia + bok * (od or 1.1 * s) + Vector3.new(0, 0.3 * s, 0), v = v, r = r(0.38, 0.72) * s, zycie = r(0.38, 0.62), paleta = KURZ }
 	end
 	return kleby(fx, lista, 4.5, 1.5)
 end
@@ -3800,6 +3802,34 @@ local function dodajKlocki(N)
 			l[i] = { "elipsa", d * (dl or 2.3), q[3], gl + (gl2 - gl) * (i - 1) / (n - 1), q[1], q[2], z, barwy[(i - 1) % #barwy + 1], 0, 0, math.deg(math.atan2(dy, dx)), neon = neon }
 		end
 		return l
+	end
+
+	-- punkty na spirali w równych odstępach (klocki nie rozjeżdżają się na zewnątrz): lista { x, y, kąt, u = 0…1 } i krok
+	function N.spirala(n: number, R0: number, R1: number, zwoje: number, od: number)
+		local dl, probki, DROBNO = 0, { { 0, 0 } }, 240
+		local function pkt(u: number): (number, number)
+			local a, R = rad(od + 360 * zwoje * u), R0 + (R1 - R0) * u
+			return math.cos(a) * R, math.sin(a) * R
+		end
+		for i = 1, DROBNO do
+			local x0, y0 = pkt((i - 1) / DROBNO)
+			local x1, y1 = pkt(i / DROBNO)
+			dl += math.sqrt((x1 - x0) ^ 2 + (y1 - y0) ^ 2)
+			probki[i + 1] = { dl, i / DROBNO }
+		end
+		local l, j = {}, 1
+		for i = 1, n do
+			local cel = dl * (i - 0.5) / n
+			while j < DROBNO and probki[j + 1][1] < cel do
+				j += 1
+			end
+			local u = probki[j][2]
+			local x, y = pkt(u)
+			local xa, ya = pkt(math.max(0, u - 0.01))
+			local xb, yb = pkt(math.min(1, u + 0.01))
+			l[i] = { x, y, math.deg(math.atan2(yb - ya, xb - xa)), u }
+		end
+		return l, dl / n
 	end
 
 	------------------------------------------------------------------ rysowanie

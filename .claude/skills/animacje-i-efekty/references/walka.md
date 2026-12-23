@@ -112,6 +112,17 @@ Dopisane przy Zwiadowcy (`ScenkaZwiadowca`):
 46. **Płaskie rzeczy (pióra, wstążki) obracaj płasko do kamery,** a krąg na niebie pochyl o ok. 20° ku widzowi. Z boku widać tylko kreskę.
 47. **Kilka biegnących postaci wypuszczaj po kolei.** Trzy koty naraz zlewają się w jedną plamę.
 
+Dopisane przy Dżungli (`ScenkaZwijogon`, `ScenkaGebokwiat`, `ScenkaKokosowy`, `ScenkaPancernik`, `ScenkaWaz`):
+48. **Liść to `K.romb` i jedna ciemniejsza elipsa pod spodem.** Dwa kliny dają trójkąt, nie liść. Płatek to klocek z `K.zab` na końcu.
+49. **Kieł to klocek i jeden klin** ze skosem na zewnątrz, wtedy czubek zagina się do środka. Z elips wychodzi rogalik.
+50. **Owijanie kota: szpary między zwojami.** Gęsta sprężyna wygląda jak prezent i zakrywa kota.
+51. **Dodatek z przodu (zamek, błysk) najwyżej na ćwierć szerokości głównego przedmiotu.** Większy zasłania to, co miało być gwiazdą.
+52. **Kropla to kula i dwie coraz węższe elipsy albo grupka kul.** Kula na słupku wygląda dwuznacznie, a gra jest dla dzieci. Obejrzyj sylwetkę każdego przedmiotu osobno.
+53. **Olbrzym: `dojazd` ok. 0,55–0,6.** Bez niego kot ma na ekranie kilkanaście pikseli i efektu nie widać.
+54. **Potwór zmienia kolor:** kilka błysków `K.blysk` po kolei w różnych barwach.
+55. **Spirala tylko z `K.spirala`,** bo klocki muszą stać w równych odstępach.
+56. **Kurz (`K.kurz`) tylko przy nogach w szerokim kadrze.** Przy kamerze blisko (umiejętność na siebie) kłęby wyglądają jak kule albo jajka, więc zamiast nich daj odłamki z arkusza. Kłęby ruszają z obręczy; jej promień to ostatni argument.
+
 ## Nowy potwór w kilka minut
 - Kraina z własnymi wybuchami (Pustynia, Góry, później Lodowiec): dopisz scenkę składaną z opisu, `Scenki.nazwa = zloz({ zbiera = …, krag = …, fala = …, obloki = … })`, i wpis w `Choreografie.SCENKI_AKTORA`. `zWybuchem = true` zostawia dotychczasowy wybuch.
 - Klienci krain kopiują ogólny wpis umiejętności. Potwór z własnym pociskiem, wybuchem albo aurą **nie dziedziczy** scenki ogólnej, dopóki nie ma wpisu w `SCENKI_AKTORA`.

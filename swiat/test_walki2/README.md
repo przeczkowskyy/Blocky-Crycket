@@ -875,7 +875,8 @@ klocków: `ScenkaMuchomor.luau`, `ScenkaWilk.luau`):
 **Wpis jest pełny i ma pierwszeństwo** przed tabelami w `Choreografie.luau`, także przed tym, co klienci Pustyni i Gór dopisują
 w Play. Nic się nie dziedziczy, więc przepisz też `nazwa` i `wyglady`. Pola czasu (`Ch.POLA_CZASU`) zostają takie jak we wpisie
 ogólnym; różnić się mogą tylko `kamera`, `stronaKamery` i `zamach`. `dojazd = 0.85` każe kamerze podjechać do kota tuż przed
-trafieniem (dla bossów: bez tego kot i efekt są malutkie). `odPrzodu = 50` (tylko styl `na_siebie`, stopnie) stawia kamerę
+trafieniem (dla bossów: bez tego kot i efekt są malutkie). W stylu `pocisk` `zamach` podnosi kadr o tyle studów nad głowę
+strzelca; gdy strzelec ma ponad 8 studów, kamera od razu staje z boku (widać paszczę) i słucha też `dojazd`. `odPrzodu = 50` (tylko styl `na_siebie`, stopnie) stawia kamerę
 bliżej i od strony twarzy, bo z boku pierś kota zasłania broń; kąt sam maleje, gdy w kadr wchodziłby przeciwnik.
 Umiejętność klasy zależna od broni (dziś tylko `zatruta_strzala`) potrzebuje pola `bron = { proca = { … } }`.
 
@@ -904,6 +905,7 @@ Umiejętność klasy zależna od broni (dziś tylko `zatruta_strzala`) potrzebuj
 | Stan przy plecach zamiast na głowie | `plecy = 1.4`–`1.9` w `K.stan`: zawsze po stronie pleców; nad głową bywa pod paskiem życia, z przodu zasłania pyszczek |
 | Stan, który ładnie się kończy (bańka pęka) | metoda `o:koniec()`: odtwarzacz woła ją, gdy stan mija sam, tuż przed usunięciem ozdoby |
 | Woda, błoto, dym, ogon, język | `K.sznur(p, gl, gl2, z, barwy, dl, neon)`: łańcuch zachodzących na siebie elips wzdłuż punktów `{ x, y, grubość }` |
+| Spirala (ślad, ryt, zwinięty język) | `K.spirala(n, R0, R1, zwoje, od)` → punkty `{ x, y, kąt, u }` w równych odstępach i krok. Bez równych odstępów klocki rozjeżdżają się na zewnątrz |
 | Pocisk z przedmiotów | `Efekty.POCISKI.<nazwa> = K.pocisk(function(b) … return function(cf, wiek, u) … end end)`, przód w +X. Nazwa od `strzala…` ma dźwięk łuku, od `kamyk…` dźwięk procy |
 | Jak duży zrobić efekt wokół wroga | `K.cialo(D)`: promień samego ciała, bez maczugi i ogona, najwyżej 3,5 |
 | Własny ruch | `K.ruch(fx, czas, function(b) local rys = K.bryly(b, PRZEDMIOT) … end)` |
@@ -989,9 +991,13 @@ i czasy tur się nie zmieniły. Własne są nazwa, scenka i ozdoba statusu. Test
 | Ropucha z Chatką | `chmura_zarodnikow` | Chimney Smoke | `waz_sadzy` (`ScenkaRopucha.luau`): komin z pokrywą, kula sadzy z żarem, wąż dymu wokół kota, kociołek przy plecach |
 | Ropucha z Chatką | `uderzenie_z_gory` | House Drop | `chatka_z_nieba` (`ScenkaRopucha.luau`): chatka spada, ściany rozkładają się jak pudełko, dach zostaje kotu na głowie |
 | Strażnik Topieli | `ogluszajace_uderzenie` | Mud Wave | `fala_blota` (`ScenkaTopiel.luau`): fala rośnie kotu za plecami i wali się na niego, łuk i słupy błota, kleks na głowie |
-| Zwijogon | `rozszarpanie` | Tongue Lash | `jezyk`: język łapie cel i przyciąga kameleona |
-| Pancernik Ruin | `kamienna_skora` | Ancient Shell | `ruiny`: pasy pancerza zasuwają się nad grzbietem |
-| Wąż Stu Lian | `zatruta_strzala` | Venom Spit | `jad`: płatki kwiatu i pieniący się jad |
+| Zwijogon | `skupienie` | Camouflage | `teczowy_kamuflaz` (`ScenkaZwijogon.luau`): tęczowa spirala przy ogonie, wieniec liści, kameleon zmienia kolory, liściasta kryza i liść na boku |
+| Zwijogon | `rozszarpanie` | Tongue Lash | `lepki_jezyk` (`ScenkaZwijogon.luau`): język zwinięty jak trąbka na urodzinach owija kota, kameleon przyciąga się po nim; plastry na głowie |
+| Gębokwiat | `lodowy_pocisk` | Sleep Dust | `senny_kwiat` (`ScenkaGebokwiat.luau`): pąk otwiera się nad kotem jak lampa, łóżko z płatków, szlafmyca |
+| Kokosowy Siłacz | `ciecie` | Coconut Drop | `wielki_kokos` (`ScenkaKokosowy.luau`): kokos spada i pęka na dwie połówki, kot stoi w hełmie ze słomką i parasolką |
+| Pancernik Ruin | `kamienna_skora` | Ancient Shell | `skorupa_swiatyni` (`ScenkaPancernik.luau`): pięć kamiennych obręczy zasuwa się nad pancernikiem, zamek z turkusowym błyskiem, pas ośmiu tarcz, który odbija ciosy |
+| Wąż Stu Lian | `zatruta_strzala` | Venom Spit | `jad_z_klow` (`ScenkaWaz.luau`): kwiat z kłami, dwie skręcone strugi, zacieki jak lukier, pętle jak mostki, zwiędły kwiat przy kocie |
+| Wąż Stu Lian | `rozszarpanie` | Bite | `kly_i_sprezyna` (`ScenkaWaz.luau`): fala segmentów, luźna sprężyna wokół kota, wielkie kły z góry, pętla z dwoma kłami na głowie |
 | Skarabeusz | `kamienna_skora` | Beetle Shell | `pokrywy`: pokrywy skrzydeł zatrzaskują się za plecami |
 | Strażnik Klepsydry | `kamienna_skora` | Sands of Time | `klepsydra`: zegar na ziemi i klepsydra (ozdoba `zegar_candy`) |
 
@@ -1037,6 +1043,13 @@ Pustynia i Góry tworzą wpis dopiero w Play, dlatego ich `nazwa` i `wyglady` st
 - Sieć jest szyta na miarę w chwili trafienia (`siec(R, H, zwiazana)`), żeby lina była cienka u małego i dużego wroga. Wróg powyżej 11 studów dostaje sieć bez węzła na górze.
 - Cień kota na ziemi: sylwetkę wydłuż ok. 1,7 raza w głąb i odbij `K.lustro`. Obrót o 180° kładzie ją głową do widza.
 - Szczyty (troll): zwykłe trafienie 94–127 brył, krytyk 103–130.
+
+**Umiejętności Dżungli (23.12.2026).** Siedem scenek w pięciu plikach: `ScenkaZwijogon`, `ScenkaGebokwiat`, `ScenkaKokosowy`, `ScenkaPancernik`, `ScenkaWaz`.
+- Kameleon „zmienia kolory” samym `K.blysk` w kilku barwach po kolei. Modelu nie trzeba ruszać.
+- Sprężyna wokół kota ma szpary między zwojami. Bez nich wyglądała jak zapakowany prezent i zakrywała kota.
+- Pas tarcz pancernika krąży po elipsie, bo potwór jest długi (`w.szerokosc`, `w.glebokosc`).
+- Pole `luk` we wpisie zmienia czas lotu, więc musi zostać jak we wpisie ogólnym. Pocisk, który ma się wznosić, unosi się sam w `K.pocisk`.
+- Szczyty z podglądu: zwykłe trafienie 97–126 brył, krytyk 121–129; więcej tylko ze stanami z poprzednich tur.
 
 Pomiar i sprzątanie: `Efekty3D` liczy, ile instancji tworzy każdy rodzaj efektu (`fx:licznik()`, atrybut kontenera
 `OstatniKosztEfektow`, pole `efekty3D` w `Odtwarzacz.stan()`); `stan()` podaje też `kto`, `umiejetnosc`, `wyglad`

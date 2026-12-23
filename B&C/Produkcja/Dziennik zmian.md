@@ -6,6 +6,24 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-23 06:40 · Claude Code u Pawła (siedem umiejętności Dżungli według arkuszy — D-326)
+- **Polecenie Pawła (22–23.12, czat):** nowe umiejętności budować na podstawie arkuszy, kraina po krainie.
+- **Dżungla jest gotowa (7 z 7):**
+  - **Camouflage:** tęczowa spirala przy ogonie, wieniec liści, kameleon miga kolorami. Potem ma liściastą kryzę i liść na boku.
+  - **Tongue Lash:** język zwinięty jak trąbka owija kota, kameleon przyciąga się po nim. Krwawienie to dwa skrzyżowane plastry.
+  - **Sleep Dust:** pąk otwiera się nad kotem jak lampa i sypie pyłkiem, pod kotem łóżko z płatków. Spowolnienie to szlafmyca z bańkami snu.
+  - **Coconut Drop:** wielki kokos pęka na dwie połówki, chlusta mleko, a kot przez chwilę stoi w hełmie ze słomką i parasolką.
+  - **Ancient Shell:** pięć kamiennych obręczy, zamek z turkusowym błyskiem, posadzka ze spiralą. Stan to pas ośmiu tarcz, który odbija ciosy.
+  - **Venom Spit:** kwiat z kłami, dwie skręcone strugi, zacieki, pętle jak mostki i kałuża zwinięta jak wąż. Trucizna to zwiędły kwiat.
+  - **Bite:** ściśnięta sprężyna, fala segmentów, luźna sprężyna wokół kota i wielkie kły z góry. Krwawienie to pętla z dwoma kłami.
+- **Przy uniku** każda ma własne pudło, np. kwiat otwiera się za kotem i usypia puste miejsce.
+- **Kamera przy bardzo wysokich potworach:** gdy strzela olbrzym, staje od razu z boku i podjeżdża do kota tuż przed trafieniem. Na razie używa tego tylko wąż.
+- **Kurz spod nóg** (wspólny dla wszystkich umiejętności) rusza teraz z obręczy, a nie z jednego punktu. Wcześniej przez chwilę wyglądał jak dwie jasne kule pod brzuchem potwora.
+- **Dla pozostałych sesji:** doszedł wspólny klocek `K.spirala`. Wskazówki są w `swiat/test_walki2/README.md` i skillu `animacje-i-efekty`.
+- **Bez zmian:** obrażenia, czasy tur, nazwy i ikony.
+- **Sprawdzone:** 97 testów i filmy z Play (trafienie, krytyk, unik, trzy klasy kota) bez błędów w konsoli. W Studio, **nieopublikowane**. Niesprawdzone na prawdziwym telefonie.
+- **Pliki:** `swiat/test_walki2/zrodla/ScenkaZwijogon.luau`, `ScenkaGebokwiat.luau`, `ScenkaKokosowy.luau`, `ScenkaPancernik.luau`, `ScenkaWaz.luau`, `ScenkiWalki.luau`, `OdtwarzaczWalki2.luau`, `swiat/test_walki2/README.md`, skill `animacje-i-efekty`; [[Zadania]], [[Podział pracy — efekty umiejętności 2026-12-23]].
+
 ## 2026-12-23 05:53 · Claude Code u Pawła (siedem umiejętności Zwiadowcy według arkuszy — D-326)
 - **Polecenie Pawła (22–23.12, czat):** nowe umiejętności budować na podstawie arkuszy; po krainie umiejętności gracza.
 - **Zwiadowca jest gotowy (7 z 7):**

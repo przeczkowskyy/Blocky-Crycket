@@ -15,7 +15,7 @@ Polecenie Pawła (22.12.2026, D-326): efekt każdej umiejętności potworów i g
 |---|---|---|---|
 | 1 | Las (2) | Wojownik (7) | gotowe 23.12 |
 | 2 | Bagno (7) | Zwiadowca (7) | gotowe 23.12 (zrobiła sesja 1) |
-| 3 | Dżungla (7) | Mag (7) | Dżungla w toku (robi ją sesja 1, od 05:53), Mag wolny |
+| 3 | Dżungla (7) | Mag (7) | Dżungla gotowa 23.12, Mag w toku (robi go sesja 1, od 06:40) |
 | 4 | Pustynia (11) | — | wolna |
 | 5 | Góry (11) | — | wolna |
 
@@ -62,13 +62,13 @@ Wpis podaje się narzędziom podglądu i filmu, np. `wojownik:rechotek:15:1:uder
 ### Dżungla (poziom 35)
 | Na ekranie | Wpis | Arkusz | Stan |
 |---|---|---|---|
-| Camouflage | `wojownik:zwijogon:35:1:skupienie:wrog` | `dzungla_camouflage` | |
-| Tongue Lash | `wojownik:zwijogon:35:11:rozszarpanie:wrog` | `dzungla_tongue_lash` | |
-| Sleep Dust | `wojownik:gebokwiat:35:1:lodowy_pocisk:wrog` | `dzungla_sleep_dust` | |
-| Coconut Drop | `wojownik:kokosowy_silacz:35:1:ciecie:wrog` | `dzungla_coconut_drop` | |
-| Ancient Shell | `wojownik:pancernik_ruin:35:1:kamienna_skora:wrog` | `dzungla_ancient_shell` | |
-| Venom Spit | `wojownik:waz_stu_lian:35:1:zatruta_strzala:wrog` | `dzungla_venom_spit` | |
-| Bite | `wojownik:waz_stu_lian:35:1:rozszarpanie:wrog` | `dzungla_bite` | |
+| Camouflage | `wojownik:zwijogon:35:1:skupienie:wrog` | `dzungla_camouflage` | ✅ 23.12 |
+| Tongue Lash | `wojownik:zwijogon:35:11:rozszarpanie:wrog` | `dzungla_tongue_lash` | ✅ 23.12 |
+| Sleep Dust | `wojownik:gebokwiat:35:1:lodowy_pocisk:wrog` | `dzungla_sleep_dust` | ✅ 23.12 |
+| Coconut Drop | `wojownik:kokosowy_silacz:35:1:ciecie:wrog` | `dzungla_coconut_drop` | ✅ 23.12 |
+| Ancient Shell | `wojownik:pancernik_ruin:35:1:kamienna_skora:wrog` | `dzungla_ancient_shell` | ✅ 23.12 |
+| Venom Spit | `wojownik:waz_stu_lian:35:1:zatruta_strzala:wrog` | `dzungla_venom_spit` | ✅ 23.12 |
+| Bite | `wojownik:waz_stu_lian:35:1:rozszarpanie:wrog` | `dzungla_bite` | ✅ 23.12 |
 
 ### Pustynia (poziom 56)
 | Na ekranie | Wpis | Arkusz | Stan |
@@ -153,6 +153,8 @@ Te same co w [[Podział pracy na cztery sesje 2026-12-22]]: kolejka do Play (`te
 - **Stan przy plecach kota:** pole `plecy` w `K.stan`. Dobre dla ozdób, które nad głową weszłyby pod pasek życia.
 - **Osłona, która ładnie pęka na koniec:** funkcja `koniec` w stanie.
 - **Woda, błoto, dym, ogon, język, wąż:** `K.sznur`, łańcuch elips wzdłuż dowolnej krzywej. Z klocków wychodzi drewno.
+- **Spirala (ślad, ryt, zwinięty język):** `K.spirala`, punkty w równych odstępach.
+- **Bardzo wysoki potwór:** `zamach` i `dojazd` działają też przy pociskach. Wzór: `ScenkaWaz.luau`.
 - **Pocisk z własnych przedmiotów:** `K.pocisk`. Wzory: strzała z flakonem i potrzask na linie w `ScenkaZwiadowca.luau`.
 - **Jak duży zrobić efekt wokół wroga:** `K.cialo(D)`, promień samego ciała bez maczugi i ogona.
 - Opis wszystkich: `swiat/test_walki2/README.md`.
