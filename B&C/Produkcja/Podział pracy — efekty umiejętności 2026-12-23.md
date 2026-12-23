@@ -13,7 +13,7 @@ Polecenie Pawła (22.12.2026, D-326): efekt każdej umiejętności potworów i g
 
 | Sesja | Kraina | Potem gracz | Stan |
 |---|---|---|---|
-| 1 | Las (2) | Wojownik (7) | Las gotowy, Wojownik w toku |
+| 1 | Las (2) | Wojownik (7) | gotowe 23.12 |
 | 2 | Bagno (7) | Zwiadowca (7) | wolna |
 | 3 | Dżungla (7) | Mag (7) | wolna |
 | 4 | Pustynia (11) | — | wolna |
@@ -22,7 +22,7 @@ Polecenie Pawła (22.12.2026, D-326): efekt każdej umiejętności potworów i g
 **Najlepiej dwie sesje naraz, najwyżej trzy.** Studio i kolejka do Play są jedne, a komputer liczy też podglądy. Sesja, która skończy, bierze następny wolny wiersz.
 
 ## Jak zrobić jedną umiejętność
-1. Przeczytaj `swiat/test_walki2/README.md`, część „Nowy efekt umiejętności = jeden plik”: kolejność pracy, klocki, polecenia. Wzory: `ScenkaTroll.luau`, `ScenkaStraznik.luau`.
+1. Przeczytaj `swiat/test_walki2/README.md`, część „Nowy efekt umiejętności = jeden plik”: kolejność pracy, klocki, polecenia. Wzory: potwór `ScenkaTroll.luau`, `ScenkaStraznik.luau`, gracz `ScenkaWojownik.luau`.
 2. Obejrzyj arkusz (`assets/refs/vfx_umiejetnosci/<klucz>.jpg`) i jego opis (`arkusze.py <klucz>`).
 3. Złóż przedmioty z klocków i porównaj z arkuszem, dopiero potem układaj ruch.
 4. Gotowe, gdy:
@@ -103,13 +103,13 @@ Wpis podaje się narzędziom podglądu i filmu, np. `wojownik:rechotek:15:1:uder
 ### Wojownik (sesja 1)
 | Na ekranie | Wpis | Arkusz | Stan |
 |---|---|---|---|
-| Mighty Slash | `wojownik:lesny_troll:10:1:ciecie` | `gracz_mighty_slash` | |
-| Crushing Blow | `wojownik:lesny_troll:10:1:miazdzacy_cios` | `gracz_crushing_blow` | |
-| Stone Skin | `wojownik:lesny_troll:10:1:kamienna_skora` | `gracz_stone_skin` | |
-| Wild Claws | `wojownik:lesny_troll:10:1:dzikie_pazury` | `gracz_wild_claws` | |
-| Shield Bash | `wojownik:lesny_troll:10:1:cios_tarcza` | `gracz_shield_bash` | |
-| Sky Blade | `wojownik:lesny_troll:10:6:ostrze_niebios` | `gracz_sky_blade` | |
-| Sun Hammer | `wojownik:lesny_troll:10:6:mlot_swiatla` | `gracz_sun_hammer` | |
+| Mighty Slash | `wojownik:lesny_troll:10:1:ciecie` | `gracz_mighty_slash` | ✅ 23.12 |
+| Crushing Blow | `wojownik:lesny_troll:10:1:miazdzacy_cios` | `gracz_crushing_blow` | ✅ 23.12 |
+| Stone Skin | `wojownik:lesny_troll:10:1:kamienna_skora` | `gracz_stone_skin` | ✅ 23.12 |
+| Wild Claws | `wojownik:lesny_troll:10:1:dzikie_pazury` | `gracz_wild_claws` | ✅ 23.12 |
+| Shield Bash | `wojownik:lesny_troll:10:1:cios_tarcza` | `gracz_shield_bash` | ✅ 23.12 |
+| Sky Blade | `wojownik:lesny_troll:10:6:ostrze_niebios` | `gracz_sky_blade` | ✅ 23.12 |
+| Sun Hammer | `wojownik:lesny_troll:10:6:mlot_swiatla` | `gracz_sun_hammer` | ✅ 23.12 |
 
 ### Zwiadowca (sesja 2)
 | Na ekranie | Wpis | Arkusz | Stan |
@@ -143,6 +143,14 @@ Brakuje klocka albo ujęcia kamery? Napisz funkcję u siebie w `Scenka…` i dop
 
 ## Zasady wspólne
 Te same co w [[Podział pracy na cztery sesje 2026-12-22]]: kolejka do Play (`testy/kolejka_play.py --sesja <nazwa>`), wgrywanie tylko w Edit (`wdroz_umiejetnosc.py`), zatwierdzanie tylko swoich plików. **Gry nie publikujemy i grafik nie wgrywamy bez „tak” Pawła.** Na start zgłoś pracę: `praca.py start --id efekty-<kraina>` z obszarami `model:<id>` swoich potworów i własnymi plikami `Scenka…`. Po każdej umiejętności wpisz ✅ z datą w tabeli powyżej.
+
+## Nowe wspólne klocki (23.12, sesja 1)
+- **Zbieranie, odłamki, łuk za bronią:** `K.zlatuja`, `K.wachlarz`, `K.zamachBronia`.
+- **Stan u wysokiego wroga na piersi:** `K.naGlowieAlboPiersi`. Nad głową chowa się pod znakiem VS.
+- **Osłona, która odpowiada na cios:** pole `trafiony` w `K.stan`. Potrzebują jej arkusze z elementem „przyjmuje cios”: Bubble Shield, Ancient Shell, Beetle Shell, Sand Wall, Sands of Time, Barrier.
+- **Kamera od przodu** przy umiejętności na siebie: pole `odPrzodu = 50` we wpisie. Z boku pierś zasłania broń.
+- **Barwy:** w grze żółte złoto robi się oliwkowe (bierz `#FF9F26`), niebieski jaśnieje, jasny kamień robi się biały.
+- Opis wszystkich: `swiat/test_walki2/README.md`.
 
 ## Do przeniesienia do wspólnych
 Tu sesje dopisują brakujące klocki i znalezione błędy.

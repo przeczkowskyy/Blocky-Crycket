@@ -50,7 +50,7 @@ Paweł (22.12.2026): każdy przeciwnik ma mieć unikatowe umiejętności do swoj
 6. Pomocniki w `ScenkiWalki.luau`: `ruch` (własna animacja brył), `rzuty` (lecące przedmioty), `wyrasta` (z ziemi w kręgu), `korona` (chlust), `babelki`, `cien`.
 
 ## Efekt z arkusza (Acid Splash, 22.12.2026)
-Każda umiejętność ma arkusz w `assets/refs/vfx_umiejetnosci/` (D-326; znaczenie ośmiu elementów: `CZYTAJ.md` w tym folderze). Nowy efekt to jeden nowy plik `Scenka<Nazwa>.luau` z własnymi wpisami `WPISY`; kolejność pracy, klocki i polecenia: `swiat/test_walki2/README.md`, „Nowy efekt umiejętności = jeden plik”. Wzory: `ScenkaTroll.luau`, `ScenkaStraznik.luau`.
+Każda umiejętność ma arkusz w `assets/refs/vfx_umiejetnosci/` (D-326; znaczenie ośmiu elementów: `CZYTAJ.md` w tym folderze). Nowy efekt to jeden nowy plik `Scenka<Nazwa>.luau` z własnymi wpisami `WPISY`; kolejność pracy, klocki i polecenia: `swiat/test_walki2/README.md`, „Nowy efekt umiejętności = jeden plik”. Wzory: potwór `ScenkaTroll.luau`, `ScenkaStraznik.luau`, gracz `ScenkaWojownik.luau`.
 
 **Składaj z klocków, nie z kodu.** Opisz każdy element arkusza jako `K.przedmiot` (lista brył), porównaj go z arkuszem w `podglad_przedmiotow.py`, a ruch daj gotowymi funkcjami: `K.spada`, `K.krag`, `K.pokaz`, `K.rozrzut`, `K.stan`. Tak powstały Trunk Slam i Root Grip.
 
@@ -81,6 +81,17 @@ Dopisane przy Spore Cloud (Muchomornik, `ScenkaMuchomor.luau`):
 21. **Kropki dawaj na stronę ku widzowi** jako płaskie soczewki na powierzchni. Dwie kropki obok siebie wyglądają jak oczy.
 22. **Za dużo brył naraz?** Rozłóż pojawianie w czasie (`po`), zamiast usuwać elementy.
 23. **Po zmianie klipu puść `test_przenikania.py`.** Laska wchodziła w głowę, gdy ramię obracało się ponad ok. 90°.
+
+Dopisane przy umiejętnościach Wojownika (`ScenkaWojownik.luau`):
+24. **Jeden wielki przedmiot na umiejętność** (sierp, kowadło, łapy, tarcza, miecz, młot) i **ślad tego samego kształtu na ziemi** (odcisk kowadła, tarczy, młota). Po śladzie widać, co się stało, nawet gdy ktoś mrugnął.
+25. **Wielki przedmiot stawiaj przed wrogiem albo opuszczaj na jego pierś.** W środku trolla nie widać nic, a nad jego głową są paski życia.
+26. **Stan u wysokiego wroga noś na piersi** (`K.naGlowieAlboPiersi`). Nad głową chowa się pod znakiem VS.
+27. **Cios specjalny ma najmniejszą wielkość 1**, także przy małym Slime'ie.
+28. **Rzecz na ciele mierz do tułowia kota** (1,3 × 0,85 × 0,95 studa). Zbroja „na oko” wyszła dwa razy za duża i zasłoniła całą postać. Kamerę ustaw od przodu (`odPrzodu = 50`), bo z boku pierś zasłania broń.
+29. **Przy krytyku** zgaś łuk za bronią od razu, wieniec pomiń, a ślad na ziemi pokaż ok. 0,4 s później.
+30. **Osłona, która przyjmuje cios, ma na niego odpowiedzieć** (`trafiony`): głaz i łuki światła odbite w stronę, z której cios przyszedł.
+31. **Kolory sprawdź w Play, nie tylko w podglądzie.** W słońcu areny jasny kamień robi się biały, niebieski jaśnieje, a żółte złoto bez poświaty robi się oliwkowe. Kamień i błękit bierz ciemniejsze niż na arkuszu, złoto cieplejsze (`#FF9F26`).
+32. **Duża skała to kilka przekręconych klocków w trzech odcieniach.** Równa płyta wygląda z boku jak deska.
 
 ## Nowy potwór w kilka minut
 - Kraina z własnymi wybuchami (Pustynia, Góry, później Lodowiec): dopisz scenkę składaną z opisu, `Scenki.nazwa = zloz({ zbiera = …, krag = …, fala = …, obloki = … })`, i wpis w `Choreografie.SCENKI_AKTORA`. `zWybuchem = true` zostawia dotychczasowy wybuch.

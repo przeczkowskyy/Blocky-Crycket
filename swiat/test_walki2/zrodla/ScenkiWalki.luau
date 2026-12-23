@@ -3781,6 +3781,14 @@ local function dodajKlocki(N)
 		return N.razem({ N.zab(g, szer, gr, lewa, prawa, neon) }, { N.zab(wys - g, szer, gr, prawa or lewa, lewa, neon), 0, 0, 0, 0, 0, 180 })
 	end
 
+	-- wydłużony ślad (szrama, iskra): płaski dół, wybrzuszona góra, dwa ostre końce; 2 bryły
+	function N.szrama(dl: number, szer: number, gr: number, barwa: string, neon: boolean?)
+		return {
+			{ "klin", gr, szer, dl / 2, dl / -4, 0, 0, barwa, 0, 90, 0, neon = neon },
+			{ "klin", gr, szer, dl / 2, dl / 4, 0, 0, barwa, 0, -90, 0, neon = neon },
+		}
+	end
+
 	------------------------------------------------------------------ rysowanie
 	-- pionowy układ w punkcie: +X w prawo na ekranie, +Y w górę, +Z ku widzowi
 	local function kuKamerze(p: Vector3): CFrame
@@ -3957,6 +3965,77 @@ local function dodajKlocki(N)
 		end)
 	end
 
+	-- układ ku widzowi z +X w stronę ciosu (na lustrzanym ringu też): układ, znak (1 = cios leci w prawo)
+	function N.ukladCiosu(p: Vector3, kier: Vector3): (CFrame, number)
+		local c = kuKamerze(p)
+		return c, if math.sign(kier:Dot(c.RightVector)) < 0 then -1 else 1
+	end
+
+	--[[ Odłamki w płaszczyźnie ekranu: rozlatują się od środka czubkiem (+Y) na zewnątrz. o: p, ile, R0, R1, czas, w = 1,
+		katy = { stopnie } albo od, do_ (0 = prawo, 90 = góra); blizej = o ile ku widzowi (1.5); obrot = ile stopni się obracają;
+		losowo = rozrzut długości lotu (0.2); promien(kat) = mnożnik drogi dla kąta w radianach ]]
+	function N.wachlarz(fx, przedmiot, o)
+		local rozne = if przedmiot[1].ks then { przedmiot } else przedmiot
+		return ruch(fx, o.czas, function(b)
+			local ile = if o.katy then #o.katy else o.ile
+			local l, od, zakres = {}, o.od or 0, (o.do_ or 360) - (o.od or 0)
+			for i = 1, ile do
+				local kat = if o.katy then rad(o.katy[i]) else rad(od + zakres * (if zakres >= 360 then (i - 1) / ile else (i - 0.5) / ile))
+				l[i] = { rys = N.bryly(b, rozne[(i - 1) % #rozne + 1]), kat = kat, m = (1 + r(-1, 1) * (o.losowo or 0.2)) * (if o.promien then o.promien(kat) else 1), w = (o.w or 1) * r(0.85, 1.15), kr = r(-1, 1) }
+			end
+			local c = kuKamerze(o.p) * CFrame.new(0, 0, o.blizej or 1.5)
+			return function(_, u)
+				local x = wybicie(u * 1.15)
+				local g = math.min(1, u * 9) * (1 - gladko((u - 0.6) / 0.4))
+				for _, q in l do
+					local R = (o.R0 + (o.R1 - o.R0) * x) * q.m
+					q.rys(c * CFrame.new(math.cos(q.kat) * R, math.sin(q.kat) * R, 0) * CFrame.Angles(0, 0, q.kat - math.pi / 2 + q.kr * rad(o.obrot or 0) * x), q.w * g)
+				end
+			end
+		end)
+	end
+
+	-- przedmioty zlatujące się do punktu (faza zbierania): p = funkcja → punkt; o: ile, R, czas, w = 1, z = ku widzowi
+	function N.zlatuja(fx, przedmioty, p: () -> Vector3, o)
+		return ruch(fx, o.czas, function(b)
+			local l = {}
+			for i = 1, o.ile do
+				l[i] = { rys = N.bryly(b, przedmioty[(i - 1) % #przedmioty + 1]), a = i / o.ile * 6.283 + r(-0.25, 0.25), R = o.R * r(0.8, 1.15), kr = r(3, 6) * (if i % 2 == 0 then 1 else -1) }
+			end
+			return function(wiek, u)
+				local c = kuKamerze(p()) * CFrame.new(0, 0, o.z or 0.5)
+				local gasnie = 1 - gladko((u - 0.86) / 0.14)
+				for i, q in l do
+					local s = (u * 1.6 + i / o.ile) % 1
+					local R, a = q.R * (1 - s ^ 1.5), q.a + s * 1.2
+					q.rys(c * CFrame.new(math.cos(a) * R, math.sin(a) * R, 0) * CFrame.Angles(0, 0, a + wiek * q.kr), (o.w or 1) * math.min(1, s * 6) * (1 - 0.55 * s) * math.min(1, u * 8) * gasnie)
+				end
+			end
+		end)
+	end
+
+	--[[ Łuk za bronią: przedmiot z `warstwy` × `ile` odcinków (kąty od −150° za głową do 32° z przodu, promień 6) odsłania się za
+		ostrzem i gaśnie od ogona. Uderza w chwili k.czas. ]]
+	function N.zamachBronia(fx, k, przedmiot, ile: number, trwa: number, gasnie: number)
+		po(fx, math.max(0, k.czas - trwa), function()
+			local cf = srodekZamachu(k.A, k.kier)
+			local dal = (k.D:cfZiemi().Position - k.A:cfZiemi().Position).Magnitude
+			local w = math.clamp(dal * 0.55 + 2.6, 5, 7.4) / 6
+			local stoi: CFrame? = nil
+			N.pokaz(fx, przedmiot, { czas = trwa + gasnie, rosnie = 0, znika = 0, ruch = function(wiek)
+				local glowa = 1.05 * (1 - (1 - math.min(wiek / trwa, 1)) ^ 2)
+				local ogon = 1.15 * gladko((wiek - trwa * 0.55) / (gasnie + trwa * 0.45))
+				if wiek >= trwa and not stoi then
+					stoi = cf()
+				end
+				return stoi or cf(), w, nil, function(i)
+					local x = ((i - 1) % ile + 0.5) / ile
+					return math.clamp((glowa - x) * 8, 0, 1) * math.clamp((x - ogon) * 6 + 0.2, 0, 1)
+				end
+			end })
+		end)
+	end
+
 	------------------------------------------------------------------ cel i stan na głowie
 	-- czubek uszu kota nad ziemią: wpis.wysokosc Maga liczy też kostur; u potworów po prostu wysokość
 	function N.wzrostCelu(D): number
@@ -3972,6 +4051,7 @@ local function dodajKlocki(N)
 		głowy; x, y, z = przesunięcie na ekranie; pochyl = stopnie w bok; kiwa = 0.06; puls = 0.5 s; prosto = nie przechyla się z głową;
 		ruch = funkcja(wiek, puls, d) → CFrame dodatkowy, mnożnik wielkości, rozciągnięcie, maska;
 		dodatki = funkcja(b, q) → funkcja(baza, wiek, puls, d, wielkość) na własne bryły, b jak w K.bryly;
+		trafiony = funkcja(fx, stan, punkt, kier): postać z tą ozdobą dostała cios (kier = dokąd leciał), np. łuki odbicia od skorupy;
 		szczyt = jak wysoko sięga nad podstawą (bez tego liczy się z przedmiotu): kamera w zbliżeniu zostawia na to miejsce;
 		odpryski = { przedmioty }, ile = 5: lecą przy nałożeniu i każdym tyknięciu ]]
 	function N.stan(przedmiot, o)
@@ -4019,12 +4099,35 @@ local function dodajKlocki(N)
 					wlasne(baza, self.wiek, puls, d, g)
 				end
 			end
+			if o.trafiony then
+				function s:trafiony(p: Vector3, kier: Vector3)
+					o.trafiony(fx, self, p, kier)
+				end
+			end
 			function s:buch(cf)
 				if o.odpryski then
 					N.rozrzut(fx, o.odpryski, { p = srodek or cf.Position + V(0, N.wzrostCelu(aktor), 0), ile = o.ile or 5, sila = 5, gora = 8, czas = 0.7, podloga = cf.Position.Y, w = q })
 				end
 			end
 			return s
+		end
+	end
+
+	--[[ Ozdoba stanu z miejscem zależnym od wzrostu: niski nosi ją na głowie, wysoki (ponad 5,6 studa) na piersi, bo tuż nad jego
+		głową zaczynają się paski życia. o = jak w K.stan; piers = { w = wielkość, x = w bok }; zawsze = true: na piersi u każdego. ]]
+	function N.naGlowieAlboPiersi(przedmiot, o, piers)
+		return function(fx, aktor)
+			local h = N.wzrostCelu(aktor)
+			if h <= 5.6 and not piers.zawsze then
+				return N.stan(przedmiot, o)(fx, aktor)
+			end
+			local q = math.clamp(h / 4.4, 1, 1.9)
+			local t = table.clone(o)
+			t.w, t.x, t.prosto = piers.w or o.w, piers.x or 0, true
+			t.gora, t.tyl = 0, 0
+			t.y = (if aktor.model and aktor.model:FindFirstChild("Head") then -0.24 else -0.34) * h / q
+			t.z = math.min(aktor.wpis.szerokosc, aktor.wpis.glebokosc, h * 0.6) * 0.5 / q + 0.35
+			return N.stan(przedmiot, t)(fx, aktor)
 		end
 	end
 end

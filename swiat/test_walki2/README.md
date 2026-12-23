@@ -728,9 +728,13 @@ zgadza się z poprzednim zdarzeniem (licznik `OstatniaNiezgodnoscPaskow`, w test
 
 | Umiejętność | Styl | Co dzieje się na ekranie |
 |---|---|---|
-| Potężne cięcie (Wojownik) | wręcz | klip cięcia, biała smuga za mieczem |
-| Miażdżący cios | wręcz | złota smuga, fala uderzeniowa pod celem, potem „ZDARTY PANCERZ!” (odłamki i pęknięta tarczka nad głową) |
-| Kamienna skóra | na siebie | szary rozbłysk, potem kamienie krążące wokół i szara powłoka (ForceField) |
+| Potężne cięcie (Wojownik), na ekranie Mighty Slash | wręcz | od 23.12.2026 scenka `zloty_sierp` w `ScenkaWojownik.luau`: na mieczu rośnie sztych światła, za wrogiem głaz; złoty sierp przelatuje przez wroga i przecina głaz na pół, w ziemi zostaje żarząca się szczelina |
+| Miażdżący cios, na ekranie Crushing Blow | wręcz | scenka `kowadlo`: rozżarzone żelazo na broni, na wroga spada kowadło i zsuwa się na ziemię, cztery blachy pancerza lecą na boki, zostaje odcisk kowadła; zdarty pancerz = ozdoba `zgniotka` (zgnieciony napierśnik i trzy nakrętki) |
+| Dzikie pazury (Wojownik), na ekranie Wild Claws | wręcz | scenka `wielkie_lapy`: za kotem zapala się ślad łapy, dwie wielkie łapy drapią wroga na krzyż, na ziemi bruzdy; krwawienie = ozdoba `szramy` (na piersi) |
+| Cios tarczą (Wojownik), na ekranie Shield Bash | wręcz | scenka `taran_tarczy`: wielka tarcza z kocią łapą taranuje wroga, za nim wyrasta mur pięciu tarcz, na ziemi odcisk tarczy; ogłuszenie = ozdoba `guz` (różowy guz z plastrem i trzy tarczki) |
+| Ostrze niebios (Wojownik, cios specjalny), na ekranie SKY BLADE | wręcz | scenka `miecz_z_nieba`: krąg chmur ze złotą dziurą, spada skrzydlaty miecz, potem sześć mniejszych; zdarty pancerz = ozdoba `przeciety_puklerz` |
+| Młot światła (Wojownik, cios specjalny), na ekranie SUN HAMMER | wręcz | scenka `sloneczny_mlot`: młot składa się z cegieł światła i wbija wroga w ziemię, zostaje odcisk młota z wielkim gwoździem; ogłuszenie = ozdoba `mloteczki` (trzy krążące młotki) |
+| Kamienna skóra, na ekranie Stone Skin | na siebie | scenka `kamienna_zbroja`: głazy wyrywają się z ziemi, krążą i zatrzaskują w zbroję na tułowiu i barkach, dookoła wypiętrza się bruk; stan = ozdoba `kamienny_pas` (sześć głazów; gdy ktoś uderzy kota, głaz odbija cios łukami światła) |
 | Uderzenie z góry (Zwiadowca) | skok | wyskok łukiem nad celem, cios z góry, fala na ziemi |
 | Zatruta strzała | pocisk | duża strzała (jasne drzewce, świecący zielony grot z dwóch klinów, czerwone lotki na krzyż) z szeroką zieloną smugą, lot 0,45–0,7 s lekkim łukiem; od etapu 7 grot kończy lot na przedniej powierzchni celu (promień z łuku do piersi przecięty z bryłami celu, koniec liczony ze stycznej łuku) i strzała zostaje wbita 0,75 s (jedzie z celem przy odrzucie, potem gaśnie); słabe zielone światło (zasięg 3, gaśnie przy dolocie). Kamera zza łucznika z drugiej strony niż plan ogólny (`stronaKamery = -1`), w locie przechodzi w skos na obu; w tle tego ujęcia widać zabudowania wioski i ciemne tablice spoza areny (nie las — opis „od strony lasu” był błędny), zielony rozbłysk, bąbelki trucizny |
 | Skupienie | na siebie | złoty rozbłysk, złoty krąg pod stopami i iskry |
@@ -858,8 +862,8 @@ budowie (i `Moduly/Dziennik` z `src/shared/Walka`) — źródło prawdy zostaje 
 Efekty powstają według arkuszy z `assets/refs/vfx_umiejetnosci/` (D-326). Każdy potwór i każda klasa ma własny plik
 `zrodla/Scenka<Nazwa>.luau`, więc kilka sesji pracuje naraz i nikt nie rusza cudzych plików.
 
-**Co jest w pliku** (wzory: `ScenkaTroll.luau` i `ScenkaStraznik.luau`; starsze, pisane bez klocków: `ScenkaMuchomor.luau`,
-`ScenkaWilk.luau`):
+**Co jest w pliku** (wzory: potwór `ScenkaTroll.luau` i `ScenkaStraznik.luau`, gracz `ScenkaWojownik.luau`; starsze, pisane bez
+klocków: `ScenkaMuchomor.luau`, `ScenkaWilk.luau`):
 - `function M.zarejestruj(Efekty, ScenkiWalki)`: dopisuje scenkę do `ScenkiWalki.SCENKI` i ozdobę stanu do `Efekty.WYGLADY`.
 - `M.WPISY = { <aktor> = { <umiejętność> = { styl = …, scenka = …, stop = …, nazwa = …, wyglady = … } } }`. Aktor to id potwora
   albo klasa (`wojownik`, `zwiadowca`, `mag`).
@@ -867,8 +871,9 @@ Efekty powstają według arkuszy z `assets/refs/vfx_umiejetnosci/` (D-326). Każ
 **Wpis jest pełny i ma pierwszeństwo** przed tabelami w `Choreografie.luau`, także przed tym, co klienci Pustyni i Gór dopisują
 w Play. Nic się nie dziedziczy, więc przepisz też `nazwa` i `wyglady`. Pola czasu (`Ch.POLA_CZASU`) zostają takie jak we wpisie
 ogólnym; różnić się mogą tylko `kamera`, `stronaKamery` i `zamach`. `dojazd = 0.85` każe kamerze podjechać do kota tuż przed
-trafieniem (dla bossów: bez tego kot i efekt są malutkie). Umiejętność klasy zależna od broni (dziś tylko
-`zatruta_strzala`) potrzebuje pola `bron = { proca = { … } }`.
+trafieniem (dla bossów: bez tego kot i efekt są malutkie). `odPrzodu = 50` (tylko styl `na_siebie`, stopnie) stawia kamerę
+bliżej i od strony twarzy, bo z boku pierś kota zasłania broń; kąt sam maleje, gdy w kadr wchodziłby przeciwnik.
+Umiejętność klasy zależna od broni (dziś tylko `zatruta_strzala`) potrzebuje pola `bron = { proca = { … } }`.
 
 `OdtwarzaczWalki2` wczytuje te pliki sam. Plik z błędem jest pomijany z ostrzeżeniem w konsoli, a umiejętność gra dawny efekt.
 
@@ -883,28 +888,38 @@ trafieniem (dla bossów: bez tego kot i efekt są malutkie). Umiejętność klas
 | Do czego | Funkcje |
 |---|---|
 | Przedmiot z listy brył (środek w zerze, +X w prawo, +Y w górę, +Z ku widzowi) | `K.przedmiot(nazwa, lista)`, `K.razem`, `K.lustro` |
-| Gotowe kształty | `K.luk` (pierścień, sierp), `K.krazki` (słoje, moneta), `K.heks`, `K.zab` (kolec, płomień), `K.romb` (kryształ, liść) |
+| Gotowe kształty | `K.luk` (pierścień, sierp), `K.krazki` (słoje, moneta), `K.heks`, `K.zab` (kolec, płomień), `K.romb` (kryształ, liść), `K.szrama` (cięcie, pióro) |
 | Jeden przedmiot na scenie | `K.pokaz` (wyrasta, stoi, znika), `K.spada` (spada z góry dokładnie w chwili trafienia) |
 | Wiele przedmiotów | `K.krag` (wieniec wokół celu), `K.rozrzut` (drobiazgi, które lecą i się odbijają) |
+| Faza zbierania i wybuch na ekranie | `K.zlatuja` (przedmioty zlatują się do punktu), `K.wachlarz` (odłamki rozlatują się przodem do widza) |
+| Łuk za bronią kota | `K.zamachBronia` (dowolny przedmiot z odcinków, uderza dokładnie w chwili trafienia) |
+| W którą stronę leci cios na ekranie | `K.ukladCiosu(p, k.kier)` → układ i znak (ring bywa lustrzany) |
 | Wstęga (język, wiatr, pnącze, dym) | `K.wstega` |
-| Stan na głowie | `Efekty.WYGLADY.<nazwa> = K.stan(PRZEDMIOT, {…})` |
+| Stan na głowie | `Efekty.WYGLADY.<nazwa> = K.stan(PRZEDMIOT, {…})`; dla umiejętności gracza `K.naGlowieAlboPiersi` (wysoki wróg nosi stan na piersi) |
+| Stan, który przyjmuje ciosy (bariera, skorupa, pas głazów) | pole `trafiony` w `K.stan` albo metoda `o:trafiony(punkt, kier)`: odtwarzacz woła ją, gdy właściciel dostał cios |
 | Własny ruch | `K.ruch(fx, czas, function(b) local rys = K.bryly(b, PRZEDMIOT) … end)` |
 
 **Na co uważać:**
 - Najwyżej **130 brył naraz** (podgląd wypisuje szczyt). Przy krytyku dochodzi wspólny wybuch (ok. 45 brył): przy `k.krytyk` pomiń
-  jeden wieniec albo pokaż go 0,3 s później.
+  jeden wieniec albo pokaż go 0,3 s później, a łuk za bronią zgaś od razu.
 - **Unik:** w ciosach wręcz faza `trafienie` się nie odpala. Pudło narysuj w `start`, gdy `k.unik`.
 - `K.przodKamery(p)` wskazuje **od punktu ku widzowi**. Rzeczy przed postacią muszą być niskie, inaczej zasłonią kota (`przed = 0.5` w `K.krag`).
 - Ozdoba na głowie: `gora` ok. 1,2 (nad oczami), `szczyt` = jak wysoko sięga. Kamera w zbliżeniu sama podniesie kadr.
-- Brązy i ciemne barwy wychodzą w grze ciemniej i chłodniej niż na arkuszu, więc bierz o ton jaśniejsze i cieplejsze.
+- **Barwy w grze są inne niż na arkuszu** (podgląd tego nie pokaże, tylko Play): jasny kamień robi się w słońcu biały, żółte złoto
+  bez poświaty oliwkowe (bierz `#FF9F26`), niebieski o ton jaśniejszy, a brązy ciemniejsze i chłodniejsze.
 - Dwie kropki obok siebie wyglądają jak oczy. Cętki dawaj na skos i różnej wielkości.
+- **Wróg wyższy niż ok. 5,6 studa** ma głowę pod paskami życia i znakiem VS. Stan noś na piersi, a wielki przedmiot opuść na pierś albo przed nogi.
+- **Cios specjalny** (nazwa WIELKIMI literami) licz z `s = math.max(k.s, 1)`. Bez tego przy małym wrogu wygląda jak zwykły.
+- **Przedmiot na ciele kota** mierz do jego tułowia: 1,3 × 0,85 × 0,95 studa, głowa 1,65 × 1,3 × 1,4. Większy zasłania całą postać.
+- **Kamera dojeżdża w fazie `start`.** Rzecz stojącą „za kotem” ustawiaj co klatkę (`K.kuKamerze`, `K.przodKamery`), nie raz na początku.
+- Iloczyn skalarny porównuj przez `math.sign(a:Dot(b))`, bo test podstawia za niego atrapę.
 
 | Krok | Polecenie |
 |---|---|
 | Przedmioty obok arkusza (ok. 10 s) | `python -B swiat/test_walki2/testy/podglad_przedmiotow.py Scenka<Nazwa> --arkusz <klucz> --wyj <plik.jpg>` |
 | Podgląd bez Studia (ok. 30 s) | `python -B swiat/test_walki2/testy/podglad_umiejetnosci.py wojownik:lesny_troll:10:1:ogluszajace_uderzenie:wrog --wyj <plik.jpg>` |
 | Same liczby (czasy, bryły) | to samo z `--licz` |
-| Ziarna z trafieniem, krytykiem, unikiem | `python -B swiat/test_walki2/testy/podglad_umiejetnosci.py lesny_troll:10:ogluszajace_uderzenie --ziarna` |
+| Ziarna z trafieniem, krytykiem, unikiem | `python -B swiat/test_walki2/testy/podglad_umiejetnosci.py lesny_troll:10:ogluszajace_uderzenie --ziarna`; umiejętność gracza: `lesny_troll:10:ciecie:gracz` |
 | Nowy ruch potwora | `python -B swiat/test_walki2/klipy_aktora.py <id>`, potem `testy/test_przenikania.py` |
 | Test jednej scenki | `python -B swiat/test_walki2/testy/test_efektow.py --scenka <nazwa>` |
 | Wszystkie testy walki (ok. 1 min) | `python -B swiat/test_walki2/testy/wszystkie.py` |
@@ -914,7 +929,11 @@ trafieniem (dla bossów: bez tego kot i efekt są malutkie). Umiejętność klas
 - **Podgląd** uruchamia prawdziwy kod walki z dysku i rysuje kadr w Blenderze. Nie ma w nim cząstek, smug, świateł ani dźwięku,
   a na Pustyni światło jest inne niż w grze. Odbiór końcowy zawsze w Play.
 - **`--goraco`** gra wersję z dysku tylko w tej próbie. Dla potworów Pustyni i Gór jest konieczne, bo ich klipy leżą w innych pakietach.
+- **Umiejętność gracza ze ścieżki klasy** (np. `dzikie_pazury`): film sam włącza `--goraco`, bo serwer walk zna tylko wzorcowych
+  bohaterów. Gdy na filmie zagra coś innego, niż zamówiono, w wyniku jest linia `BŁĄD: na filmie nie ma…`.
 - **Klipy Pustyni i Gór** wgrywa `swiat/<kraina>_potwory/do_gry/wdroz.py klipy <id>` i `walka`.
+- **Długość pliku:** Studio przyjmuje skrypt do 200 000 znaków, a `ScenkiWalki.luau` ma ich już ok. 183 000. Test ostrzega od 196 000.
+  Dawne scenki, których nikt już nie używa, usuniemy razem po przerobieniu wszystkich krain.
 - **Cudzy niedokończony plik** psuje testy? `BC_SCENKI_POMIN=ScenkaX python -B …`
 
 ## Własny wygląd umiejętności u aktora (18.11.2026, propozycja — wdrożone w Studio)
@@ -987,6 +1006,12 @@ Pustynia i Góry tworzą wpis dopiero w Play, dlatego ich `nazwa` i `wyglady` st
 - `zamach = 4` we wpisie `Choreografie`: tyle studów nad głowami zostaje w kadrze. Wielki kapelusz mieści się wtedy pod paskami życia. Powyżej ok. 4,4 kamera się cofa i postacie maleją.
 - Wysokość celu liczy `wzrostCelu` od środka części `Head`. `wpis.wysokosc` Maga obejmuje kostur, więc kapelusz wisiałby za wysoko.
 - Szczyt scenki to 107 brył.
+
+**Umiejętności Wojownika (23.12.2026, `ScenkaWojownik.luau`).** Siedem scenek i sześć ozdób stanu (Mighty Slash nie zostawia stanu), każda umiejętność w osobnej funkcji.
+- Kowadło, sierp, miecz i młot rusza faza `start`, bo uderzają dokładnie w `k.czas`. Faza `trafienie` dokłada tylko to, co dzieje się z wrogiem, a przy uniku się nie odpala.
+- Zbroja z kamienia idzie za kośćmi `UpperTorso` i `LeftUpperArm` / `RightUpperArm`. Kamera stoi od przodu (`odPrzodu = 50`).
+- Szczyty (troll): zwykłe trafienie 95–128 brył, krytyk 112–130.
+- Kamień rób ciemniejszy niż na arkuszu. W słońcu areny jasny kamień robi się biały i zlewa się z koszulką kota.
 
 Pomiar i sprzątanie: `Efekty3D` liczy, ile instancji tworzy każdy rodzaj efektu (`fx:licznik()`, atrybut kontenera
 `OstatniKosztEfektow`, pole `efekty3D` w `Odtwarzacz.stan()`); `stan()` podaje też `kto`, `umiejetnosc`, `wyglad`

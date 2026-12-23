@@ -6,6 +6,23 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-23 04:12 · Claude Code u Pawła (siedem umiejętności Wojownika według arkuszy — D-326)
+- **Polecenie Pawła (22–23.12, czat):** nowe umiejętności budować na podstawie arkuszy, po krainie także umiejętności gracza.
+- **Wojownik jest gotowy (7 z 7):**
+  - **Mighty Slash:** złoty sierp przelatuje przez wroga i przecina głaz, który stoi za nim.
+  - **Crushing Blow:** z góry spada rozżarzone kowadło. Na ziemi zostaje jego odcisk, na piersi wroga pęknięty pancerz.
+  - **Stone Skin:** głazy wyrywają się z ziemi, krążą i zatrzaskują się na kocie jako kamienna zbroja. Potem wokół kota krąży pas głazów, który odpowiada na każdy cios.
+  - **Wild Claws:** dwie wielkie czerwone łapy tną na krzyż. Na ziemi zostają bruzdy, na piersi wroga krwawiące szramy.
+  - **Shield Bash:** tarcza z kocią łapą rośnie, uderza i pęka. Na ziemi zostaje jej odcisk, nad głową wroga guz z krążącymi tarczami.
+  - **Sky Blade:** z chmur spada wielki miecz ze światła. Na piersi wroga zostaje przecięty puklerz.
+  - **Sun Hammer:** ze świetlistych cegieł składa się wielki młot i wbija w ziemię gwóźdź. Wokół wroga krążą młoteczki.
+- **Kamera przy Stone Skin** stoi bliżej i od przodu, bo z boku broń zasłaniała zbroję.
+- **Gdzie je zobaczyć:** Wild Claws i Shield Bash odblokowuje drzewko po Strażniku Pustyni, Sky Blade i Sun Hammer w Górach. Pozostałe trzy są od początku gry i ze ścieżek Berserkera i Paladyna.
+- **Dla pozostałych sesji:** nowe wspólne klocki i zasady w `swiat/test_walki2/README.md` i [[Podział pracy — efekty umiejętności 2026-12-23]]. Film umiejętności ze ścieżki pokazywał wcześniej inną umiejętność; teraz pokazuje właściwą i ostrzega, gdy zagra co innego.
+- **Bez zmian:** obrażenia, czasy tur, nazwy i ikony.
+- **Sprawdzone:** 97 testów i filmy z Play (trafienie, krytyk, unik; Troll, Slime, Strażnik Gaju) bez błędów w konsoli. W Studio, **nieopublikowane**. Niesprawdzone na prawdziwym telefonie.
+- **Pliki:** `swiat/test_walki2/zrodla/ScenkaWojownik.luau`, `ScenkiWalki.luau`, `OdtwarzaczWalki2.luau`, `Choreografie.luau`, `swiat/test_walki2/testy/`, `README.md`, skill `animacje-i-efekty`; [[Zadania]].
+
 ## 2026-12-23 03:54 · Claude Code u Karola (Dżungla bez potworów po dodaniu Gór, naprawione; cztery krainy sprawdzone)
 - **Dla Pawła i jego agenta:** po zmianie z D-328 w Dżungli nie pojawiał się żaden potwór. Testerzy jeszcze tego nie widzą, bo ta wersja nie jest opublikowana.
 - **Przyczyna:** dane Dżungli przeszły na skróconą mapę, a grunt w Studio został o 1,1 studa dalej. Serwer krainy nie stawia potworów, gdy różnica przekracza 0,5.

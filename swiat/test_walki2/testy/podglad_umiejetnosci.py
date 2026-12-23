@@ -58,22 +58,27 @@ def ziarna(wpis, sekundy=25):
     potwor, poziom, um = wpis.split(":")[:3]
     kto = "gracz" if wpis.count(":") > 2 and wpis.split(":")[3] == "gracz" else "wrog"
     szuk, t0 = {}, time.time()
-    for klasa in ("wojownik", "zwiadowca", "mag"):
+    klasy = ["wojownik", "zwiadowca", "mag"]
+    if kto == "gracz":                                                 # umiejętność gracza ma jedną klasę
+        klasy = [k for k in klasy if k == F.S.UMIEJETNOSCI[um]["klasa"]]
+    for klasa in klasy:
         for z in range(1, 80):
-            if time.time() - t0 > sekundy * (1 + ("wojownik", "zwiadowca", "mag").index(klasa)) / 3:
+            if time.time() - t0 > sekundy * (1 + klasy.index(klasa)) / len(klasy):
                 break
             w = walka([klasa, potwor, poziom, str(z), um, kto])
             zd = [(i, x) for i, x in enumerate(w["dziennik"]) if x["umiejetnosc"] == um and x["kto"] == kto and x["typ"] != "efekt_nalozony"]
             if zd:
                 i, x = zd[0]
                 co = "krytyk" if x["krytyk"] else {"umiejetnosc": "trafienie"}.get(x["typ"], x["typ"])
-                if any(y["typ"] == "efekt_nalozony" for y in w["dziennik"][i + 1:i + 3]):
-                    co += "+efekt"
+                for y in w["dziennik"][i + 1:i + 4]:                    # efekty nałożone tym ciosem stoją zaraz po nim
+                    if y["typ"] != "efekt_nalozony":
+                        break
+                    co += "+" + y["efekt"]
                 szuk.setdefault((klasa, co), []).append(z)
     if not szuk:
         print("nikt nie użył „%s” — zły poziom albo to umiejętność gracza (dopisz :gracz)" % um)
     for (klasa, co), l in sorted(szuk.items()):
-        print("%-10s %-18s %s" % (klasa, co, ", ".join(map(str, l[:8]))))
+        print("%-10s %-38s %s" % (klasa, co, ", ".join(map(str, l[:8]))))
 
 
 # ------------------------------------------------------------------------------------------------ obraz

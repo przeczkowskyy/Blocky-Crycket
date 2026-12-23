@@ -1706,6 +1706,15 @@ function Sesja:skutekAtaku(ev, cicho: boolean)
 	-- całość na tarczy (kamienna skóra, bariera): zamiast „−0” tylko napis „TARCZA −n” niżej — w każdej gałęzi
 	local liczbaWidoczna = Sesja.pokazLiczbe(z)
 	local cel = z.cel
+	if z.typ ~= "unik" and not self.pominieto then
+		-- ozdoba, która osłania (kamienny pas, bańka, skorupa), pokazuje, że przyjęła cios (arkusze D-326, 23.12.2026)
+		local v = (D:cfZiemi().Position - self.aktorzy[z.kto]:cfZiemi().Position) * Vector3.new(1, 0, 1)
+		for _, o in self.ozdoby do
+			if o.trafiony and o.aktor == D and not o.zniszczona then
+				o:trafiony(self:punktCiosu(ev), if v.Magnitude > 0.05 then v.Unit else D:cfZiemi().LookVector * -1)
+			end
+		end
+	end
 	if z.typ == "unik" then
 		-- 28.11 (D-169): dymek po angielsku — unik przeciwnika to „MISS!” gracza, unik gracza „DODGE!”
 		self.ui:napis(glowa, if cel == "wrog" then "MISS!" else "DODGE!", "unik", nil, los:NextNumber(-7, 7), nil, cel)
@@ -3043,11 +3052,29 @@ function Sesja:ujecieSurowe(uj, tau: number): (Vector3, Vector3, number)
 	elseif typ == "naSiebie" then
 		local k = gladko(lt / 1.4)
 		local f = g.kier[A]
+		local cel = Vector3.new(xA + f * 0.3, 0.5 * hA, 0)
+		local chce = uj.ev and uj.ev.choreo and uj.ev.choreo.odPrzodu
+		if chce and hA <= DUZY then
+			-- `odPrzodu` we wpisie umiejętności (stopnie): z boku pierś zasłania broń w prawej łapie, więc kamera staje
+			-- bliżej i obraca się w stronę twarzy — najwyżej tyle, żeby przeciwnik został poza kadrem
+			local d = odlDlaWys(hA, 50, wA) * 1.05
+			local function miejsce(kat: number): Vector3
+				return Vector3.new(xA + f * d * math.sin(rad(kat)), 0.55 * hA + 0.5, d * math.cos(rad(kat)))
+			end
+			if not uj.katPrzodu then
+				local obcy = self:probkiAktora(if A == "gracz" then "wrog" else "gracz")
+				while chce > 27 and ulamekWKadrze(obcy, miejsce(chce), cel, 50) > 0 do
+					chce -= 3
+				end
+				uj.katPrzodu = chce
+			end
+			return miejsce(uj.katPrzodu) - Vector3.new(0, 0, 0.5 * k), cel, 50
+		end
 		local d = odlDlaWys(hA, 42, wA) * 1.05
 		if hA > DUZY then
 			d = math.max(d, odlDlaGory(hA, 0.5 * hA, 42) / 0.88)
 		end
-		return Vector3.new(xA + f * d * 0.45, 0.55 * hA + 0.5, d * 0.88 - 0.6 * k), Vector3.new(xA + f * 0.3, 0.5 * hA, 0), 42
+		return Vector3.new(xA + f * d * 0.45, 0.55 * hA + 0.5, d * 0.88 - 0.6 * k), cel, 42
 	elseif typ == "efekt" then
 		local k = gladko(lt / 1.4)
 		local f = g.kier[A]

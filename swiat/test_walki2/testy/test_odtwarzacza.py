@@ -744,7 +744,7 @@ class Pokrycie(unittest.TestCase):
         krain = krainy_z_play()
         kto.update({k: set(um) for k, um in krain.items()})
         dodatkowe = {"pocisk", "wybuch", "aura", "smuga", "fala", "pazury", "pazuryKrzyz", "kly", "wstrzas", "grot", "nazwa", "wyglady", "dzwiekUderzenia",
-                     "dzwiekWypuszczenia", "dzwiekWbudowany", "kolor", "skalaWybuchu", "scenka", "wariant", "stop", "zWybuchem", "wlasnyLot", "bron", "dojazd"}
+                     "dzwiekWypuszczenia", "dzwiekWbudowany", "kolor", "skalaWybuchu", "scenka", "wariant", "stop", "zWybuchem", "wlasnyLot", "bron", "dojazd", "odPrzodu"}
         for klucz, um in WPISY.items():
             for uid, pelny in um.items():
                 self.assertIn(uid, kto.get(klucz, ()), "%s nie ma umiejętności %s" % (klucz, uid))
@@ -762,6 +762,8 @@ class Pokrycie(unittest.TestCase):
                         self.assertEqual(w.get("nazwa"), stara, "%s: przepisz nazwę umiejętności na ekranie" % gdzie)
                     self.assertIn(w.get("scenka"), Zrodla.SCENKI, gdzie)
                     self.assertLessEqual(w.get("stop", 0), 0.12, gdzie)
+                    if "odPrzodu" in w:                         # kamera „na siebie” od przodu: tylko w tym stylu, kąt w stopniach
+                        self.assertTrue(w["styl"] == "na_siebie" and 27 <= w["odPrzodu"] <= 60, "%s: odPrzodu" % gdzie)
                     if w["styl"] == "pocisk":
                         self.assertIn(w.get("pocisk"), Zrodla.POCISKI, gdzie)
                     for pole in ("wybuch", "aura"):
@@ -1113,6 +1115,8 @@ class Skladnia(unittest.TestCase):
             tekst = czytaj(os.path.join(ZRODLA, f))
             bez_kom, bez_kom_nap = SL.rozbierz(tekst)
             bledy += SL.bilans(bez_kom_nap, f) + SL.straznik(tekst, f)
+            if len(tekst) > 196000:                             # Studio nie przyjmie skryptu dłuższego niż 200 000 znaków
+                bledy.append("%s: %d znaków, limit skryptu w Studio to 200 000 — przenieś część do nowego pliku" % (f, len(tekst)))
             try:
                 LM.Parser(bez_rzutowan(tekst), f, LM.Interpreter()).program()
             except LM.BladSkladni as e:

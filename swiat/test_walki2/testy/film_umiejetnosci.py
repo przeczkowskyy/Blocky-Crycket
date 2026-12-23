@@ -147,14 +147,16 @@ local od, do_ = %f, %f
 st:Invoke("przewinDo", od)
 local h = os.clock()
 while os.clock() - h < 1.0 do RS.RenderStepped:Wait() st:Invoke("przewin", 0) end
-local a, n, start = DateTime.now().UnixTimestampMillis, 0, os.clock()
+local a, n, start, grane, lista = DateTime.now().UnixTimestampMillis, 0, os.clock(), {}, {}
 while true do
 	local dt = RS.RenderStepped:Wait()
 	local s = st:Invoke("przewin", math.min(dt, 0.05))
 	n += 1
+	local um = tostring(s.kto) .. ":" .. tostring(s.umiejetnosc)
+	if not grane[um] then grane[um] = true table.insert(lista, um) end
 	if s.faza ~= "odtwarzanie" or (s.tau or 0) >= do_ or os.clock() - start > 14 then break end
 end
-return string.format("%%d %%d %%d", a, DateTime.now().UnixTimestampMillis, n)
+return string.format("%%d %%d %%d %%s", a, DateTime.now().UnixTimestampMillis, n, table.concat(lista, ","))
 '''
 
 
@@ -257,9 +259,14 @@ PIERWSZA = {"wojownik": "ciecie", "zwiadowca": "uderzenie_z_gory", "mag": "kula_
 ZESTAW_BOHATERA = {"@wskrzeszenie": "wskrzeszenie", "@leczenie": "bizuteria"}
 
 
+def ze_sciezki(p):
+    """Umiejętność gracza spoza wzorcowego bohatera (ze ścieżki klasy)."""
+    return p[4] in S.UMIEJETNOSCI and (len(p) < 6 or p[5] == "gracz") and p[4] not in WZ.postac(p[0], int(p[2]))["umiejetnosci"]
+
+
 def bohater(p):
     # Karol 22.12 (D-325): umiejętność z drzewka spoza wzorca — bohater z pierwszą umiejętnością klasy i tą jedną
-    if p[4] in S.UMIEJETNOSCI and (len(p) < 6 or p[5] == "gracz") and p[4] not in WZ.postac(p[0], int(p[2]))["umiejetnosci"]:
+    if ze_sciezki(p):
         return WZ.postac(p[0], int(p[2]), umiejetnosci=[PIERWSZA[p[0]], p[4]])
     return ZES.postac(ZESTAW_BOHATERA.get(p[4], "wzorcowa"), p[0], int(p[2]))
 
@@ -293,7 +300,11 @@ def main():
     plan = []
     krainy = przeciwnicy_krain()
     uzyte = {}
-    for w in [x for y in a.wpisy for x in ZESTAWY.get(y, [y])]:
+    wpisy = [x for y in a.wpisy for x in ZESTAWY.get(y, [y])]
+    if not a.goraco and any(ze_sciezki(w.split(":")) for w in wpisy):   # serwer walk zna tylko bohaterów wzorcowych
+        a.goraco = True
+        log("umiejętność ze ścieżki klasy: włączam --goraco (moduły z dysku; po wdrożeniu dają ten sam obraz)")
+    for w in wpisy:
         p = w.split(":")
         kto = p[5] if len(p) > 5 else "gracz"
         walka = S.symuluj(bohater(p), {"potwor": p[1], "poziom": int(p[2])}, int(p[3]))
@@ -365,7 +376,10 @@ def main():
             if r["is_error"]:
                 log("BŁĄD video_capture:", r["text"][:200])
                 continue
-            ms = [int(x) for x in s.luau(JEDZ % (max(0.05, z["t"] - a.przed), z["t"] + z["trwa"] + a.po)).split()]
+            jazda = s.luau(JEDZ % (max(0.05, z["t"] - a.przed), z["t"] + z["trwa"] + a.po)).split()
+            ms, grane_um = [int(x) for x in jazda[:3]], "".join(jazda[3:]).split(",")
+            if not p[4].startswith("@") and "%s:%s" % (p[5] if len(p) > 5 else "gracz", p[4]) not in grane_um:
+                log("BŁĄD: na filmie nie ma „%s”, zagrało: %s" % (p[4], ", ".join(grane_um)))
             zapis = json.loads(s.call("video_capture", {"is_start": False, "datamodel_type": "Client"}, timeout=300)["text"])
             film = zapis["artifacts"]["video"]
             nazwa = os.path.join(a.folder, "%s_%s%s" % (a.znak, p[4].replace("@", ""), "_" + p[1] if len(p) > 5 and p[5] == "wrog" else ""))
