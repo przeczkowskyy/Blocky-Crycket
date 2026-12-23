@@ -65,6 +65,8 @@ tags: [produkcja, zadania]
   - [x] Umiejętności Orła i Kamiennego Pasterza (5 z 11 w Górach) według arkuszy: lodowe pióra, klatka z piór, wielka laska z dzwonem, kamienna owca, wiatr ze szczytu — w Studio, próby w Play przeszły · agent Pawła, sesja 5 · #gra/bc · ✅ 2026-12-23
   - [x] Umiejętności Gór, pozostałe 6 z 11 według arkuszy: wielkie rogi, złoty dzwon, pięć kilofów, gwizdek, bryła lodu, wielka śnieżka — w Studio, próby w Play przeszły · agent Pawła, sesja 1 · #gra/bc · ✅ 2026-12-23
   - [ ] Paweł: ocena nowych umiejętności Gór (filmy w raporcie `r-20261223-091752-7cc6`) · Paweł · #gra/bc
+  - [x] Bell Toll Kamiennego Pasterza od nowa po uwadze Pawła („słabo wygląda”): hak pod śniegiem, ogromna laska nad kotem, wielki dzwon bije trzy razy — w Studio, nieopublikowane · agent Pawła · #gra/bc · ✅ 2026-12-23
+  - [ ] Paweł: ocena nowego Bell Toll (film w raporcie `r-20261223-144205-2ee5`) · Paweł · #gra/bc
   - [ ] Po wydaniu z nowymi umiejętnościami: usunąć dawne scenki z `ScenkiWalki.luau`. Dziś są wersją zapasową (gra używa ich, gdy nowej scenki nie ma w wydaniu), a plik ma 182 z 200 tys. dozwolonych znaków · agent Pawła · #niski #gra/bc
   - [x] Jeden stan = jeden wygląd na postaci (D-329): dziewięć wspólnych ozdób zamiast ok. 70, ogłuszenie to gwiazdki nad głową — w Studio, próby w Play przeszły · agent Pawła, sesja 1 · #gra/bc · ✅ 2026-12-23
   - [ ] Paweł: ocena wspólnych wyglądów stanów (film w raporcie `r-20261223-095426-9cde`, pytanie 279) · Paweł · #gra/bc

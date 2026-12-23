@@ -166,6 +166,10 @@ Dopisane przy Pustyni (`ScenkaKlepsydra`, `ScenkaSfinks`):
 94. **Kropla:** kula i trójkąt styczny do niej (`K.zab`), w neonie, bo bez cieniowania nie widać łączenia. Elipsoidy jedna na drugiej robią kręgla z obręczami. Płomyk (też neon) może być z trzech elipsoid.
 95. **Dwa bloki obrócone o 45° to nie ośmiokąt**, tylko paczka ze wstążką. Kamień rób z `K.heks` i jasnej płytki na wierzchu, kryształ z jasnej i ciemnej połowy ze szpicem `K.zab`.
 96. **Ozdoba, która znika, nie może zgasnąć nagle.** Kamera bierze z niej `czubek` i `wiek`, więc przy nagłym końcu kadr skacze. Przy pożegnaniu cofaj `wiek` do zera i dopiero potem usuń bryły (wzór: `stan()` w `ScenkaStany.luau`).
+97. **Efekt „słabo wygląda”, choć ma wszystkie elementy arkusza?** Zwykle żaden nie jest główny. Wybierz jeden duży przedmiot z nazwy ciosu (Bell Toll = dzwon), daj mu 0,8 s na scenie i resztę mu podporządkuj. Szybko wirujący przedmiot razem ze smugą wygląda jak połamane koło.
+98. **Efekt ma pasować do klipu.** Pasterz wali kosturem w ziemię, więc cios idzie pod ziemią i wychodzi pod kotem. Rzucona druga laska przeczyła temu, co robił.
+99. **Złoto obok rudego kota ginie.** Wielki złoty przedmiot odsuń co najmniej 4 study od środka kota, korpus daj z ciemniejszego brązu (`#D8641C`), a czyste złoto zostaw na brzegi.
+100. **Grube obręcze i rury rób z walców** ustawionych wzdłuż toru, a znikanie licz samą grubością. Maska zmniejsza też długość klocków i obręcz rozpada się na kreski.
 
 ## Nowy potwór w kilka minut
 - Kraina z własnymi wybuchami (Pustynia, Góry, później Lodowiec): dopisz scenkę składaną z opisu, `Scenki.nazwa = zloz({ zbiera = …, krag = …, fala = …, obloki = … })`, i wpis w `Choreografie.SCENKI_AKTORA`. `zWybuchem = true` zostawia dotychczasowy wybuch.

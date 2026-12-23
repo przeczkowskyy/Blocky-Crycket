@@ -2,10 +2,9 @@
 	ScenkaPasterz — umiejętności Kamiennego Pasterza (strażnik Gór) według arkuszy assets/refs/vfx_umiejetnosci/gory_bell_toll.jpg,
 	gory_stone_sheep.jpg i gory_summit_wind.jpg (D-326). Jedna umiejętność = jedna funkcja niżej.
 
-	  ogluszajace_uderzenie  Bell Toll    pod drewnianym hakiem buja się złoty dzwon → Pasterz ciska wielką laską, która wiruje jak
-	                                      bumerang, a za nią ciągnie się półksiężyc z drewna → hak łapie kota, dookoła stają trzy złote
-	                                      obręcze jak brama → zostaje granitowa płyta z rytem laski, a kot ma na głowie za duży kapelusz
-	                                      pasterza i trzy dzwonki (ogłuszenie)
+	  ogluszajace_uderzenie  Bell Toll    na kosturze rośnie i bije dzwon → kostur wali w ziemię, a hak pruje pod śniegiem ku kotu →
+	                                      wystrzeliwuje ogromna laska, zagina się nad kotem, za jego plecami bije wielki dzwon: trzy
+	                                      uderzenia, trzy grube obręcze → zostaje granitowa płyta z rytem laski
 	  miazdzacy_cios         Stone Sheep  ze śniegu wyłamuje się głaz z rogami → wielka kamienna owca galopuje i taranuje kota, rozpada
 	                                      się na głazy i wełnę, a trzy małe owieczki przeskakują nad kotem → ślady kopytek na śniegu,
 	                                      nad pogiętą tarczą skaczą trzy owieczki (zdarty pancerz)
@@ -66,129 +65,222 @@ local function drobiazgi(K)
 end
 
 ------------------------------------------------------------------ BELL TOLL
+--[[ Wersja 2 (23.12.2026, Paweł: „słabo wygląda”). Było: wirująca laska z półksiężycem wyglądała jak połamane koło, a dzwon ginął.
+	Jest: jego własny dzwon rośnie i bije → kostur wali w ziemię (tak gra klip) → hak pruje pod śniegiem ku kotu i nurkuje →
+	pod kotem wystrzeliwuje ogromna laska, zagina się nad jego głową, a za jego plecami bije wielki dzwon: trzy uderzenia, trzy
+	grube obręcze. Potem laska chowa się w ziemi i zostaje płyta z jej rytem. ]]
 local function laska(K, Scenki, Efekty, R)
 	local ruch, po, gladko, wybicie, sprezyscie = K.ruch, K.po, K.gladko, K.wybicie, K.sprezyscie
 
-	-- wielka laska: drzewce, zawinięty hak, na końcu haka dzwon; środek mniej więcej w połowie (wysokość ok. 8)
-	local LASKA = K.przedmiot("pasterz_wielka_laska", K.razem({ { { "blok", 0.72, 3, 0.72, -0.1, -2.7, 0, DREWNO, 0, 0, 3 }, { "blok", 0.62, 2.9, 0.62, 0, 0.1, 0, DREWNO_J, 0, 0, -2 }, { "blok", 0.84, 0.5, 0.84, -0.1, -3.1, 0, DREWNO_C } } },
-		{ K.luk({ R = 1.25, szer = 0.66, gr = 0.72, n = 8, od = -28, do_ = 196, barwy = { DREWNO, DREWNO_J } }), 1.2, 1.95, 0 }, { dzwon(1.25), 2.36, 1.15, 0 }))
-	-- półksiężyc zamachu: słoje drewna, od środka złota krawędź
-	local PL = 9
-	local POLKSIEZYC = K.przedmiot("pasterz_polksiezyc", K.razem({ K.luk({ R = 4.1, szer = 1.7, gr = 0.4, n = PL, od = -20, do_ = 190, barwy = { DREWNO, DREWNO_J, DREWNO_C }, ostro = true }) }, { K.luk({ R = 2.62, szer = 0.42, gr = 0.5, n = PL, od = -8, do_ = 178, barwy = { ZLOTO_J, ZLOTO }, ostro = true }) }))
-	-- zbieranie: dzwon pod hakiem i dwa złote łuki po bokach
-	local HAK_M = K.przedmiot("pasterz_hak_z_dzwonem", K.razem({ K.luk({ R = 0.8, szer = 0.44, gr = 0.5, n = 6, od = 30, do_ = 280, barwy = { DREWNO, DREWNO_J } }), 0, 1.5, 0 }, { dzwon(1.9), 0.1, 0.7, 0 }))
-	local LUK_Z = K.przedmiot("pasterz_zloty_luk", K.luk({ R = 2.5, szer = 0.62, gr = 0.4, n = 7, od = -48, do_ = 48, barwy = { ZLOTO_J, ZLOTO }, ostro = true }))
-	-- hak wokół kota: otwarta obręcz przy ziemi, z niej wyrasta zawijas z dzwonem (po stronie +X)
-	local HAK = K.przedmiot("pasterz_hak_wokol", K.razem({ K.luk({ R = 2.3, szer = 0.66, gr = 0.62, n = 12, od = 24, do_ = 352, barwy = { DREWNO, DREWNO_J } }), 0, 0, 0, -90 },
-		{ K.luk({ R = 0.86, szer = 0.56, gr = 0.6, n = 6, od = -20, do_ = 186, barwy = { DREWNO_J, DREWNO } }), 3.1, 1.3, 0 }, { { { "blok", 0.6, 1.5, 0.6, 2.24, 0.7, 0, DREWNO } } }, { dzwon(1), 3.9, 1, 0 }))
-	-- złota obręcz stojąca jak brama (otwarta u dołu), R = 1
-	local OBRECZ = K.przedmiot("pasterz_obrecz", K.luk({ R = 1, szer = 0.12, gr = 0.14, n = 11, od = -32, do_ = 212, barwy = { ZLOTO_J, ZLOTO } }))
-	-- płyta granitu z rytem laski, pęknięciami i mchem (płasko: X w prawo, −Z w głąb)
-	local plyta = { { { { "walec", 0.22, 6, 6, 0, 0, 0, GRAN_C, 0, 0, 90 }, { "walec", 0.28, 5.6, 5.6, 0, 0, 0, GRAN_J, 0, 0, 90 } } } }
-	for i, q in { { 25, 1.3, 2.1 }, { 105, 1, 2.2 }, { 205, 1.4, 2 }, { 300, 1.2, 2.1 } } do
-		local a = rad(q[1])
-		table.insert(plyta, { { { "blok", q[2], 0.1, 0.14, math.cos(a) * q[3], 0.13, math.sin(a) * -q[3], GRAN_C, 0, q[1] + 16 * (i % 2), 0 } } })
-		table.insert(plyta, { { { "elipsa", 1.15, 0.5, 0.8, math.cos(a + 0.5) * 2.85, 0.06, math.sin(a + 0.5) * -2.85, if i % 2 == 0 then SWIERK_J else SWIERK, 0, q[1], 0 } } })
+	-- rura z walców wzdłuż punktów { x, y, z }: gładkie grube drewno albo obręcz (z klocków `K.luk` wychodzą klepki od beczki)
+	local function rura(p, d0: number, d1: number, barwy)
+		local l, n = {}, #p - 1
+		for i = 1, n do
+			local a, e = V(p[i][1], p[i][2], p[i][3] or 0), V(p[i + 1][1], p[i + 1][2], p[i + 1][3] or 0)
+			local os, sr = e - a, (a + e) / 2
+			local d = d0 + (d1 - d0) * (i - 0.5) / n
+			local x = os.Unit
+			local z = Vector3.zAxis
+			l[i] = { "walec", os.Magnitude + 0.3 * d, d, d, sr.X, sr.Y, sr.Z, barwy[(i - 1) % #barwy + 1], rot = CFrame.fromMatrix(Vector3.zero, x, z:Cross(x), z) }
+		end
+		return l
 	end
-	table.insert(plyta, { K.razem({ K.luk({ R = 0.72, szer = 0.34, gr = 0.12, n = 6, od = -40, do_ = 190, barwy = { GRAN_C } }), 0.5, 0.75, 0 }, { { { "blok", 0.34, 2.4, 0.12, -0.5, -0.5, 0, GRAN_C, 0, 0, -12 } } }), 0, 0.12, 0, -90 })
+	local function lukPkt(x: number, y: number, r0: number, od: number, do_: number, n: number, t)
+		for i = 0, n do
+			local a = rad(od + (do_ - od) * i / n)
+			table.insert(t, { x + math.cos(a) * r0, y + math.sin(a) * r0 })
+		end
+		return t
+	end
+	-- przedmiot i jego odbicie: [1] cios leci na ekranie w prawo, [-1] w lewo
+	local function para(nazwa: string, lista)
+		return { [1] = K.przedmiot(nazwa, lista), [-1] = K.przedmiot(nazwa .. "_l", K.lustro(lista)) }
+	end
+
+	-- ogromna laska: drzewce po stronie Pasterza (x = −2,9), łuk nad kotem, koniec daleko za jego plecami (4,6; 5): tam wisi
+	-- dzwon, bo złoto tuż przy rudym kocie zlewa się z nim; poniżej y = 0 jest pod ziemią
+	local KON = { 4.6, 5 }
+	local pkt = lukPkt(0.9, 4.9, 3.7, 178, 2, 9, { { -2.6, -4 }, { -2.75, -0.6 }, { -2.85, 2.2 } })
+	local kostur = rura(pkt, 1.3, 0.86, { DREWNO, DREWNO_J })
+	table.insert(kostur, { "walec", 0.66, 1.56, 1.56, -2.8, 4.3, 0, CZERW, 0, 0, 86 })
+	table.insert(kostur, { "walec", 0.26, 1.66, 1.66, -2.79, 4.74, 0, ZLOTO, 0, 0, 84 })
+	table.insert(kostur, { "kula", 1.15, 1.15, 1.15, KON[1], KON[2] - 0.1, 0, DREWNO_C })
+	table.insert(kostur, { "blok", 0.55, 1, 0.55, -3.4, 2, 0.1, DREWNO_J, 0, 0, 48 })
+	local KOSTUR = para("pasterz_wielka_laska", kostur)
+	-- dzwon: ucho w (0, 0, 0), kielich w dół, wokół złoty pasek; serce osobno, bo bije w przeciwną
+	-- stronę. Korpus z ciemniejszego brązu: samo złoto ma w grze barwę kota i zlewa się z nim
+	local BRAZ = "#D8641C"
+	local function wielkiDzwon(w: number)
+		return { { "walec", 0.2 * w, 0.44 * w, 0.44 * w, 0, -0.04 * w, 0, ZLOTO_C, 0, 90, 0 }, { "elipsa", 0.86 * w, 0.8 * w, 0.86 * w, 0, -0.46 * w, 0, BRAZ }, { "walec", 0.44 * w, 0.9 * w, 0.9 * w, 0, -0.68 * w, 0, BRAZ, 0, 0, 90 },
+			{ "walec", 0.26 * w, 1.06 * w, 1.06 * w, 0, -0.96 * w, 0, BRAZ, 0, 0, 90 }, { "walec", 0.2 * w, 1.34 * w, 1.34 * w, 0, -1.14 * w, 0, ZLOTO_J, 0, 0, 90 }, { "walec", 0.08 * w, 1.1 * w, 1.1 * w, 0, -1.23 * w, 0, ZLOTO_C, 0, 0, 90 },
+			{ "walec", 0.09 * w, 0.97 * w, 0.97 * w, 0, -0.62 * w, 0, ZLOTO_J, 0, 0, 90 } }
+	end
+	local DZWON = K.przedmiot("pasterz_wielki_dzwon", wielkiDzwon(1))
+	local SERCE = K.przedmiot("pasterz_serce_dzwonu", { { "kula", 0.4, 0.4, 0.4, 0, -1.3, 0, ZLOTO_C } })
+	local LUK_Z = K.przedmiot("pasterz_zloty_luk", K.luk({ R = 2.5, szer = 0.85, gr = 0.5, n = 7, od = -50, do_ = 50, barwy = { ZLOTO_J, ZLOTO }, ostro = true }))
+	-- kra granitu ze śniegiem: wypycha ją hak
+	local KRA = K.przedmiot("pasterz_kra", { { "blok", 1.7, 0.7, 1.4, 0, 0, 0, GRAN, 0, 14, 0 }, { "blok", 1.5, 0.26, 1.2, 0, 0.42, 0, SNIEG, 0, 14, 0 } })
+	-- płyta granitu z rytem laski, pęknięciami i mchem (płasko: X w prawo, −Z w głąb)
+	local plyta = { { { { "walec", 0.3, 6.6, 6.6, 0, 0, 0, GRAN_C, 0, 0, 90 }, { "walec", 0.4, 6.1, 6.1, 0, 0, 0, GRAN_J, 0, 0, 90 } } } }
+	for i, q in { { 25, 1.5, 2.2 }, { 110, 1.3, 2.3 }, { 235, 1.6, 2.1 } } do
+		local a = rad(q[1])
+		table.insert(plyta, { { { "blok", q[2], 0.1, 0.2, math.cos(a) * q[3], 0.18, math.sin(a) * -q[3], GRAN_C, 0, q[1] + 16 * (i % 2), 0 } } })
+		if i > 1 then
+			table.insert(plyta, { { { "elipsa", 1.4, 0.7, 1, math.cos(a + 0.5) * 3, 0.1, math.sin(a + 0.5) * -3, if i == 2 then SWIERK_J else SWIERK, 0, q[1], 0 } } })
+		end
+	end
+	table.insert(plyta, { K.razem({ K.luk({ R = 0.9, szer = 0.42, gr = 0.12, n = 5, od = -40, do_ = 190, barwy = { LEB } }), 0.5, 0.75, 0 }, { { { "blok", 0.42, 2.6, 0.12, -0.6, -0.6, 0, LEB, 0, 0, -12 } } }), 0, 0.17, 0, -90 })
 	local PLYTA = K.przedmiot("pasterz_plyta", K.razem(table.unpack(plyta)))
 	local PATYK = K.przedmiot("pasterz_patyk", { { "blok", 1.1, 0.26, 0.26, 0, 0, 0, DREWNO }, { "blok", 0.5, 0.2, 0.2, 0.16, 0.22, 0, DREWNO_J, 0, 0, 48 } })
-	-- stan: za duży kapelusz pasterza, przekrzywiony, z załamanym czubkiem
+	-- stan (wersja zapasowa, od D-329 gra wspólny wygląd): za duży kapelusz pasterza, przekrzywiony, z załamanym czubkiem
 	local KAPELUSZ = K.przedmiot("pasterz_kapelusz", { { "walec", 0.24, 3.1, 3.1, 0, 0, 0, DREWNO, 0, 0, 90 }, { "blok", 1.1, 0.22, 2.5, -1.2, 0.08, 0, DREWNO_J, 0, 0, -14 }, { "walec", 0.36, 1.74, 1.74, 0, 0.24, 0, DREWNO_C, 0, 0, 90 }, { "walec", 0.6, 1.6, 1.6, 0, 0.6, 0, DREWNO_J, 0, 0, 90 },
 		{ "walec", 0.62, 1.2, 1.2, -0.1, 1.06, 0, DREWNO, 0, 0, 98 }, { "walec", 0.6, 0.8, 0.8, -0.06, 1.46, 0, DREWNO_J, 0, 0, 70 }, { "elipsa", 0.86, 0.46, 0.46, 0.34, 1.6, 0, DREWNO, 0, 0, -28 } })
 
-	Efekty.POCISKI.pasterz_laska = K.pocisk(function(b)
-		local la, pk, g = K.bryly(b, LASKA), K.bryly(b, POLKSIEZYC), { K.bryly(b, R.GALAZKA), K.bryly(b, R.GALAZKA) }
-		return function(c, wiek, u)
-			local w = (0.95 - 0.2 * u) * math.min(1, wiek * 10)
-			local e = c * CFrame.new(-1.2, 1.1 + 0.7 * math.sin(math.pi * u), 0)
-			local a = -wiek * 15
-			la(e * CFrame.Angles(0, 0, a) * CFrame.new(0, 0.3 * w, 0.15), w)
-			pk(e * CFrame.Angles(0, 0, a + 0.5), 0.98 * w, nil, function(i)
-				return math.clamp(u * 5 - ((i - 1) % PL) * 0.12, 0, 1)
-			end)
-			for i, rys in g do
-				rys(c * CFrame.new(-4.6 - 1.4 * i, 1.3 * math.sin(wiek * 9 + i * 2.6), 0.5) * CFrame.Angles(0, 0, wiek * 11 * (if i == 1 then 1 else -1)), 1.5 * math.clamp(wiek * 7 - i * 0.4, 0, 1))
-			end
-		end
+	-- pocisk istnieje tylko dla odtwarzacza (czas lotu): hak prowadzi pod ziemią faza „wypuszczenie”
+	Efekty.POCISKI.pasterz_laska = K.pocisk(function()
+		return function() end
 	end)
 
-	-- hak łapie to, co stoi w `gdzie()`, i zaciska się; bok = 1: zawijas z dzwonem w prawo na ekranie
-	local function lapie(fx, gdzie: () -> Vector3, w: number, bok: number, czas: number)
-		K.pokaz(fx, HAK, { czas = czas, w = w, rosnie = 0, znika = 0.18, ruch = function(wiek)
-			local spada = 1 - math.min(1, wiek / 0.09)
-			local zacisk = 1 + 0.35 * math.exp(wiek * -11) + 0.05 * math.exp(wiek * -5) * math.sin(wiek * 40)
-			return K.kuKamerze(gdzie()) * CFrame.new(0, (0.55 + 3 * spada) * w, 0) * CFrame.Angles(0, (if bok < 0 then math.pi else 0) + 0.35 * bok, 0) * CFrame.Angles(0, 0, 0.12 * math.exp(wiek * -6) * math.sin(wiek * 30)), zacisk
-		end })
+	-- fala jednego uderzenia dzwonu: gruba złota obręcz rośnie od dzwonu i cienieje (p = środek nad ziemią); dolna część chowa się
+	-- w ziemi, więc stoi jak brama. Grubość liczona osobno, bo pomniejszane klocki rozpadałyby się na kreski
+	local OBR, OBR_OD, OBR_KROK = 12, rad(-46), rad(272) / 12
+	local function obrecz(fx, p: Vector3, r0: number, r1: number, czas: number, z: number)
+		ruch(fx, czas, function(b)
+			local l = {}
+			for i = 1, OBR do
+				l[i] = b("walec", K.hex(if i % 2 == 0 then ZLOTO_J else ZLOTO), Enum.Material.SmoothPlastic)
+			end
+			return function(wiek, u)
+				local R = (r0 + (r1 - r0) * wybicie(u)) * (1 + 0.025 * math.sin(wiek * 70))
+				local d = 0.95 * math.min(1, 0.45 + u * 4) * (1 - gladko((u - 0.45) / 0.55))
+				local c = K.kuKamerze(p) * CFrame.new(0, 0, z)
+				for i, q in l do
+					local kat = OBR_OD + OBR_KROK * (i - 0.5)
+					K.ust(q, V(2 * R * math.tan(OBR_KROK / 2) + 0.16 * d, d, d), c * CFrame.new(math.cos(kat) * R, math.sin(kat) * R, 0) * CFrame.Angles(0, 0, kat + math.pi / 2))
+				end
+			end
+		end)
 	end
-	-- trzy złote obręcze stają jedna w drugiej jak brama i drżą od dźwięku
-	local function brama(fx, z: Vector3, H: number, czas: number, ile: number)
-		for i = 1, ile do
-			po(fx, 0.07 * (i - 1), function()
-				K.pokaz(fx, OBRECZ, { czas = czas - 0.05 * i, w = 1, rosnie = 0, znika = 0.2, ruch = function(wiek)
-					local r = H * (0.66 + 0.17 * i)
-					local drzy = math.exp(wiek * -5) * math.sin(wiek * 60 + i) * 0.05
-					return K.kuKamerze(z) * CFrame.new(0, r * 0.52, 0.9 - 0.75 * i) * CFrame.Angles(0, 0.2 * math.sin(wiek * 9 + i * 2) * math.exp(wiek * -3), 0), r * (0.35 + 0.65 * sprezyscie(wiek / 0.18) + drzy)
-				end })
+	local ODSTEP = 0.26 -- co ile sekund bije dzwon
+	--[[ Laska wystrzeliwuje z ziemi wokół `gdzie()`: drzewce od strony Pasterza, łuk nad głową, dzwon za plecami. bicie = chwile
+		uderzeń dzwonu; schowaj = kiedy zjeżdża pod ziemię ]]
+	local function wystrzal(fx, kier: Vector3, gdzie: () -> Vector3, w: number, bicie, schowaj: number)
+		local t1 = bicie[1]
+		ruch(fx, schowaj + 0.22, function(b)
+			local _, zn = K.ukladCiosu(gdzie(), kier)
+			local la, dz, se = K.bryly(b, KOSTUR[zn]), K.bryly(b, DZWON), K.bryly(b, SERCE)
+			return function(wiek)
+				local gora = 1 - math.exp(wiek * -26) * math.cos(wiek * 30) -- wyskakuje, przestrzela i siada
+				local dol = gladko((wiek - schowaj) / 0.2)
+				local c = K.kuKamerze(gdzie()) * CFrame.new(0, (-9.4 * (1 - gora) - 9.6 * dol * dol) * w, -0.4) * CFrame.Angles(0, 0, 0.1 * zn * math.exp(wiek * -5) * math.sin(wiek * 22))
+				la(c, w)
+				local faza = math.pi * (wiek - t1) / ODSTEP
+				local kat = 0.62 * zn * math.exp(math.max(wiek - t1, 0) * -1.2) * math.cos(faza) * math.min(1, wiek / math.max(t1, 0.05))
+				local h = c * CFrame.new(KON[1] * zn * w, (KON[2] - 0.35) * w, 0.1) * CFrame.Angles(0, 0, kat)
+				dz(h, 3 * w)
+				se(h * CFrame.Angles(0, 0, kat * 0.3), 3 * w)
+			end
+		end)
+		for i, t in bicie do
+			po(fx, t, function()
+				local p = K.kuKamerze(gdzie())
+				local _, zn = K.ukladCiosu(gdzie(), kier)
+				local sr = (p * CFrame.new(KON[1] * zn * w * 0.8, 3 * w, 0)).Position
+				obrecz(fx, sr, 2.2 * w, (4.6 + 0.6 * i) * w, 0.5, -1.7 - 0.5 * i)
 			end)
 		end
 	end
 
 	Scenki.pasterz_hak_i_dzwon = {
 		start = function(fx, k)
-			-- dzwon pod hakiem buja się przed Pasterzem (jego własny chowa się pod paskiem życia), po bokach dwa złote łuki
+			-- jego własny dzwon na kosturze rośnie i bije, po bokach dwa złote łuki
 			local A, T = k.A, math.max(0.3, k.czas)
-			local baza = A:cfZiemi().Position + k.kier * 4.2
-			ruch(fx, T + 0.1, function(b)
-				local h, l = K.bryly(b, HAK_M), { K.bryly(b, LUK_Z), K.bryly(b, LUK_Z) }
+			local kosc = A.model and A.model:FindFirstChild("Dzwon")
+			local stoi = A:cfZiemi().Position
+			ruch(fx, T + 0.34, function(b)
+				local d, l = K.bryly(b, DZWON), { K.bryly(b, LUK_Z), K.bryly(b, LUK_Z) }
 				return function(wiek, u)
-					local c = K.kuKamerze(baza) * CFrame.new(0, 6.6, 4.5)
-					local g = sprezyscie(wiek / 0.15) * (1 - gladko((u - 0.86) / 0.14))
-					local buja = 0.55 * math.sin(wiek * 17)
-					h(c * CFrame.new(0, 2.2, 0) * CFrame.Angles(0, 0, buja) * CFrame.new(0, -2.2, 0), 1.35 * g)
+					local p = if kosc and kosc:IsA("BasePart") then kosc.CFrame.Position else stoi + k.kier * 5 + V(0, 12, 0)
+					-- przed głową i bliżej kota niż prawdziwy: w zamachu kostur chowa się za Pasterzem i pod paskami życia
+					local c = K.kuKamerze(V(p.X, math.min(p.Y, stoi.Y + 12), p.Z) + k.kier * 3.4) * CFrame.new(0, 0, 4)
+					local g = gladko(wiek / (T * 0.8)) * (1 - gladko((u - 0.8) / 0.2))
+					local bum = math.exp(math.max(wiek - T, 0) * -9) * (if wiek >= T then 1 else 0)
+					d(c * CFrame.Angles(0, 0, 0.5 * math.sin((wiek - T) * 15)), (2.6 + 0.8 * bum) * g)
 					for i, rys in l do
-						local zn = if i == 1 then 1 else -1
-						local fala = (wiek * 4 + i * 0.5) % 1
-						rys(c * CFrame.Angles(0, if zn < 0 then math.pi else 0, 0), g * (0.85 + 0.35 * fala))
+						rys(c * CFrame.new(0, -2, 0) * CFrame.Angles(0, if i == 2 then math.pi else 0, 0), g * (1.25 - 0.35 * gladko(wiek / T) + 0.75 * bum))
 					end
 				end
 			end)
 		end,
 		wypuszczenie = function(fx, k)
+			local T, w = k.czas, przyKocie(K, k.D)
+			local stopa = K.punktA(k.A, "Bron", 0) -- koniec kostura: tu wali w ziemię
+			local a = V(stopa.X, k.ziemia.Y, stopa.Z)
+			local cel = if k.unik then k.ziemia + k.kier * 6.2 else k.ziemia
+			local droga = cel - a
+			local dl = droga.Magnitude
+			local n = droga / dl
+			local STOP = 0.86 -- tu hak nurkuje pod kota
+			-- uderzenie kostura: kamienie i śnieg
+			K.rozrzut(fx, { R.KAMIEN, R.BRYLA }, { p = a + V(0, 0.4, 0), ile = 6, sila = 8, gora = 11, czas = 0.6, podloga = a.Y, w = 1.3 })
+			-- hak pruje ziemię jak płetwa
+			ruch(fx, T * STOP + 0.02, function(b)
+				local _, zn = K.ukladCiosu(a, n)
+				local la = K.bryly(b, KOSTUR[zn])
+				return function(wiek, u)
+					local s = 0.12 + (math.max(0.3, (dl - 5.4) / dl) - 0.12) * u
+					local wyn = math.min(1, wiek / 0.08) * (1 - gladko((u - 0.8) / 0.2))
+					la(K.kuKamerze(a + n * (dl * s)) * CFrame.new(-0.9 * zn * 0.74, (-4.7 - 4.6 * (1 - wyn) + 0.25 * math.sin(wiek * 34)) * 0.74, 0) * CFrame.Angles(0, 0, 0.12 * zn * math.sin(wiek * 26)), 0.74)
+				end
+			end)
+			-- za nim wypiętrzają się kry
+			local ILE = 6
+			ruch(fx, T + 0.34, function(b)
+				local l = {}
+				for i = 1, ILE do
+					l[i] = { rys = K.bryly(b, KRA), s = (i - 0.4) / ILE * (dl - 2.4) / dl, w = K.r(0.85, 1.15) }
+				end
+				local bok = K.przodKamery(a)
+				return function(wiek)
+					for i, q in l do
+						local t = wiek - T * STOP * q.s * 1.1
+						local wyn = sprezyscie(math.max(t, 0) / 0.12) * (1 - gladko((t - 0.42) / 0.2))
+						local str = if i % 2 == 0 then 1 else -1
+						q.rys(K.kuKamerze(a + n * (dl * q.s) + bok * (1.1 * str)) * CFrame.new(0, -0.7 + 0.95 * wyn, 0) * CFrame.Angles(0.5 * str * wyn, i, 0.3 * wyn), q.w * math.min(1, wyn * 2) * (1.15 + 0.6 * q.s))
+					end
+				end
+			end)
 			if k.unik then
-				-- pudło: hak łapie powietrze za kotem, brama staje pusta
-				local w = przyKocie(K, k.D)
-				local za = k.ziemia + k.kier * 5.6
-				local _, zn = K.ukladCiosu(za, k.kier)
-				po(fx, k.czas * 1.06, function()
-					lapie(fx, function()
-						return za
-					end, 0.8 * w, -zn, 0.75)
-					brama(fx, za, 3 * w, 0.7, 2)
-					K.rozrzut(fx, { R.KAMIEN, PATYK, R.SZYSZKA }, { p = za + V(0, 0.8, 0), ile = 5, sila = 9, gora = 10, czas = 0.8, podloga = za.Y, w = 0.85 })
+				-- pudło: laska wyskakuje za kotem i łapie powietrze, dzwon bije raz
+				po(fx, T * 1.05, function()
+					wystrzal(fx, k.kier, function()
+						return cel
+					end, 0.8 * w, { 0.12 }, 0.5)
+					K.rozrzut(fx, { R.KAMIEN, PATYK, R.BRYLA }, { p = cel + V(0, 0.6, 0), ile = 5, sila = 8, gora = 11, czas = 0.8, podloga = cel.Y, w = w })
 				end)
 			end
 		end,
 		trafienie = function(fx, k)
 			local D, z = k.D, k.ziemia
 			local w, h = przyKocie(K, D), K.wzrostCelu(D)
-			local _, zn = K.ukladCiosu(z, k.kier)
 			K.blysk(fx, D, K.hex(ZLOTO_J), 0.09)
-			lapie(fx, function()
+			local bicie = if k.konczy then { 0.08 } elseif k.krytyk then { 0.44, 0.44 + ODSTEP } else { 0.08, 0.08 + ODSTEP, 0.08 + 2 * ODSTEP }
+			wystrzal(fx, k.kier, function()
 				return D:cfZiemi().Position
-			end, math.max(0.95, (K.cialo(D) + 0.55) / 2.3), -zn, if k.konczy then 0.4 else 0.78)
-			po(fx, if k.krytyk then 0.24 else 0.05, function()
-				brama(fx, z, h * 0.92, if k.konczy then 0.4 else 0.82, if k.krytyk then 2 else 3)
+			end, w, bicie, if k.konczy then 0.3 else 0.86)
+			-- płyta pęka od razu, a przy każdym uderzeniu dzwonu podskakują na niej kamienie
+			K.pokaz(fx, PLYTA, { czas = if k.konczy then 0.8 else 1.75, w = 0.95 * w, rosnie = 0.08, znika = 0.28, cf = K.kuKamerze(z) * CFrame.new(0, 0.08, 0) })
+			-- przy krytyku najpierw gra wspólny wybuch, a kry i kamienie dopiero po nim (razem byłoby ponad 130 brył)
+			local po_ = if k.krytyk then 0.46 else 0
+			po(fx, po_, function()
+				K.krag(fx, z, KRA, { ile = 4, R = 3.3 * w, czas = if k.konczy then 0.45 else 1 - po_, w = 1.2 * w, od = 10, do_ = 170, pochyl = 38, wys = 0.15, rosnie = 0.09, znika = 0.24, losowo = 0.2 })
+				K.krag(fx, z, R.KAMIEN, { ile = 4, R = 3 * w, czas = if k.konczy then 0.4 else 0.85 - po_, w = 1.15 * w, od = 20, do_ = 380, rosnie = 0.05, znika = 0.2, losowo = 0.25, przed = 0.7, ruch = function(wiek, i)
+					local t = math.max(wiek - 0.08, 0)
+					return 1 + 0.12 * t, 0.2 + 1.7 * math.exp(t * -1.6) * math.abs(math.sin(math.pi * t / ODSTEP)), CFrame.Angles(wiek * 6, i, 0), 1
+				end })
 			end)
-			-- kamyki podskakują przy stopach bramy
-			K.krag(fx, z, R.KAMIEN, { ile = if k.krytyk then 4 else 7, R = 2.9 * w, czas = 0.6, w = 0.95 * w, od = 20, do_ = 380, rosnie = 0.06, znika = 0.2, losowo = 0.25, przed = 0.7, ruch = function(wiek, i)
-				return 1 + 0.35 * wybicie(wiek / 0.5), 1.5 * math.abs(math.sin(math.min(1, wiek / 0.55) * math.pi * 1.5)) * (1 - wiek), CFrame.Angles(wiek * 7, i, 0), 1
-			end })
-			po(fx, if k.krytyk then 0.45 else 0.14, function()
-				K.rozrzut(fx, { R.GALAZKA, PATYK, R.SZYSZKA, R.DZWONEK, PATYK, R.SZYSZKA }, { p = z + V(0, h * 0.75, 0), ile = if k.krytyk then 3 else 6, sila = 11, gora = 14, czas = 1, podloga = z.Y, w = 0.95 * w })
-			end)
-			po(fx, 0.5, function()
-				K.pokaz(fx, PLYTA, { czas = 1.3, w = 0.9 * w, rosnie = 0.16, znika = 0.28, cf = K.kuKamerze(z) * CFrame.new(0, 0.1, 0) })
+			po(fx, if k.krytyk then 0.5 else 0.36, function()
+				K.rozrzut(fx, { R.GALAZKA, PATYK, R.SZYSZKA, R.BRYLA }, { p = z + V(0, 0.8, 0) - k.kier * 2.4, ile = if k.krytyk then 2 else 4, sila = 9, gora = 17, czas = 0.9, podloga = z.Y, w = 1.05 * w })
 			end)
 		end,
 	}

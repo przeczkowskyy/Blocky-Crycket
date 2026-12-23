@@ -96,7 +96,7 @@ Wpis podaje się narzędziom podglądu i filmu, np. `wojownik:rechotek:15:1:uder
 | Feather Cage | `wojownik:orzel_wichroskrzydly:78:3:uscisk_korzeni:wrog` | `gory_feather_cage` | ✅ 23.12 |
 | Frost Breath | `wojownik:yeti_szronobrody:78:1:lodowy_pocisk:wrog` | `gory_frost_breath` | ✅ 23.12 |
 | Snow Boulder | `wojownik:yeti_szronobrody:78:1:miazdzacy_cios:wrog` | `gory_snow_boulder` | ✅ 23.12 |
-| Bell Toll | `wojownik:kamienny_pasterz:78:1:ogluszajace_uderzenie:wrog` | `gory_bell_toll` | ✅ 23.12 |
+| Bell Toll | `wojownik:kamienny_pasterz:78:1:ogluszajace_uderzenie:wrog` | `gory_bell_toll` | ✅ 23.12 (wersja 2 tego samego dnia) |
 | Stone Sheep | `wojownik:kamienny_pasterz:78:4:miazdzacy_cios:wrog` | `gory_stone_sheep` | ✅ 23.12 |
 | Summit Wind | `wojownik:kamienny_pasterz:78:4:lodowy_pocisk:wrog` | `gory_summit_wind` | ✅ 23.12 |
 

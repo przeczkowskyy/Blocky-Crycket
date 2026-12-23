@@ -6,6 +6,16 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-23 14:45 · Claude Code u Pawła (Bell Toll Kamiennego Pasterza od nowa — w Studio, nieopublikowane)
+- **Uwaga Pawła (23.12, czat):** „poprawil bym bell toll dla guardiana gor slabo wyglada”.
+- **Było:** wirująca laska wyglądała jak połamane koło, a dzwonu prawie nie było widać.
+- **Jest:** dzwon na kosturze rośnie i bije, hak pruje pod śniegiem w stronę kota, spod kota wystrzeliwuje ogromna laska, a za jego plecami wielki dzwon bije trzy razy.
+- **Bez zmian:** obrażenia, czasy tur, nazwa, ikona i wygląd ogłuszenia (D-329).
+- **Sprawdzone:** 99 testów walki, w Play trafienie, krytyk i unik (trzy klasy), konsola bez błędów. Blok tylko w podglądzie bez gry.
+- **Niesprawdzone:** prawdziwy telefon.
+- **Testerzy** mają poprzednią wersję (2165) do następnej publikacji.
+- **Pliki:** `swiat/test_walki2/zrodla/ScenkaPasterz.luau`, `swiat/test_walki2/README.md`, skill `animacje-i-efekty` (punkty 97–100); [[Zadania]], [[Podział pracy — efekty umiejętności 2026-12-23]]; raport `r-20261223-144205-2ee5`.
+
 ## 2026-12-23 11:26 · Claude Code u Karola (wersja 2165 dla testerów: start od zera po samouczku, nowy wygląd stanów w walce)
 - **Opublikowane 23.12 o 11:23, wersja 2165.** Testerzy mieli wcześniej 2158. Kto jest w grze, musi wejść ponownie.
 - **Zgoda:** Karol na czacie, „Tak” na pytanie o publikację startu od zera razem z nowym wyglądem stanów od Pawła.

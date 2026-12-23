@@ -1035,7 +1035,7 @@ i czasy tur się nie zmieniły. Własne są nazwa, scenka i ozdoba statusu. Test
 | Orzeł Wichroskrzydły | `uscisk_korzeni` | Feather Cage | `orzel_klatka` (`ScenkaOrzel.luau`): klatka z piór ze złotą obręczą; karuzela na głowie |
 | Yeti Szronobrody | `lodowy_pocisk` | Frost Breath | `bryla_lodu` (`ScenkaYeti.luau`): kula szronu zamyka kota w bryle lodu, która pęka; zamarznięty szalik |
 | Yeti Szronobrody | `miazdzacy_cios` | Snow Boulder | `wielka_sniezka` (`ScenkaYeti.luau`): śnieg zwija się w śnieżkę z butem i choinką, yeti zgniata nią kota; tarcza ze śnieżką |
-| Kamienny Pasterz | `ogluszajace_uderzenie` | Bell Toll | `pasterz_hak_i_dzwon` (`ScenkaPasterz.luau`): laska wiruje jak bumerang, trzy złote obręcze; za duży kapelusz z dzwonkami |
+| Kamienny Pasterz | `ogluszajace_uderzenie` | Bell Toll | `pasterz_hak_i_dzwon` (`ScenkaPasterz.luau`): hak pruje pod śniegiem, pod kotem wystrzeliwuje ogromna laska, za jego plecami wielki dzwon bije trzy razy |
 | Kamienny Pasterz | `miazdzacy_cios` | Stone Sheep | `pasterz_kamienna_owca` (`ScenkaPasterz.luau`): kamienna owca taranuje, trzy małe przeskakują; pogięta tarcza z owieczkami |
 | Kamienny Pasterz | `lodowy_pocisk` | Summit Wind | `pasterz_wiatr_ze_szczytu` (`ScenkaPasterz.luau`): trzy zwoje wiatru ze szczytu; śniegowa chmurka |
 
@@ -1111,7 +1111,8 @@ Pustynia i Góry tworzą wpis dopiero w Play, dlatego ich `nazwa` i `wyglady` st
 **Umiejętności Gór: Orzeł i Pasterz (23.12.2026).** Pięć scenek w plikach `ScenkaOrzel` i `ScenkaPasterz`.
 - **`dojazd` przy pocisku działa tylko wtedy, gdy wpis ma też liczbę w `zamach`** (i strzelec ma ponad 8 studów). Bez niej pole nic nie robi i nic o tym nie mówi. Pasterz ma `zamach = 0.4, dojazd = 0.62`, dzięki czemu kot jest dwa razy większy.
 - Pasterz ma 16 studów, więc `k.s` = 1,5. Rzeczy wokół kota mierzymy do kota (`przyKocie`), a tylko te przy Pasterzu do niego.
-- Kamienną owcę prowadzi po ziemi faza `wypuszczenie`. Pocisk `pasterz_owca` jest pusty i daje tylko czas lotu.
+- Kamienną owcę i hak z Bell Toll prowadzi po ziemi faza `wypuszczenie`. Pociski `pasterz_owca` i `pasterz_laska` są puste i dają tylko czas lotu.
+- **Bell Toll, wersja 2 (23.12, uwaga Pawła „słabo wygląda”):** jeden duży przedmiot (laska nad kotem i dzwon za plecami) zamiast wirującej laski, półksiężyca i cienkich obręczy naraz. Laska i obręcze są z walców (`rura`, `obrecz` w `ScenkaPasterz`), bo z klocków `K.luk` wychodzą klepki od beczki. Szczyty: trafienie 90–109 brył, krytyk 101–120, blok do 131.
 - `K.kurz` ma brązowe kłęby. Na śniegu wyglądają jak ziemniaki, więc obaj mają własny śnieg z klocków.
 - **Barwy:** światło tej areny przesuwa je w zieleń. Złoto `#F2932A` wychodziło cytrynowe, dlatego palety są bardziej czerwone i fioletowe niż arkusze (złoto `#FA8020`, lód `#5AA2F0`, granit `#927098`).
 - Klatka z piór ma przerwę od strony pyszczka kota, żeby pióra nie zasłaniały twarzy.
