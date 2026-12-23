@@ -2,23 +2,6 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-23T09:05:06+01:00",
- "prace": [
-  {
-   "id": "publikacja-gory",
-   "tytul": "Proby i publikacja wersji dla testerow",
-   "stan": "w_toku",
-   "etap": "publikacja zaraz po zwolnieniu Studio, ok. 10 min",
-   "start": "2026-12-23T07:37:36+01:00",
-   "koniec_szacowany": "2026-12-23T10:05:06+01:00",
-   "aktualizacja": "2026-12-23T09:05:06+01:00",
-   "obszary": [
-    "studio:Play",
-    "studio:TestWalki2",
-    "tools/publikacja_bc.json"
-   ],
-   "kto": "Claude (Karol)",
-   "komputer": "3f925810"
-  }
- ]
+ "aktualizacja": "2026-12-23T09:55:47+01:00",
+ "prace": []
 }
