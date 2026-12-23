@@ -2,8 +2,29 @@
  "wersja": 1,
  "osoba": "pawel",
  "nazwa": "Paweł",
- "aktualizacja": "2026-12-23T01:15:23+01:00",
+ "aktualizacja": "2026-12-23T01:20:15+01:00",
  "prace": [
+  {
+   "id": "gory-w-grze",
+   "tytul": "Gory w grze: mapa za brama Pustyni, potwory, Straznik, klucz, teleport",
+   "stan": "w_toku",
+   "start": "2026-12-23T01:20:15+01:00",
+   "koniec_szacowany": "2026-12-23T09:20:15+01:00",
+   "aktualizacja": "2026-12-23T01:20:15+01:00",
+   "obszary": [
+    "mapa:gory_pas",
+    "swiat/gory_pas",
+    "swiat/gory_pas_gra",
+    "swiat/gory_potwory",
+    "swiat/biomy/wymiary_pasa.json",
+    "studio:GoryPas",
+    "studio:GoryPasGra",
+    "swiat/bramy_krain",
+    "swiat/teleport_chmury"
+   ],
+   "kto": "Claude (przeczkowskyy)",
+   "komputer": "0c03c4ec"
+  },
   {
    "id": "koty-rasy-dopracowanie",
    "tytul": "Koty ras: dopracowanie modeli do referencji",
