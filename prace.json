@@ -2,6 +2,25 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-23T09:55:47+01:00",
- "prace": []
+ "aktualizacja": "2026-12-23T10:02:29+01:00",
+ "prace": [
+  {
+   "id": "samouczek-od-zera",
+   "tytul": "Samouczek: po nim 0 Rybek, 0 Diamentow, 0 questow do odbioru",
+   "stan": "w_toku",
+   "start": "2026-12-23T10:02:29+01:00",
+   "koniec_szacowany": "2026-12-23T11:32:29+01:00",
+   "aktualizacja": "2026-12-23T10:02:29+01:00",
+   "obszary": [
+    "swiat/poradnik",
+    "swiat/stan_gracza",
+    "src/server/Questy.server.luau",
+    "src/server/SklepRobux.server.luau",
+    "studio:Poradnik",
+    "studio:StanGracza"
+   ],
+   "kto": "Claude (Karol)",
+   "komputer": "3f925810"
+  }
+ ]
 }
