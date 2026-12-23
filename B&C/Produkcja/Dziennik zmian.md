@@ -6,6 +6,18 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-23 09:55 · Claude Code u Pawła (jeden stan = jeden wygląd w walce — D-329, propozycja)
+- **Polecenie Pawła (23.12, czat):** „nie troche duzo tak, a moze jesli chodzi o efekty np stuna zeby mialy jedna animacje np, krecoce sie nad kotem gwiazdki czy cos?”
+- **Każdy z dziewięciu stanów ma teraz jeden stały wygląd**, ten sam symbol co na ikonce przy pasku życia. Ogłuszenie to trzy złote gwiazdki krążące nad głową. Pełna lista w D-329.
+- **Było ok. 70 różnych ozdób** (karuzela, kapelusz, dzwonek, guz i tak dalej). Zostają w plikach jako wersja zapasowa.
+- **Lżej dla telefonów:** ozdoba stanu ma średnio 16 brył zamiast 21.
+- **Bez zmian:** same umiejętności, obrażenia, czasy tur, nazwy i ikony.
+- **Dopracowane po drodze:** stan, który mija, odlatuje albo maleje, zamiast zgasnąć nagle, a kamera przy tym nie skacze.
+- **Sprawdzone:** 99 testów i 24 ujęcia z Play, bez błędów w konsoli; w podglądzie także na małych, długich i wysokich potworach. W Studio, **nieopublikowane**. Niesprawdzone na prawdziwym telefonie.
+- **Animacje kota:** Paweł na razie nie chce próbnego arkusza.
+- **Do odpowiedzi:** pytanie 279. Raport z filmem: `r-20261223-095426-9cde`.
+- **Pliki:** `swiat/test_walki2/zrodla/ScenkaStany.luau` (nowy), `OdtwarzaczWalki2.luau` (`Sesja.wygladEfektu`), testy (`test_odtwarzacza.py`, `test_efektow.py`, `wszystkie.py`), `swiat/test_walki2/README.md`, skill `animacje-i-efekty`; [[Rejestr decyzji]], [[Pytania otwarte]], [[Zadania]].
+
 ## 2026-12-23 09:18 · Claude Code u Pawła (sześć umiejętności Gór: Baran, Świstak i Yeti — D-326)
 - **Polecenie Pawła (22–23.12, czat):** nowe umiejętności budować na podstawie arkuszy, kraina po krainie.
 - **Góry są gotowe (11 z 11), a z nimi wszystkie 62 umiejętności z listy.** Ta sesja zrobiła sześć:

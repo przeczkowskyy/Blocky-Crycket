@@ -726,6 +726,23 @@ tarcza (kamienna skóra, bariera), zamiast „−0” jest tylko „TARCZA −n�
 z dziennika (`hp_gracz`, `hp_wrog`) w chwili trafienia; na początku każdego zdarzenia odtwarzacz sprawdza, czy pasek
 zgadza się z poprzednim zdarzeniem (licznik `OstatniaNiezgodnoscPaskow`, w testach zawsze 0).
 
+**Stany na postaci (23.12.2026, D-329, propozycja): jeden stan = jeden wygląd.** Bez względu na umiejętność postać nosi ozdobę z tabeli
+`STANY` w `ScenkaStany.luau`: ten sam symbol co na ikonce przy pasku życia. Stan, który mija sam, przez 0,3 s maleje albo odlatuje
+(`koniec()`), a kamera łagodnie oddaje miejsce nad głową. Ozdoby stanów wymienione w tabeli niżej („ogłuszenie =
+ozdoba …”) są wersją zapasową: wracają, gdy stan zniknie z `STANY`.
+
+| Stan | Ozdoba | Gdzie na postaci |
+|---|---|---|
+| ogłuszenie | `stan_gwiazdki`: trzy złote gwiazdki krążą | nad uszami kota, nad czubkiem niskiego potwora, na wysokości czoła u wysokiego (od 5,6 studa) |
+| spowolnienie | `stan_lod`: tafla i kryształy lodu, płatki śniegu | dookoła stóp |
+| podpalenie | `stan_plomyki`: cztery płomyki i iskry | plecy i biodra |
+| trucizna | `stan_banki`: zielone bańki płyną w górę | po obu bokach ciała |
+| krwawienie | `stan_krople`: krople spadają | bok od strony pleców |
+| zdarty pancerz | `stan_tarcza`: pęknięta tarcza | za plecami |
+| kamienna skóra | `stan_kamienie`: pięć kamieni krąży | wysokość pasa |
+| bariera | `stan_kopula`: przezroczysta bańka z odblaskiem | całe ciało |
+| skupienie | `stan_celownik`: złoty celownik się obraca | za głową |
+
 | Umiejętność | Styl | Co dzieje się na ekranie |
 |---|---|---|
 | Potężne cięcie (Wojownik), na ekranie Mighty Slash | wręcz | od 23.12.2026 scenka `zloty_sierp` w `ScenkaWojownik.luau`: na mieczu rośnie sztych światła, za wrogiem głaz; złoty sierp przelatuje przez wroga i przecina głaz na pół, w ziemi zostaje żarząca się szczelina |
@@ -900,7 +917,7 @@ Umiejętność klasy zależna od broni (dziś tylko `zatruta_strzala`) potrzebuj
 | Łuk za bronią kota | `K.zamachBronia` (dowolny przedmiot z odcinków, uderza dokładnie w chwili trafienia) |
 | W którą stronę leci cios na ekranie | `K.ukladCiosu(p, k.kier)` → układ i znak (ring bywa lustrzany) |
 | Wstęga (język, wiatr, pnącze, dym) | `K.wstega` |
-| Stan na głowie | `Efekty.WYGLADY.<nazwa> = K.stan(PRZEDMIOT, {…})`; dla umiejętności gracza `K.naGlowieAlboPiersi` (wysoki wróg nosi stan na piersi) |
+| Stan na głowie (od 23.12 tylko wersja zapasowa: stany mają wspólny wygląd w `ScenkaStany`) | `Efekty.WYGLADY.<nazwa> = K.stan(PRZEDMIOT, {…})`; dla umiejętności gracza `K.naGlowieAlboPiersi` (wysoki wróg nosi stan na piersi) |
 | Stan, który przyjmuje ciosy (bariera, skorupa, pas głazów) | pole `trafiony` w `K.stan` albo metoda `o:trafiony(punkt, kier)`: odtwarzacz woła ją, gdy właściciel dostał cios |
 | Stan przy plecach zamiast na głowie | `plecy = 1.4`–`1.9` w `K.stan`: zawsze po stronie pleców; nad głową bywa pod paskiem życia, z przodu zasłania pyszczek |
 | Stan, który ładnie się kończy (bańka pęka) | metoda `o:koniec()`: odtwarzacz woła ją, gdy stan mija sam, tuż przed usunięciem ozdoby |

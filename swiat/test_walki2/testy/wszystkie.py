@@ -16,7 +16,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 TU = os.path.dirname(os.path.abspath(__file__))
 EF = "test_efektow.py TestEfektow."
-CZESCI = ["test_odtwarzacza.py Dzienniki", EF + "test_8_pociski_i_ozdoby_scenek"] + [EF + "test_7%s_scenki" % x for x in "abcd"] + [
+CZESCI = ["test_odtwarzacza.py Dzienniki", EF + "test_8_pociski_i_ozdoby_scenek TestEfektow.test_8b_pozegnanie_stanow"] + [EF + "test_7%s_scenki" % x for x in "abcd"] + [
     EF + "test_2_efekty_chwilowe_przy_kazdym_tempie",
     " TestEfektow.".join([EF[:-1].rsplit(" ", 1)[0]] + ["test_1_modul_i_rejestry", "test_3_ozdoby_statusow", "test_4_koszt_efektow_dzungli", "test_4b_dawne_efekty_bez_zmian",
                                                          "test_5_pominiecie_walki_nie_zostawia_niczego", "test_6_pula_iskier_nie_rosnie"]),

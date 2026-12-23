@@ -2306,3 +2306,21 @@ Gra: bc
 - **Co nie jest tym przyjęte:** wygląd mapy, umiejętności, areny i jajka Gór. Pytania 264, 266, 268 i 270 zostają otwarte. Liczby potworów i nagród są robocze.
 - **Publikacja** wymaga osobnej zgody Pawła.
 - **Pomysł agenta, do oceny:** skrót w panelu admina, który daje testerowi poziom 65 i sprzęt Pustyni po zrobieniu kopii zapisu.
+
+### D-329 Jeden stan = jeden wygląd na postaci w walce
+💡 propozycja · gra / walka / wygląd · 2026-12-23 · źródło: Paweł na czacie z agentem 23.12: „nie troche duzo tak, a moze jesli chodzi o efekty np stuna zeby mialy jedna animacje np, krecoce sie nad kotem gwiazdki czy cos?” — pomysł i polecenie, nie zatwierdzenie gotowego wyglądu · zapisał: Claude Code
+Gra: bc
+- **Każdy z dziewięciu stanów wygląda zawsze tak samo**, bez względu na to, która umiejętność go nałożyła. Dotąd było ok. 70 różnych ozdób.
+- **Ten sam symbol co na ikonce przy pasku życia:**
+  - ogłuszenie: trzy złote gwiazdki krążą nad głową;
+  - spowolnienie: łapy przymarznięte do ziemi;
+  - podpalenie: płomyki na plecach i przy biodrach;
+  - trucizna: zielone bańki płyną w górę;
+  - krwawienie: czerwone krople spadają z boku;
+  - zdarty pancerz: pęknięta tarcza za plecami;
+  - kamienna skóra: kamienie krążą na wysokości pasa;
+  - bariera: przezroczysta bańka dookoła ciała;
+  - skupienie: złoty celownik za głową.
+- **Każdy stan ma swoje miejsce na postaci**, więc dwa naraz się nie zlewają.
+- **Zmienia D-326 w jednym punkcie:** osobny stan z arkusza nie zostaje już na postaci. Reszta każdej umiejętności bez zmian.
+- **Jest w Studio, nieopublikowane.** Cofnięcie jednego stanu to usunięcie jednej linijki z tabeli `STANY` w `ScenkaStany.luau`. Czy zostaje, pyta 279 w [[Pytania otwarte]].

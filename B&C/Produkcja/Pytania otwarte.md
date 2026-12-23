@@ -2971,3 +2971,12 @@ Gra: bc
 
 Szczegóły: Legendary wypada średnio co ok. 38 wykuć, a pasek od pierwszego dnia pokazuje „0 / 109”, więc nagroda wygląda na trzy razy dalszą, niż jest. Zdanie agenta (D-114): (c) godzi obie decyzje — zwykły gracz paska nie zobaczy, a pechowiec dostanie powód, żeby kuć dalej. Zmienię zdanie, jeśli testerzy powiedzą, że pasek od początku ich ciągnie. Liczby z modelu w D-309. Agent niczego tu nie zmienił.
 **Odpowiedź:**
+
+## 279. Paweł: jeden wygląd każdego stanu — zostaje?
+- Paweł 23.12: ozdób jest za dużo, ogłuszenie mogłoby mieć jedną animację, na przykład gwiazdki nad głową.
+- Agent zrobił tak wszystkie dziewięć stanów. Są w Studio, film w raporcie `r-20261223-095426-9cde`.
+- (a) zostaje wszędzie — poleca agent; (b) tylko ogłuszenie, reszta po staremu; (c) zostaje, ale wskazany stan do zmiany.
+Gra: bc
+
+Szczegóły: zdanie agenta (D-114): (a), bo gracz uczy się jednego symbolu na stan, tego samego co przy pasku życia, a na telefonie na ekranie jest mniej brył. Zmienię zdanie, jeśli testerzy powiedzą, że walka zrobiła się przez to nudniejsza. Opis dziewięciu wyglądów w D-329.
+**Odpowiedź:**

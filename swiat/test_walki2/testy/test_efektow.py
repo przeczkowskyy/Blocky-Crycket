@@ -593,6 +593,45 @@ class TestEfektow(unittest.TestCase):
         s.wolaj("wyczysc")
         self.assertEqual([t.get("Name") for t in s.inst if not t.get("Zniszczona") and t is not s.folder], [])
 
+    def test_8b_pozegnanie_stanow(self):
+        """ScenkaStany: stan, który mija sam (koniec(), zaraz potem zniszcz()), maleje jeszcze 0,3 s i sam znika, a `wiek`
+        (kamera liczy z niego miejsce nad głową) spada przy tym do zera. Samo zniszcz() i wyczysc() usuwają go od razu."""
+        s = self.s
+        stany = [n for n in s.z_plikow["WYGLADY"] if n.startswith("stan_")]
+        self.assertEqual(len(stany), 9)
+        for nazwa in stany:
+            with self.subTest(stan=nazwa):
+                def nowy():
+                    o = s.wolaj("wyglad", nazwa, s.aktor())[0]
+                    for _ in range(24):
+                        rob(o, "krok", 1 / 60)
+                    return o
+
+                def rob(o, co, *a):
+                    s.I.wywolaj(o.get(co), [o] + list(a))
+                od = len(s.inst)
+                o = nowy()
+                rob(o, "koniec")
+                rob(o, "zniszcz")
+                wiek = []
+                while not o.get("zniszczona") and len(wiek) < 60:
+                    rob(o, "krok", 1 / 60)
+                    wiek.append(o.get("wiek"))
+                self.assertTrue(16 <= len(wiek) <= 20, len(wiek))
+                self.assertEqual(wiek, sorted(wiek, reverse=True))
+                self.assertAlmostEqual(wiek[-1], 0)
+                self.assertEqual([t.get("Name") for t in s.zywe(od)], [])
+                o = nowy()
+                rob(o, "zniszcz")
+                self.assertTrue(o.get("zniszczona"))
+                o = nowy()
+                rob(o, "koniec")
+                rob(o, "zniszcz")
+                s.wolaj("wyczysc")
+                self.assertTrue(o.get("zniszczona"))
+                self.assertEqual([t.get("Name") for t in s.zywe(od)], [])
+        self.assertEqual(s.ostrzezenia, [])
+
 
 BRYL_NA_SZCZYCIE = 130   # najcięższa chwila scenki (trafienie); rozmiar, nie liczba, decyduje o koszcie na telefonie
 SZCZYTY = {}

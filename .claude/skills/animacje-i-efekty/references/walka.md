@@ -160,6 +160,12 @@ Dopisane przy Pustyni (`ScenkaKlepsydra`, `ScenkaSfinks`):
 88. **Fale dźwięku przy bliskiej kamerze:** pierścienie przodem do widza, małe, znikają, zanim dojdą do brzegu kadru.
 89. **Dwa ruchy jednego przedmiotu:** drugi `K.ruch` zaczynaj w `K.po`. Uruchomiony od razu nadpisuje pierwszy i przedmiotu nie widać.
 90. **Barwy w Górach** przesuwają się tak jak na Pustyni. Sprawdzone w Play: złoto `#FFA03C`, stal `#8A98D4`, lód `#5AA2F0`, czerwień `#C2281C`, drewno `#C06A3A`, liliowy róg `#CBB6D4`. Biel śniegu bez zmian.
+91. **Stan ma jeden wygląd w całej grze (D-329).** Nowa umiejętność nie dostaje własnej ozdoby stanu: siódmy element arkusza pomiń. Stany mieszkają w `ScenkaStany.luau`, a symbol jest ten sam co na ikonce przy pasku życia.
+92. **Każdy stan ma stałe miejsce na postaci** (nad głową, za głową, plecy, pas, boki, stopy, całe ciało), bo dwa albo trzy bywają naraz.
+93. **Głowa potwora to kość `Glowa`** (sam staw szyi, kostka 0,2), a głowa kota to bryła `Head`. Kto szuka tylko `Head`, u wilka trafia w środek grzbietu. Wysokość bierz z tabeli aktorów, miejsce w poziomie z kości.
+94. **Kropla:** kula i trójkąt styczny do niej (`K.zab`), w neonie, bo bez cieniowania nie widać łączenia. Elipsoidy jedna na drugiej robią kręgla z obręczami. Płomyk (też neon) może być z trzech elipsoid.
+95. **Dwa bloki obrócone o 45° to nie ośmiokąt**, tylko paczka ze wstążką. Kamień rób z `K.heks` i jasnej płytki na wierzchu, kryształ z jasnej i ciemnej połowy ze szpicem `K.zab`.
+96. **Ozdoba, która znika, nie może zgasnąć nagle.** Kamera bierze z niej `czubek` i `wiek`, więc przy nagłym końcu kadr skacze. Przy pożegnaniu cofaj `wiek` do zera i dopiero potem usuń bryły (wzór: `stan()` w `ScenkaStany.luau`).
 
 ## Nowy potwór w kilka minut
 - Kraina z własnymi wybuchami (Pustynia, Góry, później Lodowiec): dopisz scenkę składaną z opisu, `Scenki.nazwa = zloz({ zbiera = …, krag = …, fala = …, obloki = … })`, i wpis w `Choreografie.SCENKI_AKTORA`. `zWybuchem = true` zostawia dotychczasowy wybuch.
