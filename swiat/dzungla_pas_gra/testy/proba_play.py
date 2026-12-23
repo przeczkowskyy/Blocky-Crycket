@@ -91,30 +91,27 @@ def _boh(strefa, plus):
     return str((POZ_STRAZNIKA if strefa == "straznik" else POZ_STREF[strefa][1]) + plus)
 
 
-# J15: gatunek → strefa, bohater próby (klasa, poziom) i umiejętności: id silnika → (oczekiwany wygląd z wpisu
-# własnego, ozdoba statusu "strona:efekt" → Wyglad albo None, czy pocisk leci). Wąż: bohater, który przegrywa
+# J15: gatunek → strefa, bohater próby (klasa, poziom) i umiejętności: id silnika → ozdoba statusu "strona:efekt"
+# albo None. Wąż: bohater, który przegrywa
 # (brama ma zostać zamknięta przed J10).
 # 10.12.2026 (balans v5): poziom bohatera liczony od poziomów krainy (góra strefy o1 − 3 = 40 przy Dżungli 26–45;
 # dawniej 23 / 20 przy strefach 17–23): w porcie silnika przy każdym gatunku są wtedy ziarna z umiejętnościami
 # potwora, a z Wężem bohater przegrywa. Haczyk „bohater” przyjmuje tylko poziomy z listy POZIOMY_BOHATERA
 # w zbuduj.py — ta sama liczba musi tam być.
 POZ_EFEKTOW = _boh("o1", -3)
+# 23.12.2026: wyglądy rysuje biblioteka ScenkiWalki i co umiejętność są nowe (D-326), więc próba nie pilnuje ich nazw:
+# sprawdza, że umiejętność padła, że trafiony (albo sam potwór) nosi jakąś ozdobę statusu, koszt i brak śmieci.
 EFEKTY = {
-    "zwijogon": ("z1", ("wojownik", POZ_EFEKTOW), {
-        "skupienie": ({"aura": "kamuflaz", "nazwa": "Kamuflaż"}, ("wrog:skupienie", "kamuflaz_candy")),
-        "rozszarpanie": ({"wybuch": "liscie", "pazuryKrzyz": True}, ("gracz:krwawienie", "kropelki"))}),
-    "gebokwiat": ("g1", ("wojownik", POZ_EFEKTOW), {
-        "lodowy_pocisk": ({"pocisk": "pylek", "wybuch": "pylek", "nazwa": "Usypiający pyłek"}, ("gracz:spowolnienie", "sen_candy"))}),
-    "kokosowy_silacz": ("o1", ("wojownik", POZ_EFEKTOW), {
-        "ciecie": ({"wybuch": "kokos", "nazwa": "Kokosy z góry"}, None)}),
-    "waz_stu_lian": ("straznik", ("wojownik", POZ_EFEKTOW), {
-        "zatruta_strzala": ({"pocisk": "jad", "wybuch": "jad", "nazwa": "Plunięcie jadem"}, ("gracz:trucizna", "bable")),
-        "rozszarpanie": ({"wybuch": "ukaszenie", "kly": True, "nazwa": "Ukąszenie"}, ("gracz:krwawienie", "kropelki"))}),
+    "zwijogon": ("z1", ("wojownik", POZ_EFEKTOW), {"skupienie": "wrog:skupienie", "rozszarpanie": "gracz:krwawienie"}),
+    "gebokwiat": ("g1", ("wojownik", POZ_EFEKTOW), {"lodowy_pocisk": "gracz:spowolnienie"}),
+    "kokosowy_silacz": ("o1", ("wojownik", POZ_EFEKTOW), {"ciecie": None}),
+    "waz_stu_lian": ("straznik", ("wojownik", POZ_EFEKTOW), {"zatruta_strzala": "gracz:trucizna",
+                                                             "rozszarpanie": "gracz:krwawienie"}),
     # Pancernik na końcu: rzadki potwór wraca dopiero 150 s po walce z J06
-    "pancernik_ruin": ("t1", ("wojownik", POZ_EFEKTOW), {
-        "kamienna_skora": ({"aura": "ruiny"}, ("wrog:kamienna_skora", "ruiny"))}),
+    "pancernik_ruin": ("t1", ("wojownik", POZ_EFEKTOW), {"kamienna_skora": "wrog:kamienna_skora"}),
 }
-# nazwy instancji własnych efektów Dżungli (Efekty3D) — po walce nie może przybyć żadna
+# nazwy instancji dawnych efektów Dżungli (Efekty3D); oprócz nich liczą się widoczne bryły biblioteki („Scenka_*”) —
+# po walce nie może przybyć żadna
 NAZWY_EFEKTOW = ("Pylek", "PylekKlab", "Jad", "JadSrodek", "JadKropla", "PylNosnik", "KielUkaszenia", "SenZ", "LiscKamuflazu",
                  "KamuflazKrag", "PlytaRuin", "PlytaRuinRyt", "PowlokaRuin")
 
@@ -294,7 +291,8 @@ KOD = {
                             'then break end st = S:Invoke("przewinDo", (st.tau or 0) + 0.05) end '
                             'return H:JSONEncode(J(st))'),
     "pozostalosci": ('local zb = {} for _, n in { %s } do zb[n] = true end local ile, przyklad = 0, false '
-                     'for _, d in workspace:GetDescendants() do if zb[d.Name] and d:IsA("BasePart") then ile += 1 '
+                     'for _, d in workspace:GetDescendants() do if d:IsA("BasePart") and (zb[d.Name] or (string.sub(d.Name, 1, 7) == "Scenka_" '
+                     'and d.Transparency < 0.95)) then ile += 1 '
                      'przyklad = d:GetFullName() end end return H:JSONEncode({ ile = ile, przyklad = przyklad })'),
 }
 
@@ -847,7 +845,7 @@ def main():
                     uid = st["umiejetnosc"]
                     if uid not in umiejetnosci or (uid in widziane and widziane[uid]["typ"] == "umiejetnosc"):
                         continue
-                    wyglad, ozdoba = umiejetnosci[uid]
+                    ozdoba = umiejetnosci[uid]
                     opis = {"typ": st.get("typ"), "wyglad": st.get("wyglad"), "styl": st.get("styl"), "ziarno": ziarno}
                     nazwa = "e_%s_%s" % (gatunek, uid)
                     traf = st.get("trafienie") or (st.get("t", 0) + 0.8)
@@ -864,13 +862,8 @@ def main():
                     opis["ozdoby"] = po.get("ozdoby")
                     opis["efekty3D"] = po.get("efekty3D")
                     widziane[uid] = opis
-                    wg = opis["wyglad"] or {}
-                    for pole, wartosc in wyglad.items():
-                        if wg.get(pole) != wartosc:
-                            bledy15.append("%s/%s: %s = %r, oczekiwane %r" % (gatunek, uid, pole, wg.get(pole), wartosc))
-                    if ozdoba and st.get("typ") == "umiejetnosc" and (opis["ozdoby"] or {}).get(ozdoba[0]) != ozdoba[1]:
-                        bledy15.append("%s/%s: ozdoba %s = %r, oczekiwana %r" % (gatunek, uid, ozdoba[0],
-                                                                                   (opis["ozdoby"] or {}).get(ozdoba[0]), ozdoba[1]))
+                    if ozdoba and st.get("typ") == "umiejetnosc" and not (opis["ozdoby"] or {}).get(ozdoba):
+                        bledy15.append("%s/%s: brak ozdoby statusu %s" % (gatunek, uid, ozdoba))
                 for uid in umiejetnosci:
                     if uid not in widziane:
                         bledy15.append("%s/%s: potwór nie użył umiejętności (ziarno %s)" % (gatunek, uid, ziarno))

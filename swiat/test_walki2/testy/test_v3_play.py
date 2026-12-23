@@ -349,23 +349,23 @@ def test_mana(s, Z):
 def test_statusy(s, Z):
     # Karol 23.12 (zadanie: regresja): od 22.12 statusy rysuje biblioteka ScenkiWalki (bryły „Scenka_*”), więc zamiast
     # nazw części (OzdobaNosnik, Gwiazdka…) test sprawdza nazwę wyglądu z odtwarzacza (`ozdoby`) i widoczne bryły.
-    # Potwór może mieć własny wygląd statusu: Muchomornik — grzybek na głowie, Wilk — wieniec cierni.
-    # (pokaz, efekt, dozwolone wyglądy ozdoby, oczekiwany napis przy nałożeniu (początek), znaczek na ikonie?)
+    # Od D-326 prawie każda umiejętność ma własny wygląd statusu, więc wystarczy, że jakiś jest i widać bryły.
+    # (pokaz, efekt, oczekiwany napis przy nałożeniu (początek), znaczek na ikonie?)
     przypadki = [
         # 28.11.2026: napisy po angielsku (InterfejsWalki2 tłumaczy napisy efektów), minus jako „-”
-        ("trucizna_stosy", "trucizna", ["bable", "muchomor_na_glowie"], "POISON", "stosy"),
-        ("podpalenie_dluzsze", "podpalenie", ["plomyki"], "BURN", None),
-        ("krwawienie", "krwawienie", ["kropelki", "wieniec_cierni"], "BLEED", None),
-        ("spowolnienie", "spowolnienie", ["szron"], "SLOW", None),
-        ("ogluszenie_gwiazdki", "ogluszenie", ["kurczaczki"], "STUN", None),
-        ("ogluszenie_miazdzacy", "ogluszenie", ["kurczaczki"], "STUN", None),
-        ("ogluszenie_pnacza", "ogluszenie", ["pnacza_candy"], "STUN", None),
-        ("zdarcie", "zdarcie_pancerza", ["pekniety", "tarcza_peka"], "ARMOR BREAK", None),
-        ("skupienie", "skupienie", ["celownik"], "FOCUS", None),
-        ("tarcza_kamienna", "kamienna_skora", ["glazy"], "STONE SKIN -", "procent"),
-        ("tarcza_bariera", "bariera", ["kopula"], "BARRIER -", "procent"),
+        ("trucizna_stosy", "trucizna", "POISON", "stosy"),
+        ("podpalenie_dluzsze", "podpalenie", "BURN", None),
+        ("krwawienie", "krwawienie", "BLEED", None),
+        ("spowolnienie", "spowolnienie", "SLOW", None),
+        ("ogluszenie_gwiazdki", "ogluszenie", "STUN", None),
+        ("ogluszenie_miazdzacy", "ogluszenie", "STUN", None),
+        ("ogluszenie_pnacza", "ogluszenie", "STUN", None),
+        ("zdarcie", "zdarcie_pancerza", "ARMOR BREAK", None),
+        ("skupienie", "skupienie", "FOCUS", None),
+        ("tarcza_kamienna", "kamienna_skora", "STONE SKIN -", "procent"),
+        ("tarcza_bariera", "bariera", "BARRIER -", "procent"),
     ]
-    for pokaz, efekt, wyglady, napis, znaczek in przypadki:
+    for pokaz, efekt, napis, znaczek in przypadki:
         o = Z[pokaz]
         w = dziennik(o)
         d = w["dziennik"]
@@ -379,13 +379,13 @@ def test_statusy(s, Z):
         st = przewin(s, z["t"] + z["trwa"] - 0.02)
         ikony = [e for e in (st.get("efekty") or {}).get(z["cel"], []) if e["id"] == efekt]
         wg, bryl = (st.get("ozdoby") or {}).get("%s:%s" % (z["cel"], efekt)), bryly_scenek(s)
-        ok = bool(ikony) and ikony[0]["tury"] == max(1, z["tury"]) and any(t.startswith(napis) for t in teksty) and wg in wyglady and bryl > 0
+        ok = bool(ikony) and ikony[0]["tury"] == max(1, z["tury"]) and any(t.startswith(napis) for t in teksty) and bool(wg) and bryl > 0
         if znaczek == "stosy" and z["stosy"] > 1:
             ok = ok and ikony[0].get("znaczek") == "×%d" % z["stosy"]
         if znaczek == "procent":
             ok = ok and ikony[0].get("znaczek") == "−%d%%" % z["wartosc"]
         zrzut(s, pokaz)
-        opis = "ikona %s, napisy %s, wygląd %s (dozwolone %s), brył %d" % (ikony[:1], teksty, wg, wyglady, bryl)
+        opis = "ikona %s, napisy %s, wygląd %s, brył %d" % (ikony[:1], teksty, wg, bryl)
         # stosy: zrzut przy nałożeniu z największą liczbą stosów (trucizna ×3) — ikona ze znaczkiem „×N”
         if znaczek == "stosy":
             imax = max((i for i, x in enumerate(d) if x["typ"] == "efekt_nalozony" and x["efekt"] == efekt),

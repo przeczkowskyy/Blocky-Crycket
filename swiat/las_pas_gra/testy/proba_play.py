@@ -772,10 +772,14 @@ def main():
                     # zapasowy baner KlientPasa pokazałby się po 8 s bez walki)
                     banery = js('local g = game:GetService("Players").LocalPlayer.PlayerGui local wid, maks, podpisy = {}, 0, {} '
                                 'local t0 = os.clock() while os.clock() - t0 < 10 do local n = 0 '
-                                'local b1 = g:FindFirstChild("LasPasGraBaner") if b1 then n += 1 wid.potworow = true '
+                                'local kb = g:FindFirstChild("Komunikaty") kb = kb and kb:FindFirstChild("Baner") '
+                                # 23.12.2026: baner rysuje wspólny moduł CandyKomunikaty; od klienta potworów jest ten,
+                                # po którym został atrybut BanerStraznikaZPodpisem
+                                'local b1 = g:FindFirstChild("LasPasGraBaner") or (k:GetAttribute("BanerStraznikaZPodpisem") and kb) '
+                                'if b1 then n += 1 wid.potworow = true '
                                 'local p = b1:FindFirstChild("Podpis", true) if p then podpisy[p.Text] = true end end '
-                                'local e = g:FindFirstChild("LasPasGraEkran") local kb = g:FindFirstChild("Komunikaty") '
-                                'if (e and e:FindFirstChild("Baner")) or (kb and kb:FindFirstChild("Baner")) then n += 1 wid.pasa = true end '
+                                'local e = g:FindFirstChild("LasPasGraEkran") '
+                                'if (e and e:FindFirstChild("Baner")) or (kb and not b1) then n += 1 wid.pasa = true end '
                                 'maks = math.max(maks, n) task.wait(0.25) end '
                                 'local l = {} for k2 in podpisy do table.insert(l, k2) end '
                                 'return H:JSONEncode({ potworow = wid.potworow == true, pasa = wid.pasa == true, maksNaraz = maks, podpisy = l, '
