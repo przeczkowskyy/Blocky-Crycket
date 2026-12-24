@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "pawel",
  "nazwa": "Paweł",
- "aktualizacja": "2026-12-24T17:02:43+01:00",
+ "aktualizacja": "2026-12-24T17:26:18+01:00",
  "prace": [
   {
    "id": "koty-ras-v3-pozostale",
@@ -52,23 +52,6 @@
     "src/server/MistrzGierZapis.server.luau",
     "src/client/MistrzGier3DClient.client.luau",
     "src/shared/RaceData.luau"
-   ],
-   "kto": "Claude (przeczkowskyy)",
-   "komputer": "0c03c4ec"
-  },
-  {
-   "id": "lista-okna",
-   "tytul": "Okna: opcje, upgrader, kuznia, czary, bramy",
-   "stan": "w_toku",
-   "etap": "Próby w Play",
-   "start": "2026-12-24T14:58:08+01:00",
-   "koniec_szacowany": "2026-12-24T18:30:40+01:00",
-   "aktualizacja": "2026-12-24T17:00:40+01:00",
-   "obszary": [
-    "src/client/OknoUlepszania.luau",
-    "src/client/OknoKuzniClient.client.luau",
-    "src/client/OknoEnchanteraClient.client.luau",
-    "src/client/OknoOpcjiClient.client.luau"
    ],
    "kto": "Claude (przeczkowskyy)",
    "komputer": "0c03c4ec"
