@@ -2,8 +2,21 @@
  "wersja": 1,
  "osoba": "pawel",
  "nazwa": "Paweł",
- "aktualizacja": "2026-12-24T21:41:56+01:00",
+ "aktualizacja": "2026-12-24T21:43:50+01:00",
  "prace": [
+  {
+   "id": "bronie-v3-chwyt",
+   "tytul": "Próba obrotu chwytu pięciu broni",
+   "stan": "w_toku",
+   "start": "2026-12-24T21:43:50+01:00",
+   "koniec_szacowany": "2026-12-24T22:08:50+01:00",
+   "aktualizacja": "2026-12-24T21:43:50+01:00",
+   "obszary": [
+    "swiat/postacie/wynik/bronie_v3/proba_chwytu.jpg"
+   ],
+   "kto": "Claude (przeczkowskyy)",
+   "komputer": "0c03c4ec"
+  },
   {
    "id": "ikony-ras-v3",
    "tytul": "Okragle ikony siedmiu ras z nowych modeli",
