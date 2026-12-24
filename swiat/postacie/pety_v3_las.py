@@ -85,7 +85,7 @@ def zoledziak(m):
         return B.mies(K, B.hexc("4E2C12"), B.gl(0.13, 0.05, pole))              # rowki
     m.b("Czapka", "Czapka", [(kop, kratka), Cz(rant, B.cien_dolu(barwa("6B4018"), "7A5A4A", 0.6), 0.02),
                            # głęboki spód schowany w głowie: w podskoku czapka nie odsłania szpary
-                           Cz(m.kostka((0, 4.55, 0.1), (3.8, 2.3, 3.2), 1.1), SK)], tri=960, h=0.033,
+                           Cz(m.kostka((0, 4.68, 0.1), (3.75, 2.05, 3.15), 1.0), "5C3018")], tri=960, h=0.033,
         uv=1.2, cien="3A1E14")
     lisc = m.wstega([(0.15, 7.85, 0), (0.85, 8.3, 0), (1.75, 8.55, 0), (2.55, 8.45, 0)], (0.12, 0.72, 0.66, 0.02), (0.12, 0.17, 0.15, 0.06))
 
@@ -120,13 +120,21 @@ def zoledziak(m):
                            Cz(m.kapsula(mz(-0.4), mz(0.5), 0.22), "7A4A26"), Cz(m.kula(mz(-0.58), (0.66, 0.66, 0.66)), "8E5A2E")],
         tri=320, h=0.018, cien="4A2A1A")
 
-    pel = m.wstega([(0, 2.55, -1.82), (0, 2.05, -1.95), (0, 1.35, -1.98), (0, 0.85, -2.08)], (1.35, 2.5, 3.15, 3.3),
-                   (0.26, 0.26, 0.23, 0.2), n=(0, 0.2, -1))
-    rogi = [m.wstega([(x * 0.85, 1.3, -1.97), (x, 0.75, -2.05), (x * 1.16, 0.22 + 0.12 * (x == 0), -2.15)], (0.92, 0.68, 0.03),
-                     (0.22, 0.19, 0.06), n=(0, 0.2, -1)) for x in (-2.35, 0.0, 2.35)]
-    faldy = _przez(None, lambda P: 0.6 * B.gl(0.6, 1.0, np.cos(P[:, 0] / s * 3.6)) * B.gl(2.7 * s, 1.6 * s, P[:, 1]), "3A7E28")
-    zielen = malowane(barwa("55B03A"), faldy)
-    m.b("Peleryna", "Peleryna", [(pel, zielen)] + [Cz(r, zielen, 0.08) for r in rogi], tri=380, h=0.024, cien="24502A")
+    # peleryna: cienki wygięty materiał — boki zawijają się do ciała, trzy miękkie fałdy, łagodny łuk ku dołowi
+    def polsz(y):
+        return np.interp(y / s, (0.25, 0.9, 1.6, 2.2, 2.7), (2.45, 2.38, 2.05, 1.55, 1.1)) * s
+
+    def material(P):
+        x, y = P[:, 0], P[:, 1]
+        w = polsz(y)
+        u = np.clip(x / w, -1.2, 1.2)
+        w_dol = np.clip((2.6 * s - y) / (2.2 * s), 0, 1)                         # 0 przy kołnierzu, 1 u dołu
+        z = (-1.85 - 0.75 * w_dol ** 1.5) * s + 0.55 * s * u * u + 0.17 * s * w_dol * np.cos(u * 3 * np.pi)
+        dol = (0.45 - 0.22 * np.abs(np.cos(u * 1.5 * np.pi))) * s                  # trzy łagodne zęby
+        return np.maximum.reduce([np.abs(P[:, 2] - z) - 0.12 * s, np.abs(x) - w, y - 2.65 * s, dol - y])
+    pel = B.Pole(material, m.v(-2.7, 0.0, -3.0), m.v(2.7, 2.9, -0.9))
+    faldy = _przez(None, lambda P: 0.55 * B.gl(0.4, 1.0, -np.cos(P[:, 0] / s * 3.9)) * B.gl(2.5 * s, 1.5 * s, P[:, 1]), "3A7E28")
+    m.b("Peleryna", "Peleryna", [(pel, malowane(barwa("55B03A"), faldy))], tri=380, h=0.022, cien="24502A")
 
 
 # ==================================================================== 2. MOSSY SNAIL
@@ -154,7 +162,7 @@ def mchowy_slimak(m):
         r = np.hypot(x / 1.25, (y - 0.9) / 1.7)
         return B.mies(K, B.hexc(LIM), B.gl(1.05, 0.95, r) * (z > 2.7))
     twarz = malowane(piers, m.plama(gl, 1.1, 2.8, 0.36, 0.24, ROZ, z=2.5, miekko=0.35), m.plama(gl, -1.1, 2.8, 0.36, 0.24, ROZ, z=2.5, miekko=0.35),
-                     *m.usmiech(gl, 2.98, 1.4, 0.09, "2A4A14", z=2.5))
+                     m.luk(gl, 3.16, 1.5, 0.34, 0.12, "2A4A14", z=2.5))
     m.b("Glowa", "Glowa", [(gl, twarz)], tri=640, h=0.03, uv=1.3, cien=CIEN, moc=0.4)
     jez = B.suma(m.kapsula((0.28, 2.82, 3.72), (0.32, 2.5, 3.9), 0.24, 0.34), m.kula((0.32, 2.44, 3.9), (0.7, 0.62, 0.4)), k=0.12 * s)
     m.b("Jezyk", "Glowa", [(jez, malowane(barwa("FF7C93"), m.kreska(jez, [(0.3, 2.75), (0.31, 2.42)], 0.045, "E05C74", z=3.6)))], tri=140,
@@ -163,7 +171,7 @@ def mchowy_slimak(m):
     obw = B.grubiej(gl, 0.26 * s)
     czap = B.czesc_wspolna(obw, m.polplaszczyzna((0, 3.95, 2.9), (0, 1, -0.62)), 0.03)
     klapki = [m.kostka((zn * 1.62, 3.0, 2.0), (0.55, 1.9, 1.4), 0.26, (0, 0, zn * 6)) for zn in (1, -1)]
-    pas = m.torus((0, 4.42, 2.45), 1.62, 0.15, (-10, 0, 0))
+    pas = B.czesc_wspolna(m.torus((0, 4.42, 2.45), 1.62, 0.15, (-10, 0, 0)), m.polplaszczyzna((0, 0, 3.25), (0, 0, -1)), 0.02)   # nie przez szkła
     m.b("Pilotka", "Glowa", [(czap, "96602C")] + [Cz(k, "7C4A1E", 0.04) for k in klapki] + [Cz(pas, "4E2E18")], tri=420, h=0.025,
         cien="4A2A18")
     gogle = []
@@ -218,21 +226,21 @@ def mchowy_slimak(m):
         kolo.append(Cz(m.kula((x + zn * 0.48, 3.35, -1.05), (0.5, 0.75, 0.75)), ZL))
     m.b("Kolo", "Kolo", kolo, tri=1000, h=0.026, cien="3A2418", moc=0.4)
 
-    GX, GY = -2.55, 8.0                          # grzybek wychylony w bok, flaga w drugi: widać je z przodu obok czułków
+    GX, GY = -2.45, 7.45                         # grzybek wychylony w bok, flaga w drugi: widać je z przodu obok czułków
     kap = B.czesc_wspolna(m.kostka((GX, GY, -0.6), (2.3, 1.6, 2.3), 0.75), m.polplaszczyzna((GX, GY - 0.35, -0.6), (-0.22, 1, 0)), 0.04)
     kropki = [B.plama(*m.punkt(kap, GX, GY - 0.05, -0.6, kier), 0.28 * s, 0.28 * s, BIEL, 1.0, 0.15)
               for kier in ((0.15, 0.3, 1), (-1, 0.5, 0.2), (0.9, 0.7, 0.3), (-0.2, 1, -0.15), (-0.5, 0.2, -1))]
-    nozka = B.suma(m.kapsula((-0.3, 5.7, -0.6), (-1.55, 6.35, -0.6), 0.45, 0.4), m.kapsula((-1.55, 6.35, -0.6), (GX + 0.1, GY - 0.3, -0.6), 0.4, 0.36),
+    nozka = B.suma(m.kapsula((-0.3, 5.7, -0.6), (-1.55, 6.15, -0.6), 0.45, 0.4), m.kapsula((-1.55, 6.15, -0.6), (GX + 0.1, GY - 0.3, -0.6), 0.4, 0.36),
                    k=0.2 * s)
     m.b("Grzybek", "Grzybek", [(nozka, "FFF1D6"), Cz(kap, malowane(barwa("F0433A"), *kropki))], tri=340, h=0.022, cien="7A3040")
 
     def szachownica(P, N):
         x, y, _z = (P / s).T
-        k = (np.floor((x - 2.75) / 0.52) + np.floor((y - 7.95) / 0.52)) % 2
+        k = (np.floor((x - 2.4) / 0.52) + np.floor((y - 7.3) / 0.52)) % 2
         return np.where(k[:, None] < 0.5, B.hexc("2A2636"), B.hexc("FFFFFF"))
-    m.b("Flaga", "Flaga", [(m.kapsula((0.3, 5.6, -2.1), (2.7, 9.45, -2.4), 0.17), "5C3512"),
-                           Cz(m.kula((2.8, 9.6, -2.4), (0.55, 0.55, 0.55)), ZL),
-                           Cz(m.kostka((3.45, 8.55, -2.38), (2.1, 1.55, 0.24), 0.09, (0, 0, -10)), szachownica)], tri=240, h=0.018, uv=1.2,
+    m.b("Flaga", "Flaga", [(m.kapsula((0.3, 5.6, -2.1), (2.32, 8.7, -2.4), 0.17), "5C3512"),
+                           Cz(m.kula((2.42, 8.85, -2.4), (0.55, 0.55, 0.55)), ZL),
+                           Cz(m.kostka((3.08, 7.85, -2.38), (2.1, 1.55, 0.24), 0.09, (0, 0, -10)), szachownica)], tri=240, h=0.018, uv=1.2,
         bez_cienia=True)
 
 
@@ -430,7 +438,7 @@ def swietlikowka(m):
     lat += [Cz(m.kapsula((2.45 + a * 0.5, 8.1, -0.2 + b * 0.5), (2.45 + a * 0.5, 9.3, -0.2 + b * 0.5), 0.1), DR) for a in (1, -1) for b in (1, -1)]
     m.b("Latarenka", "Latarenka", lat, tri=380, h=0.012, uv=1.2, bez_cienia=True)
     for i, p in enumerate(((3.9, 4.4, 0.0), (-3.9, 5.2, 0.0), (0.4, 3.0, -4.3))):
-        m.b("Swietlik %d" % (i + 1), "Swietlik%d" % (i + 1), [(m.kula(p, (0.95, 1.02, 0.95)), "FFF25A")], tri=120, h=0.014, bez_cienia=True)
+        m.b("Swietlik %d" % (i + 1), "Swietlik%d" % (i + 1), [(m.kula(p, (0.95, 1.02, 0.95)), "FFE96A")], tri=120, h=0.014, bez_cienia=True)
 
 
 # ==================================================================== 5. GROVE FAWN
@@ -466,7 +474,7 @@ def jelonek_gaju(m):
     m.b("Klejnot", "Szyja", [(m.kula((0, 3.95, 2.28), (0.62, 0.75, 0.45)), malowane(barwa(KR), m.plama(m.kula((0, 3.95, 2.28), (0.62, 0.75, 0.45)), -0.1, 4.1, 0.13, 0.13, BIEL, z=2.0)))],
         tri=70, h=0.012, bez_cienia=True)
 
-    gl = m.kostka((0, 5.95, 1.2), (4.55, 3.8, 3.9), 1.4)
+    gl = B.suma(m.kostka((0, 5.95, 1.45), (4.55, 3.8, 3.4), 1.4), m.kula((0, 5.95, 0.8), (4.55, 3.9, 3.15)), k=0.3 * s)   # okrągły tył
     pysk = m.kostka((0, 5.12, 2.8), (2.15, 1.45, 1.5), 0.65)
     glp = B.suma(gl, pysk, k=0.25 * s)
 
@@ -476,7 +484,14 @@ def jelonek_gaju(m):
         r = np.hypot((np.abs(x) - 1.02) / 0.98, (y - 5.6) / 1.05)
         K = B.mies(K, B.hexc(KREM), B.gl(1.04, 0.96, r) * (z > 1.8))
         rp = np.hypot(x / 1.2, (y - 5.05) / 0.85)
-        return B.mies(K, B.hexc(KREM), B.gl(1.04, 0.96, rp) * (z > 2.2))
+        K = B.mies(K, B.hexc(KREM), B.gl(1.04, 0.96, rp) * (z > 2.2))
+        tyl = z < 0.9                                                      # tył jak grzbiet: cieniowanie i cętki
+        K = B.mies(K, B.hexc("C9834A"), 0.8 * B.gl(6.3, 7.6, y) * tyl)
+        K = B.mies(K, B.hexc(BR_C), 0.75 * B.gl(5.3, 4.2, y) * tyl)
+        K = B.mies(K, B.hexc("95522A"), 0.55 * B.gl(0.55, 0.15, np.abs(x)) * B.gl(5.0, 5.8, y) * tyl)
+        for cx, cy, r_ in ((0.85, 7.0, 0.27), (-0.95, 6.7, 0.3), (1.35, 6.1, 0.22), (-0.55, 7.4, 0.18), (-1.4, 5.7, 0.2), (0.6, 6.25, 0.19)):
+            K = B.mies(K, B.hexc(PL), B.gl(1.15, 0.8, np.hypot(x - cx, y - cy) / r_) * tyl)
+        return K
     rzesy = [m.kreska(glp, [(zn * (1.72), y0), (zn * 2.02, y0 + dy)], 0.085, TUSZ) for zn in (1, -1) for y0, dy in ((6.38, 0.3), (6.08, 0.1))]
     twarz = malowane(maska, m.plama(glp, 1.82, 5.12, 0.4, 0.27, ROZ, miekko=0.35, moc=0.9), m.plama(glp, -1.82, 5.12, 0.4, 0.27, ROZ, miekko=0.35, moc=0.9),
                      *[m.plama(glp, x, y, d, d * 1.1, PL) for x, y, d in ((-0.48, 7.2, 0.22), (0.44, 7.32, 0.19), (0.0, 6.92, 0.25))],
@@ -500,6 +515,7 @@ def jelonek_gaju(m):
         for a_, b_, r in (((zn * 0.95, 7.3, 0.75), (zn * 2.3, 11.05, 0.55), 0.33), ((zn * 1.35, 8.35, 0.72), (zn * 3.3, 9.75, 0.7), 0.25),
                           ((zn * 1.75, 9.35, 0.66), (zn * 1.15, 10.85, 0.55), 0.22), ((zn * 1.15, 8.0, 0.72), (zn * 0.55, 9.2, 0.8), 0.2),
                           ((zn * 2.35, 9.05, 0.7), (zn * 3.05, 10.55, 0.55), 0.18)):
+            r *= 1.16                                                  # czytelne na telefonie
             v, f = _slupek(m.v(a_), m.v(b_), r * s)
             F.append(f + sum(len(x) for x in V))
             V.append(v)
@@ -535,5 +551,13 @@ def jelonek_gaju(m):
                               B.przejscie((BR, BR, KREM), od=3.7 * s, do=4.7 * s))], tri=150, cien=CIEN)
 
 
+PLANSZA = "las_makieta_3.jpg"
+NAZWY = {"zoledziak": "Acorny", "mchowy_slimak": "Mossy Snail", "lisciolis": "Leaf Fox", "swietlikowka": "Glow Owl",
+         "jelonek_gaju": "Grove Fawn"}
+# klatka do planszy: (klip, klatka)
+KLATKI = {"zoledziak": ("psota", 20), "mchowy_slimak": ("psota", 33), "lisciolis": ("chod", 4), "swietlikowka": ("popis", 35),
+          "jelonek_gaju": ("popis", 40)}
+# kamera kadru „w ruchu” tam, gdzie domyślna ucina rekwizyt: odległość i podniesienie celu
+ODL, ODL_GORA = {"swietlikowka": 7.0}, {"swietlikowka": 0.4}
 PETY = {"zoledziak": zoledziak, "mchowy_slimak": mchowy_slimak, "lisciolis": lisciolis, "swietlikowka": swietlikowka,
         "jelonek_gaju": jelonek_gaju}

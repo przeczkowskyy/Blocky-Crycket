@@ -1,15 +1,16 @@
 # -*- coding: utf-8 -*-
 """PETY V3 — budowa, rendery, kontrola i plansza (opis stylu i drogi: pety_v3_wspolne.py). Status: propozycja.
 
-    python -B swiat/postacie/pety_v3.py buduj [--tylko lisciolis] [--szybko]   # bryły → siatki → tekstury
+    python -B swiat/postacie/pety_v3.py buduj --kraina bagno [--tylko nenufarek] [--szybko]   # bryły → siatki → tekstury
     python -B swiat/postacie/pety_v3.py render                                 # jeden Blender: GLB i wszystkie ujęcia
     python -B swiat/postacie/pety_v3.py kontrola                               # bez Blendera: szczelność i ruch
-    python -B swiat/postacie/pety_v3.py plansza                                # wynik/pety_v3/las_makieta.jpg
+    python -B swiat/postacie/pety_v3.py plansza                                # wynik/pety_v3/<PLANSZA krainy>
 
 Siatki, GLB i rendery robocze: %TEMP%/pety_v3 (poza repo). W wynik/pety_v3: plansza i tekstury.
 """
 import copy
 import glob
+import importlib
 import json
 import os
 import shutil
@@ -22,20 +23,23 @@ sys.stdout.reconfigure(encoding="utf-8", errors="replace")           # konsola c
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 
 from swiat.postacie import pety_v3_wspolne as W  # noqa: E402
-from swiat.postacie import pety_v3_las  # noqa: E402
 
 import numpy as np  # noqa: E402
 from PIL import Image, ImageDraw, ImageFont  # noqa: E402
 
 B = W.B
-KRAINY = {"las": pety_v3_las.PETY}
-NAZWY = {"zoledziak": "Acorny", "mchowy_slimak": "Mossy Snail", "lisciolis": "Leaf Fox", "swietlikowka": "Glow Owl",
-         "jelonek_gaju": "Grove Fawn"}
-# kamera kadru „w ruchu” tam, gdzie domyślna ucina rekwizyt: odległość i podniesienie celu
-ODL, ODL_GORA = {"swietlikowka": 7.0}, {"swietlikowka": 0.4}
-# klatka do planszy: (klip, klatka)
-KLATKI = {"zoledziak": ("psota", 20), "mchowy_slimak": ("psota", 33), "lisciolis": ("chod", 4), "swietlikowka": ("popis", 35),
-          "jelonek_gaju": ("popis", 40)}
+# kraina = plik pety_v3_<kraina>.py ze słownikiem PETY (i NAZWY, KLATKI; opcjonalnie PLANSZA, ODL, ODL_GORA)
+KRAINY = {}
+for _f in sorted(glob.glob(os.path.join(W.TU, "pety_v3_*.py"))):
+    _n = os.path.basename(_f)[len("pety_v3_"):-3]
+    if _n not in ("wspolne", "blender"):
+        KRAINY[_n] = importlib.import_module("swiat.postacie.pety_v3_" + _n)
+NAZWY, KLATKI, ODL, ODL_GORA = {}, {}, {}, {}
+for _m in KRAINY.values():
+    NAZWY.update(_m.NAZWY)
+    KLATKI.update(_m.KLATKI)
+    ODL.update(getattr(_m, "ODL", {}))
+    ODL_GORA.update(getattr(_m, "ODL_GORA", {}))
 IKONY = os.path.join(W.REPO, "assets", "processed", "PetyIkony2D")
 BL = os.path.join(W.TU, "pety_v3_blender.py")
 
@@ -157,7 +161,7 @@ def czcionka(px):
     return ImageFont.truetype(r"C:\Windows\Fonts\seguisb.ttf", px)
 
 
-def plansza(ids):
+def plansza(ids, nazwa_pliku):
     R, L, G = 480, 190, 52
     T = 300
     S = Image.new("RGB", (L + R * 5 + T, G + R * len(ids)), "#f4f1fa")
@@ -183,7 +187,7 @@ def plansza(ids):
         for i, o in enumerate(obr):
             o = o.resize((max(1, round(o.width * k)), max(1, round(o.height * k))), Image.LANCZOS)
             S.paste(o, (x + 80 + i * 140 - o.width // 2, G + y * R + 292 - o.height), o)
-    cel = os.path.join(W.WYNIK, "las_makieta_2.jpg")
+    cel = os.path.join(W.WYNIK, nazwa_pliku)
     S.save(cel, quality=90)
     print(cel, S.size)
     # arkusz roboczy: twarz, mrugnięcie, stara klatka i klipy (do własnej oceny, poza repo)
@@ -315,15 +319,20 @@ def kontrola(ids, pety):
                   % (klip, n[0], n[1], s_[0], s_[1], nowy[klip][2], st[klip][2], " | odrywa się bardziej: %s" % odr if odr else ""))
         if "Powieki" in siatki:                             # w spoczynku powieki muszą siedzieć w środku głowy
             V = np.concatenate([v for v, _f in siatki["Powieki"]])
-            d = np.min([f(V) for f in nowe_pola["Glowa"]], axis=0)
-            print("   powieki schowane: %.0f%% wierzchołków w głowie, najdalej wystaje %.3f studa" % (100 * (d < 0).mean(), max(0.0, d.max())))
+            dom = next(r for k, r, _j in kosci if k == "Powieki")
+            d = np.min([f(V) for f in nowe_pola[dom]], axis=0)
+            print("   powieki schowane: %.0f%% wierzchołków w bryle, najdalej wystaje %.3f studa" % (100 * (d < 0).mean(), max(0.0, d.max())))
 
 
 def main(argv):
     ids = None
     if "--tylko" in argv:
         ids = argv[argv.index("--tylko") + 1].split(",")
-    pety = KRAINY["las"]
+    kraina = argv[argv.index("--kraina") + 1] if "--kraina" in argv else "las"
+    if ids and "--kraina" not in argv:
+        kraina = next(n for n, m in KRAINY.items() if ids[0] in m.PETY)
+    mod = KRAINY[kraina]
+    pety = mod.PETY
     ids = ids or list(pety)
     co = [a for a in argv if a in ("buduj", "render", "kontrola", "plansza")] or ["buduj", "render", "plansza", "kontrola"]
     if "buduj" in co:
@@ -331,7 +340,7 @@ def main(argv):
     if "render" in co:
         render(ids)
     if "plansza" in co:
-        plansza(ids)
+        plansza(list(pety), getattr(mod, "PLANSZA", kraina + "_makieta.jpg"))
     if "kontrola" in co:
         kontrola(ids, pety)
 

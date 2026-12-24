@@ -35,6 +35,26 @@ def matowy(mat, png_mat, swiecenie=0.0):
     return mat
 
 
+def swiatelko(nazwa, srodek, brzeg):
+    """Materiał podglądu dla części Neon: jasny środek przechodzący w kolor obwódki."""
+    mat = BP.bpy.data.materials.new(nazwa)
+    mat.use_nodes = True
+    nt = mat.node_tree
+    nt.nodes.clear()
+    w, ramp, em, out = (nt.nodes.new(t) for t in ("ShaderNodeLayerWeight", "ShaderNodeValToRGB", "ShaderNodeEmission", "ShaderNodeOutputMaterial"))
+    w.inputs["Blend"].default_value = 0.5
+    e = ramp.color_ramp.elements
+    e[0].position, e[0].color = 0.08, (*srodek, 1)
+    e[1].position, e[1].color = 0.8, (*brzeg, 1)
+    nt.links.new(w.outputs["Facing"], ramp.inputs["Fac"])
+    nt.links.new(ramp.outputs["Color"], em.inputs["Color"])
+    nt.links.new(em.outputs["Emission"], out.inputs["Surface"])
+    return mat
+
+
+NEON = {"Swietlik": ((1.0, 0.98, 0.82), (1.0, 0.55, 0.06)), "Iskra": ((0.55, 1.0, 0.65), (0.01, 0.45, 0.12))}
+
+
 def scena(o):
     d = o["d"]
     sc = BP.nowa_scena(30)
@@ -43,7 +63,7 @@ def scena(o):
         s = np.load(o["siatki"])
         mat = PB.material(o["png"], d["id"])
         matowy(mat, o["mat"])
-        swieci = matowy(PB.material(o["png"], d["id"] + "_neon"), o["mat"], 0.9)
+        swiecace = []
         arm = BP.szkielet(d)
         grupy = {}
         for i in range(int(s["ile"])):
@@ -51,8 +71,10 @@ def scena(o):
         cialo = []
         for k in d["kosci"]:
             if k["n"] in grupy:
-                neon = k["n"].startswith("Swietlik")            # dziś w grze Neon (m="swiecacy")
-                ob = PB.siatka_kosci(k["n"], grupy[k["n"]], swieci if neon else mat)
+                neon = next((v for p, v in NEON.items() if k["n"].startswith(p)), None)   # dziś w grze Neon
+                ob = PB.siatka_kosci(k["n"], grupy[k["n"]], swiatelko(k["n"], *neon) if neon else mat)
+                if neon:
+                    swiecace.append(ob)
                 BP.przypnij(ob, arm, k["n"])
                 cialo.append(ob)
         att = BP.znaczniki_att(d, arm)
@@ -63,7 +85,8 @@ def scena(o):
         m = BP.zbuduj_postac(d, tempfile.mkdtemp(prefix="pv3_"))
         arm, cialo, akcje = m["arm"], m["cialo"], m["akcje"]
     zi, kam = PB.scena_swiatla(sc, tlo="EEEAF6", ziemia="D9CCEC")
-    for mod in BP.dodaj_obrys(cialo, 0.020):
+    bez = swiecace if o.get("siatki") else []
+    for mod in BP.dodaj_obrys([x for x in cialo if x not in bez], 0.020):
         mod.use_even_offset = False                        # równy offset robi czarne kolce na szpicach (liście, kryształy)
     for mt in BP.bpy.data.materials:
         if mt.name.startswith("_Obrys"):

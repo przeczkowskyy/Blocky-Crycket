@@ -144,6 +144,17 @@ class Model:
         return [self.kreska(f, [(x, y + szer * 0.12), (x + zn * szer * 0.16, y - szer * 0.14), (x + zn * szer * 0.4, y - szer * 0.14),
                                 (x + zn * szer * 0.55, y + szer * 0.1)], grub, kolor, z, zwez=False) for zn in (1, -1)]
 
+    def luk(self, f, y, szer, gleb, grub=0.1, kolor=TUSZ, z=0.0, x=0.0):
+        """Jeden wyraźny uśmiech (łuk w kształcie U) — na małym ekranie nie czyta się jak druga para oczu."""
+        t = np.linspace(-1, 1, 7)
+        return self.kreska(f, [(x + a * szer / 2, y - gleb * (1 - a * a)) for a in t], grub, kolor, z, zwez=False)
+
+    def obrocony(self, pole, c, rot):
+        """Pole obrócone wokół punktu c (dla kształtów bez własnego obrotu)."""
+        c, R = self.v(c), B.obr(*rot)
+        r = float(max(np.linalg.norm(pole.lo - c), np.linalg.norm(pole.hi - c)))
+        return B.Pole(lambda P: pole((P - c) @ R + c), c - r, c + r)
+
     def oczy(self, f, x, y, rx, ry, teczowka, skora, z=0.0, kosc="Glowa", powieki=True, strony=(1, -1)):
         """Oczy pety premium (tusz, kolorowy księżyc, dwa błyski) i powieki schowane o MRUG w głębi głowy."""
         for zn in strony:
