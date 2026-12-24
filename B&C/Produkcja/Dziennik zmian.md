@@ -6,6 +6,12 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-24 20:36 · Claude Code u Pawła (nowy styl broni przyjęty, D-340 — nic w grze)
+- **Decyzja Pawła (24.12, czat):** „tak” na styl pierwszych 12 broni i przebudowę reszty.
+- **W toku:** poprawki Tasaka, Miecza ze Sztachety i Różdżki ze Świeczki oraz bronie Lasu. Kolejne krainy po sprawdzeniu Lasu.
+- **Znane braki:** broni w nowym stylu nikt jeszcze nie oglądał w Studio ani na telefonie.
+- **Pliki:** plansza `swiat/postacie/wynik/bronie_v3/pierwsza_partia_2.jpg`, [[Rejestr decyzji]], [[Zadania]].
+
 ## 2026-12-24 20:35 · Claude Code u Pawła (sześć nowych kotów ras w Studio — gra nieopublikowana)
 - **Decyzja Pawła (24.12, czat):** „wgraj je” — zapis D-339. Człowiek, półbóg, goblin, mroczny elf, ork i demon podmienione na wyborze rasy oraz w świecie i walce. Razem z elfem to wszystkie siedem ras.
 - **Sprawdzone w Studio:** 41 zestawów zbroi na półbogu, goblinie, mrocznym elfie, orku i demonie, na stojąco z przodu i z tyłu: nic nie przebija. Człowiek miał komplet zestawów wcześniej.

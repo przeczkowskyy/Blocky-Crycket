@@ -46,7 +46,8 @@ tags: [produkcja, zadania]
 - [x] Przymiarka wszystkich przedmiotów z gry na nowym kocie: 88 zestawów zbroi, 134 bronie i tarcze, 4 kołczany; przerobione klapki Influencera i uchwyty kołczanów, opis: [[Rasy jako koty — referencje]] · agent Pawła · #gra/bc · ✅ 2026-12-24
 - [x] Przerobione klapki Influencera i cztery kołczany wgrane i podmienione w Studio (zgoda Pawła: „tak”) · agent Pawła · #mały #gra/bc · ✅ 2026-12-24
 - [ ] Obejrzeć klapki Influencera i kołczany w walce i na telefonie · Paweł · #mały #gra/bc
-- [ ] Bronie w mocniejszym stylu: pierwsza partia 12 sztuk do oceny Pawła, potem reszta · agent Pawła · #gra/bc
+- [x] Bronie w mocniejszym stylu: pierwsza partia 12 sztuk, styl przyjęty przez Pawła (D-340) · agent Pawła · #gra/bc · ✅ 2026-12-24
+- [ ] Bronie w mocniejszym stylu (D-340): trzy poprawki i Las, potem Bagno, Dżungla, Pustynia, Góry, Unique i tarcze; wgranie dopiero po osobnej zgodzie Pawła · agent Pawła · #gra/bc
 - [ ] Pety w gładkim stylu: pierwsza partia pięciu petów Lasu do oceny Pawła, potem reszta krain · agent Pawła · #gra/bc
 - [ ] Walka: ciosy, uniki, kryty, dymki, powiadomienia o obrażeniach i efektach; bez zmian obrażeń i szans · agent Pawła · #gra/bc
 - [x] Panel admina: testowanie gry w Studio (walki, animacje, sceny, okna, dane) — sprawdzone w Play (`swiat/panel_admina/README.md`) · agent Pawła · #gra/bc · ✅ 2026-12-24

@@ -2423,3 +2423,12 @@ Gra: bc
 - **Bez zmian:** kości, animacje, chwyt broni i wymiary.
 - **Zgoda obejmuje:** wgranie modeli do Roblox i podmianę w Studio.
 - **Bez zgody:** publikacja gry.
+
+### D-340 Bronie w mocniejszym stylu: grubsze i wyraźniejsze modele zastąpią dzisiejsze
+✅ zatwierdzona · przedmioty / modele · 2026-12-24 · źródło: Paweł na czacie z agentem 24.12, z otwartą planszą, w odpowiedzi na pytanie, czy styl broni mu pasuje i czy zlecić przebudowę reszty (ok. 94 broni i 30 tarcz) z poprawką trzech sztuk na początek: „tak” · zdecydował: Paweł 2026-12-24
+Gra: bc
+- **Co:** wszystkie bronie i tarcze dostają styl z planszy `swiat/postacie/wynik/bronie_v3/pierwsza_partia_2.jpg`: grubsza część robocza, wyraźny kształt i kolory z ikony.
+- **Najpierw poprawki:** Tasak, Miecz ze Sztachety i Różdżka ze Świeczki.
+- **Bez zmian:** statystyki, ceny, animacje i chwyt.
+- **Propozycja agenta, nie decyzja:** zwykłe i rzadkie bronie nie świecą, żeby świecenie zostało znakiem epickich, legend i Unique.
+- **Bez zgody:** wgranie do Roblox i podmiana w grze (osobne pytanie po obejrzeniu gotowych broni).
