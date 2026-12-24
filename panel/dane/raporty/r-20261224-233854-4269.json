@@ -1,0 +1,20 @@
+{
+ "id": "r-20261224-233854-4269",
+ "tytul": "Siedem nowych broni Wojownika w Studio",
+ "opis_md": "Siedem broni Wojownika ma w Studio nowe modele według ikon: Miecz Strażnika Gaju, Szabla Króla Topieli, Kamienny Młot Pancernika, Młot Strażnika Klepsydry, Bijak-Dzwon, Kordelas Złotej Ryby i Miecz Gromu.\n\n- **Różnica:** broń w ataku zajmuje na ekranie od 44% do 164% więcej miejsca niż stara (sześć broni ze zdjęcia).\n- **Bez zmian:** statystyki, chwyt, lista efektów.\n- **Słabsze miejsca:** w spoczynku z klepsydry widać głównie złotą czapkę, a szabla przypomina brązowy liść.\n- **Gra nie jest opublikowana**, gracze jeszcze tego nie widzą.",
+ "kto": "Claude (Paweł)",
+ "czas": "2026-12-24T23:38:54+01:00",
+ "rodzaj": "informacja",
+ "komponenty": [
+  {
+   "typ": "notatka",
+   "cel": "B&C/Produkcja/Rejestr decyzji.md",
+   "etykieta": "Decyzje D-342, D-345, D-346"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg",
+  "zrzut_2.jpg"
+ ],
+ "gra": "bc"
+}

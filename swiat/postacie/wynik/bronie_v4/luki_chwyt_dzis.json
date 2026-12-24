@@ -1,0 +1,379 @@
+{
+ "gory_zwykly_deskarz": {
+  "zaczep": "LeftGripAttachment",
+  "pos": [
+   0.0,
+   0.08,
+   0.0
+  ],
+  "rot": [
+   63.0,
+   180.0,
+   90.0
+  ]
+ },
+ "gory_zwykly_jodlujacy": {
+  "zaczep": "LeftGripAttachment",
+  "pos": [
+   0.0,
+   0.08,
+   0.0
+  ],
+  "rot": [
+   50.0,
+   180.0,
+   90.0
+  ]
+ },
+ "gory_rzadki_wspinacz": {
+  "zaczep": "LeftGripAttachment",
+  "pos": [
+   0.0,
+   0.08,
+   0.0
+  ],
+  "rot": [
+   63.0,
+   180.0,
+   90.0
+  ]
+ },
+ "gory_epik_skalnik": {
+  "zaczep": "LeftGripAttachment",
+  "pos": [
+   0.0,
+   0.08,
+   0.0
+  ],
+  "rot": [
+   63.0,
+   180.0,
+   90.0
+  ]
+ },
+ "gory_legenda_yeti": {
+  "zaczep": "LeftGripAttachment",
+  "pos": [
+   0.0,
+   0.08,
+   0.0
+  ],
+  "rot": [
+   60.98,
+   -178.09,
+   92.05
+  ]
+ },
+ "zwiad_luk_z_wieszaka": {
+  "zaczep": "LeftGripAttachment",
+  "pos": [
+   0.0,
+   0.08,
+   0.0
+  ],
+  "rot": [
+   90.0,
+   90.0,
+   0.0
+  ]
+ },
+ "zwiad_luk_tropiciela": {
+  "zaczep": "LeftGripAttachment",
+  "pos": [
+   0.0,
+   0.08,
+   0.0
+  ],
+  "rot": [
+   90.0,
+   90.0,
+   0.0
+  ]
+ },
+ "bagno_trzcinowy_luk": {
+  "zaczep": "LeftGripAttachment",
+  "pos": [
+   0.0,
+   0.08,
+   0.0
+  ],
+  "rot": [
+   90.0,
+   90.0,
+   0.0
+  ]
+ },
+ "bagno_luk_wazki": {
+  "zaczep": "LeftGripAttachment",
+  "pos": [
+   0.0,
+   0.08,
+   0.0
+  ],
+  "rot": [
+   90.0,
+   90.0,
+   0.0
+  ]
+ },
+ "bagno_luk_rechotka": {
+  "zaczep": "LeftGripAttachment",
+  "pos": [
+   0.0,
+   0.08,
+   0.0
+  ],
+  "rot": [
+   90.0,
+   90.0,
+   0.0
+  ]
+ },
+ "dzungla_luk_z_mapa": {
+  "zaczep": "LeftGripAttachment",
+  "pos": [
+   0.0,
+   0.08,
+   0.0
+  ],
+  "rot": [
+   90.0,
+   90.0,
+   0.0
+  ]
+ },
+ "dzungla_bananowy_luk": {
+  "zaczep": "LeftGripAttachment",
+  "pos": [
+   0.0,
+   0.08,
+   0.0
+  ],
+  "rot": [
+   90.0,
+   90.0,
+   0.0
+  ]
+ },
+ "dzungla_teczowy_luk": {
+  "zaczep": "LeftGripAttachment",
+  "pos": [
+   0.0,
+   0.08,
+   0.0
+  ],
+  "rot": [
+   90.0,
+   90.0,
+   0.0
+  ]
+ },
+ "dzungla_luk_jaguara": {
+  "zaczep": "LeftGripAttachment",
+  "pos": [
+   0.0,
+   0.08,
+   0.0
+  ],
+  "rot": [
+   90.0,
+   90.0,
+   0.0
+  ]
+ },
+ "legenda_jaguar": {
+  "zaczep": "LeftGripAttachment",
+  "pos": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "rot": [
+   90.0,
+   90.0,
+   0.0
+  ]
+ },
+ "legenda_lowca_ognikow": {
+  "zaczep": "LeftGripAttachment",
+  "pos": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "rot": [
+   90.0,
+   90.0,
+   0.0
+  ]
+ },
+ "las_legenda_jelen": {
+  "zaczep": "LeftGripAttachment",
+  "pos": [
+   0.0,
+   0.08,
+   0.0
+  ],
+  "rot": [
+   90.0,
+   90.0,
+   0.0
+  ]
+ },
+ "las_epik_wilk": {
+  "zaczep": "LeftGripAttachment",
+  "pos": [
+   0.0,
+   0.08,
+   0.0
+  ],
+  "rot": [
+   90.0,
+   90.0,
+   0.0
+  ]
+ },
+ "pustynia_legenda_sfinks": {
+  "zaczep": "LeftGripAttachment",
+  "pos": [
+   0.0,
+   0.08,
+   0.0
+  ],
+  "rot": [
+   90.0,
+   90.0,
+   0.0
+  ]
+ },
+ "pustynia_epik_cierniogon": {
+  "zaczep": "LeftGripAttachment",
+  "pos": [
+   0.0,
+   0.08,
+   0.0
+  ],
+  "rot": [
+   -75.0,
+   -90.0,
+   90.0
+  ]
+ },
+ "pustynia_rzadki_wydmy": {
+  "zaczep": "LeftGripAttachment",
+  "pos": [
+   0.0,
+   0.08,
+   0.0
+  ],
+  "rot": [
+   90.0,
+   90.0,
+   0.0
+  ]
+ },
+ "pustynia_zwykly_latawiec": {
+  "zaczep": "LeftGripAttachment",
+  "pos": [
+   0.0,
+   0.08,
+   0.0
+  ],
+  "rot": [
+   90.0,
+   90.0,
+   0.0
+  ]
+ },
+ "pustynia_zwykly_daktyle": {
+  "zaczep": "LeftGripAttachment",
+  "pos": [
+   0.0,
+   0.08,
+   0.0
+  ],
+  "rot": [
+   90.0,
+   90.0,
+   0.0
+  ]
+ },
+ "klasyk_zwiadowca_luk": {
+  "zaczep": "LeftGripAttachment",
+  "pos": [
+   0.0,
+   0.08,
+   0.0
+  ],
+  "rot": [
+   75.89,
+   -134.56,
+   134.56
+  ]
+ },
+ "klasyk_zwiadowca_las_luk": {
+  "zaczep": "LeftGripAttachment",
+  "pos": [
+   0.0,
+   0.08,
+   0.0
+  ],
+  "rot": [
+   75.89,
+   -134.56,
+   134.56
+  ]
+ },
+ "klasyk_zwiadowca_bagno_luk": {
+  "zaczep": "LeftGripAttachment",
+  "pos": [
+   0.0,
+   0.08,
+   0.0
+  ],
+  "rot": [
+   63.11,
+   -158.23,
+   112.21
+  ]
+ },
+ "klasyk_zwiadowca_dzungla_luk": {
+  "zaczep": "LeftGripAttachment",
+  "pos": [
+   0.0,
+   0.08,
+   0.0
+  ],
+  "rot": [
+   67.66,
+   -116.74,
+   153.26
+  ]
+ },
+ "unique_kosmokot": {
+  "zaczep": "LeftGripAttachment",
+  "pos": [
+   0.0,
+   0.08,
+   0.0
+  ],
+  "rot": [
+   39.883,
+   -176.65,
+   95.216
+  ]
+ },
+ "unique_ninja": {
+  "zaczep": "LeftGripAttachment",
+  "pos": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "rot": [
+   90.0,
+   90.0,
+   0.0
+  ]
+ }
+}

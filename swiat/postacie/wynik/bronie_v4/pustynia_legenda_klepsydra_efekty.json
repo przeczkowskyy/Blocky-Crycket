@@ -1,0 +1,81 @@
+{
+ "id": "pustynia_legenda_klepsydra",
+ "nazwa": "Młot Strażnika Klepsydry",
+ "set": "Strażnik Klepsydry",
+ "klasa": "wojownik",
+ "rzadkosc": "legendary",
+ "kolor_efektu": "FFC94A",
+ "kolor_efektu2": "FFF1B8",
+ "efekty": "aura,puls,smuga,krytyk",
+ "zaczepy": {
+  "Efekt_Orbita": {
+   "pos": [
+    0.0,
+    1.32,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "opis": "środek klepsydry; wybuch krytyka (piasek i złote iskry)"
+  },
+  "Efekt_Iskry": {
+   "pos": [
+    0.0,
+    1.131,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "opis": "piasek w dolnej bańce: sypiący się piasek (aura)"
+  },
+  "Efekt_Smuga0": {
+   "pos": [
+    -0.6362,
+    1.32,
+    0.2967
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "opis": "lewy koniec obucha"
+  },
+  "Efekt_Smuga1": {
+   "pos": [
+    0.6362,
+    1.32,
+    -0.2967
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "opis": "prawy koniec obucha"
+  }
+ },
+ "czesci": {
+  "Swiec_Piasek": {
+   "neon": "FFC94A",
+   "puls": 0.7
+  }
+ },
+ "orbita": {
+  "predkosc": 0,
+  "os": "Efekt_Orbita"
+ },
+ "promien_efektu": 0.55,
+ "budzet_czasteczek": {
+  "wlasna_spoczynek": 20,
+  "wlasna_ruch_max": 36,
+  "inni": "połowa, bez PointLight",
+  "niska_jakosc": "same Swiec_ (bez cząsteczek, smugi, światła, ruchu ogników)"
+ }
+}

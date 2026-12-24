@@ -162,16 +162,13 @@ def dane_broni(ids):
     w = {}
     for e in BGU.bronie_do_gry(set(ids)):
         w[e["id"]] = (e["dane"]["gra"]["klasa"], e["dane"])
-    # legendy Gór (D-319): są w Studio, ale nie w grze (kraina zamknięta), więc nie mają sekcji „gra” — klasa z katalogu Gór
-    brak = [i for i in ids if i not in w]
-    if brak:
-        with open(os.path.join(REPO, "swiat", "postacie", "bronie_gory_sklep.json"), encoding="utf-8") as f:
-            kat = {p["id"]: p for p in json.load(f)["przedmioty"]}
-        for i in brak:
-            sc = os.path.join(BGU.WYNIK, i + "_efekty.json")
-            if i in kat and os.path.isfile(sc):
-                with open(sc, encoding="utf-8") as f:
-                    w[i] = (kat[i]["klasa"], json.load(f))
+    # legendy Lasu, Pustyni i Gór nie mają w pliku efektów sekcji „gra” — klasa z samego pliku
+    for i in ids:
+        sc = os.path.join(BGU.WYNIK, i + "_efekty.json")
+        if i not in w and os.path.isfile(sc):
+            with open(sc, encoding="utf-8") as f:
+                d = json.load(f)
+            w[i] = (d["klasa"], d)
     return w
 
 

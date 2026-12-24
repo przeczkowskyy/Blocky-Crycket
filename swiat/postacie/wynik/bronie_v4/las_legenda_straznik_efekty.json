@@ -1,0 +1,81 @@
+{
+ "id": "las_legenda_straznik",
+ "nazwa": "Ostrze Serca Gaju",
+ "set": "Strażnik Gaju",
+ "klasa": "wojownik",
+ "rzadkosc": "legendary",
+ "kolor_efektu": "5CFFA8",
+ "kolor_efektu2": "C8FFE0",
+ "efekty": "aura,puls,smuga,krytyk",
+ "zaczepy": {
+  "Efekt_Orbita": {
+   "pos": [
+    0.0093,
+    1.2159,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "opis": "środek klingi; wybuch krytyka (liście)"
+  },
+  "Efekt_Iskry": {
+   "pos": [
+    0.0093,
+    0.3594,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "opis": "szmaragd jelca: świetliste drobinki (aura)"
+  },
+  "Efekt_Smuga0": {
+   "pos": [
+    0.0093,
+    0.4626,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "opis": "dół smugi: nad jelcem"
+  },
+  "Efekt_Smuga1": {
+   "pos": [
+    0.0093,
+    2.2024,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "opis": "góra smugi: sztych"
+  }
+ },
+ "czesci": {
+  "Swiec_Szmaragd": {
+   "neon": "5CFFA8",
+   "puls": 0.8
+  }
+ },
+ "orbita": {
+  "predkosc": 0,
+  "os": "Efekt_Orbita"
+ },
+ "promien_efektu": 0.55,
+ "budzet_czasteczek": {
+  "wlasna_spoczynek": 20,
+  "wlasna_ruch_max": 36,
+  "inni": "połowa, bez PointLight",
+  "niska_jakosc": "same Swiec_ (bez cząsteczek, smugi, światła, ruchu ogników)"
+ }
+}

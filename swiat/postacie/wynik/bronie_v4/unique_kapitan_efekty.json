@@ -1,0 +1,120 @@
+{
+ "id": "unique_kapitan",
+ "nazwa": "Kordelas Złotej Ryby",
+ "set": "Kapitan Kocia Bródka",
+ "klasa": "wojownik",
+ "rzadkosc": "unique",
+ "kolor_efektu": "FFC94A",
+ "kolor_efektu2": "8FF0E0",
+ "efekty": "aura,puls,smuga,pyl,krytyk,pryzmat,swiatlo",
+ "zaczepy": {
+  "Efekt_Iskry": {
+   "pos": [
+    0.023,
+    1.36,
+    0.0193
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "opis": "środek klingi: złote iskry jak monety"
+  },
+  "Efekt_Orbita": {
+   "pos": [
+    -0.1877,
+    0.385,
+    -0.1575
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "opis": "oko ryby: fontanna złota przy krytyku"
+  },
+  "Efekt_Smuga0": {
+   "pos": [
+    -0.0153,
+    0.62,
+    -0.0129
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "opis": "dół smugi: nasada klingi"
+  },
+  "Efekt_Smuga1": {
+   "pos": [
+    0.3141,
+    2.31,
+    0.2635
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "opis": "góra smugi: sztych"
+  }
+ },
+ "czesci": {
+  "Swiec_Oko": {
+   "neon": "FFE27A",
+   "puls": 0.6
+  },
+  "Swiec_Blask": {
+   "neon": "E9FCFF",
+   "puls": 0.8,
+   "migotanie": true
+  }
+ },
+ "orbita": {
+  "predkosc": 0,
+  "os": "Efekt_Orbita"
+ },
+ "promien_efektu": 0.5,
+ "budzet_czasteczek": {
+  "wlasna_spoczynek": 10,
+  "wlasna_ruch_max": 26,
+  "inni": "połowa, bez PointLight",
+  "niska_jakosc": "same Swiec_"
+ },
+ "nazwa_en": "Goldfish Cutlass",
+ "set_en": "Captain Whiskerbeard",
+ "gra": {
+  "w_grze": true,
+  "klasa": "wojownik",
+  "chwyt": "miecz",
+  "rodzaj": "miecz",
+  "poziom": 30,
+  "cena": 0,
+  "baza": {
+   "bron": 12,
+   "Strength": 8
+  },
+  "krok": {
+   "bron": 2,
+   "Strength": 1
+  },
+  "pula": "Unique (wspólna dla wszystkich krain)",
+  "kraina": null,
+  "glowna": "unique_kapitan",
+  "kot": {
+   "zaczep": "KosturAttachment",
+   "pos": [
+    -0.08,
+    0.08,
+    0.03
+   ],
+   "rot": [
+    -63.194,
+    -87.425,
+    112.647
+   ]
+  }
+ }
+}

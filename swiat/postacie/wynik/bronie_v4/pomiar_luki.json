@@ -1,0 +1,2246 @@
+{
+ "unique_kosmokot": {
+  "piksele": {
+   "dzis": {
+    "spoczynek": 79,
+    "chód": 620,
+    "sięga": 4205,
+    "pełny naciąg": 3449,
+    "puszczenie": 2751,
+    "przód": 3142
+   },
+   "nowa": {
+    "spoczynek": 79,
+    "chód": 1042,
+    "sięga": 7052,
+    "pełny naciąg": 6260,
+    "puszczenie": 5150,
+    "przód": 5001
+   }
+  },
+  "atak": [
+   3468,
+   6154
+  ],
+  "piksele_rasy": {
+   "czlowiek": {
+    "dzis": {
+     "spoczynek": 0,
+     "chód": 563,
+     "sięga": 4158,
+     "pełny naciąg": 3422,
+     "puszczenie": 2739,
+     "przód": 3076
+    },
+    "nowa": {
+     "spoczynek": 0,
+     "chód": 983,
+     "sięga": 6999,
+     "pełny naciąg": 6225,
+     "puszczenie": 5139,
+     "przód": 4941
+    }
+   },
+   "ork": {
+    "dzis": {
+     "spoczynek": 0,
+     "chód": 513,
+     "sięga": 4249,
+     "pełny naciąg": 3479,
+     "puszczenie": 2740,
+     "przód": 3092
+    },
+    "nowa": {
+     "spoczynek": 0,
+     "chód": 882,
+     "sięga": 7053,
+     "pełny naciąg": 6274,
+     "puszczenie": 5137,
+     "przód": 4951
+    }
+   },
+   "mroczny_elf": {
+    "dzis": {
+     "spoczynek": 237,
+     "chód": 784,
+     "sięga": 4209,
+     "pełny naciąg": 3447,
+     "puszczenie": 2773,
+     "przód": 3257
+    },
+    "nowa": {
+     "spoczynek": 237,
+     "chód": 1260,
+     "sięga": 7103,
+     "pełny naciąg": 6281,
+     "puszczenie": 5173,
+     "przód": 5110
+    }
+   }
+  },
+  "twarz_zaslonieta_proc": [
+   0.0,
+   0.0
+  ],
+  "kontrola": {
+   "dzis": {
+    "glowa": 0.0,
+    "tulow": 0.038,
+    "zbroja": 0.101,
+    "ziemia": 0.049,
+    "luz": 0.001,
+    "trojkaty": 3524,
+    "otwarte": 132
+   },
+   "nowa": {
+    "glowa": 0.0,
+    "tulow": 0.0,
+    "zbroja": 0.048,
+    "ziemia": 0.218,
+    "luz": 0.002,
+    "trojkaty": 1556,
+    "otwarte": 0
+   }
+  },
+  "wejscia": {
+   "dziś": {
+    "luk/glowa": [
+     0.0,
+     ""
+    ],
+    "luk/tulow": [
+     0.019,
+     "strzal_luk:4 Koszulka rabek"
+    ],
+    "luk/nogi_ogon": [
+     0.0,
+     ""
+    ],
+    "luk/zbroja": [
+     0.098,
+     "chod_luk:12 las_legenda_straznik_klata/Naramiennik"
+    ],
+    "cieciwa/glowa": [
+     0.0,
+     ""
+    ],
+    "cieciwa/tulow": [
+     0.0,
+     ""
+    ],
+    "cieciwa/nogi_ogon": [
+     0.056,
+     "atak_luk:18 Futro przedramie"
+    ],
+    "cieciwa/zbroja": [
+     0.052,
+     "strzal_luk:24 las_legenda_straznik_klata/Klata"
+    ],
+    "ziemia": [
+     0.049,
+     "uderzenie_z_gory_luk:27"
+    ]
+   },
+   "reguła": {
+    "luk/glowa": [
+     0.0,
+     ""
+    ],
+    "luk/tulow": [
+     0.0,
+     ""
+    ],
+    "luk/nogi_ogon": [
+     0.0,
+     ""
+    ],
+    "luk/zbroja": [
+     0.048,
+     "chod_luk:12 las_legenda_straznik_klata/Naramiennik"
+    ],
+    "cieciwa/glowa": [
+     0.024,
+     "atak_luk:18"
+    ],
+    "cieciwa/tulow": [
+     0.0,
+     ""
+    ],
+    "cieciwa/nogi_ogon": [
+     0.075,
+     "atak_luk:18 Futro przedramie"
+    ],
+    "cieciwa/zbroja": [
+     0.052,
+     "strzal_luk:24 las_legenda_straznik_klata/Klata"
+    ],
+    "ziemia": [
+     0.218,
+     "uderzenie_z_gory_luk:27"
+    ]
+   },
+   "klip": {
+    "luk/glowa": [
+     0.0,
+     ""
+    ],
+    "luk/tulow": [
+     0.0,
+     ""
+    ],
+    "luk/nogi_ogon": [
+     0.0,
+     ""
+    ],
+    "luk/zbroja": [
+     0.062,
+     "atak_luk:2 las_legenda_straznik_pas/Pas"
+    ],
+    "cieciwa/glowa": [
+     0.024,
+     "atak_luk:18"
+    ],
+    "cieciwa/tulow": [
+     0.0,
+     ""
+    ],
+    "cieciwa/nogi_ogon": [
+     0.075,
+     "atak_luk:18 Futro przedramie"
+    ],
+    "cieciwa/zbroja": [
+     0.085,
+     "strzal_luk:40 las_legenda_straznik_pas/Pas"
+    ],
+    "ziemia": [
+     0.159,
+     "uderzenie_z_gory_luk:27"
+    ]
+   }
+  },
+  "trzymanie": {
+   "dziś": {
+    "spoczynek": {
+     "pion": 21.1,
+     "w_przod": 3.2,
+     "na_bok": 20.9,
+     "lico_od_celu": 176.6,
+     "od_piesci": 0.12,
+     "naciag_y": -0.0
+    },
+    "chód": {
+     "pion": 22.8,
+     "w_przod": 9.2,
+     "na_bok": 21.2,
+     "lico_od_celu": 171.4,
+     "od_piesci": 0.12,
+     "naciag_y": 0.0
+    },
+    "sięga": {
+     "pion": 33.9,
+     "w_przod": 32.4,
+     "na_bok": 12.4,
+     "lico_od_celu": 56.9,
+     "od_piesci": 0.12,
+     "naciag_y": -1.31
+    },
+    "pełny naciąg": {
+     "pion": 33.9,
+     "w_przod": 32.4,
+     "na_bok": 12.4,
+     "lico_od_celu": 56.9,
+     "od_piesci": 0.12,
+     "naciag_y": -1.32
+    },
+    "puszczenie": {
+     "pion": 37.8,
+     "w_przod": 36.7,
+     "na_bok": 12.4,
+     "lico_od_celu": 58.7,
+     "od_piesci": 0.12,
+     "naciag_y": -0.0
+    }
+   },
+   "reguła": {
+    "spoczynek": {
+     "pion": 26.6,
+     "w_przod": 25.7,
+     "na_bok": 7.7,
+     "lico_od_celu": 131.4,
+     "od_piesci": 0.01,
+     "naciag_y": 0.0
+    },
+    "chód": {
+     "pion": 32.1,
+     "w_przod": 31.5,
+     "na_bok": 7.7,
+     "lico_od_celu": 128.6,
+     "od_piesci": 0.01,
+     "naciag_y": 0.0
+    },
+    "sięga": {
+     "pion": 8.0,
+     "w_przod": 7.7,
+     "na_bok": 2.3,
+     "lico_od_celu": 11.6,
+     "od_piesci": 0.01,
+     "naciag_y": -0.5
+    },
+    "pełny naciąg": {
+     "pion": 8.0,
+     "w_przod": 7.7,
+     "na_bok": 2.3,
+     "lico_od_celu": 11.6,
+     "od_piesci": 0.01,
+     "naciag_y": -0.5
+    },
+    "puszczenie": {
+     "pion": 12.1,
+     "w_przod": 11.9,
+     "na_bok": 2.2,
+     "lico_od_celu": 14.2,
+     "od_piesci": 0.01,
+     "naciag_y": -0.0
+    }
+   },
+   "klip": {
+    "spoczynek": {
+     "pion": 16.0,
+     "w_przod": 8.0,
+     "na_bok": 14.0,
+     "lico_od_celu": 106.9,
+     "od_piesci": 0.01,
+     "naciag_y": -0.0
+    },
+    "chód": {
+     "pion": 18.4,
+     "w_przod": 12.9,
+     "na_bok": 13.6,
+     "lico_od_celu": 105.0,
+     "od_piesci": 0.01,
+     "naciag_y": 0.0
+    },
+    "sięga": {
+     "pion": 8.0,
+     "w_przod": 7.7,
+     "na_bok": 2.3,
+     "lico_od_celu": 11.6,
+     "od_piesci": 0.01,
+     "naciag_y": -0.5
+    },
+    "pełny naciąg": {
+     "pion": 8.0,
+     "w_przod": 7.7,
+     "na_bok": 2.3,
+     "lico_od_celu": 11.6,
+     "od_piesci": 0.01,
+     "naciag_y": -0.5
+    },
+    "puszczenie": {
+     "pion": 12.1,
+     "w_przod": 11.9,
+     "na_bok": 2.2,
+     "lico_od_celu": 14.2,
+     "od_piesci": 0.01,
+     "naciag_y": -0.0
+    }
+   }
+  },
+  "cieciwa": {
+   "dzis": {
+    "gora": [
+     0.0,
+     0.9797,
+     -0.3999
+    ],
+    "dol": [
+     0.0,
+     -0.9797,
+     -0.3999
+    ],
+    "srodek": [
+     0.0,
+     0.0,
+     -0.3999
+    ],
+    "promien": 0.015,
+    "kolor": "B9FFE6",
+    "swieci": true
+   },
+   "nowa": {
+    "gora": [
+     0.0,
+     0.965,
+     -0.405
+    ],
+    "dol": [
+     0.0,
+     -0.965,
+     -0.405
+    ],
+    "srodek": [
+     0.0,
+     0.0,
+     -0.405
+    ],
+    "promien": 0.028,
+    "kolor": "F2FFFA",
+    "swieci": true
+   }
+  },
+  "chwyt": {
+   "zaczep": "LeftGripAttachment",
+   "pos": [
+    0.0,
+    0.0,
+    0.08
+   ],
+   "rot": [
+    66.22,
+    115.09,
+    33.35
+   ]
+  },
+  "niezdane": []
+ },
+ "regula": {
+  "unique_kosmokot": {
+   "dziś": {
+    "wejscia": {
+     "luk/glowa": [
+      0.0,
+      ""
+     ],
+     "luk/tulow": [
+      0.019,
+      "strzal_luk:4 Koszulka rabek"
+     ],
+     "luk/nogi_ogon": [
+      0.0,
+      ""
+     ],
+     "luk/zbroja": [
+      0.098,
+      "chod_luk:12 las_legenda_straznik_klata/Naramiennik"
+     ],
+     "cieciwa/glowa": [
+      0.0,
+      ""
+     ],
+     "cieciwa/tulow": [
+      0.0,
+      ""
+     ],
+     "cieciwa/nogi_ogon": [
+      0.056,
+      "atak_luk:18 Futro przedramie"
+     ],
+     "cieciwa/zbroja": [
+      0.052,
+      "strzal_luk:24 las_legenda_straznik_klata/Klata"
+     ],
+     "ziemia": [
+      0.049,
+      "uderzenie_z_gory_luk:27"
+     ]
+    },
+    "trzymanie": {
+     "spoczynek": {
+      "pion": 21.1,
+      "w_przod": 3.2,
+      "na_bok": 20.9,
+      "lico_od_celu": 176.6,
+      "od_piesci": 0.12,
+      "naciag_y": -0.0
+     },
+     "chód": {
+      "pion": 22.8,
+      "w_przod": 9.2,
+      "na_bok": 21.2,
+      "lico_od_celu": 171.4,
+      "od_piesci": 0.12,
+      "naciag_y": 0.0
+     },
+     "sięga": {
+      "pion": 33.9,
+      "w_przod": 32.4,
+      "na_bok": 12.4,
+      "lico_od_celu": 56.9,
+      "od_piesci": 0.12,
+      "naciag_y": -1.31
+     },
+     "pełny naciąg": {
+      "pion": 33.9,
+      "w_przod": 32.4,
+      "na_bok": 12.4,
+      "lico_od_celu": 56.9,
+      "od_piesci": 0.12,
+      "naciag_y": -1.32
+     },
+     "puszczenie": {
+      "pion": 37.8,
+      "w_przod": 36.7,
+      "na_bok": 12.4,
+      "lico_od_celu": 58.7,
+      "od_piesci": 0.12,
+      "naciag_y": -0.0
+     }
+    }
+   },
+   "reguła": {
+    "wejscia": {
+     "luk/glowa": [
+      0.0,
+      ""
+     ],
+     "luk/tulow": [
+      0.0,
+      ""
+     ],
+     "luk/nogi_ogon": [
+      0.0,
+      ""
+     ],
+     "luk/zbroja": [
+      0.037,
+      "strzal_luk:4 las_legenda_straznik_pas/Pas"
+     ],
+     "cieciwa/glowa": [
+      0.029,
+      "atak_luk:18"
+     ],
+     "cieciwa/tulow": [
+      0.0,
+      ""
+     ],
+     "cieciwa/nogi_ogon": [
+      0.074,
+      "atak_luk:18 Futro przedramie"
+     ],
+     "cieciwa/zbroja": [
+      0.052,
+      "strzal_luk:24 las_legenda_straznik_klata/Klata"
+     ],
+     "ziemia": [
+      0.25,
+      "uderzenie_z_gory_luk:27"
+     ]
+    },
+    "trzymanie": {
+     "spoczynek": {
+      "pion": 26.6,
+      "w_przod": 25.7,
+      "na_bok": 7.7,
+      "lico_od_celu": 131.4,
+      "od_piesci": 0.01,
+      "naciag_y": -0.0
+     },
+     "chód": {
+      "pion": 32.1,
+      "w_przod": 31.5,
+      "na_bok": 7.7,
+      "lico_od_celu": 128.6,
+      "od_piesci": 0.01,
+      "naciag_y": -0.0
+     },
+     "sięga": {
+      "pion": 8.0,
+      "w_przod": 7.7,
+      "na_bok": 2.3,
+      "lico_od_celu": 11.6,
+      "od_piesci": 0.01,
+      "naciag_y": -0.5
+     },
+     "pełny naciąg": {
+      "pion": 8.0,
+      "w_przod": 7.7,
+      "na_bok": 2.3,
+      "lico_od_celu": 11.6,
+      "od_piesci": 0.01,
+      "naciag_y": -0.5
+     },
+     "puszczenie": {
+      "pion": 12.1,
+      "w_przod": 11.9,
+      "na_bok": 2.2,
+      "lico_od_celu": 14.2,
+      "od_piesci": 0.01,
+      "naciag_y": -0.0
+     }
+    }
+   },
+   "klip": {
+    "wejscia": {
+     "luk/glowa": [
+      0.0,
+      ""
+     ],
+     "luk/tulow": [
+      0.0,
+      ""
+     ],
+     "luk/nogi_ogon": [
+      0.0,
+      ""
+     ],
+     "luk/zbroja": [
+      0.049,
+      "trafienie_luk:3 las_legenda_straznik_pas/Pas"
+     ],
+     "cieciwa/glowa": [
+      0.029,
+      "atak_luk:18"
+     ],
+     "cieciwa/tulow": [
+      0.0,
+      ""
+     ],
+     "cieciwa/nogi_ogon": [
+      0.074,
+      "atak_luk:18 Futro przedramie"
+     ],
+     "cieciwa/zbroja": [
+      0.088,
+      "strzal_luk:2 las_legenda_straznik_pas/Pas"
+     ],
+     "ziemia": [
+      0.185,
+      "uderzenie_z_gory_luk:27"
+     ]
+    },
+    "trzymanie": {
+     "spoczynek": {
+      "pion": 16.0,
+      "w_przod": 8.0,
+      "na_bok": 14.0,
+      "lico_od_celu": 106.9,
+      "od_piesci": 0.01,
+      "naciag_y": -0.0
+     },
+     "chód": {
+      "pion": 18.4,
+      "w_przod": 12.9,
+      "na_bok": 13.6,
+      "lico_od_celu": 105.0,
+      "od_piesci": 0.01,
+      "naciag_y": 0.0
+     },
+     "sięga": {
+      "pion": 8.0,
+      "w_przod": 7.7,
+      "na_bok": 2.3,
+      "lico_od_celu": 11.6,
+      "od_piesci": 0.01,
+      "naciag_y": -0.5
+     },
+     "pełny naciąg": {
+      "pion": 8.0,
+      "w_przod": 7.7,
+      "na_bok": 2.3,
+      "lico_od_celu": 11.6,
+      "od_piesci": 0.01,
+      "naciag_y": -0.5
+     },
+     "puszczenie": {
+      "pion": 12.1,
+      "w_przod": 11.9,
+      "na_bok": 2.2,
+      "lico_od_celu": 14.2,
+      "od_piesci": 0.01,
+      "naciag_y": -0.0
+     }
+    }
+   },
+   "gorzej_niz_dzis": []
+  },
+  "unique_ninja": {
+   "dziś": {
+    "wejscia": {
+     "luk/glowa": [
+      0.0,
+      ""
+     ],
+     "luk/tulow": [
+      0.0,
+      ""
+     ],
+     "luk/nogi_ogon": [
+      0.0,
+      ""
+     ],
+     "luk/zbroja": [
+      0.092,
+      "chod_luk:18 las_legenda_straznik_pas/Pas"
+     ],
+     "cieciwa/glowa": [
+      0.0,
+      ""
+     ],
+     "cieciwa/tulow": [
+      0.008,
+      "strzal_luk:10 Dekolt"
+     ],
+     "cieciwa/nogi_ogon": [
+      0.068,
+      "atak_luk:18 Futro przedramie"
+     ],
+     "cieciwa/zbroja": [
+      0.124,
+      "strzal_luk:10 las_legenda_straznik_klata/Klata"
+     ],
+     "ziemia": [
+      0.329,
+      "uderzenie_z_gory_luk:27"
+     ]
+    },
+    "trzymanie": {
+     "spoczynek": {
+      "pion": 18.5,
+      "w_przod": 5.7,
+      "na_bok": 17.7,
+      "lico_od_celu": 127.9,
+      "od_piesci": 0.081,
+      "naciag_y": 0.01
+     },
+     "chód": {
+      "pion": 21.1,
+      "w_przod": 11.7,
+      "na_bok": 18.0,
+      "lico_od_celu": 128.0,
+      "od_piesci": 0.081,
+      "naciag_y": 0.01
+     },
+     "sięga": {
+      "pion": 30.3,
+      "w_przod": 28.4,
+      "na_bok": 12.4,
+      "lico_od_celu": 27.8,
+      "od_piesci": 0.081,
+      "naciag_y": -1.19
+     },
+     "pełny naciąg": {
+      "pion": 30.3,
+      "w_przod": 28.4,
+      "na_bok": 12.4,
+      "lico_od_celu": 27.8,
+      "od_piesci": 0.081,
+      "naciag_y": -1.2
+     },
+     "puszczenie": {
+      "pion": 34.1,
+      "w_przod": 32.7,
+      "na_bok": 12.4,
+      "lico_od_celu": 32.0,
+      "od_piesci": 0.081,
+      "naciag_y": 0.01
+     }
+    }
+   },
+   "reguła": {
+    "wejscia": {
+     "luk/glowa": [
+      0.0,
+      ""
+     ],
+     "luk/tulow": [
+      0.0,
+      ""
+     ],
+     "luk/nogi_ogon": [
+      0.0,
+      ""
+     ],
+     "luk/zbroja": [
+      0.036,
+      "strzal_luk:38 las_legenda_straznik_pas/Pas"
+     ],
+     "cieciwa/glowa": [
+      0.01,
+      "atak_luk:18"
+     ],
+     "cieciwa/tulow": [
+      0.0,
+      ""
+     ],
+     "cieciwa/nogi_ogon": [
+      0.076,
+      "atak_luk:18 Futro przedramie"
+     ],
+     "cieciwa/zbroja": [
+      0.052,
+      "strzal_luk:24 las_legenda_straznik_klata/Klata"
+     ],
+     "ziemia": [
+      0.352,
+      "uderzenie_z_gory_luk:27"
+     ]
+    },
+    "trzymanie": {
+     "spoczynek": {
+      "pion": 26.6,
+      "w_przod": 25.7,
+      "na_bok": 7.7,
+      "lico_od_celu": 131.4,
+      "od_piesci": 0.01,
+      "naciag_y": 0.01
+     },
+     "chód": {
+      "pion": 32.1,
+      "w_przod": 31.5,
+      "na_bok": 7.7,
+      "lico_od_celu": 128.6,
+      "od_piesci": 0.01,
+      "naciag_y": 0.01
+     },
+     "sięga": {
+      "pion": 8.0,
+      "w_przod": 7.7,
+      "na_bok": 2.3,
+      "lico_od_celu": 11.6,
+      "od_piesci": 0.01,
+      "naciag_y": -0.5
+     },
+     "pełny naciąg": {
+      "pion": 8.0,
+      "w_przod": 7.7,
+      "na_bok": 2.3,
+      "lico_od_celu": 11.6,
+      "od_piesci": 0.01,
+      "naciag_y": -0.5
+     },
+     "puszczenie": {
+      "pion": 12.1,
+      "w_przod": 11.9,
+      "na_bok": 2.2,
+      "lico_od_celu": 14.2,
+      "od_piesci": 0.01,
+      "naciag_y": 0.01
+     }
+    }
+   },
+   "klip": {
+    "wejscia": {
+     "luk/glowa": [
+      0.035,
+      "chod_luk:15"
+     ],
+     "luk/tulow": [
+      0.0,
+      ""
+     ],
+     "luk/nogi_ogon": [
+      0.0,
+      ""
+     ],
+     "luk/zbroja": [
+      0.088,
+      "atak_luk:2 las_legenda_straznik_pas/Pas"
+     ],
+     "cieciwa/glowa": [
+      0.011,
+      "chod_luk:15"
+     ],
+     "cieciwa/tulow": [
+      0.0,
+      ""
+     ],
+     "cieciwa/nogi_ogon": [
+      0.076,
+      "atak_luk:18 Futro przedramie"
+     ],
+     "cieciwa/zbroja": [
+      0.09,
+      "strzal_luk:40 las_legenda_straznik_pas/Pas"
+     ],
+     "ziemia": [
+      0.268,
+      "uderzenie_z_gory_luk:27"
+     ]
+    },
+    "trzymanie": {
+     "spoczynek": {
+      "pion": 16.0,
+      "w_przod": 8.0,
+      "na_bok": 14.0,
+      "lico_od_celu": 106.9,
+      "od_piesci": 0.01,
+      "naciag_y": 0.01
+     },
+     "chód": {
+      "pion": 18.4,
+      "w_przod": 12.9,
+      "na_bok": 13.6,
+      "lico_od_celu": 105.0,
+      "od_piesci": 0.01,
+      "naciag_y": 0.01
+     },
+     "sięga": {
+      "pion": 8.0,
+      "w_przod": 7.7,
+      "na_bok": 2.3,
+      "lico_od_celu": 11.6,
+      "od_piesci": 0.01,
+      "naciag_y": -0.5
+     },
+     "pełny naciąg": {
+      "pion": 8.0,
+      "w_przod": 7.7,
+      "na_bok": 2.3,
+      "lico_od_celu": 11.6,
+      "od_piesci": 0.01,
+      "naciag_y": -0.5
+     },
+     "puszczenie": {
+      "pion": 12.1,
+      "w_przod": 11.9,
+      "na_bok": 2.2,
+      "lico_od_celu": 14.2,
+      "od_piesci": 0.01,
+      "naciag_y": 0.01
+     }
+    }
+   },
+   "gorzej_niz_dzis": []
+  },
+  "las_legenda_jelen": {
+   "dziś": {
+    "wejscia": {
+     "luk/glowa": [
+      0.036,
+      "idle_luk:39"
+     ],
+     "luk/tulow": [
+      0.013,
+      "skupienie_luk:24 Pas"
+     ],
+     "luk/nogi_ogon": [
+      0.0,
+      ""
+     ],
+     "luk/zbroja": [
+      0.12,
+      "strzal_luk:2 las_legenda_straznik_pas/Pas"
+     ],
+     "cieciwa/glowa": [
+      0.0,
+      ""
+     ],
+     "cieciwa/tulow": [
+      0.008,
+      "strzal_luk:10 Dekolt"
+     ],
+     "cieciwa/nogi_ogon": [
+      0.068,
+      "atak_luk:18 Futro przedramie"
+     ],
+     "cieciwa/zbroja": [
+      0.124,
+      "strzal_luk:10 las_legenda_straznik_klata/Klata"
+     ],
+     "ziemia": [
+      0.293,
+      "uderzenie_z_gory_luk:27"
+     ]
+    },
+    "trzymanie": {
+     "spoczynek": {
+      "pion": 18.5,
+      "w_przod": 5.7,
+      "na_bok": 17.7,
+      "lico_od_celu": 127.9,
+      "od_piesci": 0.12,
+      "naciag_y": -0.01
+     },
+     "chód": {
+      "pion": 21.1,
+      "w_przod": 11.7,
+      "na_bok": 18.0,
+      "lico_od_celu": 128.0,
+      "od_piesci": 0.12,
+      "naciag_y": -0.01
+     },
+     "sięga": {
+      "pion": 30.3,
+      "w_przod": 28.4,
+      "na_bok": 12.4,
+      "lico_od_celu": 27.8,
+      "od_piesci": 0.12,
+      "naciag_y": -1.19
+     },
+     "pełny naciąg": {
+      "pion": 30.3,
+      "w_przod": 28.4,
+      "na_bok": 12.4,
+      "lico_od_celu": 27.8,
+      "od_piesci": 0.12,
+      "naciag_y": -1.2
+     },
+     "puszczenie": {
+      "pion": 34.1,
+      "w_przod": 32.7,
+      "na_bok": 12.4,
+      "lico_od_celu": 32.0,
+      "od_piesci": 0.12,
+      "naciag_y": -0.02
+     }
+    }
+   },
+   "reguła": {
+    "wejscia": {
+     "luk/glowa": [
+      0.005,
+      "chod_luk:12"
+     ],
+     "luk/tulow": [
+      0.0,
+      ""
+     ],
+     "luk/nogi_ogon": [
+      0.0,
+      ""
+     ],
+     "luk/zbroja": [
+      0.037,
+      "strzal_luk:38 las_legenda_straznik_pas/Pas"
+     ],
+     "cieciwa/glowa": [
+      0.0,
+      ""
+     ],
+     "cieciwa/tulow": [
+      0.0,
+      ""
+     ],
+     "cieciwa/nogi_ogon": [
+      0.072,
+      "atak_luk:18 Futro przedramie"
+     ],
+     "cieciwa/zbroja": [
+      0.052,
+      "strzal_luk:24 las_legenda_straznik_klata/Klata"
+     ],
+     "ziemia": [
+      0.376,
+      "uderzenie_z_gory_luk:27"
+     ]
+    },
+    "trzymanie": {
+     "spoczynek": {
+      "pion": 26.6,
+      "w_przod": 25.7,
+      "na_bok": 7.7,
+      "lico_od_celu": 131.4,
+      "od_piesci": 0.01,
+      "naciag_y": -0.01
+     },
+     "chód": {
+      "pion": 32.1,
+      "w_przod": 31.5,
+      "na_bok": 7.7,
+      "lico_od_celu": 128.6,
+      "od_piesci": 0.01,
+      "naciag_y": -0.01
+     },
+     "sięga": {
+      "pion": 8.0,
+      "w_przod": 7.7,
+      "na_bok": 2.3,
+      "lico_od_celu": 11.6,
+      "od_piesci": 0.01,
+      "naciag_y": -0.5
+     },
+     "pełny naciąg": {
+      "pion": 8.0,
+      "w_przod": 7.7,
+      "na_bok": 2.3,
+      "lico_od_celu": 11.6,
+      "od_piesci": 0.01,
+      "naciag_y": -0.5
+     },
+     "puszczenie": {
+      "pion": 12.1,
+      "w_przod": 11.9,
+      "na_bok": 2.2,
+      "lico_od_celu": 14.2,
+      "od_piesci": 0.01,
+      "naciag_y": -0.02
+     }
+    }
+   },
+   "klip": {
+    "wejscia": {
+     "luk/glowa": [
+      0.041,
+      "idle_luk:39"
+     ],
+     "luk/tulow": [
+      0.0,
+      ""
+     ],
+     "luk/nogi_ogon": [
+      0.0,
+      ""
+     ],
+     "luk/zbroja": [
+      0.1,
+      "atak_luk:2 las_legenda_straznik_pas/Pas"
+     ],
+     "cieciwa/glowa": [
+      0.0,
+      ""
+     ],
+     "cieciwa/tulow": [
+      0.0,
+      ""
+     ],
+     "cieciwa/nogi_ogon": [
+      0.072,
+      "atak_luk:18 Futro przedramie"
+     ],
+     "cieciwa/zbroja": [
+      0.052,
+      "strzal_luk:24 las_legenda_straznik_klata/Klata"
+     ],
+     "ziemia": [
+      0.23,
+      "uderzenie_z_gory_luk:27"
+     ]
+    },
+    "trzymanie": {
+     "spoczynek": {
+      "pion": 16.0,
+      "w_przod": 8.0,
+      "na_bok": 14.0,
+      "lico_od_celu": 106.9,
+      "od_piesci": 0.01,
+      "naciag_y": -0.01
+     },
+     "chód": {
+      "pion": 18.4,
+      "w_przod": 12.9,
+      "na_bok": 13.6,
+      "lico_od_celu": 105.0,
+      "od_piesci": 0.01,
+      "naciag_y": -0.01
+     },
+     "sięga": {
+      "pion": 8.0,
+      "w_przod": 7.7,
+      "na_bok": 2.3,
+      "lico_od_celu": 11.6,
+      "od_piesci": 0.01,
+      "naciag_y": -0.5
+     },
+     "pełny naciąg": {
+      "pion": 8.0,
+      "w_przod": 7.7,
+      "na_bok": 2.3,
+      "lico_od_celu": 11.6,
+      "od_piesci": 0.01,
+      "naciag_y": -0.5
+     },
+     "puszczenie": {
+      "pion": 12.1,
+      "w_przod": 11.9,
+      "na_bok": 2.2,
+      "lico_od_celu": 14.2,
+      "od_piesci": 0.01,
+      "naciag_y": -0.02
+     }
+    }
+   },
+   "gorzej_niz_dzis": []
+  },
+  "legenda_lowca_ognikow": {
+   "dziś": {
+    "wejscia": {
+     "luk/glowa": [
+      0.008,
+      "wiwat_luk:15"
+     ],
+     "luk/tulow": [
+      0.0,
+      ""
+     ],
+     "luk/nogi_ogon": [
+      0.0,
+      ""
+     ],
+     "luk/zbroja": [
+      0.114,
+      "atak_luk:2 las_legenda_straznik_pas/Pas"
+     ],
+     "cieciwa/glowa": [
+      0.0,
+      ""
+     ],
+     "cieciwa/tulow": [
+      0.0,
+      "strzal_luk:24 Dekolt"
+     ],
+     "cieciwa/nogi_ogon": [
+      0.065,
+      "atak_luk:18 Futro przedramie"
+     ],
+     "cieciwa/zbroja": [
+      0.123,
+      "strzal_luk:10 las_legenda_straznik_klata/Klata"
+     ],
+     "ziemia": [
+      0.255,
+      "uderzenie_z_gory_luk:27"
+     ]
+    },
+    "trzymanie": {
+     "spoczynek": {
+      "pion": 18.5,
+      "w_przod": 5.7,
+      "na_bok": 17.7,
+      "lico_od_celu": 127.9,
+      "od_piesci": 0.081,
+      "naciag_y": -0.07
+     },
+     "chód": {
+      "pion": 21.1,
+      "w_przod": 11.7,
+      "na_bok": 18.0,
+      "lico_od_celu": 128.0,
+      "od_piesci": 0.081,
+      "naciag_y": -0.07
+     },
+     "sięga": {
+      "pion": 30.3,
+      "w_przod": 28.4,
+      "na_bok": 12.4,
+      "lico_od_celu": 27.8,
+      "od_piesci": 0.081,
+      "naciag_y": -1.19
+     },
+     "pełny naciąg": {
+      "pion": 30.3,
+      "w_przod": 28.4,
+      "na_bok": 12.4,
+      "lico_od_celu": 27.8,
+      "od_piesci": 0.081,
+      "naciag_y": -1.2
+     },
+     "puszczenie": {
+      "pion": 34.1,
+      "w_przod": 32.7,
+      "na_bok": 12.4,
+      "lico_od_celu": 32.0,
+      "od_piesci": 0.081,
+      "naciag_y": -0.08
+     }
+    }
+   },
+   "reguła": {
+    "wejscia": {
+     "luk/glowa": [
+      0.0,
+      ""
+     ],
+     "luk/tulow": [
+      0.0,
+      ""
+     ],
+     "luk/nogi_ogon": [
+      0.0,
+      ""
+     ],
+     "luk/zbroja": [
+      0.046,
+      "strzal_luk:4 las_legenda_straznik_pas/Pas"
+     ],
+     "cieciwa/glowa": [
+      0.0,
+      ""
+     ],
+     "cieciwa/tulow": [
+      0.0,
+      ""
+     ],
+     "cieciwa/nogi_ogon": [
+      0.072,
+      "atak_luk:18 Futro przedramie"
+     ],
+     "cieciwa/zbroja": [
+      0.052,
+      "strzal_luk:24 las_legenda_straznik_klata/Klata"
+     ],
+     "ziemia": [
+      0.333,
+      "uderzenie_z_gory_luk:27"
+     ]
+    },
+    "trzymanie": {
+     "spoczynek": {
+      "pion": 26.6,
+      "w_przod": 25.7,
+      "na_bok": 7.7,
+      "lico_od_celu": 131.4,
+      "od_piesci": 0.01,
+      "naciag_y": -0.07
+     },
+     "chód": {
+      "pion": 32.1,
+      "w_przod": 31.5,
+      "na_bok": 7.7,
+      "lico_od_celu": 128.6,
+      "od_piesci": 0.01,
+      "naciag_y": -0.07
+     },
+     "sięga": {
+      "pion": 8.0,
+      "w_przod": 7.7,
+      "na_bok": 2.3,
+      "lico_od_celu": 11.6,
+      "od_piesci": 0.01,
+      "naciag_y": -0.5
+     },
+     "pełny naciąg": {
+      "pion": 8.0,
+      "w_przod": 7.7,
+      "na_bok": 2.3,
+      "lico_od_celu": 11.6,
+      "od_piesci": 0.01,
+      "naciag_y": -0.5
+     },
+     "puszczenie": {
+      "pion": 12.1,
+      "w_przod": 11.9,
+      "na_bok": 2.2,
+      "lico_od_celu": 14.2,
+      "od_piesci": 0.01,
+      "naciag_y": -0.07
+     }
+    }
+   },
+   "klip": {
+    "wejscia": {
+     "luk/glowa": [
+      0.045,
+      "idle_luk:30"
+     ],
+     "luk/tulow": [
+      0.0,
+      ""
+     ],
+     "luk/nogi_ogon": [
+      0.0,
+      ""
+     ],
+     "luk/zbroja": [
+      0.085,
+      "chod_luk:12 las_legenda_straznik_helm/Helm"
+     ],
+     "cieciwa/glowa": [
+      0.0,
+      ""
+     ],
+     "cieciwa/tulow": [
+      0.0,
+      ""
+     ],
+     "cieciwa/nogi_ogon": [
+      0.072,
+      "atak_luk:18 Futro przedramie"
+     ],
+     "cieciwa/zbroja": [
+      0.056,
+      "strzal_luk:2 las_legenda_straznik_pas/Pas"
+     ],
+     "ziemia": [
+      0.182,
+      "uderzenie_z_gory_luk:27"
+     ]
+    },
+    "trzymanie": {
+     "spoczynek": {
+      "pion": 16.0,
+      "w_przod": 8.0,
+      "na_bok": 14.0,
+      "lico_od_celu": 106.9,
+      "od_piesci": 0.01,
+      "naciag_y": -0.07
+     },
+     "chód": {
+      "pion": 18.4,
+      "w_przod": 12.9,
+      "na_bok": 13.6,
+      "lico_od_celu": 105.0,
+      "od_piesci": 0.01,
+      "naciag_y": -0.07
+     },
+     "sięga": {
+      "pion": 8.0,
+      "w_przod": 7.7,
+      "na_bok": 2.3,
+      "lico_od_celu": 11.6,
+      "od_piesci": 0.01,
+      "naciag_y": -0.5
+     },
+     "pełny naciąg": {
+      "pion": 8.0,
+      "w_przod": 7.7,
+      "na_bok": 2.3,
+      "lico_od_celu": 11.6,
+      "od_piesci": 0.01,
+      "naciag_y": -0.5
+     },
+     "puszczenie": {
+      "pion": 12.1,
+      "w_przod": 11.9,
+      "na_bok": 2.2,
+      "lico_od_celu": 14.2,
+      "od_piesci": 0.01,
+      "naciag_y": -0.07
+     }
+    }
+   },
+   "gorzej_niz_dzis": []
+  },
+  "legenda_jaguar": {
+   "dziś": {
+    "wejscia": {
+     "luk/glowa": [
+      0.0,
+      ""
+     ],
+     "luk/tulow": [
+      0.004,
+      "strzal_luk:40 Spodenki"
+     ],
+     "luk/nogi_ogon": [
+      0.0,
+      ""
+     ],
+     "luk/zbroja": [
+      0.109,
+      "chod_luk:18 las_legenda_straznik_pas/Pas"
+     ],
+     "cieciwa/glowa": [
+      0.0,
+      ""
+     ],
+     "cieciwa/tulow": [
+      0.008,
+      "strzal_luk:10 Dekolt"
+     ],
+     "cieciwa/nogi_ogon": [
+      0.066,
+      "atak_luk:18 Futro przedramie"
+     ],
+     "cieciwa/zbroja": [
+      0.125,
+      "strzal_luk:10 las_legenda_straznik_klata/Klata"
+     ],
+     "ziemia": [
+      0.281,
+      "uderzenie_z_gory_luk:27"
+     ]
+    },
+    "trzymanie": {
+     "spoczynek": {
+      "pion": 18.5,
+      "w_przod": 5.7,
+      "na_bok": 17.7,
+      "lico_od_celu": 127.9,
+      "od_piesci": 0.081,
+      "naciag_y": 0.0
+     },
+     "chód": {
+      "pion": 21.1,
+      "w_przod": 11.7,
+      "na_bok": 18.0,
+      "lico_od_celu": 128.0,
+      "od_piesci": 0.081,
+      "naciag_y": 0.0
+     },
+     "sięga": {
+      "pion": 30.3,
+      "w_przod": 28.4,
+      "na_bok": 12.4,
+      "lico_od_celu": 27.8,
+      "od_piesci": 0.081,
+      "naciag_y": -1.19
+     },
+     "pełny naciąg": {
+      "pion": 30.3,
+      "w_przod": 28.4,
+      "na_bok": 12.4,
+      "lico_od_celu": 27.8,
+      "od_piesci": 0.081,
+      "naciag_y": -1.2
+     },
+     "puszczenie": {
+      "pion": 34.1,
+      "w_przod": 32.7,
+      "na_bok": 12.4,
+      "lico_od_celu": 32.0,
+      "od_piesci": 0.081,
+      "naciag_y": -0.0
+     }
+    }
+   },
+   "reguła": {
+    "wejscia": {
+     "luk/glowa": [
+      0.0,
+      ""
+     ],
+     "luk/tulow": [
+      0.0,
+      ""
+     ],
+     "luk/nogi_ogon": [
+      0.0,
+      ""
+     ],
+     "luk/zbroja": [
+      0.053,
+      "strzal_luk:38 las_legenda_straznik_pas/Pas"
+     ],
+     "cieciwa/glowa": [
+      0.0,
+      ""
+     ],
+     "cieciwa/tulow": [
+      0.0,
+      ""
+     ],
+     "cieciwa/nogi_ogon": [
+      0.073,
+      "atak_luk:18 Futro przedramie"
+     ],
+     "cieciwa/zbroja": [
+      0.052,
+      "strzal_luk:24 las_legenda_straznik_klata/Klata"
+     ],
+     "ziemia": [
+      0.306,
+      "uderzenie_z_gory_luk:27"
+     ]
+    },
+    "trzymanie": {
+     "spoczynek": {
+      "pion": 26.6,
+      "w_przod": 25.7,
+      "na_bok": 7.7,
+      "lico_od_celu": 131.4,
+      "od_piesci": 0.01,
+      "naciag_y": 0.0
+     },
+     "chód": {
+      "pion": 32.1,
+      "w_przod": 31.5,
+      "na_bok": 7.7,
+      "lico_od_celu": 128.6,
+      "od_piesci": 0.01,
+      "naciag_y": 0.0
+     },
+     "sięga": {
+      "pion": 8.0,
+      "w_przod": 7.7,
+      "na_bok": 2.3,
+      "lico_od_celu": 11.6,
+      "od_piesci": 0.01,
+      "naciag_y": -0.5
+     },
+     "pełny naciąg": {
+      "pion": 8.0,
+      "w_przod": 7.7,
+      "na_bok": 2.3,
+      "lico_od_celu": 11.6,
+      "od_piesci": 0.01,
+      "naciag_y": -0.5
+     },
+     "puszczenie": {
+      "pion": 12.1,
+      "w_przod": 11.9,
+      "na_bok": 2.2,
+      "lico_od_celu": 14.2,
+      "od_piesci": 0.01,
+      "naciag_y": 0.0
+     }
+    }
+   },
+   "klip": {
+    "wejscia": {
+     "luk/glowa": [
+      0.036,
+      "uderzenie_z_gory_luk:6"
+     ],
+     "luk/tulow": [
+      0.0,
+      ""
+     ],
+     "luk/nogi_ogon": [
+      0.0,
+      ""
+     ],
+     "luk/zbroja": [
+      0.111,
+      "atak_luk:2 las_legenda_straznik_pas/Pas"
+     ],
+     "cieciwa/glowa": [
+      0.0,
+      ""
+     ],
+     "cieciwa/tulow": [
+      0.0,
+      ""
+     ],
+     "cieciwa/nogi_ogon": [
+      0.073,
+      "atak_luk:18 Futro przedramie"
+     ],
+     "cieciwa/zbroja": [
+      0.075,
+      "strzal_luk:40 las_legenda_straznik_pas/Pas"
+     ],
+     "ziemia": [
+      0.219,
+      "uderzenie_z_gory_luk:27"
+     ]
+    },
+    "trzymanie": {
+     "spoczynek": {
+      "pion": 16.0,
+      "w_przod": 8.0,
+      "na_bok": 14.0,
+      "lico_od_celu": 106.9,
+      "od_piesci": 0.01,
+      "naciag_y": 0.0
+     },
+     "chód": {
+      "pion": 18.4,
+      "w_przod": 12.9,
+      "na_bok": 13.6,
+      "lico_od_celu": 105.0,
+      "od_piesci": 0.01,
+      "naciag_y": 0.0
+     },
+     "sięga": {
+      "pion": 8.0,
+      "w_przod": 7.7,
+      "na_bok": 2.3,
+      "lico_od_celu": 11.6,
+      "od_piesci": 0.01,
+      "naciag_y": -0.5
+     },
+     "pełny naciąg": {
+      "pion": 8.0,
+      "w_przod": 7.7,
+      "na_bok": 2.3,
+      "lico_od_celu": 11.6,
+      "od_piesci": 0.01,
+      "naciag_y": -0.5
+     },
+     "puszczenie": {
+      "pion": 12.1,
+      "w_przod": 11.9,
+      "na_bok": 2.2,
+      "lico_od_celu": 14.2,
+      "od_piesci": 0.01,
+      "naciag_y": 0.0
+     }
+    }
+   },
+   "gorzej_niz_dzis": []
+  },
+  "pustynia_legenda_sfinks": {
+   "dziś": {
+    "wejscia": {
+     "luk/glowa": [
+      0.0,
+      ""
+     ],
+     "luk/tulow": [
+      0.0,
+      ""
+     ],
+     "luk/nogi_ogon": [
+      0.0,
+      ""
+     ],
+     "luk/zbroja": [
+      0.164,
+      "chod_luk:12 las_legenda_straznik_klata/Naramiennik"
+     ],
+     "cieciwa/glowa": [
+      0.0,
+      ""
+     ],
+     "cieciwa/tulow": [
+      0.01,
+      "atak_luk:6 Koszulka"
+     ],
+     "cieciwa/nogi_ogon": [
+      0.07,
+      "atak_luk:18 Futro przedramie"
+     ],
+     "cieciwa/zbroja": [
+      0.125,
+      "strzal_luk:10 las_legenda_straznik_klata/Klata"
+     ],
+     "ziemia": [
+      0.241,
+      "uderzenie_z_gory_luk:27"
+     ]
+    },
+    "trzymanie": {
+     "spoczynek": {
+      "pion": 18.5,
+      "w_przod": 5.7,
+      "na_bok": 17.7,
+      "lico_od_celu": 127.9,
+      "od_piesci": 0.12,
+      "naciag_y": -0.07
+     },
+     "chód": {
+      "pion": 21.1,
+      "w_przod": 11.7,
+      "na_bok": 18.0,
+      "lico_od_celu": 128.0,
+      "od_piesci": 0.12,
+      "naciag_y": -0.07
+     },
+     "sięga": {
+      "pion": 30.3,
+      "w_przod": 28.4,
+      "na_bok": 12.4,
+      "lico_od_celu": 27.8,
+      "od_piesci": 0.12,
+      "naciag_y": -1.19
+     },
+     "pełny naciąg": {
+      "pion": 30.3,
+      "w_przod": 28.4,
+      "na_bok": 12.4,
+      "lico_od_celu": 27.8,
+      "od_piesci": 0.12,
+      "naciag_y": -1.2
+     },
+     "puszczenie": {
+      "pion": 34.1,
+      "w_przod": 32.7,
+      "na_bok": 12.4,
+      "lico_od_celu": 32.0,
+      "od_piesci": 0.12,
+      "naciag_y": -0.07
+     }
+    }
+   },
+   "reguła": {
+    "wejscia": {
+     "luk/glowa": [
+      0.0,
+      ""
+     ],
+     "luk/tulow": [
+      0.0,
+      ""
+     ],
+     "luk/nogi_ogon": [
+      0.0,
+      ""
+     ],
+     "luk/zbroja": [
+      0.035,
+      "chod_luk:12 las_legenda_straznik_klata/Naramiennik"
+     ],
+     "cieciwa/glowa": [
+      0.0,
+      ""
+     ],
+     "cieciwa/tulow": [
+      0.0,
+      ""
+     ],
+     "cieciwa/nogi_ogon": [
+      0.074,
+      "atak_luk:18 Futro przedramie"
+     ],
+     "cieciwa/zbroja": [
+      0.052,
+      "strzal_luk:24 las_legenda_straznik_klata/Klata"
+     ],
+     "ziemia": [
+      0.315,
+      "uderzenie_z_gory_luk:27"
+     ]
+    },
+    "trzymanie": {
+     "spoczynek": {
+      "pion": 26.6,
+      "w_przod": 25.7,
+      "na_bok": 7.7,
+      "lico_od_celu": 131.4,
+      "od_piesci": 0.01,
+      "naciag_y": -0.07
+     },
+     "chód": {
+      "pion": 32.1,
+      "w_przod": 31.5,
+      "na_bok": 7.7,
+      "lico_od_celu": 128.6,
+      "od_piesci": 0.01,
+      "naciag_y": -0.07
+     },
+     "sięga": {
+      "pion": 8.0,
+      "w_przod": 7.7,
+      "na_bok": 2.3,
+      "lico_od_celu": 11.6,
+      "od_piesci": 0.01,
+      "naciag_y": -0.5
+     },
+     "pełny naciąg": {
+      "pion": 8.0,
+      "w_przod": 7.7,
+      "na_bok": 2.3,
+      "lico_od_celu": 11.6,
+      "od_piesci": 0.01,
+      "naciag_y": -0.5
+     },
+     "puszczenie": {
+      "pion": 12.1,
+      "w_przod": 11.9,
+      "na_bok": 2.2,
+      "lico_od_celu": 14.2,
+      "od_piesci": 0.01,
+      "naciag_y": -0.07
+     }
+    }
+   },
+   "klip": {
+    "wejscia": {
+     "luk/glowa": [
+      0.006,
+      "uderzenie_z_gory_luk:6"
+     ],
+     "luk/tulow": [
+      0.0,
+      ""
+     ],
+     "luk/nogi_ogon": [
+      0.0,
+      ""
+     ],
+     "luk/zbroja": [
+      0.091,
+      "atak_luk:2 las_legenda_straznik_pas/Pas"
+     ],
+     "cieciwa/glowa": [
+      0.0,
+      ""
+     ],
+     "cieciwa/tulow": [
+      0.0,
+      ""
+     ],
+     "cieciwa/nogi_ogon": [
+      0.074,
+      "atak_luk:18 Futro przedramie"
+     ],
+     "cieciwa/zbroja": [
+      0.079,
+      "strzal_luk:40 las_legenda_straznik_pas/Pas"
+     ],
+     "ziemia": [
+      0.186,
+      "uderzenie_z_gory_luk:27"
+     ]
+    },
+    "trzymanie": {
+     "spoczynek": {
+      "pion": 16.0,
+      "w_przod": 8.0,
+      "na_bok": 14.0,
+      "lico_od_celu": 106.9,
+      "od_piesci": 0.01,
+      "naciag_y": -0.07
+     },
+     "chód": {
+      "pion": 18.4,
+      "w_przod": 12.9,
+      "na_bok": 13.6,
+      "lico_od_celu": 105.0,
+      "od_piesci": 0.01,
+      "naciag_y": -0.07
+     },
+     "sięga": {
+      "pion": 8.0,
+      "w_przod": 7.7,
+      "na_bok": 2.3,
+      "lico_od_celu": 11.6,
+      "od_piesci": 0.01,
+      "naciag_y": -0.5
+     },
+     "pełny naciąg": {
+      "pion": 8.0,
+      "w_przod": 7.7,
+      "na_bok": 2.3,
+      "lico_od_celu": 11.6,
+      "od_piesci": 0.01,
+      "naciag_y": -0.5
+     },
+     "puszczenie": {
+      "pion": 12.1,
+      "w_przod": 11.9,
+      "na_bok": 2.2,
+      "lico_od_celu": 14.2,
+      "od_piesci": 0.01,
+      "naciag_y": -0.07
+     }
+    }
+   },
+   "gorzej_niz_dzis": []
+  },
+  "gory_legenda_yeti": {
+   "dziś": {
+    "wejscia": {
+     "luk/glowa": [
+      0.0,
+      ""
+     ],
+     "luk/tulow": [
+      0.029,
+      "strzal_luk:4 Koszulka rabek"
+     ],
+     "luk/nogi_ogon": [
+      0.0,
+      ""
+     ],
+     "luk/zbroja": [
+      0.121,
+      "chod_luk:12 las_legenda_straznik_klata/Naramiennik"
+     ],
+     "cieciwa/glowa": [
+      0.0,
+      ""
+     ],
+     "cieciwa/tulow": [
+      0.0,
+      ""
+     ],
+     "cieciwa/nogi_ogon": [
+      0.065,
+      "atak_luk:18 Futro przedramie"
+     ],
+     "cieciwa/zbroja": [
+      0.053,
+      "strzal_luk:10 las_legenda_straznik_klata/Klata"
+     ],
+     "ziemia": [
+      0.039,
+      "uderzenie_z_gory_luk:27"
+     ]
+    },
+    "trzymanie": {
+     "spoczynek": {
+      "pion": 19.0,
+      "w_przod": 5.0,
+      "na_bok": 18.5,
+      "lico_od_celu": 156.7,
+      "od_piesci": 0.12,
+      "naciag_y": 0.0
+     },
+     "chód": {
+      "pion": 21.3,
+      "w_przod": 11.0,
+      "na_bok": 18.7,
+      "lico_od_celu": 155.8,
+      "od_piesci": 0.12,
+      "naciag_y": -0.0
+     },
+     "sięga": {
+      "pion": 31.2,
+      "w_przod": 29.4,
+      "na_bok": 12.5,
+      "lico_od_celu": 40.0,
+      "od_piesci": 0.12,
+      "naciag_y": -1.22
+     },
+     "pełny naciąg": {
+      "pion": 31.2,
+      "w_przod": 29.4,
+      "na_bok": 12.5,
+      "lico_od_celu": 40.0,
+      "od_piesci": 0.12,
+      "naciag_y": -1.23
+     },
+     "puszczenie": {
+      "pion": 35.1,
+      "w_przod": 33.7,
+      "na_bok": 12.6,
+      "lico_od_celu": 42.9,
+      "od_piesci": 0.12,
+      "naciag_y": -0.0
+     }
+    }
+   },
+   "reguła": {
+    "wejscia": {
+     "luk/glowa": [
+      0.0,
+      ""
+     ],
+     "luk/tulow": [
+      0.0,
+      ""
+     ],
+     "luk/nogi_ogon": [
+      0.0,
+      ""
+     ],
+     "luk/zbroja": [
+      0.067,
+      "strzal_luk:38 las_legenda_straznik_pas/Pas"
+     ],
+     "cieciwa/glowa": [
+      0.0,
+      ""
+     ],
+     "cieciwa/tulow": [
+      0.0,
+      ""
+     ],
+     "cieciwa/nogi_ogon": [
+      0.074,
+      "atak_luk:18 Futro przedramie"
+     ],
+     "cieciwa/zbroja": [
+      0.052,
+      "strzal_luk:24 las_legenda_straznik_klata/Klata"
+     ],
+     "ziemia": [
+      0.211,
+      "uderzenie_z_gory_luk:30"
+     ]
+    },
+    "trzymanie": {
+     "spoczynek": {
+      "pion": 26.6,
+      "w_przod": 25.7,
+      "na_bok": 7.7,
+      "lico_od_celu": 131.4,
+      "od_piesci": 0.01,
+      "naciag_y": -0.0
+     },
+     "chód": {
+      "pion": 32.1,
+      "w_przod": 31.5,
+      "na_bok": 7.7,
+      "lico_od_celu": 128.6,
+      "od_piesci": 0.01,
+      "naciag_y": 0.0
+     },
+     "sięga": {
+      "pion": 8.0,
+      "w_przod": 7.7,
+      "na_bok": 2.3,
+      "lico_od_celu": 11.6,
+      "od_piesci": 0.01,
+      "naciag_y": -0.5
+     },
+     "pełny naciąg": {
+      "pion": 8.0,
+      "w_przod": 7.7,
+      "na_bok": 2.3,
+      "lico_od_celu": 11.6,
+      "od_piesci": 0.01,
+      "naciag_y": -0.5
+     },
+     "puszczenie": {
+      "pion": 12.1,
+      "w_przod": 11.9,
+      "na_bok": 2.2,
+      "lico_od_celu": 14.2,
+      "od_piesci": 0.01,
+      "naciag_y": -0.0
+     }
+    }
+   },
+   "klip": {
+    "wejscia": {
+     "luk/glowa": [
+      0.04,
+      "uderzenie_z_gory_luk:9"
+     ],
+     "luk/tulow": [
+      0.0,
+      ""
+     ],
+     "luk/nogi_ogon": [
+      0.0,
+      ""
+     ],
+     "luk/zbroja": [
+      0.093,
+      "trafienie_luk:9 las_legenda_straznik_pas/Pas"
+     ],
+     "cieciwa/glowa": [
+      0.0,
+      ""
+     ],
+     "cieciwa/tulow": [
+      0.0,
+      ""
+     ],
+     "cieciwa/nogi_ogon": [
+      0.074,
+      "atak_luk:18 Futro przedramie"
+     ],
+     "cieciwa/zbroja": [
+      0.083,
+      "strzal_luk:2 las_legenda_straznik_pas/Pas"
+     ],
+     "ziemia": [
+      0.072,
+      "uderzenie_z_gory_luk:27"
+     ]
+    },
+    "trzymanie": {
+     "spoczynek": {
+      "pion": 16.0,
+      "w_przod": 8.0,
+      "na_bok": 14.0,
+      "lico_od_celu": 106.9,
+      "od_piesci": 0.01,
+      "naciag_y": -0.0
+     },
+     "chód": {
+      "pion": 18.4,
+      "w_przod": 12.9,
+      "na_bok": 13.6,
+      "lico_od_celu": 105.0,
+      "od_piesci": 0.01,
+      "naciag_y": -0.0
+     },
+     "sięga": {
+      "pion": 8.0,
+      "w_przod": 7.7,
+      "na_bok": 2.3,
+      "lico_od_celu": 11.6,
+      "od_piesci": 0.01,
+      "naciag_y": -0.5
+     },
+     "pełny naciąg": {
+      "pion": 8.0,
+      "w_przod": 7.7,
+      "na_bok": 2.3,
+      "lico_od_celu": 11.6,
+      "od_piesci": 0.01,
+      "naciag_y": -0.5
+     },
+     "puszczenie": {
+      "pion": 12.1,
+      "w_przod": 11.9,
+      "na_bok": 2.2,
+      "lico_od_celu": 14.2,
+      "od_piesci": 0.01,
+      "naciag_y": -0.0
+     }
+    }
+   },
+   "gorzej_niz_dzis": []
+  }
+ },
+ "kostur_spiralny": {
+  "piksele_rasy": {
+   "czlowiek": {
+    "dzis": [
+     10462,
+     5445,
+     5164,
+     7580,
+     7484
+    ],
+    "nowa": [
+     17217,
+     7905,
+     7978,
+     12277,
+     11600
+    ]
+   },
+   "ork": {
+    "dzis": [
+     10452,
+     5451,
+     5168,
+     7580,
+     7484
+    ],
+    "nowa": [
+     17214,
+     7908,
+     7987,
+     12273,
+     11600
+    ]
+   },
+   "mroczny_elf": {
+    "dzis": [
+     10552,
+     5767,
+     5485,
+     7660,
+     7544
+    ],
+    "nowa": [
+     17343,
+     8228,
+     8299,
+     12361,
+     11672
+    ]
+   }
+  },
+  "spoczynek": [
+   10489,
+   17258
+  ],
+  "atak": [
+   6484,
+   10007
+  ],
+  "kadry_pilota": {
+   "spoczynek": [
+    11239,
+    17803
+   ],
+   "atak": [
+    4870,
+    6774
+   ]
+  },
+  "twarz_zaslonieta_proc": [
+   0.0,
+   0.0
+  ],
+  "kontrola": {
+   "dzis": {
+    "glowa": 0.166,
+    "tulow": 0.0,
+    "zbroja": 0.39,
+    "ziemia": -0.156,
+    "luz": 0.001,
+    "trojkaty": 2284,
+    "otwarte": 0
+   },
+   "nowa": {
+    "glowa": 0.0,
+    "tulow": 0.01,
+    "zbroja": 0.165,
+    "ziemia": -0.162,
+    "luz": 0.003,
+    "trojkaty": 1854,
+    "otwarte": 0
+   }
+  },
+  "niezdane": []
+ }
+}

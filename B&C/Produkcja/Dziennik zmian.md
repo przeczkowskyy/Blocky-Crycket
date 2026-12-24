@@ -6,6 +6,16 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-24 23:42 · Claude Code u Pawła (siedem nowych broni Wojownika w grze w Studio — gra nieopublikowana)
+- **Podstawa:** D-342, D-345 i D-346 (Paweł 24.12).
+- **W Studio:** Miecz Strażnika Gaju, Szabla Króla Topieli, Kamienny Młot Pancernika, Młot Strażnika Klepsydry, Bijak-Dzwon, Kordelas Złotej Ryby i Miecz Gromu. Zmieniły się same modele i zaczepy efektów; statystyki, chwyt i lista efektów zostały.
+- **Liczby (sześć broni z planszy):** w ataku od 44% do 164% więcej pikseli niż stare; 1,6–2,4 tys. trójkątów; przenikanie w granicach ustalonych dla serii.
+- **Sprawdzone w Play:** wszystkie siedem w łapie w świecie, młot Pancernika i Miecz Gromu także w walce; efekty działają, konsola czysta.
+- **Łuk i kostur na próbę:** gotowe w plikach. Przy strzale łuk stoi 8° od pionu (było 34°). W spoczynku dalej wisi skosem, więc poprawiamy pozę wspólną dla wszystkich łuków.
+- **W toku:** sześć łuków i proca, siedem broni Maga, poza łuku w spoczynku. Potem siedem tarcz i bronie startowe.
+- **Powrót do starej broni:** numery poprzednich zasobów są w `swiat/postacie/bronie_klas_zasoby.json` (pole „poprzednie”).
+- **Pliki:** `swiat/postacie/bronie_v4_gra.py` (wgranie i podmiana), `bronie_ikony_v4_wojownik.py`, `bronie_ikony_v4_luki_kostury.py`, `wynik/bronie_v4/`, `swiat/efekty_broni/testy/proba_play.py`, [[Zadania]].
+
 ## 2026-12-24 23:29 · Claude Code u Pawła (25 nowych petów w grze w Studio — gra nieopublikowana)
 - **Polecenie Pawła (24.12, czat):** „Nie pytaj mnie o wgrywanie, tylko od razu sobie wgraj” (D-346).
 - **W Studio:** pety Lasu, Bagna, Dżungli, Pustyni i Gór mają gładkie modele z D-341. Animacje, statystyki, szanse i ceny bez zmian.
