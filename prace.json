@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "pawel",
  "nazwa": "Paweł",
- "aktualizacja": "2026-12-24T22:25:51+01:00",
+ "aktualizacja": "2026-12-24T22:26:04+01:00",
  "prace": [
   {
    "id": "bronie-v4-pilot",
@@ -65,6 +65,17 @@
     "swiat/postacie/pety_v3_lodowiec.py",
     "swiat/postacie/wynik/pety_v3/*"
    ],
+   "kto": "Claude (przeczkowskyy)",
+   "komputer": "0c03c4ec"
+  },
+  {
+   "id": "play-podest",
+   "tytul": "Proba w Play",
+   "stan": "w_toku",
+   "start": "2026-12-24T22:26:03+01:00",
+   "koniec_szacowany": "2026-12-24T22:31:03+01:00",
+   "aktualizacja": "2026-12-24T22:26:03+01:00",
+   "obszary": [],
    "kto": "Claude (przeczkowskyy)",
    "komputer": "0c03c4ec"
   },
