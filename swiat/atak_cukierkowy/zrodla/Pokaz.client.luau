@@ -67,15 +67,14 @@ odswiezTempo()
 ekran.Parent = Players.LocalPlayer:WaitForChild("PlayerGui")
 
 ---------------------------------------------------------------- dźwięk
--- Ścieżki leżą w dwóch nagraniach (swiat/strzaly_dzwiek/arkusz.py, arkusz.json): tu numer nagrania i sekunda, w której zaczyna się ścieżka.
+-- Wszystkie ścieżki leżą w jednym nagraniu (swiat/strzaly_dzwiek/arkusz.py, arkusz.json): tu jego numer i sekunda, w której zaczyna się ścieżka.
 local NAGRANIA = {
-	SciezkiStrzalow = "rbxassetid://136223659477602",
-	SciezkiPojedynku = "rbxassetid://78606464129902",
+	Kotki = "rbxassetid://100879512869430",
 }
 local SCIEZKI = {
-	SonicFracture = { "SciezkiStrzalow", 0 }, NineLives = { "SciezkiStrzalow", 9.4 },
-	InkbornDragon = { "SciezkiStrzalow", 20.2 }, ZeroHour = { "SciezkiStrzalow", 31.6 },
-	PojedynekObrona = { "SciezkiPojedynku", 0 }, PojedynekGol = { "SciezkiPojedynku", 17 },
+	SonicFracture = { "Kotki", 0 }, NineLives = { "Kotki", 9.4 },
+	InkbornDragon = { "Kotki", 20.2 }, ZeroHour = { "Kotki", 31.6 },
+	PojedynekObrona = { "Kotki", 43.6 }, PojedynekGol = { "Kotki", 60.6 },
 }
 local SoundService = game:GetService("SoundService")
 local wyjscie = Instance.new("AudioDeviceOutput")

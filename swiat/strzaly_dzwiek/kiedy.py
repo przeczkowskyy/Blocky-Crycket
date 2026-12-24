@@ -56,7 +56,7 @@ def mruczy(t, db=-7):
     return w(t, "mruk_b", db, od=1.56, do=2.85, dol=80, gora=1.0, wejscie=0.12, wyjscie=0.6, pan=-0.2)
 
 
-def nazwa(t, od, do, zwarcie=1.0, db=3, plik="glos_strzelca_jp6", pan=0.0, wyjscie=0.08, **opcje):
+def nazwa(t, od, do, zwarcie=1.0, db=3, plik="glos_strzelca_jp4", pan=0.0, wyjscie=0.08, **opcje):
     """Kotek wykrzykuje nazwę strzału, gdy stoi ekran z napisami; kończy przed kopnięciem."""
     return w(t, plik, db, od=od, do=do, zwarcie=zwarcie, sala=0.16, glos=True, dol=110, gora=0.35, wejscie=0.01, wyjscie=wyjscie, pan=pan, **opcje)
 
@@ -69,7 +69,7 @@ def mapa(pary):
 
 # ------------------------------------------------------------------ Sonic Fracture
 U1, U2 = 3.0, 4.15
-SONIC = [nazwa(1.55, 0.0, 1.12)] + tablica(0.75) + kopniecie(U1) + odbicia(U2, 0.22, 4.2) + kroki([2.42, 2.74, 3.60, 3.74, 5.02, 5.66, 7.48, 7.88]) + [
+SONIC = [nazwa(1.42, 0.08, 1.43)] + tablica(0.75) + kopniecie(U1) + odbicia(U2, 0.22, 4.2) + kroki([2.42, 2.74, 3.60, 3.74, 5.02, 5.66, 7.48, 7.88]) + [
     w(1.45, "sonic_ladowanie", -10, od=0.35, cieplo=0.8, wejscie=0.3),
     w(U1, "sonic_ladowanie_b", -5, slizg=(0.55, 1.75), koniec=True, wejscie=0.25, wyjscie=0.012, bez_ciszy=True),
     w(U1, "sonic_pekniecie", 1, cieplo=0.7, gora=0.5),
@@ -86,7 +86,7 @@ SONIC = [nazwa(1.55, 0.0, 1.12)] + tablica(0.75) + kopniecie(U1) + odbicia(U2, 0
 # ------------------------------------------------------------------ Nine Lives
 U1, LP, U2 = 3.6, 4.40, 5.1
 kot = mapa([(0, 0), (2.0, 1.5), (2.7, 2.1), (3.6, 3.0), (4.05, 3.45), (5.1, 4.2), (5.9, 5.0), (8.2, 6.95), (9.6, 8.2), (9.8, 8.4)])
-NINE = [nazwa(2.40, 2.76, 3.72)] + tablica(1.35) + kopniecie(U1) + odbicia(U2, 0.24, 3.9) + kroki(kot(2.42, 2.74, 3.60, 3.74, 5.02, 5.66, 7.48, 7.88)) + [
+NINE = [nazwa(2.28, 3.68, 4.87)] + tablica(1.35) + kopniecie(U1) + odbicia(U2, 0.24, 3.9) + kroki(kot(2.42, 2.74, 3.60, 3.74, 5.02, 5.66, 7.48, 7.88)) + [
     w(0.30, "lapa_ogniki", -13, gora=2.0, cieplo=0.4, dol=70, wejscie=0.5, wyjscie=0.8),
     w(7.60, "lapa_ogniki", -14, gora=2.0, cieplo=0.4, dol=70, wejscie=0.7, wyjscie=1.2),
     w(U1, "lapa_wybuch", -1, cieplo=0.9, gora=1.2),
@@ -106,7 +106,7 @@ NINE += [w(U2 + 2.05 + 0.075 * i, "lapa_wpada", -17, tempo=1.1 + 0.05 * i, gora=
 # ------------------------------------------------------------------ Inkborn Dragon
 U1, U2, PIEC, STRZ, ZNIKA = 3.7, 5.7, 6.75, 7.44, 8.75
 kot = mapa([(0, 0), (2.0, 1.4), (2.8, 2.1), (3.7, 3.0), (4.15, 3.45), (5.2, 4.2), (7.8, 6.8), (10.4, 9.4)])
-TUSZ = [nazwa(2.00, 5.27, 6.66)] + tablica(1.45) + kopniecie(U1, -3) + odbicia(U2, 0.26, 3.9, -14) + kroki(kot(2.42, 2.74, 3.60, 3.74, 5.62, 8.58)) + [
+TUSZ = [nazwa(2.00, 6.33, 7.68)] + tablica(1.45) + kopniecie(U1, -3) + odbicia(U2, 0.26, 3.9, -14) + kroki(kot(2.42, 2.74, 3.60, 3.74, 5.62, 8.58)) + [
     w(1.00, "tusz_kropla", -4, wyjscie=0.3),
     w(1.10, "tusz_papier", -14, dol=250, wejscie=0.3, wyjscie=0.5),
     w(2.35, "tusz_wstegi", -8, od=0.35, cieplo=0.3, wejscie=0.2, wyjscie=0.3),
@@ -128,7 +128,7 @@ TUSZ = [nazwa(2.00, 5.27, 6.66)] + tablica(1.45) + kopniecie(U1, -3) + odbicia(U
 # ------------------------------------------------------------------ Zero Hour
 KLIK, U1, U15, U2, U3, KLIK2 = 1.30, 3.7, 4.12, 5.17, 5.27, 6.92
 kot = mapa([(0, 0), (2.0, 1.4), (2.8, 2.1), (3.7, 3.0), (4.06, 3.03), (4.24, 3.20), (4.54, 3.50), (5.3, 4.2), (11.0, 9.9)])
-CZAS = [nazwa(2.18, 7.58, 9.10)] + tablica(1.45) + kopniecie(U15) + odbicia(U2, 0.26, 3.9) + kroki(kot(2.42, 2.74, 3.60, 3.74, 7.86)) + [
+CZAS = [nazwa(2.15, 8.78, 9.80, wyjscie=0.2)] + tablica(1.45) + kopniecie(U15) + odbicia(U2, 0.26, 3.9) + kroki(kot(2.42, 2.74, 3.60, 3.74, 7.86)) + [
     w(0.36, "czas_wieczko", -9, od=0.36, pan=-0.3),
     w(KLIK, "czas_stop", 0, cieplo=1.0, gora=0.6),
     w(3.40, "czas_zlanie", -8, pan=-0.2),

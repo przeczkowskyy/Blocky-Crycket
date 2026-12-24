@@ -1,14 +1,14 @@
 # Dźwięki do strzałów z kotkiem (szkic, `propozycja`)
 
 Efekty dźwiękowe do czterech szkiców: Sonic Fracture, Nine Lives, Inkborn Dragon i Zero Hour. Zlecił Paweł 24.12.2026.
-**W Roblox:** jeden plik ze wszystkimi czterema ścieżkami i głosem, który krzyczy nazwę strzału: zasób `136223659477602` (zgoda Pawła 24.12.2026, moderacja w toku). Tylko do szkicu, nie do gry. Wcześniejsza wersja bez głosu: `134887974120675`.
-**Pojedynek z bramkarzem** (`swiat/pojedynek_bramkarz/`): ścieżki obrony i gola w jednym pliku, zasób `78606464129902` (zgoda Pawła 24.12.2026, moderacja w toku). Też tylko do szkicu.
-**Nowsza wersja, jeszcze niewgrana:** okrzyki z lekkim japońskim akcentem (prośba Pawła 24.12.2026). Wszystkie sześć ścieżek w jednym pliku: `assets/audio/arkusz/kotki_komplet.ogg`. Po wgraniu zastąpi oba powyższe zasoby.
+**W Roblox:** wszystkie sześć ścieżek (cztery strzały i oba zakończenia pojedynku z `swiat/pojedynek_bramkarz/`) w jednym pliku, zasób `100879512869430` (zgoda Pawła 24.12.2026, moderacja w toku). Tylko do szkicu, nie do gry. Strzelec ma w nim słabszy akcent (`glos_strzelca_jp6`).
+**Nowsza wersja, jeszcze niewgrana:** `assets/audio/arkusz/kotki_komplet.ogg` z mocniejszym japońskim akcentem strzelca (wybór Pawła 24.12.2026).
+Starsze zasoby, już nieużywane: `136223659477602` (strzały z głosem), `78606464129902` (pojedynek), `134887974120675` (strzały bez głosu).
 
 | Plik | Co to jest |
 |---|---|
 | `sciezki/<strzał>.ogg` | gotowa ścieżka strzału, długości jego pętli; gra w kółko razem z animacją |
-| `dzwieki.json` | 92 nagrania z Higgsfield (71 z Mirelo SFX 2.0, 21 z Seed Audio 1.0): opis, prompt, numer zlecenia; `_b` i `_c` to powtórki, `_jp`…`_jp6` to próby akcentu (grają `_jp6`) |
+| `dzwieki.json` | 92 nagrania z Higgsfield (71 z Mirelo SFX 2.0, 21 z Seed Audio 1.0): opis, prompt, numer zlecenia; `_b` i `_c` to powtórki, `_jp`…`_jp6` to próby akcentu (gra strzelec `_jp4` i bramkarz `_jp6`) |
 | `kiedy.py` | kiedy co gra w czterech strzałach: chwila, głośność, obróbka |
 | `kiedy_pojedynek.py` | to samo dla pojedynku; chwile czyta z `swiat/pojedynek_bramkarz/zdarzenia.json` |
 | `miks.py` | obróbka i składanie ścieżek |
@@ -26,8 +26,8 @@ Po zmianie w `kiedy.py` albo `kiedy_pojedynek.py`: `python swiat/strzaly_dzwiek/
 - **Ogon wchodzi w początek**, dzięki czemu pętla nie ma szwu.
 - **Głosy zwierząt robi Seed Audio 1.0**, resztę Mirelo SFX 2.0. Z Mirelo ryk był szumem, a miauknięcie piskiem zabawki.
 - **Odsłuch bez uszu:** film z dźwiękiem wysłany do analizy wideo w Higgsfield (tryb `deep`) z pytaniami o konkretne sekundy. Wyłapał sztuczne miauknięcie i za ostry ryk, których nie widać na wykresach. Ostateczna ocena należy do człowieka.
-- **Głos:** wszystkie cztery nazwy w jednym nagraniu, więc mówi je ta sama postać (`glos_strzelca_jp6`). Nazwa pada, gdy wchodzi plansza, i kończy się przed kopnięciem; w tym czasie reszta dźwięków cichnie do 42%. W pojedynku LUCKY pada tuż przed kopnięciem, a FORTRESS tuż po nim (`glos_bramkarza_jp6`), więc kopnięcie nie zagłusza słów.
-- **Akcent robi pisownia, nie opis:** prośba o „japońskiego aktora” dała 0/10. Cała nazwa po japońsku (katakana albo „Sonikku Frakchaa”) dała 8/10 i słowa bywały niezrozumiałe. Najlepiej wyszło jedno zmienione słowo w nazwie: „Sonikku Fracture”, „Nain Lives”, „Inkborn Doragon”, „Zero Awaa”, „Lucky Fortoresu”.
+- **Głos:** wszystkie cztery nazwy w jednym nagraniu, więc mówi je ta sama postać (`glos_strzelca_jp4`). Nazwa pada, gdy wchodzi plansza, i kończy się przed kopnięciem; w tym czasie reszta dźwięków cichnie do 42%. W pojedynku LUCKY pada tuż przed kopnięciem, a FORTRESS tuż po nim (`glos_bramkarza_jp6`), więc kopnięcie nie zagłusza słów.
+- **Akcent robi pisownia, nie opis:** prośba o „japońskiego aktora” dała 0/10. Nazwy w katakanie dały 8/10, ale kilka słów było niezrozumiałych. Jedno zmienione słowo („Sonikku Fracture”) było u strzelca za słabe: Paweł nie słyszał akcentu. Wybrał całą nazwę zapisaną łacinką: „Sonikku Frakchaa”, „Nain Laivzu”, „Inku-born Doragon”, „Zero Awaa”. U bramkarza wystarczyło „Lucky Fortoresu”.
 - **Głos zawsze sprawdzać osobno i bez podpowiedzi:** pierwsze nagranie bramkarza zamiast LUCKY FORTRESS miało zdanie po chińsku. Prosić analizę o wypisanie słów, nie podając, jakie mają być.
 - **Filmy z dźwiękiem MP3, nie AAC:** podgląd w VS Code nie gra AAC i film wydaje się niemy.
 - **W Studio** dźwięk prowadzi czas animacji (`Pokaz.client.luau`, funkcja `graj`): zwolnienie obniża ton, pauza ucisza. Po zmianie ścieżek trzeba wgrać nowy plik (za zgodą) i wpisać nowy numer.

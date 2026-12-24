@@ -6,6 +6,14 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-24 19:57 · Claude Code u Pawła (strzały z kotkiem: mocniejszy akcent strzelca — szkic, niewgrane)
+- **Wgrane za zgodą Pawła („wgraj nowe”):** wszystkie sześć ścieżek w jednym pliku, zasób 100879512869430, szóste wgranie dźwięku w grudniu z 10, moderacja w toku. Szkic w Studio już go używa.
+- **Uwaga Pawła:** akcent słychać tylko w Lucky Fortress. Wybrał mocniejsze nagranie strzelca, które było gotowe wcześniej.
+- **Zrobione:** nowy głos strzelca w czterech strzałach i w pojedynku, bramkarz bez zmian. Analiza dźwięku: akcent 7/10 i zrozumiałość 8/10 we wszystkich okrzykach. Potem okrzyk Zero Hour przesunięty o 0,2 s, bo koniec zakrywał zegar; po tej zmianie analizy już nie było.
+- **Do sprawdzenia:** w „Pojedynek: OBRONA” dźwięk w Play chwilami odbiega od obrazu (średnio w sekundzie do 0,13 s, najwięcej 0,38 s), gdy obraz się przycina. Pozostałe pięć efektów: najwyżej 0,09 s.
+- **Otwarte:** zgoda Pawła na wgranie wersji z mocniejszym akcentem.
+- **Pliki:** `swiat/strzaly_dzwiek/`, `swiat/atak_cukierkowy/zrodla/Pokaz.client.luau`, `assets/audio/`, [[Pipeline assetów]]. Status: `propozycja`.
+
 ## 2026-12-24 19:32 · Claude Code u Pawła (strzały z kotkiem: okrzyki z lekkim japońskim akcentem — szkic, niewgrane)
 - **Prośba Pawła (24.12, czat):** okrzyki dalej po angielsku, ale z lekkim japońskim akcentem.
 - **Zrobione:** nowe głosy strzelca i bramkarza we wszystkich sześciu ścieżkach. W każdej nazwie jedno słowo brzmi po japońsku, np. „Inkborn Doragon”, „Lucky Fortoresu”.

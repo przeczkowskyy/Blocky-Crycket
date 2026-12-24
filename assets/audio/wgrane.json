@@ -182,6 +182,19 @@
       "assetId": "78606464129902",
       "moderacja": "Reviewing",
       "blad": null
+    },
+    {
+      "plik": "assets/audio/arkusz/kotki_komplet.ogg",
+      "sha256": "4f08e4711a0499505893723f2754dbf4e07738093f833fee6493c053964575dc",
+      "nazwa": "Strzaly kotka komplet",
+      "droga": "studio",
+      "kiedy": "2026-12-24 19:45",
+      "etap": "gotowe",
+      "operacja": "39f9aecc-3ba8-4f23-8d8e-8af87ac3cfd0",
+      "gotowe": true,
+      "assetId": "100879512869430",
+      "moderacja": "Reviewing",
+      "blad": null
     }
   ]
 }

@@ -39,7 +39,7 @@ def pojedynek(gol):
         # strzelec odpala umiejętność
         w(Z["kropla"], "tusz_kropla", -4, wyjscie=0.3, pan=-0.2),
         w(Z["nazwa_strzelca_start"] - 0.22, "wstawka_wjazd", -11, cieplo=0.5, gora=0.6, pan=L),
-        nazwa(Z["nazwa_strzelca_start"] - 0.18, 5.27, 6.66, pan=-0.22, bez_ciszy=True),
+        nazwa(Z["nazwa_strzelca_start"] - 0.18, 6.33, 7.68, pan=-0.22, bez_ciszy=True),
         w(Z["papier"] + 0.02, "tusz_papier", -14, dol=250, wejscie=0.3, wyjscie=0.5),
         w(U1 - 1.35, "tusz_wstegi", -8, od=0.35, cieplo=0.3, wejscie=0.2, wyjscie=0.3, pan=-0.2),
         # chwilę później bramkarz odpala swoją
