@@ -2406,3 +2406,11 @@ Gra: bc
 - **Bez zmian:** kości, animacje, chwyt broni i wymiary, żeby pasowały wszystkie obecne zbroje.
 - **Zgoda obejmuje:** wgranie modelu do Roblox i podmianę w Studio.
 - **Bez zgody:** publikacja gry i pozostałe sześć ras (osobna makieta).
+
+### D-338 Serial, odcinek 2: scenariusz „My Dad Knocks Three Times”
+✅ zatwierdzona · marketing / serial · 2026-12-24 · źródło: Karol na czacie z agentem 24.12, „Tak” na pytanie, czy przyjmuje scenariusz i czy zrobić do niego ścieżkę dźwiękową za ok. 15 kredytów · zaproponował: Claude Code · zdecydował: Karol 2026-12-24
+Gra: wspolne
+- **Co:** odcinek 2 według [[Serial — odcinek 2, My Dad Knocks Three Times (scenariusz, propozycja)]]: czwarte puknięcie, mały slime, który powtarza głosy, i zdanie taty „He can never know I have a son.”
+- **Skutek dla sezonu:** król, kowal i klucz wchodzą w odcinkach 4 i 5.
+- **Kolejność:** najpierw dźwięk do odsłuchu Karola, potem obraz.
+- **Bez zgody:** render — karta graficzna jest na razie dla sesji Saga (Karol, 24.12).

@@ -6,6 +6,14 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-24 20:20 · Claude Code u Karola (serial, odcinek 2: scenariusz przyjęty, dźwięk gotowy do odsłuchu)
+- **Decyzja Karola (24.12, czat):** „Tak” — scenariusz „My Dad Knocks Three Times” przyjęty, zapis D-338, pytanie o odcinek 2 zamknięte.
+- **Zrobione:** cała ścieżka dźwiękowa (69 s): lektor, babcia, tata, slime, głos z głębi, efekty i muzyka. Do tego podgląd do odsłuchu z opisem każdego ujęcia.
+- **Zmiana w tekście:** „my plate” → „my cake plate”, bo krótsze zdanie było niezrozumiałe w teście transkrypcji.
+- **Koszt:** 17,8 kredytu (szacunek był 15; nadwyżka to powtórki niewyraźnych kwestii).
+- **Niezrobione:** obraz. Czeka na odsłuch Karola i na wolną kartę graficzną po sesji Saga.
+- **Pliki:** `swiat/serial_film/czasy2.py`, `dzwiek2.py`, `odsluch2.py`, [[Serial — odcinek 2, My Dad Knocks Three Times (scenariusz, propozycja)]], [[Filmy w Blenderze — jak je robimy]], [[Zadania]], [[Rejestr decyzji]], [[Pytania otwarte]].
+
 ## 2026-12-24 19:57 · Claude Code u Pawła (przymiarka wszystkich przedmiotów na nowym kocie — nic w grze)
 - **Prośba Pawła (24.12, czat):** sprawdzić wszystkie przedmioty z gry na jednym przykładowym nowym kocie, a niepasujące przerobić.
 - **Sprawdzone na nowym człowieku:** 88 zestawów zbroi, 134 bronie i tarcze, 4 kołczany. Zero przebić zbroi, broń leży nie gorzej niż dziś.

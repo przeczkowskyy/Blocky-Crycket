@@ -3028,4 +3028,5 @@ Rozstrzyga: D-334
 Gra: wspolne
 
 Szczegóły: [[Serial — odcinek 2, My Dad Knocks Three Times (scenariusz, propozycja)]] (18 ujęć, logika, dźwięk, koszt ok. 15 kredytów). Rendery czekają, aż Karol zwolni kartę graficzną po sesji Saga; dźwięk można zrobić wcześniej. Scenariusz zakłada, że siostry (Mini) w serialu nie ma.
-**Odpowiedź:**
+**Odpowiedź:** Karol (czat z agentem, 2026-12-24): „Tak” — wariant (a), według scenariusza; najpierw dźwięk do odsłuchu.
+Rozstrzyga: D-338

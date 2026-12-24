@@ -53,6 +53,14 @@ tags: [marketing, film, blender, serial, know-how, pipeline]
 | białe światło na pyszczku przy świecy | płomień ma być jasny, a światło z niego słabe |
 | deszcz zagłuszał pierwsze zdanie | pod lektorem deszcz i grzmoty cichną; mierzymy odstęp głosu od tła |
 
+## Dźwięk: lekcje z odcinka 2
+- **Agent nie słyszy, więc sprawdza zrozumiałość transkrypcją.** Lokalny Whisper słucha najpierw każdego nagrania, a potem gotowego miksu. Wykrył „No” zamiast „Knock” i zdanie „A son?” utopione w pogłosie.
+- **Jednosylabowe kwestie generować w kilku głosach** i brać tę, którą transkrypcja rozpoznaje. Pogłos dopiero po słowie, nie na nim.
+- **Efekty z `seed_audio` kosztują 0,2 kredytu za sztukę**, kwestia głosu 0,23. Drogi model nie jest potrzebny.
+- **Głos krewnego = ten sam aktor o innej wysokości** (tata: lektor obniżony do 0,90 nagrania źródłowego). Gra jest lepsza niż w głosie wymyślonym z opisu, a w następnym odcinku będzie taki sam.
+- **Przed uderzeniem, które ma przestraszyć, muzyka robi się ciepła i cichnie.** Groza kończy się po trzecim puknięciu, wraca pozytywka, dopiero wtedy pada czwarte.
+- **Do odsłuchu człowiek dostaje film z opisem ujęć** (`swiat/serial_film/odsluch2.py`), nie sam plik dźwiękowy.
+
 ## Czas
 - Pierwszy odcinek powstał w jeden dzień razem z aktorami, dwoma planami i narzędziami.
 - Szacunek agenta na następny: ok. 3–4 godziny pracy i 2–3 godziny renderu, jeśli dojdzie jeden nowy plan i jedna nowa postać.

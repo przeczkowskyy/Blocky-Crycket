@@ -27,6 +27,7 @@ Jedno ujęcie od nowa: usuń folder `uNN` i puść `render.sh` z numerem ujęcia
 | `czasy1.py`, `odcinek1_lata.py` | chwile zdarzeń wspólne dla obrazu, napisów i dźwięku |
 | `odcinek1.py` | ujęcia (`u1`…`u17`; `u17` to druga część ujęcia 13) |
 | `dzwiek1.py` | plan dźwięku → `tools/marketing/sciezka.py` |
+| `czasy2.py`, `dzwiek2.py`, `odsluch2.py` | odcinek 2: chwile zdarzeń, ścieżka dźwiękowa i film do odsłuchu z opisem ujęć (obrazu jeszcze nie ma) |
 | `montaz1.py` | poświata, krzywa, chłodne cienie, winieta, ziarno, napisy zgrane ze słowami, tabliczki |
 | `kontrola1.py`, `tablica.py`, `proby.sh`, `render.sh` | sprawdzanie i render |
 | `kolizje1.py` | wykrywacz przenikania brył bez renderu (ok. 20 s na ujęcie): puścić przed pełnym renderem |
