@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "pawel",
  "nazwa": "Paweł",
- "aktualizacja": "2026-12-25T00:39:32+01:00",
+ "aktualizacja": "2026-12-25T00:39:52+01:00",
  "prace": [
   {
    "id": "bronie-v4-gotowosc",
@@ -46,19 +46,6 @@
     "swiat/postacie/kot_demon.py",
     "studio:KotRasyPodglad",
     "studio:KotDemonPodglad"
-   ],
-   "kto": "Claude (przeczkowskyy)",
-   "komputer": "0c03c4ec"
-  },
-  {
-   "id": "play-sety-premium",
-   "tytul": "Proba w Play",
-   "stan": "w_toku",
-   "start": "2026-12-25T00:37:52+01:00",
-   "koniec_szacowany": "2026-12-25T00:46:52+01:00",
-   "aktualizacja": "2026-12-25T00:37:52+01:00",
-   "obszary": [
-    "studio:Play"
    ],
    "kto": "Claude (przeczkowskyy)",
    "komputer": "0c03c4ec"
