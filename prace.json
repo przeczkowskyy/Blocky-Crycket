@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "pawel",
  "nazwa": "Paweł",
- "aktualizacja": "2026-12-24T19:08:32+01:00",
+ "aktualizacja": "2026-12-24T19:08:34+01:00",
  "prace": [
   {
    "id": "bronie-v3",
@@ -100,6 +100,23 @@
    "obszary": [
     "src/client/OknoUlepszania.luau",
     "src/client/OknoKuzniClient.client.luau"
+   ],
+   "kto": "Claude (przeczkowskyy)",
+   "komputer": "0c03c4ec"
+  },
+  {
+   "id": "walka-ciosy-dymki",
+   "tytul": "Walka: ciosy, uniki, kryty i dymki",
+   "stan": "w_toku",
+   "start": "2026-12-24T19:08:34+01:00",
+   "koniec_szacowany": "2026-12-24T21:08:34+01:00",
+   "aktualizacja": "2026-12-24T19:08:34+01:00",
+   "obszary": [
+    "swiat/test_walki2/zrodla/OdtwarzaczWalki2.luau",
+    "swiat/test_walki2/zrodla/InterfejsWalki2.luau",
+    "swiat/test_walki2/zrodla/Efekty3D.luau",
+    "swiat/test_walki2/zrodla/Choreografie.luau",
+    "swiat/test_walki2/zrodla/CandyWalki.luau"
    ],
    "kto": "Claude (przeczkowskyy)",
    "komputer": "0c03c4ec"
