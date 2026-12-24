@@ -162,6 +162,10 @@ local function ubierz(glowa: Instance)
 		if not glowa:IsDescendantOf(workspace) or glowa:FindFirstChild(ZOSTAW) or not glowa:FindFirstChild("Nos") then
 			return
 		end
+		local czapka = Modele.czapka(glowa)
+		if not czapka or not folder.Parent then
+			return
+		end
 		for _, p in glowa:GetChildren() do
 			for _, wzor in CHOWANE do
 				if p:IsA("BasePart") and p.Name:match(wzor) then
@@ -170,7 +174,7 @@ local function ubierz(glowa: Instance)
 				end
 			end
 		end
-		Modele.czapka(glowa).Parent = glowa
+		czapka.Parent = glowa
 		folder:SetAttribute("Czapki", (folder:GetAttribute("Czapki") or 0) + 1)
 	end)
 end

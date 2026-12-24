@@ -1,9 +1,9 @@
 --[[
-	SwietaModele — bryły świątecznego wydarzenia (D-335): choinka z prezentami i czapka Mikołaja. Zwykłe części Roblox
-	jak postacie i domy miasta (nic nie jest wgrywane), budowane u klienta, bez dotyku i promieni.
+	SwietaModele — bryły świątecznego wydarzenia (D-335): choinka z prezentami ze zwykłych części Roblox
+	(jak domy miasta) i czapka Mikołaja z siatki. Budowane u klienta, bez dotyku i promieni.
 
 		choinka(cf) → model, światełka      cf = punkt na ziemi; światełka = lista części Neon (miga nimi SwietaClient)
-		czapka(glowa) → model               przypięta do kości głowy postaci z klocków (RigNpc, RigKowala), przód = −Z
+		czapka(glowa) → część albo nil      przypięta do kości głowy postaci z klocków (RigNpc, RigKowala), przód = −Z
 ]]
 local M = {}
 local rad = math.rad
@@ -142,40 +142,30 @@ function M.choinka(cf: CFrame): (Model, { BasePart })
 	return m, swiatelka
 end
 
---[[ Czapka w układzie kości głowy z klocków (środek głowy, przód −Z): białe futro na skraju, czerwony stożek z pięciu
-	krążków opadający na prawy bok i biały pompon. Wielkość z rozmiaru głowy. ]]
-function M.czapka(glowa: BasePart): Model
-	local m = Instance.new("Model")
-	m.Name = "CzapkaMikolaja"
-	local w, h, d = glowa.Size.X, glowa.Size.Y, glowa.Size.Z
-	local u = w / 1.6
-	local o = glowa.CFrame * CFrame.new(0, h / 2, 0)
-	local lista = {
-		czesc(m, "blok", "Futro", V(w + 0.46 * u, 0.44 * u, d + 0.5 * u), o * CFrame.new(0, 0.04 * u, 0.02 * u), SNIEG),
-	}
-	-- miękki brzeg: kulki futra na rogach i środkach boków
-	for i = 0, 7 do
-		local a = i * 45
-		local x, z = math.clamp(math.cos(rad(a)) * 1.42, -1, 1), math.clamp(math.sin(rad(a)) * 1.42, -1, 1)
-		table.insert(lista, czesc(m, "elipsa", "Futro kulka", V(1.02, 0.66, 1.02) * u, o * CFrame.new(x * (w / 2 + 0.02 * u), 0.05 * u, z * (d / 2 + 0.04 * u)), SNIEG))
+-- gładki model z Blendera (swiat/postacie/czapka_mikolaja.py): wzór w ReplicatedStorage/SwietaCzapka; bez wzoru nil
+function M.czapka(glowa: BasePart): MeshPart?
+	local k = game:GetService("ReplicatedStorage"):WaitForChild("SwietaCzapka", 20)
+	local wzor = k and k:WaitForChild("Czapka", 20) :: any
+	if not wzor then
+		return nil
 	end
-	local x = o * CFrame.new(0, 0.36 * u, 0.02 * u)
-	for i, q in { { 1.72, 0.44, 0 }, { 1.46, 0.42, -9 }, { 1.16, 0.42, -20 }, { 0.84, 0.44, -34 }, { 0.54, 0.46, -44 } } do
-		x *= CFrame.Angles(0, 0, rad(q[3]))
-		table.insert(lista, slup(m, "Czapka", q[1] * u, q[2] * u, x * CFrame.new(0, q[2] * u / 2, 0), if i % 2 == 0 then CZERWIEN_C else CZERWIEN))
-		x *= CFrame.new(0, q[2] * u * 0.86, 0)
-	end
-	table.insert(lista, czesc(m, "kula", "Pompon", V(0.62, 0.62, 0.62) * u, x * CFrame.new(0, 0.16 * u, 0), SNIEG))
-	for _, p in lista do
-		local spoina = Instance.new("Weld")
-		spoina.Part0 = glowa
-		spoina.Part1 = p
-		spoina.C0 = glowa.CFrame:ToObjectSpace(p.CFrame)
-		spoina.Parent = p
-		p.Massless = true
-		p.Anchored = false
-	end
-	return m
+	pcall(function() -- bez tego czapka przez chwilę byłaby szara (mapa koloru dochodzi po siatce)
+		game:GetService("ContentProvider"):PreloadAsync({ wzor })
+	end)
+	local p = wzor:Clone()
+	local u = glowa.Size.X / (wzor:GetAttribute("SzerGlowy") or 1.6)
+	p.Name = "CzapkaMikolaja"
+	p.Size = wzor.Size * u
+	local punkt = wzor.Punkt.CFrame -- środek wierzchu głowy w układzie siatki
+	local spoina = Instance.new("Weld")
+	spoina.Part0 = glowa
+	spoina.Part1 = p
+	spoina.C0 = CFrame.new(0, glowa.Size.Y / 2, 0)
+	spoina.C1 = punkt.Rotation + punkt.Position * u
+	spoina.Parent = p
+	p.CFrame = glowa.CFrame * spoina.C0 * spoina.C1:Inverse()
+	p.Anchored = false
+	return p
 end
 
 return M

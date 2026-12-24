@@ -9,6 +9,7 @@ tags: [produkcja, zadania]
 ## 🔥 Teraz (Sprint 1 — fundament Fazy 1)
 - [ ] **Event świąteczny (D-335)** · agent: Karol · #wysoki · #gra/bc
   - [x] Śnieg, choinka na placu, czapki u mieszkańców — w Studio, próba w Play 7/7 · #gra/bc · ✅ 2026-12-24
+  - [x] Czapki od nowa: gładki model z Blendera zamiast klocków (uwaga Karola) — w Studio · #gra/bc · ✅ 2026-12-24
   - [x] Mniejsze efekty: Overhead Smash, Shield Bash, Wild Claws, Sky Blade, Bell Slam — w Studio · #gra/bc · ✅ 2026-12-24
   - [ ] Portrety pięciu potworów Gór w walce (Karol: „Ostatni boss nie ma ikony”) — obrazy gotowe w `swiat/test_walki2/ikony`, czekają na zgodę na folder w Studio · #gra/bc
   - [ ] Ikona gry w czapce Mikołaja — trzy wersje gotowe, wybór Karola, potem podmiana · #gra/bc

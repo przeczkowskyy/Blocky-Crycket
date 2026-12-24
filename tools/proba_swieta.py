@@ -42,9 +42,9 @@ KOD = {
                      'local gr = {} for k in g do table.insert(gr, k) end '
                      'return H:JSONEncode({ snieg = f:GetAttribute("Snieg"), dach = f:GetAttribute("PodDachem"), czapki = f:GetAttribute("Czapki"), '
                      'czesci = f:GetAttribute("Czesci"), choinka = c ~= nil, zgaszone = gr })'),
-    "czapki": H + GLOWY + ('local t = {} for _, g in G do local c = g:FindFirstChild("CzapkaMikolaja") local fu = c and c:FindFirstChild("Futro") '
+    "czapki": H + GLOWY + ('local t = {} for _, g in G do local c = g:FindFirstChild("CzapkaMikolaja") local sp = c and c:FindFirstChildOfClass("Weld") '
                            'local stare = 0 for _, p in g:GetChildren() do if p:IsA("BasePart") and p.Transparency < 1 and (p.Name:match("^Beret") or p.Name:match("^Kapelusz") or p.Name:match("^Gogle")) then stare += 1 end end '
-                           'local r = fu and g.CFrame:PointToObjectSpace(fu.Position) local v = g.CFrame.LookVector '
+                           'local r = sp and g.CFrame:PointToObjectSpace((c.CFrame * sp.C1).Position) local v = g.CFrame.LookVector '
                            'table.insert(t, { kto = g.Parent.Name, mag = g:FindFirstChild("Kapelusz stozek") ~= nil, czapka = c ~= nil, stare = stare, '
                            'nad = r and r.Y - g.Size.Y / 2, bok = r and math.max(math.abs(r.X), math.abs(r.Z)), p = { g.Position.X, g.Position.Y, g.Position.Z }, v = { v.X, v.Z } }) end '
                            'return H:JSONEncode(t)'),

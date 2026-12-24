@@ -1,0 +1,14 @@
+{
+  "czapka_mikolaja": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/czapka_mikolaja/czapka_mikolaja.glb",
+    "sha256": "998086d904208741a9515aab6e74b0a82f348649d721f60b9a40e43a471659f7",
+    "czas": "2026-12-24 15:40",
+    "operacja": "15807df9-055b-42fa-8d5c-ad954e71454c",
+    "asset": "92372314903462",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "opis": "Zasób Model czapki Mikołaja (GLB z wynik/czapka_mikolaja) wgrany do Roblox przez Studio. Pisze swiat/postacie/czapka_mikolaja_roblox.py — nie edytować ręcznie.",
+  "zgoda": "Karol 2026-11-14: modele i materiały do gry B&C bez pytania, póki gra jest w testach"
+}

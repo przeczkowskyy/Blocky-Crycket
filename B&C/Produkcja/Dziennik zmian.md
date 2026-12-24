@@ -9,11 +9,12 @@ Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i n
 ## 2026-12-24 15:35 · Claude Code u Karola (event świąteczny i mniejsze efekty walki — D-335)
 - **Polecenie Karola (24.12, czat):** mały event na święta (śnieg, ikona gry w czapce) i poprawa za dużych animacji walki, na przykład Overhead Smash.
 - **Event:** śnieg w miasteczku i krainach, rzadszy w arenach, bez śniegu pod dachem; choinka z lampkami i prezentami na placu; czapki Mikołaja u czterech mieszkańców (mag zostaje w swoim kapeluszu). Wszystko tylko u klienta, bez zmian w ekonomii i świetle mapy. Znika samo 7 stycznia 2027.
+- **Czapki (Karol: „wyglądają słabo, popraw ich modele”):** gładki model z Blendera z fałdami, futrzanym rantem i pomponem zamiast krążków z klocków; dopasowany do kwadratowej głowy.
 - **Efekty walki:** Overhead Smash (kometa za kotem i mniejsza), Shield Bash, Wild Claws, Sky Blade i Bell Slam. W Overhead Smash efekt zakrywa kota najwyżej w 28% (było 38%) i zajmuje 8% ekranu (było 15%).
 - **Sprawdzone:** próba eventu w Play 7/7, 60 kl./s ze śniegiem i bez; 99 testów walki bez Studio; film trzech ciosów w Play bez błędów w konsoli.
 - **Niesprawdzone:** śnieg na prawdziwym telefonie.
 - **Czeka na zgodę w Studio:** portrety pięciu potworów Gór (Karol: „Ostatni boss nie ma ikony”) i ikona gry. Obrazy są gotowe, ale Studio nie ma jeszcze zgody na te foldery.
-- **Pliki:** `src/shared/Swieta.luau`, `src/client/SwietaModele.luau`, `src/client/SwietaClient.client.luau`, `src/shared/Changelog.luau`, `tools/proba_swieta.py`, `swiat/test_walki2/zrodla/Scenka{Zwiadowca,Wojownik,Baran}.luau`, `swiat/test_walki2/README.md`; notatki [[Rejestr decyzji]], [[Zadania]], [[Podział pracy — efekty umiejętności 2026-12-23]].
+- **Pliki:** `src/shared/Swieta.luau`, `src/client/SwietaModele.luau`, `src/client/SwietaClient.client.luau`, `src/shared/Changelog.luau`, `tools/proba_swieta.py`, `swiat/postacie/czapka_mikolaja*.py`, `swiat/test_walki2/zrodla/Scenka{Zwiadowca,Wojownik,Baran}.luau`, `swiat/test_walki2/README.md`; notatki [[Rejestr decyzji]], [[Zadania]], [[Podział pracy — efekty umiejętności 2026-12-23]].
 
 ## 2026-12-24 15:31 · Claude Code u Pawła (szkic „Nine Lives” z Crycketem — nic w grze)
 - **Prośba Pawła (24.12, czat):** wymyślić kolejny strzał z Crycketem jako piłkarzem, z piłką w bramce i napisami jak poprzednio. Najpierw referencja w Higgsfield, potem animacja według niej.
