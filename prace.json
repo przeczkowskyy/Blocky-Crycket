@@ -2,21 +2,8 @@
  "wersja": 1,
  "osoba": "pawel",
  "nazwa": "Paweł",
- "aktualizacja": "2026-12-24T18:49:51+01:00",
+ "aktualizacja": "2026-12-24T19:01:40+01:00",
  "prace": [
-  {
-   "id": "kotek-bramkarz",
-   "tytul": "Kotek bramkarz i starcie ekranow (szkic, nic w grze)",
-   "stan": "w_toku",
-   "start": "2026-12-24T17:55:59+01:00",
-   "koniec_szacowany": "2026-12-24T21:55:59+01:00",
-   "aktualizacja": "2026-12-24T17:55:59+01:00",
-   "obszary": [
-    "swiat/pojedynek_bramkarz/**"
-   ],
-   "kto": "Claude (przeczkowskyy)",
-   "komputer": "0c03c4ec"
-  },
   {
    "id": "koty-rasy-dopracowanie",
    "tytul": "Koty ras: dopracowanie modeli do referencji",
