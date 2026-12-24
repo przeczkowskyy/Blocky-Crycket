@@ -141,7 +141,7 @@ def nowe_cialo(m, k, dane, png):
     return wyn
 
 
-def kot(k, dane, png):
+def _scena(k, dane, png):
     m, zbroja = G._zloz_kota(k)
     if k["nowy"]:
         for o in list(m["render"]):
@@ -168,9 +168,21 @@ def kot(k, dane, png):
                 mod.use_even_offset = False
                 if "obrys" in ob.vertex_groups:
                     mod.vertex_group, mod.thickness_vertex_group = "obrys", 0.0
-    BP.podloze(24)
-    BP.kamera(sc, k["kierunek"], pts, False, margines=1.04, ogniskowa=BP.OGNISKOWA)
-    BP.renderuj(sc, k["wyj"], k["rozmiar"], fmt="PNG")
+    BP.podloze(24).location.z = k.get("podloga", 0.0)
+    BP.kamera(sc, k["kierunek"], pts, False, margines=k.get("margines", 1.04), ogniskowa=BP.OGNISKOWA)
+    return sc
+
+
+def kot(k, dane, png):
+    sc = _scena(k, dane, png)
+    if k.get("klatki"):                                     # film: kolejne klatki klipu do katalogu k["wyj"]
+        r = sc.render
+        r.resolution_x = r.resolution_y = int(k["rozmiar"])
+        r.image_settings.file_format, r.filepath = "JPEG", os.path.join(k["wyj"], "k_####")
+        sc.frame_start, sc.frame_end = 0, int(k["klatki"]) - 1
+        bpy.ops.render.render(animation=True)
+    else:
+        BP.renderuj(sc, k["wyj"], k["rozmiar"], fmt="PNG")
     log("KOT", os.path.basename(k["wyj"]))
 
 

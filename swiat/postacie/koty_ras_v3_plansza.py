@@ -54,8 +54,9 @@ def _kontrola(rasa):
     return ["Kontrola przenikania",
             "Zbroje: sprawdzone %d z %d zestawów. W %d nic nie przebija, w %d (opaski na włosach) włosy wystają najwyżej o %s studa." % (
                 len(zb), len(Z.ZESTAWY), len(zb) - len(prz), len(prz), ("%.2f" % maks).replace(".", ",")),
-            "W ruchu (klipy z gry): %d z %d zestawów nie gorzej niż dziś. Broń i tarcze: %d sprawdzonych, gorzej niż dziś %d." % (
-                len(zb) - len(ruch), len(zb), len(br), sum(w["gorzej"] for w in br.values())),
+            "W ruchu i ciosach: %d zestawów nie gorzej niż dziś, w %d kot wchodzi w zbroję najwyżej o %s studa głębiej. Broń i tarcze: %d, gorzej niż dziś %d." % (
+                len(zb) - len(ruch), len(ruch), ("%.2f" % max([r[0] for w in ruch for r in w["ruch"]] or [0])).replace(".", ","),
+                len(br), sum(w["gorzej"] for w in br.values())),
             "Pozostałych %d zestawów (między innymi Pustynia i Góry) nie ma na tym komputerze, więc nie są jeszcze sprawdzone." % (
                 len(Z.ZESTAWY) - len(zb))]
 

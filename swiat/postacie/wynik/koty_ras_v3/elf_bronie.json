@@ -84,13 +84,13 @@
   "gorzej": false
  },
  "tarcza_pokrywka_garnka": {
-  "nowe": 0.265,
-  "dzis": 0.228,
-  "klatka": "wiwat:6",
+  "nowe": 0.108,
+  "dzis": 0.069,
+  "klatka": "unik:3",
   "gorzej": false
  },
  "tarcza_wieko_beczki": {
-  "nowe": 0.027,
+  "nowe": 0.031,
   "dzis": 0.008,
   "klatka": "chod:15",
   "gorzej": false

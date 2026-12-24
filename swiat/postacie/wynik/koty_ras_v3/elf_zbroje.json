@@ -6,7 +6,26 @@
  },
  "unique_ninja": {
   "przebicia": [],
-  "ruch": [],
+  "ruch": [
+   [
+    0.036,
+    "unique_ninja_helm/Szal_A2",
+    "TailTip",
+    "atak_proca:25"
+   ],
+   [
+    0.032,
+    "unique_ninja_helm/Szal_B1",
+    "TailTip",
+    "chod_luk:5"
+   ],
+   [
+    0.032,
+    "unique_ninja_helm/Szal_A1",
+    "TailTip",
+    "atak_proca:25"
+   ]
+  ],
   "odslania": [
    [
     "unique_ninja_klata/Naramiennik",
@@ -34,7 +53,14 @@
  },
  "unique_arcykot": {
   "przebicia": [],
-  "ruch": [],
+  "ruch": [
+   [
+    0.055,
+    "unique_arcykot_klata/Rekaw_Gora",
+    "TailTip",
+    "trafienie:5"
+   ]
+  ],
   "odslania": []
  },
  "legenda_krol_topieli": {
@@ -49,7 +75,14 @@
  },
  "legenda_arcydruid": {
   "przebicia": [],
-  "ruch": [],
+  "ruch": [
+   [
+    0.055,
+    "legenda_arcydruid_klata/Rekaw_Gora",
+    "TailTip",
+    "trafienie:5"
+   ]
+  ],
   "odslania": []
  },
  "legenda_pancernik": {
@@ -82,12 +115,26 @@
  },
  "legenda_jaguar": {
   "przebicia": [],
-  "ruch": [],
+  "ruch": [
+   [
+    0.045,
+    "legenda_jaguar_helm/Helm",
+    "TailTip",
+    "trafienie_luk:5"
+   ]
+  ],
   "odslania": []
  },
  "legenda_kaplan_zacmienia": {
   "przebicia": [],
-  "ruch": [],
+  "ruch": [
+   [
+    0.055,
+    "legenda_kaplan_zacmienia_klata/Rekaw_Gora",
+    "TailTip",
+    "trafienie:5"
+   ]
+  ],
   "odslania": []
  },
  "bagno_flisak": {
@@ -135,10 +182,10 @@
   ],
   "ruch": [
    [
-    0.034,
+    0.046,
     "bagno_lowca_wazek_rekawice/Rekawica",
     "Head",
-    "skok:10"
+    "strzal:5"
    ]
   ],
   "odslania": [
@@ -167,7 +214,14 @@
  },
  "bagno_zarodnikarz": {
   "przebicia": [],
-  "ruch": [],
+  "ruch": [
+   [
+    0.055,
+    "bagno_zarodnikarz_klata/Rekaw_Gora",
+    "TailTip",
+    "trafienie:5"
+   ]
+  ],
   "odslania": [
    [
     "bagno_zarodnikarz_klata/Szata_Dol",
@@ -189,12 +243,26 @@
  },
  "bagno_bulgotnik": {
   "przebicia": [],
-  "ruch": [],
+  "ruch": [
+   [
+    0.055,
+    "bagno_bulgotnik_klata/Rekaw_Gora",
+    "TailTip",
+    "trafienie:5"
+   ]
+  ],
   "odslania": []
  },
  "dzungla_turysta": {
   "przebicia": [],
-  "ruch": [],
+  "ruch": [
+   [
+    0.061,
+    "dzungla_turysta_klata/Rekaw_Gora",
+    "TailTip",
+    "trafienie:5"
+   ]
+  ],
   "odslania": []
  },
  "dzungla_ananas": {
@@ -227,10 +295,10 @@
   ],
   "ruch": [
    [
-    0.034,
+    0.046,
     "dzungla_banan_rekawice/Rekawica",
     "Head",
-    "skok:10"
+    "strzal:5"
    ]
   ],
   "odslania": [
@@ -287,7 +355,14 @@
  },
  "dzungla_influencer": {
   "przebicia": [],
-  "ruch": [],
+  "ruch": [
+   [
+    0.055,
+    "dzungla_influencer_klata/Rekaw_Gora",
+    "TailTip",
+    "trafienie:5"
+   ]
+  ],
   "odslania": [
    [
     "dzungla_influencer_buty/But_Stopa",
@@ -359,7 +434,14 @@
  },
  "dzungla_kokos": {
   "przebicia": [],
-  "ruch": [],
+  "ruch": [
+   [
+    0.055,
+    "dzungla_kokos_klata/Rekaw_Gora",
+    "TailTip",
+    "trafienie:5"
+   ]
+  ],
   "odslania": [
    [
     "dzungla_kokos_klata/Szata_Dol",
@@ -376,7 +458,14 @@
  },
  "dzungla_wrozbita": {
   "przebicia": [],
-  "ruch": [],
+  "ruch": [
+   [
+    0.055,
+    "dzungla_wrozbita_klata/Rekaw_Gora",
+    "TailTip",
+    "trafienie:5"
+   ]
+  ],
   "odslania": [
    [
     "dzungla_wrozbita_klata/Szata_Dol",
@@ -393,12 +482,26 @@
  },
  "dzungla_kaplan_slonca": {
   "przebicia": [],
-  "ruch": [],
+  "ruch": [
+   [
+    0.055,
+    "dzungla_kaplan_slonca_klata/Rekaw_Gora",
+    "TailTip",
+    "trafienie:5"
+   ]
+  ],
   "odslania": []
  },
  "las_mag1": {
   "przebicia": [],
-  "ruch": [],
+  "ruch": [
+   [
+    0.055,
+    "mag_szlafrok_w_gwiazdki/Rekaw_Gora",
+    "TailTip",
+    "trafienie:5"
+   ]
+  ],
   "odslania": [
    [
     "mag_szlafrok_w_gwiazdki/Szata_Dol",
@@ -415,12 +518,26 @@
  },
  "las_mag2": {
   "przebicia": [],
-  "ruch": [],
+  "ruch": [
+   [
+    0.055,
+    "mag_peleryna_z_obrusa/Rekaw_Gora",
+    "TailTip",
+    "trafienie:5"
+   ]
+  ],
   "odslania": []
  },
  "las_mag3": {
   "przebicia": [],
-  "ruch": [],
+  "ruch": [
+   [
+    0.055,
+    "mag_szata_z_zaslony/Rekaw_Gora",
+    "TailTip",
+    "trafienie:5"
+   ]
+  ],
   "odslania": [
    [
     "mag_szata_z_zaslony/Szata_Dol",
@@ -452,7 +569,14 @@
  },
  "las_zwiad3": {
   "przebicia": [],
-  "ruch": [],
+  "ruch": [
+   [
+    0.066,
+    "zwiad_kubrak_drwala/Rekaw_Gora",
+    "TailTip",
+    "trafienie:5"
+   ]
+  ],
   "odslania": [
    [
     "zwiad_opaska_z_lopianu/Helm",
@@ -469,7 +593,14 @@
  },
  "las_zwiad4": {
   "przebicia": [],
-  "ruch": [],
+  "ruch": [
+   [
+    0.066,
+    "zwiad_plaszcz_z_mchu/Rekaw_Gora",
+    "TailTip",
+    "trafienie:5"
+   ]
+  ],
   "odslania": []
  },
  "las_woj1": {
@@ -555,7 +686,14 @@
  },
  "sala_mag": {
   "przebicia": [],
-  "ruch": [],
+  "ruch": [
+   [
+    0.055,
+    "sala_mag_klata/Rekaw_Gora",
+    "TailTip",
+    "trafienie:5"
+   ]
+  ],
   "odslania": [
    [
     "sala_mag_klata/Szata_Dol",

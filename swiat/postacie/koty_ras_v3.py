@@ -18,6 +18,7 @@ i „Ucho srodek …” gra robi osłony uszu, „kepka” nie wchodzi do osłon
     python -B swiat/postacie/koty_ras_v3.py zbroje elf [zestaw …]   # przebicia przez zbroje: spoczynek i klipy
     python -B swiat/postacie/koty_ras_v3.py bronie elf              # broń i tarcza w łapie w klipach walki
     python -B swiat/postacie/koty_ras_v3.py rendery elf [--tylko a,b]  # Blender: ujęcia do makiety
+    python -B swiat/postacie/koty_ras_v3.py film elf                # Blender + ffmpeg: animacje obok siebie (mp4)
     python -B swiat/postacie/koty_ras_v3.py plansza elf             # jeden obraz do zatwierdzenia
 """
 import copy
@@ -751,8 +752,8 @@ def _kita_elfa(c):
                                          (0.74, 0.262, -1.055)], [0.130, 0.146, 0.168, 0.198], None, "futro", seg=14,
                                         ile=8, kap=(0.8, 0.8), T=T))
     P = [(0.74, 0.262, -1.055), (0.870, 0.420, -1.050), (0.935, 0.660, -1.010), (0.945, 0.930, -0.985),
-         (0.950, 1.180, -0.995), (1.010, 1.400, -1.030), (1.130, 1.555, -1.080)]
-    r = [0.190, 0.240, 0.268, 0.262, 0.218, 0.132, 0.012]
+         (0.950, 1.170, -1.020), (1.000, 1.370, -1.075), (1.095, 1.500, -1.130)]
+    r = [0.190, 0.240, 0.268, 0.255, 0.198, 0.112, 0.012]
     kita = rura(P, r, None, "futro", seg=14, ile=12, kap=(0.8, 0.0), T=lambda V, N: 0.56 + 0.20 * N[:, 1])
     # zielona końcówka: płaszcz na tej samej krzywej z ząbkowanym początkiem
     Q, rr = gesto(P, 60, r)
@@ -893,12 +894,15 @@ def _wystaje(rasa):
     return wyn
 
 
-def _pozy(rasa, krok):
-    """Pozy klipów ruchu: [(klip, klatka, {kość: (R, t)})]."""
+def _pozy(rasa, krok, klasa):
+    """Pozy klipów ruchu i walki tej klasy: [(klip, klatka, {kość: (R, t)})]."""
+    from swiat.postacie import bronie_gladkie as BG
     S, p, _b, _W0 = stary(rasa)
+    klipy = [k for k in p.klipy if k.nazwa in S.KLIPY]
+    klipy += [k for k in BG.aktor("kot_" + klasa).klipy if k.nazwa not in S.KLIPY and not k.nazwa.startswith("upadek")]
     return [(kl.nazwa, f, {k: (np.array(w[0], float), np.array(w[1], float))
                            for k, w in S.KM._fk(p, S.KM._poza_klatki(p, kl, f)).items()})
-            for kl in p.klipy if kl.nazwa in S.KLIPY + ("atak",) for f in range(0, kl.dlugosc + 1, krok)]
+            for kl in klipy for f in range(0, kl.dlugosc + 1, krok)]
 
 
 def _w_starym(S, W0, b, Q):
@@ -1014,7 +1018,7 @@ def _zbroja(arg):
 
     def ruch(zbior):
         naj = {}
-        for klip, f, WW in _raz(("pozy", rasa, krok), lambda: _pozy(rasa, krok)):
+        for klip, f, WW in _raz(("pozy", rasa, krok, z["klasa"]), lambda: _pozy(rasa, krok, z["klasa"])):
             for k, n, Q0 in zbior:
                 R0, t0 = np.array(W0[k][0], float), np.array(W0[k][1], float)
                 R, t = WW[k]
@@ -1038,6 +1042,15 @@ def _zbroja(arg):
     return zid, przebicia, [g for g in gorzej if g[0] > 0.03], len(pw), odslania
 
 
+def _chwyt(wpis):
+    """Chwyt broni w łapie: z katalogu gry, a gdy go tam nie ma, z danych broni (bronie Maga i Zwiadowcy)."""
+    from swiat.postacie import bronie_gladkie as BG
+    if wpis.get("kot"):
+        return wpis["kot"]
+    zacz, pos, ob = BG.kot_z_bronia(wpis["id"])[4]
+    return {"zaczep": zacz, "pos": pos, "rot": ob}
+
+
 def _bron(arg):
     """Broń albo tarcza z katalogu gry w łapie: najmniejszy odstęp od miejsc nowego ciała wystających poza dzisiejsze
     i od dzisiejszego ciała, w klipach walki tej klasy (łapa i przedramię, które trzymają, pominięte)."""
@@ -1046,10 +1059,7 @@ def _bron(arg):
     from swiat.postacie import bron_w_zbroi as BZ, bronie_gladkie as BG, bronie_gladkie_tarcze as TT
     from swiat.postacie.biblioteka.postac import macierz_obrotu
     S, p, bryly, W0 = stary(rasa)
-    kot = wpis.get("kot")
-    if not kot:
-        _p, _k, _R, _t, (zacz, pos, ob) = BG.kot_z_bronia(wpis["id"])
-        kot = {"zaczep": zacz, "pos": pos, "rot": ob}
+    kot = _chwyt(wpis)
     klasa = wpis["klasa"] if wpis["klasa"] in ("mag", "zwiadowca") else "wojownik"
     rodz = wpis.get("rodzaj") if wpis.get("rodzaj") not in (None, "tarcza") else {"wojownik": "miecz", "zwiadowca": "luk", "mag": "kostur"}[klasa]
     nazwy = BZ.klipy_walki(klasa, rodz)
@@ -1165,17 +1175,22 @@ KADRY = {"przod": (0.0, 0.06, 1.0), "bok": (1.0, 0.06, 0.0), "tyl": (0.0, 0.10, 
 PRZYMIARKA = (("las_zwiad4", ("34", "tyl34")), ("legenda_pancernik", ("34", "tyl34")), ("las_woj5", ("34", "cios")))
 STARE_W_ZBROI = False                                     # True: także dzisiejszy kot w tych zbrojach (do porównania)
 W_LAPACH = {"las_woj5": ("kot_rycerz_giermek_miecz", "tarcza_giermka")}
+# film z animacjami: (podpis, klip, kierunek kamery, broń w łapach); atak_miecz = klip `atak` Kota-Wojownika
+FILM = (("Stoi", "idle", "34", ()), ("Idzie", "chod", "34", ()), ("Biegnie", "bieg", "34", ()), ("Skacze", "skok", "34", ()),
+        ("Cieszy się", "wiwat", "34", ()), ("Robi unik", "unik", "34", ()),
+        ("Cios mieczem", "atak_miecz", "34p", ("kot_rycerz_giermek_miecz", "tarcza_giermka")),
+        ("Rzuca kulę ognia", "kula_ognia", "34p", ("mag_kostur_ucznia",)))
 
 
-def _lapy(p, zid):
+def _lapy(p, bronie):
     """Broń i tarcza zestawu w chwycie z katalogu gry (ramka jak w kot_w_komplecie.rendery)."""
     from swiat.postacie import bronie_gladkie as BG
     from swiat.postacie.biblioteka.postac import macierz_obrotu, mnoz, razy_wektor
     with open(os.path.join(TU, "bronie_klas_sklep.json"), encoding="utf-8") as f:
         kat = {w["id"]: w for v in json.load(f).values() if isinstance(v, list) for w in v}
     lapy = []
-    for i in W_LAPACH.get(zid, ()):
-        k = kat[i]["kot"]
+    for i in bronie:
+        k = _chwyt(kat[i])
         kosc, R, t = p._ramka_zaczepu(k["zaczep"])
         v = razy_wektor(R, k["pos"])
         lapy.append({"glb": os.path.join(BG.WYNIK, i + ".glb"), "kosc": kosc, "t0": [t[j] + v[j] for j in range(3)],
@@ -1192,9 +1207,9 @@ def _pakiet(rasa, tmp, zbroja=None, nowy=False):
         p.czesci = [dict(next(c for c in p.czesci if c["n"] == "Glowa"), s=(0.2, 0.2, 0.2), f=0.0)]
         p._bryly = p._pkt = None
         from swiat.postacie import bronie_gladkie as BG
-        mam = {k.nazwa for k in p.klipy}
-        p.klipy = list(p.klipy) + [copy.deepcopy(k) for k in BG.aktor("kot_wojownik").klipy if k.nazwa not in mam
-                                   and k.nazwa in ("idle_miecz", "atak_miecz")]
+        woj = {k.nazwa: copy.deepcopy(k) for k in BG.aktor("kot_wojownik").klipy}
+        woj["atak"].nazwa = "atak_miecz"                    # „atak” kota rasy to cios Maga
+        p.klipy = list(p.klipy) + [woj["idle_miecz"], woj["atak"]]
     else:
         wpisy = [{"uszy": q.get("uszy"), "ukrywa": q.get("ukrywa"), "zakrywa": q.get("zakrywa"), "bryly": []}
                  for q in (zbroja["przedmioty"] if zbroja else ())]
@@ -1204,10 +1219,8 @@ def _pakiet(rasa, tmp, zbroja=None, nowy=False):
     return p, plik
 
 
-def rendery(rasa, tylko=(), szybko=False):
-    from swiat.postacie import zbroje_gladkie as Z
-    from swiat.postacie import bronie_gladkie as BG
-    os.makedirs(CACHE, exist_ok=True)
+def _dane_ciala(rasa):
+    """Tekstura i siatki nowego ciała dla Blendera: (katalog roboczy, png, json)."""
     tmp = tempfile.mkdtemp(prefix="kv3_")
     png = os.path.join(CACHE, rasa + "_kolor.png")
     u = tekstura(rasa, png)
@@ -1216,6 +1229,80 @@ def rendery(rasa, tylko=(), szybko=False):
     cialo = os.path.join(tmp, "cialo.json")
     with open(cialo, "w", encoding="utf-8") as f:
         json.dump(dane, f)
+    return tmp, png, cialo
+
+
+def _blender(opis, tmp):
+    from swiat.postacie import bronie_gladkie as BG
+    stary_skrypt, BG.SKRYPT_BLENDERA = BG.SKRYPT_BLENDERA, SKRYPT
+    try:
+        BG.blender(opis, tmp)
+    finally:
+        BG.SKRYPT_BLENDERA = stary_skrypt
+
+
+def _najnizej(rasa, p, klip):
+    """Najniższy punkt ciała w klipie: podłoga filmu (w biegu i skoku kota unosi dopiero gra); skok jest w powietrzu."""
+    S, _p, _b, W0 = stary(rasa)
+    k = next(x for x in p.klipy if x.nazwa == klip)
+    y = 0.0
+    for f in range(0, k.dlugosc + 1):
+        W = S.KM._fk(p, S.KM._poza_klatki(p, k, f))
+        for s in _raz(("siatki", rasa), lambda: siatki(rasa)).values():
+            (R0, t0), (R1, t1) = ((np.array(X[s["kosc"]][0], float), np.array(X[s["kosc"]][1], float)) for X in (W0, W))
+            y = min(y, float(((s["V"] - t0) @ R0 @ R1.T + t1)[:, 1].min()))
+    return y - (0.55 if klip == "skok" else 0.0)
+
+
+def film(rasa, rozmiar=400, sekundy=8, fps=30):
+    """wynik/koty_ras_v3/<rasa>_animacje.mp4: klipy z listy FILM obok siebie, 4 w rzędzie."""
+    import subprocess
+    import shutil
+    from PIL import Image, ImageDraw
+    from swiat.postacie import koty_ras_v3_plansza as PL
+    os.makedirs(CACHE, exist_ok=True)
+    tmp, png, cialo = _dane_ciala(rasa)
+    p, pak = _pakiet(rasa, tmp, nowy=True)
+    dl = {k.nazwa: (k.dlugosc, k.petla) for k in p.klipy}
+    koty = []
+    for i, (_op, klip, kadr, bron) in enumerate(FILM):
+        kat = os.path.join(tmp, "film%d" % i)
+        os.makedirs(kat)
+        koty.append({"nowy": True, "tmp": tmp, "klip": klip, "klatka": 0, "kierunek": KADRY[kadr], "rozmiar": rozmiar,
+                     "wyj": kat, "zbroje": [], "plik_pakietu": pak, "id_modelu": p.id, "przedmioty": _lapy(p, bron),
+                     "probki": 12, "margines": 1.2, "podloga": _najnizej(rasa, p, klip), "klatki": dl[klip][0] + (0 if dl[klip][1] else 1)})
+    _blender({"wyj": CACHE, "tmp": tmp, "cialo": cialo, "tekstura": png, "koty": koty,
+              "glb": os.path.join(CACHE, rasa + ".glb")}, tmp)
+    czc, pas = PL._czc(24, True), 40
+    kaf = []
+    for k, (op, klip, _kd, _b) in zip(koty, FILM):
+        kl = []
+        for j in range(k["klatki"]):
+            im = Image.new("RGB", (rozmiar, rozmiar + pas), PL.TLO)
+            im.paste(Image.open(os.path.join(k["wyj"], "k_%04d.jpg" % j)), (0, 0))
+            ImageDraw.Draw(im).text((10, rozmiar + 3), op, font=czc, fill=PL.TUSZ)
+            kl.append(im)
+        kaf.append(kl if dl[klip][1] else kl + [kl[-1]] * 14)   # klip jednorazowy: chwila przerwy przed powtórką
+    wyj = os.path.join(WYNIK, rasa + "_animacje.mp4")
+    os.makedirs(WYNIK, exist_ok=True)
+    ff = subprocess.Popen([shutil.which("ffmpeg") or "ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
+                           "-s", "%dx%d" % (4 * rozmiar, 2 * (rozmiar + pas)), "-r", str(fps), "-i", "-", "-c:v", "libx264",
+                           "-crf", "19", "-pix_fmt", "yuv420p", "-movflags", "+faststart", wyj], stdin=subprocess.PIPE)
+    for t in range(sekundy * fps):
+        kadr = Image.new("RGB", (4 * rozmiar, 2 * (rozmiar + pas)))
+        for i, kl in enumerate(kaf):
+            kadr.paste(kl[t % len(kl)], (i % 4 * rozmiar, i // 4 * (rozmiar + pas)))
+        ff.stdin.write(kadr.tobytes())
+    ff.stdin.close()
+    if ff.wait():
+        raise SystemExit("ffmpeg: błąd")
+    print(wyj, "| klatki klipów:", [(k["klip"], k["klatki"]) for k in koty])
+
+
+def rendery(rasa, tylko=(), szybko=False):
+    from swiat.postacie import zbroje_gladkie as Z
+    os.makedirs(CACHE, exist_ok=True)
+    tmp, png, cialo = _dane_ciala(rasa)
     pn, pakn = _pakiet(rasa, tmp, nowy=True)
     ps, paks = _pakiet(rasa, tmp)
     koty = []
@@ -1245,21 +1332,17 @@ def rendery(rasa, tylko=(), szybko=False):
     for zid, ujecia in PRZYMIARKA:
         for uj in ujecia:
             bron = zid in W_LAPACH
-            kl = ("atak", 12) if uj == "cios" else ("idle_miecz" if bron else "idle", 0)
+            kl = ("atak_miecz", 11) if uj == "cios" else ("idle_miecz" if bron else "idle", 0)
             if STARE_W_ZBROI:
                 kot("sz_%s_%s" % (zid, uj), False, "34p" if uj == "cios" else uj, zid, *kl)
             kot("zb_%s_%s" % (zid, uj), True, "34p" if uj == "cios" else uj, zid, *kl)
             if koty and bron and koty[-1]["wyj"].endswith("%s_%s.png" % (zid, uj)):
-                koty[-1]["przedmioty"] = _lapy(pn, zid)
+                koty[-1]["przedmioty"] = _lapy(pn, W_LAPACH[zid])
     if szybko:
         for k in koty:
             k["rozmiar"], k["probki"] = 560, 12
-    stary_skrypt, BG.SKRYPT_BLENDERA = BG.SKRYPT_BLENDERA, SKRYPT
-    try:
-        BG.blender({"wyj": CACHE, "tmp": tmp, "cialo": cialo, "tekstura": png, "koty": koty,
-                    "glb": os.path.join(CACHE, rasa + ".glb")}, tmp)
-    finally:
-        BG.SKRYPT_BLENDERA = stary_skrypt
+    _blender({"wyj": CACHE, "tmp": tmp, "cialo": cialo, "tekstura": png, "koty": koty,
+              "glb": os.path.join(CACHE, rasa + ".glb")}, tmp)
     return [k["wyj"] for k in koty]
 
 
@@ -1278,6 +1361,8 @@ def main(argv):
         t = [r.split("=", 1)[1] for r in reszta if r.startswith("--tylko=")]
         for x in rendery(rasa, tuple(t[0].split(",")) if t else (), "--szybko" in reszta):
             print(x)
+    elif kom == "film":
+        film(rasa)
     elif kom == "plansza":
         from swiat.postacie import koty_ras_v3_plansza as PL
         PL.plansza(rasa)

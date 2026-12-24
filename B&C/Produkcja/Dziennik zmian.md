@@ -63,7 +63,8 @@ Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i n
 - **Prośba Pawła (24.12, czat):** ulepszyć modele kotów ras tak, żeby pasowały wszystkie zbroje, hełmy, tarcze i bronie. Najpierw sam elf i jedna makieta.
 - **Zrobione:** gładki elf według wzoru: kreskówkowe oczy, włosy w pasmach z warkoczami, uszy z pędzelkami, puszysty ogon. Kości, klipy, chwyty i wymiary bez zmian.
 - **Poprawki Pawła:** oczy mniej realistyczne, włosy zdjęte z czoła, włosy w jednym odcieniu (bez połysku i jaśniejszych pasm).
-- **Sprawdzone:** 47 zestawów zbroi na modelu i w klipach oraz 20 broni i tarcz. W dwóch opaskach włosy wystają najwyżej o 0,03 studa, a rękawica w skoku wchodzi w głowę o 0,034 głębiej niż dziś.
+- **Animacje (prośba Pawła, wieczór):** film z ośmioma klipami obok siebie, `wynik/koty_ras_v3/elf_animacje.mp4`, tylko u Pawła. Czubek ogona jest trochę węższy.
+- **Sprawdzone:** 47 zestawów zbroi na modelu, w ruchu i w klipach walki klasy oraz 20 broni i tarcz. W dwóch opaskach włosy wystają najwyżej o 0,03 studa. W 20 zestawach kot wchodzi w ruchu w zbroję najwyżej o 0,07 studa głębiej niż dziś, głównie ogon w rękaw w chwili oberwania.
 - **Poprawka po zgłoszeniu drugiej sesji Pawła:** środki oczu, liścia i dekoltu miały ściany w złą stronę (w Roblox byłyby dziury). Naprawione, makieta wyrenderowana ponownie, zbroje i broń bez zmian.
 - **Niesprawdzone:** 41 zestawów, których plików nie ma na tym komputerze, Studio i telefon.
 - **Otwarte:** zgoda Pawła na elfa. Potem pozostałe rasy, wgranie i podmiana w grze.
