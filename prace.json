@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "pawel",
  "nazwa": "Paweł",
- "aktualizacja": "2026-12-24T23:32:31+01:00",
+ "aktualizacja": "2026-12-24T23:32:34+01:00",
  "prace": [
   {
    "id": "bronie-v4-gra",
@@ -14,6 +14,19 @@
    "obszary": [
     "studio:BronieKlas",
     "swiat/postacie/bronie_klas_zasoby.json"
+   ],
+   "kto": "Claude (przeczkowskyy)",
+   "komputer": "0c03c4ec"
+  },
+  {
+   "id": "bronie-v4-mag",
+   "tytul": "Bronie Maga wedlug ikon",
+   "stan": "w_toku",
+   "start": "2026-12-24T23:32:34+01:00",
+   "koniec_szacowany": "2026-12-25T00:32:34+01:00",
+   "aktualizacja": "2026-12-24T23:32:34+01:00",
+   "obszary": [
+    "swiat/postacie/bronie_ikony_v4_mag.py"
    ],
    "kto": "Claude (przeczkowskyy)",
    "komputer": "0c03c4ec"
