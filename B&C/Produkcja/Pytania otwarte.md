@@ -3038,4 +3038,5 @@ Rozstrzyga: D-338
 - Opcja C: zostawić dzisiejsze bronie i dodać tylko te kilka wyraźnie lepszych.
 Szczegóły: plansza `pierwsza_partia_2.jpg`, przy której zapadła D-340, miała błąd pomiaru. Po poprawce część broni trzeba było zmniejszyć, najmocniej Wałek Czarodziejski, bo wchodziły w tułów lub zbroję. Miecze w ataku widać głównie od krawędzi, więc samo pogrubienie mało zmienia. Test obrotu ostrza na pięciu broniach (`proba_chwytu.jpg`): wyraźnie pomaga dwóm (Nóż do Masła, Ostrze Serca Gaju), trochę Mieczowi Giermka, a Wielkiemu mieczowi i Tasakowi nie. Nie ma jednego kąta dla wszystkich. D-340 mówi „chwyt bez zmian”, więc taka zmiana też wymaga decyzji. Agent poleca A. Plansze: `swiat/postacie/wynik/bronie_v3/las_1.jpg`, `las_2.jpg`, `las_3.jpg`.
 Gra: bc
-**Odpowiedź:**
+**Odpowiedź:** Paweł (czat z agentem, 2026-12-24): „A”.
+Rozstrzyga: D-342

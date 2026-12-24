@@ -2427,6 +2427,7 @@ Gra: bc
 ### D-340 Bronie w mocniejszym stylu: grubsze i wyraźniejsze modele zastąpią dzisiejsze
 ✅ zatwierdzona · przedmioty / modele · 2026-12-24 · źródło: Paweł na czacie z agentem 24.12, z otwartą planszą, w odpowiedzi na pytanie, czy styl broni mu pasuje i czy zlecić przebudowę reszty (ok. 94 broni i 30 tarcz) z poprawką trzech sztuk na początek: „tak” · zdecydował: Paweł 2026-12-24
 Gra: bc
+- **Zmiana zakresu:** od 24.12.2026 obowiązuje D-342 (tylko bronie startowe, legendy i Unique).
 - **Co:** wszystkie bronie i tarcze dostają styl z planszy `swiat/postacie/wynik/bronie_v3/pierwsza_partia_2.jpg`: grubsza część robocza, wyraźny kształt i kolory z ikony.
 - **Najpierw poprawki:** Tasak, Miecz ze Sztachety i Różdżka ze Świeczki.
 - **Bez zmian:** statystyki, ceny, animacje i chwyt.
@@ -2441,3 +2442,12 @@ Gra: bc
 - **Potem 25 petów:** Bagno, Dżungla, Pustynia, Góry i Lodowiec.
 - **Bez zmian:** animacje, szkielet, rozmiar, statystyki i szanse.
 - **Bez zgody:** wgranie do Roblox i podmiana w grze (osobne pytanie po obejrzeniu gotowych petów).
+
+### D-342 Od nowa według ikon tylko bronie startowe, legendy i Unique
+✅ zatwierdzona · przedmioty / modele · 2026-12-24 · źródło: Paweł na czacie z agentem 24.12, w odpowiedzi na pytanie „Którą opcję wybierasz dla broni: A, B czy C?”: „A” · zdecydował: Paweł 2026-12-24
+Gra: bc
+- **Co:** od nowa według ikon powstają tylko bronie startowe, legendy i Unique. Zastępuje zakres D-340 (wszystkie bronie i tarcze).
+- **Reszta broni:** zostaje dzisiejsza. Obrót ostrza dostaje tylko broń, której to pomaga.
+- **Lista (24 bronie):** 3 startowe, 15 legend z krain i 6 Unique. Setów premium nie rusza, bo mają nowe modele.
+- **Do potwierdzenia, propozycja agenta:** siedem tarcz (legendy i Unique) dopiero po broniach.
+- **Bez zgody:** wgranie do Roblox i podmiana w grze (osobne pytanie po obejrzeniu gotowych broni).
