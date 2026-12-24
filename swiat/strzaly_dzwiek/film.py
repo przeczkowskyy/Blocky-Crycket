@@ -61,7 +61,7 @@ def main():
     filmy = ZESTAWY[zestaw]
     with ThreadPoolExecutor(4) as pula:
         print(*pula.map(jeden, filmy), sep="\n")
-    lista = TU / "podglad" / "_lista.txt"
+    lista = TU / "podglad" / f"_lista_{zestaw}.txt"
     lista.write_text("".join(f"file _{n}.mp4\n" for n in filmy), encoding="utf-8")
     ff("-f", "concat", "-i", lista, "-c", "copy", "-movflags", "+faststart", TU / "podglad" / f"{zestaw}.mp4")
     for n in filmy:

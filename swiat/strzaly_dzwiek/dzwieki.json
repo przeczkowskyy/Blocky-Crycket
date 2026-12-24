@@ -805,6 +805,126 @@
    "prompt": "English voice acting. A big brave cartoon cat hero with a deep, warm, strong male voice shouts the name of his special move in English, like a hero in an action cartoon. He shouts the same two English words three times, with two seconds of complete silence between them. First, short and explosive: \"LUCKY FORTRESS!\" Second, proud and powerful: \"LUCKY FORTRESS!\" Third, with a clear pause between the two words: \"LUCKY... FORTRESS!\" American English pronunciation, only these English words, no Chinese, very clear, close microphone, dry studio recording, no music, no sound effects, no echo, no background noise.",
    "bez": "",
    "zlecenie_higgsfield": "63fa2499-35c7-484b-b140-8a66b114bc1a"
+  },
+  {
+   "id": "glos_strzelca_jp",
+   "strzal": "wspolny",
+   "opis": "głos strzelca, próba japońskiego akcentu; nieudana, akcentu nie słychać",
+   "model": "seed_audio",
+   "dlugosc_zamowiona_s": null,
+   "prompt": "Anime voice acting in English by a native Japanese voice actor, with a light, natural Japanese accent. The character is a small heroic cat, a football striker: young, bright and bold voice with a light rasp, full of energy, calling out special moves like the hero of a sports anime. He shouts four English move names, with two seconds of complete silence between them. First, explosive and proud: \"SONIC FRACTURE!\" Second, fierce and fiery: \"NINE LIVES!\" Third, dramatic and powerful: \"INKBORN DRAGON!\" Fourth, cool, low and dangerous: \"ZERO HOUR!\" Only these English words, no Japanese words, clearly understandable, close microphone, dry studio recording, no music, no sound effects, no echo, no background noise.",
+   "bez": "",
+   "zlecenie_higgsfield": "d00d6bd1-db19-4ca9-8028-f409076d7116"
+  },
+  {
+   "id": "glos_bramkarza_jp",
+   "strzal": "bramkarz",
+   "opis": "głos bramkarza, próba japońskiego akcentu; nieudana, akcentu nie słychać",
+   "model": "seed_audio",
+   "dlugosc_zamowiona_s": null,
+   "prompt": "Anime voice acting in English by a native Japanese voice actor, with a light, natural Japanese accent. The character is a big brave cat, a football goalkeeper: deep, warm, strong male voice, calling out his special move like a guardian hero in a sports anime. He shouts the same two English words three times, with two seconds of complete silence between them. First, short and explosive: \"LUCKY FORTRESS!\" Second, proud and powerful: \"LUCKY FORTRESS!\" Third, with a clear pause between the two words: \"LUCKY... FORTRESS!\" Only these English words, no Japanese or Chinese words, clearly understandable, close microphone, dry studio recording, no music, no sound effects, no echo, no background noise.",
+   "bez": "",
+   "zlecenie_higgsfield": "5f5c1706-39e1-4038-b6ba-c5a32fcdf02d"
+  },
+  {
+   "id": "glos_strzelca_jp2",
+   "strzal": "wspolny",
+   "opis": "głos strzelca, prompt po japońsku, nazwy po angielsku",
+   "model": "seed_audio",
+   "dlugosc_zamowiona_s": null,
+   "prompt": "日本人の若い声優。少年のような明るく元気な声で、スポーツアニメの主人公が必殺技の名前を叫ぶ。技の名前は英語だが、日本人らしい軽い訛りのある英語で発音する。間に二秒の完全な静寂を入れて、次の四つだけを叫ぶ。「Sonic Fracture!」「Nine Lives!」「Inkborn Dragon!」「Zero Hour!」ほかの言葉は言わない。はっきりした発音、近いマイク、スタジオ録音、音楽なし、効果音なし、残響なし、雑音なし。",
+   "bez": "",
+   "zlecenie_higgsfield": "17fada9a-1d7e-4adc-bb53-369b68ef37de"
+  },
+  {
+   "id": "glos_strzelca_jp3",
+   "strzal": "wspolny",
+   "opis": "głos strzelca, prompt po japońsku, nazwy zapisane katakaną",
+   "model": "seed_audio",
+   "dlugosc_zamowiona_s": null,
+   "prompt": "日本人の若い声優。少年のような明るく元気な声で、スポーツアニメの主人公が必殺技の名前を叫ぶ。間に二秒の完全な静寂を入れて、次の四つだけを叫ぶ。「ソニック・フラクチャー!」「ナイン・ライブズ!」「インクボーン・ドラゴン!」「ゼロ・アワー!」ほかの言葉は言わない。はっきりした発音、近いマイク、スタジオ録音、音楽なし、効果音なし、残響なし、雑音なし。",
+   "bez": "",
+   "zlecenie_higgsfield": "d0ea906d-edd7-4731-afa3-761bd3aa0de4"
+  },
+  {
+   "id": "glos_bramkarza_jp2",
+   "strzal": "bramkarz",
+   "opis": "głos bramkarza, prompt po japońsku, nazwa po angielsku",
+   "model": "seed_audio",
+   "dlugosc_zamowiona_s": null,
+   "prompt": "日本人の男性声優。低くて温かく力強い声で、スポーツアニメのゴールキーパーが必殺技の名前を叫ぶ。技の名前は英語だが、日本人らしい軽い訛りのある英語で発音する。間に二秒の完全な静寂を入れて、同じ名前を三回だけ叫ぶ。「Lucky Fortress!」「Lucky Fortress!」「Lucky... Fortress!」ほかの言葉は言わない。はっきりした発音、近いマイク、スタジオ録音、音楽なし、効果音なし、残響なし、雑音なし。",
+   "bez": "",
+   "zlecenie_higgsfield": "b1472951-0dc0-4f11-b2f2-82e29adfb8c5"
+  },
+  {
+   "id": "glos_bramkarza_jp3",
+   "strzal": "bramkarz",
+   "opis": "głos bramkarza, prompt po japońsku, nazwa zapisana katakaną",
+   "model": "seed_audio",
+   "dlugosc_zamowiona_s": null,
+   "prompt": "日本人の男性声優。低くて温かく力強い声で、スポーツアニメのゴールキーパーが必殺技の名前を叫ぶ。間に二秒の完全な静寂を入れて、同じ名前を三回だけ叫ぶ。「ラッキー・フォートレス!」「ラッキー・フォートレス!」「ラッキー……フォートレス!」ほかの言葉は言わない。はっきりした発音、近いマイク、スタジオ録音、音楽なし、効果音なし、残響なし、雑音なし。",
+   "bez": "",
+   "zlecenie_higgsfield": "74052a3a-35ea-4575-b0c3-49d71c0d985a"
+  },
+  {
+   "id": "glos_strzelca_jp4",
+   "strzal": "wspolny",
+   "opis": "głos strzelca, angielskie nazwy z dodanymi japońskimi końcówkami",
+   "model": "seed_audio",
+   "dlugosc_zamowiona_s": null,
+   "prompt": "日本人の若い声優。少年のような明るく元気な声で、スポーツアニメの主人公が必殺技の名前を叫ぶ。英語の名前を、日本語訛りの英語で、短く勢いよく叫ぶ。間に二秒の完全な静寂を入れて、次の四つだけを叫ぶ。「Sonikku Frakchaa!」「Nain Laivzu!」「Inku-born Doragon!」「Zero Awaa!」ほかの言葉は言わない。はっきりした発音、近いマイク、スタジオ録音、音楽なし、効果音なし、残響なし、雑音なし。",
+   "bez": "",
+   "zlecenie_higgsfield": "98e72c7e-32fb-4467-a6e5-d977732bbcd6"
+  },
+  {
+   "id": "glos_bramkarza_jp4",
+   "strzal": "bramkarz",
+   "opis": "głos bramkarza, angielska nazwa z dodanymi japońskimi końcówkami",
+   "model": "seed_audio",
+   "dlugosc_zamowiona_s": null,
+   "prompt": "日本人の男性声優。低くて温かく力強い声で、スポーツアニメのゴールキーパーが必殺技の名前を叫ぶ。英語の名前を、日本語訛りの英語で、短く勢いよく叫ぶ。間に二秒の完全な静寂を入れて、同じ名前を三回だけ叫ぶ。「Lakkii Fortoresu!」「Lakkii Fortoresu!」「Lakkii... Fortoresu!」ほかの言葉は言わない。はっきりした発音、近いマイク、スタジオ録音、音楽なし、効果音なし、残響なし、雑音なし。",
+   "bez": "",
+   "zlecenie_higgsfield": "fa24173d-fc3d-4e17-aa1e-a588fe577d3f"
+  },
+  {
+   "id": "glos_strzelca_jp5",
+   "strzal": "wspolny",
+   "opis": "głos strzelca, angielskie nazwy z jedną zmienioną sylabą",
+   "model": "seed_audio",
+   "dlugosc_zamowiona_s": null,
+   "prompt": "英語が得意な日本人の若い声優。少年のような明るく元気な声で、スポーツアニメの主人公が必殺技の名前を叫ぶ。英語の名前を、ほんの少しだけ日本語訛りの英語で、短く勢いよく叫ぶ。間に二秒の完全な静寂を入れて、次の四つだけを叫ぶ。「Sonic Furacture!」「Nine Livezu!」「Inkborn Doragon!」「Zero Hourr!」最後に二秒の静寂。ほかの言葉は言わない。はっきりした発音、近いマイク、スタジオ録音、音楽なし、効果音なし、残響なし、雑音なし。",
+   "bez": "",
+   "zlecenie_higgsfield": "610a7433-9af1-405d-8022-7b77346660d2"
+  },
+  {
+   "id": "glos_bramkarza_jp5",
+   "strzal": "bramkarz",
+   "opis": "głos bramkarza, angielska nazwa z jedną zmienioną sylabą",
+   "model": "seed_audio",
+   "dlugosc_zamowiona_s": null,
+   "prompt": "英語が得意な日本人の男性声優。低くて温かく力強い声で、スポーツアニメのゴールキーパーが必殺技の名前を叫ぶ。英語の名前を、ほんの少しだけ日本語訛りの英語で、短く勢いよく叫ぶ。間に二秒の完全な静寂を入れて、同じ名前を三回だけ叫ぶ。「Lucky Fortoress!」「Lucky Fortoress!」「Lucky... Fortoress!」最後に二秒の静寂。ほかの言葉は言わない。はっきりした発音、近いマイク、スタジオ録音、音楽なし、効果音なし、残響なし、雑音なし。",
+   "bez": "",
+   "zlecenie_higgsfield": "6fd9c261-4b64-42a2-8d31-7475b62f3074"
+  },
+  {
+   "id": "glos_strzelca_jp6",
+   "strzal": "wspolny",
+   "opis": "głos strzelca, w każdej nazwie jedno słowo po japońsku",
+   "model": "seed_audio",
+   "dlugosc_zamowiona_s": null,
+   "prompt": "英語が得意な日本人の若い声優。少年のような明るく元気な声で、スポーツアニメの主人公が必殺技の名前を叫ぶ。英語の名前を、少し日本語訛りの英語で、短く勢いよく叫ぶ。間に二秒の完全な静寂を入れて、次の四つだけを叫ぶ。「Sonikku Fracture!」「Nain Lives!」「Inkborn Doragon!」「Zero Awaa!」最後に二秒の静寂。ほかの言葉は言わない。はっきりした発音、近いマイク、スタジオ録音、音楽なし、効果音なし、残響なし、雑音なし。",
+   "bez": "",
+   "zlecenie_higgsfield": "18c0f0a7-c628-41d9-a4e0-2cb47bf47b34"
+  },
+  {
+   "id": "glos_bramkarza_jp6",
+   "strzal": "bramkarz",
+   "opis": "głos bramkarza, w nazwie jedno słowo po japońsku",
+   "model": "seed_audio",
+   "dlugosc_zamowiona_s": null,
+   "prompt": "英語が得意な日本人の男性声優。低くて温かく力強い声で、スポーツアニメのゴールキーパーが必殺技の名前を叫ぶ。英語の名前を、少し日本語訛りの英語で、短く勢いよく叫ぶ。間に二秒の完全な静寂を入れて、同じ名前を三回だけ叫ぶ。「Lucky Fortoresu!」「Lucky Fortoresu!」「Lucky... Fortoresu!」最後に二秒の静寂。ほかの言葉は言わない。はっきりした発音、近いマイク、スタジオ録音、音楽なし、効果音なし、残響なし、雑音なし。",
+   "bez": "",
+   "zlecenie_higgsfield": "7ec8aad0-1318-4c05-a537-f65ab35dede3"
   }
  ]
 }

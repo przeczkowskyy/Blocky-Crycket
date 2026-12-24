@@ -39,15 +39,15 @@ def pojedynek(gol):
         # strzelec odpala umiejętność
         w(Z["kropla"], "tusz_kropla", -4, wyjscie=0.3, pan=-0.2),
         w(Z["nazwa_strzelca_start"] - 0.22, "wstawka_wjazd", -11, cieplo=0.5, gora=0.6, pan=L),
-        nazwa(Z["nazwa_strzelca_start"] - 0.21, 5.22, 7.58, zwarcie=1.32, wytnij=(5.60, 5.80), pan=-0.22, bez_ciszy=True),
+        nazwa(Z["nazwa_strzelca_start"] - 0.18, 5.27, 6.66, pan=-0.22, bez_ciszy=True),
         w(Z["papier"] + 0.02, "tusz_papier", -14, dol=250, wejscie=0.3, wyjscie=0.5),
         w(U1 - 1.35, "tusz_wstegi", -8, od=0.35, cieplo=0.3, wejscie=0.2, wyjscie=0.3, pan=-0.2),
         # chwilę później bramkarz odpala swoją
         w(Z["klasniecie"], "br_klasniecie", 0, cieplo=1.0, gora=1.6, pan=P, nad=True),
         w(Z["klasniecie"] + 0.02, "wstawka_wjazd", -12, tempo=0.92, cieplo=0.5, gora=0.6, pan=P),
         # LUCKY tuż przed kopnięciem, FORTRESS tuż po nim: kopnięcie wpada w przerwę i nie zagłusza słów
-        nazwa(U1 - 0.57, 5.82, 6.60, zwarcie=1.4, db=4, plik="glos_bramkarza_b", pan=0.22, bez_ciszy=True),
-        nazwa(U1 + 0.17, 7.00, 7.95, zwarcie=1.1, db=4, plik="glos_bramkarza_b", pan=0.22, bez_ciszy=True),
+        nazwa(U1 - 0.58, 6.18, 6.92, zwarcie=1.28, db=4, plik="glos_bramkarza_jp6", pan=0.22, bez_ciszy=True),
+        nazwa(U1 + 0.17, 7.53, 8.42, db=4, plik="glos_bramkarza_jp6", pan=0.22, bez_ciszy=True),
         w(Z["monety_kraza"] + 0.05, "br_monety", -19, od=0.5, wejscie=0.1, wyjscie=0.5, pan=P, bez_ciszy=True),
         w(Z["posag"], "br_posag", -10, cieplo=1.0, gora=1.0, wejscie=0.05, wyjscie=0.4, pan=0.3, bez_ciszy=True),
         # strzał, smok, łapa

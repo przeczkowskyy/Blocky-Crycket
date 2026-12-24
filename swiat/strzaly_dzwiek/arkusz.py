@@ -1,8 +1,9 @@
 # -*- coding: utf-8 -*-
 """Jeden plik do Roblox z kilkoma ścieżkami (jedno wgranie z miesięcznego limitu zamiast kilku).
 
-    python swiat/strzaly_dzwiek/arkusz.py strzaly_kotka_glos    # cztery strzały
-    python swiat/strzaly_dzwiek/arkusz.py pojedynek             # oba zakończenia pojedynku
+    python swiat/strzaly_dzwiek/arkusz.py kotki_komplet         # wszystko w jednym pliku (tak wgrywać kolejne wersje)
+    python swiat/strzaly_dzwiek/arkusz.py strzaly_kotka_glos    # cztery strzały (pierwsze wgranie z głosem)
+    python swiat/strzaly_dzwiek/arkusz.py pojedynek             # oba zakończenia pojedynku (pierwsze wgranie)
 
 Wynik: assets/audio/arkusz/<nazwa>.ogg i wpis w `arkusz.json` (gdzie w pliku zaczyna się która ścieżka).
 Zmieniony plik wymaga nowej zgody i nowego wgrania, dlatego nazwę podaję zawsze wprost.
@@ -20,7 +21,8 @@ from miks import STRZALY
 
 TU = pathlib.Path(__file__).resolve().parent
 SR, ZAPAS, PRZERWA = 48000, 0.5, 0.5
-ARKUSZE = {"strzaly_kotka_glos": ("sonic", "nine", "tusz", "czas"), "pojedynek": ("obrona", "gol")}
+ARKUSZE = {"strzaly_kotka_glos": ("sonic", "nine", "tusz", "czas"), "pojedynek": ("obrona", "gol"),
+           "kotki_komplet": ("sonic", "nine", "tusz", "czas", "obrona", "gol")}
 
 
 def main():

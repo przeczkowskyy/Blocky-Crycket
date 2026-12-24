@@ -6,6 +6,15 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-24 19:32 · Claude Code u Pawła (strzały z kotkiem: okrzyki z lekkim japońskim akcentem — szkic, niewgrane)
+- **Prośba Pawła (24.12, czat):** okrzyki dalej po angielsku, ale z lekkim japońskim akcentem.
+- **Zrobione:** nowe głosy strzelca i bramkarza we wszystkich sześciu ścieżkach. W każdej nazwie jedno słowo brzmi po japońsku, np. „Inkborn Doragon”, „Lucky Fortoresu”.
+- **Sprawdzone:** odsłuch analizą dźwięku w Higgsfield. Akcent 4/10 w Sonic Fracture i Nine Lives, 6/10 w Zero Hour, 7/10 w Inkborn Dragon i Lucky Fortress; zrozumiałość 8–9/10, żadne słowo nie jest ucięte ani zagłuszone.
+- **Niesprawdzone:** ucho człowieka i telefon.
+- **Wcześniej tego dnia:** Paweł zgodził się na wgranie dźwięków pojedynku („tak wgraj”): zasób 78606464129902, piąte wgranie w grudniu z 10, moderacja w toku. Pojedynek w szkicu w Studio już gra, ale jeszcze ze starymi głosami.
+- **Otwarte:** zgoda Pawła na wgranie `assets/audio/arkusz/kotki_komplet.ogg` (wszystkie sześć ścieżek w jednym pliku).
+- **Pliki:** `swiat/strzaly_dzwiek/`, `swiat/atak_cukierkowy/zrodla/Pokaz.client.luau`, `assets/audio/`, [[Pipeline assetów]]. Filmy tylko lokalnie. Status: `propozycja`.
+
 ## 2026-12-24 19:13 · Claude Code u Pawła (dźwięki pojedynku strzelca z bramkarzem — szkic, niewgrane)
 - **Prośba Pawła (24.12, czat):** dalszy ciąg dźwięków do strzałów z kotkiem, teraz do pojedynku Inkborn Dragon kontra Lucky Fortress.
 - **Zrobione:** 18 nowych efektów i głos bramkarza z Higgsfield, dwie ścieżki po 16 s (obrona i gol). Każdy kotek krzyczy nazwę swojej umiejętności razem ze swoim napisem.

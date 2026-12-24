@@ -91,6 +91,13 @@
       "kto": "Paweł",
       "kiedy": "2026-12-24 18:47",
       "dlugosc_s": 43.6
+    },
+    {
+      "plik": "assets/audio/arkusz/pojedynek.ogg",
+      "sha256": "77ac3d36e5db736cc74c45d090b8e0050b301f3137c2865954fe7d7e8f600f12",
+      "kto": "Paweł",
+      "kiedy": "2026-12-24 19:14",
+      "dlugosc_s": 34.0
     }
   ]
 }

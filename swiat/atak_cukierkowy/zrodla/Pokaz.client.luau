@@ -70,7 +70,7 @@ ekran.Parent = Players.LocalPlayer:WaitForChild("PlayerGui")
 -- Ścieżki leżą w dwóch nagraniach (swiat/strzaly_dzwiek/arkusz.py, arkusz.json): tu numer nagrania i sekunda, w której zaczyna się ścieżka.
 local NAGRANIA = {
 	SciezkiStrzalow = "rbxassetid://136223659477602",
-	SciezkiPojedynku = "", -- puste = nagranie jeszcze niewgrane, pojedynek jest wtedy niemy
+	SciezkiPojedynku = "rbxassetid://78606464129902",
 }
 local SCIEZKI = {
 	SonicFracture = { "SciezkiStrzalow", 0 }, NineLives = { "SciezkiStrzalow", 9.4 },
