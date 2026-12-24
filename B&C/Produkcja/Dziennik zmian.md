@@ -6,6 +6,17 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-24 19:01 · Claude Code u Pawła (szkic: pojedynek strzelca z bramkarzem — nic w grze)
+- **Prośba Pawła (24.12, czat):** kotek bramkarz z własną umiejętnością przeciw Inkborn Dragon; ekrany z siłą ataku i obrony przepychają się, a ten z zerem pęka. Potem dołożona prośba: napis także przy odpaleniu animacji bramkarza.
+- **Efekt (16 s, pętla):** strzelec wypuszcza smoka z tuszu, bramkarz odpowiada umiejętnością LUCKY FORTRESS (posąg kota szczęścia i złota łapa-ściana). Dwie skośne plansze ścierają się, 98.4K ataku i 96.1K obrony maleje do zera.
+- **Dwa zakończenia, dwa przyciski:** „Pojedynek: OBRONA” (parada, SAVED!) i „Pojedynek: GOL” (łapa pęka, GOAL!). Do ostatniego zrywu nie widać, kto wygra.
+- **Napisy na starcie:** INKBORN DRAGON u góry od 1,05 s, LUCKY FORTRESS na dole od 2,45 s, razem z klaśnięciem bramkarza. Napis strzelca to interpretacja agentów, Paweł prosił o napis bramkarza.
+- **Gdzie:** ten sam plik szkiców co zawsze (`EpickiAtak_szkic.rbxl`).
+- **Sprawdzone:** filmy i klatki obu zakończeń z Play, układ w 16:9 i 2,16:1, szew pętli, przełączanie między efektami bez błędów. Klatka w Play na komputerze Pawła: mediana ok. 17 ms, tyle samo co sam Inkborn Dragon.
+- **Niesprawdzone:** telefon. Napisy japońskie (招福鉄壁, 墨龍一閃 i czytania nazw) wymyślił agent: przed publikacją musi je sprawdzić osoba znająca japoński. Pojedynek nie ma jeszcze dźwięku.
+- **💡 Pomysł (propozycja, nie decyzja):** starcie plansz z liczbami jako główna chwila meczu w nowej grze: siła strzału przeciw sile obrony.
+- **Pliki:** `swiat/pojedynek_bramkarz/`, `swiat/atak_cukierkowy/default.project.json`, `tools/szkic_vfx.py` (film także przy nieparzystej szerokości okna), skill `animacje-i-efekty` (sekcja o pojedynku).
+
 ## 2026-12-24 18:50 · Claude Code u Pawła (strzały z kotkiem: wersja z głosem wgrana do Roblox — tylko szkic)
 - **Zgoda Pawła (24.12):** zatwierdził wgranie pliku z głosem, gdy Claude Code o nie zapytał.
 - **Zrobione:** zasób 136223659477602 (moderacja w toku), czwarte wgranie dźwięku w grudniu z 10. Szkic w Studio używa już tego nagrania; wczytuje się w całości (43,6 s).

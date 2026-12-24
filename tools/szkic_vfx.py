@@ -99,6 +99,9 @@ def play(o, efekt, out, czasy):
         o.zrzut(os.path.join(out, "k%03d.jpg" % round(t * 100)), "Client")
 
 
+PARZYSTE = "crop=trunc(iw/2)*2:trunc(ih/2)*2,"  # okno Studio miewa nieparzystą szerokość, a x264 jej nie przyjmuje
+
+
 def film(o, efekt, out):
     wybierz(o, efekt)
     dl = float(o.luau("return require(game.ReplicatedStorage.Efekty.%s).DLUGOSC" % efekt, "Client"))
@@ -123,8 +126,8 @@ def film(o, efekt, out):
                               capture_output=True, text=True, check=True).stdout)
     if ma < 1.2 + dl / tempo:
         sys.exit("Nagranie urwane: %.1f s zamiast %.1f s" % (ma, 1.2 + dl / tempo))
-    pp = [subprocess.Popen(ff + we + ["-vf", "setpts=PTS*%f,fps=300,tmix=frames=3,fps=60" % tempo] + ko + [n]),
-          subprocess.Popen(ff + we + ["-vf", "setpts=PTS*%f,fps=60" % (tempo * 4)] + ko + [w])]
+    pp = [subprocess.Popen(ff + we + ["-vf", PARZYSTE + "setpts=PTS*%f,fps=300,tmix=frames=3,fps=60" % tempo] + ko + [n]),
+          subprocess.Popen(ff + we + ["-vf", PARZYSTE + "setpts=PTS*%f,fps=60" % (tempo * 4)] + ko + [w])]
     if any(p.wait() for p in pp):
         sys.exit("ffmpeg nie złożył filmu")
     lista = os.path.join(out, "lista.txt")

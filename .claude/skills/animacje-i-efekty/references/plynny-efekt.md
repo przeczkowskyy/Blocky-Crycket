@@ -171,6 +171,19 @@ python -B tools/szkic_vfx.py film <Efekt> <folder poza repo>            # dział
 - **Żywą siatkę dziel według czasu ruchu.** Zmiana jednego wierzchołka wysyła do karty graficznej całą siatkę. Łańcuszek zegarka, który rusza się zawsze, w jednej siatce ze wszystkimi smugami dawał ok. 40 ms na klatkę w szczycie, a po podziale na pięć siatek ok. 23 ms.
 - **Lampa z dużym zasięgiem** odbija się na płaskich ścianach postaci: czarne oczy szarzeją. Skróć `Range`, żeby nie sięgała kotka.
 
+## Pojedynek dwóch umiejętności (kotek bramkarz, `swiat/pojedynek_bramkarz`)
+- **Jeden moduł, dwa zakończenia:** o wyniku decyduje nazwa modułu (`PojedynekObrona`, `PojedynekGol`), a oba przyciski w pokazie wskazują ten sam folder. Do chwili pęknięcia plansz wszystko liczy się tak samo, więc widz nie zna wyniku.
+- **Jedna krzywa sił rządzi wszystkim:** z tabeli `SILA` biorą się cyfry, położenie krawędzi, drżenie i głowa smoka. Cyfry i plansze nie mogą się wtedy rozjechać.
+- **Przepychanie nie może iść w jedną stronę.** Najpierw przeważa ten, kto na końcu przegra, potem jest remis i dopiero wtedy szybkie zepchnięcie. Krawędź rusza się zrywami, a między nimi stoi i drży.
+- **Przegrywająca plansza wyjeżdża razem z napisami,** a zostaje na niej sama liczba. Zero trzymaj na ekranie co najmniej 0,3 s, zanim plansza pęknie.
+- **Liczby:** zawsze jedna cyfra po przecinku i litera (`98.4K`), odświeżane 24 razy na sekundę. Przy szybszej zmianie zlewają się na telefonie.
+- **Jeden znak, jedna siatka:** trzy warstwy litery (cień, obrys, wnętrze) sklejone w siatkę potrzebują prawdziwego odstępu w głąb, około 0,006 studa. Inaczej migoczą.
+- **Gdy plansze zasłaniają cały kadr, scena pod nimi nie jest liczona** (`Starcie.zakryte`). To oszczędza najwięcej czasu, a skok smoka i łapy na nowe miejsca wypada wtedy, gdy ich nie widać.
+- **Dwa kontrasty naraz:** tusz jest czarny, matowy i postrzępiony, a obrona złota, gładka i okrągła. Po samym kształcie widać, czyja to część ekranu.
+- **Nazwa pada od razu przy starcie umiejętności** (prośba Pawła z 24.12.2026), na wąskim skośnym pasie z kopii tych samych siatek co w starciu (`Starcie:_zapowiedz`). Pas ląduje tam, gdzie nic się nie dzieje: strzelec u góry z lewej, bramkarz na dole z prawej. Czytelny co najmniej 1,4 s.
+- **Szew sprawdzaj liczbowo:** porównaj położenia części w 15,98 i 0,01 s z różnicą sąsiednich klatek. Ogon i uszy kotka mają własny okres (9,4 s) i w innej długości pętli skaczą, dopóki nie przeskalujesz im czasu.
+- **Obrona potrzebuje zbliżenia.** Bramkarz jest mały, więc kamera dojeżdża do niego na czas chwytu, a piłka zostaje przed rękawicami, nie za głową.
+
 ## Zanim efekt trafi do gry
 - Szkic ma w szczycie ok. 170 włączonych `Beam`. To za dużo na telefon: zetnij do budżetu ze `SKILL.md`, zaczynając od iskier i podwójnych warstw.
 - Sprawdź kolory na jasnej krainie. Ciemne tło szkicu schlebia każdemu efektowi.

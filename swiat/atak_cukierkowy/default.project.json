@@ -60,6 +60,12 @@
         },
         "ZeroHour": {
           "$path": "../atak_czasu/zrodla/Atak"
+        },
+        "PojedynekObrona": {
+          "$path": "../pojedynek_bramkarz/zrodla/Atak"
+        },
+        "PojedynekGol": {
+          "$path": "../pojedynek_bramkarz/zrodla/Atak"
         }
       }
     },
