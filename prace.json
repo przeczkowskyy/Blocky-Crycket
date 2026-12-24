@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "pawel",
  "nazwa": "Paweł",
- "aktualizacja": "2026-12-24T19:19:59+01:00",
+ "aktualizacja": "2026-12-24T19:21:43+01:00",
  "prace": [
   {
    "id": "bronie-v3",
@@ -58,6 +58,20 @@
    "obszary": [
     "swiat/postacie/przymiarka_v3*.py",
     "swiat/postacie/zbroje_gladkie_dzungla.py"
+   ],
+   "kto": "Claude (przeczkowskyy)",
+   "komputer": "0c03c4ec"
+  },
+  {
+   "id": "set-lionheart-2",
+   "tytul": "Set Lionheart: poprawki modeli",
+   "stan": "w_toku",
+   "start": "2026-12-24T19:21:43+01:00",
+   "koniec_szacowany": "2026-12-24T20:51:43+01:00",
+   "aktualizacja": "2026-12-24T19:21:43+01:00",
+   "obszary": [
+    "model:set_lionheart",
+    "swiat/postacie/set_lionheart*"
    ],
    "kto": "Claude (przeczkowskyy)",
    "komputer": "0c03c4ec"
