@@ -27,6 +27,8 @@ end
 	Przymiarka to TYLKO wygląd: atrybut gracza PrzymiarkaAdmina („id,id,…”), który czyta klient kotów
 	(src/client/KotRasySwiatClient) zamiast ekwipunku. Zapis, ekwipunek, kuźnia i statystyki walki bez zmian; atrybut
 	nie trafia do zapisu (przedrostki zapisu: swiat/stan_gracza, D.zapis.atrybuty_prefiksy).
+		"test_…"          → narzędzia testowe (24.12.2026, Paweł): walki, dane, sceny — Moduly/SerwerTestow, tylko w Studio
+		                    („stan” podaje wtedy testy = true i klient dokłada zakładki testowe)
 	Atrybut kontenera BezPrzeniesienia = true (tylko Studio, próba w Play): po nowej grze gracz zostaje w grze.
 ]]
 
@@ -46,6 +48,19 @@ local MAKS = kontener:GetAttribute("MaksPrzymiarki") or 12
 local SLOWO = kontener:GetAttribute("SlowoPotwierdzenia") or "TAK"
 local P = "[PanelAdmina] "
 local W_STUDIO = RunService:IsStudio()
+
+-- narzędzia testowe: tylko w Studio (w opublikowanej grze akcje „test_…” są odrzucane, a moduł się nie wczytuje)
+local testy: any = nil
+if W_STUDIO then
+	local ok, w = pcall(function()
+		return require(kontener.Moduly:WaitForChild("SerwerTestow", 10))
+	end)
+	if ok and type(w) == "table" and w.obsluz then
+		testy = w
+	else
+		warn(P .. "narzędzia testowe niedostępne: " .. tostring(w))
+	end
+end
 
 local admin: { [Player]: boolean } = {}
 local ostatnie: { [Player]: number } = {}
@@ -236,7 +251,7 @@ local ostatniOdczyt: { [Player]: number } = {}
 local function obsluz(gracz: Player, akcja: string, arg: any)
 	if akcja == "stan" then
 		return { ok = true, admin = true, przymiarka = przymiarka(gracz), aktywna = gracz:GetAttribute(ATR) ~= nil,
-			slowo = SLOWO }
+			slowo = SLOWO, testy = testy ~= nil }
 	elseif akcja == "katalog" then
 		local k = dajKatalog()
 		return { ok = true, przedmioty = k }
@@ -273,11 +288,15 @@ local function obsluz(gracz: Player, akcja: string, arg: any)
 		end
 		return w
 	end
+	if testy and testy.AKCJE[akcja] then
+		return testy.obsluz(gracz, akcja, arg)
+	end
 	return { ok = false, powod = "nieznana_akcja" }
 end
 
 zdalne.OnServerInvoke = function(gracz: Player, akcja: any, arg: any)
-	if typeof(gracz) ~= "Instance" or not gracz:IsA("Player") or type(akcja) ~= "string" or not AKCJE[akcja] then
+	if typeof(gracz) ~= "Instance" or not gracz:IsA("Player") or type(akcja) ~= "string"
+		or not (AKCJE[akcja] or (testy and testy.AKCJE[akcja])) then
 		return { ok = false, powod = "zle_zapytanie" }
 	end
 	local t = os.clock()
@@ -317,6 +336,9 @@ Players.PlayerRemoving:Connect(function(gracz: Player)
 	ostatniZapis[gracz] = nil
 	ostatniOdczyt[gracz] = nil
 	zajety[gracz] = nil
+	if testy then
+		testy.wyszedl(gracz)
+	end
 end)
 
 kontener:SetAttribute("SerwerPaneluGotowy", true)

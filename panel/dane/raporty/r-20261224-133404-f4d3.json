@@ -1,0 +1,25 @@
+{
+ "id": "r-20261224-133404-f4d3",
+ "tytul": "Panel admina: testowanie gry w Studio",
+ "opis_md": "Panel **ADM** ma teraz narzędzia do testowania gry. Działają tylko w Studio, w opublikowanej grze ich nie ma.\n\n**Jak użyć:** Play → wybierz klasę i rasę → **ADM** w prawym górnym rogu.\n\n- **Walka:** każdy z 25 przeciwników, dowolny poziom, twój albo wzorcowy bohater. „Symuluj 200 walk” podaje procent wygranych. Bez łupu i XP.\n- **Animacje:** 28 postaci, wszystkie klipy, zwolnienie i klatka po klatce.\n- **Sceny:** awans, dobicie, wyklucie peta, przelot krainy, teleport.\n- **Okna:** 22 okna gry jednym kliknięciem.\n- **Dane:** poziom, Rybki, Diamenty, klasa, rasa, pokonani Strażnicy, komplet sprzętu.\n\nPrzymierzalnia i Zapis działają jak wcześniej.\n\n**Uwaga:** „Cofnij” w Danych przywraca liczby, klasę i rasę, ale nie zabiera dodanego sprzętu. Na telefonie niesprawdzone.",
+ "kto": "Claude (Paweł)",
+ "czas": "2026-12-24T13:34:04+01:00",
+ "rodzaj": "informacja",
+ "komponenty": [
+  {
+   "typ": "studio",
+   "cel": "Workspace/PanelAdmina",
+   "etykieta": "Panel admina"
+  },
+  {
+   "typ": "plik",
+   "cel": "swiat/panel_admina/README.md",
+   "etykieta": "Instrukcja"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg",
+  "zrzut_2.jpg"
+ ],
+ "gra": "bc"
+}

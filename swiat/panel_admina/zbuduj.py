@@ -14,7 +14,7 @@ Status: propozycja (narzędzie twórców). Opis: swiat/panel_admina/README.md.
     … [--studio <studio_id>]
 
 Co powstaje (tylko w Workspace/PanelAdmina z atrybutem Wygenerowane = true; cudzych instancji budowa NIE zmienia):
-  Moduly/LogikaPanelu (ModuleScript), SerwerPanelu (Script, Server), KlientPanelu (Script, Client),
+  Moduly/LogikaPanelu, LogikaTestow, SerwerTestow, KlientTestow (ModuleScript), SerwerPanelu (Script, Server), KlientPanelu (Script, Client),
   Zdalne/PanelAdmina (RemoteFunction), Sygnaly/SterowanieKlienta (BindableFunction — haczyk testowy, w wydaniu usunięty).
 Atrybuty kontenera: ustawienia.json (LimitZapytanS, LimitZapisuS, MaksPrzymiarki, SlowoPotwierdzenia, …) oraz Admini —
 UserId adminów: lista z ustawienia.json + konto zalogowane w Studio, które buduje pakiet + to, co już było w miejscu
@@ -74,9 +74,14 @@ ADMINI = [int(x) for x in U["admini"]]
 # (plik, klasa, ścieżka w kontenerze, RunContext)
 ZRODLA_PAKIETU = [
     ("LogikaPanelu.luau", "ModuleScript", "Moduly/LogikaPanelu", None),
+    # narzędzia testowe (24.12.2026): strażnik Studio w środku, w opublikowanej grze nikt ich nie wczytuje
+    ("LogikaTestow.luau", "ModuleScript", "Moduly/LogikaTestow", None),
+    ("SerwerTestow.luau", "ModuleScript", "Moduly/SerwerTestow", None),
+    ("KlientTestow.luau", "ModuleScript", "Moduly/KlientTestow", None),
     ("SerwerPanelu.server.luau", "Script", "SerwerPanelu", "Server"),
     ("KlientPanelu.client.luau", "Script", "KlientPanelu", "Client"),
 ]
+CZYSTE = ("LogikaPanelu.luau", "LogikaTestow.luau")  # moduły bez game, workspace i czasu (sprawdza je test bez Studio)
 FOLDERY = ["Moduly", "Zdalne", "Sygnaly"]
 INNE = [("RemoteFunction", "Zdalne/PanelAdmina"), ("BindableFunction", "Sygnaly/SterowanieKlienta")]
 
@@ -274,7 +279,7 @@ def sprawdz_offline(zrodla, wypisz=True):
     lm = _parser()
     bledy = []
     for sciezka, klasa, kontekst, tekst, plik in zrodla:
-        bledy += sprawdz_luau(tekst, "zrodla/" + plik, lm, czysta=(klasa == "ModuleScript"))
+        bledy += sprawdz_luau(tekst, "zrodla/" + plik, lm, czysta=(plik in CZYSTE))
         if len(tekst) > LIMIT_ZRODLA:
             bledy.append("%s ma %d znaków (limit Source 200 000)" % (plik, len(tekst)))
         # wydanie: po zdjęciu strażnika nic nie może wyłączać panelu poza Studio

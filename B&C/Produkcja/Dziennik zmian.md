@@ -6,6 +6,15 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-24 13:35 · Claude Code u Pawła (panel admina: testowanie gry — w Studio, tylko w Studio)
+- **Prośba Pawła (24.12, czat):** „admin panel służący do testowania gry, pozwalający na odpalanie z silnika poszczególnych rzeczy, jak np. walki z przeciwnikami, animacje, dane, podgląd okien”.
+- **Jest:** pięć nowych zakładek w panelu ADM Karola: Walka (25 przeciwników, symulacja 200 walk), Animacje (28 postaci, klatka po klatce), Sceny, Okna (22) i Dane.
+- **Bezpieczne dla gry:** walki testowe nie dają łupu ani XP. W opublikowanej grze nowych zakładek nie ma, a serwer odrzuca ich akcje.
+- **Bez zmian:** Przymierzalnia i Zapis, próba 13/13.
+- **Sprawdzone w Play na zapisie próby:** walka ze Strażnikiem każdej krainy, wszystkie postacie, wszystkie okna, teleport, wyklucie, przelot, zmiana i cofnięcie danych; testy 17/17.
+- **Niesprawdzone:** telefon. „Cofnij” w Danych nie zabiera dodanego sprzętu.
+- **Pliki:** `swiat/panel_admina/` (`zrodla/LogikaTestow.luau`, `SerwerTestow.luau`, `KlientTestow.luau`, `testy/proba_testow.py`, `README.md`), `DOKUMENTACJA.md`.
+
 ## 2026-12-24 13:29 · Claude Code u Pawła (szkic „Gniew Boga Gromu” i jeden plik na szkice efektów — nic w grze)
 - **Prośba Pawła (24.12, czat):** drugi atak według arkusza sześciu kadrów; wszystkie szkice w jednym oknie Studio, bez otwierania nowych, z przyciskami wyboru efektu.
 - **Szkic:** burza się zbiera, z wiru wysuwa się włócznia, spada, wybuch z piorunami, kręgi błyskawic, dogasanie; pętla 3,8 s.

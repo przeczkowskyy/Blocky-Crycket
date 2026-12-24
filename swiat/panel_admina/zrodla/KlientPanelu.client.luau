@@ -4,7 +4,8 @@ end
 --[[
 	KlientPanelu — okno panelu admina (Script, RunContext = Client, Workspace/PanelAdmina; pakiet swiat/panel_admina,
 	Karol 5.12.2026). Klient niczego nie decyduje: pyta serwer o „stan” i tylko u admina (odpowiedź ok) rysuje mały
-	przycisk „ADM” w prawym górnym rogu. Jedno okno, dwie zakładki, bez animacji, działa na telefonie:
+	przycisk „ADM” w prawym górnym rogu. Jedno okno, bez animacji, działa na telefonie. W Studio przed nimi stoją zakładki
+	testowe (Walka, Animacje, Sceny, Okna, Dane — Moduly/KlientTestow, Paweł 24.12.2026); zawsze są dwie:
 	  Przymierzalnia — wszystkie bronie, tarcze i części zbroi z ikonami (filtry: klasa, kraina, slot, rzadkość);
 	                   dotknięcie = przedmiot na kocie (jeden na slot, drugie dotknięcie zdejmuje), „Zdejmij wszystko”,
 	                   „Wróć do ekwipunku”. Tylko wygląd — zapis i ekwipunek bez zmian.
@@ -40,6 +41,7 @@ if not start.ok then
 	return -- nie admin (albo serwer panelu nie działa): nic nie rysujemy
 end
 local SLOWO = start.slowo or "TAK"
+local TESTY = start.testy == true -- narzędzia testowe: serwer mówi „tak” tylko w Studio
 
 ------------------------------------------------------------------ wygląd
 local TLO = Color3.fromRGB(27, 24, 36)
@@ -140,26 +142,40 @@ end)
 rog(okno, 10)
 obwodka(okno, AKCENT, 1.5)
 local ogr = Instance.new("UISizeConstraint")
-ogr.MaxSize = Vector2.new(640, 460)
+ogr.MaxSize = Vector2.new(640, if TESTY then 560 else 460)
 ogr.Parent = okno
 okno.Parent = gui
 
-local zakladkaP = przycisk(okno, "Przymierzalnia", UDim2.new(0, 124, 0, 28), UDim2.fromOffset(8, 6))
-local zakladkaZ = przycisk(okno, "Zapis", UDim2.new(0, 80, 0, 28), UDim2.fromOffset(138, 6))
+-- pasek zakładek: jeden wiersz, z testami dwa
+local GORA = if TESTY then 74 else 40
+local pasekZakladek = Instance.new("Frame")
+pasekZakladek.Name = "Zakladki"
+pasekZakladek.BackgroundTransparency = 1
+pasekZakladek.Position = UDim2.fromOffset(8, 6)
+pasekZakladek.Size = UDim2.new(1, -54, 0, GORA - 12)
+local ukladZakladek = Instance.new("UIGridLayout")
+ukladZakladek.CellSize = UDim2.new(0.25, -4, 0, 28)
+ukladZakladek.CellPadding = UDim2.fromOffset(4, 6)
+ukladZakladek.SortOrder = Enum.SortOrder.LayoutOrder
+ukladZakladek.Parent = pasekZakladek
+pasekZakladek.Parent = okno
 local zamknij = przycisk(okno, "X", UDim2.fromOffset(30, 28), UDim2.new(1, -38, 0, 6))
 zamknij.BackgroundColor3 = Color3.fromRGB(120, 40, 50)
 
 local strona = {}
-for _, n in { "Przymierzalnia", "Zapis" } do
+local function nowaStrona(n: string): Frame
 	local f = Instance.new("Frame")
 	f.Name = n
 	f.BackgroundTransparency = 1
-	f.Position = UDim2.fromOffset(8, 40)
-	f.Size = UDim2.new(1, -16, 1, -48)
+	f.Position = UDim2.fromOffset(8, GORA)
+	f.Size = UDim2.new(1, -16, 1, -GORA - 8)
 	f.Visible = false
 	f.Parent = okno
 	strona[n] = f
+	return f
 end
+nowaStrona("Przymierzalnia")
+nowaStrona("Zapis")
 
 ------------------------------------------------------------------ przymierzalnia
 local P = strona.Przymierzalnia
@@ -447,35 +463,88 @@ tester.Activated:Connect(function()
 end)
 
 ------------------------------------------------------------------ okno
-local function pokaz(nazwa: string)
-	for n, f in strona do
-		f.Visible = n == nazwa
+local zakladki: { any } = {}
+local aktywna = "Przymierzalnia"
+local otwarta: any = nil -- zakładka, która właśnie stoi na ekranie
+
+local function schowajOtwarta()
+	if otwarta and otwarta.schowaj then
+		otwarta.schowaj()
 	end
-	zakladkaP.BackgroundColor3 = if nazwa == "Przymierzalnia" then Color3.fromRGB(92, 74, 30) else TLO2
-	zakladkaZ.BackgroundColor3 = if nazwa == "Zapis" then Color3.fromRGB(92, 74, 30) else TLO2
-	if nazwa == "Przymierzalnia" then
-		otworzPrzymierzalnie()
-	else
-		odswiezZapis()
+	otwarta = nil
+end
+
+local function pokaz(nazwa: string)
+	schowajOtwarta()
+	for _, z in zakladki do
+		local ta = z.nazwa == nazwa
+		strona[z.nazwa].Visible = ta
+		z.przycisk.BackgroundColor3 = if ta then Color3.fromRGB(92, 74, 30) else TLO2
+		if ta then
+			otwarta = z
+		end
+	end
+	-- zakładka „z boku” (Animacje) zostawia środek i prawą stronę ekranu na postać
+	local bok = otwarta ~= nil and otwarta.bok == true
+	okno.AnchorPoint = Vector2.new(if bok then 0 else 0.5, 0.5)
+	okno.Position = if bok then UDim2.new(0, 8, 0.5, 0) else UDim2.fromScale(0.5, 0.5)
+	okno.Size = UDim2.fromScale(if bok then 0.42 else 0.94, 0.86)
+	if otwarta then
+		otwarta.pokaz()
 	end
 end
-local aktywna = "Przymierzalnia"
-zakladkaP.Activated:Connect(function()
-	aktywna = "Przymierzalnia"
-	pokaz(aktywna)
-end)
-zakladkaZ.Activated:Connect(function()
-	aktywna = "Zapis"
-	pokaz(aktywna)
-end)
+
+local testy: any = nil
+if TESTY then
+	local ok, w = pcall(function()
+		local modul: any = require(kontener.Moduly:WaitForChild("KlientTestow", 10))
+		return modul.podlacz({
+			pytaj = pytaj, przycisk = przycisk, napis = napis, rog = rog, obwodka = obwodka, strona = nowaStrona,
+			kolory = { tlo = TLO, tlo2 = TLO2, akcent = AKCENT, tekst = TEKST },
+			zamknijOkno = function()
+				okno.Visible = false
+				schowajOtwarta()
+			end,
+			otworzOkno = function()
+				okno.Visible = true
+				testy.naOtwarcie()
+				pokaz(aktywna)
+			end,
+		})
+	end)
+	if ok then
+		testy = w
+		zakladki = w.zakladki
+		aktywna = zakladki[1].nazwa
+	else
+		warn("[PanelAdmina] zakładki testowe: " .. tostring(w))
+	end
+end
+table.insert(zakladki, { nazwa = "Przymierzalnia", pokaz = otworzPrzymierzalnie })
+table.insert(zakladki, { nazwa = "Zapis", pokaz = odswiezZapis })
+for i, z in zakladki do
+	z.przycisk = przycisk(pasekZakladek, z.nazwa, UDim2.new(), UDim2.new())
+	z.przycisk.LayoutOrder = i
+	z.przycisk.Activated:Connect(function()
+		aktywna = z.nazwa
+		pokaz(aktywna)
+	end)
+end
+
 otworz.Activated:Connect(function()
 	okno.Visible = not okno.Visible
 	if okno.Visible then
+		if testy then
+			testy.naOtwarcie()
+		end
 		pokaz(aktywna)
+	else
+		schowajOtwarta()
 	end
 end)
 zamknij.Activated:Connect(function()
 	okno.Visible = false
+	schowajOtwarta()
 end)
 
 gui.Parent = gracz:WaitForChild("PlayerGui")
@@ -510,6 +579,8 @@ if sterowanie and sterowanie:IsA("BindableFunction") then
 				table.insert(ids, id)
 			end
 			return { ok = true, naKocie = ids }
+		elseif polecenie == "test" then
+			return if testy then testy.steruj(a.co, a.arg) else { ok = false, powod = "brak_testow" }
 		elseif polecenie == "stan" then
 			return { ok = true, przycisk = otworz.Parent ~= nil, okno = okno.Visible, widoczne = widoczne,
 				katalog = if katalog then #katalog else 0, info = info.Text, zapis = stanZapisu.Text,

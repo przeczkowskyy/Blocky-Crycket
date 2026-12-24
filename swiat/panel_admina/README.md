@@ -1,4 +1,4 @@
-# Panel admina — przymierzalnia i nowa gra (propozycja, 5.12.2026)
+# Panel admina — testy gry, przymierzalnia i nowa gra (propozycja, 5.12.2026; testy od 24.12.2026)
 
 Zlecenie Karola z 5.12.2026: „panel adminowski, lekki, gdzie będę miał przymierzalnię — przymierzyć każdą broń do
 ręki, każdy element zbroi… do tego mini przycisk albo opcję, żeby zresetować cały zapis albo stworzyć nowy save —
@@ -10,14 +10,41 @@ Status: **propozycja** (narzędzie twórców, nie część rozgrywki). Zbudowany
 ## Jak otworzyć
 
 W grze w prawym górnym rogu mały przycisk **ADM** (44×28). Widzą go tylko admini — o tym, kto jest adminem,
-decyduje serwer; klient bez zgody serwera nie rysuje niczego. Okno: dwie zakładki i X; na telefonie zajmuje
-94 % × 86 % ekranu (najwyżej 640×460), bez animacji.
+decyduje serwer; klient bez zgody serwera nie rysuje niczego. Okno: zakładki i X; na telefonie zajmuje
+94 % × 86 % ekranu (najwyżej 640×460, w Studio 640×560), bez animacji.
+W opublikowanej grze są dwie zakładki (Przymierzalnia, Zapis), w Studio dochodzi pięć zakładek testowych.
 
 **Admin** (serwer, `jestAdminem` w `SerwerPanelu.server.luau`):
 - właściciel miejsca (`game.CreatorId`, gdy miejsce należy do konta); w miejscu grupy — ranga w grupie ≥ `ranga_grupy_min` (254);
 - UserId z atrybutu `Admini` kontenera. `zbuduj.py` dokłada do niego konto, które buduje pakiet w Studio, i nie gubi
   wpisów już zapisanych w miejscu. W `ustawienia.json` → `admini` można dopisać kolejne UserId (bez nazw kont i e-maili);
 - w Studio każdy (`wszyscy_w_studio`: Play w Studio odpalają tylko twórcy miejsca).
+
+## Testowanie gry — tylko w Studio
+
+Zlecenie Pawła z 24.12.2026: „admin panel służący do testowania gry, pozwalający na odpalanie z silnika poszczególnych
+rzeczy, jak np. walki z przeciwnikami, animacje, dane, podgląd okien”.
+
+Włącz Play, wybierz klasę i rasę, kliknij **ADM**. Po odpaleniu czegokolwiek panel się chowa, a w lewym dolnym rogu
+zostaje **◀ Panel** (w walce także Pauza, +3 s i Zakończ).
+
+- **Walka** — każdy z 25 przeciwników pięciu krain, na arenie jego krainy; poziom przeciwnika; bohater: twój albo
+  wzorcowy (klasa, poziom, do trzech umiejętności). Ziarno powtarza dokładnie tę samą walkę. „Symuluj 200 walk” podaje
+  procent wygranych i średnią liczbę tur. Bez łupu, XP i postępu questów.
+- **Animacje** — 28 postaci (trzy klasy kota i 25 przeciwników) staje przed tobą; wszystkie klipy, tempo, pętla, pauza
+  i klatka po klatce.
+- **Sceny** — awans, dobicie Mieczem Gromu, wyklucie dowolnego peta (stań przy jajku), przelot krainy, teleport.
+- **Okna** — 22 okna i ich podstrony; poprzednie zamyka się samo (od Mistrza Gier wyjdź guzikiem LEAVE). Niżej surowe
+  włączanie każdego ekranu z PlayerGui, bez jego danych.
+- **Dane** — poziom, XP, Rybki, Diamenty, klasa, rasa, pokonani Strażnicy, komplet Epic krainy. „Cofnij” przywraca
+  wartości sprzed zmian w tej sesji, ale **nie zabiera dodanego sprzętu**.
+
+Zmiany w zakładce Dane trafiają do zapisu Studio, nigdy do zapisu z opublikowanej gry. W wydaniu serwer nie wczytuje
+modułów testowych i odrzuca akcje `test_…`.
+
+Każda kraina ma w kontenerze (`LasPasGra`, `BagnoPasGra`…) własną kopię silnika walki i danych — panel używa właśnie jej,
+więc nowy przeciwnik dodany tam pojawi się w panelu sam. Nowa kraina: wpis w `KONTENERY` (`SerwerTestow`), `KRAINY` i
+`STRAZNICY` (`LogikaTestow`) oraz `KRAINY` (`KlientTestow`).
 
 ## Przymierzalnia
 
@@ -76,8 +103,9 @@ w istniejącym kontenerze).
 ## Sprawdzanie
 
 ```
-python -B swiat/panel_admina/testy/test_panelu.py              # 10 testów bez Studio (logika na luau_mini + pakiet)
-python -B swiat/panel_admina/testy/proba_play.py <folder poza repo> --studio <id>   # próba w Play
+python -B swiat/panel_admina/testy/test_panelu.py              # 17 testów bez Studio (logika na luau_mini + pakiet)
+python -B swiat/panel_admina/testy/proba_play.py <folder poza repo> --studio <id>   # przymierzalnia i zapis w Play
+python -B swiat/panel_admina/testy/proba_testow.py <folder poza repo> --studio <id> --czesc walka   # testy gry: walka | dane | okna | swiat
 ```
 
 `proba_play.py` uruchamia Play przez narzędzie prób (`tools/zapis_prob.py`), na **magazynie próby**
@@ -97,4 +125,5 @@ Nie sprawdzone: gracz bez uprawnień w opublikowanej grze (w Studio admin = każ
 - `zrodla/LogikaPanelu.luau` — czysta logika: katalog, filtry, przymiarka, admin.
 - `zrodla/SerwerPanelu.server.luau` — serwer: uprawnienia, akcje, przeniesienie po zmianie zapisu.
 - `zrodla/KlientPanelu.client.luau` — okno (haczyk prób `Sygnaly/SterowanieKlienta` wycinany w wydaniu).
-- `zbuduj.py`, `testy/test_panelu.py`, `testy/proba_play.py`.
+- `zrodla/LogikaTestow.luau`, `zrodla/SerwerTestow.luau`, `zrodla/KlientTestow.luau` — zakładki testowe (tylko Studio).
+- `zbuduj.py`, `testy/test_panelu.py`, `testy/proba_play.py`, `testy/proba_testow.py`.

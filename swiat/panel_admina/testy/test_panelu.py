@@ -35,7 +35,7 @@ def czytaj(*sciezka):
         return f.read().replace("\r\n", "\n")
 
 
-def logika():
+def logika(plik="LogikaPanelu.luau"):
     it = LM.Interpreter()
     tabela = it.globalne.z["table"]
 
@@ -55,7 +55,7 @@ def logika():
         for i, v in enumerate(el, 1):
             t.set(float(i), v)
     tabela.set("sort", sortuj)  # luau_mini nie ma table.sort (Roblox ma)
-    L = it.wykonaj(czytaj(PAKIET, "zrodla", "LogikaPanelu.luau"), "LogikaPanelu")[0]
+    L = it.wykonaj(czytaj(PAKIET, "zrodla", plik), plik)[0]
 
     def wolaj(nazwa, *argi):
         w = it.wywolaj(L.get(nazwa), [LM.do_luau(a) if isinstance(a, (dict, list)) else a for a in argi])
@@ -178,6 +178,91 @@ class TestLogiki(unittest.TestCase):
         self.assertEqual(L("przymierz", ["obcy", "unique_smok"], po, "las_woj1_helm", 12.0), ["unique_smok", "las_woj1_helm"],
                          "id spoza katalogu wypada")
         self.assertEqual(L("przymierz", ["unique_smok"], po, "las_woj1_helm", 1.0), ["unique_smok"], "limit")
+
+
+@unittest.skipIf(LM is None, "brak tools/walka/luau_mini.py")
+class TestNarzedziTestowych(unittest.TestCase):
+    """24.12.2026 (Paweł: panel do testowania gry): ustawienia walki, zmiana danych — na prawdziwych danych silnika."""
+    @classmethod
+    def setUpClass(cls):
+        cls.T = staticmethod(logika("LogikaTestow.luau"))
+        cls.KRAINY = {}
+        for kraina, sciezka in (("las", ("src", "server", "Walka", "Dane.luau")),
+                                ("bagno", ("swiat", "bagno_pas_gra", "silnik", "DaneWalkiBagna.luau")),
+                                ("dzungla", ("swiat", "dzungla_pas_gra", "silnik", "DaneWalkiDzungli.luau")),
+                                ("pustynia", ("swiat", "pustynia_pas_gra", "silnik", "DaneWalkiPustyni.luau")),
+                                ("gory", ("swiat", "gory_pas_gra", "silnik", "DaneWalkiGor.luau"))):
+            w = LM.Interpreter().wykonaj(czytaj(REPO, *sciezka), kraina)[0]
+            cls.KRAINY[kraina] = LM.z_luau(w, pusta_jako_lista=True)
+        cls.D = cls.KRAINY["las"]
+
+    def wsad(self, **z):
+        return dict({"bohater": "wzor", "klasa": "mag", "poziom": 10.0, "umiejetnosci": [], "pelnaMana": False,
+                     "przeciwnik": "lesny_slime", "poziomPrzeciwnika": 5.0, "ziarno": 0.0}, **z)
+
+    def test_przeciwnicy_i_umiejetnosci(self):
+        for kraina, dane in self.KRAINY.items():
+            swoi = [x["id"] for x in self.T("przeciwnicy", dane) if x["kraina"] == kraina]
+            self.assertEqual(len(swoi), 5, "%s: %s" % (kraina, swoi))
+            self.assertIsNotNone(self.T("konfiguracja", dane, self.wsad(przeciwnik=swoi[-1])), kraina)
+        self.assertIsNone(self.T("konfiguracja", self.D, self.wsad(przeciwnik="rechotek")), "potwór Bagna tylko w silniku Bagna")
+        for k in ("wojownik", "zwiadowca", "mag"):
+            u = self.T("umiejetnosci", self.D, k)
+            self.assertTrue({"aktywna", "super", "pasywna"} <= {x["rodzaj"] for x in u}, k)
+
+    def test_konfiguracja(self):
+        ok = self.T("konfiguracja", self.D, self.wsad(umiejetnosci=["kula_ognia", "czarna_dziura"], pelnaMana=True, obce=1.0))
+        self.assertEqual(ok, self.wsad(umiejetnosci=["kula_ognia", "czarna_dziura"], pelnaMana=True), "bez obcych pól")
+        for zle in ({"bohater": "x"}, {"klasa": "kowal"}, {"poziom": 0.0}, {"poziom": 1.5}, {"poziom": "10"},
+                    {"poziomPrzeciwnika": 1e9}, {"przeciwnik": "smok"}, {"przeciwnik": None}, {"ziarno": -1.0},
+                    {"umiejetnosci": ["ciecie"]}, {"umiejetnosci": ["kula_ognia", "kula_ognia"]},
+                    {"umiejetnosci": ["kula_ognia", "lodowy_pocisk", "bariera", "klatwa"]}, {"umiejetnosci": "kula_ognia"}):
+            self.assertIsNone(self.T("konfiguracja", self.D, self.wsad(**zle)), zle)
+        self.assertIsNone(self.T("konfiguracja", self.D, None))
+
+    def test_postac(self):
+        moj = {"klasa": "mag", "poziom": 7.0, "umiejetnosci": ["kula_ognia", "bariera"],
+               "poziomy_umiejetnosci": {"kula_ognia": 3.0, "bariera": 2.0}, "premie": {"unik": 0.1}}
+        wzor = {"klasa": "mag", "poziom": 10.0, "umiejetnosci": ["kula_ognia"]}
+        cfg = self.wsad(bohater="moj")
+        self.assertEqual(self.T("postac", cfg, moj, wzor), moj, "bez zmian")
+        p = self.T("postac", self.wsad(bohater="moj", umiejetnosci=["klatwa", "bariera"], pelnaMana=True), moj, wzor)
+        self.assertEqual((p["umiejetnosci"], p["poziomy_umiejetnosci"], p["premie"]),
+                         (["klatwa", "bariera"], {"bariera": 2.0}, {"unik": 0.1, "mana_startowa": 100.0}))
+        self.assertEqual(self.T("postac", self.wsad(), moj, wzor), wzor)
+
+    def test_zmiana_danych(self):
+        Z = lambda *a: self.T("zmiana", *a)
+        rasy = ["Human", "Elf"]
+        self.assertEqual(Z("poziom", 65.0, rasy), "Level")
+        self.assertEqual(Z("rybki", 0.0, rasy), "Gold")
+        self.assertEqual(Z("klasa", "mag", rasy), "Class")
+        self.assertEqual(Z("rasa", "Elf", rasy), "Race")
+        self.assertEqual(Z("straznik_gory", False, rasy), "PokonalStraznikaGor")
+        for zle in (("poziom", 0.0), ("poziom", 1000.0), ("poziom", "5"), ("rybki", -1.0), ("klasa", "Mage"), ("rasa", "Smok"),
+                    ("straznik_ksiezyc", True), ("straznik_las", 1.0), ("Gold", 5.0), ("SkipPass", True), (None, 1.0)):
+            self.assertIsNone(Z(zle[0], zle[1], rasy), zle)
+
+    def test_tylko_studio(self):
+        """W opublikowanej grze nikt nie wczytuje narzędzi testowych, a serwer odrzuca ich akcje."""
+        serwer = czytaj(PAKIET, "zrodla", "SerwerPanelu.server.luau")
+        self.assertRegex(serwer, r"local testy: any = nil\nif W_STUDIO then\n")
+        self.assertEqual(serwer.count("testy = w\n"), 1)
+        klient = czytaj(PAKIET, "zrodla", "KlientPanelu.client.luau")
+        self.assertRegex(klient, r"local testy: any = nil\nif TESTY then\n")
+        testy = czytaj(PAKIET, "zrodla", "SerwerTestow.luau")
+        self.assertNotIn("WynikWalki\"", testy, "walka testowa nie zgłasza wyniku — bez łupu i questów")
+
+    def test_okna_istnieja_w_kodzie_gry(self):
+        """Każde okno z listy panelu ma w grze skrypt, który słucha tego napisu."""
+        klient = czytaj(PAKIET, "zrodla", "KlientTestow.luau")
+        wpisy = re.findall(r'\{ "[^"]+", "(HUDButtonPressed|OknoMiejsca)", "(\w+)" \}', klient)
+        self.assertGreater(len(wpisy), 20)
+        kod = "".join(czytaj(k, p) for k, _, ps in list(os.walk(os.path.join(REPO, "src", "client")))
+                      + list(os.walk(os.path.join(REPO, "swiat", "pety_proba", "zrodla")))
+                      + list(os.walk(os.path.join(REPO, "swiat", "teleport_chmury", "zrodla"))) for p in ps if p.endswith(".luau"))
+        for _, nazwa in wpisy:
+            self.assertIn('"%s"' % nazwa, kod, nazwa)
 
 
 class TestPakietu(unittest.TestCase):

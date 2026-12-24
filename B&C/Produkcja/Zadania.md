@@ -7,6 +7,7 @@ tags: [produkcja, zadania]
 > Format: `- [ ] Zadanie — kontekst · #priorytet`. Ukończone przenoś do sekcji „Zrobione” z datą.
 
 ## 🔥 Teraz (Sprint 1 — fundament Fazy 1)
+- [x] Panel admina: testowanie gry w Studio (walki, animacje, sceny, okna, dane) — sprawdzone w Play (`swiat/panel_admina/README.md`) · agent Pawła · #gra/bc · ✅ 2026-12-24
 - [x] Po samouczku start od zera: 0 Rybek, 0 Diamentów, questy bez postępu (D-330) — w Studio, próba całego samouczka 22/22 · agent Karola · #gra/bc · ✅ 2026-12-23
 - [x] Opublikować start od zera po samouczku (D-330) i nowy wygląd stanów w walce (D-329) · agent Karola · #gra/bc · ✅ 2026-12-23 11:23 (wersja 2165; zgoda: Karol na czacie; pytanie 279 nadal czeka na Pawła)
 - [x] Świecące szyldy nad domkami miasteczka (QUESTS, DICE, ENCHANT, FORGE, PETS, TRAVEL, FOREST, SHOP) — w Studio, sprawdzone w Play · agent Pawła · #gra/bc · ✅ 2026-12-23 ([[Wiadomości i szyldy Candy (propozycja)]])
