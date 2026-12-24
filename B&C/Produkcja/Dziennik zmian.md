@@ -6,6 +6,16 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-24 13:29 · Claude Code u Pawła (szkic „Gniew Boga Gromu” i jeden plik na szkice efektów — nic w grze)
+- **Prośba Pawła (24.12, czat):** drugi atak według arkusza sześciu kadrów; wszystkie szkice w jednym oknie Studio, bez otwierania nowych, z przyciskami wyboru efektu.
+- **Szkic:** burza się zbiera, z wiru wysuwa się włócznia, spada, wybuch z piorunami, kręgi błyskawic, dogasanie; pętla 3,8 s.
+- **Plik szkiców:** efekt wybiera się przyciskiem po lewej, tempo na dole. Podgląd i film robi jedno narzędzie.
+- **Znalezione:** w Play jest limit pamięci na siatki tworzone kodem. Oba efekty mają poprawkę, a skill opisuje sposób.
+- **Sprawdzone:** Play na komputerze Pawła, 58 kl./s przy drugim Studio w tle, przyciski kliknięte.
+- **Niesprawdzone:** telefon i jasna kraina.
+- **Otwarte:** czyje mają być oba ataki i czy wchodzą do gry (decyzja Pawła albo Karola).
+- **Pliki:** `swiat/atak_gromu/`, `swiat/atak_cukierkowy/`, `tools/szkic_vfx.py` (zamiast `podglad.py`), skill `animacje-i-efekty` (`references/plynny-efekt.md`); plik `.rbxl` i filmy tylko u Pawła.
+
 ## 2026-12-24 13:13 · Claude Code u Pawła (szkic „Epicki Atak” i nowe zasady w skillu efektów — nic w grze)
 - **Prośba Pawła (24.12, czat):** szkic ataku w stylu Candy Sky według promptu i arkusza 12 klatek, „nie dodawaj do gry”; potem ulepszyć skill efektów o założenia z tego promptu.
 - **Szkic:** osobny plik, poza wspólnym miejscem w Studio. Ładowanie, wielki łuk z cukierkiem, fala, wybuch i obłok; atak 1,2 s, pętla 2,3 s.

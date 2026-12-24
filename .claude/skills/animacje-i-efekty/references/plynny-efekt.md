@@ -1,7 +1,7 @@
 # Płynny, wielowarstwowy efekt — założenia Pawła i sposób budowy
 
 Założenia: prompt i arkusz Pawła z 24.12.2026. Sposób budowy: szkic „Epicki Atak”, sprawdzony w Play (60 kl./s na komputerze Pawła, bez telefonu).
-Wzór kodu: `swiat/atak_cukierkowy/zrodla/Atak/init.luau`. To szkic, nie część gry.
+Wzory kodu: `swiat/atak_cukierkowy/zrodla/Atak/init.luau` i `swiat/atak_gromu/zrodla/Atak/init.luau` („Gniew Boga Gromu”). To szkice, nie części gry.
 
 ## Jak efekt ma się zachowywać
 | Założenie z promptu | Co to znaczy w kodzie |
@@ -51,6 +51,8 @@ Biały rdzeń trzymaj wąski: bloom sam go poszerzy i zje kolor.
 - **Ślad:** `Beam` od położenia teraz do położenia 0,07 s temu, wygięty prędkościami na końcach. Iskra tak samo, z 0,03 s. Daje to naturalne rozmycie ruchu i działa w zwolnieniu, a `Trail` liczy czas rzeczywisty.
 - **Wstęga po dowolnej krzywej:** łańcuch 6–12 `Beam` ze wspólnymi zaczepami. `CurveSize = długość pochodnej / (3·liczba odcinków)`.
 - **Wielki sierp:** `EditableMesh` z kolorem i kryciem na wierzchołkach, materiał Neon. Pasma o różnych początkach dają włókna na ogonie. Do gry upiecz go do zwykłej siatki albo sprawdź uprawnienia `EditableMesh`.
+- **Piorun:** łamana z szumem o trzech wielkościach załamań (co 4, 2 i 1 punkt). Równy zygzak wygląda jak piła. Kształt jest stały, z czasem tylko lekko faluje, czoło biegnie w ok. 0,1 s, a całość gaśnie płynnie: tak nie migocze. Oba końce zwęż, dołóż 1–2 cieńsze odnogi. Wszystkie pioruny to jedna siatka (`Klocki.Siec`).
+- **Wir na niebie:** trzy nieruchome siatki ze spiralą zapisaną w kolorach wierzchołków, każda kręci się w innym tempie. Przechyl go spodem do kamery, inaczej widać kreskę.
 - **Odbicia okruchów:** licz wzorem na kolejne loty po paraboli, bez fizyki.
 - **`ParticleEmitter`** tylko do drobnego pyłu i mgiełki. `TimeScale` ustaw na tempo podglądu.
 
@@ -59,21 +61,32 @@ Biały rdzeń trzymaj wąski: bloom sam go poszerzy i zje kolor.
 - **Miękka wstęga bez wgrywania grafiki:** `explosion01_implosion_main.dds`, `TextureMode = Wrap`, `TextureLength = 1000`, `TextureSpeed = 0`, przesunięcie 0,5. Miękki krążek: ta sama grafika, `Stretch`, długość 1.
 - **Kliny na łączeniach wstęgi:** daje je `FaceCamera = true`. Ustaw `false` i licz oś Y zaczepu jako `(kamera − punkt) × styczna`.
 - **Krycie wierzchołków działa** dopiero przy `Transparency` części większej od zera (0,02).
+- **Limit pamięci `EditableMesh` widać dopiero w Play** („reaching memory budget limits”); w Edit go nie ma. Siatkę nieruchomą zamień przez `CreateDataModelContentAsync` i zniszcz edytowalną, żywą skopiuj przez `CreateEditableMeshAsync` z `FixedSize = true` (numery wierzchołków i kolorów zostają). Wzór: `Klocki.czesc`, `Klocki.zywa`.
+- **Zamiana siatki gubi wierzchołki bez trójkątów**, więc przesuwa się jej środek. Naroża trzymające rozmiar podepnij niewidocznym trójkątem (`Klocki.naroza`).
+- **Jedna siatka ma najwyżej 20 tys. trójkątów.** Wstęga zwrócona do kamery nie potrzebuje tylnej strony.
+- **Kolejność w siatce** decyduje, co jest na wierzchu: najpierw wszystkie ciemne szczeliny, potem cały żar.
 - **Podłoga ucina błysk** równą kreską. Przesuń krążek ku kamerze po promieniu wzroku i zmniejsz go w tej samej proporcji.
 - **Bloom w Play jest mocniejszy niż w Edit.** Dobre wartości na ciemnym tle: `Intensity` 0,22–0,52, `Size` 24–36, `Threshold` 1,5. W dziennym świetle gry dobierz od nowa.
 - **Bryły płaskie w Play:** przy słabszej jakości lampki nie cieniują. Obłok cieniuj kolorem kul (ciemny dół, jasna góra) i światłem kierunkowym od strony kamery.
 - **Wolne liczenie:** te same klucze liczone setki razy na klatkę. Zapamiętaj stan kształtu dla danego `t` (10,8 → ok. 3,5 ms w Edit).
 
 ## Szkic poza grą
-Gdy człowiek chce „tylko zobaczyć”, zrób osobny plik zamiast wkładać cokolwiek do wspólnego miejsca:
+Gdy człowiek chce „tylko zobaczyć”, dołóż efekt do **jednego wspólnego pliku szkiców**: `swiat/atak_cukierkowy/EpickiAtak_szkic.rbxl`.
+**Nie otwieraj nowych okien Studio** (Paweł, 24.12.2026): wszystkie szkice są w tym oknie, a efekt wybiera się przyciskiem.
+
+1. Folder `swiat/<efekt>/zrodla/Atak` z `init.luau` i `Studio.luau`. Klocki do przejęcia: `swiat/atak_gromu/zrodla/Atak/Klocki.luau`.
+2. Moduł daje `NAZWA` (napis na przycisku), `KOLEJNOSC`, `DLUGOSC`, `KAMERA`, `nowy(rodzic)`, `ustaw(t, kamera)`, `pylDo(t0, t1, tempo)`, a zbudowany efekt pole `dom`.
+3. Wpis w `swiat/atak_cukierkowy/default.project.json` → `Efekty`. Przycisk pojawi się sam.
 ```
-rojo build swiat/atak_cukierkowy/default.project.json -o swiat/atak_cukierkowy/EpickiAtak_szkic.rbxl
-python -B swiat/atak_cukierkowy/podglad.py <folder poza repo> 0.2 0.4 0.6 0.8 1.0          # Edit: wgrywa kod i robi arkusz klatek
-python -B swiat/atak_cukierkowy/podglad.py --play <folder poza repo> 0.2 0.4 0.6 0.8 1.0   # uruchomione Play: wierny obraz
+python -B tools/szkic_vfx.py wgraj                                      # Edit: wszystkie efekty do otwartego okna
+python -B tools/szkic_vfx.py klatki <Efekt> <folder poza repo> 0.2 0.4  # Edit: arkusz klatek
+python -B tools/szkic_vfx.py play <Efekt> <folder poza repo> 0.2 0.4    # działające Play: wierny obraz
+python -B tools/szkic_vfx.py film <Efekt> <folder poza repo>            # działające Play: płynny film i pomiar szwu
 ```
-- Otwórz plik w drugim oknie Studio i zawsze podawaj `studio_id` szkicu. Skrypt sam pomija miejsca zapisane w chmurze.
-- **Płynny film:** nagraj Play w tempie 0,1 i przyspiesz 10× (`setpts=PTS/10,fps=300,tmix=frames=3,fps=60`). Nagrywaj drugi obieg, bo w pierwszym wisi pył po zmianie tempa.
-- **Szew i skoki sprawdź liczbą:** średnia różnica sąsiednich klatek. Na szwie ma być jak w spokojnej części (w szkicu 0,2, a w szczycie ataku ok. 10).
+- Skrypt szuka lokalnego pliku szkiców i pomija miejsca zapisane w chmurze. Po wgraniu zapisz plik w Studio.
+- Okno jest jedno, a sesji bywa kilka: uzgodnij, kto teraz używa Play.
+- Nagranie w Studio kończy się po ok. 30 s. Skrypt dobiera zwolnienie tak, żeby zmieściła się cała pętla, i nagrywa po rozbiegu, bo pył po zmianie tempa psuje szew.
+- **Szew:** różnica klatek na szwie ma być jak w spokojnej części (Epicki Atak 0,2; Gniew Gromu 1,3 przy sąsiednich 0,8–0,9), a w szczycie ataku jest ok. 9–10.
 
 ## Zanim efekt trafi do gry
 - Szkic ma w szczycie ok. 170 włączonych `Beam`. To za dużo na telefon: zetnij do budżetu ze `SKILL.md`, zaczynając od iskier i podwójnych warstw.

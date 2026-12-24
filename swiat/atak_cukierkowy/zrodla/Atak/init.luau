@@ -11,6 +11,9 @@ local Atak = {}
 Atak.__index = Atak
 Atak.DLUGOSC = 2.3 -- pełna pętla; sam atak trwa 1,2 s, potem gasną resztki
 
+Atak.NAZWA, Atak.KOLEJNOSC = "Epicki Atak", 1 -- przycisk w odtwarzaczu
+Atak.KAMERA = { Vector3.new(0.6, 6.8, 23), Vector3.new(0.6, 5, 0), 42 } -- miejsce, cel, kąt
+
 local V3, CF = Vector3.new, CFrame.new
 local sin, cos, abs, max, min, exp, pi, sqrt = math.sin, math.cos, math.abs, math.max, math.min, math.exp, math.pi, math.sqrt
 local TAU = 2 * pi
@@ -195,8 +198,17 @@ function Smuga:dysk(p, prawo, r, k)
 end
 
 ---------------------------------------------------------------- siatki z kodu
-local function czesc(em, material, przezr)
-	local m = AssetService:CreateMeshPartAsync(Content.fromObject(em))
+local function czesc(em, material, przezr, zywa)
+	local zrodlo = Content.fromObject(em)
+	if not zywa then
+		-- Limit pamięci EditableMesh u gracza jest mały (w Studio w Edit nie działa, więc błąd widać dopiero w Play).
+		-- Siatka, która się nie zmienia, przechodzi na zwykłą zawartość, a edytowalna kopia jest zwalniana.
+		local wynik, zawartosc = AssetService:CreateDataModelContentAsync(Content.fromObject(em))
+		assert(wynik == Enum.CreateContentResult.Success, "siatka: " .. tostring(wynik))
+		em:Destroy()
+		zrodlo = zawartosc
+	end
+	local m = AssetService:CreateMeshPartAsync(zrodlo)
 	m.Anchored, m.CanCollide, m.CanTouch, m.CanQuery, m.CastShadow = true, false, false, false, false
 	m.Material, m.Transparency = material, przezr
 	m.Color = Color3.new(1, 1, 1)
@@ -317,7 +329,10 @@ local function siatkaSierpa()
 			em:SetFaceColors(em:AddTriangle(b, c, d), { kb, kc, kd })
 		end
 	end
-	return czesc(em, Enum.Material.Neon, 0.02), em, v, k
+	-- kopia o stałym rozmiarze: te same numery wierzchołków, dużo mniej pamięci
+	local zywa = AssetService:CreateEditableMeshAsync(Content.fromObject(em), { FixedSize = true })
+	em:Destroy()
+	return czesc(zywa, Enum.Material.Neon, 0.02, true), zywa, v, k
 end
 
 ---------------------------------------------------------------- dane ruchu

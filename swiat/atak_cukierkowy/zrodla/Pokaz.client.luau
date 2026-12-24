@@ -1,52 +1,122 @@
--- SZKIC: odtwarzacz „Epickiego Ataku” (stała kamera, ciemne studio, przyciski tempa).
+-- SZKICE EFEKTÓW: jeden odtwarzacz dla wszystkich efektów z ReplicatedStorage.Efekty.
+-- Kolumna po lewej wybiera efekt, rząd na dole tempo. Nowy efekt pojawia się sam, gdy jego moduł jest w folderze.
 local RunService = game:GetService("RunService")
 local Players = game:GetService("Players")
 local Lighting = game:GetService("Lighting")
-local Atak = require(game:GetService("ReplicatedStorage"):WaitForChild("Atak"))
 
-require(game:GetService("ReplicatedStorage").Atak.Studio)(workspace, Lighting)
+local lista = {}
+for _, m in game:GetService("ReplicatedStorage"):WaitForChild("Efekty"):GetChildren() do
+	table.insert(lista, { id = m.Name, modul = require(m), studio = require(m:WaitForChild("Studio")) })
+end
+table.sort(lista, function(a, b) return a.modul.KOLEJNOSC < b.modul.KOLEJNOSC end)
 
 local kamera = workspace.CurrentCamera
 kamera.CameraType = Enum.CameraType.Scriptable
-kamera.FieldOfView = 42
-kamera.CFrame = CFrame.lookAt(Vector3.new(0.6, 6.8, 23), Vector3.new(0.6, 5, 0))
-
-local efekt = Atak.nowy(workspace)
 if workspace:GetAttribute("Tempo") == nil then workspace:SetAttribute("Tempo", 1) end
 
+---------------------------------------------------------------- przyciski
 local ekran = Instance.new("ScreenGui")
 ekran.Name, ekran.ResetOnSpawn = "Sterowanie", false
-local pasek = Instance.new("Frame")
-pasek.AnchorPoint, pasek.Position, pasek.Size = Vector2.new(0.5, 1), UDim2.new(0.5, 0, 1, -16), UDim2.fromOffset(380, 40)
-pasek.BackgroundTransparency = 1
-pasek.Parent = ekran
-local uklad = Instance.new("UIListLayout")
-uklad.FillDirection, uklad.HorizontalAlignment, uklad.Padding = Enum.FillDirection.Horizontal, Enum.HorizontalAlignment.Center, UDim.new(0, 8)
-uklad.Parent = pasek
-for _, d in { { "Normalnie", 1 }, { "Wolno", 0.25 }, { "Bardzo wolno", 0.08 }, { "Pauza", 0 } } do
-	local b = Instance.new("TextButton")
-	b.Text, b.Size = d[1], UDim2.fromOffset(88, 36)
-	b.BackgroundColor3, b.TextColor3 = Color3.fromRGB(74, 44, 130), Color3.fromRGB(255, 235, 252)
-	b.Font, b.TextSize = Enum.Font.FredokaOne, 14
-	local r = Instance.new("UICorner")
-	r.CornerRadius, r.Parent = UDim.new(0, 12), b
-	b.Activated:Connect(function() workspace:SetAttribute("Tempo", d[2]) end)
-	b.Parent = pasek
+local WYBRANY, ZWYKLY = Color3.fromRGB(232, 74, 190), Color3.fromRGB(74, 44, 130)
+local function rzad(nazwa, kolumna, wys, tekst)
+	local r = Instance.new("Frame")
+	r.Name = nazwa
+	if kolumna then
+		r.AnchorPoint, r.Position, r.Size = Vector2.new(0, 0.5), UDim2.new(0, 16, 0.5, 0), UDim2.new(0, 200, 0.8, 0)
+	else
+		r.AnchorPoint, r.Position, r.Size = Vector2.new(0.5, 1), UDim2.new(0.5, 0, 1, -12), UDim2.new(1, 0, 0, wys)
+	end
+	r.BackgroundTransparency = 1
+	local u = Instance.new("UIListLayout")
+	u.FillDirection = if kolumna then Enum.FillDirection.Vertical else Enum.FillDirection.Horizontal
+	u.HorizontalAlignment = if kolumna then Enum.HorizontalAlignment.Left else Enum.HorizontalAlignment.Center
+	u.VerticalAlignment, u.Padding = Enum.VerticalAlignment.Center, UDim.new(0, 8)
+	u.SortOrder = Enum.SortOrder.LayoutOrder
+	u.Parent = r
+	r.Parent = ekran
+	local przyciski = {}
+	return function(id, napis, klik)
+		local b = Instance.new("TextButton")
+		b.Name, b.Text, b.AutomaticSize, b.Size = id, napis, Enum.AutomaticSize.X, UDim2.fromOffset(0, wys)
+		b.BackgroundColor3, b.TextColor3 = ZWYKLY, Color3.fromRGB(255, 235, 252)
+		b.Font, b.TextSize, b.LayoutOrder = Enum.Font.FredokaOne, tekst, #przyciski
+		local p = Instance.new("UIPadding")
+		p.PaddingLeft, p.PaddingRight, p.Parent = UDim.new(0, 16), UDim.new(0, 16), b
+		local c = Instance.new("UICorner")
+		c.CornerRadius, c.Parent = UDim.new(0, 12), b
+		b.Activated:Connect(klik)
+		b.Parent = r
+		table.insert(przyciski, b)
+	end, function(id)
+		for _, b in przyciski do b.BackgroundColor3 = if b.Name == id then WYBRANY else ZWYKLY end
+	end
 end
+local dodajEfekt, zaznaczEfekt = rzad("Efekty", true, 44, 18)
+local dodajTempo, zaznaczTempo = rzad("Tempo", false, 34, 14)
+for _, e in lista do
+	dodajEfekt(e.id, e.modul.NAZWA, function() workspace:SetAttribute("Efekt", e.id) end)
+end
+for _, d in { { "1", "Normalnie", 1 }, { "0.25", "Wolno", 0.25 }, { "0.08", "Bardzo wolno", 0.08 }, { "0", "Pauza", 0 } } do
+	dodajTempo(d[1], d[2], function() workspace:SetAttribute("Tempo", d[3]) end)
+end
+local function odswiezTempo()
+	zaznaczTempo(string.format("%g", workspace:GetAttribute("Tempo")))
+end
+workspace:GetAttributeChangedSignal("Tempo"):Connect(odswiezTempo)
+odswiezTempo()
 ekran.Parent = Players.LocalPlayer:WaitForChild("PlayerGui")
 
-local t = 0
+---------------------------------------------------------------- wybór efektu
+local gotowe, aktywny, t, nr = {}, nil, 0, 0
+local function wybierz(id)
+	local e = lista[1]
+	for _, x in lista do if x.id == id then e = x end end
+	if aktywny and aktywny.id == e.id then return end
+	nr += 1
+	local moj = nr
+	zaznaczEfekt(e.id)
+	if aktywny then aktywny.stan.dom.Parent = nil end
+	aktywny = nil
+	-- budowa siatek trwa chwilę, więc każdy efekt powstaje raz, a potem tylko się chowa
+	if not gotowe[e.id] then
+		local ok, stan = pcall(e.modul.nowy, nil)
+		if not ok then -- brak pamięci na siatki: zwolnij pozostałe efekty i spróbuj jeszcze raz
+			warn("Efekt " .. e.id .. " nie zbudował się za pierwszym razem: " .. tostring(stan))
+			for id, g in gotowe do
+				g.stan.dom:Destroy()
+				gotowe[id] = nil
+			end
+			task.wait(0.5)
+			stan = e.modul.nowy(nil)
+		end
+		gotowe[e.id] = { id = e.id, modul = e.modul, stan = stan }
+	end
+	if moj ~= nr then return end -- w międzyczasie kliknięto inny
+	e.studio(workspace, Lighting)
+	local k = e.modul.KAMERA
+	kamera.FieldOfView, kamera.CFrame = k[3], CFrame.lookAt(k[1], k[2])
+	t = 0
+	aktywny = gotowe[e.id]
+	aktywny.stan:ustaw(0, kamera.CFrame)
+	aktywny.stan.dom.Parent = workspace
+	workspace:SetAttribute("Gotowy", e.id)
+end
+workspace:GetAttributeChangedSignal("Efekt"):Connect(function() wybierz(workspace:GetAttribute("Efekt")) end)
+task.spawn(wybierz, workspace:GetAttribute("Efekt"))
+
 RunService.PreRender:Connect(function(dt)
 	ekran.Enabled = not workspace:GetAttribute("BezPrzyciskow")
+	if not aktywny then return end
+	local D = aktywny.modul.DLUGOSC
 	local skok = workspace:GetAttribute("UstawCzas")
 	if skok then
 		t = skok
 		workspace:SetAttribute("UstawCzas", nil)
 	end
 	local tempo = workspace:GetAttribute("Tempo")
-	local n = (t + math.min(dt, 0.1) * tempo) % Atak.DLUGOSC
-	efekt:pylDo(t, n, tempo)
+	local n = (t + math.min(dt, 0.1) * tempo) % D
+	aktywny.stan:pylDo(t, n, tempo)
 	t = n
-	efekt:ustaw(t, kamera.CFrame)
+	aktywny.stan:ustaw(t, kamera.CFrame)
 	workspace:SetAttribute("Czas", t)
 end)
