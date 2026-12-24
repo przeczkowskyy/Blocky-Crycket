@@ -595,6 +595,26 @@
    "prompt": "One majestic ancient dragon roar, very deep and huge with a rolling throaty growl, powerful but not screechy, short cave echo. Clean video game sound effect, about 1.6 seconds long, a single event, no speech, no human voice, no words, no background music, no background noise.",
    "bez": "",
    "zlecenie_higgsfield": "7eea5e5c-9cee-4abd-bd65-fd4fa2fa8914"
+  },
+  {
+   "id": "glos_strzelca",
+   "strzal": "wspolny",
+   "opis": "głos kotka strzelca: cztery nazwy strzałów w jednym nagraniu",
+   "model": "seed_audio",
+   "dlugosc_zamowiona_s": null,
+   "prompt": "Voice of a small heroic cartoon cat, a football striker: young, bright and bold voice with a light rasp, full of energy, like an action hero calling out a special move. In English he shouts four move names, with two seconds of complete silence between them. First, explosive and proud: \"SONIC FRACTURE!\" Second, fierce and fiery: \"NINE LIVES!\" Third, dramatic and powerful, drawn out: \"INKBORN DRAGON!\" Fourth, cool, low and dangerous: \"ZERO HOUR!\" Only these words, very clear pronunciation, close microphone, dry studio recording, no music, no sound effects, no echo, no background noise.",
+   "bez": "",
+   "zlecenie_higgsfield": "231c9207-9e15-4485-a361-0240682e1d01"
+  },
+  {
+   "id": "glos_bramkarza",
+   "strzal": "bramkarz",
+   "opis": "głos kotka bramkarza: LUCKY FORTRESS",
+   "model": "seed_audio",
+   "dlugosc_zamowiona_s": null,
+   "prompt": "Voice of a big sturdy cartoon cat, a football goalkeeper: warm, deep, confident and brave voice, like a heroic guardian calling out a special move. In English he shouts one move name, powerful and proud: \"LUCKY FORTRESS!\" Only these two words, very clear pronunciation, close microphone, dry studio recording, no music, no sound effects, no echo, no background noise.",
+   "bez": "",
+   "zlecenie_higgsfield": "f8d59c61-a348-47af-b01d-dc361bd2bfec"
   }
  ]
 }

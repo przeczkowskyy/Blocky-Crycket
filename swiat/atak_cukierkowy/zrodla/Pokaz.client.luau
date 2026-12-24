@@ -66,6 +66,31 @@ workspace:GetAttributeChangedSignal("Tempo"):Connect(odswiezTempo)
 odswiezTempo()
 ekran.Parent = Players.LocalPlayer:WaitForChild("PlayerGui")
 
+---------------------------------------------------------------- dźwięk
+-- Wszystkie ścieżki są w jednym pliku (swiat/strzaly_dzwiek/arkusz.py, arkusz.json): tu tylko sekunda, w której zaczyna się każda.
+local SCIEZKI = { SonicFracture = 0, NineLives = 9.4, InkbornDragon = 20.2, ZeroHour = 31.6 }
+local SoundService = game:GetService("SoundService")
+local glos, wyjscie, kabel = Instance.new("AudioPlayer"), Instance.new("AudioDeviceOutput"), Instance.new("Wire")
+glos.Name, glos.Asset = "SciezkiStrzalow", "rbxassetid://134887974120675"
+kabel.SourceInstance, kabel.TargetInstance = glos, wyjscie
+glos.Parent, wyjscie.Parent, kabel.Parent = SoundService, SoundService, SoundService
+local poprawka = 0
+local function graj(id, chwila, tempo, skok)
+	local od = SCIEZKI[id]
+	if not od or tempo < 0.2 or not glos.IsReady then -- przy prawie zatrzymanym obrazie słychać by było sam pomruk
+		if glos.IsPlaying then glos:Stop() end
+		return
+	end
+	glos.PlaybackSpeed = tempo
+	local ma, teraz = od + chwila + 0.05 * tempo, os.clock() -- wyprzedzenie: tyle dźwięk czeka na odtworzenie
+	if not glos.IsPlaying then
+		glos.TimePosition = ma
+		glos:Play()
+	elseif skok or (math.abs(glos.TimePosition - ma) > 0.08 and teraz - poprawka > 0.5) then
+		glos.TimePosition, poprawka = ma, teraz
+	end
+end
+
 ---------------------------------------------------------------- wybór efektu
 local gotowe, aktywny, t, nr = {}, nil, 0, 0
 local function wybierz(id)
@@ -76,6 +101,7 @@ local function wybierz(id)
 	local moj = nr
 	zaznaczEfekt(e.id)
 	if aktywny then aktywny.stan.dom.Parent = nil end
+	glos:Stop()
 	aktywny = nil
 	-- budowa siatek trwa chwilę, więc każdy efekt powstaje raz, a potem tylko się chowa
 	if not gotowe[e.id] then
@@ -116,6 +142,7 @@ RunService.PreRender:Connect(function(dt)
 	local tempo = workspace:GetAttribute("Tempo")
 	local n = (t + math.min(dt, 0.1) * tempo) % D
 	aktywny.stan:pylDo(t, n, tempo)
+	graj(aktywny.id, n, tempo, skok ~= nil or n < t)
 	t = n
 	aktywny.stan:ustaw(t, kamera.CFrame)
 	workspace:SetAttribute("Czas", t)

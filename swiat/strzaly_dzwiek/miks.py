@@ -56,7 +56,7 @@ def glosnosc(x):
     return 20 * np.log10(obwiednia(y, 0.1).max() + 1e-9)
 
 
-def dzwiek(nazwa, od=None, do=None, tempo=1.0, wspak=False, cieplo=0.0, gora=0.0, dol=35, wejscie=0.002, wyjscie=0.06, slizg=None, **_):
+def dzwiek(nazwa, od=None, do=None, tempo=1.0, wspak=False, cieplo=0.0, gora=0.0, dol=35, wejscie=0.002, wyjscie=0.06, slizg=None, zwarcie=1.0, sala=0.0, **_):
     """Jeden dźwięk po obróbce: próbki o wyrównanej głośności i miejsce ataku (s)."""
     x = wczytaj(nazwa)
     x = x[int((od or 0) * SR): int(do * SR) if do else None]
@@ -65,6 +65,9 @@ def dzwiek(nazwa, od=None, do=None, tempo=1.0, wspak=False, cieplo=0.0, gora=0.0
     if tempo != 1.0:  # szybciej = wyżej, jak na taśmie
         n = int(len(x) / tempo)
         x = np.interp(np.arange(n) * tempo, np.arange(len(x)), filtr(x, "lowpass", 20000 / tempo) if tempo > 1 else x)
+    if zwarcie != 1.0:  # szybciej bez zmiany wysokości głosu
+        x = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-f", "f64le", "-ar", str(SR), "-ac", "1", "-i", "-", "-af", f"atempo={zwarcie}",
+                                          "-f", "f64le", "-"], input=x.tobytes(), capture_output=True, check=True).stdout).copy()
     if slizg:  # ton jedzie w górę: prędkość odtwarzania rośnie od pierwszej do drugiej wartości
         n = int(len(x) / np.mean(slizg))
         x = np.interp(np.cumsum(np.linspace(*slizg, n)), np.arange(len(x)), x)
@@ -75,6 +78,11 @@ def dzwiek(nazwa, od=None, do=None, tempo=1.0, wspak=False, cieplo=0.0, gora=0.0
         x = x * (1 - 0.35 * cieplo) + cieplo * filtr(filtr(n, "highpass", 110), "lowpass", 1400)
     if gora:
         x = x + gora * filtr(x, "highpass", 900)
+    if sala:  # krótki pogłos dużej areny
+        t = np.arange(int(0.9 * SR)) / SR
+        echo = filtr(np.random.default_rng(7).standard_normal(len(t)) * np.exp(-t / 0.16) * (t > 0.018), "bandpass", (250, 5000))
+        mokry = signal.fftconvolve(np.concatenate([x, np.zeros(len(t))]), echo)[: len(x) + len(t)]
+        x = np.concatenate([x, np.zeros(len(t))]) / abs(x).max() + sala * mokry / abs(mokry).max()
     e = obwiednia(x)
     prog = e > 0.10 * e.max()
     atak = max(0, np.argmax(prog) - int(0.004 * SR))
@@ -93,7 +101,7 @@ def dzwiek(nazwa, od=None, do=None, tempo=1.0, wspak=False, cieplo=0.0, gora=0.0
 def sciezka(strzal):
     D, lista, uderzenia = kiedy.STRZALY[strzal]
     n = int(round(D * SR))
-    tor = np.zeros((n, 2))
+    tor, glosy, pod = np.zeros((n, 2)), np.zeros((n, 2)), np.zeros(n)
     pamiec = {}
     for t, nazwa, db, opcje in lista:
         klucz = (nazwa, tuple(sorted(opcje.items(), key=str)))
@@ -109,7 +117,12 @@ def sciezka(strzal):
             if start + 0.08 < h and not opcje.get("bez_ciszy"):
                 g *= 1 - (1 - kiedy.CISZEJ) * np.clip((np.arange(len(x)) / SR + start - h + 0.09) / 0.07, 0, 1)
         k = (pan + 1) * np.pi / 4
-        np.add.at(tor, i, np.stack([x * np.cos(k), x * np.sin(k)], 1) * g[:, None] * np.sqrt(2) * 0.9)
+        if opcje.get("glos"):  # słowa mają być zrozumiałe: reszta cichnie pod głosem
+            np.maximum.at(pod, i, np.minimum(1, obwiednia(x, 0.08) / (0.25 * obwiednia(x, 0.08).max())))
+        np.add.at(glosy if opcje.get("glos") else tor, i, np.stack([x * np.cos(k), x * np.sin(k)], 1) * g[:, None] * np.sqrt(2) * 0.9)
+    okno = signal.windows.hann(int(0.16 * SR) | 1)
+    pod = signal.fftconvolve(np.tile(pod, 3), okno / okno.sum(), "same")[n: 2 * n]
+    tor = tor * (1 - (1 - kiedy.POD_GLOSEM) * np.clip(pod, 0, 1))[:, None] + glosy
     x = wyrownaj(tor, kiedy.WZMOCNIENIE_DB)
     return wyrownaj(tor, kiedy.WZMOCNIENIE_DB + CEL_LUFS - glosnosc_calosci(x))
 

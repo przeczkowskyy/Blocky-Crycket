@@ -6,6 +6,14 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-24 18:34 · Claude Code u Pawła (strzały z kotkiem: dźwięk słychać w szkicu, doszedł głos z nazwą)
+- **Prośby Pawła (24.12, czat):** „wgraj dzwiek bo nie slysze”; potem głos mówiący nazwę umiejętności przy odpaleniu animacji.
+- **W szkicu w Studio:** gra pierwsza wersja dźwięku, jeszcze bez głosu (zasób 134887974120675, moderacja w toku). Dźwięk idzie za animacją, także w zwolnieniu i przy pauzie; różnica w Play średnio do 49 ms, najwięcej 71 ms.
+- **Głos:** kotek krzyczy SONIC FRACTURE, NINE LIVES, INKBORN DRAGON i ZERO HOUR, zawsze przed kopnięciem. Analiza dźwięku w Higgsfield rozpoznała wszystkie cztery nazwy. Jest też głos bramkarza na później.
+- **Filmy:** z głosem, z dźwiękiem MP3, bo podgląd w VS Code nie grał poprzedniego formatu. Tylko lokalnie.
+- **Otwarte:** wersja z głosem nie jest wgrana do Roblox. Nikt nie słuchał jej jeszcze na telefonie.
+- **Pliki:** `swiat/strzaly_dzwiek/`, `assets/audio/arkusz/strzaly_kotka_glos.ogg`, `swiat/atak_cukierkowy/zrodla/Pokaz.client.luau`, [[Pipeline assetów]]. Status: `propozycja`.
+
 ## 2026-12-24 18:21 · Claude Code u Pawła (nowy sklep w Studio: jajko premium, sety, Demigod; sprzedaż nowych rzeczy wyłączona)
 - **Sklep (punkty 9, 13, 13.1, 14 listy Pawła, D-336):** duże karty na przewijanej liście. Na górze STARCANDY EGG z sześcioma petami i szansami, niżej set klasy z kotkiem na banerze i kwadracikami przedmiotów, potem rasa Demigod i dotychczasowe produkty.
 - **Uwagi Pawła z 24.12:** ciemny obrys dostało całe pole sklepu, karta setu i okno nowych petów. Ikony części setu są mniejsze (62% kwadratu zamiast 76%) i nie wychodzą poza ramki.

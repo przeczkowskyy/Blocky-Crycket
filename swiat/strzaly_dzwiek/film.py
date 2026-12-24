@@ -41,7 +41,7 @@ def jeden(nazwa):
     wynik = plik.with_name(plik.stem + "_dzwiek.mp4")
     # dźwięk rusza o p wcześniej, czyli od chwili p swojej pętli; dwa przebiegi w normalnym tempie
     ff("-t", 2 * D, "-i", plik, "-stream_loop", 3, "-ss", max(0, p), "-i", TU / "podglad" / f"{nazwa}.wav", "-map", "0:v", "-map", "1:a",
-       "-t", 2 * D, "-c:v", "copy", "-c:a", "aac", "-b:a", "224k", "-movflags", "+faststart", wynik)
+       "-t", 2 * D, "-c:v", "copy", "-c:a", "libmp3lame", "-b:a", "256k", "-movflags", "+faststart", wynik)
     krotki = TU / "podglad" / f"_{nazwa}.mp4"
     ff("-t", D, "-i", wynik, "-c", "copy", krotki)
     return f"{nazwa}: obraz wyprzedza o {p * 1000:.0f} ms, {wynik.relative_to(TU.parent)}"

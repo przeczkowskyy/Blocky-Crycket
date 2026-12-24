@@ -77,6 +77,13 @@
       "kto": "Paweł",
       "kiedy": "2026-12-23 00:43",
       "dlugosc_s": 2.85
+    },
+    {
+      "plik": "assets/audio/arkusz/strzaly_kotka.ogg",
+      "sha256": "e4797a2c226f4a0cc4dd5c5f2112f09c010f3ce5178dfc4e76afb32ef9ced4c2",
+      "kto": "Paweł",
+      "kiedy": "2026-12-24 18:21",
+      "dlugosc_s": 43.6
     }
   ]
 }
