@@ -6,6 +6,13 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-24 22:30 · Claude Code u Karola (serial: dźwięk odcinka 3 gotowy; osobne okno do szukania twórców)
+- **Odcinek 3, „My First Boss Fight”:** ścieżka dźwiękowa gotowa do odsłuchu, 82 s. Lektor, Strażnik Gaju, Blocky, tata, babcia, efekty i dwa utwory. Obrazu jeszcze nie ma.
+- **Koszt:** 36,6 kredytu, dwa razy więcej niż szacowane 15–20. Licznik tygodnia ma teraz 125,8 kredytu; dźwięk Karol dopuścił bez pytania, ale nowe obrazy i wideo w tym tygodniu tylko po zgodzie.
+- **Niesprawdzone:** brzmienie. Agent mierzy głośność i rozpoznawalność słów, głosy ocenia Karol.
+- **Polecenie Karola (24.12, czat):** „rozpocznijmy poszukiwania streamerów lub kogoś podobego, kto by zagrał na jego streamie w gre. lub ocenił i wypromowal”. Pracuje nad tym osobne okno „Twórcy i streamerzy”. Do nikogo nie pisze, wiadomości wysyła Karol.
+- **Pliki:** [[Serial — odcinek 3, My First Boss Fight (scenariusz, propozycja)]], [[Zadania]], `swiat/serial_film/czasy3.py`, `dzwiek3.py`, `odsluch.py`, `odsluch2.py`, `odsluch3.py`.
+
 ## 2026-12-24 22:35 · Claude Code u Pawła (szkice strzałów z kotkiem: nowy dźwięk w Roblox, nic w grze)
 - **Wgrane za zgodą Pawła (24.12, czat: „wgraj dzwieki”):** jeden plik z czterema strzałami i oboma pojedynkami, zasób `98242704767304`, moderacja w toku. Strzelec ma w nim mocniejszy japoński akcent, a drugi pojedynek (Nine Lives kontra Tidal Claw) gra już w szkicu z dźwiękiem. Zastępuje zasób `100879512869430`.
 - **Limit:** według rejestru to 7. z 10 wgrań dźwięku w grudniu.
