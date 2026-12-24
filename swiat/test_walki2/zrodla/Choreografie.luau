@@ -77,6 +77,59 @@ Ch.ATAK_BRONI = {
 	-- grot = 1,09: od środka mniejszej strzały do czubka (3.12.2026; dawniej odtwarzacz zakładał 2,1)
 	luk = { styl = "pocisk", pocisk = "strzala_zwykla", wybuch = "cios_candy", predkosc = 22, grot = 1.09 },
 }
+--[[ CZUCIE ZWYKŁEGO CIOSU (24.12.2026, polecenie Pawła: „poprawił animacje uników, ataków podstawowych, krytyka (…) dymki”).
+	Tylko zdarzenia BEZ umiejętności: cios, krytyk, unik i blok; umiejętności grają swoje scenki (D-326) po staremu. Czas
+	zdarzenia, chwila trafienia i liczby są z dziennika — tu jest tylko to, jak ten czas wygląda.
+	Rytm ciosu wręcz: zamach → `zawis` na szczycie → `uderzenie` (opadnięcie broni) → zatrzymanie klatki → reakcja celu.
+	Siła reakcji s = pierwiastek z (obrażenia / życie celu / norma), w granicach `sila`; mnoży odrzut, pochylenie, zgniecenie,
+	zatrzymanie klatki, rozbłysk i wielkość liczby. ]]
+Ch.CZUCIE = {
+	uderzenie = 0.13, zawis = 0.11, zawisKryt = 0.2, -- s czasu sceny
+	norma = 0.12, sila = { 0.45, 1.6 }, silaKryt = 1.3, -- krytyk nigdy nie jest słabszy niż silaKryt
+	odrzut = 1.15, odrzutKryt = 2.1, podskokKryt = 1.15, -- studs przy s = 1
+	stop = { 0.03, 0.08 }, stopKryt = 0.14, stopBlok = 0.05, -- s rzeczywiste (od najsłabszego do najmocniejszego ciosu)
+	-- krytyk zwykłym ciosem: scena zwalnia na szczycie zamachu, uderzenie gra pełną prędkością, potem klatka staje i cel leci
+	-- wolno. Całość jest krótsza od dawnego zwolnienia 0,22 przez 0,7 s (4,2 s na ekranie → ok. 2,7 s)
+	krytZamach = 0.5, krytLot = { od = 0.07, czas = 0.34, tempo = 0.34 },
+	-- unik: najkrótsze zwolnienie w chwili, gdy broń mija cel
+	unik = { przed = 0.06, po = 0.06, tempo = 0.7 },
+	-- rozbłysk stoi tyle drogi od powierzchni celu ku końcowi broni (0 = na celu, 1 = na broni), nie na twarzy atakującego
+	kuBroni = 0.35,
+}
+-- rodzaj broni w łapie → wybuch (Efekty3D: Wybuch.<nazwa>), mnożniki odrzutu i zgniecenia, skręt celu (stopnie), słowa w dymku.
+-- Bez pola wybuch: zostaje własny rozbłysk pocisku. Potwory: CZUCIE_POTWORA (klucz aktora), reszta: CZUCIE_ZWYKLE.
+Ch.CZUCIE_BRONI = {
+	miecz = { wybuch = "cios_ciecie", odrzut = 1, zgniot = 0.8, skret = 11, slowa = { "SLASH!", "SWISH!" } },
+	topor = { wybuch = "cios_rabniecie", odrzut = 1.1, zgniot = 1.1, skret = 5, slowa = { "CHOP!", "CRACK!" } },
+	mlot = { wybuch = "cios_lupniecie", odrzut = 1.25, zgniot = 1.4, skret = 0, slowa = { "BONK!", "POW!" } },
+	dzida = { wybuch = "cios_pchniecie", odrzut = 1.15, zgniot = 0.6, skret = 4, slowa = { "POKE!", "JAB!" } },
+	sztylet = { wybuch = "cios_pchniecie", odrzut = 0.8, zgniot = 0.6, skret = 8, slowa = { "SLICE!", "JAB!" } },
+	proca = { wybuch = "cios_kulka", odrzut = 0.85, zgniot = 1, skret = 6, slowa = { "POP!", "BONK!" } },
+	luk = { wybuch = "cios_kulka", odrzut = 0.95, zgniot = 0.7, skret = 5, slowa = { "ZING!", "THUNK!" } },
+	kostur = { odrzut = 0.9, zgniot = 0.8, skret = 0, slowa = { "ZAP!", "POOF!" } },
+}
+Ch.CZUCIE_ZWYKLE = { wybuch = "cios_lupniecie", odrzut = 1, zgniot = 1, skret = 0, slowa = { "POW!", "BAM!" } }
+Ch.CZUCIE_POTWORA = {
+	lesny_slime = { wybuch = "cios_plask", odrzut = 0.9, zgniot = 1.2, skret = 0, slowa = { "SPLAT!", "BOING!" } },
+	cierniowy_wilk = { wybuch = "cios_klapniecie", odrzut = 1, zgniot = 0.8, skret = 6, slowa = { "CHOMP!", "SNAP!" } },
+	muchomornik = { wybuch = "cios_plask", odrzut = 0.9, zgniot = 1.3, skret = 0, slowa = { "BOING!", "POOF!" } },
+	lesny_troll = { wybuch = "cios_lupniecie", odrzut = 1.3, zgniot = 1.5, skret = 0, slowa = { "SMASH!", "BONK!" } },
+	straznik_lasu = { wybuch = "cios_lupniecie", odrzut = 1.3, zgniot = 1.5, skret = 0, slowa = { "SMASH!", "THUD!" } },
+	rechotek = { wybuch = "cios_plask", odrzut = 0.9, zgniot = 1.2, skret = 0, slowa = { "SPLAT!", "BOING!" } },
+	klodoklap = { wybuch = "cios_klapniecie", odrzut = 1.1, zgniot = 1, skret = 4, slowa = { "CHOMP!", "SNAP!" } },
+	ropucha_z_chatka = { wybuch = "cios_plask", odrzut = 1.1, zgniot = 1.3, skret = 0, slowa = { "SPLAT!", "THUD!" } },
+	straznik_topieli = { wybuch = "cios_lupniecie", odrzut = 1.3, zgniot = 1.4, skret = 0, slowa = { "SMASH!", "THUD!" } },
+	zwijogon = { wybuch = "cios_ciecie", odrzut = 0.9, zgniot = 0.7, skret = 9, slowa = { "SWISH!", "SLAP!" } },
+	gebokwiat = { wybuch = "cios_klapniecie", odrzut = 1, zgniot = 0.9, skret = 0, slowa = { "CHOMP!", "SNAP!" } },
+	waz_stu_lian = { wybuch = "cios_klapniecie", odrzut = 1.1, zgniot = 0.9, skret = 5, slowa = { "CHOMP!", "SNAP!" } },
+	skorpion_cierniogon = { wybuch = "cios_pchniecie", odrzut = 1, zgniot = 0.7, skret = 5, slowa = { "SNIP!", "JAB!" } },
+	orzel_wichroskrzydly = { wybuch = "cios_ciecie", odrzut = 1, zgniot = 0.7, skret = 8, slowa = { "SWISH!", "SLASH!" } },
+}
+Ch.CZUCIE_POTWORA.wojownik, Ch.CZUCIE_POTWORA.zwiadowca, Ch.CZUCIE_POTWORA.mag = Ch.CZUCIE_BRONI.miecz, Ch.CZUCIE_BRONI.sztylet, Ch.CZUCIE_BRONI.kostur
+--[[ Kiedy przy zwykłym trafieniu pada słowo (POW!, BONK!, SLASH!): szansa przy słabym i mocnym ciosie (s ≥ mocny), a przy tempie
+	×2 i ×3 mnożnik `szybko`; przy ×4 wcale. Losowanie z ziarna walki i numeru zdarzenia, więc powtórka wygląda tak samo. ]]
+Ch.SLOWA = { szansa = 0.28, szansaMocny = 0.75, mocny = 1.12, szybko = 0.5, umiejetnosc = { "BOOM!", "POW!" } }
+
 -- umiejętność według rodzaju broni (jak UMIEJETNOSCI_AKTORA: wpis zastępuje ogólny, pola POLA_CZASU takie same jak we
 -- wpisie ogólnym — test pilnuje; zmienia się tylko wygląd): z procy leci zatruty kamyk zamiast strzały
 Ch.UMIEJETNOSCI_BRONI = {

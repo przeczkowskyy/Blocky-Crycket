@@ -11,6 +11,24 @@
 > ekranie. Gracz podchodzi do tablicy, wybiera klasę, przeciwnika i poziom, i ogląda walkę policzoną przez silnik v2.
 > Wzór i punkt odniesienia: prototyp v1 w `swiat/test_walki_roblox/` (zostaje bez zmian, obok).
 
+## Zwykły cios i dymki (24.12.2026)
+
+Polecenie Pawła z 24.12: „poprawił animacje uników, ataków podstawowych, krytyka (…) dymki”. Zmienia się tylko obraz: chwila
+trafienia, obrażenia, szanse i kolejność zdarzeń są z dziennika po staremu, a umiejętności grają swoje scenki.
+
+- **Cios** (`Choreografie.CZUCIE`): zamach z zawisem, szybkie uderzenie, krótkie zatrzymanie i reakcja celu. Siła reakcji zależy
+  od tego, ile życia cel stracił.
+- **Broń** (`CZUCIE_BRONI`, `CZUCIE_POTWORA`): każda ma własny rozbłysk i słowa w dymku, np. miecz „SLASH!”, młot „BONK!”.
+- **Krytyk:** zwolnienie na szczycie zamachu, uderzenie w pełnym tempie, potem wolny lot celu. Całość trwa ok. 2,7 s zamiast 4,2 s.
+- **Unik:** krótkie zwolnienie i jasny ślad postaci w miejscu, z którego uskoczyła. **Blok:** krąg na tarczy, iskry lecą w atakującego.
+- **Napisy** (`InterfejsWalki2`): obłok = zdarzenie, sama liczba = obrażenia lub leczenie (mocniejszy cios, większa liczba),
+  tabliczka z ikoną i liczbą tur = nałożony stan. Napisy wracają do puli zamiast powstawać od nowa.
+- **Częstość słów:** `Choreografie.SLOWA`; przy ×2 i ×3 rzadziej, przy ×4 wcale.
+- **Podgląd bez Studio:** `testy/podglad_ciosow.py` (arkusze klatek), `--dymki` (same napisy), `--cala` (napisy w całej walce).
+  Test: `testy/test_dymkow.py`.
+
+Opisy krytyka i napisów w starszych etapach niżej (gwiazda „KRYTYK!”, zwolnienie 0,22 przez 0,7 s) to stan sprzed tej zmiany.
+
 **Etap 1** zrobił kontener z leśną areną, ośmiu aktorów z własnymi klipami z danych i porównanie obrysu.
 **Etap 2** dodał: serwer (wybór z zamkniętej listy → postać wzorcowa → `Silnik.symuluj` → dziennik),
 odtwarzacz całego dziennika v2 z choreografią każdej umiejętności, efektami na postaciach, kamerą i finałem,
@@ -241,8 +259,9 @@ kamera i logika odtwarzacza bez zmian.
   przygaszony i przekreślony), SKIP (`WalkaBtnSzerokiZolty`; przy pierwszej walce z gatunkiem w jego miejscu
   „FIRST ENCOUNTER — NO SKIP”, D-078) — jeden rząd (UIListLayout), ukryty przycisk nie zostawia dziury. Wstęga nazwy
   umiejętności, gdy spada na dół ekranu (telefon), idzie w lewy dolny róg.
-- **Dymki komiksowe** (grafika `DymekKomiks` z wyklucia jajka, wzór `dymek()` z `JajkoKoroweClient`): POW! przy trafieniu
-  (`E8452C`), CRIT! (`F08A1D`), MISS! (unik przeciwnika) / DODGE! (unik gracza) (`2F9BE8`), BLOCK! (szary), REVIVE!
+- **Dymki komiksowe** (od 24.12.2026 obłok z zaokrąglonych ramek, `Interfejs:_oblok`; słowo zależy od broni; krytyk to
+  „CRITICAL!” z liczbą w środku — patrz „Zwykły cios i dymki (24.12.2026)”): POW! przy trafieniu
+  (`E8452C`), CRITICAL! (`F0801D`), MISS! (unik przeciwnika) / DODGE! (unik gracza) (`2F9BE8`), BLOCK! (szary), REVIVE!
   (zielony). Dymek jest pozycją w stosie napisów postaci (ta sama ocena miejsc — nie wchodzi na tabliczki, przyciski,
   wstęgę ani małą postać), wchodzi z „pop”, po lewej stronie postaci grafika jest odbita (ogonek do postaci).
   Liczby obrażeń i napisy nad postaciami w Luckiest Guy; minus jako „-”. Napisy efektów po angielsku tłumaczy
@@ -258,7 +277,7 @@ kamera i logika odtwarzacza bez zmian.
   `Choreografie.MODYFIKATORY`: „+4% HP · +2% damage”, „+2 turns of burn”, kropka dziesiętna), panel tablicy
   (`WyborWalki2`), komunikaty odmowy i podpowiedź E (`KlientWalki2`, `SerwerWalki2`) oraz napisy tablicy w świecie
   (`budowa/arena.luau`, `zbuduj.py --skrypty` przepisuje stare). Przy tempie ×4 nie ma dymka POW! (ciosy idą gęsto) —
-  zostają CRIT!, BLOCK!, MISS!/DODGE!, REVIVE!. Próby `testy/test_poprawek_play.py` i `testy/test_v3_play.py`
+  zostają CRITICAL!, BLOCK!, MISS!/DODGE!, REVIVE!. Próby `testy/test_poprawek_play.py` i `testy/test_v3_play.py`
   szukają już angielskich napisów.
 
 ## Etap 10 — dziennik v3 i pomijanie walk (17.11.2026, bez Studio)

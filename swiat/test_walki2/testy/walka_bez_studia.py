@@ -219,8 +219,9 @@ class AktorDane:
             self.pamiec[k] = w
         return self.pamiec[k]
 
-    def policz(self, tory):
-        """Poza z torów Klipy (nazwa, czas, waga, wydluz) — ten sam przepis co Klipy.zastosuj i zastosujWydluzenia."""
+    def policz(self, tory, nakladki=None):
+        """Poza z torów Klipy (nazwa, czas, waga, wydluz) — ten sam przepis co Klipy.zastosuj i zastosujWydluzenia.
+        nakladki = {indeks kości: CF} z Klipy.ustawNakladke (zgniecenie przy trafieniu): Transform = klip * nakładka."""
         ID = ((0.0, 0.0, 0.0), (1.0, 0.0, 0.0, 0.0))
 
         def lacz(a, b, u):
@@ -244,6 +245,8 @@ class AktorDane:
             if wagi[n] < 1:
                 p = lacz(ID, p, wagi[n])
             T[n] = (_mac(p[1]), tuple(p[0]))
+        for n, cf in (nakladki or {}).items():
+            T[n] = G.razy(T.get(n, (G.I3, (0.0, 0.0, 0.0))), (cf.m, cf.p.t()))
         for nazwa, czas, waga, _p, wyd in tory:
             opis = wyd and waga > 0 and (self.d.get("wydluzenia") or {}).get(nazwa)
             for s in opis or ():
@@ -804,7 +807,8 @@ class Walka:
             a.ziemia = naCF(a.czesci["HumanoidRootPart"].d["CFrame"] * CF(V3(*a.d["hrp"])).odwr())
             if a.nakladka:
                 a.ziemia, a.nakladka = naCF(a.nakladka * a.ziemia), None
-            a.policz(tory)
+            nak = o.get("klipy").get("nakladki")
+            a.policz(tory, {int(n): cf for n, cf in nak.d.items()} if nak is not None else None)
             a.tor = tory[-1][:2] if tory else ("-", 0)
             hrp = a.czesci["HumanoidRootPart"].d["CFrame"]
             a.odswiez()

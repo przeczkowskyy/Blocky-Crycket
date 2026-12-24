@@ -362,6 +362,10 @@ WYGLADY_DZUNGLI = ("sen", "kamuflaz", "ruiny")
 WYGLADY_DAWNE = ("babelki", "ogien", "krople", "gwiazdki", "lod", "pnacza", "odlamki", "kamienie", "banka", "blask")
 WYBUCHY_DAWNE = ("iskra", "ogien", "lod", "kwas", "trucizna", "zarodniki", "kamien", "zloto", "bariera", "blask", "cios",
                  "krytyk", "blok", "tarcza")
+# rozbłyski zwykłego ciosu (24.12.2026): biorą cegiełki ScenkiWalki.narzedzia i czwarty argument o; bryły wracają do puli
+WYBUCHY_CIOSU = ("cios_ciecie", "cios_rabniecie", "cios_lupniecie", "cios_pchniecie", "cios_kulka", "cios_klapniecie", "cios_plask",
+                 "kryt_zwykly", "blok_odbicie", "ladowanie")
+CIOS = {"czas": 0.75, "bryl": 100}      # najdłuższy rozbłysk (s sceny) i najwięcej brył naraz (scenki umiejętności: 130)
 TEMPA = (1, 2, 4)
 
 
@@ -405,7 +409,8 @@ class TestEfektow(unittest.TestCase):
 
     def test_1_modul_i_rejestry(self):
         for rejestr, nazwy in (("POCISKI", ("iskra", "strzala", "strzala_zwykla", "kula_ognia", "lod", "kwas", "pylek", "jad", "kamyk", "kamyk_trujacy")),
-                               ("WYBUCHY", WYBUCHY_DAWNE + ("pylek", "jad", "ukaszenie", "liscie", "kokos", "kamuflaz", "ruiny")),
+                               ("WYBUCHY", WYBUCHY_DAWNE + ("pylek", "jad", "ukaszenie", "liscie", "kokos", "kamuflaz", "ruiny")
+                                + WYBUCHY_CIOSU),
                                ("WYGLADY", WYGLADY_DAWNE + WYGLADY_DZUNGLI)):
             self.assertEqual(self.s.rejestry[rejestr], set(nazwy), rejestr)
 
@@ -426,6 +431,32 @@ class TestEfektow(unittest.TestCase):
                     self.assertEqual(self.s.ostrzezenia, [], "błąd wykonania w kroku efektu")
                     zostalo = self.s.zywe(od)
                     self.assertEqual([t.get("Name") for t in zostalo], [], "po końcu efektu zostały instancje")
+
+    def test_2b_rozblyski_zwyklego_ciosu(self):
+        """Cios każdej broni, krytyk, blok, lądowanie i powidok uniku: krótkie, w budżecie brył, bez śladu po końcu."""
+        s = self.s
+        s.E.set("narzedzia", s.scenki.get("narzedzia"))
+        dane = [(n, sila, None) for n in WYBUCHY_CIOSU for sila in (0.45, 1.0, 1.6)]
+        dane += [("kryt_zwykly", 1.3, rodzaj) for rodzaj in WYBUCHY_CIOSU[:7]] + [("powidok", 1.0, None)]
+        for nazwa, sila, rodzaj in dane:
+            for tempo in TEMPA:
+                with self.subTest(efekt=nazwa, sila=sila, rodzaj=rodzaj, tempo=tempo):
+                    od = len(s.inst)
+                    if nazwa == "powidok":
+                        s.wolaj("powidok", s.aktor(), ATR)
+                    else:
+                        s.wolaj("wybuch", nazwa, ATR, 1.2, s.tab(kier=ATR, ziemia=ATR, sila=sila, rodzaj=rodzaj))
+                    kroki, szczyt = 0, 0
+                    while s.indeksuj(s.fx, "aktywne").dlugosc() > 0:
+                        s.wolaj("krok", tempo / 60)
+                        kroki += 1
+                        szczyt = max(szczyt, sum(1 for t in s.zywe() if t.get("ClassName") in CZESCI))
+                        self.assertLess(kroki * tempo / 60, CIOS["czas"] + tempo / 60, "rozbłysk trwa za długo")
+                    self.assertGreater(szczyt, 3, "efekt niczego nie pokazał")
+                    self.assertLessEqual(szczyt, CIOS["bryl"])
+                    self.assertEqual(s.ostrzezenia, [])
+                    self.assertEqual([t.get("Name") for t in s.zywe(od)], [])
+        self.assertEqual(s.od_nowa(), [], "po wyczysc() zostały instancje")
 
     def test_3_ozdoby_statusow(self):
         """Każda ozdoba statusu: tworzy się, idzie krokami (także z pulsem) i znika po zniszcz()."""

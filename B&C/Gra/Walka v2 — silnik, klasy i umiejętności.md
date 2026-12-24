@@ -230,6 +230,14 @@ Zrobione tak, jak w pierwszej opcji — każdą da się zmienić w danych albo w
 - Pasywki pokazują się raz, na starcie walki. Stany (Burn, Poison, Slow…) mają ozdobę na postaci, dopóki trwają.
 - Efekty nie zmieniają obrażeń ani czasu tur. Zasady i przepisy: skill `animacje-i-efekty`, `references/walka.md`.
 
+### Zwykły cios, krytyk, unik, blok i dymki (polecenie Pawła z 24.12.2026)
+- **Cios:** każda broń ma własny rozbłysk i słowo w dymku („BONK!”, „SLASH!”), a mocniejszy cios mocniej odrzuca cel i pokazuje większą liczbę.
+- **Krytyk:** „CRITICAL!” z liczbą w środku; ok. 2,7 s zamiast 4,2 s.
+- **Unik i blok:** ślad postaci po uniku, iskry odbite od bloku.
+- **Stany:** tabliczka z ikoną, nazwą i liczbą tur; ta sama ikona zostaje na pasku.
+- **Tempo:** przy ×2 i ×3 słów jest mniej, przy ×4 nie ma ich wcale. Krytyk, blok i unik widać zawsze.
+- **Bez zmian:** obrażenia, szanse i czas tur w dzienniku walki. Szczegóły techniczne: `swiat/test_walki2/README.md`.
+
 ### Własne umiejętności potworów (polecenie Pawła z 22.12.2026)
 Paweł: „zróbmy tak, żeby każdy przeciwnik miał unikatowe skille do jego budowy”. Każdy z 25 potworów ma teraz własną nazwę i własny efekt; żaden się nie powtarza, także z umiejętnościami gracza. Obrażenia, stany i czasy tur zostały takie jak w tabelach wyżej. Nowe lub zmienione:
 

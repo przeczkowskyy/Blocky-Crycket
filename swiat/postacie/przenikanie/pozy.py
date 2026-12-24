@@ -14,8 +14,10 @@ przyspawana = kość * CFrame.new(−środek kości) * bryła w spoczynku. To te
 (istniejące lustro — test test_przenikania.py pilnuje, że oba dają to samo do 1e-9).
 CFrame:Lerp = położenie liniowo, obrót po kwaternionach (slerp, krótszą drogą).
 
-Odtwarzacz walki NIE używa nakładek kości (ustawNakladke) — ruch proceduralny (doskok, pochylenie, obrót, zejście
+Ruch proceduralny (doskok, pochylenie, obrót, zejście
 w tył) przesuwa i obraca całego aktora sztywno, więc nie zmienia położenia broni względem głowy i tułowia.
+Wyjątek od 24.12.2026: przy przyjęciu mocnego ciosu odtwarzacz na ok. 0,2 s ściska głowę i tułów nakładką kości
+(OdtwarzaczWalki2: Sesja.zgniec, głowa w dół najwyżej o ok. 0,6 studa przy kocie). Tego ruchu tu nie liczymy.
 """
 import math
 import os

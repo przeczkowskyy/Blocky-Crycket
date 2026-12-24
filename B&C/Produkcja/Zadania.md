@@ -50,8 +50,9 @@ tags: [produkcja, zadania]
 - [x] Bronie w mocniejszym stylu: pierwsza partia 12 sztuk, styl przyjęty przez Pawła (D-340) · agent Pawła · #gra/bc · ✅ 2026-12-24
 - [ ] Bronie w mocniejszym stylu (D-340): trzy poprawki i Las, potem Bagno, Dżungla, Pustynia, Góry, Unique i tarcze; wgranie dopiero po osobnej zgodzie Pawła · agent Pawła · #gra/bc
 - [x] Paweł: ocenić styl pięciu gładkich petów Lasu — przyjęty (D-341) · Paweł · #gra/bc · ✅ 2026-12-24
-- [ ] Pety w gładkim stylu (D-341): poprawki trzech petów Lasu, potem Bagno, Dżungla, Pustynia, Góry i Lodowiec (25 petów); wgranie dopiero po osobnej zgodzie Pawła · agent Pawła · #gra/bc
-- [ ] Walka: ciosy, uniki, kryty, dymki, powiadomienia o obrażeniach i efektach; bez zmian obrażeń i szans · agent Pawła · #gra/bc
+- [ ] Pety w gładkim stylu (D-341): Las i Bagno gotowe (24.12), w toku Dżungla, potem Pustynia, Góry i Lodowiec; wgranie dopiero po osobnej zgodzie Pawła · agent Pawła · #gra/bc
+- [x] Walka: ciosy, uniki, kryty, dymki, powiadomienia o obrażeniach i efektach; bez zmian obrażeń i szans — w Studio, sprawdzone w Play ([[Walka v2 — silnik, klasy i umiejętności]]) · agent Pawła · #gra/bc · ✅ 2026-12-24
+- [ ] Paweł: obejrzeć nowe ciosy, krytyki i dymki w Studio oraz na telefonie · Paweł · #gra/bc
 - [x] Panel admina: testowanie gry w Studio (walki, animacje, sceny, okna, dane) — sprawdzone w Play (`swiat/panel_admina/README.md`) · agent Pawła · #gra/bc · ✅ 2026-12-24
 - [x] Po samouczku start od zera: 0 Rybek, 0 Diamentów, questy bez postępu (D-330) — w Studio, próba całego samouczka 22/22 · agent Karola · #gra/bc · ✅ 2026-12-23
 - [x] Opublikować start od zera po samouczku (D-330) i nowy wygląd stanów w walce (D-329) · agent Karola · #gra/bc · ✅ 2026-12-23 11:23 (wersja 2165; zgoda: Karol na czacie; pytanie 279 nadal czeka na Pawła)

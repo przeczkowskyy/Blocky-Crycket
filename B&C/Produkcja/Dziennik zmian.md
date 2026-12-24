@@ -6,6 +6,23 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-24 21:25 · Claude Code u Pawła (walka: nowe ciosy, uniki, krytyki i dymki w Studio — gra nieopublikowana)
+- **Polecenie Pawła (24.12, czat):** poprawić animacje uników, ataków i krytyka, efekty walki, dymki oraz powiadomienia o obrażeniach i stanach.
+- **Ciosy:** wyraźny zamach, krótkie zatrzymanie przy trafieniu i odrzut zależny od siły ciosu. Każda broń i każdy potwór z listy ma własny rozbłysk i słowo, np. „BONK!”, „SLASH!”.
+- **Krytyk:** „CRITICAL!” z liczbą w środku, a cel odskakuje. Trwa ok. 2,7 s zamiast 4,2 s.
+- **Unik i blok:** po uniku zostaje jasny ślad postaci, przy bloku iskry odbijają się w atakującego.
+- **Stany:** tabliczka z ikoną, nazwą i liczbą tur, np. „POISON! 5”.
+- **Bez zmian:** obrażenia, szanse, kolejność tur i scenki umiejętności.
+- **Sprawdzone:** 104 testy i próby w Play: krytyk, blok, unik, trucizna, cała walka z trollem w ×4. Napisy się nie nakładają, konsola bez błędów. Rozmiar telefonu tylko w emulacji.
+- **Niesprawdzone:** prawdziwy telefon, wszystkie bronie i potwory w Play, nowe koty ras w tych ruchach.
+- **Pliki:** `swiat/test_walki2/zrodla/` (cztery moduły), `testy/podglad_ciosow.py`, `testy/test_dymkow.py`, `testy/kolejka_play.py`, `README.md`, [[Walka v2 — silnik, klasy i umiejętności]], [[Zadania]].
+
+## 2026-12-24 21:20 · Claude Code u Pawła (pety Bagna w gładkim stylu — nic w grze)
+- **Zrobione według D-341:** poprawki petów Lasu i pięć petów Bagna: Cattail, Lily Turtle, Dragonfly, Wisp, Pearl Otter.
+- **W toku:** Dżungla i trzy drobne poprawki Bagna (perła wydry, płomyk Wispa, liście Cattaila).
+- **Niesprawdzone:** wygląd w Roblox i telefon.
+- **Pliki:** `swiat/postacie/pety_v3*.py`, plansze `swiat/postacie/wynik/pety_v3/las_makieta_3.jpg` i `bagno_makieta.jpg`.
+
 ## 2026-12-24 20:51 · Claude Code u Pawła (nowe portrety siedmiu ras w Studio — gra nieopublikowana)
 - **Zgoda Pawła (24.12, czat):** „tak zrob” na zrobienie siedmiu portretów z modeli, wgranie ich i podmianę w Studio.
 - **Zrobione:** portrety z nowych modeli kotów, tła w dawnych motywach narysowane kodem. Bez generowania obrazów, więc bez kosztu.

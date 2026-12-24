@@ -780,9 +780,11 @@ function Interfejs.nowy(playerGui: Instance, Ustawienia: any)
 	self.skalaObrysu = 1
 	self.napisy = {}
 	self.kolejkaNapisow = {}
+	self.pulaNapisow = {} -- dymki i liczby po zgaśnięciu (do ponownego użycia)
 	self.ostatnieWejscie = {}
 	self.trybNapisow = {}
 	self.skalaStosu = {}
+	self.dojazdy = {} -- klucz → przesunięcie stosu w drodze na nowe miejsce
 	self.kotwice = {}
 	self.zegarNapisow = 0
 	self.skalaZycia = 1
@@ -2409,12 +2411,37 @@ function Interfejs:ustawEfekty(strona: string, lista)
 		return
 	end
 	p.podpisEfektow = s
-	for _, d in p.efekty:GetChildren() do
-		if d:IsA("Frame") then
-			d:Destroy()
+	-- 24.12.2026: kafelki zostają, zmienia się tylko licznik i znaczek (dawniej każda zmiana tury budowała cały rząd od nowa);
+	-- nowy stan wyskakuje na pasku, więc widać, który doszedł
+	local kafelki = p.kafelkiEfektow or {}
+	p.kafelkiEfektow = kafelki
+	local sa = {}
+	for _, e in lista do
+		sa[e.id] = true
+	end
+	for id, k in kafelki do
+		if not sa[id] then
+			self:_usunRamke(k.ramka)
+			kafelki[id] = nil
 		end
 	end
 	for i, e in lista do
+		local stary = kafelki[e.id]
+		if stary and stary.zeZnaczkiem == (e.znaczek ~= nil and e.znaczek ~= "") then
+			stary.ramka.LayoutOrder = i
+			stary.tury.Text = tostring(e.tury)
+			if stary.znaczek then
+				stary.znaczek.Text = e.znaczek
+			end
+			stary.ramka:SetAttribute("Tury", e.tury)
+			stary.ramka:SetAttribute("Znaczek", e.znaczek or "")
+			continue
+		end
+		if stary then
+			self:_usunRamke(stary.ramka)
+		end
+		local kafelek = { zeZnaczkiem = e.znaczek ~= nil and e.znaczek ~= "" }
+		kafelki[e.id] = kafelek
 		local barwa = C.BARWY_EFEKTOW[e.id] or Color3.fromHex(e.kolor)
 		local f = self:_nowy("Frame", {
 			Name = "Efekt_" .. e.id, Size = UDim2.fromScale(1, 1), SizeConstraint = Enum.SizeConstraint.RelativeYY,
@@ -2422,6 +2449,11 @@ function Interfejs:ustawEfekty(strona: string, lista)
 		}, p.efekty)
 		self:_rog(f, 0.28)
 		self:_obrys(f, 3)
+		kafelek.ramka = f
+		if not stary then
+			local wyskok = self:_nowy("UIScale", { Scale = 0.3 }, f)
+			TweenService:Create(wyskok, TweenInfo.new(0.32, Enum.EasingStyle.Back, Enum.EasingDirection.Out), { Scale = 1 }):Play()
+		end
 		self:_nowy("UIGradient", {
 			Rotation = 90, Color = ColorSequence.new(Color3.new(1, 1, 1), Color3.fromRGB(190, 190, 202)),
 		}, f)
@@ -2445,7 +2477,7 @@ function Interfejs:ustawEfekty(strona: string, lista)
 		}, f)
 		self:_rog(licznik, 0.5)
 		self:_obrys(licznik, 2)
-		self:_tekst(licznik, {
+		kafelek.tury = self:_tekst(licznik, {
 			Name = "Tury", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.52), Size = UDim2.fromScale(0.88, 0.88),
 			Font = NAGLOWKI, Text = tostring(e.tury), TextColor3 = self.K.bialy, ZIndex = 16,
 		}, 0)
@@ -2457,7 +2489,7 @@ function Interfejs:ustawEfekty(strona: string, lista)
 				Name = "Znaczek", AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.fromScale(0.5, 0.3), Size = UDim2.fromScale(1.3, 0.52),
 				ZIndex = 15,
 			})
-			self:_tekst(z, {
+			kafelek.znaczek = self:_tekst(z, {
 				Name = "Tekst", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.52), Size = UDim2.fromScale(0.9, 0.86),
 				Font = NAGLOWKI, Text = e.znaczek, TextColor3 = KOLOR_ZNACZKA, ZIndex = 16,
 			}, 0)
@@ -2498,14 +2530,14 @@ function Interfejs:ukryjUmiejetnosc()
 	self.umiejetnosc.Visible = false
 end
 
---[[ Komiksowe napisy przy postaciach (styl: zadane, otrzymane, magiczne, blok, unik, krytyk, krytykLiczba, efekt —
-	kolor z argumentu, tyk, info).
+--[[ Komiksowe napisy przy postaciach (styl: zadane, otrzymane, magiczne, leczenie, tyk, pow, blok, unik, krytyk, wskrzeszenie,
+	efekt — kolor z argumentu).
 
 	Kolejka i stos (poprawka D3 z 15.11, po przeglądzie przebudowane): przy jednej postaci (klucz = strona) widać
 	NAJWYŻEJ 3 napisy naraz; kolejne czekają w kolejce i wchodzą co najmniej co ODSTEP_NAPISOW sekund (liczby obrażeń
 	mają pierwszeństwo — gdy czekają dłużej niż 0,3 s, najstarszy inny napis gaśnie wcześniej). Napisy jednej postaci
 	stoją w stosie w kolejności wejścia (nowy na końcu, nikt się nie przesuwa); miejsce w stosie liczy się z
-	NARYSOWANEGO rozmiaru (obrót, gwiazda „KRYTYK!” w każdym obrocie, obrys, powiększenie przy wejściu) i zwalnia się
+	NARYSOWANEGO rozmiaru (obrót, obrys, powiększenie przy wejściu) i zwalnia się
 	dopiero, gdy napis całkiem zgaśnie — wtedy dalsze napisy dojeżdżają płynnie, ale nigdy nie wchodzą na poprzedni.
 	Miejsce całego stosu wybiera ocena kandydatów (`_miejsceStosu`): nad postacią, obok niej, pod nią, a przy dużym
 	celu także na sylwetce przy zewnętrznym brzegu — nigdy na własnej małej postaci, na głowie dużej, na tabliczkach,
@@ -2514,40 +2546,39 @@ end
 local MAKS_NAPISOW = 3
 local ODSTEP_NAPISOW = 0.12
 local NADMIAR_WEJSCIA = 1.08 -- największe powiększenie napisu w animacji wejścia (miejsce w stosie liczone z nim)
-local LICZBY = { zadane = true, otrzymane = true, magiczne = true, krytykLiczba = true, tyk = true }
---[[ 28.11 (D-169): zdarzenia w komiksowym dymku z wyklucia jajka (DymekKomiks, ogonek do postaci) — POW! przy
-	trafieniu, CRIT! przy krytyku, MISS!/DODGE! przy uniku, BLOCK! przy bloku, REVIVE! przy wskrzeszeniu (zielony).
-	Dymek stoi w stosie napisów postaci jak każdy napis (to samo miejsce obok / nad postacią, ta sama ocena miejsc:
-	nie wchodzi na tabliczki, przyciski ani na małą postać), wchodzi z „pop” (skala 0,2 → 1,08 → 1). Rozmiar = wysokość
-	dymka (ułamek kadru); napis w „brzuchu” dymka. ]]
-local PROPORCJE_DYMKA = 855 / 650
+local LICZBY = { zadane = true, otrzymane = true, magiczne = true, leczenie = true, tyk = true, krytyk = true }
+--[[ Jeden wygląd komunikatów (24.12.2026, polecenie Pawła: „powiadomienia o obrażeniach, nakładanych efektach, dymkach np. POW,
+	CRITICAL”). Rodzaj poznaje się po kształcie i barwie, jeszcze przed przeczytaniem:
+	  • obłok (dymek = true)  zdarzenie: słowo broni (BONK!, SLASH!), CRITICAL! razem z liczbą, MISS!/DODGE!, BLOCK!, REVIVE!
+	  • sama liczba           biała = zadane, różowa = otrzymane, fioletowa = magiczne, zielona z plusem = leczenie, barwa stanu = tyknięcie;
+	                          im mocniejszy cios, tym większa (moc: mnożnik przy najsłabszym i najmocniejszym)
+	  • tabliczka             nałożony stan: ikona, nazwa i liczba tur w granatowym kółku; potem ta sama ikona jest na pasku
+	rozmiar = wysokość (ułamek kadru). Najmniejszy: litery mają ≥ 14 punktów na Galaxy A06 (kadr 338 punktów) także wtedy, gdy stos
+	maleje do 0,7 (testy/podglad_ciosow.py --cala). Dymek i liczba wyskakują od dołu, wiszą i opadają, malejąc — zawsze w swoim
+	miejscu stosu, więc nie wchodzą na sąsiada. ]]
+local PROPORCJE_DYMKA = 1.42
 local STYLE = {
-	zadane = { kolor = "#FFFFFF", rozmiar = 0.12, zycie = 0.95 },
-	otrzymane = { kolor = "#FF8A9A", rozmiar = 0.11, zycie = 0.95 },
-	magiczne = { kolor = "#C08CFF", rozmiar = 0.12, zycie = 0.95 },
-	pow = { kolor = "#E8452C", rozmiar = 0.165, zycie = 0.85, dymek = true },
-	blok = { kolor = "#8D93A6", rozmiar = 0.165, zycie = 1.0, dymek = true },
-	unik = { kolor = "#2F9BE8", rozmiar = 0.165, zycie = 1.0, dymek = true },
-	krytyk = { kolor = "#F08A1D", rozmiar = 0.195, zycie = 1.25, dymek = true },
-	krytykLiczba = { kolor = "#FFE14A", rozmiar = 0.165, zycie = 1.25 },
-	wskrzeszenie = { kolor = "#3FAE4F", rozmiar = 0.195, zycie = 1.5, dymek = true }, -- v3: „REVIVE!”
-	efekt = { kolor = "#FFFFFF", rozmiar = 0.08, zycie = 1.0 },
-	tyk = { kolor = "#FFFFFF", rozmiar = 0.09, zycie = 0.8 },
-	info = { kolor = "#E3E7EC", rozmiar = 0.06, zycie = 0.9 },
+	zadane = { kolor = "#FFFFFF", rozmiar = 0.112, zycie = 0.95, moc = { 0.85, 1.45 } },
+	otrzymane = { kolor = "#FF7F92", rozmiar = 0.108, zycie = 0.95, moc = { 0.85, 1.4 } },
+	magiczne = { kolor = "#CF9BFF", rozmiar = 0.112, zycie = 0.95, moc = { 0.85, 1.45 } },
+	leczenie = { kolor = "#6BEE7F", rozmiar = 0.112, zycie = 1.1, moc = { 0.9, 1.3 } },
+	pow = { kolor = "#E8452C", rozmiar = 0.165, zycie = 0.8, dymek = true, moc = { 0.95, 1.15 } },
+	blok = { kolor = "#7486AD", rozmiar = 0.175, zycie = 0.95, dymek = true },
+	unik = { kolor = "#2F9BE8", rozmiar = 0.175, zycie = 0.95, dymek = true },
+	krytyk = { kolor = "#F0801D", rozmiar = 0.29, zycie = 1.35, dymek = true, proporcje = 1.5 },
+	wskrzeszenie = { kolor = "#3FAE4F", rozmiar = 0.2, zycie = 1.5, dymek = true }, -- v3: „REVIVE!”
+	efekt = { kolor = "#FFFFFF", rozmiar = 0.09, zycie = 1.0 },
+	tyk = { kolor = "#FFFFFF", rozmiar = 0.092, zycie = 0.8 },
 }
+local TABLICZKA = { rozmiar = 0.108, zycie = 1.25, ikona = 1.02, tury = 0.76 } -- ikona i kółko w wysokościach tabliczki
+local GASNIE = { dymek = 0.15, liczba = 0.24 } -- s: jak długo napis znika
 Interfejs.LICZBY = LICZBY
 
---[[ Rozmiar napisu w stosie (ułamki wysokości kadru): prostokąt po obrocie napisu, gwiazda „KRYTYK!” w każdym
-	obrocie (kwadrat 1,15 wysokości kręci się → przekątna 1,63), obrys i cień tekstu, powiększenie w animacji
-	wejścia. Przegląd 15.11: stos liczony z samych prostokątów tekstu — gwiazda i wejście nachodziły na sąsiadów. ]]
-local function rozmiarNapisu(szer: number, wys: number, obrot: number, gwiazda: boolean): (number, number)
+-- rozmiar napisu w stosie (ułamki wysokości kadru): prostokąt po obrocie, obrys, cień i powiększenie w animacji wejścia
+local function rozmiarNapisu(szer: number, wys: number, obrot: number): (number, number)
 	local a = math.rad(math.abs(obrot))
 	local w = szer * math.cos(a) + wys * math.sin(a)
 	local h = szer * math.sin(a) + wys * math.cos(a)
-	if gwiazda then
-		local s = 1.15 * wys * math.sqrt(2)
-		w, h = math.max(w, s), math.max(h, s)
-	end
 	return (w + 0.014) * NADMIAR_WEJSCIA, (h + 0.014) * NADMIAR_WEJSCIA
 end
 
@@ -2567,35 +2598,78 @@ local function szerokoscTekstu(tekst: string): number
 	return w
 end
 
--- napis do kolejki; klucz = postać, przy której stoi ("gracz" / "wrog"); przesuniecie zostaje dla zgodności (stos
--- układa się sam)
-function Interfejs:napis(punkt: Vector3, tekst: string, styl: string, _przesuniecie: Vector2?, obrot: number?, kolor: Color3?, klucz: string?)
+-- szerokość tabliczki stanów w jej wysokościach: jeden stan = ikona, nazwa, tury; kilka (tempo ×2 i więcej) = same ikony z turami
+local function szerokoscTabliczki(stany): number
+	if #stany == 1 then
+		return 0.08 + TABLICZKA.ikona + 0.1 + szerokoscTekstu(stany[1].nazwa) * 0.62 + (if stany[1].tury then 0.18 + TABLICZKA.tury else 0.2) + 0.12
+	end
+	return 0.2 + #stany * (TABLICZKA.ikona + 0.5)
+end
+
+--[[ Napis do kolejki; klucz = postać, przy której stoi ("gracz" / "wrog"); przesuniecie zostaje dla zgodności (stos układa się sam).
+	dane (24.12.2026, nieobowiązkowe): moc = 0…1 siła ciosu (wielkość liczby); liczba, kolorLiczby = druga linia w dymku krytyka;
+	efekt, ikona, tury = tabliczka nałożonego stanu zamiast samego tekstu. ]]
+function Interfejs:napis(punkt: Vector3, tekst: string, styl: string, _przesuniecie: Vector2?, obrot: number?, kolor: Color3?, klucz: string?, dane: any?)
 	local def = STYLE[styl] or STYLE.zadane
-	self.licznikNapisow = (self.licznikNapisow or 0) + 1
+	local d = dane or {}
 	-- Luckiest Guy nie ma znaku minusa U+2212 — zwykły łącznik (jak w makiecie „-18”)
 	tekst = napisPoAngielsku((string.gsub(tekst, "−", "-")))
-	local wys = def.rozmiar
-	local szer, o
-	if def.dymek then
-		szer = wys * PROPORCJE_DYMKA
+	local wys = def.rozmiar * (if def.moc then def.moc[1] + (def.moc[2] - def.moc[1]) * math.clamp(d.moc or 0.4, 0, 1) else 1)
+	local szer, o, stany
+	local zycie = def.zycie
+	if d.efekt then
+		local stan = { efekt = d.efekt, ikona = d.ikona, tury = d.tury, nazwa = tekst, kolor = kolor }
+		if self:_dolaczStan(klucz or "?", stan) then
+			return
+		end
+		stany = { stan }
+		wys, o, zycie = TABLICZKA.rozmiar, 0, TABLICZKA.zycie
+		szer = wys * szerokoscTabliczki(stany)
+	elseif def.dymek then
+		szer = wys * (def.proporcje or PROPORCJE_DYMKA)
 		o = math.clamp(obrot or 0, -8, 8)
 	else
 		-- szerokość z prawdziwej szerokości tekstu w tej czcionce (wcześniej 0,6 na znak — stos rezerwował za
 		-- szerokie miejsce i długie napisy efektów nie mieściły się obok celu)
-		local naWys = szerokoscTekstu(tekst)
-		szer = def.rozmiar * math.max(1.2, naWys * 1.12)
+		szer = wys * math.max(1.2, szerokoscTekstu(tekst) * 1.12)
 		-- długi napis obraca się mniej: obrócony prostokąt „ARMOR BREAK!” byłby wysoki jak dwa napisy
 		local maksObrot = math.min(8, math.deg(math.asin(math.clamp(0.3 * wys / szer, 0, 1))))
 		o = math.clamp(obrot or 0, -maksObrot, maksObrot)
 	end
-	local lw, lh = rozmiarNapisu(szer, wys, o, def.gwiazda == true)
+	self.licznikNapisow = (self.licznikNapisow or 0) + 1
+	local lw, lh = rozmiarNapisu(szer, wys, o)
+	local z = zycie * (self.skalaZycia or 1)
 	table.insert(self.kolejkaNapisow, {
-		punkt = punkt, tekst = tekst, styl = styl, def = def, obrot = o, kolor = kolor, klucz = klucz or "?",
+		punkt = punkt, tekst = tekst, styl = styl, def = def, obrot = o, kolor = kolor, klucz = klucz or "?", dane = d, stany = stany,
 		prio = if LICZBY[styl] then 3 elseif def.dymek then 2 else 1,
-		nr = self.licznikNapisow, czeka = 0, zycie = def.zycie * (self.skalaZycia or 1), wys = wys, szer = szer,
-		lw = lw, lh = lh,
+		nr = self.licznikNapisow, czeka = 0, zycie = z, gasnie = z - (if def.dymek or stany then GASNIE.dymek else GASNIE.liczba) * (self.skalaZycia or 1),
+		wys = wys, szer = szer, lw = lw, lh = lh,
 	})
 	self:_wpuscNapisy()
+end
+
+-- tempo ×2 i więcej: stan nałożony, gdy przy tej postaci czeka jeszcze inna tabliczka, dołącza do niej (jedna tabliczka z kilkoma
+-- ikonami zamiast kolejki, która goni walkę)
+function Interfejs:_dolaczStan(klucz: string, stan): boolean
+	if (self.skalaZycia or 1) >= 1 then
+		return false
+	end
+	for _, q in self.kolejkaNapisow do
+		if q.klucz == klucz and q.stany and #q.stany < 3 then
+			for _, s in q.stany do
+				if s.efekt == stan.efekt then
+					s.tury, s.nazwa = stan.tury, stan.nazwa
+					return true
+				end
+			end
+			table.insert(q.stany, stan)
+			q.tekst = q.tekst .. " " .. stan.nazwa
+			q.szer = q.wys * szerokoscTabliczki(q.stany)
+			q.lw, q.lh = rozmiarNapisu(q.szer, q.wys, 0)
+			return true
+		end
+	end
+	return false
 end
 
 -- z kolejki na ekran: najwyżej MAKS_NAPISOW przy postaci, kolejne co ODSTEP_NAPISOW; liczby najpierw
@@ -2633,82 +2707,220 @@ function Interfejs:_wpuscNapisy()
 	end
 end
 
--- wybuch komiksowy (10.12, makieta 37: POW!/CRIT!/MISS!/BLOCK!/REVIVE!) — natywnie: 12 ramion z trzech kwadratów
--- obróconych o 0/30/60° (tusz pod spodem, barwa stylu, jaśniejszy środek) i ogonek-romb do postaci. Ramki z atrybutem
--- „Zanik” gasną razem z napisem; ramka „Dymek” jest przezroczystym pojemnikiem.
-function Interfejs:_wybuch(pole: Frame, barwa: Color3): Frame
-	local dymek = self:_nowy("Frame", {
-		Name = "Dymek", BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1), ZIndex = 20,
-	}, pole)
-	local jasna = barwa:Lerp(Color3.new(1, 1, 1), 0.38)
-	local function kwadrat(nazwa: string, rozmiar: number, obrot: number, kolor: Color3, poz: UDim2?)
+--[[ Obłok komiksowy (24.12.2026, zamiast dawnej gwiazdy z kwadratów — Paweł: „bez kolczastych rozbłysków”): kule z zaokrąglonych
+	ramek, pod spodem te same większe w barwie tuszu (obrys), u góry połysk, na dole ogonek do postaci. Obłoki i liczby wracają do
+	puli, więc długa walka nie tworzy nowych ramek przy każdym ciosie. ]]
+local KULE_OBLOKU = { { 0.2, 0.52, 0.55 }, { 0.8, 0.5, 0.57 }, { 0.36, 0.31, 0.5 }, { 0.6, 0.3, 0.52 }, { 0.34, 0.69, 0.5 }, { 0.54, 0.71, 0.5 }, { 0.71, 0.67, 0.5 } }
+function Interfejs:_oblok(o)
+	local dymek = self:_nowy("Frame", { Name = "Dymek", BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1), ZIndex = 20 }, o.pole)
+	o.barwne, o.ogonki = {}, {}
+	local function ksztalt(nazwa: string, poz: UDim2, roz: UDim2, kula: boolean, kolor: Color3, rog: number, obrot: number?): Frame
 		local f = self:_nowy("Frame", {
-			Name = nazwa, AnchorPoint = Vector2.new(0.5, 0.5), Position = poz or UDim2.fromScale(0.5, 0.5),
-			Size = UDim2.fromScale(rozmiar, rozmiar), SizeConstraint = Enum.SizeConstraint.RelativeYY, Rotation = obrot,
+			Name = nazwa, AnchorPoint = Vector2.new(0.5, 0.5), Position = poz, Size = roz, Rotation = obrot or 0,
+			SizeConstraint = if kula then Enum.SizeConstraint.RelativeYY else Enum.SizeConstraint.RelativeXY,
 			BackgroundColor3 = kolor, BorderSizePixel = 0, ZIndex = 20,
 		}, dymek)
-		f:SetAttribute("Zanik", true)
+		self:_rog(f, rog)
 		return f
 	end
-	local ogon = UDim2.fromScale(0.26, 0.84)
-	kwadrat("OgonekTusz", 0.3, 45, self.K.tusz, ogon)
-	kwadrat("OgonekBarwa", 0.22, 45, barwa, ogon)
-	for _, o in { 0, 30, 60 } do
-		kwadrat("Tusz", 0.82, o, self.K.tusz)
+	local OGON = UDim2.fromScale(0.26, 0.86)
+	for _, tusz in { true, false } do
+		local dod = if tusz then 0.08 else 0
+		local nazwa = if tusz then "Tusz" else "Barwa"
+		local kolor = if tusz then self.K.tusz else self.K.bialy
+		local czesci = { ksztalt("Ogonek" .. nazwa, OGON, UDim2.fromScale(0.16 + dod, 0.16 + dod), true, kolor, 0.2, 45) }
+		table.insert(o.ogonki, czesci[1])
+		table.insert(czesci, ksztalt(nazwa, UDim2.fromScale(0.5, 0.5), UDim2.fromScale(0.76 + dod * 0.7, 0.6 + dod), false, kolor, 0.5))
+		for _, k in KULE_OBLOKU do
+			table.insert(czesci, ksztalt(nazwa, UDim2.fromScale(k[1], k[2]), UDim2.fromScale(k[3] + dod, k[3] + dod), true, kolor, 0.5))
+		end
+		if not tusz then
+			o.barwne = czesci
+		end
 	end
-	for _, o in { 0, 30, 60 } do
-		kwadrat("Barwa", 0.74, o, barwa)
-	end
-	for _, o in { 15, 45, 75 } do
-		kwadrat("Srodek", 0.5, o, jasna)
-	end
-	self.utworzono += 13
+	local polysk = ksztalt("Polysk", UDim2.fromScale(0.42, 0.15), UDim2.fromScale(0.3, 0.07), false, self.K.bialy, 0.5)
+	polysk.BackgroundTransparency = 0.45
 	return dymek
 end
 
-function Interfejs:_pokazNapis(n)
-	local def = n.def
-	local styl = n.styl
+function Interfejs:_wezNapis(rodzaj: string)
+	local pula = self.pulaNapisow[rodzaj]
+	if not pula then
+		pula = {}
+		self.pulaNapisow[rodzaj] = pula
+	end
+	local o = table.remove(pula)
+	if o then
+		return o
+	end
 	local K = self.K
-	local tekst = n.tekst
-	local pole = self:_nowy("Frame", {
-		Name = "Napis_" .. styl, BackgroundTransparency = 1, AnchorPoint = Vector2.new(0.5, 0.5),
-		Size = UDim2.fromOffset(100, 100), Rotation = n.obrot, ZIndex = 20, Visible = false,
+	o = { rodzaj = rodzaj }
+	o.pole = self:_nowy("Frame", {
+		Name = "Napis", BackgroundTransparency = 1, AnchorPoint = Vector2.new(0.5, 0.5), Size = UDim2.fromOffset(100, 100), ZIndex = 20, Visible = false,
 	}, self.warstwaNapisow)
-	local skala = self:_nowy("UIScale", { Scale = 0.2 }, pole)
-	local gwiazda = {}
-	if def.gwiazda then
-		for i = 1, 2 do
-			local g = self:_nowy("Frame", {
-				Name = "Gwiazda" .. i, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5),
-				Size = UDim2.fromScale(1.15, 1.15), SizeConstraint = Enum.SizeConstraint.RelativeYY,
-				BackgroundColor3 = if i == 1 then K.pomarancz else K.czerwony, BorderSizePixel = 0, Rotation = (i - 1) * 45 + 12, ZIndex = 20,
-			}, pole)
-			self:_obrys(g, 4)
-			g:SetAttribute("Zanik", true)
-			gwiazda[i] = g
+	o.skala = self:_nowy("UIScale", { Scale = 0.2 }, o.pole)
+	if rodzaj == "tabliczka" then
+		return o -- wnętrze składa _tabliczkaStanow (inne przy każdym stanie)
+	end
+	if rodzaj == "dymek" then
+		o.dymek = self:_oblok(o)
+	else
+		o.cien = self:_tekst(o.pole, {
+			Name = "Cien", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.new(0.5, 3, 0.5, 4), Size = UDim2.fromScale(1, 1),
+			Font = NAPISY, Text = "", TextColor3 = K.tusz, ZIndex = 21,
+		})
+		o.obrysCienia = self:_obrys(o.cien, 5)
+	end
+	o.napis = self:_tekst(o.pole, {
+		Name = "Tekst", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromScale(1, 1),
+		Font = NAPISY, Text = "", TextColor3 = K.bialy, ZIndex = 22,
+	})
+	o.obrysNapisu = self:_obrys(o.napis, if rodzaj == "dymek" then 4 else 4.5)
+	if rodzaj == "dymek" then
+		o.liczba = self:_tekst(o.pole, {
+			Name = "Liczba", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.65), Size = UDim2.fromScale(0.8, 0.42),
+			Font = NAPISY, Text = "", TextColor3 = K.zolty, ZIndex = 22, Visible = false,
+		}, 4.5)
+	end
+	return o
+end
+
+-- obiekt z ekranu: dymek i liczba do puli, tabliczka stanu do kosza; obrysy usuniętych ramek znikają też ze spisu
+function Interfejs:_usunRamke(ramka: Instance)
+	for _, d in ramka:GetDescendants() do
+		if d:IsA("UIStroke") then
+			self.obrysy[d] = nil
 		end
 	end
-	local dymek = nil
-	if def.dymek then
-		dymek = self:_wybuch(pole, n.kolor or Color3.fromHex(def.kolor))
+	ramka:Destroy()
+end
+function Interfejs:_oddajNapis(n)
+	n.o.pole.Visible = false
+	if n.o.rodzaj == "tabliczka" then
+		self:_usunRamke(n.o.pole)
+	else
+		table.insert(self.pulaNapisow[n.o.rodzaj], n.o)
 	end
-	local cien = self:_tekst(pole, {
-		Name = "Cien", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.new(0.5, 3, 0.5, 4), Size = UDim2.fromScale(1, 1),
-		Font = NAPISY, Text = tekst, TextColor3 = K.tusz, ZIndex = 21, Visible = dymek == nil,
-	}, if styl == "info" then 3 else 5)
-	local napis = self:_tekst(pole, {
-		Name = "Tekst", AnchorPoint = Vector2.new(0.5, 0.5),
-		-- w wybuchu (10.12): biały napis z obrysem na środku gwiazdy; poza wybuchem kolor stylu jak dotąd
-		Position = if dymek then UDim2.fromScale(0.5, 0.47) else UDim2.fromScale(0.5, 0.5),
-		Size = if dymek then UDim2.fromScale(0.62, 0.4) else UDim2.fromScale(1, 1),
-		Font = NAPISY, Text = tekst, TextColor3 = if dymek then K.bialy else (n.kolor or Color3.fromHex(def.kolor)), ZIndex = 22,
-	}, if styl == "info" then 3 elseif dymek then 4 else 4.5)
-	n.pole, n.skala, n.cien, n.napis, n.gwiazda, n.wiek, n.dymek = pole, skala, cien, napis, gwiazda, 0, dymek
+end
+
+-- tabliczka nałożonego stanu: kolorowa pigułka z ikoną, nazwą i liczbą tur (barwa i ikona jak kafelek na pasku)
+function Interfejs:_tabliczkaStanow(o, stany, wysNaSzer: number)
+	local K = self.K
+	local tlo = self:_nowy("Frame", {
+		Name = "Tabliczka", BackgroundColor3 = C.BARWY_EFEKTOW[stany[1].efekt] or stany[1].kolor or K.niebieski, BorderSizePixel = 0,
+		Size = UDim2.fromScale(1, 1), ZIndex = 20,
+	}, o.pole)
+	self:_rog(tlo, 0.5)
+	self:_obrys(tlo, 3.5)
+	self:_nowy("UIGradient", { Rotation = 90, Color = ColorSequence.new(Color3.new(1, 1, 1), Color3.fromRGB(196, 196, 208)) }, tlo)
+	local function ikona(stan, x: number)
+		local klucz = C.IKONY_EFEKTOW[stan.ikona]
+		local w = { Name = "Obraz", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(x * wysNaSzer, 0.5),
+			Size = UDim2.fromScale(TABLICZKA.ikona, TABLICZKA.ikona), SizeConstraint = Enum.SizeConstraint.RelativeYY, ZIndex = 22 }
+		if not (klucz and C.ikona(o.pole, klucz, w)) then
+			w.Name, w.BackgroundTransparency = "Ikona", 1
+			self:_ikona(self:_nowy("Frame", w, o.pole), stan.ikona, 0.14)
+		end
+	end
+	local function kolko(tury: number, x: number, y: number, bok: number)
+		local k = self:_nowy("Frame", {
+			Name = "Licznik", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(x * wysNaSzer, y), Size = UDim2.fromScale(bok, bok),
+			SizeConstraint = Enum.SizeConstraint.RelativeYY, BackgroundColor3 = C.NAVY, BorderSizePixel = 0, ZIndex = 23,
+		}, o.pole)
+		self:_rog(k, 0.5)
+		self:_tekst(k, {
+			Name = "Tury", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.52), Size = UDim2.fromScale(0.96, 0.84),
+			Font = NAPISY, Text = tostring(tury), TextColor3 = K.bialy, ZIndex = 24,
+		}, 0)
+	end
+	local polIkony = TABLICZKA.ikona / 2
+	if #stany == 1 then
+		local s = stany[1]
+		local szerTekstu = szerokoscTekstu(s.nazwa) * 0.62
+		ikona(s, 0.08 + polIkony)
+		o.napis = self:_tekst(o.pole, {
+			Name = "Tekst", AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.fromScale((0.18 + TABLICZKA.ikona) * wysNaSzer, 0.52),
+			Size = UDim2.fromScale(szerTekstu * 1.02 * wysNaSzer, 0.62), Font = NAPISY, Text = s.nazwa, TextColor3 = K.bialy, ZIndex = 22,
+		}, 3.5)
+		if s.tury then
+			kolko(s.tury, 0.36 + TABLICZKA.ikona + szerTekstu + TABLICZKA.tury / 2, 0.5, TABLICZKA.tury)
+		end
+		return
+	end
+	for i, s in stany do
+		local x = 0.14 + (i - 1) * (TABLICZKA.ikona + 0.5)
+		ikona(s, x + polIkony)
+		if s.tury then
+			kolko(s.tury, x + TABLICZKA.ikona + 0.14, 0.58, 0.72)
+		end
+	end
+end
+
+function Interfejs:_pokazNapis(n)
+	local def, K, d = n.def, self.K, n.dane
+	local o = self:_wezNapis(if n.stany then "tabliczka" elseif def.dymek then "dymek" else "liczba")
+	o.pole.Name = "Napis_" .. n.styl
+	o.pole.Rotation = n.obrot
+	o.skala.Scale = 0.2
+	if n.stany then
+		self:_tabliczkaStanow(o, n.stany, n.wys / n.szer)
+	elseif o.dymek then
+		local barwa = n.kolor or Color3.fromHex(def.kolor)
+		for _, f in o.barwne do
+			f.BackgroundColor3 = barwa
+		end
+		local dwie = d.liczba ~= nil
+		o.napis.Position = UDim2.fromScale(0.5, if dwie then 0.32 else 0.51)
+		o.napis.Size = UDim2.fromScale(if dwie then 0.84 else 0.82, if dwie then 0.32 else 0.54)
+		o.napis.Text = n.tekst
+		o.liczba.Visible = dwie
+		if dwie then
+			o.liczba.Text = (string.gsub(d.liczba, "−", "-"))
+			o.liczba.TextColor3 = d.kolorLiczby or K.zolty
+		end
+	else
+		o.cien.Text, o.napis.Text = n.tekst, n.tekst
+		o.napis.TextColor3 = n.kolor or Color3.fromHex(def.kolor)
+	end
+	n.o, n.pole, n.skala, n.napis, n.dymek, n.wiek = o, o.pole, o.skala, o.napis or o.pole:FindFirstChild("Tury", true), o.dymek, 0
+	self:_przezroczystosc(n, 0)
 	self.licznikWejsc = (self.licznikWejsc or 0) + 1
 	n.wejscie = self.licznikWejsc
 	table.insert(self.napisy, n)
 	self.statNapisow.pokazane += 1
+end
+
+-- przezroczystość samej liczby (tekst, cień i ich obrysy); dymek i tabliczka znikają, malejąc
+function Interfejs:_przezroczystosc(n, p: number)
+	if n.o.rodzaj ~= "liczba" or n.przezr == p then
+		return
+	end
+	n.przezr = p
+	local o = n.o
+	o.napis.TextTransparency, o.cien.TextTransparency = p, p
+	o.obrysNapisu.Transparency, o.obrysCienia.Transparency = p, p
+end
+
+--[[ Ruch napisu w wieku n.wiek: (skala, przesunięcie, zanik). Przesunięcie jest w połowach wolnego miejsca (0 = środek, 1 = dolna
+	krawędź miejsca w stosie): liczba wyskakuje od dołu, wisi i opada, malejąc, i nigdy nie wychodzi ze swojego miejsca. ]]
+local function ruchNapisu(n): (number, number, number)
+	local w = n.wiek
+	local sk
+	if w < 0.08 then
+		sk = 0.25 + (NADMIAR_WEJSCIA - 0.25) * (1 - (1 - w / 0.08) ^ 2)
+	elseif w < 0.18 then
+		sk = NADMIAR_WEJSCIA - (NADMIAR_WEJSCIA - 1) * gladko((w - 0.08) / 0.1)
+	else
+		sk = 1
+	end
+	local u = math.clamp((w - n.gasnie) / math.max(n.zycie - n.gasnie, 0.01), 0, 1)
+	if n.o.rodzaj == "liczba" then
+		sk *= 1 - 0.4 * u * u
+		return sk, 1, u ^ 1.6
+	end
+	-- dymek i tabliczka: mrugnięcie na większe i szybkie zwinięcie
+	sk *= math.max(1 - u * u, 0.02)
+	return sk, 0, if u > 0.85 then 1 else 0
 end
 
 --[[ Miejsce stosu napisów jednej postaci (przegląd 15.11: stos nad postacią albo obok niej i wyjątek „duży cel”
@@ -2784,12 +2996,12 @@ function Interfejs:_zakazane()
 	return wynik
 end
 
-function Interfejs:_miejsceStosu(klucz: string, W: number, Hs: number, R, O, przeszkody, poprzedni: string?)
+function Interfejs:_miejsceStosu(klucz: string, W: number, Hs: number, R, O, przeszkody, poprzedni: string?, trzyma: boolean?)
 	local kadr = self.kadrPx
 	local kw = kadr.wys
 	local odstep = math.max(4, kw * 0.014)
 	local L, P = kadr.x + 4, kadr.x + kadr.sz - 4
-	local T, B = kadr.y + kw * 0.04, kadr.y + kw * 0.98
+	local T, B = kadr.y + kw * 0.04, kadr.y + kw * 0.83 -- niżej jest zawsze rząd przycisków (_zakazane)
 	local Rh = R.y1 - R.y0
 	local duzy = Rh >= kw * 0.4
 	local cx, cy = (R.x0 + R.x1) / 2, (R.y0 + R.y1) / 2
@@ -2835,6 +3047,9 @@ function Interfejs:_miejsceStosu(klucz: string, W: number, Hs: number, R, O, prz
 		local dy = math.max(R.y0 - p.y1, 0, p.y0 - R.y1)
 		miekkie += math.sqrt(dx * dx + dy * dy) / kw * 2.5
 		miekkie += kara
+		if trzyma and poprzedni and string.sub(nazwa, 1, 3) ~= string.sub(poprzedni, 1, 3) then
+			miekkie += 0.6 -- stojący stos zostaje po swojej stronie postaci (24.12.2026)
+		end
 		local koszt = twarde + miekkie
 		if nazwa == poprzedni then
 			poprzKoszt, poprzProst, poprzKier = koszt, p, kier
@@ -2848,7 +3063,8 @@ function Interfejs:_miejsceStosu(klucz: string, W: number, Hs: number, R, O, prz
 		ocen("nad" .. i, x, R.y0 - odstep - Hs, -1, 0)
 		ocen("pod" .. i, x, R.y1 + odstep, 1, 0.12)
 	end
-	local ys = { R.y0 + Rh * 0.08, cy - Hs / 2, R.y1 - Hs, R.y0 - Hs * 0.5 }
+	-- ostatni: tuż pod tabliczką z życiem i ikonami stanów (24.12.2026: wyższy stos zawsze o nią zahaczał i stawał na postaci)
+	local ys = { R.y0 + Rh * 0.08, cy - Hs / 2, R.y1 - Hs, R.y0 - Hs * 0.5, kadr.y + kw * (0.355 + (self.gornyMargines or 0.045) - 0.045) + 2 }
 	for i, y in ys do
 		ocen("prawo" .. i, R.x1 + odstep, y, 1, if dalej == "prawo" then 0 else 0.06)
 		ocen("lewo" .. i, R.x0 - odstep - W, y, 1, if dalej == "lewo" then 0 else 0.06)
@@ -2861,7 +3077,7 @@ function Interfejs:_miejsceStosu(klucz: string, W: number, Hs: number, R, O, prz
 		end
 	end
 	-- stabilność: zostań na poprzednim miejscu, gdy jest prawie tak dobre (bez twardych kar)
-	if poprzKoszt and poprzKoszt < 1 and poprzKoszt <= najKoszt + 0.25 then
+	if poprzKoszt and poprzKoszt < 1 and poprzKoszt <= najKoszt + (if trzyma then 0.6 else 0.25) then
 		return poprzProst, poprzKier, poprzedni, poprzKoszt
 	end
 	return najlepszy, najKier, najKlucz, najKoszt
@@ -2870,6 +3086,10 @@ end
 -- kotwice napisów: prostokąty postaci na ekranie (piksele) — ustawia odtwarzacz co klatkę
 function Interfejs:ustawKotwice(kotwice)
 	self.kotwice = kotwice
+end
+-- żaden napis nie stoi i żaden nie czeka: kotwice są zbędne
+function Interfejs:bezNapisow(): boolean
+	return #self.napisy == 0 and #self.kolejkaNapisow == 0
 end
 
 function Interfejs:pokazBaner(tekst: string, kolorNapisu: Color3, kolorWstegi: Color3, wysokosc: number?)
@@ -3170,13 +3390,14 @@ end
 
 function Interfejs:usunNapisy()
 	for _, n in self.napisy do
-		n.pole:Destroy()
+		self:_oddajNapis(n)
 	end
 	table.clear(self.napisy)
 	table.clear(self.kolejkaNapisow)
 	table.clear(self.ostatnieWejscie)
 	table.clear(self.trybNapisow)
 	table.clear(self.skalaStosu)
+	table.clear(self.dojazdy)
 end
 
 -- statystyki napisów do testów (zerowane na początku walki)
@@ -3193,13 +3414,13 @@ function Interfejs:_aktualizujNapisy(dtNapisow: number, kamera: Camera)
 		if q.czeka > 0.3 then
 			local ofiara = nil
 			for _, n in self.napisy do
-				if n.klucz == q.klucz and n.wiek < n.zycie * 0.74 and (n.prio < q.prio or q.czeka > 0.6)
+				if n.klucz == q.klucz and n.wiek < n.gasnie and (n.prio < q.prio or q.czeka > 0.6)
 					and (ofiara == nil or n.nr < ofiara.nr) then
 					ofiara = n
 				end
 			end
 			if ofiara then
-				ofiara.wiek = ofiara.zycie * 0.74
+				ofiara.wiek = ofiara.gasnie
 			end
 		end
 	end
@@ -3208,7 +3429,7 @@ function Interfejs:_aktualizujNapisy(dtNapisow: number, kamera: Camera)
 		local n = self.napisy[i]
 		n.wiek += dtNapisow
 		if n.wiek >= n.zycie then
-			n.pole:Destroy()
+			self:_oddajNapis(n)
 			table.remove(self.napisy, i)
 		end
 	end
@@ -3278,27 +3499,52 @@ function Interfejs:_aktualizujNapisy(dtNapisow: number, kamera: Camera)
 				end
 				zajete = n.przes + h + odstep
 			end
+			-- 24.12.2026: miejsce także dla czekających (liczba, a 0,12 s po niej słowo) — stos nie przestawia się, gdy wejdą
+			local ile = #lista
+			for _, q in self.kolejkaNapisow do
+				if q.klucz == klucz and ile < MAKS_NAPISOW then
+					ile += 1
+					W = math.max(W, q.lw * kw * skala)
+					zajete += q.lh * kw * skala + odstep
+				end
+			end
 			return W, zajete - odstep
 		end
 		local stare = {}
+		local stoi, nowy = false, false
 		for i, n in lista do
 			stare[i] = n.przes
+			stoi, nowy = stoi or n.przes ~= nil, nowy or n.przes == nil
 		end
 		--[[ Gdy stos nigdzie się nie mieści bez twardej kary (mały cel w rogu kadru, obok tabliczki i przyciski —
 			przegląd 15.11: „KRYTYK!” lądował na małym slimie przy ×4), napisy tej postaci maleją: 0,85, potem 0,7
 			(na telefonie 844 × 390 najmniejszy napis efektu to wtedy ok. 22 punkty). ]]
 		local W, Hs, prost, kier, miejsce
-		for _, sk in { 1, 0.85, 0.7 } do
+		local function sprobuj(sk: number): number
 			skala = sk
 			for i, n in lista do
 				n.przes = stare[i]
 			end
 			W, Hs = przesuniecia(false)
 			local koszt
-			prost, kier, miejsce, koszt = self:_miejsceStosu(klucz, W, Hs, R, O, przeszkody, self.trybNapisow[klucz])
-			if koszt < 1 then
-				break
+			prost, kier, miejsce, koszt = self:_miejsceStosu(klucz, W, Hs, R, O, przeszkody, self.trybNapisow[klucz], stoi)
+			return koszt
+		end
+		-- 24.12.2026: stos, który już stoi, woli zmaleć w swoim miejscu, niż przeskoczyć na drugą stronę postaci, i nie rośnie
+		-- z powrotem, póki nie wejdzie nowy napis
+		local najwieksza = nil
+		local maks = if stoi and not nowy then (self.skalaStosu[klucz] or 1) else 1
+		for _, sk in { 1, 0.85, 0.7 } do
+			if sk <= maks and sprobuj(sk) < 1 then
+				najwieksza = najwieksza or sk
+				if not stoi or miejsce == self.trybNapisow[klucz] then
+					najwieksza = nil
+					break
+				end
 			end
+		end
+		if najwieksza and najwieksza ~= skala then
+			sprobuj(najwieksza) -- nigdzie na dawnym miejscu: największy, jaki się mieści
 		end
 		local innaSkala = skala ~= (self.skalaStosu[klucz] or 1)
 		self.skalaStosu[klucz] = skala
@@ -3311,81 +3557,64 @@ function Interfejs:_aktualizujNapisy(dtNapisow: number, kamera: Camera)
 			prost = { x0 = prost.x0, y0 = if kier < 0 then prost.y1 - Hs else prost.y0, x1 = prost.x1,
 				y1 = if kier < 0 then prost.y1 else prost.y0 + Hs }
 		end
+		-- 24.12.2026: zmiana miejsca po tej samej stronie postaci to krótki dojazd, nie skok (po cięciu kamery od razu na miejscu)
+		local srX, dojazd, dawny = (R.x0 + R.x1) / 2, nil, self.dojazdy[klucz]
+		local px, py = (prost.x0 + prost.x1) / 2, if kier < 0 then prost.y1 else prost.y0
+		if stoi and dawny and math.abs(srX - dawny.srX) < kw * 0.06 then
+			dojazd = dawny
+			dojazd.dx, dojazd.dy = dojazd.dx * (1 - wygladz), dojazd.dy * (1 - wygladz)
+			local stare1 = self.trybNapisow[klucz]
+			if miejsce ~= stare1 and stare1 and string.sub(miejsce, 1, 3) == string.sub(stare1, 1, 3) then
+				dojazd.dx, dojazd.dy = dawny.x - px, dawny.y - py
+			end
+			dojazd.srX, dojazd.x, dojazd.y = srX, px + dojazd.dx, py + dojazd.dy
+		else
+			dojazd = { srX = srX, dx = 0, dy = 0, x = px, y = py }
+			self.dojazdy[klucz] = dojazd
+		end
 		self.trybNapisow[klucz] = miejsce
 		table.insert(przeszkody, { x0 = prost.x0 - 3, y0 = prost.y0 - 3, x1 = prost.x1 + 3, y1 = prost.y1 + 3, waga = 500 })
-		stosy[klucz] = { lista = lista, prost = prost, kier = kier, R = R, skala = skala }
+		stosy[klucz] = { lista = lista, prost = prost, kier = kier, R = R, skala = skala, dojazd = dojazd }
 	end
-	-- pozycje, skala i zanik; prostokąty NARYSOWANE (z animacją wejścia, obrotem i gwiazdą) do pomiaru
+	-- pozycje, skala i zanik; prostokąty NARYSOWANE (z animacją wejścia i obrotem) do pomiaru
 	local prostokaty = {}
 	for _, s in stosy do
 		local p = s.prost
 		for _, n in s.lista do
 			local h = n.lh * kw * s.skala
+			local sk, opada, zanik = ruchNapisu(n)
 			local cx = (p.x0 + p.x1) / 2
 			local cy = if s.kier < 0 then p.y1 - n.przes - h / 2 else p.y0 + n.przes + h / 2
+			cx, cy = cx + s.dojazd.dx, cy + s.dojazd.dy + opada * math.max(1 - sk, 0) * h / 2
 			n.x, n.y = cx, cy
 			local wysPx = n.wys * kw * s.skala
 			local szerPx = n.szer * kw * s.skala
 			n.pole.Visible = s.R.widac ~= false
 			n.pole.Position = UDim2.fromOffset(cx, cy)
 			n.pole.Size = UDim2.fromOffset(szerPx, wysPx)
-			local sk
-			if n.wiek < 0.1 then
-				sk = 0.2 + (NADMIAR_WEJSCIA - 0.2) * (n.wiek / 0.1)
-			elseif n.wiek < 0.2 then
-				sk = NADMIAR_WEJSCIA - (NADMIAR_WEJSCIA - 1) * ((n.wiek - 0.1) / 0.1)
-			else
-				sk = 1
-			end
 			n.skala.Scale = sk
-			local zanik = math.clamp((n.wiek / n.zycie - 0.74) / 0.26, 0, 1)
-			if zanik > 0 or n.zanikal then
-				n.zanikal = true
-				n.napis.TextTransparency = zanik
-				n.cien.TextTransparency = zanik
-				for _, d in n.pole:GetDescendants() do
-					if d:IsA("UIStroke") then
-						d.Transparency = zanik
-					elseif d:IsA("Frame") and d:GetAttribute("Zanik") then
-						d.BackgroundTransparency = zanik
-					elseif d:IsA("ImageLabel") then
-						d.ImageTransparency = zanik
-					end
-				end
+			self:_przezroczystosc(n, zanik)
+			local obrot = n.obrot
+			if n.styl == "krytyk" then
+				obrot += 3 * math.sin(n.wiek * 28) * math.exp(n.wiek * -7) -- krótkie drżenie dużego dymka
+				n.pole.Rotation = obrot
 			end
-			-- wybuch po lewej stronie postaci: ogonek na prawym dole, zawsze w stronę postaci
+			-- dymek po lewej stronie postaci: ogonek na prawym dole, zawsze w stronę postaci
 			if n.dymek then
 				local odbij = cx < (s.R.x0 + s.R.x1) / 2 - 2
-				if n.odbity ~= odbij then
-					n.odbity = odbij
-					for _, d in n.dymek:GetChildren() do
-						if string.sub(d.Name, 1, 7) == "Ogonek" then
-							d.Position = UDim2.fromScale(if odbij then 0.74 else 0.26, 0.84)
-						end
+				if n.o.odbity ~= odbij then
+					n.o.odbity = odbij
+					for _, d in n.o.ogonki do
+						d.Position = UDim2.fromScale(if odbij then 0.74 else 0.26, 0.86)
 					end
 				end
 			end
-			local obrotGwiazdy = nil
-			for j, g in n.gwiazda do
-				g.Rotation += dtNapisow * (if j == 1 then 40 else -55)
-				obrotGwiazdy = g.Rotation
-			end
-			-- prostokąt narysowany: tekst po obrocie (+ obrys i cień), gwiazda w bieżącym obrocie, skala wejścia
-			local a = math.rad(math.abs(n.obrot))
+			-- prostokąt narysowany: napis po obrocie (+ obrys i cień) w bieżącej skali
+			local a = math.rad(math.abs(obrot))
 			local w = szerPx * math.cos(a) + wysPx * math.sin(a)
 			local hh = szerPx * math.sin(a) + wysPx * math.cos(a)
-			if #n.gwiazda > 0 then
-				local bok = 1.15 * wysPx
-				local maks = 0
-				for _, g in n.gwiazda do
-					local r = math.rad(g.Rotation + n.obrot)
-					maks = math.max(maks, bok * (math.abs(math.cos(r)) + math.abs(math.sin(r))))
-				end
-				w, hh = math.max(w, maks), math.max(hh, maks)
-			end
 			local m = 0.007 * kw
 			w, hh = (w + 2 * m) * sk, (hh + 2 * m) * sk
-			local _ = obrotGwiazdy
 			table.insert(prostokaty, { n = n, x0 = cx - w / 2, y0 = cy - hh / 2, x1 = cx + w / 2, y1 = cy + hh / 2, R = s.R,
 				widoczny = (s.R.widac ~= false) and zanik < 0.9 })
 		end

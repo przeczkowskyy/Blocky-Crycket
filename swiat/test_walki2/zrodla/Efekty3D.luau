@@ -11,9 +11,13 @@
 		fx:pocisk(nazwa, od, do, czas, opcje?)   → obiekt; Pocisk.<nazwa> (iskra, strzala, kula_ognia, lod, kwas; Dżungla:
 		                                          pylek, jad); opcje.luk = wysokość łuku, opcje.naKoniec = fn(),
 		                                          opcje.chybiony = true
-		fx:wybuch(nazwa, poz, skala?)            Wybuch.<nazwa> (iskra, ogien, lod, kwas, trucizna, zarodniki, kamien,
+		fx:wybuch(nazwa, poz, skala?, o?)          Wybuch.<nazwa> (iskra, ogien, lod, kwas, trucizna, zarodniki, kamien,
 		                                          zloto, bariera, blask, cios, krytyk, blok, tarcza; Dżungla: pylek, jad,
-		                                          ukaszenie, liscie, kokos, kamuflaz, ruiny)
+		                                          ukaszenie, liscie, kokos, kamuflaz, ruiny; zwykły cios, 24.12.2026:
+		                                          cios_ciecie, cios_rabniecie, cios_lupniecie, cios_pchniecie, cios_kulka,
+		                                          cios_klapniecie, cios_plask, kryt_zwykly, blok_odbicie, ladowanie — te biorą
+		                                          czwarty argument o = { kier, ziemia, sila, rodzaj })
+		fx:powidok(aktor, dokad?)                ślad postaci w miejscu, z którego uskoczyła (unik)
 		fx:fala(poz, kolor, promien)             fala uderzeniowa na ziemi
 		fx:pazury(cf, kolor, rozmiar, krzyz?)    trzy świecące ślady pazurów w poprzek celu (krzyz = drugie trzy na krzyż)
 		fx:ukaszenie(cf, kolor, rozmiar)         cztery kły zatrzaskujące się na celu (Wąż Stu Lian)
@@ -518,10 +522,245 @@ Wybuch.ruiny = function(fx, poz, s)
 	fx:iskry(poz, { hex("#8D949C"), hex("#7C8A78"), hex("#49E0D0") }, 12, 10, 1.2 * s, 30)
 end
 
-function Efekty:wybuch(nazwa: string, poz: Vector3, skala: number?)
+------------------------------------------------------------------ rozbłyski zwykłego ciosu (24.12.2026)
+--[[ Każda broń trafia inaczej: miecz tnie sierpem, topór rąbie z góry, młot robi okrągłą falę, dzida i sztylet przeszywają,
+	kamyk i strzała pukają, paszcza kłapie, miękki potwór plaska. Kształty są obłe i krótkie (do 0,34 s sceny), a pełny środek jest
+	mały, żeby w chwili trafienia było widać obie twarze. Cegiełki (pula brył) daje ScenkiWalki.narzedzia, podpięte przez
+	odtwarzacz jako Efekty3D.narzedzia; bez nich gra dawny rozprysk.
+	o = { kier = kierunek ciosu (poziomy), ziemia = punkt pod celem, sila = 0,45…1,6, rodzaj = wybuch broni (dla krytyka) } ]]
+local NEON, GLADKI = Enum.Material.Neon, Enum.Material.SmoothPlastic
+local V = Vector3.new
+local BIEL = Color3.new(1, 1, 1)
+local BARWY = nil -- barwy na ekranie (neon świeci jaśniej, niż mówi Color3: ScenkiWalki.naNeon)
+local function barwy(K)
+	BARWY = BARWY or { zlota = K.naNeon("#FFC93C"), pomarancz = K.naNeon("#FF9A3C"), blekit = K.naNeon("#7FD8FF"), mieta = K.naNeon("#8FEFC0"), roz = K.naNeon("#FF7F9A"),
+		kurz = { hex("#F2E4C4"), hex("#D9C29A") }, piana = { hex("#E6FFF2"), hex("#9BE8BE") } }
+	return BARWY
+end
+
+-- układ przodem do widza: +X w prawo na ekranie, +Y w górę, +Z ku widzowi; `blizej` studów przed punktem
+local function naEkran(p: Vector3, blizej: number): CFrame
+	local v = workspace.CurrentCamera.CFrame.Position - p
+	local q = p + v.Unit * math.min(blizej, v.Magnitude * 0.4)
+	return CFrame.lookAt(q, q - v)
+end
+
+-- układ ciosu: jak naEkran, ale +X zawsze w stronę, w którą leci cios (cios w lewo = odbicie lustrzane kątów przez `zw`)
+local function strona(cf: CFrame, o): number
+	return if o and o.kier and math.sign(cf.RightVector:Dot(o.kier)) < 0 then -1 else 1
+end
+
+-- sierp: łuk z odcinków; głowa biegnie od `od` do `do_` (stopnie, 0 = kierunek ciosu, dodatnie w górę) w 0,06 s, potem łuk cienieje
+local function sierpCiosu(fx, K, p: Vector3, o, R: number, szer: number, od: number, do_: number, czas: number, barwa: Color3)
+	local cf0 = naEkran(p, 1.6)
+	local zw = strona(cf0, o)
+	cf0 *= CFrame.new(zw * R * -0.85, 0, 0)
+	K.ruch(fx, czas, function(b)
+		local n, l = 11, {}
+		for i = 1, n do
+			l[i] = { b("blok", barwa, NEON), b("blok", BIEL, NEON) }
+		end
+		return function(wiek)
+			local glowa, z = math.min(wiek / 0.06, 1), math.clamp((wiek - 0.08) / (czas - 0.08), 0, 1)
+			local r = R * (1 + 0.14 * z)
+			local dl = r * rad(math.abs(do_ - od)) / n * 1.12
+			for i, q in l do
+				local x = (i - 0.5) / n
+				local kat = rad(od + (do_ - od) * x)
+				if zw < 0 then
+					kat = math.pi - kat
+				end
+				local g = if x <= glowa + 0.05 then szer * math.sin(math.pi * x ^ 1.25) ^ 0.8 * (1 - z ^ 1.4) else 0
+				local c = cf0 * CFrame.Angles(0, 0, kat) * CFrame.new(r, 0, 0)
+				K.ust(q[1], V(g, if g > 0.05 then dl else 0, 0.12), c)
+				K.ust(q[2], V(g * 0.45, if g > 0.12 then dl else 0, 0.12), c * CFrame.new(g * 0.08, 0, 0.1))
+			end
+		end
+	end)
+end
+
+-- smugi: obłe kreski wylatują z punktu w podanych kątach (0 = kierunek ciosu) i kurczą się
+local function kreski(fx, K, p: Vector3, o, katy: { number }, r0: number, r1: number, dl: number, szer: number, czas: number, barwa: Color3)
+	local cf0 = naEkran(p, 1.5)
+	local zw = strona(cf0, o)
+	K.ruch(fx, czas, function(b)
+		local l = {}
+		for i in katy do
+			l[i] = b("elipsa", if i % 2 == 0 then BIEL else barwa, NEON)
+		end
+		return function(_, u)
+			local g = 1 - u ^ 1.8
+			for i, q in l do
+				local kat = rad(katy[i])
+				if zw < 0 then
+					kat = math.pi - kat
+				end
+				local x = r0 + (r1 * (0.85 + 0.15 * (i % 3)) - r0) * K.wybicie(u)
+				K.ust(q, V(dl * g, szer * g, 0.12), cf0 * CFrame.Angles(0, 0, kat) * CFrame.new(x, 0, 0))
+			end
+		end
+	end)
+end
+
+local function zNarzedziami(f)
+	return function(fx, p: Vector3, s: number, o)
+		local K = Efekty.narzedzia
+		if not K then
+			return Wybuch.cios(fx, p, s)
+		end
+		f(fx, K, barwy(K), p, s, o or {})
+	end
+end
+-- mnożnik wielkości od siły ciosu: słaby 0,85, zwykły 1, najmocniejszy 1,2
+local function wielkosc(o): number
+	return math.clamp(0.7 + 0.31 * (o.sila or 1), 0.84, 1.2)
+end
+
+Wybuch.cios_ciecie = zNarzedziami(function(fx, K, B, p, s, o)
+	local w = s * wielkosc(o)
+	sierpCiosu(fx, K, p, o, 2.5 * w, 0.72 * w, 62, -48, 0.26, B.blekit)
+	kreski(fx, K, p, o, { -34, -12, 14 }, 0.6 * w, 2.5 * w, 1.1 * w, 0.2 * w, 0.24, B.blekit)
+end)
+Wybuch.cios_rabniecie = zNarzedziami(function(fx, K, B, p, s, o)
+	local w = s * wielkosc(o)
+	sierpCiosu(fx, K, p, o, 2.3 * w, 1.05 * w, 84, -30, 0.28, B.pomarancz)
+	kreski(fx, K, p, o, { -58, -30, 4 }, 0.5 * w, 2.2 * w, 0.9 * w, 0.26 * w, 0.26, B.zlota)
+	K.obloki(fx, p, K.przodKamery(p), B.kurz, 4, 9, 0.34 * w, 0.32)
+end)
+Wybuch.cios_lupniecie = zNarzedziami(function(fx, K, B, p, s, o)
+	local w = s * wielkosc(o)
+	K.rdzen(fx, p, B.zlota, BIEL, 0.5 * w, 0.11)
+	K.pierscien(fx, K.doKamery(p, 1.4), B.zlota, 0.6 * w, 2.2 * w, 0.26, 0, 0.38 * w)
+	K.obloki(fx, p, K.przodKamery(p), B.kurz, 6, 11, 0.42 * w, 0.34)
+	if (o.sila or 1) > 1 and o.ziemia then
+		K.pierscien(fx, K.naZiemi(o.ziemia), B.kurz[1], 0.8 * w, 3 * w, 0.34, 0.03, 0.42 * w, GLADKI)
+	end
+end)
+Wybuch.cios_pchniecie = zNarzedziami(function(fx, K, B, p, s, o)
+	local w = s * wielkosc(o)
+	local cf0 = naEkran(p, 1.6)
+	local zw = strona(cf0, o)
+	K.ruch(fx, 0.24, function(b)
+		local a, c = b("elipsa", B.zlota, NEON), b("elipsa", BIEL, NEON)
+		return function(wiek)
+			local otw, z = K.wybicie(wiek / 0.05), math.clamp((wiek - 0.08) / 0.16, 0, 1)
+			local dl, g = 4.4 * w * (0.35 + 0.65 * otw), 0.62 * w * otw * (1 - z ^ 1.3)
+			local cf = cf0 * CFrame.new(zw * (-0.5 + 1.1 * otw + 0.8 * z) * w, 0, 0)
+			K.ust(a, V(dl, g, 0.12), cf)
+			K.ust(c, V(dl * 0.8, g * 0.45, 0.12), cf * CFrame.new(0, 0, 0.1))
+		end
+	end)
+	K.pierscien(fx, K.doKamery(p, 1.3), B.zlota, 0.35 * w, 1.35 * w, 0.22, 0.02, 0.24 * w)
+	kreski(fx, K, p, o, { -24, 0, 24 }, 1.3 * w, 3.1 * w, 0.9 * w, 0.18 * w, 0.24, B.zlota)
+end)
+Wybuch.cios_kulka = zNarzedziami(function(fx, K, B, p, s, o)
+	local w = s * wielkosc(o)
+	K.rdzen(fx, p, B.zlota, BIEL, 0.5 * w, 0.12)
+	K.pierscien(fx, K.doKamery(p, 1.3), B.zlota, 0.4 * w, 1.7 * w, 0.24, 0, 0.32 * w)
+	K.obloki(fx, p, K.przodKamery(p), B.kurz, 5, 10, 0.32 * w, 0.32)
+	kreski(fx, K, p, o, { 145, 180, 215 }, 0.7 * w, 2 * w, 0.7 * w, 0.18 * w, 0.24, B.zlota)
+end)
+-- kłapnięcie: dwa rzędy obłych zębów zamykają się na celu
+Wybuch.cios_klapniecie = zNarzedziami(function(fx, K, B, p, s, o)
+	local w = s * wielkosc(o)
+	local cf0 = naEkran(p, 1.6)
+	K.ruch(fx, 0.26, function(b)
+		local l = {}
+		for i = 1, 10 do
+			l[i] = { b("elipsa", BIEL, GLADKI), if i <= 5 then 1 else -1, (i - 1) % 5 - 2 }
+		end
+		return function(wiek)
+			local zam, z = K.wybicie(wiek / 0.07), math.clamp((wiek - 0.12) / 0.14, 0, 1)
+			for _, q in l do
+				local x = q[3] * 0.5 * w
+				local luk = (1 - (q[3] / 2.6) ^ 2) * 0.32 * w
+				local wys = (0.95 - math.abs(q[3]) * 0.13) * w * (1 - z ^ 1.5)
+				local y = q[2] * ((1.5 - 1.12 * zam) * w + luk + 0.5 * z * w)
+				K.ust(q[1], V(0.44 * w * (1 - z ^ 1.5), wys, 0.2), cf0 * CFrame.new(x, y, 0))
+			end
+		end
+	end)
+	K.po(fx, 0.06, function()
+		K.pierscien(fx, K.doKamery(p, 1.3), B.roz, 0.8 * w, 2 * w, 0.22, 0, 0.26 * w)
+	end)
+end)
+-- plaśnięcie: obłe krople na boki i miękki krąg
+Wybuch.cios_plask = zNarzedziami(function(fx, K, B, p, s, o)
+	local w = s * wielkosc(o)
+	K.rdzen(fx, p, B.mieta, BIEL, 0.55 * w, 0.12)
+	K.pierscien(fx, K.doKamery(p, 1.3), B.mieta, 0.5 * w, 1.9 * w, 0.26, 0, 0.4 * w)
+	K.obloki(fx, p, K.przodKamery(p), B.piana, 8, 12, 0.36 * w, 0.36)
+end)
+-- krytyk zwykłym ciosem: rozbłysk broni w większym rozmiarze, dwa kręgi i iskry szeroko, poza sylwetkami
+Wybuch.kryt_zwykly = zNarzedziami(function(fx, K, B, p, s, o)
+	local f = Wybuch[o.rodzaj or "iskra_candy"] or Wybuch.cios_lupniecie
+	f(fx, p, s * 0.95, { kier = o.kier, sila = o.sila })
+	K.pierscien(fx, K.doKamery(p, 1.1), B.pomarancz, 1.4 * s, 3.8 * s, 0.34, 0.03, 0.34 * s)
+	K.iskry(fx, p, { B.zlota, B.pomarancz }, 9, 2.6 * s, 5 * s, 1.3 * s, 0.34 * s, 0.4)
+	if o.ziemia then
+		K.kurz(fx, o.ziemia, (o.kier or Vector3.zero), 6, 0.6 * s, 9)
+	end
+end)
+-- blok: miękki krąg na tarczy i iskry, które odbijają się w stronę atakującego
+Wybuch.blok_odbicie = zNarzedziami(function(fx, K, B, p, s, o)
+	local cf0 = naEkran(p, 1.2)
+	K.ruch(fx, 0.22, function(b)
+		local a = b("elipsa", B.blekit, NEON)
+		return function(_, u)
+			local g = 1.9 * s * K.sprezyscie(math.min(u / 0.4, 1)) * (1 - K.gladko((u - 0.5) / 0.5))
+			K.ust(a, V(g, g * 1.1, 0.12), cf0, 0.45)
+		end
+	end)
+	K.pierscien(fx, K.doKamery(p, 1.4), B.blekit, 1 * s, 2.2 * s, 0.26, 0, 0.36 * s)
+	kreski(fx, K, p, o, { 128, 154, 180, 206 }, 0.9 * s, 3 * s, 1 * s, 0.24 * s, 0.28, B.zlota)
+	K.odlamki(fx, p, (o.kier or Vector3.zero) * -1 + V(0, 0.5, 0), 0.5, { B.zlota, B.blekit }, 6, 18, 0.32 * s, 0.4, if o.ziemia then o.ziemia.Y else p.Y - 3, true, NEON)
+end)
+-- lądowanie celu po krytyku (p = ziemia)
+Wybuch.ladowanie = zNarzedziami(function(fx, K, B, p, s, _o)
+	K.kurz(fx, p, Vector3.zero, 6, 0.55 * s, 7)
+	K.pierscien(fx, K.naZiemi(p), B.kurz[1], 0.8 * s, 2.6 * s, 0.32, 0, 0.36 * s, GLADKI)
+end)
+
+--[[ Powidok uniku: jasny, obły ślad postaci w miejscu, z którego uskoczyła, i cztery podmuchy w stronę odskoku. Cios trafia w to,
+	co po niej zostało. dokad = przesunięcie odskoku (studs, świat). ]]
+function Efekty:powidok(aktor, dokad: Vector3?)
+	local K = Efekty.narzedzia
+	if not K then
+		return
+	end
+	local przed = self.utworzono
+	local w, cf = aktor.wpis, aktor:cfZiemi()
+	local h, sz, gl = w.wysokosc, math.min(w.szerokosc, w.wysokosc), math.min(w.glebokosc, w.wysokosc * 1.6)
+	local dlugi = gl > sz * 1.3 -- czworonóg: głowa z przodu, nie nad tułowiem
+	local v = dokad or cf.RightVector * -2
+	local jasny, wiatr = hex("#DDF4FF"), hex("#A9E3FF")
+	K.ruch(self, 0.34, function(b)
+		local tulow, glowa = b("elipsa", wiatr, GLADKI), b("elipsa", jasny, GLADKI)
+		local smugi = {}
+		for i = 1, 4 do
+			smugi[i] = b("elipsa", if i % 2 == 0 then jasny else wiatr, GLADKI)
+		end
+		return function(_, u)
+			local z = K.gladko(u)
+			local c = cf * CFrame.new(0, 0, 0) + v * 0.1 * z
+			local g = 1 - 0.35 * z
+			K.ust(tulow, V(sz * 0.62 * g, h * 0.5, gl * 0.66 * g), c * CFrame.new(0, h * 0.36, 0), 0.62 + 0.38 * z)
+			K.ust(glowa, V(sz * 0.6 * g, h * 0.36, (if dlugi then sz else gl) * 0.6 * g), c * CFrame.new(0, h * 0.74, if dlugi then gl * -0.34 else 0), 0.58 + 0.42 * z)
+			for i, q in smugi do
+				local t = math.clamp(u * 1.5 - i * 0.08, 0, 1)
+				local dl = v.Magnitude * 0.9 * math.sin(math.pi * t)
+				local od = cf.Position + V(0, h * (0.04 + 0.16 * i), 0) + v * (0.15 + 0.75 * t)
+				K.ust(q, V(0.28, 0.28, dl), CFrame.lookAt(od, od + v), 0.1)
+			end
+		end
+	end)
+	self:zmierz("powidok", "unik", przed)
+end
+
+function Efekty:wybuch(nazwa: string, poz: Vector3, skala: number?, o: any?)
 	local f = Wybuch[nazwa] or Wybuch.cios
 	local przed = self.utworzono
-	f(self, poz, skala or 1)
+	f(self, poz, skala or 1, o)
 	self:zmierz("wybuch", if Wybuch[nazwa] then nazwa else "cios", przed)
 end
 

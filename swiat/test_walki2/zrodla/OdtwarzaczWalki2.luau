@@ -75,6 +75,7 @@ local Ch = require(moduly:WaitForChild("Choreografie"))
 local Efekty3D = require(moduly:WaitForChild("Efekty3D"))
 local ScenkiWalki = require(moduly:WaitForChild("ScenkiWalki")) -- duże efekty umiejętności (22.12.2026)
 ScenkiWalki.zarejestruj(Efekty3D)
+Efekty3D.narzedzia = ScenkiWalki.narzedzia -- cegiełki (pula brył, pierścień, obłoki) dla rozbłysków zwykłego ciosu
 require(moduly:WaitForChild("ScenkiDrzewka")).zarejestruj(Efekty3D, ScenkiWalki) -- Karol 22.12 (zadanie: 13 nowych heksów, D-325)
 -- pliki scenek Scenka<Nazwa> (jedna umiejętność albo jeden potwór na plik) wczytują się same, razem ze swoimi wpisami
 -- (Choreografie.dopisz). Lista stoi też w atrybucie Scenki, bo moduł może dojść do klienta później niż ten skrypt.
@@ -1217,8 +1218,24 @@ function Sesja:zaplanuj(walka)
 			local klucz = self.aktorzy[z.kto].klucz
 			ev.choreo, ev.znana = self:wpisChoreo(z, klucz)
 			ev.styl = if ev.naSiebie then "na_siebie" else (ev.choreo.styl or "wrecz")
+			ev.sila = if ev.atak then Sesja.silaCiosu(walka, z) else 1
+			ev.czucie = if ev.atak and z.umiejetnosc == "" then Sesja.czucieAktora(self.aktorzy[z.kto]) else nil
 			self:policzCzasy(ev)
-			local zw = if z.krytyk == true then Ch.ZWOLNIENIE.krytyk
+			local zwykly = ev.czucie ~= nil and not ev.smiertelny and not ev.powala
+			if zwykly and z.krytyk == true then
+				-- krytyk zwykłym ciosem ma własny rytm: wolny szczyt zamachu, pełna prędkość uderzenia, wolny lot celu
+				local c = Ch.CZUCIE
+				local h = ev.t + ev.eHit
+				if ev.tUderzenia then
+					table.insert(zwolnienia, { od = h - ev.tUderzenia - ev.tZawisu, ["do"] = h - ev.tUderzenia - 0.08, tempo = c.krytZamach })
+				end
+				table.insert(zwolnienia, { od = h + c.krytLot.od, ["do"] = h + c.krytLot.od + c.krytLot.czas, tempo = c.krytLot.tempo, rampa = 0.04 })
+			elseif zwykly and z.typ == "unik" then
+				local c = Ch.CZUCIE.unik
+				table.insert(zwolnienia, { od = ev.t + ev.eHit - c.przed, ["do"] = ev.t + ev.eHit + c.po, tempo = c.tempo, rampa = 0.05 })
+			end
+			local zw = if zwykly then nil
+				elseif z.krytyk == true then Ch.ZWOLNIENIE.krytyk
 				elseif ev.smiertelny then Ch.ZWOLNIENIE.nokaut
 				elseif ev.powala then Ch.ZWOLNIENIE.powalenie
 				else nil
@@ -1262,7 +1279,9 @@ function Sesja:zaplanuj(walka)
 				if licznikZwyklych % 5 == 1 then
 					typ = "ogolny"
 				else
-					local pula = { "boczny", "zaAtakujacym", "zaBroniacym", "zblizenie", "ogolny" }
+					-- 24.12.2026: bez „zblizenie” — pokazywało sam cel, więc zamach był poza kadrem, a atakujący wskakiwał
+					-- przed kamerę 0,15 s przed ciosem
+					local pula = { "boczny", "zaAtakujacym", "zaBroniacym", "ogolny" }
 					typ = pula[losU:NextInteger(1, #pula)]
 					if typ == ostatnieTyp then
 						typ = pula[(table.find(pula, typ) % #pula) + 1]
@@ -1352,6 +1371,61 @@ function Sesja.chwilaKontaktu(wpis, klip: string, chw: number, wys: number): num
 	return chw
 end
 
+-- jak mocny jest cios w stosunku do życia celu (Choreografie.CZUCIE: norma, sila): 1 = zwykły dobry cios
+function Sesja.silaCiosu(walka, z): number
+	local c = Ch.CZUCIE
+	local cel = walka.strony and walka.strony[z.cel]
+	local maks = math.max(tonumber(cel and cel.zycie) or 1000, 1)
+	local s = math.sqrt(math.max(z.obrazenia or 0, 0) / maks / c.norma)
+	if z.krytyk == true then
+		s = math.max(s, c.silaKryt)
+	end
+	return math.clamp(s, c.sila[1], c.sila[2])
+end
+
+-- wygląd zwykłego ciosu aktora: broń kota, potem potwór, potem wpis ogólny
+function Sesja.czucieAktora(aktor)
+	return (aktor.rodzajBroni and Ch.CZUCIE_BRONI[aktor.rodzajBroni]) or Ch.CZUCIE_POTWORA[aktor.klucz] or Ch.CZUCIE_ZWYKLE
+end
+
+--[[ Rytm zwykłego ciosu wręcz (24.12.2026): zamach → zawis na szczycie → szybkie uderzenie, zawsze z trafieniem w tej samej chwili
+	(eHit). Szczyt zamachu = najwyższe miejsce broni w torze z tabeli aktorów (8 klatek przed trafieniem); gdy broń idzie poziomo
+	(pchnięcie) albo toru nie ma — 45% klipu przed trafieniem. Prędkości odcinków klipu gra Klipy (opcja `odcinki`). ]]
+function Sesja.rytmCiosu(ev, wpis, klip: string, chw: number, dl: number)
+	local c = Ch.CZUCIE
+	local tor = wpis.torBroni and wpis.torBroni[klip]
+	local szczyt = chw - math.min(0.2, chw * 0.45)
+	if tor and type(tor.y) == "table" and #tor.y >= 3 then
+		local naj, dol = 1, math.huge
+		for i, y in tor.y do
+			if y > tor.y[naj] then
+				naj = i
+			end
+			dol = math.min(dol, y)
+		end
+		if tor.y[naj] - dol > 1 then
+			szczyt = math.clamp((tor.od + naj - 1) / tor.fps, chw * 0.35, chw - 0.07)
+		end
+	end
+	local ts = math.clamp((chw - szczyt) / 1.7, 0.07, c.uderzenie)
+	local tz = if ev.z.krytyk then c.zawisKryt else c.zawis
+	local pelza = math.min(0.04, szczyt * 0.2) -- w zawisie broń jeszcze pełznie, nie zamiera
+	local wznos = szczyt - pelza
+	local predkosc = wznos / math.max(ev.eHit - ts - tz, 0.05)
+	if predkosc > 2.6 then
+		predkosc = 2.6
+		tz = math.max(0.02, ev.eHit - ts - wznos / predkosc)
+	end
+	predkosc = math.max(predkosc, 0.75)
+	ev.predkosc = predkosc
+	ev.eStart = math.max(0, ev.eHit - ts - tz - wznos / predkosc)
+	ev.odcinki = { { od = wznos, ["do"] = szczyt, predkosc = pelza / tz }, { od = szczyt, ["do"] = chw, predkosc = (chw - szczyt) / ts },
+		{ od = chw, ["do"] = 1e6, predkosc = 1.1 } }
+	ev.dlKlipu = ev.eHit - ev.eStart + (dl - chw) / 1.1
+	ev.tUderzenia, ev.tZawisu = ts, tz
+	ev.tDoskoku = math.clamp(ev.eHit * 0.6, 0.28, 0.42)
+end
+
 -- czasy ataku / umiejętności w zdarzeniu (sekundy od jego początku, w czasie sceny)
 local LOT_MIN, LOT_MAKS = 0.45, 0.7 -- s czasu sceny: lot pocisku (i bańki z klipu) ma być widać
 function Sesja:policzCzasy(ev)
@@ -1427,6 +1501,9 @@ function Sesja:policzCzasy(ev)
 			ev.tDoskoku = math.clamp(eHit * 0.75, 0.35, 0.8)
 		end
 		ev.tPowrotu = math.clamp(trwa - eHit - 0.3, 0.2, 0.5)
+		if ev.czucie and styl == "wrecz" and klip and chw > 0.15 then
+			Sesja.rytmCiosu(ev, A.wpis, klip, chw, dl)
+		end
 		-- unik przed szeroką bronią (17.11.2026, Studio: maczuga Trolla przez 2–3 klatki przechodziła przez Wojownika mimo
 		-- odskoku z klipu i zejścia 0,9 w tył): atakujący dużo szerszy od celu kończy doskok wcześniej, a resztę dystansu
 		-- (gdy doskoku jest mniej) robi unikający, schodząc dalej w tył — broń opada przed nim
@@ -1715,6 +1792,8 @@ function Sesja:skutekAtaku(ev, cicho: boolean)
 	-- całość na tarczy (kamienna skóra, bariera): zamiast „−0” tylko napis „TARCZA −n” niżej — w każdej gałęzi
 	local liczbaWidoczna = Sesja.pokazLiczbe(z)
 	local cel = z.cel
+	local c0 = Ch.CZUCIE.sila
+	local dane = { moc = math.clamp(((ev.sila or 1) - c0[1]) / (c0[2] - c0[1]), 0, 1) } -- 0…1: jak duża jest liczba
 	if z.typ ~= "unik" and not self.pominieto then
 		-- ozdoba, która osłania (kamienny pas, bańka, skorupa), pokazuje, że przyjęła cios (arkusze D-326, 23.12.2026)
 		local v = (D:cfZiemi().Position - self.aktorzy[z.kto]:cfZiemi().Position) * Vector3.new(1, 0, 1)
@@ -1737,13 +1816,13 @@ function Sesja:skutekAtaku(ev, cicho: boolean)
 		self.ui:napis(glowa, "BLOCK!", "blok", nil, -5, nil, cel)
 		if liczbaWidoczna then
 			local t, st = self:liczba(z, z.cel)
-			self.ui:napis(glowa, t, st, nil, 4, nil, cel)
+			self.ui:napis(glowa, t, st, nil, 4, nil, cel, { moc = 0 })
 		end
 		-- z tarczą (klip bloku i punkt Tarcza — Wojownik): iskry przy godle; bez tarczy: parada bronią albo ręką —
 		-- łuk odbicia przed punktem Bron (albo przed piersią) zwrócony do atakującego, iskry w tym samym miejscu
 		local tarcza = D:maKlip("blok") and D:punkt("Tarcza")
 		if tarcza then
-			self.fx:wybuch("blok_candy", tarcza.Position, s)
+			self.fx:wybuch("blok_odbicie", tarcza.Position, s, self:daneCiosu(ev))
 		else
 			local bron = D:punkt("Bron")
 			local miejsce = if bron then bron.Position:Lerp(piers, 0.35) else piers
@@ -1751,7 +1830,7 @@ function Sesja:skutekAtaku(ev, cicho: boolean)
 			local kier = if doAtak.Magnitude > 0.01 then doAtak.Unit else D:cfZiemi().LookVector
 			local punkt = miejsce + kier * math.max(0.6, D.wpis.przod * 0.5)
 			self.fx:parada(punkt, kier, Color3.fromHex(Ch.BLOK.kolor), s)
-			self.fx:wybuch("blok_candy", punkt, s)
+			self.fx:wybuch("blok_odbicie", punkt, s, self:daneCiosu(ev))
 			ev.parada = true
 		end
 		if wbud then
@@ -1759,11 +1838,15 @@ function Sesja:skutekAtaku(ev, cicho: boolean)
 		end
 		self:wstrzas(0.15)
 	elseif z.krytyk then
-		self.ui:napis(glowa, "CRIT!", "krytyk", nil, -6, nil, cel)
-		if liczbaWidoczna then
-			self.ui:napis(glowa, "−" .. C.skrot(z.obrazenia), "krytykLiczba", nil, 4, kolorLiczby, cel)
+		-- 24.12.2026: jeden duży dymek „CRITICAL!” razem z liczbą (dawniej dwa napisy, które na telefonie malały do 10 punktów)
+		dane.liczba = if liczbaWidoczna then "−" .. C.skrot(z.obrazenia) else nil
+		dane.kolorLiczby = kolorLiczby
+		self.ui:napis(glowa, "CRITICAL!", "krytyk", nil, -4, nil, cel, dane)
+		if ev.czucie then
+			self.fx:wybuch("kryt_zwykly", self:punktUderzenia(ev), s, self:daneCiosu(ev))
+		else
+			self.fx:wybuch("krytyk_candy", self:punktCiosu(ev), s)
 		end
-		self.fx:wybuch("krytyk_candy", self:punktCiosu(ev), s)
 		-- agent Karola, 3.12 (swiat/efekty_broni): krytyk bronią z efektami — licznik EfektKrytyk na uchwycie
 		-- (klient efektów puszcza wybuch z Efekt_Orbita); smugę zamachu klient wykrywa sam
 		local napastnik = self.aktorzy[z.kto]
@@ -1779,18 +1862,20 @@ function Sesja:skutekAtaku(ev, cicho: boolean)
 		end
 		self:wstrzas(0.6)
 	else
-		-- 28.11 (D-169): komiksowy dymek „POW!” przy zwykłym trafieniu (bez losowania — ziarna pokazowe bez zmian);
-		-- przy ×4 bez POW! — ciosy lecą gęsto, dymki zostają tylko przy krytyku, bloku i uniku
-		if self.tempo < 4 then
-			self.ui:napis(glowa, "POW!", "pow", nil, if cel == "wrog" then 6 else -6, nil, cel)
-		end
+		-- 28.11 (D-169): komiksowy dymek przy trafieniu; od 24.12.2026 słowo zależy od broni i pada rzadko (Choreografie.SLOWA)
 		if liczbaWidoczna then
 			local t, st = self:liczba(z, z.cel)
-			self.ui:napis(glowa, t, st, nil, los:NextNumber(-8, 8), nil, cel)
+			self.ui:napis(glowa, t, st, nil, los:NextNumber(-6, 6), nil, cel, dane)
+		end
+		local slowo = liczbaWidoczna and self:slowoCiosu(ev)
+		if slowo then
+			self.ui:napis(glowa, slowo, "pow", nil, if cel == "wrog" then 6 else -6, nil, cel, dane)
 		end
 		-- pocisk i efekt w klipie mają własny rozbłysk w miejscu trafienia (Choreo) — tu bez drugiego na piersi
 		if (not ev.scenkaTrafila or ev.choreo.zWybuchem) and not (ev.styl == "w_klipie" and ev.choreo.wybuch) then
-			if ev.choreo and ev.choreo.wybuch and ev.styl ~= "pocisk" then
+			if ev.czucie and ev.czucie.wybuch and ev.styl == "wrecz" then
+				self.fx:wybuch(ev.czucie.wybuch, self:punktUderzenia(ev), s, self:daneCiosu(ev))
+			elseif ev.choreo and ev.choreo.wybuch and ev.styl ~= "pocisk" then
 				self.fx:wybuch(ev.choreo.wybuch, piers, s)
 			elseif ev.styl ~= "pocisk" then -- pocisk ma swój rozbłysk w Choreo.pocisk (bez drugiego)
 				self.fx:wybuch("cios_candy", self:punktCiosu(ev), s)
@@ -1881,6 +1966,50 @@ function Sesja:punktCiosu(ev): Vector3
 	return self:powierzchnia(z.cel, od, do_) or do_
 end
 
+-- o ile studów w głąb celu stoi błysk: cel zaraz odskoczy, więc na powierzchni zostałby w powietrzu; duży cel prawie się nie
+-- rusza, a jego ciało zasłoniłoby krąg
+function Sesja.wGlab(D, krytyk: boolean?): number
+	if D.wpis.wysokosc > 8 then
+		return 0.2
+	end
+	return math.min(if krytyk then 1.4 else 1.1, D.wpis.glebokosc * 0.32)
+end
+-- miejsce rozbłysku zwykłego ciosu: między powierzchnią celu a końcem broni i trochę w głąb celu, żeby błysk nie stał na twarzy
+-- atakującego (24.12.2026: na arkuszach zasłaniał kota w chwili uderzenia)
+function Sesja:punktUderzenia(ev): Vector3
+	local p = self:punktCiosu(ev)
+	local A, D = self.aktorzy[ev.z.kto], self.aktorzy[ev.z.cel]
+	local v = (D:cfZiemi().Position - A:cfZiemi().Position) * Vector3.new(1, 0, 1)
+	local kier = if v.Magnitude > 0.05 then v.Unit else A:cfZiemi().LookVector
+	local bron = ev.styl == "wrecz" and A:punkt("Bron")
+	if bron and (bron.Position - p).Magnitude < 4.5 then
+		p = p:Lerp(bron.Position, Ch.CZUCIE.kuBroni)
+	end
+	return p + kier * Sesja.wGlab(D, ev.z.krytyk)
+end
+
+function Sesja:daneCiosu(ev)
+	local A, D = self.aktorzy[ev.z.kto], self.aktorzy[ev.z.cel]
+	local v = (D:cfZiemi().Position - A:cfZiemi().Position) * Vector3.new(1, 0, 1)
+	return { kier = if v.Magnitude > 0.05 then v.Unit else A:cfZiemi().LookVector, ziemia = D:cfZiemi().Position, sila = ev.sila or 1,
+		rodzaj = ev.czucie and (ev.czucie.wybuch or ev.choreo.wybuch) }
+end
+
+-- słowo w dymku przy zwykłym trafieniu (BONK!, SLASH!, CHOMP!) albo nil: rzadko, częściej przy mocnym ciosie, przy ×4 wcale
+function Sesja:slowoCiosu(ev): string?
+	local w = Ch.SLOWA
+	if self.tempo >= 4 then
+		return nil
+	end
+	local r = Random.new(((self.walka.ziarno or 0) * 31 + ev.nr * 7919) % 2147483647)
+	local szansa = (if (ev.sila or 1) >= w.mocny then w.szansaMocny else w.szansa) * (if self.tempo >= 2 then w.szybko else 1)
+	if r:NextNumber(0, 1) > szansa then
+		return nil
+	end
+	local slowa = if ev.czucie then ev.czucie.slowa else w.umiejetnosc
+	return slowa[r:NextInteger(1, #slowa)]
+end
+
 function Sesja:kontekst(ev, czas: number, od: Vector3?)
 	local z = ev.z
 	local A, D = self.aktorzy[z.kto], self.aktorzy[z.cel]
@@ -1904,16 +2033,22 @@ end
 
 -- zatrzymanie klatki: scena staje na `czas` s (przy ×2–×4 krócej), potem biegnie ×1,25, aż odda ten czas — walka
 -- trwa tyle samo co w dzienniku. Nie przy krytyku i ciosie kończącym (tam scena i tak zwalnia).
-function Sesja:stopklatka(czas: number)
-	if self:zwolnienie(self.tau) < 0.9 or GuiService.ReducedMotionEnabled then
+-- (zwykły cios) opcje: mimoZwolnienia = krytyk i cios kończący też stają; bezOddania = bez biegu ×1,25 po zatrzymaniu;
+-- cel = strona, która w tym czasie drży
+function Sesja:stopklatka(czas: number, opcje)
+	if GuiService.ReducedMotionEnabled or (self:zwolnienie(self.tau) < 0.9 and not (opcje and opcje.mimoZwolnienia)) then
 		return
 	end
 	local c = czas / math.max(self.tempo or 1, 1)
-	self.stop = { stoi = c, oddaje = c * 0.94 / 0.25 }
+	self.stop = { stoi = c, oddaje = if opcje and opcje.bezOddania then 0 else c * 0.94 / 0.25, cel = opcje and opcje.cel }
 end
 
 ------------------------------------------------------------------ choreografie stylów (atak i umiejętność)
 local Choreo = {}
+
+-- unik: kiedy (s przed / po chwili trafienia) postać wyskakuje, stoi z boku i wraca; bok i tyl w studach
+local UNIK = { start = 0.2, gotowy = 0.03, stoi = 0.24, wraca = 0.52, bok = 2, tyl = 2.3, dodatek = 0.3 }
+local LOT_KRYTYKA = 0.36 -- s: cel krytyka zwykłym ciosem leci tyle i ląduje
 
 -- wspólne dla ataków: klip atakującego, reakcja broniącego przed trafieniem (unik, blok), trafienie w chwili eHit
 local function zaplanujAtak(self, ev, f_wypuszczenie)
@@ -1941,7 +2076,14 @@ local function zaplanujAtak(self, ev, f_wypuszczenie)
 			self:scenka(ev, "start", math.max(0.05, (if f_wypuszczenie then ev.eRel else ev.eHit) - ev.eStart - sp))
 		end)
 	end
-	if ev.choreo and ev.choreo.smuga or z.krytyk then
+	if ev.tUderzenia then
+		-- zwykły cios wręcz: miękka smuga tylko przy samym opadnięciu broni
+		self:zaplanujAkcje(t0 + ev.eHit - ev.tUderzenia, function()
+			if not self.pominieto then
+				self.fx:smuga(A, Color3.fromHex(if z.krytyk then "#FFE48A" else "#FFFFFF"), ev.tUderzenia + 0.06)
+			end
+		end)
+	elseif ev.choreo and ev.choreo.smuga or z.krytyk then
 		local kolor = Color3.fromHex(if type(ev.choreo.smuga) == "string" then ev.choreo.smuga else "#FFF3B0")
 		self:zaplanujAkcje(t0 + math.max(ev.eStart, ev.eHit - 0.35), function()
 			self.fx:smuga(A, kolor, 0.5)
@@ -1960,6 +2102,12 @@ local function zaplanujAtak(self, ev, f_wypuszczenie)
 		self:zaplanujAkcje(t0 + math.max(0, ev.eHit - szczyt / pr), function(sp)
 			self:klip(D, "unik", { predkosc = pr }, sp)
 		end)
+		-- powidok w miejscu, z którego postać uskoczyła (24.12.2026)
+		self:zaplanujAkcje(t0 + math.max(0, ev.eHit - UNIK.start + 0.03), function()
+			if not self.pominieto then
+				self.fx:powidok(D, self.cfSceny:VectorToWorldSpace(Vector3.new(self.geo.kier[z.cel] * -UNIK.tyl, 0, -UNIK.bok)))
+			end
+		end)
 	elseif z.typ == "blok" then
 		if D:maKlip("blok") then
 			-- cios w tarczę klipu (rycerz.CHWILE: kl. 11 = 0,367 s) w chwili trafienia
@@ -1977,6 +2125,26 @@ local function zaplanujAtak(self, ev, f_wypuszczenie)
 		end
 		self:skutekAtaku(ev, false)
 	end)
+	-- zatrzymanie klatki zwykłego ciosu: chwilę po trafieniu, gdy cel jest już zgnieciony
+	if ev.czucie and z.typ ~= "unik" then
+		local c = Ch.CZUCIE
+		self:zaplanujAkcje(t0 + ev.eHit + 0.03, function()
+			if self.pominieto then
+				return
+			end
+			local czas = if z.typ == "blok" then c.stopBlok elseif z.krytyk or ev.smiertelny then c.stopKryt
+				else c.stop[1] + (c.stop[2] - c.stop[1]) * math.clamp((ev.sila - c.sila[1]) / (c.sila[2] - c.sila[1]), 0, 1)
+			self:stopklatka(czas, { cel = z.cel, mimoZwolnienia = z.krytyk or ev.smiertelny, bezOddania = z.krytyk or ev.smiertelny })
+		end)
+		if z.krytyk and not ev.smiertelny and not ev.powala and D.wpis.wysokosc < 9 then
+			-- cel wraca na ziemię po locie: kurz spod nóg
+			self:zaplanujAkcje(t0 + ev.eHit + LOT_KRYTYKA, function()
+				if not self.pominieto then
+					self.fx:wybuch("ladowanie", D:cfZiemi().Position, math.clamp(D.wpis.wysokosc / 5.5, 0.8, 1.6))
+				end
+			end)
+		end
+	end
 end
 
 Choreo.wrecz = function(self, ev)
@@ -2022,6 +2190,14 @@ Choreo.pocisk = function(self, ev)
 		if c.wybuch and (not c.scenka or c.zWybuchem) and z.typ ~= "unik" then
 			self:zaplanujAkcje(ev.t + ev.eHit, function()
 				local s = math.clamp(D.wpis.wysokosc / 5.5, 0.8, 1.8)
+				if ev.czucie then
+					if z.typ ~= "blok" and not z.krytyk then -- blok i krytyk mają swój rozbłysk w skutekAtaku
+						-- trochę w głąb celu: w następnej klatce cel jest już odrzucony, a błysk nie może zostać w powietrzu
+						local o = self:daneCiosu(ev)
+						self.fx:wybuch(o.rodzaj or c.wybuch, pow + o.kier * Sesja.wGlab(D), s, o)
+					end
+					return
+				end
 				self.fx:wybuch(c.wybuch, if string.find(c.wybuch, "_candy", 1, true) then pow else pow:Lerp(self:piers(z.cel), 0.3), s)
 			end)
 		end
@@ -2208,7 +2384,9 @@ Obsluga.nalozenie = function(self, ev)
 	elseif ch.znaczek == "stosy" and nowy.stosy > 1 then
 		tekst = string.sub(tekst, 1, #tekst - 1) .. " ×" .. tostring(nowy.stosy)
 	end
-	self.ui:napis(self:glowa(z.cel), tekst, "efekt", nil, los:NextNumber(-4, 4), Color3.fromHex(ch.kolor), z.cel)
+	-- 24.12.2026: tabliczka stanu — ikona, nazwa i liczba tur (InterfejsWalki2)
+	self.ui:napis(self:glowa(z.cel), tekst, "efekt", nil, 0, Color3.fromHex(ch.kolor), z.cel,
+		{ efekt = z.efekt, ikona = ch.ikona, tury = nowy.tury })
 	if z.efekt == "ogluszenie" then
 		self:odcinekZdarzenia("ogluszenie")
 	end
@@ -2299,7 +2477,7 @@ Obsluga.wskrzeszenie = function(self, ev)
 			return
 		end
 		self.ui:napis(self:glowa(z.kto), "REVIVE!", "wskrzeszenie", nil, -4, nil, z.kto)
-		self.ui:napis(self:glowa(z.kto), "+" .. C.skrot(z.wartosc), "zadane", nil, 4, Color3.fromHex(w.kolor), z.kto)
+		self.ui:napis(self:glowa(z.kto), "+" .. C.skrot(z.wartosc), "leczenie", nil, 4, nil, z.kto, { moc = 0.7 })
 		self:wstrzas(0.3)
 	end)
 end
@@ -2318,7 +2496,7 @@ Obsluga.leczenie = function(self, ev)
 		self.ui:blaskZycia(z.kto)
 		local A = self.aktorzy[z.kto]
 		self.fx:wybuch(k.wybuch, A:cfZiemi().Position, math.clamp(A.wpis.wysokosc / 5.5, 0.8, 2))
-		self.ui:napis(self:glowa(z.kto), "+" .. C.skrot(z.wartosc), "zadane", nil, 4, Color3.fromHex(k.kolor), z.kto)
+		self.ui:napis(self:glowa(z.kto), "+" .. C.skrot(z.wartosc), "leczenie", nil, 4, nil, z.kto, { moc = 0.7 })
 		self:dzwiek("czar", 1.2) -- wyższy ton niż wskrzeszenie (0,85)
 	end)
 end
@@ -2404,10 +2582,80 @@ function Sesja:startZdarzenia(ev)
 end
 
 ------------------------------------------------------------------ co klatkę: pozy aktorów (ruch całego aktora)
+-- zgniecenie: 0 → 1 w 0,04 s, potem sprężyna (lekkie rozciągnięcie w drugą stronę) i spokój
+local function sprezyna(u: number): number
+	if u <= 0 or u >= 0.5 then
+		return 0
+	elseif u < 0.04 then
+		return u / 0.04
+	end
+	return math.exp((u - 0.04) * -9) * math.cos((u - 0.04) * 16) * (1 - gladko((u - 0.38) / 0.12))
+end
+
+--[[ Reakcja celu na zwykły cios i krytyk zwykłym ciosem: szybki odrzut, chwila zawieszenia i powrót z lekkim przestrzeleniem,
+	odchylenie, skręt według broni, zgniecenie; krytyk wybija cel w powietrze. Mnożnik = ev.sila (obrażenia do życia celu), a wielki
+	cel rusza się mniej. ]]
+function Sesja:reakcjaCelu(ev, D, pd, u: number)
+	local c, r, s, z = Ch.CZUCIE, ev.czucie, ev.sila, ev.z
+	local wys = D.wpis.wysokosc
+	local gab = math.clamp(5.5 / wys, 0.55, 1.15)
+	local dal = (if z.krytyk then c.odrzutKryt else c.odrzut) * s * r.odrzut * gab
+	pd.zgniot += r.zgniot * s * sprezyna(u)
+	if ev.smiertelny then
+		pd.przod -= math.max(dal, 1.4) * 1.15 * wyjscie(u / 0.35)
+		return
+	end
+	local wisi = if z.krytyk then LOT_KRYTYKA else 0.15
+	if z.krytyk and u < wisi then
+		self.odlot = { strona = z.cel, tau = self.tau, tyl = dal, gora = if wys < 9 then c.podskokKryt * gab else 0 }
+	end
+	local koniec = wisi + (if z.krytyk then 0.4 else 0.33)
+	pd.przod -= dal * (if u < 0.08 then wyjscie(u / 0.08) elseif u < wisi then 1 else 1 - gladko((u - wisi) / (koniec - wisi)))
+	pd.przod += dal * 0.1 * luk(u, koniec - 0.06, koniec + 0.16)
+	pd.pochyl -= rad(math.min(26, 14 * s * gab)) * odrzut(u, 0.07, if z.krytyk then 0.6 else 0.42)
+	local skret = rad(r.skret * s * gab) * odrzut(u, 0.07, 0.42)
+	pd.obrot += skret
+	pd.przechyl += skret * 0.5
+	if wys < 9 then
+		if z.krytyk then
+			pd.gora += c.podskokKryt * gab * luk(u, 0, LOT_KRYTYKA)
+			pd.zgniot += 0.9 * sprezyna(u - LOT_KRYTYKA)
+		elseif s > 1 then
+			pd.gora += 0.6 * (s - 1) * luk(u, 0, 0.24)
+		end
+	end
+end
+
+-- zgniecenie widać na głowie i tułowiu (nakładki kości po klipie: ręce, broń i czapka idą za nimi); 0 zdejmuje nakładki
+local KOSCI_GLOWY, KOSCI_TULOWIA = { "Head", "Glowa", "Gora" }, { "UpperTorso", "Tulow" }
+function Sesja.zgniec(a, ile: number)
+	if math.abs(ile) < 0.01 then
+		if a.zgnieciony then
+			a.zgnieciony = false
+			for _, n in KOSCI_GLOWY do
+				a.klipy:ustawNakladke(n, nil)
+			end
+			for _, n in KOSCI_TULOWIA do
+				a.klipy:ustawNakladke(n, nil)
+			end
+		end
+		return
+	end
+	a.zgnieciony = true
+	local w = math.min(a.wpis.wysokosc / 5.5, 1.5) * math.clamp(ile, -1, 1.8)
+	local glowa, tulow = CFrame.new(0, w * -0.32, 0) * CFrame.Angles(rad(5) * ile, 0, 0), CFrame.new(0, w * -0.13, 0)
+	for _, n in KOSCI_GLOWY do
+		a.klipy:ustawNakladke(n, glowa)
+	end
+	for _, n in KOSCI_TULOWIA do
+		a.klipy:ustawNakladke(n, tulow)
+	end
+end
+
 function Sesja:aktualizujPozy(tau: number)
 	local pozy = {}
 	for strona in self.aktorzy do
-		pozy[strona] = { przod = 0, bok = 0, gora = 0, pochyl = 0, przechyl = 0, obrot = 0 }
+		pozy[strona] = { przod = 0, bok = 0, gora = 0, pochyl = 0, przechyl = 0, obrot = 0, zgniot = 0 }
 	end
 	local n = #self.plan
 	local od = math.max(1, (self.biezace or 1) - 6)
@@ -2426,30 +2674,58 @@ function Sesja:aktualizujPozy(tau: number)
 				-- doskok i powrót (wręcz / skok)
 				if ev.doskok > 0 then
 					local h = ev.eHit
-					local w = okno(e, h - ev.tDoskoku, h - 0.03, h + 0.16, h + 0.16 + ev.tPowrotu)
+					local ts = ev.tUderzenia
+					-- zwykły cios: atakujący dobiega, zanim broń zacznie opadać
+					local w = okno(e, h - ev.tDoskoku, h - (if ts then ts * 0.6 else 0.03), h + 0.16, h + 0.16 + ev.tPowrotu)
 					pa.przod += ev.doskok * w
 					pa.obrot += (ev.obrot or 0) * w
 					if ev.styl == "skok" then
 						pa.gora += (ev.choreo.wysokosc or 4) * luk(e, h - ev.tDoskoku, h)
 					elseif z.krytyk and not wlasnyRuch then
-						pa.gora += 0.9 * luk(e, h - ev.tDoskoku, h)
+						-- krytyk: wyskok, zawis z bronią w górze i spadek razem z uderzeniem
+						pa.gora += if ts then 1.3 * okno(e, h - ts - ev.tZawisu - 0.18, h - ts - ev.tZawisu + 0.02, h - ts, h)
+							else 0.9 * luk(e, h - ev.tDoskoku, h)
 					end
-					pa.pochyl += rad(10) * okno(e, h - 0.15, h - 0.02, h + 0.1, h + 0.35)
+					if ts then
+						-- ciężar cofa się przed doskokiem, ciało odchyla się w zamachu i rzuca za ciosem
+						pa.przod -= 0.4 * luk(e, h - ev.tDoskoku - 0.16, h - ev.tDoskoku + 0.1)
+						if not wlasnyRuch then
+							pa.pochyl -= rad(if z.krytyk then 14 else 9) * okno(e, h - ts - ev.tZawisu - 0.16, h - ts - ev.tZawisu * 0.5, h - ts, h - 0.02)
+						end
+						pa.pochyl += rad(14) * okno(e, h - ts, h, h + 0.1, h + 0.36)
+						if z.typ == "blok" then
+							-- odbicie od tarczy: broń i ciało odskakują
+							pa.przod -= 0.9 * odrzut(e - h, 0.08, 0.34)
+							pa.pochyl -= rad(26) * odrzut(e - h, 0.08, 0.36)
+						elseif z.typ == "unik" and A.wpis.szerokosc < 2 * D.wpis.szerokosc then
+							-- cios w powietrze: atakujący leci krok za daleko
+							pa.przod += 0.2 * okno(e, h - 0.02, h + 0.1, h + 0.16, h + 0.42)
+							pa.pochyl += rad(9) * okno(e, h, h + 0.12, h + 0.18, h + 0.44)
+						end
+					else
+						pa.pochyl += rad(10) * okno(e, h - 0.15, h - 0.02, h + 0.1, h + 0.35)
+					end
 				elseif (ev.styl == "pocisk" or ev.styl == "chmura") and not wlasnyRuch then
-					pa.przod -= 0.35 * odrzut(e - ev.eRel, 0.06, 0.35)
-					pa.pochyl -= rad(5) * odrzut(e - ev.eRel, 0.06, 0.35)
+					local k = if ev.czucie then 1.4 else 1 -- odrzut strzału przy zwykłym ciosie trochę mocniejszy
+					pa.przod -= 0.35 * k * odrzut(e - ev.eRel, 0.06, 0.35)
+					pa.pochyl -= rad(5) * k * odrzut(e - ev.eRel, 0.06, 0.35)
 				elseif ev.styl == "korzenie" then
 					pa.gora += 0.6 * luk(e, ev.eRel - 0.3, ev.eRel)
 				end
 				-- broniący
 				local u = e - ev.eHit
 				if z.typ == "unik" then
-					local zej = okno(e, ev.eHit - 0.28, ev.eHit - 0.05, ev.eHit + 0.2, ev.eHit + 0.55)
+					-- 24.12.2026: wyraźny odskok z linii ciosu (w bok i w tył, z podskokiem), chwila z boku i powrót do gardy
+					local h = ev.eHit
+					local zej = okno(e, h - UNIK.start, h - UNIK.gotowy, h + UNIK.stoi, h + UNIK.wraca)
 					if not ruchWKlipie(D, "unik") then
-						pd.bok -= 1.7 * zej
-						pd.przod -= (0.9 + (ev.zejscieUniku or 0)) * zej
+						pd.bok -= UNIK.bok * zej
+						pd.przod -= (UNIK.tyl + (ev.zejscieUniku or 0)) * zej
 						pd.przechyl += rad(12) * zej
+						pd.pochyl -= rad(8) * zej
+						pd.gora += 0.6 * luk(e, h - UNIK.start, h + 0.02) + 0.35 * luk(e, h + UNIK.stoi, h + UNIK.wraca)
 					else
+						pd.bok -= UNIK.dodatek * zej * self.geo.kier[z.cel] -- w lewo postaci, tak jak odskok z klipu
 						-- klip uniku z własnym odskokiem (Wojownik 1,7 studa w lewo, Mag ok. 1,6 w tył i w lewo): bez bocznego
 						-- ślizgu i przechyłu, ale z zejściem w tył (etap 9, Studio: sam odskok z klipu zostawiał prawe ramię
 						-- i nogę Wojownika na osi ciosu — wilk i maczuga trolla przechodziły przez niego; ślizg wypada
@@ -2468,6 +2744,8 @@ function Sesja:aktualizujPozy(tau: number)
 						-- klip bloku sam cofa Wojownika o 0,41 studa przy ciosie w tarczę
 						pd.przod -= 0.6 * odrzut(u, 0.07, 0.42)
 					end
+				elseif u >= 0 and ev.czucie then
+					self:reakcjaCelu(ev, D, pd, u)
 				elseif u >= 0 then
 					local sila = if z.krytyk then 2.3 else 1.1
 					-- efekt z klipu trzyma cel (korzenie strażnika): bez odrzutu, uniesiony, póki klip go nie puści
@@ -2505,8 +2783,13 @@ function Sesja:aktualizujPozy(tau: number)
 	if self.final and (self.final.obrot or self.final.radosc) and self.obrotZwyciezcy and self.tRadosc then
 		obrotZw = self.obrotZwyciezcy * gladko((tau - (self.tObrotu or self.tRadosc)) / OBROT_ZWYCIEZCY.czas)
 	end
+	local st = self.stop
+	if st and st.cel and st.stoi > 0 and pozy[st.cel] then
+		pozy[st.cel].bok += 0.07 * math.sin(st.stoi * 150) -- cel drży, gdy klatka stoi
+	end
 	for strona, a in self.aktorzy do
 		local p = pozy[strona]
+		Sesja.zgniec(a, p.zgniot)
 		local kier = self.geo.kier[strona]
 		local x = self.geo.x[strona] + kier * p.przod
 		-- obrót w lewo aktora (celowanie): u gracza (kier 1) kąt ujemny, u wroga dodatni (ten sam wzór co obrót zwycięzcy)
@@ -3747,6 +4030,9 @@ function Sesja:ustawKotwice()
 	if not self.aktorzy or not self.ui or not self.ui.kadrPx then
 		return
 	end
+	if self.ui:bezNapisow() == true then
+		return -- 24.12.2026: bez napisów nie ma czego ustawiać (64 rzuty punktów na ekran w każdej klatce)
+	end
 	local kam = self.kamera or workspace.CurrentCamera
 	local kotwice = {}
 	-- prostokąt walca (szerokość × głębokość aktora) od ziemi do wysokości — ciaśniej niż narożniki pudła, które
@@ -3776,6 +4062,15 @@ function Sesja:ustawKotwice()
 		if r then
 			r.widac = true
 			r.glowa = rzut(cf, w.szerokosc * 0.3, w.glebokosc * 0.3, w.wysokosc * 0.74, w.wysokosc)
+			-- cel wybity krytykiem: prostokąt obejmuje też miejsce, w które leci, więc „CRITICAL!” od razu staje obok, a nie skacze
+			local l = self.odlot
+			if l and l.strona == strona and math.abs(self.tau - l.tau) < 0.05 then
+				local cfL = self:cfDomu(strona) * CFrame.new(0, l.gora, l.tyl)
+				local q = rzut(cfL, w.szerokosc * 0.5, w.glebokosc * 0.5, 0, w.wysokosc)
+				if q then
+					r.x0, r.y0, r.x1, r.y1 = math.min(r.x0, q.x0), math.min(r.y0, q.y0), math.max(r.x1, q.x1), math.max(r.y1, q.y1)
+				end
+			end
 			kotwice[strona] = r
 		end
 	end
@@ -3820,8 +4115,10 @@ end
 -- testy: przewiń do chwili sceny τ (krokami czasu sceny; napisy i kamera dostają odpowiadający im czas „jak w grze”)
 function Sesja:przewinDo(cel: number)
 	while self.faza == "odtwarzanie" and self.tau < cel - 1e-6 do
-		local d = math.min(cel - self.tau, 1 / 60)
-		local dr = d / math.max(self:tempoSceny(self.tau), 0.05)
+		-- krok najwyżej 1/60 s także w czasie „jak w grze”: jeden krok przez zatrzymanie klatki trwał 0,28 s i gasił napisy
+		local tempo = math.max(self:tempoSceny(self.tau), 0.05)
+		local d = math.min(cel - self.tau, 1 / 60, tempo / 60)
+		local dr = d / tempo
 		self.zegar += dr
 		self:krokSceny(d, dr)
 		self:mierzTwarz()
@@ -3886,7 +4183,9 @@ function Sesja:pomin(wymus: boolean?)
 	-- aktorzy na miejsca: pokonany leży, zwycięzca się cieszy
 	for strona, a in self.aktorzy do
 		a:ustaw(self:cfDomu(strona))
+		Sesja.zgniec(a, 0) -- pominięcie w trakcie trafienia: bez zgniecionej głowy na ekranie wyniku
 	end
+	self.stop = nil
 	local P = self.aktorzy[self.pokonany]
 	if P:maKlip("upadek") then
 		local dl = P.klipy:dlugoscKlipu(P:maKlip("upadek")) or 1

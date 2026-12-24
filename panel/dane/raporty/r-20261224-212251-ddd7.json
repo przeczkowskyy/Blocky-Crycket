@@ -1,0 +1,24 @@
+{
+ "id": "r-20261224-212251-ddd7",
+ "tytul": "Walka: nowe ciosy, krytyki, uniki i dymki w Studio",
+ "opis_md": "Nowe ciosy, uniki, krytyki i dymki są w Studio. Gra nie jest opublikowana.\n\n**Co się zmieniło**\n- **Ciosy:** mocniejszy zamach i odrzut zależny od siły. Każda broń ma własny rozbłysk i słowo, np. „BONK!”.\n- **Krytyk:** „CRITICAL!” z liczbą w środku. Trwa ok. 2,7 s zamiast 4,2 s.\n- **Unik i blok:** jasny ślad po uniku, iskry odbite od bloku.\n- **Stany:** tabliczka z ikoną, nazwą i liczbą tur, np. „POISON! 5”.\n\nObrażenia, szanse i scenki umiejętności są bez zmian.\n\n**Sprawdzone:** 104 testy, próby w Play, rozmiar telefonu w emulacji. **Niesprawdzone:** prawdziwy telefon, wszystkie bronie i potwory, nowe koty ras w tych ruchach.\n\n**Jak obejrzeć:** Play, potem dowolna walka albo przycisk ADM i zakładka z walkami. Najlepiej zacząć w tempie ×1.",
+ "kto": "Claude (przeczkowskyy)",
+ "czas": "2026-12-24T21:22:51+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [
+  {
+   "typ": "studio",
+   "cel": "Workspace.TestWalki2",
+   "etykieta": "Walka"
+  },
+  {
+   "typ": "notatka",
+   "cel": "Walka v2 — silnik, klasy i umiejętności",
+   "etykieta": "Walka v2 — silnik, klasy i umiejętności"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg"
+ ],
+ "gra": "bc"
+}
