@@ -170,7 +170,9 @@ def plansza(ids, nazwa_pliku):
         dr.text((L + x * R + R / 2, 8), n, font=czcionka(28), fill="#35255e", anchor="ma")
     for y, pid in enumerate(ids):
         Y = G + y * R
-        dr.text((L / 2, Y + R / 2 - 26), NAZWY.get(pid, pid), font=czcionka(28), fill="#35255e", anchor="ma")
+        nz = NAZWY.get(pid, pid)
+        px = min(28, int(28 * (L - 12) / dr.textlength(nz, font=czcionka(28))))     # długa nazwa mieści się w kolumnie
+        dr.text((L / 2, Y + R / 2 - 26), nz, font=czcionka(px), fill="#35255e", anchor="ma")
         dr.text((L / 2, Y + R / 2 + 14), "%s %d" % KLATKI[pid], font=czcionka(18), fill="#7a6ca0", anchor="ma")
         im = Image.open(os.path.join(IKONY, pid + ".png")).convert("RGBA")
         im.thumbnail((R - 30, R - 30), Image.LANCZOS)

@@ -53,7 +53,7 @@ tags: [produkcja, zadania]
 - [x] Paweł: ocenić styl trzech nowych broni z pilota — przyjęty (D-345) · Paweł · #gra/bc · ✅ 2026-12-24
 - [ ] Bronie od nowa według ikon (D-342): pilot przyjęty (D-345), w toku trzymanie łuku z próbnym kosturem i sześć broni Wojownika, potem reszta łuków, bronie Maga i siedem tarcz; wgranie dopiero po osobnej zgodzie Pawła · agent Pawła · #gra/bc
 - [x] Paweł: ocenić styl pięciu gładkich petów Lasu — przyjęty (D-341) · Paweł · #gra/bc · ✅ 2026-12-24
-- [ ] Pety w gładkim stylu (D-341): Las, Bagno, Dżungla i Pustynia gotowe (24.12), w toku Góry i Lodowiec; wgranie dopiero po osobnej zgodzie Pawła · agent Pawła · #gra/bc
+- [ ] Pety w gładkim stylu (D-341): wszystkie sześć krain gotowe (24.12), w toku ostatnie poprawki czterech petów; wgranie dopiero po osobnej zgodzie Pawła · agent Pawła · #gra/bc
 - [x] Walka: ciosy, uniki, kryty, dymki, powiadomienia o obrażeniach i efektach; bez zmian obrażeń i szans — w Studio, sprawdzone w Play ([[Walka v2 — silnik, klasy i umiejętności]]) · agent Pawła · #gra/bc · ✅ 2026-12-24
 - [ ] Paweł: obejrzeć nowe ciosy, krytyki i dymki w Studio oraz na telefonie · Paweł · #gra/bc
 - [x] Panel admina: testowanie gry w Studio (walki, animacje, sceny, okna, dane) — sprawdzone w Play (`swiat/panel_admina/README.md`) · agent Pawła · #gra/bc · ✅ 2026-12-24

@@ -340,14 +340,18 @@ def sfinksik(m):
     # nemes: kaptur, opaska z klejnotem, opadające pasy, uszy, kolczyki i aureola — jedna kość
     kaptur = m.kula((0, 7.78, 1.1), (5.5, 3.55, 4.55))
     kaptur = B.czesc_wspolna(kaptur, B.suma(m.polplaszczyzna((0, 7.12, 0), (0, 1, 0)), m.polplaszczyzna((0, 0, 2.0), (0, 0, -1))), 0.05)
+    # tył chusty: skorupa wokół głowy do karku, żeby z tyłu nie było gołej sierści
+    tyl = B.czesc_wspolna(B.grubiej(gl, 0.2 * s), m.polplaszczyzna((0, 0, 1.0), (0, 0, -1)), 0.05)
+    tyl = B.czesc_wspolna(tyl, m.polplaszczyzna((0, 4.62, 0), (0, 1, 0)), 0.08)
 
     def pasy(P, N):
         x, y, z = (P / s).T
         K = np.tile(B.hexc(NIE), (len(P), 1))
-        a = (np.degrees(np.arctan2(x, y - 6.0)) / 22.0) % 1.0 - 0.5
+        a = (np.degrees(np.arctan2(x, np.maximum(y - 6.0, 1.2))) / 22.0) % 1.0 - 0.5        # wachlarz na czubku, niżej (z tyłu) proste zakładki
         K = B.mies(K, B.hexc(ZL), B.gl(0.17, 0.11, np.abs(a)) * (np.abs(x) > 0.3))
+        K = B.mies(K, B.hexc(ZL), B.gl(4.98, 4.88, y))
         return B.mies(K, B.hexc(ZL), B.gl(7.55, 7.45, y) * (z > 2.0))
-    nem = [(kaptur, pasy)]
+    nem = [(kaptur, pasy), Cz(tyl, pasy, 0.12)]
     for zn in (1, -1):
         pas = m.wstega([(zn * 2.35, 7.75, 1.0), (zn * 2.72, 6.1, 1.0), (zn * 2.92, 4.7, 1.0), (zn * 3.02, 3.35, 1.05)],
                        (0.45, 0.72, 0.8, 0.82), (0.55, 0.75, 0.66, 0.5), n=(0, 0, 1))

@@ -6,6 +6,14 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-24 23:00 · Claude Code u Pawła (pety Gór i Lodowca w gładkim stylu — nic w grze)
+- **Zrobione według D-341:** pięć petów Gór i pięć Lodowca, razem z wcześniejszymi krainami 30 petów. Little Sphinx ma chustę zamkniętą z tyłu.
+- **W toku, ostatnia runda:** Little Yeti i Narwhal Calf (części za mocno wchodzą w siebie), grzywka Little Mammoth i kwiatek Moss Mouse.
+- **Do wdrożenia:** świecące miejsca (np. kryształ yeti, słońce skarabeusza) są tylko namalowane; żeby świeciły, trzeba je wydzielić.
+- **Uwaga:** petów Lodowca nie ma dziś w grze, są przygotowane na przyszłość.
+- **Niesprawdzone:** wygląd w Roblox, na telefonie i efekty petów na nowych modelach.
+- **Pliki:** `swiat/postacie/pety_v3_gory.py`, `pety_v3_lodowiec.py`, plansze `swiat/postacie/wynik/pety_v3/gory_makieta.jpg` i `lodowiec_makieta.jpg`, [[Zadania]].
+
 ## 2026-12-24 22:55 · Claude Code u Pawła (set LIONHEART w grze, cztery produkty w Roblox — w Studio, gra nieopublikowana)
 - **Zgoda Pawła (24.12, czat):** „1 tak 2 tak” — wgranie setu LIONHEART oraz trzy produkty jajka i przepustka Demigod (D-336).
 - **Set LIONHEART:** miecz, tarcza, hełm, zbroja, rękawice, pas i buty wgrane i założone w Studio.
