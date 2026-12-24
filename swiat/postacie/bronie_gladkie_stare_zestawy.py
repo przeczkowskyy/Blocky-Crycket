@@ -376,7 +376,9 @@ SKALA_LUKU = 1.0
 KOLCZAN_ZACZEP = "BodyBackAttachment"
 KOLCZAN_POS = (-0.7, 0.16, -0.44)
 KOLCZAN_ROT = (0.0, 0.0, 35.0)
-KOLCZAN_UCHWYT = (0.06, 0.26)            # długość skórzanych uchwytów (górny, dolny) od tuby ku plecom (przed skalą)
+# 24.12.2026: uchwyty dłuższe o 0,18 (0,13 studa), bo plecy gładkich kotów v3 są cieńsze i kołczan wisiał 0,19 studa
+# za nimi. Miejsce z D-308 bez zmian: dosunięcie kołczana wpychało lotki głębiej we włosy elfki (0,32 zamiast 0,19)
+KOLCZAN_UCHWYT = (0.24, 0.44)            # długość skórzanych uchwytów (górny, dolny) od tuby ku plecom (przed skalą)
 KOLCZAN_SKALA = 0.7                      # kołczan ~1 stud dłuższy od tułowia kota (0,85) wchodzi w głowę i ogon
 GLEBIA_LUKU = (0.75, 1.15)                # mnożnik wygięcia łęczyska (z) górą / dołem — głębsze C zbliża górny koniec
                                          # do wąsów kota (spoczynek), dolny do biodra (atak)

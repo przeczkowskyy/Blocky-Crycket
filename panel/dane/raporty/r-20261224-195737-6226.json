@@ -1,0 +1,23 @@
+{
+ "id": "r-20261224-195737-6226",
+ "tytul": "Przymiarka: wszystkie przedmioty z gry na nowym kocie",
+ "opis_md": "Założyłem na nowego kota człowieka wszystkie przedmioty, które są w grze. **Nic nie jest wgrane.**\n\n**Wynik**\n- 88 zestawów zbroi: kot nigdzie nie przebija, w ruchu nie jest gorzej niż dziś.\n- 134 bronie i tarcze: żadna nie leży zauważalnie gorzej niż dziś.\n\n**Przerobiłem dwie rzeczy**\n- Klapki Influencera: paski leżą na łapie, wcześniej wisiały nad nią.\n- Cztery kołczany starych łuków: dłuższe uchwyty, bo nowe koty mają cieńsze plecy i kołczan wisiał w powietrzu.\n- Obie przeróbki pasują też do dzisiejszych kotów.\n\n**Sprostowanie do raportu „Sześć nowych kotów ras”**\n- Tamta kontrola liczyła część zbroi w starych wersjach. Powtórzyłem ją z tymi z gry.\n- Półbóg i ork są bez uwag. U elfa, mrocznego elfa, goblina i demona zostały drobiazgi: włosy pod opaską, ogon przy szacie albo w rękawie, najwyżej 0,06 studa.\n\n**Niesprawdzone:** wygląd w Studio i na telefonie oraz 41 zestawów na sześciu kotach innych niż człowiek.",
+ "kto": "Claude (przeczkowskyy)",
+ "czas": "2026-12-24T19:57:37+01:00",
+ "rodzaj": "informacja",
+ "komponenty": [
+  {
+   "typ": "notatka",
+   "cel": "B&C/Postacie/Rasy jako koty — referencje.md",
+   "etykieta": "Notatka o kotach ras"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg",
+  "zrzut_2.jpg",
+  "zrzut_3.jpg",
+  "zrzut_4.jpg",
+  "zrzut_5.jpg"
+ ],
+ "gra": "bc"
+}

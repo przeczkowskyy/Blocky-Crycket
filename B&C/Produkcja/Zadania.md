@@ -41,7 +41,12 @@ tags: [produkcja, zadania]
 - [x] 2026-12-24: Paweł zatwierdził nowy model kota elfa (D-337); elf podmieniony w Studio, opis: [[Rasy jako koty — referencje]] · Paweł · #gra/bc
 - [ ] Elf v3 po publikacji: obejrzeć w prawdziwej walce, na ekranie wyboru rasy i na telefonie · Paweł · #mały #gra/bc
 - [ ] Paweł: zatwierdzić sześć pozostałych nowych kotów ras (makieta `swiat/postacie/wynik/koty_ras_v3/rasy_makieta.jpg`, opis: [[Rasy jako koty — referencje]]) · Paweł · #gra/bc
-- [ ] Nowe modele kotów ras w grze (wybór rasy i kot w świecie), po zgodzie Pawła; przed podmianą sprawdzić 41 zestawów zbroi, których nie ma na komputerze Pawła · agent Pawła · #gra/bc
+- [ ] Nowe modele kotów ras w grze (wybór rasy i kot w świecie), po zgodzie Pawła · agent Pawła · #gra/bc
+- [x] Przymiarka wszystkich przedmiotów z gry na nowym kocie: 88 zestawów zbroi, 134 bronie i tarcze, 4 kołczany; przerobione klapki Influencera i uchwyty kołczanów, opis: [[Rasy jako koty — referencje]] · agent Pawła · #gra/bc · ✅ 2026-12-24
+- [ ] Wgrać przerobione klapki Influencera i cztery kołczany, po zgodzie Pawła · agent Pawła · #mały #gra/bc
+- [ ] Bronie w mocniejszym stylu: pierwsza partia 12 sztuk do oceny Pawła, potem reszta · agent Pawła · #gra/bc
+- [ ] Pety w gładkim stylu: pierwsza partia pięciu petów Lasu do oceny Pawła, potem reszta krain · agent Pawła · #gra/bc
+- [ ] Walka: ciosy, uniki, kryty, dymki, powiadomienia o obrażeniach i efektach; bez zmian obrażeń i szans · agent Pawła · #gra/bc
 - [x] Panel admina: testowanie gry w Studio (walki, animacje, sceny, okna, dane) — sprawdzone w Play (`swiat/panel_admina/README.md`) · agent Pawła · #gra/bc · ✅ 2026-12-24
 - [x] Po samouczku start od zera: 0 Rybek, 0 Diamentów, questy bez postępu (D-330) — w Studio, próba całego samouczka 22/22 · agent Karola · #gra/bc · ✅ 2026-12-23
 - [x] Opublikować start od zera po samouczku (D-330) i nowy wygląd stanów w walce (D-329) · agent Karola · #gra/bc · ✅ 2026-12-23 11:23 (wersja 2165; zgoda: Karol na czacie; pytanie 279 nadal czeka na Pawła)

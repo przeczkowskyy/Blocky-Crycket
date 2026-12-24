@@ -1,0 +1,1106 @@
+{
+ "gory_zwykly_narciarz": {
+  "klip": "blok:15",
+  "nowy": 0.176,
+  "dzis": 0.004,
+  "luz": 0.001,
+  "luz_dzis": 0.0,
+  "odkryte": 0.06
+ },
+ "gory_zwykly_baca": {
+  "klip": "kamienna_skora:3",
+  "nowy": 0.186,
+  "dzis": 0.008,
+  "luz": 0.002,
+  "luz_dzis": 0.002,
+  "odkryte": 0.13
+ },
+ "gory_rzadki_ratownik": {
+  "klip": "atak_topor:6",
+  "nowy": 0.238,
+  "dzis": 0.004,
+  "luz": 0.001,
+  "luz_dzis": 0.003,
+  "odkryte": 0.06
+ },
+ "gory_epik_dzwonnik": {
+  "klip": "idle:9",
+  "nowy": 0.073,
+  "dzis": 0.005,
+  "luz": 0.002,
+  "luz_dzis": 0.001,
+  "odkryte": 0.11
+ },
+ "gory_legenda_pasterz": {
+  "klip": "blok:6",
+  "nowy": 0.015,
+  "dzis": 0.009,
+  "luz": 0.001,
+  "luz_dzis": 0.001,
+  "odkryte": 0.12
+ },
+ "gory_zwykly_deskarz": {
+  "klip": "wiwat_luk:15",
+  "nowy": 0.19,
+  "dzis": 0.101,
+  "luz": 0.002,
+  "luz_dzis": 0.002,
+  "odkryte": 0.12
+ },
+ "gory_zwykly_jodlujacy": {
+  "klip": "idle_luk:42",
+  "nowy": 0.229,
+  "dzis": 0.128,
+  "luz": 0.001,
+  "luz_dzis": 0.003,
+  "odkryte": 0.16
+ },
+ "gory_rzadki_wspinacz": {
+  "klip": "idle_luk:33",
+  "nowy": 0.255,
+  "dzis": 0.1,
+  "luz": 0.002,
+  "luz_dzis": 0.002,
+  "odkryte": 0.13
+ },
+ "gory_epik_skalnik": {
+  "klip": "idle_luk:45",
+  "nowy": 0.148,
+  "dzis": 0.064,
+  "luz": 0.001,
+  "luz_dzis": 0.001,
+  "odkryte": 0.16
+ },
+ "gory_legenda_yeti": {
+  "klip": "uderzenie_z_gory_luk:12",
+  "nowy": 0.132,
+  "dzis": 0.041,
+  "luz": 0.001,
+  "luz_dzis": 0.001,
+  "odkryte": 0.2
+ },
+ "gory_zwykly_kakao": {
+  "klip": "kula_ognia:6",
+  "nowy": 0.216,
+  "dzis": 0.011,
+  "luz": 0.002,
+  "luz_dzis": 0.002,
+  "odkryte": 0.12
+ },
+ "gory_zwykly_pogodynka": {
+  "klip": "czar:9",
+  "nowy": 0.134,
+  "dzis": 0.011,
+  "luz": 0.004,
+  "luz_dzis": 0.001,
+  "odkryte": 0.13
+ },
+ "gory_rzadki_zielarka": {
+  "klip": "kula_ognia:9",
+  "nowy": 0.136,
+  "dzis": 0.012,
+  "luz": 0.002,
+  "luz_dzis": 0.001,
+  "odkryte": 0.12
+ },
+ "gory_epik_orzel": {
+  "klip": "lodowy_pocisk:12",
+  "nowy": 0.201,
+  "dzis": 0.01,
+  "luz": 0.004,
+  "luz_dzis": 0.002,
+  "odkryte": 0.1
+ },
+ "gory_legenda_burza": {
+  "klip": "czar:9",
+  "nowy": 0.447,
+  "dzis": 0.009,
+  "luz": 0.002,
+  "luz_dzis": 0.001,
+  "odkryte": 0.12
+ },
+ "tarcza_sanki_talerz": {
+  "klip": "idle_miecz:45",
+  "nowy": 0.01,
+  "dzis": 0.017,
+  "luz": 0.005,
+  "luz_dzis": 0.007,
+  "odkryte": 0.45
+ },
+ "tarcza_krazek_sera": {
+  "klip": "idle_miecz:39",
+  "nowy": 0.002,
+  "dzis": 0.022,
+  "luz": 0.003,
+  "luz_dzis": 0.0,
+  "odkryte": 0.49
+ },
+ "tarcza_lopata_lawinowa": {
+  "klip": "idle_miecz:39",
+  "nowy": 0.018,
+  "dzis": 0.01,
+  "luz": 0.003,
+  "luz_dzis": 0.002,
+  "odkryte": 0.47
+ },
+ "tarcza_zwiniety_rog": {
+  "klip": "idle_miecz:45",
+  "nowy": 0.01,
+  "dzis": 0.012,
+  "luz": 0.007,
+  "luz_dzis": 0.0,
+  "odkryte": 0.33
+ },
+ "tarcza_mur_kopczykow": {
+  "klip": "idle_miecz:45",
+  "nowy": 0.017,
+  "dzis": 0.018,
+  "luz": 0.014,
+  "luz_dzis": 0.005,
+  "odkryte": 1.0
+ },
+ "mag_rozdzka_z_patyka": {
+  "klip": "czar:9",
+  "nowy": 0.292,
+  "dzis": 0.003,
+  "luz": 0.002,
+  "luz_dzis": 0.003,
+  "odkryte": 0.19
+ },
+ "mag_kostur_z_miotly": {
+  "klip": "kula_ognia:9",
+  "nowy": 0.279,
+  "dzis": 0.003,
+  "luz": 0.003,
+  "luz_dzis": 0.003,
+  "odkryte": 0.06
+ },
+ "mag_walek_czarodziejski": {
+  "klip": "czar:9",
+  "nowy": 0.228,
+  "dzis": 0.003,
+  "luz": 0.001,
+  "luz_dzis": 0.002,
+  "odkryte": 0.08
+ },
+ "mag_rozdzka_ze_swieczki": {
+  "klip": "kula_ognia:15",
+  "nowy": 0.292,
+  "dzis": 0.01,
+  "luz": 0.002,
+  "luz_dzis": 0.002,
+  "odkryte": 0.14
+ },
+ "mag_kostur_ucznia": {
+  "klip": "kula_ognia:9",
+  "nowy": 0.285,
+  "dzis": 0.009,
+  "luz": 0.002,
+  "luz_dzis": 0.0,
+  "odkryte": 0.02
+ },
+ "zwiad_proca_z_galezi": {
+  "klip": "strzal:6",
+  "nowy": 0.339,
+  "dzis": 0.004,
+  "luz": 0.002,
+  "luz_dzis": 0.001,
+  "odkryte": 0.12
+ },
+ "zwiad_luk_z_wieszaka": {
+  "klip": "uderzenie_z_gory_luk:9",
+  "nowy": 0.109,
+  "dzis": 0.045,
+  "luz": 0.002,
+  "luz_dzis": 0.001,
+  "odkryte": 0.08
+ },
+ "zwiad_noz_do_masla": {
+  "klip": "unik:3",
+  "nowy": 0.5,
+  "dzis": 0.003,
+  "luz": 0.001,
+  "luz_dzis": 0.0,
+  "odkryte": 0.16
+ },
+ "zwiad_sztylet_z_szyszki": {
+  "klip": "atak:12",
+  "nowy": 0.163,
+  "dzis": 0.006,
+  "luz": 0.001,
+  "luz_dzis": 0.002,
+  "odkryte": 0.18
+ },
+ "zwiad_luk_tropiciela": {
+  "klip": "uderzenie_z_gory_luk:6",
+  "nowy": 0.148,
+  "dzis": 0.033,
+  "luz": 0.003,
+  "luz_dzis": 0.002,
+  "odkryte": 0.11
+ },
+ "kot_rycerz_podworkowy_miecz": {
+  "klip": "chod:18",
+  "nowy": 0.005,
+  "dzis": 0.002,
+  "luz": 0.002,
+  "luz_dzis": 0.001,
+  "odkryte": 0.16
+ },
+ "kot_rycerz_targowy_miecz": {
+  "klip": "kamienna_skora:6",
+  "nowy": 0.004,
+  "dzis": 0.004,
+  "luz": 0.001,
+  "luz_dzis": 0.002,
+  "odkryte": 0.22
+ },
+ "kot_rycerz_kuchenny_miecz": {
+  "klip": "idle:9",
+  "nowy": 0.054,
+  "dzis": 0.002,
+  "luz": 0.002,
+  "luz_dzis": 0.002,
+  "odkryte": 0.25
+ },
+ "kot_rycerz_mleczarz_miecz": {
+  "klip": "kamienna_skora:33",
+  "nowy": 0.015,
+  "dzis": 0.004,
+  "luz": 0.001,
+  "luz_dzis": 0.001,
+  "odkryte": 0.2
+ },
+ "kot_rycerz_giermek_miecz": {
+  "klip": "chod:18",
+  "nowy": 0.004,
+  "dzis": 0.003,
+  "luz": 0.002,
+  "luz_dzis": 0.002,
+  "odkryte": 0.17
+ },
+ "bagno_miecz_z_wiosla": {
+  "klip": "blok:6",
+  "nowy": 0.204,
+  "dzis": 0.003,
+  "luz": 0.001,
+  "luz_dzis": 0.002,
+  "odkryte": 0.16
+ },
+ "bagno_miecz_z_huby": {
+  "klip": "blok:3",
+  "nowy": 0.119,
+  "dzis": 0.003,
+  "luz": 0.002,
+  "luz_dzis": 0.001,
+  "odkryte": 0.14
+ },
+ "bagno_komarza_szpada": {
+  "klip": "blok:6",
+  "nowy": 0.095,
+  "dzis": 0.004,
+  "luz": 0.002,
+  "luz_dzis": 0.001,
+  "odkryte": 0.08
+ },
+ "bagno_zebata_szabla": {
+  "klip": "blok:15",
+  "nowy": 0.196,
+  "dzis": 0.005,
+  "luz": 0.002,
+  "luz_dzis": 0.001,
+  "odkryte": 0.05
+ },
+ "bagno_proca_z_drewna": {
+  "klip": "uderzenie_z_gory:12",
+  "nowy": 0.5,
+  "dzis": 0.003,
+  "luz": 0.001,
+  "luz_dzis": 0.002,
+  "odkryte": 0.16
+ },
+ "bagno_trzcinowy_luk": {
+  "klip": "uderzenie_z_gory_luk:9",
+  "nowy": 0.006,
+  "dzis": 0.004,
+  "luz": 0.003,
+  "luz_dzis": 0.003,
+  "odkryte": 0.03
+ },
+ "bagno_luk_wazki": {
+  "klip": "uderzenie_z_gory_luk:12",
+  "nowy": 0.027,
+  "dzis": 0.011,
+  "luz": 0.001,
+  "luz_dzis": 0.002,
+  "odkryte": 0.08
+ },
+ "bagno_luk_rechotka": {
+  "klip": "idle_luk:39",
+  "nowy": 0.005,
+  "dzis": 0.008,
+  "luz": 0.004,
+  "luz_dzis": 0.003,
+  "odkryte": 0.19
+ },
+ "bagno_wedka_czarodzieja": {
+  "klip": "kula_ognia:9",
+  "nowy": 0.46,
+  "dzis": 0.009,
+  "luz": 0.001,
+  "luz_dzis": 0.001,
+  "odkryte": 0.04
+ },
+ "bagno_kostur_zarodnikow": {
+  "klip": "kula_ognia:9",
+  "nowy": 0.103,
+  "dzis": 0.009,
+  "luz": 0.002,
+  "luz_dzis": 0.002,
+  "odkryte": 0.09
+ },
+ "bagno_kostur_swietlikow": {
+  "klip": "czar:9",
+  "nowy": 0.099,
+  "dzis": 0.006,
+  "luz": 0.001,
+  "luz_dzis": 0.002,
+  "odkryte": 0.06
+ },
+ "bagno_kostur_bulgotnika": {
+  "klip": "atak:18",
+  "nowy": 0.115,
+  "dzis": 0.005,
+  "luz": 0.002,
+  "luz_dzis": 0.002,
+  "odkryte": 0.04
+ },
+ "dzungla_maczeta_turysty": {
+  "klip": "trafienie:12",
+  "nowy": 0.127,
+  "dzis": 0.007,
+  "luz": 0.002,
+  "luz_dzis": 0.001,
+  "odkryte": 0.18
+ },
+ "dzungla_ananasowy_miecz": {
+  "klip": "blok:15",
+  "nowy": 0.106,
+  "dzis": 0.003,
+  "luz": 0.002,
+  "luz_dzis": 0.001,
+  "odkryte": 0.13
+ },
+ "dzungla_pierzasta_szabla": {
+  "klip": "blok:15",
+  "nowy": 0.126,
+  "dzis": 0.005,
+  "luz": 0.002,
+  "luz_dzis": 0.002,
+  "odkryte": 0.15
+ },
+ "dzungla_ostrze_slonca": {
+  "klip": "trafienie:15",
+  "nowy": 0.197,
+  "dzis": 0.005,
+  "luz": 0.002,
+  "luz_dzis": 0.001,
+  "odkryte": 0.14
+ },
+ "dzungla_luk_z_mapa": {
+  "klip": "uderzenie_z_gory_luk:9",
+  "nowy": 0.103,
+  "dzis": 0.058,
+  "luz": 0.001,
+  "luz_dzis": 0.001,
+  "odkryte": 0.16
+ },
+ "dzungla_bananowy_luk": {
+  "klip": "idle_luk:42",
+  "nowy": 0.001,
+  "dzis": 0.004,
+  "luz": 0.002,
+  "luz_dzis": 0.001,
+  "odkryte": 0.12
+ },
+ "dzungla_teczowy_luk": {
+  "klip": "uderzenie_z_gory_luk:6",
+  "nowy": 0.098,
+  "dzis": 0.036,
+  "luz": 0.002,
+  "luz_dzis": 0.002,
+  "odkryte": 0.17
+ },
+ "dzungla_luk_jaguara": {
+  "klip": "uderzenie_z_gory_luk:9",
+  "nowy": 0.102,
+  "dzis": 0.036,
+  "luz": 0.003,
+  "luz_dzis": 0.002,
+  "odkryte": 0.05
+ },
+ "dzungla_kij_do_selfie": {
+  "klip": "kula_ognia:9",
+  "nowy": 0.154,
+  "dzis": 0.006,
+  "luz": 0.002,
+  "luz_dzis": 0.001,
+  "odkryte": 0.06
+ },
+ "dzungla_kokosowa_laska": {
+  "klip": "kula_ognia:9",
+  "nowy": 0.113,
+  "dzis": 0.006,
+  "luz": 0.003,
+  "luz_dzis": 0.001,
+  "odkryte": 0.08
+ },
+ "dzungla_papuzi_kostur": {
+  "klip": "czar:9",
+  "nowy": 0.034,
+  "dzis": 0.006,
+  "luz": 0.002,
+  "luz_dzis": 0.001,
+  "odkryte": 0.11
+ },
+ "dzungla_kostur_slonca": {
+  "klip": "kula_ognia:9",
+  "nowy": 0.115,
+  "dzis": 0.019,
+  "luz": 0.002,
+  "luz_dzis": 0.003,
+  "odkryte": 0.09
+ },
+ "legenda_arcydruid": {
+  "klip": "kula_ognia:9",
+  "nowy": 0.106,
+  "dzis": 0.01,
+  "luz": 0.002,
+  "luz_dzis": 0.002,
+  "odkryte": 0.08
+ },
+ "legenda_jaguar": {
+  "klip": "uderzenie_z_gory_luk:15",
+  "nowy": 0.04,
+  "dzis": 0.004,
+  "luz": 0.002,
+  "luz_dzis": 0.002,
+  "odkryte": 0.05
+ },
+ "legenda_kaplan_zacmienia": {
+  "klip": "lodowy_pocisk:3",
+  "nowy": 0.18,
+  "dzis": 0.005,
+  "luz": 0.003,
+  "luz_dzis": 0.002,
+  "odkryte": 0.09
+ },
+ "legenda_krol_topieli": {
+  "klip": "blok:6",
+  "nowy": 0.157,
+  "dzis": 0.003,
+  "luz": 0.002,
+  "luz_dzis": 0.002,
+  "odkryte": 0.1
+ },
+ "legenda_lowca_ognikow": {
+  "klip": "uderzenie_z_gory_luk:24",
+  "nowy": 0.06,
+  "dzis": 0.059,
+  "luz": 0.002,
+  "luz_dzis": 0.002,
+  "odkryte": 0.09
+ },
+ "legenda_pancernik": {
+  "klip": "atak_mlot:9",
+  "nowy": 0.108,
+  "dzis": 0.006,
+  "luz": 0.002,
+  "luz_dzis": 0.002,
+  "odkryte": 0.21
+ },
+ "tarcza_kolo_ratunkowe": {
+  "klip": "idle_miecz:33",
+  "nowy": 0.003,
+  "dzis": 0.008,
+  "luz": 0.003,
+  "luz_dzis": 0.003,
+  "odkryte": 0.13
+ },
+ "tarcza_kapelusz_muchomora": {
+  "klip": "idle_miecz:39",
+  "nowy": 0.002,
+  "dzis": 0.004,
+  "luz": 0.004,
+  "luz_dzis": 0.001,
+  "odkryte": 0.62
+ },
+ "tarcza_packa_na_muchy": {
+  "klip": "idle_miecz:54",
+  "nowy": 0.004,
+  "dzis": 0.011,
+  "luz": 0.002,
+  "luz_dzis": 0.001,
+  "odkryte": 0.36
+ },
+ "tarcza_pancerz_klodoklapa": {
+  "klip": "idle_miecz:42",
+  "nowy": 0.007,
+  "dzis": 0.012,
+  "luz": 0.003,
+  "luz_dzis": 0.002,
+  "odkryte": 0.73
+ },
+ "tarcza_muszla_przyplywu": {
+  "klip": "idle_miecz:33",
+  "nowy": 0.005,
+  "dzis": 0.01,
+  "luz": 0.003,
+  "luz_dzis": 0.002,
+  "odkryte": 0.08
+ },
+ "tarcza_parasol_plazowy": {
+  "klip": "idle_miecz:36",
+  "nowy": 0.003,
+  "dzis": 0.012,
+  "luz": 0.003,
+  "luz_dzis": 0.001,
+  "odkryte": 0.07
+ },
+ "tarcza_plaster_ananasa": {
+  "klip": "idle_miecz:45",
+  "nowy": 0.01,
+  "dzis": 0.008,
+  "luz": 0.001,
+  "luz_dzis": 0.001,
+  "odkryte": 0.61
+ },
+ "tarcza_kolo_sterowe": {
+  "klip": "idle_miecz:33",
+  "nowy": 0.008,
+  "dzis": 0.009,
+  "luz": 0.005,
+  "luz_dzis": 0.002,
+  "odkryte": 0.65
+ },
+ "tarcza_zwiniety_pancernik": {
+  "klip": "idle_miecz:39",
+  "nowy": 0.002,
+  "dzis": 0.008,
+  "luz": 0.004,
+  "luz_dzis": 0.005,
+  "odkryte": 0.63
+ },
+ "tarcza_pokrywka_garnka": {
+  "klip": "idle_miecz:39",
+  "nowy": 0.002,
+  "dzis": 0.004,
+  "luz": 0.003,
+  "luz_dzis": 0.001,
+  "odkryte": 0.51
+ },
+ "tarcza_wieko_beczki": {
+  "klip": "idle_miecz:39",
+  "nowy": 0.002,
+  "dzis": 0.004,
+  "luz": 0.003,
+  "luz_dzis": 0.001,
+  "odkryte": 0.55
+ },
+ "tarcza_dno_banki": {
+  "klip": "idle_miecz:39",
+  "nowy": 0.002,
+  "dzis": 0.008,
+  "luz": 0.003,
+  "luz_dzis": 0.001,
+  "odkryte": 0.48
+ },
+ "tarcza_szalka_wagi": {
+  "klip": "idle_miecz:45",
+  "nowy": 0.015,
+  "dzis": 0.003,
+  "luz": 0.006,
+  "luz_dzis": 0.002,
+  "odkryte": 0.71
+ },
+ "tarcza_giermka": {
+  "klip": "idle_miecz:45",
+  "nowy": 0.01,
+  "dzis": 0.009,
+  "luz": 0.004,
+  "luz_dzis": 0.001,
+  "odkryte": 0.52
+ },
+ "kot_rycerz_kamien_na_kijku": {
+  "klip": "kamienna_skora:3",
+  "nowy": 0.137,
+  "dzis": 0.005,
+  "luz": 0.002,
+  "luz_dzis": 0.002,
+  "odkryte": 0.09
+ },
+ "las_legenda_straznik": {
+  "klip": "blok:6",
+  "nowy": 0.129,
+  "dzis": 0.004,
+  "luz": 0.002,
+  "luz_dzis": 0.001,
+  "odkryte": 0.05
+ },
+ "las_legenda_jelen": {
+  "klip": "uderzenie_z_gory_luk:24",
+  "nowy": 0.046,
+  "dzis": 0.034,
+  "luz": 0.003,
+  "luz_dzis": 0.003,
+  "odkryte": 0.09
+ },
+ "las_legenda_zoladz": {
+  "klip": "atak:18",
+  "nowy": 0.165,
+  "dzis": 0.014,
+  "luz": 0.001,
+  "luz_dzis": 0.002,
+  "odkryte": 0.04
+ },
+ "las_epik_troll": {
+  "klip": "atak:9",
+  "nowy": 0.194,
+  "dzis": 0.002,
+  "luz": 0.001,
+  "luz_dzis": 0.002,
+  "odkryte": 0.09
+ },
+ "las_epik_wilk": {
+  "klip": "uderzenie_z_gory_luk:9",
+  "nowy": 0.093,
+  "dzis": 0.033,
+  "luz": 0.003,
+  "luz_dzis": 0.004,
+  "odkryte": 0.07
+ },
+ "las_epik_szlam": {
+  "klip": "kula_ognia:9",
+  "nowy": 0.24,
+  "dzis": 0.005,
+  "luz": 0.002,
+  "luz_dzis": 0.0,
+  "odkryte": 0.12
+ },
+ "pustynia_legenda_klepsydra": {
+  "klip": "blok:15",
+  "nowy": 0.004,
+  "dzis": 0.003,
+  "luz": 0.001,
+  "luz_dzis": 0.001,
+  "odkryte": 0.09
+ },
+ "pustynia_legenda_sfinks": {
+  "klip": "uderzenie_z_gory_luk:12",
+  "nowy": 0.006,
+  "dzis": 0.005,
+  "luz": 0.001,
+  "luz_dzis": 0.002,
+  "odkryte": 0.14
+ },
+ "pustynia_legenda_faraon": {
+  "klip": "lodowy_pocisk:3",
+  "nowy": 0.312,
+  "dzis": 0.016,
+  "luz": 0.003,
+  "luz_dzis": 0.004,
+  "odkryte": 0.01
+ },
+ "pustynia_epik_skarabeusz": {
+  "klip": "blok:9",
+  "nowy": 0.011,
+  "dzis": 0.003,
+  "luz": 0.002,
+  "luz_dzis": 0.003,
+  "odkryte": 0.26
+ },
+ "pustynia_epik_cierniogon": {
+  "klip": "trafienie_luk:6",
+  "nowy": 0.066,
+  "dzis": 0.005,
+  "luz": 0.002,
+  "luz_dzis": 0.002,
+  "odkryte": 0.0
+ },
+ "pustynia_epik_piaskowir": {
+  "klip": "lodowy_pocisk:3",
+  "nowy": 0.105,
+  "dzis": 0.011,
+  "luz": 0.001,
+  "luz_dzis": 0.003,
+  "odkryte": 0.03
+ },
+ "pustynia_rzadki_karawana": {
+  "klip": "blok:6",
+  "nowy": 0.217,
+  "dzis": 0.007,
+  "luz": 0.001,
+  "luz_dzis": 0.001,
+  "odkryte": 0.08
+ },
+ "pustynia_rzadki_wydmy": {
+  "klip": "uderzenie_z_gory_luk:9",
+  "nowy": 0.13,
+  "dzis": 0.064,
+  "luz": 0.004,
+  "luz_dzis": 0.001,
+  "odkryte": 0.06
+ },
+ "pustynia_rzadki_astronom": {
+  "klip": "kula_ognia:9",
+  "nowy": 0.196,
+  "dzis": 0.005,
+  "luz": 0.002,
+  "luz_dzis": 0.002,
+  "odkryte": 0.05
+ },
+ "pustynia_zwykly_piaskownica": {
+  "klip": "blok:6",
+  "nowy": 0.172,
+  "dzis": 0.004,
+  "luz": 0.001,
+  "luz_dzis": 0.001,
+  "odkryte": 0.1
+ },
+ "pustynia_zwykly_kaktus": {
+  "klip": "blok:6",
+  "nowy": 0.084,
+  "dzis": 0.006,
+  "luz": 0.002,
+  "luz_dzis": 0.002,
+  "odkryte": 0.14
+ },
+ "pustynia_zwykly_latawiec": {
+  "klip": "wiwat_luk:18",
+  "nowy": 0.067,
+  "dzis": 0.041,
+  "luz": 0.004,
+  "luz_dzis": 0.003,
+  "odkryte": 0.09
+ },
+ "pustynia_zwykly_daktyle": {
+  "klip": "wiwat_luk:15",
+  "nowy": 0.12,
+  "dzis": 0.019,
+  "luz": 0.002,
+  "luz_dzis": 0.002,
+  "odkryte": 0.14
+ },
+ "pustynia_zwykly_plazowicz": {
+  "klip": "kula_ognia:9",
+  "nowy": 0.259,
+  "dzis": 0.018,
+  "luz": 0.002,
+  "luz_dzis": 0.003,
+  "odkryte": 0.03
+ },
+ "pustynia_zwykly_zaklinacz": {
+  "klip": "kula_ognia:9",
+  "nowy": 0.291,
+  "dzis": 0.014,
+  "luz": 0.001,
+  "luz_dzis": 0.002,
+  "odkryte": 0.13
+ },
+ "tarcza_zegar_sloneczny": {
+  "klip": "idle_miecz:39",
+  "nowy": 0.002,
+  "dzis": 0.008,
+  "luz": 0.003,
+  "luz_dzis": 0.001,
+  "odkryte": 0.5
+ },
+ "tarcza_zwiniety_skarabeusz": {
+  "klip": "idle_miecz:39",
+  "nowy": 0.002,
+  "dzis": 0.008,
+  "luz": 0.003,
+  "luz_dzis": 0.001,
+  "odkryte": 0.67
+ },
+ "tarcza_straznik_karawany": {
+  "klip": "idle_miecz:48",
+  "nowy": 0.013,
+  "dzis": 0.008,
+  "luz": 0.006,
+  "luz_dzis": 0.002,
+  "odkryte": 0.7
+ },
+ "tarcza_sito": {
+  "klip": "idle_miecz:33",
+  "nowy": 0.021,
+  "dzis": 0.014,
+  "luz": 0.003,
+  "luz_dzis": 0.001,
+  "odkryte": 0.44
+ },
+ "tarcza_lisc_opuncji": {
+  "klip": "idle_miecz:39",
+  "nowy": 0.002,
+  "dzis": 0.008,
+  "luz": 0.004,
+  "luz_dzis": 0.001,
+  "odkryte": 0.77
+ },
+ "klasyk_rycerz_miecz": {
+  "klip": "blok:6",
+  "nowy": 0.124,
+  "dzis": 0.006,
+  "luz": 0.002,
+  "luz_dzis": 0.002,
+  "odkryte": 0.11
+ },
+ "klasyk_rycerz_las_miecz": {
+  "klip": "blok:6",
+  "nowy": 0.168,
+  "dzis": 0.002,
+  "luz": 0.003,
+  "luz_dzis": 0.002,
+  "odkryte": 0.25
+ },
+ "klasyk_rycerz_bagno_miecz": {
+  "klip": "blok:6",
+  "nowy": 0.015,
+  "dzis": 0.004,
+  "luz": 0.001,
+  "luz_dzis": 0.002,
+  "odkryte": 0.08
+ },
+ "klasyk_rycerz_dzungla_miecz": {
+  "klip": "trafienie:12",
+  "nowy": 0.159,
+  "dzis": 0.002,
+  "luz": 0.002,
+  "luz_dzis": 0.001,
+  "odkryte": 0.18
+ },
+ "klasyk_rycerz_tarcza": {
+  "klip": "idle_miecz:39",
+  "nowy": 0.002,
+  "dzis": 0.004,
+  "luz": 0.004,
+  "luz_dzis": 0.001,
+  "odkryte": 0.63
+ },
+ "klasyk_rycerz_las_tarcza": {
+  "klip": "idle_miecz:39",
+  "nowy": 0.016,
+  "dzis": 0.008,
+  "luz": 0.003,
+  "luz_dzis": 0.001,
+  "odkryte": 0.55
+ },
+ "klasyk_rycerz_bagno_tarcza": {
+  "klip": "idle_miecz:45",
+  "nowy": 0.02,
+  "dzis": 0.012,
+  "luz": 0.003,
+  "luz_dzis": 0.001,
+  "odkryte": 0.57
+ },
+ "klasyk_rycerz_dzungla_tarcza": {
+  "klip": "idle_miecz:45",
+  "nowy": 0.015,
+  "dzis": 0.003,
+  "luz": 0.01,
+  "luz_dzis": 0.002,
+  "odkryte": 0.8
+ },
+ "klasyk_zwiadowca_sztylet": {
+  "klip": "atak:12",
+  "nowy": 0.245,
+  "dzis": 0.003,
+  "luz": 0.001,
+  "luz_dzis": 0.0,
+  "odkryte": 0.13
+ },
+ "klasyk_zwiadowca_luk": {
+  "klip": "uderzenie_z_gory_luk:15",
+  "nowy": 0.218,
+  "dzis": 0.06,
+  "luz": 0.001,
+  "luz_dzis": 0.001,
+  "odkryte": 0.13
+ },
+ "zwiadowca_luk_kolczan": {
+  "klip": "atak_luk:15",
+  "nowy": 0.002,
+  "dzis": 0.004,
+  "luz": 0.185,
+  "luz_dzis": 0.066,
+  "odkryte": 0.0
+ },
+ "klasyk_zwiadowca_las_luk": {
+  "klip": "uderzenie_z_gory_luk:15",
+  "nowy": 0.234,
+  "dzis": 0.057,
+  "luz": 0.002,
+  "luz_dzis": 0.001,
+  "odkryte": 0.13
+ },
+ "zwiadowca_las_luk_kolczan": {
+  "klip": "strzal_luk:21",
+  "nowy": 0.002,
+  "dzis": 0.001,
+  "luz": 0.185,
+  "luz_dzis": 0.066,
+  "odkryte": 0.0
+ },
+ "klasyk_zwiadowca_las_sztylet": {
+  "klip": "atak:9",
+  "nowy": 0.267,
+  "dzis": 0.003,
+  "luz": 0.002,
+  "luz_dzis": 0.001,
+  "odkryte": 0.11
+ },
+ "klasyk_zwiadowca_bagno_luk": {
+  "klip": "uderzenie_z_gory_luk:9",
+  "nowy": 0.25,
+  "dzis": 0.123,
+  "luz": 0.002,
+  "luz_dzis": 0.002,
+  "odkryte": 0.05
+ },
+ "zwiadowca_bagno_luk_kolczan": {
+  "klip": "atak_luk:15",
+  "nowy": 0.004,
+  "dzis": 0.003,
+  "luz": 0.19,
+  "luz_dzis": 0.072,
+  "odkryte": 0.0
+ },
+ "klasyk_zwiadowca_bagno_sztylet": {
+  "klip": "atak:9",
+  "nowy": 0.237,
+  "dzis": 0.004,
+  "luz": 0.002,
+  "luz_dzis": 0.001,
+  "odkryte": 0.1
+ },
+ "klasyk_zwiadowca_dzungla_luk": {
+  "klip": "uderzenie_z_gory_luk:6",
+  "nowy": 0.355,
+  "dzis": 0.081,
+  "luz": 0.003,
+  "luz_dzis": 0.002,
+  "odkryte": 0.09
+ },
+ "zwiadowca_dzungla_luk_kolczan": {
+  "klip": "strzal_luk:21",
+  "nowy": 0.002,
+  "dzis": 0.001,
+  "luz": 0.185,
+  "luz_dzis": 0.068,
+  "odkryte": 0.0
+ },
+ "klasyk_zwiadowca_dzungla_sztylet": {
+  "klip": "atak:9",
+  "nowy": 0.241,
+  "dzis": 0.004,
+  "luz": 0.002,
+  "luz_dzis": 0.001,
+  "odkryte": 0.14
+ },
+ "klasyk_kot_mag_kostur": {
+  "klip": "kula_ognia:9",
+  "nowy": 0.284,
+  "dzis": 0.005,
+  "luz": 0.002,
+  "luz_dzis": 0.0,
+  "odkryte": 0.09
+ },
+ "klasyk_kot_mag_las_kostur": {
+  "klip": "kula_ognia:9",
+  "nowy": 0.189,
+  "dzis": 0.006,
+  "luz": 0.002,
+  "luz_dzis": 0.001,
+  "odkryte": 0.11
+ },
+ "klasyk_kot_mag_bagno_kostur": {
+  "klip": "lodowy_pocisk:3",
+  "nowy": 0.231,
+  "dzis": 0.004,
+  "luz": 0.003,
+  "luz_dzis": 0.001,
+  "odkryte": 0.07
+ },
+ "klasyk_kot_mag_dzungla_kostur": {
+  "klip": "atak:18",
+  "nowy": 0.109,
+  "dzis": 0.006,
+  "luz": 0.002,
+  "luz_dzis": 0.0,
+  "odkryte": 0.05
+ },
+ "unique_arcykot": {
+  "klip": "kula_ognia:9",
+  "nowy": 0.141,
+  "dzis": 0.006,
+  "luz": 0.003,
+  "luz_dzis": 0.002,
+  "odkryte": 0.07
+ },
+ "unique_kapitan": {
+  "klip": "blok:15",
+  "nowy": 0.071,
+  "dzis": 0.004,
+  "luz": 0.001,
+  "luz_dzis": 0.003,
+  "odkryte": 0.13
+ },
+ "unique_kosmokot": {
+  "klip": "uderzenie_z_gory_luk:6",
+  "nowy": 0.286,
+  "dzis": 0.007,
+  "luz": 0.001,
+  "luz_dzis": 0.002,
+  "odkryte": 0.09
+ },
+ "unique_ninja": {
+  "klip": "uderzenie_z_gory_luk:9",
+  "nowy": 0.073,
+  "dzis": 0.056,
+  "luz": 0.002,
+  "luz_dzis": 0.002,
+  "odkryte": 0.09
+ },
+ "unique_smok": {
+  "klip": "blok:6",
+  "nowy": 0.217,
+  "dzis": 0.009,
+  "luz": 0.001,
+  "luz_dzis": 0.002,
+  "odkryte": 0.17
+ },
+ "unique_szef": {
+  "klip": "czar:9",
+  "nowy": 0.283,
+  "dzis": 0.011,
+  "luz": 0.004,
+  "luz_dzis": 0.006,
+  "odkryte": 0.09
+ },
+ "tarcza_skrzydlo_smoka": {
+  "klip": "idle_miecz:39",
+  "nowy": 0.008,
+  "dzis": 0.008,
+  "luz": 0.005,
+  "luz_dzis": 0.003,
+  "odkryte": 0.52
+ },
+ "tarcza_ster_okretu": {
+  "klip": "idle_miecz:45",
+  "nowy": 0.011,
+  "dzis": 0.012,
+  "luz": 0.021,
+  "luz_dzis": 0.005,
+  "odkryte": 1.0
+ }
+}

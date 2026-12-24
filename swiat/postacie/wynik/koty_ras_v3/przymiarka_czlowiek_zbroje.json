@@ -1,0 +1,1310 @@
+{
+ "unique_smok": {
+  "przebicia": [],
+  "ruch": [],
+  "przeswity": [
+   [
+    "unique_smok_klata/Naramiennik",
+    "LeftUpperArm",
+    0.02,
+    7,
+    [
+     1.01,
+     1.52,
+     0.14
+    ]
+   ],
+   [
+    "unique_smok_klata/Naramiennik (P)",
+    "RightUpperArm",
+    0.016,
+    5,
+    [
+     -1.01,
+     1.52,
+     -0.14
+    ]
+   ],
+   [
+    "unique_smok_pas/Pas",
+    "LowerTorso",
+    0.118,
+    23,
+    [
+     0.68,
+     0.89,
+     0.46
+    ]
+   ]
+  ]
+ },
+ "unique_ninja": {
+  "przebicia": [],
+  "ruch": [],
+  "przeswity": [
+   [
+    "unique_ninja_pas/Pas",
+    "LowerTorso",
+    0.069,
+    1,
+    [
+     -0.54,
+     0.9,
+     0.5
+    ]
+   ]
+  ]
+ },
+ "unique_arcykot": {
+  "przebicia": [],
+  "ruch": [],
+  "przeswity": []
+ },
+ "legenda_krol_topieli": {
+  "przebicia": [],
+  "ruch": [],
+  "przeswity": [
+   [
+    "legenda_krol_topieli_klata/Naramiennik",
+    "LeftUpperArm",
+    0.019,
+    6,
+    [
+     0.96,
+     1.53,
+     -0.24
+    ]
+   ],
+   [
+    "legenda_krol_topieli_klata/Naramiennik (P)",
+    "RightUpperArm",
+    0.02,
+    4,
+    [
+     -1.07,
+     1.52,
+     -0.04
+    ]
+   ],
+   [
+    "legenda_krol_topieli_pas/Pas",
+    "LowerTorso",
+    0.118,
+    20,
+    [
+     0.68,
+     0.89,
+     0.46
+    ]
+   ]
+  ]
+ },
+ "legenda_lowca_ognikow": {
+  "przebicia": [],
+  "ruch": [],
+  "przeswity": []
+ },
+ "legenda_arcydruid": {
+  "przebicia": [],
+  "ruch": [],
+  "przeswity": []
+ },
+ "legenda_pancernik": {
+  "przebicia": [],
+  "ruch": [],
+  "przeswity": [
+   [
+    "legenda_pancernik_klata/Naramiennik",
+    "LeftUpperArm",
+    0.017,
+    5,
+    [
+     1.05,
+     1.52,
+     0.09
+    ]
+   ],
+   [
+    "legenda_pancernik_klata/Naramiennik (P)",
+    "RightUpperArm",
+    0.032,
+    6,
+    [
+     -0.71,
+     1.83,
+     0.25
+    ]
+   ],
+   [
+    "legenda_pancernik_pas/Pas",
+    "LowerTorso",
+    0.118,
+    19,
+    [
+     0.68,
+     0.89,
+     0.46
+    ]
+   ]
+  ]
+ },
+ "legenda_jaguar": {
+  "przebicia": [],
+  "ruch": [],
+  "przeswity": [
+   [
+    "legenda_jaguar_klata/Naramiennik",
+    "LeftUpperArm",
+    0.016,
+    1,
+    [
+     1.06,
+     1.53,
+     -0.12
+    ]
+   ],
+   [
+    "legenda_jaguar_klata/Naramiennik (P)",
+    "RightUpperArm",
+    0.029,
+    2,
+    [
+     -0.64,
+     1.78,
+     0.27
+    ]
+   ],
+   [
+    "legenda_jaguar_pas/Pas",
+    "LowerTorso",
+    0.118,
+    23,
+    [
+     0.68,
+     0.89,
+     0.46
+    ]
+   ]
+  ]
+ },
+ "legenda_kaplan_zacmienia": {
+  "przebicia": [],
+  "ruch": [],
+  "przeswity": []
+ },
+ "bagno_flisak": {
+  "przebicia": [],
+  "ruch": [],
+  "przeswity": [
+   [
+    "bagno_flisak_pas/Pas",
+    "LowerTorso",
+    0.118,
+    14,
+    [
+     0.68,
+     0.89,
+     0.46
+    ]
+   ]
+  ]
+ },
+ "bagno_muchomor": {
+  "przebicia": [],
+  "ruch": [],
+  "przeswity": [
+   [
+    "bagno_muchomor_klata/Naramiennik",
+    "LeftUpperArm",
+    0.022,
+    13,
+    [
+     0.95,
+     1.63,
+     0.29
+    ]
+   ],
+   [
+    "bagno_muchomor_klata/Naramiennik (P)",
+    "RightUpperArm",
+    0.022,
+    17,
+    [
+     -0.95,
+     1.63,
+     0.29
+    ]
+   ],
+   [
+    "bagno_muchomor_pas/Pas",
+    "LowerTorso",
+    0.118,
+    18,
+    [
+     0.68,
+     0.89,
+     0.46
+    ]
+   ]
+  ]
+ },
+ "bagno_komarnik": {
+  "przebicia": [],
+  "ruch": [],
+  "przeswity": [
+   [
+    "bagno_komarnik_klata/Naramiennik",
+    "LeftUpperArm",
+    0.012,
+    1,
+    [
+     1.14,
+     1.58,
+     -0.21
+    ]
+   ],
+   [
+    "bagno_komarnik_klata/Naramiennik (P)",
+    "RightUpperArm",
+    0.016,
+    3,
+    [
+     -0.73,
+     1.62,
+     0.28
+    ]
+   ],
+   [
+    "bagno_komarnik_pas/Pas",
+    "LowerTorso",
+    0.118,
+    25,
+    [
+     0.68,
+     0.89,
+     0.46
+    ]
+   ]
+  ]
+ },
+ "bagno_klodoklap": {
+  "przebicia": [],
+  "ruch": [],
+  "przeswity": [
+   [
+    "bagno_klodoklap_klata/Naramiennik",
+    "LeftUpperArm",
+    0.012,
+    1,
+    [
+     1.14,
+     1.58,
+     -0.21
+    ]
+   ],
+   [
+    "bagno_klodoklap_klata/Naramiennik (P)",
+    "RightUpperArm",
+    0.013,
+    1,
+    [
+     -0.77,
+     1.61,
+     0.27
+    ]
+   ],
+   [
+    "bagno_klodoklap_pas/Pas",
+    "LowerTorso",
+    0.118,
+    28,
+    [
+     0.68,
+     0.89,
+     0.46
+    ]
+   ]
+  ]
+ },
+ "bagno_szperacz": {
+  "przebicia": [],
+  "ruch": [],
+  "przeswity": [
+   [
+    "bagno_szperacz_pas/Pas",
+    "LowerTorso",
+    0.118,
+    27,
+    [
+     0.68,
+     0.89,
+     0.46
+    ]
+   ]
+  ]
+ },
+ "bagno_trzcinowy": {
+  "przebicia": [],
+  "ruch": [],
+  "przeswity": [
+   [
+    "bagno_trzcinowy_pas/Pas",
+    "LowerTorso",
+    0.118,
+    26,
+    [
+     0.68,
+     0.89,
+     0.46
+    ]
+   ]
+  ]
+ },
+ "bagno_lowca_wazek": {
+  "przebicia": [],
+  "ruch": [],
+  "przeswity": [
+   [
+    "bagno_lowca_wazek_pas/Pas",
+    "LowerTorso",
+    0.115,
+    15,
+    [
+     -0.62,
+     0.89,
+     0.51
+    ]
+   ]
+  ]
+ },
+ "bagno_rechotek": {
+  "przebicia": [],
+  "ruch": [],
+  "przeswity": [
+   [
+    "bagno_rechotek_pas/Pas",
+    "LowerTorso",
+    0.118,
+    34,
+    [
+     0.68,
+     0.89,
+     0.46
+    ]
+   ]
+  ]
+ },
+ "bagno_wedkarz": {
+  "przebicia": [],
+  "ruch": [],
+  "przeswity": [
+   [
+    "bagno_wedkarz_pas/Pas",
+    "LowerTorso",
+    0.118,
+    30,
+    [
+     0.68,
+     0.89,
+     0.46
+    ]
+   ]
+  ]
+ },
+ "bagno_zarodnikarz": {
+  "przebicia": [],
+  "ruch": [],
+  "przeswity": []
+ },
+ "bagno_swietlikarz": {
+  "przebicia": [],
+  "ruch": [],
+  "przeswity": []
+ },
+ "bagno_bulgotnik": {
+  "przebicia": [],
+  "ruch": [],
+  "przeswity": []
+ },
+ "dzungla_turysta": {
+  "przebicia": [],
+  "ruch": [],
+  "przeswity": [
+   [
+    "dzungla_turysta_pas/Pas",
+    "LowerTorso",
+    0.118,
+    22,
+    [
+     0.68,
+     0.89,
+     0.46
+    ]
+   ]
+  ]
+ },
+ "dzungla_ananas": {
+  "przebicia": [],
+  "ruch": [],
+  "przeswity": [
+   [
+    "dzungla_ananas_klata/Naramiennik",
+    "LeftUpperArm",
+    0.022,
+    15,
+    [
+     0.99,
+     1.63,
+     0.28
+    ]
+   ],
+   [
+    "dzungla_ananas_klata/Naramiennik (P)",
+    "RightUpperArm",
+    0.022,
+    16,
+    [
+     -1.1,
+     1.62,
+     0.29
+    ]
+   ],
+   [
+    "dzungla_ananas_pas/Pas",
+    "LowerTorso",
+    0.118,
+    26,
+    [
+     0.68,
+     0.89,
+     0.46
+    ]
+   ]
+  ]
+ },
+ "dzungla_pirat": {
+  "przebicia": [],
+  "ruch": [],
+  "przeswity": [
+   [
+    "dzungla_pirat_pas/Pas",
+    "LowerTorso",
+    0.118,
+    28,
+    [
+     0.68,
+     0.89,
+     0.46
+    ]
+   ]
+  ]
+ },
+ "dzungla_poszukiwacz": {
+  "przebicia": [],
+  "ruch": [],
+  "przeswity": [
+   [
+    "dzungla_poszukiwacz_pas/Pas",
+    "LowerTorso",
+    0.118,
+    34,
+    [
+     0.68,
+     0.89,
+     0.46
+    ]
+   ]
+  ]
+ },
+ "dzungla_banan": {
+  "przebicia": [],
+  "ruch": [],
+  "przeswity": [
+   [
+    "dzungla_banan_klata/Naramiennik",
+    "LeftUpperArm",
+    0.014,
+    2,
+    [
+     0.92,
+     1.61,
+     0.27
+    ]
+   ],
+   [
+    "dzungla_banan_klata/Naramiennik (P)",
+    "RightUpperArm",
+    0.024,
+    4,
+    [
+     -0.7,
+     1.63,
+     0.28
+    ]
+   ],
+   [
+    "dzungla_banan_pas/Pas",
+    "LowerTorso",
+    0.118,
+    28,
+    [
+     0.68,
+     0.89,
+     0.46
+    ]
+   ]
+  ]
+ },
+ "dzungla_papuga": {
+  "przebicia": [],
+  "ruch": [],
+  "przeswity": [
+   [
+    "dzungla_papuga_pas/Pas",
+    "LowerTorso",
+    0.118,
+    13,
+    [
+     -0.68,
+     0.89,
+     0.46
+    ]
+   ]
+  ]
+ },
+ "dzungla_influencer": {
+  "przebicia": [],
+  "ruch": [],
+  "przeswity": [
+   [
+    "dzungla_influencer_pas/Pas",
+    "LowerTorso",
+    0.118,
+    25,
+    [
+     0.68,
+     0.89,
+     0.46
+    ]
+   ],
+   [
+    "dzungla_influencer_buty/But_Stopa",
+    "LeftFoot",
+    0.073,
+    22,
+    [
+     0.54,
+     0.07,
+     -0.13
+    ]
+   ],
+   [
+    "dzungla_influencer_buty/But_Stopa",
+    "LeftFoot",
+    0.069,
+    15,
+    [
+     0.07,
+     0.09,
+     -0.13
+    ]
+   ],
+   [
+    "dzungla_influencer_buty/But_Stopa",
+    "LeftFoot",
+    0.071,
+    18,
+    [
+     0.53,
+     0.09,
+     -0.15
+    ]
+   ],
+   [
+    "dzungla_influencer_buty/But_Stopa (P)",
+    "RightFoot",
+    0.073,
+    30,
+    [
+     -0.06,
+     0.07,
+     -0.13
+    ]
+   ],
+   [
+    "dzungla_influencer_buty/But_Stopa (P)",
+    "RightFoot",
+    0.069,
+    25,
+    [
+     -0.53,
+     0.09,
+     -0.13
+    ]
+   ],
+   [
+    "dzungla_influencer_buty/But_Stopa (P)",
+    "RightFoot",
+    0.071,
+    19,
+    [
+     -0.07,
+     0.09,
+     -0.15
+    ]
+   ]
+  ]
+ },
+ "dzungla_kokos": {
+  "przebicia": [],
+  "ruch": [],
+  "przeswity": []
+ },
+ "dzungla_wrozbita": {
+  "przebicia": [],
+  "ruch": [],
+  "przeswity": [
+   [
+    "dzungla_wrozbita_klata/Rekaw_Gora (P)",
+    "RightUpperArm",
+    0.031,
+    6,
+    [
+     -1.15,
+     1.69,
+     0.23
+    ]
+   ]
+  ]
+ },
+ "dzungla_kaplan_slonca": {
+  "przebicia": [],
+  "ruch": [],
+  "przeswity": []
+ },
+ "dzungla_straznik_slonca": {
+  "przebicia": [],
+  "ruch": [],
+  "przeswity": []
+ },
+ "dzungla_zloty_jaguar": {
+  "przebicia": [],
+  "ruch": [],
+  "przeswity": [
+   [
+    "dzungla_zloty_jaguar_klata/Naramiennik",
+    "LeftUpperArm",
+    0.023,
+    1,
+    [
+     1.03,
+     1.57,
+     0.28
+    ]
+   ],
+   [
+    "dzungla_zloty_jaguar_klata/Naramiennik (P)",
+    "RightUpperArm",
+    0.017,
+    1,
+    [
+     -1.03,
+     1.57,
+     -0.28
+    ]
+   ]
+  ]
+ },
+ "las_mag1": {
+  "przebicia": [],
+  "ruch": [],
+  "przeswity": []
+ },
+ "las_mag2": {
+  "przebicia": [],
+  "ruch": [],
+  "przeswity": [
+   [
+    "mag_szarfa_w_gwiazdki/Pas",
+    "LowerTorso",
+    0.065,
+    1,
+    [
+     -0.63,
+     0.9,
+     0.43
+    ]
+   ]
+  ]
+ },
+ "las_mag3": {
+  "przebicia": [],
+  "ruch": [],
+  "przeswity": []
+ },
+ "las_mag4": {
+  "przebicia": [],
+  "ruch": [],
+  "przeswity": [
+   [
+    "mag_pas_alchemika/Pas",
+    "LowerTorso",
+    0.118,
+    31,
+    [
+     0.68,
+     0.89,
+     0.46
+    ]
+   ]
+  ]
+ },
+ "las_zwiad1": {
+  "przebicia": [],
+  "ruch": [],
+  "przeswity": [
+   [
+    "zwiad_pasek_z_pnacza/Pas",
+    "LowerTorso",
+    0.118,
+    31,
+    [
+     0.68,
+     0.89,
+     0.46
+    ]
+   ]
+  ]
+ },
+ "las_zwiad2": {
+  "przebicia": [],
+  "ruch": [],
+  "przeswity": [
+   [
+    "zwiad_pas_zbieracza/Pas",
+    "LowerTorso",
+    0.118,
+    26,
+    [
+     0.68,
+     0.89,
+     0.46
+    ]
+   ]
+  ]
+ },
+ "las_zwiad3": {
+  "przebicia": [],
+  "ruch": [],
+  "przeswity": [
+   [
+    "zwiad_opaska_z_lopianu/Helm",
+    "Head",
+    0.039,
+    13,
+    [
+     0.84,
+     3.13,
+     -0.51
+    ]
+   ],
+   [
+    "zwiad_pas_z_szyszkami/Pas",
+    "LowerTorso",
+    0.118,
+    14,
+    [
+     0.68,
+     0.89,
+     0.46
+    ]
+   ]
+  ]
+ },
+ "las_zwiad4": {
+  "przebicia": [],
+  "ruch": [],
+  "przeswity": [
+   [
+    "zwiad_pas_klusownika/Pas",
+    "LowerTorso",
+    0.118,
+    19,
+    [
+     0.68,
+     0.89,
+     0.46
+    ]
+   ]
+  ]
+ },
+ "las_woj1": {
+  "przebicia": [],
+  "ruch": [],
+  "przeswity": [
+   [
+    "kot_rycerz_podworkowy_pas/Pas",
+    "LowerTorso",
+    0.118,
+    26,
+    [
+     0.68,
+     0.89,
+     0.46
+    ]
+   ]
+  ]
+ },
+ "las_woj2": {
+  "przebicia": [],
+  "ruch": [],
+  "przeswity": [
+   [
+    "kot_rycerz_targowy_pas/Pas",
+    "LowerTorso",
+    0.118,
+    26,
+    [
+     0.68,
+     0.89,
+     0.46
+    ]
+   ]
+  ]
+ },
+ "las_woj3": {
+  "przebicia": [],
+  "ruch": [],
+  "przeswity": [
+   [
+    "kot_rycerz_kuchenny_pas/Pas",
+    "LowerTorso",
+    0.118,
+    25,
+    [
+     0.68,
+     0.89,
+     0.46
+    ]
+   ]
+  ]
+ },
+ "las_woj4": {
+  "przebicia": [],
+  "ruch": [],
+  "przeswity": [
+   [
+    "kot_rycerz_mleczarz_pas/Pas",
+    "LowerTorso",
+    0.118,
+    11,
+    [
+     0.68,
+     0.89,
+     0.46
+    ]
+   ]
+  ]
+ },
+ "las_woj5": {
+  "przebicia": [],
+  "ruch": [],
+  "przeswity": [
+   [
+    "kot_rycerz_giermek_zbroja/Naramiennik",
+    "LeftUpperArm",
+    0.034,
+    26,
+    [
+     0.84,
+     1.83,
+     -0.26
+    ]
+   ],
+   [
+    "kot_rycerz_giermek_zbroja/Naramiennik (P)",
+    "RightUpperArm",
+    0.031,
+    16,
+    [
+     -0.85,
+     1.77,
+     -0.29
+    ]
+   ],
+   [
+    "kot_rycerz_giermek_pas/Pas",
+    "LowerTorso",
+    0.118,
+    31,
+    [
+     0.68,
+     0.89,
+     0.46
+    ]
+   ]
+  ]
+ },
+ "las_legenda_straznik": {
+  "przebicia": [],
+  "ruch": [],
+  "przeswity": []
+ },
+ "las_legenda_jelen": {
+  "przebicia": [],
+  "ruch": [],
+  "przeswity": []
+ },
+ "las_legenda_zoladz": {
+  "przebicia": [],
+  "ruch": [],
+  "przeswity": []
+ },
+ "las_epik_troll": {
+  "przebicia": [],
+  "ruch": [],
+  "przeswity": []
+ },
+ "las_epik_wilk": {
+  "przebicia": [],
+  "ruch": [],
+  "przeswity": []
+ },
+ "las_epik_szlam": {
+  "przebicia": [],
+  "ruch": [],
+  "przeswity": []
+ },
+ "pustynia_legenda_klepsydra": {
+  "przebicia": [],
+  "ruch": [],
+  "przeswity": []
+ },
+ "pustynia_legenda_sfinks": {
+  "przebicia": [],
+  "ruch": [],
+  "przeswity": [
+   [
+    "pustynia_legenda_sfinks_klata/Naramiennik",
+    "LeftUpperArm",
+    0.022,
+    9,
+    [
+     1.1,
+     1.62,
+     0.28
+    ]
+   ],
+   [
+    "pustynia_legenda_sfinks_klata/Naramiennik (P)",
+    "RightUpperArm",
+    0.022,
+    10,
+    [
+     -1.1,
+     1.62,
+     0.28
+    ]
+   ]
+  ]
+ },
+ "pustynia_legenda_faraon": {
+  "przebicia": [],
+  "ruch": [],
+  "przeswity": [
+   [
+    "pustynia_legenda_faraon_klata/Naramiennik",
+    "LeftUpperArm",
+    0.014,
+    1,
+    [
+     1.06,
+     1.61,
+     0.28
+    ]
+   ],
+   [
+    "pustynia_legenda_faraon_klata/Naramiennik (P)",
+    "RightUpperArm",
+    0.014,
+    1,
+    [
+     -1.06,
+     1.61,
+     0.28
+    ]
+   ]
+  ]
+ },
+ "pustynia_epik_skarabeusz": {
+  "przebicia": [],
+  "ruch": [],
+  "przeswity": [
+   [
+    "pustynia_epik_skarabeusz_helm/Helm",
+    "Head",
+    0.013,
+    1,
+    [
+     -0.72,
+     3.07,
+     0.74
+    ]
+   ]
+  ]
+ },
+ "pustynia_epik_cierniogon": {
+  "przebicia": [],
+  "ruch": [],
+  "przeswity": []
+ },
+ "pustynia_epik_piaskowir": {
+  "przebicia": [],
+  "ruch": [],
+  "przeswity": []
+ },
+ "pustynia_rzadki_karawana": {
+  "przebicia": [],
+  "ruch": [],
+  "przeswity": []
+ },
+ "pustynia_rzadki_wydmy": {
+  "przebicia": [],
+  "ruch": [],
+  "przeswity": []
+ },
+ "pustynia_rzadki_astronom": {
+  "przebicia": [],
+  "ruch": [],
+  "przeswity": []
+ },
+ "pustynia_zwykly_piaskownica": {
+  "przebicia": [],
+  "ruch": [],
+  "przeswity": []
+ },
+ "pustynia_zwykly_kaktus": {
+  "przebicia": [],
+  "ruch": [],
+  "przeswity": []
+ },
+ "pustynia_zwykly_latawiec": {
+  "przebicia": [],
+  "ruch": [],
+  "przeswity": []
+ },
+ "pustynia_zwykly_daktyle": {
+  "przebicia": [],
+  "ruch": [],
+  "przeswity": [
+   [
+    "pustynia_zwykly_daktyle_klata/Naramiennik",
+    "LeftUpperArm",
+    0.014,
+    1,
+    [
+     1.06,
+     1.61,
+     0.28
+    ]
+   ],
+   [
+    "pustynia_zwykly_daktyle_klata/Naramiennik (P)",
+    "RightUpperArm",
+    0.014,
+    1,
+    [
+     -1.06,
+     1.61,
+     0.28
+    ]
+   ]
+  ]
+ },
+ "pustynia_zwykly_plazowicz": {
+  "przebicia": [],
+  "ruch": [],
+  "przeswity": []
+ },
+ "pustynia_zwykly_zaklinacz": {
+  "przebicia": [],
+  "ruch": [],
+  "przeswity": []
+ },
+ "gory_legenda_pasterz": {
+  "przebicia": [],
+  "ruch": [],
+  "przeswity": []
+ },
+ "gory_legenda_yeti": {
+  "przebicia": [],
+  "ruch": [],
+  "przeswity": []
+ },
+ "gory_legenda_burza": {
+  "przebicia": [],
+  "ruch": [],
+  "przeswity": []
+ },
+ "gory_epik_dzwonnik": {
+  "przebicia": [],
+  "ruch": [],
+  "przeswity": []
+ },
+ "gory_epik_skalnik": {
+  "przebicia": [],
+  "ruch": [],
+  "przeswity": []
+ },
+ "gory_epik_orzel": {
+  "przebicia": [],
+  "ruch": [],
+  "przeswity": []
+ },
+ "gory_rzadki_ratownik": {
+  "przebicia": [],
+  "ruch": [],
+  "przeswity": []
+ },
+ "gory_rzadki_wspinacz": {
+  "przebicia": [],
+  "ruch": [],
+  "przeswity": [
+   [
+    "gory_rzadki_wspinacz_klata/Poly",
+    "LowerTorso",
+    0.054,
+    3,
+    [
+     0.2,
+     0.57,
+     -0.43
+    ]
+   ]
+  ]
+ },
+ "gory_rzadki_zielarka": {
+  "przebicia": [],
+  "ruch": [],
+  "przeswity": []
+ },
+ "gory_zwykly_narciarz": {
+  "przebicia": [],
+  "ruch": [],
+  "przeswity": []
+ },
+ "gory_zwykly_deskarz": {
+  "przebicia": [],
+  "ruch": [],
+  "przeswity": []
+ },
+ "gory_zwykly_kakao": {
+  "przebicia": [],
+  "ruch": [],
+  "przeswity": [
+   [
+    "gory_zwykly_kakao_klata/Poly",
+    "LowerTorso",
+    0.013,
+    1,
+    [
+     0.21,
+     0.46,
+     -0.52
+    ]
+   ]
+  ]
+ },
+ "gory_zwykly_baca": {
+  "przebicia": [],
+  "ruch": [],
+  "przeswity": [
+   [
+    "gory_zwykly_baca_klata/Poly",
+    "LowerTorso",
+    0.014,
+    1,
+    [
+     0.2,
+     0.5,
+     -0.53
+    ]
+   ]
+  ]
+ },
+ "gory_zwykly_jodlujacy": {
+  "przebicia": [],
+  "ruch": [],
+  "przeswity": []
+ },
+ "gory_zwykly_pogodynka": {
+  "przebicia": [],
+  "ruch": [],
+  "przeswity": []
+ },
+ "unique_kapitan": {
+  "przebicia": [],
+  "ruch": [],
+  "przeswity": []
+ },
+ "unique_kosmokot": {
+  "przebicia": [],
+  "ruch": [],
+  "przeswity": []
+ },
+ "unique_szef": {
+  "przebicia": [],
+  "ruch": [],
+  "przeswity": []
+ },
+ "sala_wojownik": {
+  "przebicia": [],
+  "ruch": [],
+  "przeswity": [
+   [
+    "sala_wojownik_klata/Naramiennik",
+    "LeftUpperArm",
+    0.015,
+    1,
+    [
+     1.02,
+     1.59,
+     0.29
+    ]
+   ],
+   [
+    "sala_wojownik_klata/Naramiennik (P)",
+    "RightUpperArm",
+    0.015,
+    1,
+    [
+     -1.02,
+     1.59,
+     0.29
+    ]
+   ]
+  ]
+ },
+ "sala_zwiadowca": {
+  "przebicia": [],
+  "ruch": [],
+  "przeswity": []
+ },
+ "sala_mag": {
+  "przebicia": [],
+  "ruch": [],
+  "przeswity": [
+   [
+    "sala_mag_klata/Szata_Dol",
+    "LowerTorso",
+    0.03,
+    1,
+    [
+     0.18,
+     0.34,
+     -0.4
+    ]
+   ]
+  ]
+ }
+}

@@ -31,10 +31,30 @@ Paweł 24.12 (czat): przebudować wszystkie koty w stylu nowego elfa, z nowymi r
 - **Makieta:** `swiat/postacie/wynik/koty_ras_v3/rasy_makieta.jpg` (człowiek, półbóg, goblin, mroczny elf, ork, demon: dzisiejszy i nowy, twarz, tył, w zbroi, w ciosie). Nic nie jest wgrane do gry.
 - **Budowa:** od 16 do 25 tys. trójkątów na kota, jedna tekstura z kolorami na rasę. Głowa zostaje kanciasta jak w grze. Kości, klipy i chwyty bez zmian.
 - **Cechy ras:** człowiek ma pręgi i rumieńce, półbóg aureolę i znak słońca, goblin irokez, wielkie uszy i złoty ząb, mroczny elf kitę, półksiężyc i płomień na ogonie, ork kok, kły i naderwane ucho, demon rogi i kieł. Każdy ma jedną parę uszu.
-- **Zbroje (47 z 88 zestawów, tyle jest na komputerze Pawła):** człowiek, półbóg, ork i demon bez przebić i bez pogorszeń w ruchu, także w klipach walki. Goblin: bez przebić, ale gdy obrywa cios, kita ogona wchodzi w rękaw 13 zestawów o 0,03 studa głębiej niż dziś. Mroczny elf: pod opaskami `bagno_lowca_wazek` i `dzungla_banan` kita wychodzi o 0,06 studa (na dzisiejszym kocie włosy przecinają rondo mocniej), a rękawica tych zestawów w skoku wchodzi w głowę o ok. 0,035 głębiej niż dziś.
+- **Zbroje, pierwsza kontrola (47 z 88 zestawów; część klat w starej wersji, aktualny wynik niżej):** człowiek, półbóg, ork i demon bez przebić i bez pogorszeń w ruchu, także w klipach walki. Goblin: bez przebić, ale gdy obrywa cios, kita ogona wchodzi w rękaw 13 zestawów o 0,03 studa głębiej niż dziś. Mroczny elf: pod opaskami `bagno_lowca_wazek` i `dzungla_banan` kita wychodzi o 0,06 studa (na dzisiejszym kocie włosy przecinają rondo mocniej), a rękawica tych zestawów w skoku wchodzi w głowę o ok. 0,035 głębiej niż dziś.
 - **Broń i tarcze:** 20 sprawdzonych na każdej rasie, żadna nie leży gorzej niż dziś.
-- **Zbroje do przeróbki:** żadna nie musi. Kandydat: klapki zestawu Influencer (`dzungla_influencer`), paski wiszą 0,07 studa nad zaokrągloną łapą, widać to tylko z bliska.
-- **Niesprawdzone:** 41 zestawów bez plików, wygląd w Studio i na telefonie. Zrobić przed podmianą w grze.
+- **Niesprawdzone:** wygląd w Studio i na telefonie. Zrobić przed podmianą w grze.
+
+### Przymiarka wszystkich przedmiotów z gry (24.12)
+Paweł 24.12 (czat): sprawdzić wszystkie przedmioty na jednym przykładowym modelu, a niepasujące przerobić. Przykładowy kot: nowy człowiek.
+- **Zakres:** 88 zestawów zbroi (440 części), 134 bronie i tarcze, 4 kołczany na plecach. Siatki porównane z grą: zgadzają się rozmiarem i położeniem.
+- **Zbroje na człowieku:** zero przebić, w ruchu nie gorzej niż na dzisiejszym kocie. W 34 zestawach przy zaokrąglonym biodrze widać wnętrze pasa, ale z bliska wygląda to lepiej niż dziś, bo spodenki już nie wystają.
+- **Broń i tarcze na człowieku:** żadna nie leży zauważalnie gorzej niż dziś.
+- **Przerobione, niewgrane:** paski klapek Influencera leżą na łapie. Cztery kołczany starych łuków mają dłuższe uchwyty, bo plecy nowych kotów są cieńsze: szczelina za plecami zmalała z 0,19 do 0,08 studa. Miejsce kołczanu z D-308 bez zmian. Obie przeróbki pasują też do dzisiejszych kotów.
+- **Sprostowanie pierwszej kontroli:** używała starych klat i kapturów, których nie ma już w grze (44 klaty z D-251 i 7 kapturów). Powtórzona z aktualnymi na sześciu pozostałych kotach, 47 zestawów:
+
+| Kot | Zestawy z przebiciem | Gorzej w ruchu |
+|---|---|---|
+| Elf | 2 (włosy pod opaskami, do 0,03 studa) | 15 (do 0,06, głównie czubek ogona w rękawie, gdy obrywa cios) |
+| Mroczny elf | 2 (kita pod opaskami, do 0,06) | 2 (0,04) |
+| Goblin | 1 (szata przy ogonie, 0,03) | 8 (0,03) |
+| Demon | 1 (szata przy ogonie, 0,04) | 0 |
+| Półbóg, ork | 0 | 0 |
+
+- **Wniosek:** żadnego z tych zestawów nie trzeba przerabiać. Elf jest już w Studio, więc jego dwa przypadki obejrzeć przy próbie w walce.
+- **Niesprawdzone:** 41 pozostałych zestawów na sześciu kotach (człowiek ma komplet), sety premium Lionheart, Kitsune i Prism (jeszcze bez modeli w grze).
+- **Narzędzie:** `python swiat/postacie/przymiarka_v3.py` (bez argumentów pokazuje polecenia). Wyniki: `wynik/koty_ras_v3/przymiarka_czlowiek_zbroje.json` i `przymiarka_czlowiek_bronie.json` (broń liczona przed przedłużeniem uchwytów kołczanów).
+
 - **Pliki:** `swiat/postacie/koty_ras_v3_rasy.py` (uruchamianie), `koty_ras_v3_wspolne.py` (wspólne części), `koty_ras_v3_<rasa>.py`. Referencje: `assets/raw/RasyKoty/styl_v3/`, poza repozytorium; ork według arkusza Pawła z listopada.
 
 ## Baza bliżej referencji (25.11)

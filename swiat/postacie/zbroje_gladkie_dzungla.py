@@ -645,10 +645,11 @@ def influencer_buty():
                [0.24, 0.31, 0.325, 0.325, 0.27], [0.045, 0.047, 0.047, 0.047, 0.045], "f", n=2.8, segm=20, kopula=0.5,
                ile=9, tony=[{"ny": [0.55, 1.0], "ton": "fj"}, {"ny": [-1.0, -0.6], "ton": "fd"}])]
     for zn in (1, -1):                                                        # paski klapka
-        cz.append(loft(SS, [(BX, 0.2, 0.52), (BX + 0.16 * zn, 0.225, 0.32), (BX + 0.285 * zn, 0.16, 0.12),
-                            (BX + 0.3 * zn, 0.06, 0.02)], 0.042, 0.03, "g", segm=6, szer=(0, 0, 1), kopula=0.5, ile=7,
+        # 24.12.2026: pasek leży na łapie nowych kotów v3 (bok łapy jest zaokrąglony; wcześniej odstawał o 0,07 studa)
+        cz.append(loft(SS, [(BX, 0.195, 0.52), (BX + 0.16 * zn, 0.2, 0.32), (BX + 0.262 * zn, 0.14, 0.13),
+                            (BX + 0.29 * zn, 0.06, 0.02)], 0.042, 0.03, "g", segm=6, szer=(0, 0, 1), kopula=0.5, ile=7,
                        bez_decymacji=True))
-        cz.append(kula(SS, (BX + 0.16 * zn, 0.255, 0.32), 0.05, "y", skala=(1.0, 0.4, 1.0), segm=5, n=4))   # gwiazdka
+        cz.append(kula(SS, (BX + 0.16 * zn, 0.23, 0.32), 0.05, "y", skala=(1.0, 0.4, 1.0), segm=5, n=4))   # gwiazdka
     cz.append(kula(SS, (BX, 0.2, 0.52), 0.055, "g", segm=6, n=4))             # kołek między palcami
     for dx, z in ((-0.2, -0.12), (0.2, -0.16), (0.0, 0.7)):                   # gwiazdki na podeszwie
         cz.append(kula(SS, (BX + dx, 0.082, z), 0.05, "y", skala=(1.0, 0.3, 1.0), segm=5, n=4))

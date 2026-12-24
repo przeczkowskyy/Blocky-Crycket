@@ -6,6 +6,15 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-24 19:57 · Claude Code u Pawła (przymiarka wszystkich przedmiotów na nowym kocie — nic w grze)
+- **Prośba Pawła (24.12, czat):** sprawdzić wszystkie przedmioty z gry na jednym przykładowym nowym kocie, a niepasujące przerobić.
+- **Sprawdzone na nowym człowieku:** 88 zestawów zbroi, 134 bronie i tarcze, 4 kołczany. Zero przebić zbroi, broń leży nie gorzej niż dziś.
+- **Przerobione, niewgrane:** paski klapek Influencera (leżą na łapie) i dłuższe uchwyty czterech kołczanów starych łuków. Plik broni jest Karola; miejsce kołczanu z D-308 bez zmian.
+- **Sprostowanie:** raport z 17:52 o 47 zestawach liczył część zbroi w starych wersjach. Powtórzone z klatami i kapturami z gry: półbóg i ork bez uwag, u pozostałych drobiazgi do 0,06 studa. Tabela w notatce.
+- **Niesprawdzone:** Studio, telefon, 41 zestawów na sześciu kotach.
+- **W toku na prośbę Pawła:** nowe bronie, pety Lasu oraz animacje i efekty walki; pierwsze partie trafią do oceny.
+- **Pliki:** `swiat/postacie/przymiarka_v3.py`, `zbroje_gladkie_dzungla.py`, `bronie_gladkie_stare_zestawy.py`, [[Rasy jako koty — referencje]], [[Zadania]]. Status: `propozycja`.
+
 ## 2026-12-24 19:57 · Claude Code u Pawła (strzały z kotkiem: mocniejszy akcent strzelca — szkic, niewgrane)
 - **Wgrane za zgodą Pawła („wgraj nowe”):** wszystkie sześć ścieżek w jednym pliku, zasób 100879512869430, szóste wgranie dźwięku w grudniu z 10, moderacja w toku. Szkic w Studio już go używa.
 - **Uwaga Pawła:** akcent słychać tylko w Lucky Fortress. Wybrał mocniejsze nagranie strzelca, które było gotowe wcześniej.

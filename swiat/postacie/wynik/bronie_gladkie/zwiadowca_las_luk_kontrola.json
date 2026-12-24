@@ -59,26 +59,26 @@
  },
  "kolczan": {
   "idle_luk": {
-   "odstep": 0.078,
-   "bryla": "Glowa (Head)",
-   "klatka": 8,
-   "od_luku": 1.883,
+   "odstep": -0.0,
+   "bryla": "Futro tulow (UpperTorso)",
+   "klatka": 4,
+   "od_luku": 1.796,
    "klatka_luku": 0,
-   "czysto": true
+   "czysto": false
   },
   "chod_luk": {
-   "odstep": 0.058,
-   "bryla": "Glowa (Head)",
-   "klatka": 5,
-   "od_luku": 1.847,
+   "odstep": -0.0,
+   "bryla": "Futro tulow (UpperTorso)",
+   "klatka": 2,
+   "od_luku": 1.758,
    "klatka_luku": 14,
-   "czysto": true
+   "czysto": false
   },
   "strzal_luk": {
    "odstep": -0.1,
    "bryla": "Glowa (Head)",
    "klatka": 6,
-   "od_luku": 1.513,
+   "od_luku": 1.402,
    "klatka_luku": 28,
    "czysto": false
   },
@@ -86,31 +86,31 @@
    "odstep": -0.1,
    "bryla": "Glowa (Head)",
    "klatka": 3,
-   "od_luku": 1.51,
+   "od_luku": 1.4,
    "klatka_luku": 18,
    "czysto": false
   },
   "wiwat_luk": {
-   "odstep": 0.059,
-   "bryla": "Glowa (Head)",
-   "klatka": 10,
-   "od_luku": 1.883,
+   "odstep": -0.0,
+   "bryla": "Futro tulow (UpperTorso)",
+   "klatka": 4,
+   "od_luku": 1.796,
    "klatka_luku": 0,
-   "czysto": true
+   "czysto": false
   },
   "unik_luk": {
-   "odstep": 0.052,
-   "bryla": "Glowa (Head)",
-   "klatka": 11,
-   "od_luku": 1.878,
+   "odstep": -0.0,
+   "bryla": "Futro tulow (UpperTorso)",
+   "klatka": 8,
+   "od_luku": 1.792,
    "klatka_luku": 17,
-   "czysto": true
+   "czysto": false
   },
   "trafienie_luk": {
-   "odstep": -0.011,
+   "odstep": -0.029,
    "bryla": "Glowa (Head)",
-   "klatka": 4,
-   "od_luku": 1.882,
+   "klatka": 2,
+   "od_luku": 1.796,
    "klatka_luku": 8,
    "czysto": false
   }
