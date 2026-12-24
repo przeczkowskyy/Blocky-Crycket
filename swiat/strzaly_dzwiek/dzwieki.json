@@ -609,12 +609,202 @@
   {
    "id": "glos_bramkarza",
    "strzal": "bramkarz",
-   "opis": "głos kotka bramkarza: LUCKY FORTRESS",
+   "opis": "głos kotka bramkarza; nieudany, zamiast LUCKY FORTRESS mówi zdanie po chińsku",
    "model": "seed_audio",
    "dlugosc_zamowiona_s": null,
    "prompt": "Voice of a big sturdy cartoon cat, a football goalkeeper: warm, deep, confident and brave voice, like a heroic guardian calling out a special move. In English he shouts one move name, powerful and proud: \"LUCKY FORTRESS!\" Only these two words, very clear pronunciation, close microphone, dry studio recording, no music, no sound effects, no echo, no background noise.",
    "bez": "",
    "zlecenie_higgsfield": "f8d59c61-a348-47af-b01d-dc361bd2bfec"
+  },
+  {
+   "id": "br_klasniecie",
+   "strzal": "bramkarz",
+   "opis": "klaśnięcie wielkich rękawic",
+   "model": "mirelo_text_to_sfx_2",
+   "dlugosc_zamowiona_s": 1.2,
+   "prompt": "Two huge leather goalkeeper gloves clap together once: one powerful clap with a deep thump, followed by a short burst of bright golden coin shimmer. Immediate attack. Stylized video game sound effect.",
+   "bez": "speech, voice, music, applause, multiple claps, background noise",
+   "zlecenie_higgsfield": "a4b6ea8b-0e08-4c0e-9252-cbc4ae507f4f"
+  },
+  {
+   "id": "br_monety",
+   "strzal": "bramkarz",
+   "opis": "monety krążą wokół bramkarza",
+   "model": "mirelo_text_to_sfx_2",
+   "dlugosc_zamowiona_s": 2,
+   "prompt": "Many gold coins spin and orbit in the air in a circle, bright magical metallic jingling with a soft swirling whoosh. Fantasy video game sound effect.",
+   "bez": "speech, voice, music, melody, background noise",
+   "zlecenie_higgsfield": "8778bbe0-3a16-4d55-9e1a-33d324849237"
+  },
+  {
+   "id": "br_posag",
+   "strzal": "bramkarz",
+   "opis": "posąg kota szczęścia wyrasta za bramką",
+   "model": "mirelo_text_to_sfx_2",
+   "dlugosc_zamowiona_s": 1.8,
+   "prompt": "A gigantic stone and gold statue rises quickly out of the ground: heavy grinding stone rumble that grows and ends with one solid stop and a warm golden ring. Epic fantasy video game sound effect.",
+   "bez": "speech, voice, music, melody, background noise",
+   "zlecenie_higgsfield": "7d5e5e6f-ba8f-411a-bf96-4105de13cd35"
+  },
+  {
+   "id": "br_dzwonek",
+   "strzal": "bramkarz",
+   "opis": "dzwoneczek posągu",
+   "model": "mirelo_text_to_sfx_2",
+   "dlugosc_zamowiona_s": 0.8,
+   "prompt": "One small round brass cat bell jingles once, cute, bright and clear, short tail. Immediate attack, close and dry.",
+   "bez": "speech, voice, music, melody, sleigh bells, background noise",
+   "zlecenie_higgsfield": "511667b4-1efa-4af6-96b2-a3c97000f4ce"
+  },
+  {
+   "id": "br_lapa",
+   "strzal": "bramkarz",
+   "opis": "złota łapa-ściana wyskakuje z posadzki",
+   "model": "mirelo_text_to_sfx_2",
+   "dlugosc_zamowiona_s": 1.1,
+   "prompt": "A giant golden metal wall bursts up through a stone floor: sharp stone crack, fast heavy metallic rise and a solid clang at the end. Immediate attack. Epic video game sound effect.",
+   "bez": "speech, voice, music, melody, background noise",
+   "zlecenie_higgsfield": "1ed4470a-58c5-4a7e-b8d6-d97ff40d5e3e"
+  },
+  {
+   "id": "br_uderzenie",
+   "strzal": "bramkarz",
+   "opis": "smok uderza w złotą łapę",
+   "model": "mirelo_text_to_sfx_2",
+   "dlugosc_zamowiona_s": 2.2,
+   "prompt": "A colossal wet impact against a thick golden shield: one huge gong like metal hit with a deep boom, liquid splash and flying sparks, long metallic ring. Immediate attack, epic video game sound effect.",
+   "bez": "speech, voice, music, multiple hits, background noise",
+   "zlecenie_higgsfield": "18e156ea-75dd-4e48-aa3b-182ceaeaeeaf"
+  },
+  {
+   "id": "br_napor",
+   "strzal": "bramkarz",
+   "opis": "dwie siły na siebie napierają",
+   "model": "mirelo_text_to_sfx_2",
+   "dlugosc_zamowiona_s": 3,
+   "prompt": "Two enormous forces push against each other: continuous straining metal and crackling energy sparks, tense, slowly building up in intensity until the end. Epic video game sound effect.",
+   "bez": "speech, voice, music, melody, explosion, background noise",
+   "zlecenie_higgsfield": "6b02dda7-e8ea-4e1a-be38-e3887877733b"
+  },
+  {
+   "id": "br_zderzenie",
+   "strzal": "bramkarz",
+   "opis": "plansze zderzają się",
+   "model": "mirelo_text_to_sfx_2",
+   "dlugosc_zamowiona_s": 1.2,
+   "prompt": "Two gigantic heavy panels slam into each other head on: one massive clash of stone and steel with sparks and a deep boom. Immediate attack, epic video game sound effect.",
+   "bez": "speech, voice, music, multiple hits, background noise",
+   "zlecenie_higgsfield": "c9cc4574-dcc4-4db6-abc9-086a097280ec"
+  },
+  {
+   "id": "br_liczby",
+   "strzal": "bramkarz",
+   "opis": "liczby ataku i obrony spadają",
+   "model": "mirelo_text_to_sfx_2",
+   "dlugosc_zamowiona_s": 2.8,
+   "prompt": "Arcade score counter counting down very fast: rapid crisp digital ticking that falls in pitch and slows down slightly at the end. Clean video game interface sound.",
+   "bez": "speech, voice, music, melody, alarm, background noise",
+   "zlecenie_higgsfield": "4ed81255-a304-430c-82da-7a84e1892712"
+  },
+  {
+   "id": "br_zgniecenie",
+   "strzal": "bramkarz",
+   "opis": "łapa zgniata smoka",
+   "model": "mirelo_text_to_sfx_2",
+   "dlugosc_zamowiona_s": 1.5,
+   "prompt": "A gigantic heavy paw slams down and squashes something wet and liquid: deep crushing stomp with a big juicy splat. Immediate attack. Stylized video game sound effect.",
+   "bez": "speech, voice, music, multiple hits, background noise",
+   "zlecenie_higgsfield": "a1883a87-23f1-42ca-9134-4557980f43fa"
+  },
+  {
+   "id": "br_deszcz",
+   "strzal": "bramkarz",
+   "opis": "deszcz monet",
+   "model": "mirelo_text_to_sfx_2",
+   "dlugosc_zamowiona_s": 2.8,
+   "prompt": "A shower of gold coins rains down on a stone floor, many bright metallic coins bounce and scatter, thinning out at the end.",
+   "bez": "speech, voice, music, melody, slot machine, background noise",
+   "zlecenie_higgsfield": "53560904-7cde-4c31-9df2-4678f1344cfd"
+  },
+  {
+   "id": "br_zlapana",
+   "strzal": "bramkarz",
+   "opis": "piłka w rękawicach",
+   "model": "mirelo_text_to_sfx_2",
+   "dlugosc_zamowiona_s": 0.7,
+   "prompt": "A goalkeeper catches a hard football in thick leather gloves: one firm solid leather smack. Immediate attack, close and dry.",
+   "bez": "speech, voice, music, crowd, multiple hits, background noise",
+   "zlecenie_higgsfield": "cd27bc4a-cd79-4663-9ce5-125d4d13a863"
+  },
+  {
+   "id": "br_pekniecia",
+   "strzal": "bramkarz",
+   "opis": "pęknięcia biegną po łapie",
+   "model": "mirelo_text_to_sfx_2",
+   "dlugosc_zamowiona_s": 0.8,
+   "prompt": "Cracks race quickly across a thick stone and gold wall: fast sharp cracking and splitting that speeds up. Immediate attack. Video game sound effect.",
+   "bez": "speech, voice, music, explosion, background noise",
+   "zlecenie_higgsfield": "82f96b64-f3e7-4a64-b34a-22fc60adc97c"
+  },
+  {
+   "id": "br_lapa_peka",
+   "strzal": "bramkarz",
+   "opis": "złota łapa rozpada się",
+   "model": "mirelo_text_to_sfx_2",
+   "dlugosc_zamowiona_s": 2.4,
+   "prompt": "A giant golden statue explodes into pieces: heavy crash, thick golden chunks and many coins fly apart with bright metallic clatter. Immediate attack, epic video game sound effect.",
+   "bez": "speech, voice, music, melody, background noise",
+   "zlecenie_higgsfield": "c409fac4-d269-4f08-8202-76acb1ee9b0d"
+  },
+  {
+   "id": "br_upadek",
+   "strzal": "bramkarz",
+   "opis": "bramkarz ląduje na posadzce",
+   "model": "mirelo_text_to_sfx_2",
+   "dlugosc_zamowiona_s": 0.7,
+   "prompt": "A chubby soft body lands on a stone floor and slides a little: one soft heavy thud with a short cloth slide. Immediate attack, dry.",
+   "bez": "speech, voice, music, multiple hits, background noise",
+   "zlecenie_higgsfield": "80b6350d-c24f-44fc-8958-94d6aea86aaa"
+  },
+  {
+   "id": "br_tonie",
+   "strzal": "bramkarz",
+   "opis": "piłka tonie w kałuży tuszu",
+   "model": "mirelo_text_to_sfx_2",
+   "dlugosc_zamowiona_s": 1,
+   "prompt": "A ball sinks into a thick puddle of ink: a slow wet gulp with a few round bubbles. Close and clean.",
+   "bez": "speech, voice, music, rain, background noise",
+   "zlecenie_higgsfield": "600f915d-2365-48bf-b50f-feca45118501"
+  },
+  {
+   "id": "br_mruk",
+   "strzal": "bramkarz",
+   "opis": "bramkarz zadowolony po obronie",
+   "model": "seed_audio",
+   "dlugosc_zamowiona_s": null,
+   "prompt": "A real big sturdy tomcat gives one short proud and happy low trill, warm deep chirping mrrow, close microphone. Clean sound effect, about 0.7 seconds long, a single event, no speech, no human voice, no words, no background music, no background noise.",
+   "bez": "",
+   "zlecenie_higgsfield": "de8862b0-99f3-48f6-860a-e689859ec757"
+  },
+  {
+   "id": "br_zly",
+   "strzal": "bramkarz",
+   "opis": "bramkarz zły po golu",
+   "model": "seed_audio",
+   "dlugosc_zamowiona_s": null,
+   "prompt": "A real big sturdy tomcat gives one short grumpy annoyed low grumble, a disappointed deep growly meow, close microphone. Clean sound effect, about 0.8 seconds long, a single event, no speech, no human voice, no words, no background music, no background noise.",
+   "bez": "",
+   "zlecenie_higgsfield": "da09a555-f287-4299-a4c1-27a6684fd99e"
+  },
+  {
+   "id": "glos_bramkarza_b",
+   "strzal": "bramkarz",
+   "opis": "głos kotka bramkarza (druga próba): LUCKY FORTRESS trzy razy",
+   "model": "seed_audio",
+   "dlugosc_zamowiona_s": null,
+   "prompt": "English voice acting. A big brave cartoon cat hero with a deep, warm, strong male voice shouts the name of his special move in English, like a hero in an action cartoon. He shouts the same two English words three times, with two seconds of complete silence between them. First, short and explosive: \"LUCKY FORTRESS!\" Second, proud and powerful: \"LUCKY FORTRESS!\" Third, with a clear pause between the two words: \"LUCKY... FORTRESS!\" American English pronunciation, only these English words, no Chinese, very clear, close microphone, dry studio recording, no music, no sound effects, no echo, no background noise.",
+   "bez": "",
+   "zlecenie_higgsfield": "63fa2499-35c7-484b-b140-8a66b114bc1a"
   }
  ]
 }

@@ -67,22 +67,44 @@ odswiezTempo()
 ekran.Parent = Players.LocalPlayer:WaitForChild("PlayerGui")
 
 ---------------------------------------------------------------- dźwięk
--- Wszystkie ścieżki są w jednym pliku (swiat/strzaly_dzwiek/arkusz.py, arkusz.json): tu tylko sekunda, w której zaczyna się każda.
-local SCIEZKI = { SonicFracture = 0, NineLives = 9.4, InkbornDragon = 20.2, ZeroHour = 31.6 }
+-- Ścieżki leżą w dwóch nagraniach (swiat/strzaly_dzwiek/arkusz.py, arkusz.json): tu numer nagrania i sekunda, w której zaczyna się ścieżka.
+local NAGRANIA = {
+	SciezkiStrzalow = "rbxassetid://136223659477602",
+	SciezkiPojedynku = "", -- puste = nagranie jeszcze niewgrane, pojedynek jest wtedy niemy
+}
+local SCIEZKI = {
+	SonicFracture = { "SciezkiStrzalow", 0 }, NineLives = { "SciezkiStrzalow", 9.4 },
+	InkbornDragon = { "SciezkiStrzalow", 20.2 }, ZeroHour = { "SciezkiStrzalow", 31.6 },
+	PojedynekObrona = { "SciezkiPojedynku", 0 }, PojedynekGol = { "SciezkiPojedynku", 17 },
+}
 local SoundService = game:GetService("SoundService")
-local glos, wyjscie, kabel = Instance.new("AudioPlayer"), Instance.new("AudioDeviceOutput"), Instance.new("Wire")
-glos.Name, glos.Asset = "SciezkiStrzalow", "rbxassetid://136223659477602"
-kabel.SourceInstance, kabel.TargetInstance = glos, wyjscie
-glos.Parent, wyjscie.Parent, kabel.Parent = SoundService, SoundService, SoundService
+local wyjscie = Instance.new("AudioDeviceOutput")
+wyjscie.Parent = SoundService
+local glosy = {}
+for nazwa, numer in NAGRANIA do
+	if numer ~= "" then
+		local glos, kabel = Instance.new("AudioPlayer"), Instance.new("Wire")
+		glos.Name, glos.Asset = nazwa, numer
+		kabel.SourceInstance, kabel.TargetInstance = glos, wyjscie
+		glos.Parent, kabel.Parent = SoundService, glos
+		glosy[nazwa] = glos
+	end
+end
+local function ucisz()
+	for _, glos in glosy do
+		if glos.IsPlaying then glos:Stop() end
+	end
+end
 local poprawka = 0
 local function graj(id, chwila, tempo, skok)
-	local od = SCIEZKI[id]
-	if not od or tempo < 0.2 or not glos.IsReady then -- przy prawie zatrzymanym obrazie słychać by było sam pomruk
-		if glos.IsPlaying then glos:Stop() end
+	local s = SCIEZKI[id]
+	local glos = s and glosy[s[1]]
+	if not glos or tempo < 0.2 or not glos.IsReady then -- przy prawie zatrzymanym obrazie słychać by było sam pomruk
+		ucisz()
 		return
 	end
 	glos.PlaybackSpeed = tempo
-	local ma, teraz = od + chwila + 0.05 * tempo, os.clock() -- wyprzedzenie: tyle dźwięk czeka na odtworzenie
+	local ma, teraz = s[2] + chwila + 0.05 * tempo, os.clock() -- wyprzedzenie: tyle dźwięk czeka na odtworzenie
 	if not glos.IsPlaying then
 		glos.TimePosition = ma
 		glos:Play()
@@ -101,7 +123,7 @@ local function wybierz(id)
 	local moj = nr
 	zaznaczEfekt(e.id)
 	if aktywny then aktywny.stan.dom.Parent = nil end
-	glos:Stop()
+	ucisz()
 	aktywny = nil
 	-- budowa siatek trwa chwilę, więc każdy efekt powstaje raz, a potem tylko się chowa
 	if not gotowe[e.id] then

@@ -2,18 +2,20 @@
 
 Efekty dźwiękowe do czterech szkiców: Sonic Fracture, Nine Lives, Inkborn Dragon i Zero Hour. Zlecił Paweł 24.12.2026.
 **W Roblox:** jeden plik ze wszystkimi czterema ścieżkami i głosem, który krzyczy nazwę strzału: zasób `136223659477602` (zgoda Pawła 24.12.2026, moderacja w toku). Tylko do szkicu, nie do gry. Wcześniejsza wersja bez głosu: `134887974120675`.
+**Pojedynek z bramkarzem** (`swiat/pojedynek_bramkarz/`): ścieżki obrony i gola są gotowe w plikach i filmach, do Roblox niewgrane, więc w Studio pojedynek jest niemy.
 
 | Plik | Co to jest |
 |---|---|
 | `sciezki/<strzał>.ogg` | gotowa ścieżka strzału, długości jego pętli; gra w kółko razem z animacją |
-| `dzwieki.json` | 61 nagrań z Higgsfield (55 z Mirelo SFX 2.0, 6 z Seed Audio 1.0): opis, prompt, numer zlecenia; `_b` i `_c` to powtórki |
-| `kiedy.py` | kiedy co gra: chwila, głośność, obróbka |
+| `dzwieki.json` | 80 nagrań z Higgsfield (71 z Mirelo SFX 2.0, 9 z Seed Audio 1.0): opis, prompt, numer zlecenia; `_b` i `_c` to powtórki |
+| `kiedy.py` | kiedy co gra w czterech strzałach: chwila, głośność, obróbka |
+| `kiedy_pojedynek.py` | to samo dla pojedynku; chwile czyta z `swiat/pojedynek_bramkarz/zdarzenia.json` |
 | `miks.py` | obróbka i składanie ścieżek |
-| `arkusz.py` | jeden plik do Roblox: `assets/audio/arkusz/strzaly_kotka_glos.ogg`, a `arkusz.json` mówi, gdzie zaczyna się która ścieżka |
+| `arkusz.py <nazwa>` | jeden plik do Roblox z kilku ścieżek: `strzaly_kotka_glos` albo `pojedynek` w `assets/audio/arkusz/`; `arkusz.json` mówi, gdzie zaczyna się która |
 | `film.py` | podkłada ścieżki pod nagrania szkiców (`podglad/`, lokalnie) |
 | `pobierz.py` | pobiera oryginały do `oryginaly/` (lokalnie; adresy zawierają numer konta) |
 
-Po zmianie w `kiedy.py`: `python swiat/strzaly_dzwiek/miks.py`, potem `film.py` i `arkusz.py` z tego samego folderu.
+Po zmianie w `kiedy.py`: `python swiat/strzaly_dzwiek/miks.py`, potem `film.py` i `arkusz.py strzaly_kotka_glos` z tego samego folderu. Dla pojedynku: `miks.py obrona gol`, `film.py pojedynek`, `arkusz.py pojedynek`.
 
 ## Zasady, które się sprawdziły
 - **Czasy z kodu animacji**, nie na oko: U1 (kopnięcie), U2 (gol), kroki kotka przez jego tabelę `MAPA`, odbicia piłki z tych samych wzorów.
@@ -23,7 +25,8 @@ Po zmianie w `kiedy.py`: `python swiat/strzaly_dzwiek/miks.py`, potem `film.py` 
 - **Ogon wchodzi w początek**, dzięki czemu pętla nie ma szwu.
 - **Głosy zwierząt robi Seed Audio 1.0**, resztę Mirelo SFX 2.0. Z Mirelo ryk był szumem, a miauknięcie piskiem zabawki.
 - **Odsłuch bez uszu:** film z dźwiękiem wysłany do analizy wideo w Higgsfield (tryb `deep`) z pytaniami o konkretne sekundy. Wyłapał sztuczne miauknięcie i za ostry ryk, których nie widać na wykresach. Ostateczna ocena należy do człowieka.
-- **Głos:** wszystkie cztery nazwy w jednym nagraniu, więc mówi je ta sama postać (`glos_strzelca`). Nazwa pada, gdy wchodzi plansza, i kończy się przed kopnięciem; w tym czasie reszta dźwięków cichnie do 42%. `glos_bramkarza` (LUCKY FORTRESS) czeka na pojedynek.
+- **Głos:** wszystkie cztery nazwy w jednym nagraniu, więc mówi je ta sama postać (`glos_strzelca`). Nazwa pada, gdy wchodzi plansza, i kończy się przed kopnięciem; w tym czasie reszta dźwięków cichnie do 42%. W pojedynku LUCKY pada tuż przed kopnięciem, a FORTRESS tuż po nim (`glos_bramkarza_b`), więc kopnięcie nie zagłusza słów.
+- **Głos zawsze sprawdzać osobno i bez podpowiedzi:** pierwsze nagranie bramkarza zamiast LUCKY FORTRESS miało zdanie po chińsku. Prosić analizę o wypisanie słów, nie podając, jakie mają być.
 - **Filmy z dźwiękiem MP3, nie AAC:** podgląd w VS Code nie gra AAC i film wydaje się niemy.
 - **W Studio** dźwięk prowadzi czas animacji (`Pokaz.client.luau`, funkcja `graj`): zwolnienie obniża ton, pauza ucisza. Po zmianie ścieżek trzeba wgrać nowy plik (za zgodą) i wpisać nowy numer.
 

@@ -56,9 +56,9 @@ def mruczy(t, db=-7):
     return w(t, "mruk_b", db, od=1.56, do=2.85, dol=80, gora=1.0, wejscie=0.12, wyjscie=0.6, pan=-0.2)
 
 
-def nazwa(t, od, do, zwarcie=1.0, db=3, plik="glos_strzelca", pan=0.0):
+def nazwa(t, od, do, zwarcie=1.0, db=3, plik="glos_strzelca", pan=0.0, **opcje):
     """Kotek wykrzykuje nazwę strzału, gdy stoi ekran z napisami; kończy przed kopnięciem."""
-    return w(t, plik, db, od=od, do=do, zwarcie=zwarcie, sala=0.16, glos=True, dol=110, gora=0.35, wejscie=0.01, wyjscie=0.08, pan=pan)
+    return w(t, plik, db, od=od, do=do, zwarcie=zwarcie, sala=0.16, glos=True, dol=110, gora=0.35, wejscie=0.01, wyjscie=0.08, pan=pan, **opcje)
 
 
 def mapa(pary):

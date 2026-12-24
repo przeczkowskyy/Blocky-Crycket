@@ -2,9 +2,9 @@
 """Składa dźwięki strzałów z kotkiem: obróbka pojedynczych plików i gotowa ścieżka na każdy strzał.
 
     python swiat/strzaly_dzwiek/miks.py                 # wszystko
-    python swiat/strzaly_dzwiek/miks.py sonic czas      # wybrane strzały
+    python swiat/strzaly_dzwiek/miks.py sonic czas      # wybrane strzały (pojedynek: obrona gol)
 
-Wejście: `oryginaly/*.wav` (z `pobierz.py`), kiedy co gra: `kiedy.py` (czasy z kodu animacji).
+Wejście: `oryginaly/*.wav` (z `pobierz.py`), kiedy co gra: `kiedy.py` i `kiedy_pojedynek.py` (czasy z kodu animacji).
 Wynik: `sciezki/<strzał>.ogg` i `podglad/<strzał>.wav` (do filmu). Ścieżka ma dokładnie długość pętli strzału,
 a ogony z końca wchodzą w początek, więc można ją grać w kółko razem z animacją.
 
@@ -22,10 +22,12 @@ from scipy import signal
 from scipy.ndimage import maximum_filter1d
 
 import kiedy
+import kiedy_pojedynek
 
 TU = pathlib.Path(__file__).resolve().parent
 SR = 48000
 CEL_LUFS = -15.0  # wszystkie strzały tak samo głośne
+STRZALY = {**kiedy.STRZALY, **kiedy_pojedynek.STRZALY}
 
 
 def wczytaj(nazwa):
@@ -56,9 +58,13 @@ def glosnosc(x):
     return 20 * np.log10(obwiednia(y, 0.1).max() + 1e-9)
 
 
-def dzwiek(nazwa, od=None, do=None, tempo=1.0, wspak=False, cieplo=0.0, gora=0.0, dol=35, wejscie=0.002, wyjscie=0.06, slizg=None, zwarcie=1.0, sala=0.0, **_):
+def dzwiek(nazwa, od=None, do=None, tempo=1.0, wspak=False, cieplo=0.0, gora=0.0, dol=35, wejscie=0.002, wyjscie=0.06, slizg=None, zwarcie=1.0, sala=0.0, wytnij=None, **_):
     """Jeden dźwięk po obróbce: próbki o wyrównanej głośności i miejsce ataku (s)."""
     x = wczytaj(nazwa)
+    if wytnij:  # skraca przerwę między sylabami: 20 ms przenikania w miejscu cięcia
+        a, b, k = int(wytnij[0] * SR), int(wytnij[1] * SR), int(0.02 * SR)
+        p = np.linspace(0, 1, k)
+        x, do = np.concatenate([x[:a], x[a:a + k] * (1 - p) + x[b:b + k] * p, x[b + k:]]), do - (b - a) / SR if do else do
     x = x[int((od or 0) * SR): int(do * SR) if do else None]
     if wspak:
         x = x[::-1]
@@ -99,7 +105,7 @@ def dzwiek(nazwa, od=None, do=None, tempo=1.0, wspak=False, cieplo=0.0, gora=0.0
 
 
 def sciezka(strzal):
-    D, lista, uderzenia = kiedy.STRZALY[strzal]
+    D, lista, uderzenia = STRZALY[strzal]
     n = int(round(D * SR))
     tor, glosy, pod = np.zeros((n, 2)), np.zeros((n, 2)), np.zeros(n)
     pamiec = {}
@@ -119,7 +125,7 @@ def sciezka(strzal):
         k = (pan + 1) * np.pi / 4
         if opcje.get("glos"):  # słowa mają być zrozumiałe: reszta cichnie pod głosem
             np.maximum.at(pod, i, np.minimum(1, obwiednia(x, 0.08) / (0.25 * obwiednia(x, 0.08).max())))
-        np.add.at(glosy if opcje.get("glos") else tor, i, np.stack([x * np.cos(k), x * np.sin(k)], 1) * g[:, None] * np.sqrt(2) * 0.9)
+        np.add.at(glosy if opcje.get("glos") or opcje.get("nad") else tor, i, np.stack([x * np.cos(k), x * np.sin(k)], 1) * g[:, None] * np.sqrt(2) * 0.9)
     okno = signal.windows.hann(int(0.16 * SR) | 1)
     pod = signal.fftconvolve(np.tile(pod, 3), okno / okno.sum(), "same")[n: 2 * n]
     tor = tor * (1 - (1 - kiedy.POD_GLOSEM) * np.clip(pod, 0, 1))[:, None] + glosy
@@ -178,12 +184,12 @@ def jeden(s):
     tel = filtr(x.mean(1), "highpass", 250, 4)
     strata = 20 * np.log10(np.sqrt((tel ** 2).mean()) / np.sqrt((x.mean(1) ** 2).mean()))
     return (f"{s:6} {len(x) / SR:6.2f} s  {lufs:6.1f} LUFS  szczyt {tp:5.1f} dB  szew {np.abs(x[0] - x[-1]).max():.4f}  "
-            f"na telefonie zostaje {strata:5.1f} dB  zdarzeń {len(kiedy.STRZALY[s][1])}")
+            f"na telefonie zostaje {strata:5.1f} dB  zdarzeń {len(STRZALY[s][1])}")
 
 
 def main():
     with ProcessPoolExecutor(4) as pula:
-        print(*pula.map(jeden, sys.argv[1:] or list(kiedy.STRZALY)), sep="\n")
+        print(*pula.map(jeden, sys.argv[1:] or list(STRZALY)), sep="\n")
 
 
 if __name__ == "__main__":

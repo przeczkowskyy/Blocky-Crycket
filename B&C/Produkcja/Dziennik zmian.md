@@ -6,6 +6,14 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-24 19:13 · Claude Code u Pawła (dźwięki pojedynku strzelca z bramkarzem — szkic, niewgrane)
+- **Prośba Pawła (24.12, czat):** dalszy ciąg dźwięków do strzałów z kotkiem, teraz do pojedynku Inkborn Dragon kontra Lucky Fortress.
+- **Zrobione:** 18 nowych efektów i głos bramkarza z Higgsfield, dwie ścieżki po 16 s (obrona i gol). Każdy kotek krzyczy nazwę swojej umiejętności razem ze swoim napisem.
+- **Sprawdzone:** odsłuch analizą dźwięku. Pierwsze nagranie bramkarza mówiło po chińsku, więc powstało nowe; oba głosy są teraz zrozumiałe. Po ostatniej poprawce (pomruk bramkarza po golu) odsłuchu już nie było.
+- **Szkic w Studio:** odtwarzacz obsługuje drugie nagranie, cztery strzały grają jak wcześniej, a pojedynek jest niemy do czasu wgrania.
+- **Otwarte:** zgoda Pawła na wgranie `assets/audio/arkusz/pojedynek.ogg` do Roblox.
+- **Pliki:** `swiat/strzaly_dzwiek/`, `swiat/atak_cukierkowy/zrodla/Pokaz.client.luau`. Filmy z dźwiękiem tylko lokalnie. Status: `propozycja`.
+
 ## 2026-12-24 19:01 · Claude Code u Pawła (szkic: pojedynek strzelca z bramkarzem — nic w grze)
 - **Prośba Pawła (24.12, czat):** kotek bramkarz z własną umiejętnością przeciw Inkborn Dragon; ekrany z siłą ataku i obrony przepychają się, a ten z zerem pęka. Potem dołożona prośba: napis także przy odpaleniu animacji bramkarza.
 - **Efekt (16 s, pętla):** strzelec wypuszcza smoka z tuszu, bramkarz odpowiada umiejętnością LUCKY FORTRESS (posąg kota szczęścia i złota łapa-ściana). Dwie skośne plansze ścierają się, 98.4K ataku i 96.1K obrony maleje do zera.

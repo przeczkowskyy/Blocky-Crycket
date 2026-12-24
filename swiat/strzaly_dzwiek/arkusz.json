@@ -1,21 +1,36 @@
 {
- "plik": "assets/audio/arkusz/strzaly_kotka_glos.ogg",
- "sciezki": {
-  "sonic": {
-   "od": 0.0,
-   "dlugosc": 8.4
-  },
-  "nine": {
-   "od": 9.4,
-   "dlugosc": 9.8
-  },
-  "tusz": {
-   "od": 20.2,
-   "dlugosc": 10.4
-  },
-  "czas": {
-   "od": 31.6,
-   "dlugosc": 11.0
+ "strzaly_kotka_glos": {
+  "plik": "assets/audio/arkusz/strzaly_kotka_glos.ogg",
+  "sciezki": {
+   "sonic": {
+    "od": 0.0,
+    "dlugosc": 8.4
+   },
+   "nine": {
+    "od": 9.4,
+    "dlugosc": 9.8
+   },
+   "tusz": {
+    "od": 20.2,
+    "dlugosc": 10.4
+   },
+   "czas": {
+    "od": 31.6,
+    "dlugosc": 11.0
+   }
+  }
+ },
+ "pojedynek": {
+  "plik": "assets/audio/arkusz/pojedynek.ogg",
+  "sciezki": {
+   "obrona": {
+    "od": 0.0,
+    "dlugosc": 16.0
+   },
+   "gol": {
+    "od": 17.0,
+    "dlugosc": 16.0
+   }
   }
  }
 }
