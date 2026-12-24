@@ -2,16 +2,16 @@
  "wersja": 1,
  "osoba": "pawel",
  "nazwa": "Paweł",
- "aktualizacja": "2026-12-24T17:26:25+01:00",
+ "aktualizacja": "2026-12-24T17:28:39+01:00",
  "prace": [
   {
    "id": "koty-ras-v3-pozostale",
    "tytul": "Koty ras v3: 6 ras w stylu elfki",
    "stan": "w_toku",
-   "etap": "poprawki koncowe i wspolna plansza",
+   "etap": "ostatnia kontrola i raport",
    "start": "2026-12-24T15:28:44+01:00",
-   "koniec_szacowany": "2026-12-24T17:40:00+01:00",
-   "aktualizacja": "2026-12-24T16:59:33+01:00",
+   "koniec_szacowany": "2026-12-24T18:10:00+01:00",
+   "aktualizacja": "2026-12-24T17:28:35+01:00",
    "obszary": [
     "model:kot_czlowiek_v3",
     "model:kot_polbog_v3",
