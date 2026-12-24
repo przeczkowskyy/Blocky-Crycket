@@ -51,6 +51,9 @@
         },
         "SonicFracture": {
           "$path": "../atak_dzwieku/zrodla/Atak"
+        },
+        "NineLives": {
+          "$path": "../atak_dziewieciu_zyc/zrodla/Atak"
         }
       }
     },

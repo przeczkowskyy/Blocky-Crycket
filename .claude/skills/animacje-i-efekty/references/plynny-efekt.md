@@ -106,7 +106,6 @@ python -B tools/szkic_vfx.py film <Efekt> <folder poza repo>            # dział
 - **Rozdarcie:** brzeg z szerokich zatok, średnich załamań i kilku długich kolców. Wnętrze ma własny, wygładzony brzeg i łagodną zmianę barwy; losowe kolumny dają prążki.
 - **Płomienie i macki** to te same języki co pioruny (`Siec:piorun` z `profil` w `Klocki.luau`), tylko z falą biegnącą ku czubkowi.
 - **Czerń widać dopiero na jaśniejszym tle** i z fioletowym brzegiem.
-- **Czas największej zmiany** w `szkic_vfx.py film` jest przy pętli ok. 10 s podany błędnie. Sprawdź chwilę na klatkach filmu.
 
 ## Postać, piłka i film z przezroczystością (Prism Overdrive, `swiat/atak_pryzmatu`)
 - **Przezroczysty film:** `szkic_vfx.py alfa <efekt> <wyniki> 0 <koniec> 60` robi każdą klatkę na czarnym i szarym tle, a krycie liczy z różnicy. Światło i szkło wychodzą półprzezroczyste, bez zielonych brzegów. Z klatek PNG ffmpeg składa ProRes 4444 i czystą wersję na `#00FF00`.
@@ -135,6 +134,17 @@ python -B tools/szkic_vfx.py film <Efekt> <folder poza repo>            # dział
 - **Odbicie w posadzce:** lustrzana kopia scenerii pod półprzezroczystą podłogą.
 - **Tło ciemniejsze niż efekt:** na bladym fiolecie białe tafle i fale znikały.
 - **Rozmiar siatki** wyznaczaj trójkątami o zerowym polu w narożnikach. Jeden długi trójkąt widać na nieprzezroczystej części jako czarną kreskę.
+
+## Ogniste duchy, łapa i odcisk (Nine Lives, `swiat/atak_dziewieciu_zyc`)
+- **Jeden bohater przez cały efekt:** dziewięć duchów krąży, wpada do piłki, leci jako ogony, składa się w odcisk i wraca do kota. Dzięki temu pętla zamyka się sama.
+- **Kolejność przezroczystych części** zależy od środka części, nie od jej kształtu. Podłodze daj środek bardzo daleko za sceną, a płomieniom za łapą środek za nią (`Siec.nowa(polowa, prz)`). Inaczej zasłaniają to, co jest przed nimi.
+- **W jednej siatce** o kolejności decyduje kolejność ścian. Gdy twarz ducha znika, odwróć kolejność trójkątów.
+- **Ogony z samych `Beam` są blade.** Pełny kolor dają płomienne taśmy w siatce, a wstęgi zostają jako słaba poświata.
+- **Długość ogona** ogranicz czasem od kopnięcia. Bez tego ogon sięga przed start i rysuje pajęczynę.
+- **`LightEmission` warstwy** (`le`) 0,55–0,8 zamiast 1 zachowuje czerwień i pomarańcz na granatowym niebie.
+- **Szalik z klocków:** stała długość ogniw i małe opóźnienie (0,012–0,040 s na ogniwo). Przy większym ogniwa odwracają się, gdy kot odskakuje do tyłu.
+- **Strój jaśniejszy niż tło:** granat z arkusza ginął na nocnym niebie i kot wyglądał, jakby nie miał tułowia. Pomógł jaśniejszy niebieski.
+- **Film zaczyna się teraz od t = 0** (`szkic_vfx.py film`), więc mierzony szew to prawdziwy szew pętli, a czas największej zmiany jest poprawny.
 
 ## Zanim efekt trafi do gry
 - Szkic ma w szczycie ok. 170 włączonych `Beam`. To za dużo na telefon: zetnij do budżetu ze `SKILL.md`, zaczynając od iskier i podwójnych warstw.

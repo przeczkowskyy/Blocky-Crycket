@@ -106,7 +106,7 @@ def film(o, efekt, out):
     print(o.luau("local w=workspace w:SetAttribute('BezPrzyciskow',true) w:SetAttribute('Tempo',1) local n,m,t0=0,0,os.clock() "
                  "local c=game:GetService('RunService').PreRender:Connect(function(d) n+=1 m=math.max(m,d) end) task.wait(5) c:Disconnect() "
                  "local f=n/(os.clock()-t0) w:SetAttribute('Tempo',%f) w:SetAttribute('UstawCzas',%f) task.wait(8) "
-                 "return string.format('Play: %%.0f kl./s, najdłuższa klatka %%.0f ms',f,m*1000)" % (tempo, dl * 0.80), "Client"))
+                 "return string.format('Play: %%.0f kl./s, najdłuższa klatka %%.0f ms',f,m*1000)" % (tempo, (dl - 9.2 * tempo) % dl), "Client"))  # 8 s rozbiegu + 1,2 s obcięte niżej: film zaczyna się w t = 0
     v = lambda st: o.s.call("video_capture", dict(is_start=st, datamodel_type="Client", studio_id=o.id), timeout=120)
     v(True)
     czas = dl / tempo + 2.5
@@ -117,7 +117,7 @@ def film(o, efekt, out):
     o.luau("workspace:SetAttribute('Tempo',1) workspace:SetAttribute('BezPrzyciskow',nil)", "Client")
     ff = ["ffmpeg", "-v", "error", "-y"]
     we = ["-ss", "1.2", "-t", str(dl / tempo), "-i", plik, "-an"]
-    ko = ["-c:v", "libx264", "-crf", "13", "-pix_fmt", "yuv420p"]
+    ko = ["-c:v", "libx264", "-crf", "13", "-preset", "veryfast", "-pix_fmt", "yuv420p"]
     n, w = os.path.join(out, "normalnie.mp4"), os.path.join(out, "wolno.mp4")
     ma = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", plik],
                               capture_output=True, text=True, check=True).stdout)
@@ -129,7 +129,7 @@ def film(o, efekt, out):
         sys.exit("ffmpeg nie złożył filmu")
     lista = os.path.join(out, "lista.txt")
     open(lista, "w").write("file normalnie.mp4\n" * 3 + "file wolno.mp4\n")
-    subprocess.run(ff + ["-f", "concat", "-i", lista, "-c:v", "libx264", "-crf", "18", "-preset", "slow", "-movflags", "+faststart",
+    subprocess.run(ff + ["-f", "concat", "-i", lista, "-c:v", "libx264", "-crf", "18", "-preset", "fast", "-movflags", "+faststart",
                          os.path.join(out, "film.mp4")], check=True)
     import numpy as np
     r = subprocess.run(["ffmpeg", "-v", "error", "-stream_loop", "1", "-i", n, "-vf", "scale=172:80", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"],
@@ -138,7 +138,7 @@ def film(o, efekt, out):
     d = np.abs(np.diff(a, axis=0)).mean((1, 2, 3))
     k = len(a) // 2
     print("klatek w pętli %d, szew %.2f, sąsiednie %s, największa zmiana %.1f w %.2f s" % (
-        k, d[k - 1], np.round(np.r_[d[k - 4:k - 1], d[k:k + 3]], 2).tolist(), d[:k].max(), (d[:k].argmax() / 60 + dl * 0.8 + 0.92) % dl))
+        k, d[k - 1], np.round(np.r_[d[k - 4:k - 1], d[k:k + 3]], 2).tolist(), d[:k].max(), d[:k].argmax() / 60))
 
 
 def alfa(o, efekt, out, od=0.0, do=None, fps=60):
