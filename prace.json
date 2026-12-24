@@ -2,23 +2,8 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-24T15:00:42+01:00",
+ "aktualizacja": "2026-12-24T15:35:50+01:00",
  "prace": [
-  {
-   "id": "efekty-rozmiar",
-   "tytul": "Walka: za duze efekty umiejetnosci (uwaga Karola)",
-   "stan": "w_toku",
-   "start": "2026-12-24T15:00:42+01:00",
-   "koniec_szacowany": "2026-12-24T18:00:42+01:00",
-   "aktualizacja": "2026-12-24T15:00:42+01:00",
-   "obszary": [
-    "swiat/test_walki2/zrodla/ScenkaZwiadowca.luau",
-    "swiat/test_walki2/zrodla/ScenkaWojownik.luau",
-    "swiat/test_walki2/zrodla/ScenkaMag.luau"
-   ],
-   "kto": "Claude (Karol)",
-   "komputer": "3f925810"
-  },
   {
    "id": "serial-odcinek-1",
    "tytul": "Marketing: serial, odcinek 1",
