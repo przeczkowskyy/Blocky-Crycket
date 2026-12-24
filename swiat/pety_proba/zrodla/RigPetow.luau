@@ -12,6 +12,8 @@
 		zeruj(u)                                         — wszystkie stawy w spoczynku
 		czesci(u) → lista widocznych części; dlugosc(dane, klip) → sekundy
 	Układ danych: swiat/pety_proba/dane_petow.py (rig_modelu). Klatki co 1/fps s, liniowo między nimi.
+	Pety premium (D-332, 24.12.2026) nie mają brył: dane.siatki = id, a zbuduj klonuje po jednej siatce na kość z
+	ReplicatedStorage/PetySiatki/<id> (wstawia je swiat/pety_proba/pety_siatki.py; układ jak w danych, skala 1).
 ]]
 if not game:GetService("RunService"):IsStudio() then
 	return {}
@@ -34,6 +36,36 @@ end
 
 local function v3(t, a: number, s: number): Vector3
 	return Vector3.new(t[a] * s, t[a + 1] * s, t[a + 2] * s)
+end
+
+-- siatki peta z ReplicatedStorage/PetySiatki/<id>: jedna na kość, przyspawana do niej (nazwa „Siatka”, bo pod nazwą
+-- kości szuka się jej Motor6D)
+local function dodajSiatki(dane, s: number, kosci)
+	local k = game:GetService("ReplicatedStorage"):FindFirstChild("PetySiatki")
+	local wzory = k and k:FindFirstChild(dane.siatki)
+	if not wzory then
+		warn("[RigPetow] brak siatek peta " .. tostring(dane.siatki) .. " w ReplicatedStorage/PetySiatki")
+		return
+	end
+	for i, d in dane.kosci do
+		local wzor = wzory:FindFirstChild(d[1])
+		if wzor then
+			local p = wzor:Clone()
+			p.Name = "Siatka"
+			p.Size = wzor.Size * s
+			p.CFrame = CFrame.new(wzor.Position * s) * wzor.CFrame.Rotation
+			p.Anchored = false
+			bezFizyki(p)
+			local w = Instance.new("Weld")
+			w.Part0 = kosci[i]
+			w.Part1 = p
+			w.C0 = kosci[i].CFrame:Inverse() * p.CFrame
+			w.Parent = p
+			p.Parent = kosci[i]
+		else
+			warn("[RigPetow] brak siatki " .. dane.siatki .. "/" .. d[1])
+		end
+	end
 end
 
 function R.zbuduj(dane, skala: number?, nazwa: string?)
@@ -109,6 +141,9 @@ function R.zbuduj(dane, skala: number?, nazwa: string?)
 		w.C0 = kosc.CFrame:Inverse() * cf
 		w.Parent = p
 		p.Parent = kosc
+	end
+	if dane.siatki then
+		dodajSiatki(dane, s, kosci)
 	end
 	model.PrimaryPart = korzen
 	return model, R.nowyUchwyt(model, dane, s, korzen, motory)

@@ -24,7 +24,7 @@ tags: [produkcja, zadania]
   - [x] 7. Mruganie struktur przy armadillach (Dżungla) — w Studio · #gra/bc · ✅ 2026-12-24
   - [x] 8. Źle przycięte guziki w opcjach — w Studio, sprawdzone na telefonie i komputerze · #gra/bc · ✅ 2026-12-24
   - [x] 9. Źle wcięty przycisk CODES w sklepie — w Studio, okienko kodów otwiera się po kliknięciu · #gra/bc · ✅ 2026-12-24
-  - [ ] 10. Jajko premium w sklepie: szanse, x1 / x5 / x10, model i ikona jajka, pety i ikony (D-332) — karta, losowanie i ikony działają w Studio; modele 3D gotowe w Blenderze, czekają na zgodę na wgranie; do sprzedaży brakuje produktów w Roblox · #gra/bc
+  - [ ] 10. Jajko premium w sklepie: szanse, x1 / x5 / x10, model i ikona jajka, pety i ikony (D-332) — karta, losowanie, ikony, modele 3D jajka i petów oraz scenka wyklucia x1 działają w Studio (24.12); do sprzedaży brakuje produktów w Roblox · #gra/bc
   - [x] 11. Sprawdzić, czy wszystkie pety mają ikony, i dorobić brakujące — 15 nowych albo poprawionych ikon 2D, wgrane · #gra/bc · ✅ 2026-12-24
   - [ ] 12. Set za Robuxy osobny dla każdej klasy: modele i ikony (D-333: mocny na start, 499) — karta, ikony, statystyki, zakładanie i ulepszanie działają w Studio; brakuje modeli 3D trzech setów i karnetów w Roblox · #gra/bc
   - [x] 13. Przebudowa okna sklepu: duże karty z przewijaniem, karta jajka, baner setu z kotkiem i kwadraciki przedmiotów ze statystykami — w Studio, sprawdzone na komputerze i telefonie · #gra/bc · ✅ 2026-12-24

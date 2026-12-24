@@ -53,10 +53,11 @@ import progresja  # noqa: E402
 LM = SLP.luau_mini()
 D = DP.dane_z_przypadkami()
 U = DP.ustawienia()
-# D-332 (Paweł 24.12.2026): pety jajka premium za Robuxy są poza jajkami za Rybki; dopóki nie ma ich modeli 3D, mają rig
-# innego peta (zastepczy_rig) — testy pul, cen i modeli dotyczą NORMALNE, a jajka premium pilnuje TestJajkaPremium (8)
+# D-332 (Paweł 24.12.2026): pety jajka premium za Robuxy są poza jajkami za Rybki; od wieczora 24.12 mają własne
+# siatki z Blendera (pole siatki, pety_siatki.py) zamiast klocków — testy pul, cen i modeli dotyczą NORMALNE, a jajka premium pilnuje TestJajkaPremium (8)
 NORMALNE = [p for p in U["pety"] if not p.get("premium")]
 Z_MODELEM = [p for p in U["pety"] if not p.get("zastepczy_rig")]
+Z_KLOCKOW = [p for p in Z_MODELEM if not p.get("siatki")]
 RZ_JAJEK = [r["id"] for r in U["rzadkosci"] if r["id"] != "unikat"]
 ZR = os.path.join(PAKIET, "zrodla")
 # Limit części jednego peta (test_2a). Do 29.11.2026: 45. Od 29.11.2026 150 — Karol na sesji głównej (18:59, pytanie 129,
@@ -344,7 +345,7 @@ class TestModeli(unittest.TestCase):
         cls.rigi = DP.rigi(U)
 
     def test_2a_klipy_i_czesci(self):
-        for p in Z_MODELEM:
+        for p in Z_KLOCKOW:
             R = self.rigi[p["id"]]
             # 29.11.2026 (Paweł: animacje rzadkich petów): epickie i legendarne mają też „popis” (bez pętli) — gra
             # puszcza go co kilka sekund w spoczynku razem z efektem rzadkości (efekty_rzadkosci w ustawieniach)
@@ -387,7 +388,7 @@ class TestModeli(unittest.TestCase):
         self.assertEqual(len(set(wymiary)), len(wymiary), wymiary)
 
     def test_2c_plansze_i_portrety_z_blendera(self):
-        modele = [(p["id"], p["id"]) for p in Z_MODELEM]
+        modele = [(p["id"], p["id"]) for p in Z_KLOCKOW]
         for folder, mid in modele:
             for przyrostek in ("_plansza.jpg", "_bohater.jpg", "_ikona.png", ".glb", ".fbx"):
                 sciezka = os.path.join(REPO, "swiat", "postacie", "wynik", folder, mid + przyrostek)
@@ -2062,6 +2063,33 @@ class TestJajkaPremium(unittest.TestCase):
         self.assertEqual({LP.cena_sprzedazy(D, x) for x in premium}, {1})
         for x in premium:                       # rig (własny albo zastępczy) jest w pakiecie, więc pet stoi w grze bez błędu
             self.assertTrue(os.path.isfile(os.path.join(ZR, "rigi", "Rig_%s.luau" % x)), x)
+
+    def test_8b2_pety_z_siatek(self):
+        """24.12.2026 (zgoda Pawła na wgranie modeli): pety jajka mają rig z siatek Blendera z tymi samymi klipami."""
+        with open(os.path.join(PAKIET, "pety_siatki_zasoby.json"), encoding="utf-8") as f:
+            stan = json.load(f)
+        rigi = DP.rigi(U)
+        for p in U["pety"]:
+            if not p.get("premium"):
+                continue
+            R = rigi[p["id"]]
+            rzadki = p["rzadkosc"] in ("epicki", "legendarny", "unikat")
+            self.assertEqual(set(R["klipy"]), {"spoczynek", "chod", "radosc", "wyklucie", "popis" if rzadki else "psota"}, p["id"])
+            self.assertEqual({k for k, v in R["klipy"].items() if v["petla"]}, {"spoczynek", "chod"}, p["id"])
+            self.assertEqual((R["siatki"], R["czesci"]), (p["id"], []))
+            nazwy = [k[0] for k in R["kosci"]]
+            self.assertTrue({"Tulow", "Glowa"} <= set(nazwy), "kości, których szukają efekty petów")
+            self.assertEqual(len(set(nazwy)), len(nazwy))
+            self.assertLessEqual(len(nazwy), 21, "%s: jedna siatka na kość" % p["id"])
+            for i, k in enumerate(R["kosci"], 1):
+                self.assertLess(k[1], i, "rodzic przed dzieckiem")
+            for n, kl in R["klipy"].items():
+                self.assertTrue(all(len(w) == 6 * len(kl["kosci"]) for w in kl["klatki"]), (p["id"], n))
+            for n in ("spoczynek", "chod"):         # pętla bez skoku: pierwsza klatka = ostatnia
+                w = R["klipy"][n]["klatki"]
+                self.assertLess(max(abs(a - b) for a, b in zip(w[0], w[-1])), 0.02, (p["id"], n))
+            self.assertTrue(1.4 <= R["wysokosc"] <= 3.4, (p["id"], R["wysokosc"]))
+            self.assertTrue(stan[p["id"]]["wstawione"] and stan[p["id"]]["moderacja"] == "Approved", p["id"])
 
     def test_8c_rozklad_luau_i_python(self):
         """120 tys. losowań prawdziwej logiki Luau: częstości zgodne z jawnymi szansami i z lustrem w Pythonie."""

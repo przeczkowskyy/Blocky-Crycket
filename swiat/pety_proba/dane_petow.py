@@ -403,9 +403,12 @@ def zastepcze_rigi(U):
 
 
 def rigi(U):
-    """Rigi petów z modelem (pety z rigiem zastępczym dostają tylko moduł-odnośnik: luau_zastepczego_rigu)."""
+    """Rigi petów z modelem: z klocków albo (pole siatki, jajko premium) z siatek Blendera — pety_siatki.py.
+    Pety z rigiem zastępczym dostają tylko moduł-odnośnik: luau_zastepczego_rigu."""
+    from swiat.pety_proba.pety_siatki import rig_siatek
     zast = zastepcze_rigi(U)
-    return {p["id"]: rig_modelu(_postac_z_modulu(p["id"], p["id"]), p.get("skala", 1.0)) for p in U["pety"]
+    return {p["id"]: rig_siatek(p["id"], p.get("skala", 1.0)) if p.get("siatki")
+            else rig_modelu(_postac_z_modulu(p["id"], p["id"]), p.get("skala", 1.0)) for p in U["pety"]
             if p["id"] not in zast}
 
 
@@ -535,7 +538,7 @@ def podstawa():
         "kontener": U["kontener"],
         "prefiks": U["prefiks"],
         "rzadkosci": U["rzadkosci"],
-        "pety": [dict({k: v for k, v in p.items() if k != "zastepczy_rig"}, jajko=jajko_peta[p["id"]],
+        "pety": [dict({k: v for k, v in p.items() if k not in ("zastepczy_rig", "siatki")}, jajko=jajko_peta[p["id"]],
                       rybki_s=stawki[p["id"]], sprzedaz=sprzedaz[p["id"]], cena_laczenia=laczenie[p["id"]])
                  for p in U["pety"]],
         "jajka": jajka,
@@ -634,6 +637,11 @@ def luau_danych(D):
 
 
 def luau_rigu(R):
+    if R.get("siatki"):
+        return ("--[[\n\t%s — rig peta z siatek Blendera (swiat/postacie/wynik/%s/%s_rig.json, skala %s), WYGENEROWANY przez\n"
+                "\tswiat/pety_proba/dane_petow.py. Siatki: ReplicatedStorage/PetySiatki/%s (swiat/pety_proba/pety_siatki.py).\n"
+                "\tUkład jak w rigach z klocków (przód −Z, początek = ziemia pod petem). NIE EDYTUJ RĘCZNIE.\n]]\n"
+                % (nazwa_rigu(R["id"]), R["id"], R["id"], _liczba(R["skala"]), R["id"]) + STRAZNIK + _luau(R) + "\n")
     naglowek = ("--[[\n\t%s — rig z klocków modelu swiat/postacie (%s, skala %s), WYGENEROWANY przez swiat/pety_proba/dane_petow.py.\n"
                 "\tUkład rigu Roblox (przód −Z, początek = ziemia pod postacią). kosci: {nazwa, rodzic, staw xyz, środek xyz,\n"
                 "\trozmiar xyz}; czesci: {kość, kształt, nazwa, poz xyz, obrót xyz (rad), rozmiar xyz, kolor, materiał, siatka};\n"

@@ -1,0 +1,19 @@
+{
+ "id": "r-20261224-203111-f1bd",
+ "tytul": "STARCANDY EGG: jajko i sześć petów 3D działają w Studio",
+ "opis_md": "- Zakup x1 gra scenkę wyklucia na wyspie w chmurach, z nowym modelem jajka.\n- Sześć petów ma własny wygląd i ruch: chodzą za graczem, stoją w zagrodzie, robią popisy.\n- Zakup x5 i x10 dalej pokazuje listę petów.\n- Sprawdzone w Studio na komputerze i symulatorze telefonu. Gra nie jest opublikowana.\n\nSzczegóły: do sprzedaży brakuje produktów w Roblox (jajko x1 / x5 / x10). Zakup za prawdziwe Robuxy i prawdziwy telefon niesprawdzone.",
+ "kto": "Claude (przeczkowskyy)",
+ "czas": "2026-12-24T20:31:11+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [
+  {
+   "typ": "notatka",
+   "cel": "B&C/UI/Okno sklepu Robux (propozycja).md",
+   "etykieta": "Okno sklepu"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg"
+ ],
+ "gra": "bc"
+}

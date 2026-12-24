@@ -6,6 +6,16 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-24 20:30 · Claude Code u Pawła (jajko STARCANDY EGG i sześć petów 3D w grze)
+- **Zgoda Pawła (24.12, czat):** „tak” na wgranie modeli 3D jajka i sześciu petów. Dopisek przy D-336.
+- **Wgrane do Roblox:** siedem modeli i maska blasku jajka, wszystkie zatwierdzone przez moderację.
+- **Zrobione w Studio:** pety z jajka mają własny wygląd i ruch zamiast pożyczonych modeli; chodzą za graczem, stoją w zagrodzie i robią popisy. Zakup x1 gra scenkę wyklucia na wyspie w chmurach, a x5 i x10 dalej pokazują listę.
+- **Sprawdzone:** Play na komputerze i symulatorze telefonu, próbny zakup x1, testy petów (te same 4 znane błędy co wcześniej), sklepu i scen jajek.
+- **Niesprawdzone:** zakup za prawdziwe Robuxy, prawdziwy telefon.
+- **Brakuje do sprzedaży:** produktów w Roblox. Gra nie jest opublikowana.
+- **Cofnięcie:** usunąć `ReplicatedStorage/JajkoPremiumWzor` (wróci karta zamiast scenki); pety: w `ustawienia.json` pole `siatki` z powrotem na `zastepczy_rig`.
+- **Pliki:** `swiat/pety_proba/pety_siatki.py`, `RigPetow.luau`, `swiat/jajka_candy/studio/ustaw_premium.luau`, `src/client/ScenaJajkaPremium.luau`, `WyklucieCandy.luau`, [[Okno sklepu Robux (propozycja)]], [[Zadania]], [[Rejestr decyzji]].
+
 ## 2026-12-24 20:28 · Claude Code u Pawła (klapki Influencera i cztery kołczany podmienione w Studio)
 - **Zgoda Pawła (24.12, czat):** „tak” na wgranie i podmianę tych pięciu części.
 - **Zrobione:** nowe zasoby w Roblox (wszystkie zatwierdzone przez moderację), podmienione `ZbrojeKota/dzungla_influencer_buty` i część `Kolczan` w czterech łukach `BronieKlas/klasyk_zwiadowca*_luk`. Łuki, ceny i statystyki bez zmian.

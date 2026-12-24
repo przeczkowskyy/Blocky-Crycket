@@ -1,0 +1,68 @@
+{
+ "gummy_cub": {
+  "etap": "zasob",
+  "plik": "swiat/postacie/wynik/gummy_cub/gummy_cub.glb",
+  "sha256": "2c7ab8e29723b112db90e26bd687e659fb82c8878d9aa6d66b673456b1b8ec04",
+  "czas": "2026-12-24 20:01",
+  "operacja": "70c84a3f-a2d4-4208-b41a-aeeb6ae989f0",
+  "asset": "84829230960500",
+  "moderacja": "Approved",
+  "use": true,
+  "wstawione": true
+ },
+ "sprinkle_hedgehog": {
+  "etap": "zasob",
+  "plik": "swiat/postacie/wynik/sprinkle_hedgehog/sprinkle_hedgehog.glb",
+  "sha256": "29072cd5b5c80db1e8f06b573e794f222b15f090b1e40598fd1553782c7ec235",
+  "czas": "2026-12-24 20:02",
+  "operacja": "262e9fe1-c67b-48ff-bebf-60e9c491d898",
+  "asset": "70886976103500",
+  "moderacja": "Approved",
+  "use": true,
+  "wstawione": true
+ },
+ "lolli_chameleon": {
+  "etap": "zasob",
+  "plik": "swiat/postacie/wynik/lolli_chameleon/lolli_chameleon.glb",
+  "sha256": "cc472c70c108d09406c42a9161b7aaa1efd0bdb6a20735d5711abf0d8bb89391",
+  "czas": "2026-12-24 20:02",
+  "operacja": "a0061882-8f9a-4acb-abdf-307b4b35644f",
+  "asset": "118872889774080",
+  "moderacja": "Approved",
+  "use": true,
+  "wstawione": true
+ },
+ "cupcake_crab": {
+  "etap": "zasob",
+  "plik": "swiat/postacie/wynik/cupcake_crab/cupcake_crab.glb",
+  "sha256": "dd2fc65cddd6eb6218d589f01188372e6715a3af126955b2350cd3951da9f64b",
+  "czas": "2026-12-24 20:02",
+  "operacja": "3aa550d9-d089-4887-8e45-13986bb13920",
+  "asset": "85867076775324",
+  "moderacja": "Approved",
+  "use": true,
+  "wstawione": true
+ },
+ "cosmic_axolotl": {
+  "etap": "zasob",
+  "plik": "swiat/postacie/wynik/cosmic_axolotl/cosmic_axolotl.glb",
+  "sha256": "dfd7a98623123c23c054c7c7486dc29d70f8490b819f78ce522940ee29425193",
+  "czas": "2026-12-24 20:02",
+  "operacja": "f36644dc-6561-44d7-a311-19e0d94da6df",
+  "asset": "135344896471641",
+  "moderacja": "Approved",
+  "use": true,
+  "wstawione": true
+ },
+ "prism_pegasus": {
+  "etap": "zasob",
+  "plik": "swiat/postacie/wynik/prism_pegasus/prism_pegasus.glb",
+  "sha256": "ca59074e2596f33e10ef96d7491fd8cd57f922b00ab9e38e812d09c54bf1c9c9",
+  "czas": "2026-12-24 20:02",
+  "operacja": "721d89ab-242c-41ec-9714-1f1eec465457",
+  "asset": "127861902368182",
+  "moderacja": "Approved",
+  "use": true,
+  "wstawione": true
+ }
+}

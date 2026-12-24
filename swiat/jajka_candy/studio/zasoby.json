@@ -98,5 +98,25 @@
     "asset": "120022910264158",
     "moderacja": "Approved",
     "use": true
+  },
+  "premium_model": {
+    "etap": "zasob",
+    "plik": "jajko_candy_premium.glb",
+    "sha256": "3a80e94fb93a15df2aca92e31283f87e8ecb60987649e6b31024c57684fea9ac",
+    "czas": "2026-12-24T20:02:54",
+    "operacja": "e18579e7-ceb6-4220-8ebe-f0032b8480f0",
+    "asset": "90802965876070",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "premium_blask": {
+    "etap": "zasob",
+    "plik": "jajko_candy_premium_blask.png",
+    "sha256": "4fa54dd4ee93944a8f77ae9a4174129a17a70739d1348801862a35012044d2d6",
+    "czas": "2026-12-24T20:03:03",
+    "operacja": "7b9812ab-e9dd-433a-ac6d-3eeeff63d55f",
+    "asset": "95408890926831",
+    "moderacja": "Approved",
+    "use": true
   }
 }

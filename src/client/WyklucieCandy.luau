@@ -50,7 +50,7 @@ local KONTUR = Color3.fromRGB(26, 30, 58)
 local GRANAT = Color3.fromRGB(22, 28, 74)
 local BIEL = Color3.new(1, 1, 1)
 
-local RANGA = { pospolity = 0, zwykly = 1, rzadki = 2, epicki = 3, legendarny = 4 }
+local RANGA = { pospolity = 0, zwykly = 1, rzadki = 2, epicki = 3, legendarny = 4, unikat = 4 } -- unikat: jajko premium (D-332)
 -- czas po wybuchu (mnożnik), ładowanie przed wybuchem [s], odłamki, iskry, konfetti, promienie [m], słup [m], błysk, wstrząs
 local EF = {
 	[0] = { tempo = 0.6, lad = 0.35, odl = 10, iskry = 14, konf = 0, prom = 5.0, slup = 0, blysk = 4.5, wstrzas = 0.1 },
@@ -63,6 +63,7 @@ local EF = {
 local KRAINA_JAJKA = { jajko_lesne = "las", jajko_bagienne = "bagno", jajko_dzungli = "dzungla", jajko_pustyni = "pustynia", jajko_gor = "gory",
 	jajko_lodowca = "lodowiec" }
 local ZAPOWIEDZ = { [0] = "ALMOST!", [1] = "ALMOST!", [2] = "OOH! BLUE GLOW?!", [3] = "WHOA! PURPLE GLOW?!", [4] = "NO WAY! GOLD GLOW?!" }
+local ZAPOWIEDZ_UNIKAT = "NO WAY! PINK GLOW?!" -- Unique świeci na różowo, nie na złoto
 local CZEKAJ_NA_KLIK = 5 -- bez kliknięcia scenka idzie dalej sama
 local SZYBKO = 2.6 -- ile razy szybciej idzie końcówka po kliknięciu gracza
 local ODSTEP = 4.6 -- odstęp jajek przy ×2 i ×3 [m pliku]
@@ -618,6 +619,42 @@ MOTYWY.pustynia = function(j: any, f: Instance, x: any, przyS: Attachment): any
 end
 
 -- Lodowiec (kraina jeszcze nie zbudowana; motyw czeka na jajko „jajko_lodowca”, D-322): śnieg jak w Górach, bez czapy
+-- STARCANDY EGG (jajko premium, D-332): gwiezdny pył i cukrowa posypka — złoto i róż z polewy, fiolet skorupy
+MOTYWY.premium = function(j: any, f: Instance, x: any, przyS: Attachment): any
+	local s = j.skala
+	local ROZ, ZLOTO, FIOLET = Color3.fromRGB(255, 143, 216), Color3.fromRGB(255, 214, 94), Color3.fromRGB(183, 140, 255)
+	local sn = nowyMotyw(ZLOTO, { tempo = 1.1, mrug = 1.6 })
+	local M = miejscaMotywu(j, f, x)
+	sn.osyp = emiter(M.gora, { Size = ciag(0, 0.2 * s, 1, 0.06 * s), Speed = NumberRange.new(1.6 * s, 3.4 * s), Drag = 1.2,
+		SpreadAngle = Vector2.new(70, 70), EmissionDirection = Enum.NormalId.Top, Acceleration = Vector3.new(0, -8 * s, 0),
+		Lifetime = NumberRange.new(0.6, 1.0), LightEmission = 0.4, Color = ColorSequence.new(ROZ, ZLOTO), Transparency = ciag(0, 0, 0.8, 0.15, 1, 1) })
+	sn.oblok = emiter(M.gora, { Texture = DYM, Size = ciag(0, 0.5 * s, 1, 1.4 * s), Speed = NumberRange.new(1 * s, 2.2 * s), Drag = 3,
+		SpreadAngle = Vector2.new(180, 60), Lifetime = NumberRange.new(0.45, 0.75), Color = ColorSequence.new(Color3.fromRGB(255, 214, 240)),
+		Transparency = ciag(0, 0.35, 1, 1), RotSpeed = NumberRange.new(-40, 40), Rotation = NumberRange.new(0, 360) })
+	sn.para = emiter(M.gora, { Size = ciag(0, 0.18 * s, 1, 0), Speed = NumberRange.new(1.2 * s, 2.4 * s), Drag = 1.2,
+		SpreadAngle = Vector2.new(35, 35), EmissionDirection = Enum.NormalId.Top, Lifetime = NumberRange.new(1.0, 1.6), LightEmission = 0.5,
+		Color = ColorSequence.new(ZLOTO, FIOLET), Transparency = ciag(0, 0, 0.6, 0.2, 1, 1) })
+	sn.nalot = emiter(M.skorupa, { Shape = Enum.ParticleEmitterShape.Sphere, ShapeStyle = Enum.ParticleEmitterShapeStyle.Surface,
+		Speed = NumberRange.new(0), Lifetime = NumberRange.new(0.8, 1.5), LightEmission = 0.5, Color = ColorSequence.new(BIEL, ZLOTO),
+		Size = ciag(0, 0, 0.2, 0.22 * s, 1, 0), Transparency = ciag(0, 0.1, 0.5, 0.4, 0.7, 0.1, 1, 1) })
+	sn.grunt = emiter(M.gniazdo, { EmissionDirection = Enum.NormalId.Top, Speed = NumberRange.new(1.4 * s, 2.8 * s), Drag = 0.9,
+		SpreadAngle = Vector2.new(25, 25), Acceleration = Vector3.new(0, 0.6 * s, 0), Lifetime = NumberRange.new(1.0, 1.6), LightEmission = 0.45,
+		Color = ColorSequence.new(FIOLET, ROZ), Size = ciag(0, 0, 0.15, 0.17 * s, 1, 0), Transparency = ciag(0, 1, 0.15, 0.05, 0.8, 0.3, 1, 1) })
+	sn.wybuch = emiter(przyS, { Size = ciag(0, 0.24 * s, 1, 0.06 * s), Speed = NumberRange.new(5 * s, 10 * s), Drag = 2.5,
+		SpreadAngle = Vector2.new(180, 180), Acceleration = Vector3.new(0, -6 * s, 0), Lifetime = NumberRange.new(1.0, 1.6),
+		LightEmission = 0.4, Color = ColorSequence.new(ZLOTO, ROZ), Transparency = ciag(0, 0, 0.75, 0.15, 1, 1) })
+	sn.wybuch2 = emiter(przyS, { Size = ciag(0, 0.18 * s, 1, 0), Speed = NumberRange.new(2 * s, 5 * s), Drag = 2,
+		SpreadAngle = Vector2.new(180, 180), Lifetime = NumberRange.new(1.0, 1.7), LightEmission = 0.5, Color = ColorSequence.new(FIOLET, BIEL),
+		Transparency = ciag(0, 0, 0.6, 0.2, 1, 1) })
+	sn.opad = emiter(M.niebo, { EmissionDirection = Enum.NormalId.Bottom, Speed = NumberRange.new(1.4 * s, 2.4 * s),
+		Acceleration = Vector3.new(0, -1 * s, 0), Lifetime = NumberRange.new(2.2, 3.2), LightEmission = 0.35,
+		Size = ciag(0, 0.14 * s, 1, 0.08 * s), Transparency = ciag(0, 1, 0.1, 0.05, 0.85, 0.2, 1, 1) })
+	roj(sn, f, s, 14, { nazwa = "GwiezdnyPyl", roz = { 0.1, 0.17 }, neon = true, smuga = 0.25, blask = 0.4, smugaKol = ROZ, r = { 1.45, 2.05 } })
+	sn.smuga = ROZ
+	sn.dzw = { "czar", 0.6, 1.2 }
+	return sn
+end
+
 MOTYWY.lodowiec = function(j: any, f: Instance, x: any, przyS: Attachment): any
 	local sn = MOTYWY.gory(j, f, x, przyS)
 	sn.dzw = { "dzingiel", 0.35, 1.3 }
@@ -753,7 +790,7 @@ local function fx(j: any)
 		x.wstegi[i] = { p = p, t = t }
 	end
 	-- motyw krainy (Paweł 21.12): Góry — śnieg z czapy, inne krainy — swój motyw (MOTYWY); bez motywu scenka jak dawniej
-	local motyw = MOTYWY[if j.czapa then "gory" else (j.kraina or "")]
+	local motyw = MOTYWY[j.kraina or ""]
 	if motyw then
 		x.mot = motyw(j, f, x, przyS)
 	end
@@ -761,7 +798,7 @@ local function fx(j: any)
 		x.scenaF = Instance.new("Folder")
 		x.scenaF.Name = "Scena"
 		x.scenaF.Parent = f
-		local ok, S = pcall(WS.nowa, j, x.scenaF, { kraina = if j.czapa then "gory" else (j.kraina or ""), ranga = j.w.ranga, kol = j.w.kol, wiele = j.wiele })
+		local ok, S = pcall(WS.nowa, j, x.scenaF, { kraina = j.kraina or "", ranga = j.w.ranga, kol = j.w.kol, wiele = j.wiele })
 		if ok then
 			x.scena = S
 		else
@@ -1194,7 +1231,8 @@ local function nowyPet(j: any, id: string): any
 		if d:IsA("BasePart") then
 			d.CanCollide, d.CanTouch, d.CanQuery, d.CastShadow = false, false, false, false
 			if d.Transparency < 0.95 then
-				table.insert(p.cien, { c = d, kolor = d.Color, mat = d.Material })
+				-- pet z siatek (jajko premium): tekstura prześwitywałaby przez jednolitą sylwetkę
+				table.insert(p.cien, { c = d, kolor = d.Color, mat = d.Material, tex = if d:IsA("MeshPart") then d.TextureID else nil })
 			end
 		elseif d:IsA("Decal") or d:IsA("SurfaceGui") then
 			-- twarz z naklejki schowana, dopóki pet jest sylwetką
@@ -1210,6 +1248,9 @@ local function sylwetka(p: any, kol: Color3?)
 		if z.c then
 			z.c.Color = kol or z.kolor
 			z.c.Material = if kol then Enum.Material.Neon else z.mat
+			if z.tex then
+				z.c.TextureID = if kol then "" else z.tex
+			end
 		elseif z.n:IsA("Decal") then
 			z.n.Transparency = if kol then 1 else z.w
 		else
@@ -1729,7 +1770,7 @@ local function hasloEtapu(sc: any, nr: number)
 	elseif nr == 3 then
 		sc.zgasHaslo = haslo(sc, napis[3], 0.2, 0.4, 0.1, jasniej(e, 0.45), { obrot = -6 })
 	else
-		sc.zgasHaslo = haslo(sc, ZAPOWIEDZ[naj.ranga], 0.5, 0.15, 0.11 + 0.008 * naj.ranga, if naj.ranga >= 2 then naj.kol else BIEL,
+		sc.zgasHaslo = haslo(sc, if naj.rzadkosc == "unikat" then ZAPOWIEDZ_UNIKAT else ZAPOWIEDZ[naj.ranga], 0.5, 0.15, 0.11 + 0.008 * naj.ranga, if naj.ranga >= 2 then naj.kol else BIEL,
 			{ szer = 0.8, obrot = 2, puls = if naj.ranga >= 2 then 0.06 else 0 })
 		if naj.ranga >= 3 and naj.szansa then
 			local g = haslo(sc, "ONLY " .. naj.szansa .. " CHANCE?!", 0.19, 0.62, 0.07, BIEL, { obrot = -5 })
@@ -1999,7 +2040,7 @@ end
 function WC.graj(j: any, wyniki: { any }, N: any, moje: boolean)
 	local ile = math.clamp(#wyniki, 1, 3)
 	local sc: any = { N = N, moje = moje, glowne = j, jajka = {}, zostalo = ile, energia = j.energia,
-		kraina = if j.czapa then "gory" else (j.kraina or "") }
+		kraina = j.kraina or "" }
 	j.scena = sc
 	-- dane wyników: ranga, kolor, szansa i premia z tablicy jajka
 	local lista = {}
@@ -2014,7 +2055,8 @@ function WC.graj(j: any, wyniki: { any }, N: any, moje: boolean)
 		if inf then
 			local pr = math.floor(inf.szansa * 1000 + 0.5) / 10
 			w.szansa = string.format("%g%%", pr)
-			w.jedenNa = if pr > 0 then math.floor(100 / pr + 0.5) else nil
+			-- jajko za Robuxy: „1 IN N” tylko wtedy, gdy jest dokładne (36% to nie „1 IN 3”)
+			w.jedenNa = if pr > 0 and not (inf.dokladnie and 100 % pr > 0) then math.floor(100 / pr + 0.5) else nil
 			w.skill = inf.skill
 		end
 		w.premie = premie(w.skill)

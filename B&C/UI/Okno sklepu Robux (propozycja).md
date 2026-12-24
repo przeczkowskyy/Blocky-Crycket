@@ -64,6 +64,7 @@ Polecenie Pawła z 8.12 (czat z agentem): ostatnie okno z lewych przycisków HUD
   - Produkty, ceny i działanie: [[Sklep za Robuxy — lista i ceny (propozycja)]], sekcja „W grze od 19.12 (D-306)”.
 - [x] 2026-12-24 (agent Pawła, D-332, D-333, D-334, D-336): **sklep premium według makiety 48.**
   - Kolejność listy: STARCANDY EGG, set klasy, rasa Demigod, potem BUNDLES, GAME PASSES i DIAMONDS. Pasek przewijania po prawej.
+  - Zakup x1: scenka wyklucia na wyspie w chmurach z modelem jajka i peta, potem powrót do sklepu. x5 i x10 dalej pokazują listę „YOUR NEW PETS”. Plansza z gry: `swiat/jajka_candy/filmy/premium_w_grze.jpg`.
   - Karta jajka: sześć petów z szansami i premią, ODDS z pełną tabelą, trzy przyciski x1 / x5 / x10. Karty nie widzi gracz, któremu Roblox zakazuje płatnych losowań.
   - Karta setu: zakładki WARRIOR / SCOUT / MAGE (pierwsza klasa gracza), baner z kotkiem i kwadraciki części. Najechanie albo stuknięcie pokazuje kartę przedmiotu z ocenami F.
   - Obrys: ciemna linia wokół całego pola okna (`CandyRama.obrysPola`) i całej karty setu. Ikona części zajmuje 62% kwadratu.

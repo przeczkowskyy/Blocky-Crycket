@@ -595,6 +595,7 @@ a zagroda pokazuje ten sam napis — bez błędów.
 |---|---|
 | `ustawienia.json` | jedyne źródło: pety, skille, rzadkości, **jajka** (pula, cena, model, stanowisko, punkt E, atrybuty), licznik ceny, teksty, czasy |
 | `dane_petow.py` | generator `zrodla/DanePetow.luau` i `zrodla/rigi/*.luau` (rigi petów z modeli `swiat/postacie`, szanse i cena z kalkulatora, zagroda z mapy bazaru, ceny sprzedaży ze sprawdzeniem zwrotu; od 26.11 bez inkubatorów); `--sprawdz` |
+| `pety_siatki.py` | pety jajka premium z siatek Blendera: wgranie GLB, wzory w `ReplicatedStorage/PetySiatki`, rig z `swiat/postacie/wynik/<id>/<id>_rig.json` (pole `siatki` w ustawieniach) |
 | `logika_petow.py` | lustro `zrodla/LogikaPetow.luau` (cena, licznik osobny / wspólny, losowanie, jajko peta i biomu, teksty, zagroda, decyzja serwera, sprzedaż i napis Rybek/s) |
 | `zrodla/SerwerPetow.server.luau`, `KlientPetow.client.luau`, `RigPetow.luau`, `EfektyPetow.luau` | serwer, klient, budowa petów z klocków i klipy przez Motor6D, motywy efektów |
 | `ekonomia_jajek.py` | kiedy gracz kupi kolejne jajka (tabele wyżej; `--biom bagno`) |

@@ -2397,7 +2397,8 @@ Gra: bc
 - **Podpowiedź przedmiotu w sklepie:** ta sama karta co w ekwipunku, z literką oceny przed każdą statystyką.
 - **Grafiki:** zgoda na wgranie grafik sklepu, 15 ikon petów i poprawionej białej pigułki do Roblox.
 - **Siła setu:** limit z D-333 (ok. 2,4 godziny oszczędzonej gry) dalej obowiązuje, więc przez ulepszanie set startuje trochę słabszy.
-- **Jeszcze bez zgody:** wgranie modeli 3D, założenie produktów w Roblox i włączenie sprzedaży.
+- **Modele 3D (Paweł 24.12 wieczorem, czat: „tak”):** zgoda na wgranie jajka STARCANDY EGG i sześciu petów; wgrane tego samego dnia. Modeli setu LIONHEART ta zgoda nie obejmuje.
+- **Jeszcze bez zgody:** wgranie modeli setów, założenie produktów w Roblox i włączenie sprzedaży.
 
 ### D-337 Nowy gładki model elfa zastępuje elfa z klocków w grze
 ✅ zatwierdzona · postacie / modele · 2026-12-24 · źródło: Paweł na czacie z agentem 24.12, po obejrzeniu makiety i filmu z animacjami: „tak wgraj elfa” · zdecydował: Paweł 2026-12-24

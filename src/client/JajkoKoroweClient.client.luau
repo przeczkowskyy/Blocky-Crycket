@@ -1797,6 +1797,16 @@ local function wyklucieCandy(j: Jajko, wyniki: { any }, moje: boolean)
 	j.zajete = false
 end
 
+-- jajko premium ze sklepu (D-332, 24.12.2026): ta sama scenka na własnej wyspie; woła WynikiJajkaPremiumClient przy zakupie x1
+do
+	local haczyk = Instance.new("BindableFunction")
+	haczyk.Name = "WyklucieJajkaPremium"
+	haczyk.OnInvoke = function(wynik: any, szanse: any): boolean
+		return (require(script.Parent:WaitForChild("ScenaJajkaPremium")) :: any).graj(wynik, NARZEDZIA, WyklucieCandy, szanse)
+	end
+	haczyk.Parent = script.Parent
+end
+
 local function wyklucie(j: Jajko, wynik: any, zKinem: boolean?)
 	if j.candy then
 		wyklucieCandy(j, { wynik }, zKinem == true)

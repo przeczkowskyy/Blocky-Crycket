@@ -4,8 +4,8 @@
 
 	Losuje i przyznaje wyłącznie serwer (src/server/SklepRobux → serwer petów); ten skrypt tylko pokazuje wynik, który
 	przyszedł zdarzeniem SklepRobuxZdarzenie "jajko", id pozycji, { { pet, nazwa, rzadkosc, rzadkoscNazwa, nowy, … } }.
-	Scena wyklucia z gry (WyklucieCandy) potrzebuje modelu jajka stojącego w świecie, a to jajko kupuje się w oknie, więc:
-	  • 1 jajko  → karta znaleziska z gry (CandyKomunikaty.karta): ikona w ramce rzadkości, nazwa, premia peta;
+	  • 1 jajko  → scenka wyklucia z modelem jajka i peta na wyspie w chmurach (ScenaJajkaPremium, model wgrany 24.12.2026);
+	    gdy nie może zagrać (brak modelu) — karta znaleziska (CandyKomunikaty.karta): ikona, nazwa, premia peta;
 	  • 5 / 10   → jedno okno „YOUR NEW PETS” z listą: każdy gatunek raz, z liczbą sztuk (x4) i znakiem NEW!,
 	    od najrzadszego. Najwyżej 6 kafli (tyle petów jest w jajku), więc litery mają co najmniej 36 px projektu.
 	Wyniki czekają na wolny ekran (ładowanie, walka, scenka); te, które przyszły w tym czasie, pokazują się razem.
@@ -34,8 +34,10 @@ local new, napis, plytka = Rama.new, Rama.napis, Rama.plytka
 type Pet = { pet: string, nazwa: string, rzadkosc: string, premia: string, nr: number }
 type Kafel = { p: Pet, ile: number, nowy: boolean }
 local OFERTA: { [string]: Pet } = {}
+local SZANSE: { [string]: { szansa: number, skill: string, dokladnie: boolean } } = {} -- do napisów scenki wyklucia: te same liczby, co w oknie
 for i, p in ipairs(Dane.Jajko.pety) do
 	OFERTA[p.pet] = { pet = p.pet, nazwa = p.nazwa, rzadkosc = p.rzadkosc, premia = p.premia, nr = i }
+	SZANSE[p.pet] = { szansa = p.szansa / 100, skill = p.premia, dokladnie = true }
 end
 
 ------------------------------------------------------------ okno listy (x5, x10)
@@ -123,12 +125,27 @@ local function zbierz(wyniki: { any }): { Kafel }
 	return kafle
 end
 
+-- scenka wyklucia jednego jajka; false, gdy nie może zagrać (wtedy zostaje karta)
+local function scenka(wynik: any): boolean
+	local haczyk = script.Parent:FindFirstChild("WyklucieJajkaPremium")
+	if not (haczyk and haczyk:IsA("BindableFunction")) then
+		return false
+	end
+	local ok, zagrala = pcall(haczyk.Invoke, haczyk, wynik, SZANSE)
+	if not ok then
+		warn("[WynikiJajkaPremium] scenka: " .. tostring(zagrala))
+	end
+	return ok and zagrala == true
+end
+
 local function pokaz(wyniki: { any })
 	local kafle = zbierz(wyniki)
 	if #kafle == 0 then
 		return
 	end
-	if #wyniki == 1 then
+	if #wyniki == 1 and scenka(wyniki[1]) then
+		gui:SetAttribute("Scenka", (tonumber(gui:GetAttribute("Scenka")) or 0) + 1) -- dla prób w Studio
+	elseif #wyniki == 1 then
 		local k = kafle[1]
 		Kom.karta({ tytul = if k.nowy then "NEW PET!" else Dane.Jajko.nazwa, nazwa = k.p.nazwa, ikona = IkonyPetow[k.p.pet], rzadkosc = k.p.rzadkosc,
 			podpis = k.p.premia, czas = KARTA_S })
@@ -182,6 +199,17 @@ task.spawn(function()
 				dodaj(wyniki)
 			end
 		end)
+	end
+end)
+
+-- pierwsze otwarcie sklepu wczytuje modele jajka i petów, żeby scenka po zakupie miała od razu tekstury
+task.spawn(function()
+	local sklep = pg:WaitForChild("SklepRobux", 120)
+	if sklep and sklep:IsA("ScreenGui") then
+		while not sklep.Enabled do
+			sklep:GetPropertyChangedSignal("Enabled"):Wait()
+		end
+		(require(script.Parent:WaitForChild("ScenaJajkaPremium")) :: any).przygotuj()
 	end
 end)
 

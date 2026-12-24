@@ -37,6 +37,7 @@ WS.NAPISY = {
 	pustynia = { "RUMBLE…", "SAND SHIFTS!", "A TEMPLE RISES!", "KABOOM!" },
 	gory = { "BRRR…", "CRACK!", "IT'S FREEZING!", "AVALANCHE!" },
 	lodowiec = { "CREAK…", "CLONK!", "THE ICE GLOWS!", "SHATTER!" },
+	premium = { "TWINKLE…", "CRUNCH!", "STARS INSIDE!", "SUGAR RUSH!" }, -- STARCANDY EGG (D-332), bez własnej sceny z brył
 }
 -- konfetti od Epic w barwach krainy
 WS.KONFETTI = {
@@ -46,6 +47,7 @@ WS.KONFETTI = {
 	pustynia = { "FFC53A", "2FC7B5", "D9489B", "FFF0CC" },
 	gory = { "FFFFFF", "BFE8FF", "8FD3FF", "FF6B6B" },
 	lodowiec = { "9FE3F5", "5CFFB0", "B98CFF", "FF8FD8" },
+	premium = { "FF8FD8", "FFD65E", "B78CFF", "7EDBFF" },
 }
 -- dźwięki krainy (nazwy z JajkoKoroweClient): przy kliknięciu, przy wyrastaniu tła za petem: { nazwa, głośność, tempo }
 WS.DZWIEKI = {
@@ -55,6 +57,7 @@ WS.DZWIEKI = {
 	pustynia = { klik = { "huk", 0.22, 1.5 }, tlo = { "huk", 0.5, 0.7 } },
 	gory = { klik = { "brzdek", 0.25, 1.6 }, tlo = { "huk", 0.55, 0.6 } },
 	lodowiec = { klik = { "brzdek", 0.28, 1.35 }, tlo = { "czar", 0.55, 1.3 } },
+	premium = { klik = { "brzdek", 0.28, 1.7 }, tlo = { "czar", 0.55, 1.15 } },
 }
 
 ------------------------------------------------------------------ drobiazgi
