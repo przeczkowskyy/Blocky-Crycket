@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "pawel",
  "nazwa": "Paweł",
- "aktualizacja": "2026-12-24T14:57:59+01:00",
+ "aktualizacja": "2026-12-24T14:58:08+01:00",
  "prace": [
   {
    "id": "koty-rasy-dopracowanie",
@@ -45,6 +45,22 @@
    "obszary": [
     "swiat/dzungla_pas/**",
     "mapa:dzungla_pas"
+   ],
+   "kto": "Claude (przeczkowskyy)",
+   "komputer": "0c03c4ec"
+  },
+  {
+   "id": "lista-okna",
+   "tytul": "Okna: opcje, upgrader, kuznia, czary, bramy",
+   "stan": "w_toku",
+   "start": "2026-12-24T14:58:08+01:00",
+   "koniec_szacowany": "2026-12-24T16:58:08+01:00",
+   "aktualizacja": "2026-12-24T14:58:08+01:00",
+   "obszary": [
+    "src/client/OknoUlepszania.luau",
+    "src/client/OknoKuzniClient.client.luau",
+    "src/client/OknoEnchanteraClient.client.luau",
+    "src/client/OknoOpcjiClient.client.luau"
    ],
    "kto": "Claude (przeczkowskyy)",
    "komputer": "0c03c4ec"
