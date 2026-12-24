@@ -263,7 +263,9 @@ def tukanik(m):
         K = B.mies(K, B.hexc(KH_C), B.gl(0.05, 0.025, np.abs(a)))
         return B.mies(K, B.hexc(OL), B.gl(7.98, 8.05, y) * B.gl(8.65, 8.58, y))
     m.b("Kapelusz", "Kapelusz", [(ob(kopula), helm), Cz(ob(rondo), B.cien_dolu(barwa(KH), KH_C, 0.7), 0.01),
-                                 Cz(ob(m.kula((0, 9.52, -0.3), (0.72, 0.5, 0.72))), KH_C, 0.03)], tri=600, h=0.03, cien="6A4A20", moc=0.4)
+                                 Cz(ob(m.kula((0, 9.52, -0.3), (0.72, 0.5, 0.72))), KH_C, 0.03),
+                                 Cz(ob(m.kula((0, 7.2, -0.1), (2.9, 1.9, 2.6))), GR, 0.03)],      # czuprynka w głowie: w skoku nie ma szpary
+          tri=680, h=0.03, cien="6A4A20", moc=0.4)
 
     for zn, st in ((1, "L"), (-1, "P")):
         skrz = m.wstega([(zn * 1.86, 4.3, -0.1), (zn * 2.2, 3.6, -0.15), (zn * 2.35, 2.6, -0.25), (zn * 2.35, 1.95, -0.35)],
