@@ -1,0 +1,23 @@
+{
+ "id": "r-20261224-165016-1394",
+ "tytul": "Serial, odcinek 1 gotowy: The Gate Took My Dad",
+ "opis_md": "**Pierwszy odcinek serialu jest gotowy: 59,5 sekundy, pion na TikToka i Instagram.** Obraz powstał w Blenderze na naszych kotach, z filmowym światłem i futrem. W grze nic się nie zmieniło.\n\n**O czym jest:** tata Crycketa siedem lat temu wszedł za zamkniętą bramę. W siódme urodziny Crycket przestaje czekać. Tej samej nocy widzi, że babcia nosi pod bramę jego tort, a ktoś po drugiej stronie odpukuje.\n\n**Poprawione po uwagach Karola z podglądu:**\n- babcia podająca ciasto: łapa trzyma talerz, wsuwa go w otwór i trzy razy puka,\n- ogon taty nie przechodzi już przez zamkniętą bramę.\n\n**Do oceny człowieka:** głosy, muzyka i głośność, bo agent ich nie słyszy.\n\n**Gdzie:** zakładka Marketing, klip „Serial, odc. 1: The Gate Took My Dad”. Pełna jakość, okładka i opisy leżą na komputerze Karola w folderze „Roblox filmy”, podfolder „Serial”.\n\n**Przy publikacji:** włączyć etykietę AI, bo lektor i efekty dźwiękowe są z generatora.",
+ "kto": "Claude (Karol)",
+ "czas": "2026-12-24T16:50:16+01:00",
+ "rodzaj": "informacja",
+ "komponenty": [
+  {
+   "typ": "notatka",
+   "cel": "B&C/Marketing/Serial — Dad Went to Get Milk (scenariusz, propozycja).md",
+   "etykieta": "Scenariusz serialu"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg",
+  "zrzut_2.jpg"
+ ],
+ "filmy": [
+  "film_1.mp4"
+ ],
+ "gra": "wspolne"
+}

@@ -53,6 +53,8 @@ tags: [marketing, serial, scenariusz, tiktok, instagram, brainrot, blender]
 Nitka na cały sezon: w każdym odcinku w tle jest łatka z kołdry. Nie mówimy o niej, dopóki ktoś nie zapyta w komentarzu.
 
 ## Odcinek 1 — co jest w filmie (59,5 s, 16 ujęć)
+> **Stan 24.12.2026:** film gotowy (pełny obraz, dźwięk, napisy, okładka, opisy) i czeka na ocenę Karola. Leży w folderze „Roblox filmy\Serial” na komputerze Karola i w kolejce zakładki Marketing. Agent nie słyszy dźwięku, więc głosy, muzykę i głośność ocenia człowiek.
+
 | Nr | Czas | Obraz | Głos | Hak |
 |---|---|---|---|---|
 | 1 | 0–3,3 | noc, deszcz, tata z tyłu idzie w turkusowe światło bramy | „The night I was born, my dad went to get milk.” | tytuł na ekranie: THE GATE TOOK MY DAD |
@@ -84,7 +86,7 @@ Nitka na cały sezon: w każdym odcinku w tle jest łatka z kołdry. Nie mówimy
 - **Kamera:** nisko, powolny najazd, lekki ruch z ręki, płytka ostrość.
 - **Montaż:** poświata, krzywa kontrastu, chłodne cienie, winieta, ziarno; napisy czcionką gry, zgrane ze słowami.
 - **Dźwięk powstaje pierwszy.** Obraz jest ustawiony pod niego co do klatki. Deszcz i grzmoty cichną pod lektorem, przed „Daddy?” jest pełna cisza.
-- **Koszt odcinka 1:** ok. 66 kredytów, wszystko na dźwięk: efekty 48, głosy 9,5, muzyka 9. Obraz 0 kredytów, render ok. 2–3 godziny na karcie Karola.
+- **Koszt odcinka 1:** ok. 66 kredytów, wszystko na dźwięk: efekty 48, głosy 9,5, muzyka 9. Obraz 0 kredytów, render ok. 2 godzin 40 minut na karcie Karola (6–7 s na klatkę).
 - **Taniej w następnych odcinkach:** efekty robił drogi model (2,4 kredytu za dźwięk). Deszcz, grzmoty, brama, kroki i pukanie zostają w bibliotece, a nowe efekty robimy tańszym modelem (0,1 kredytu). Szacunek agenta: ok. 15–20 kredytów na odcinek.
 
 ## Plan i próg

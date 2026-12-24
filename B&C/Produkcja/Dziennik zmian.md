@@ -6,6 +6,14 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-24 16:49 · Karol i Claude Code (serial: odcinek 1 „The Gate Took My Dad” gotowy do oceny)
+- **Zrobione:** cały film (59,5 s, 16 ujęć, pion 1080 × 1920) z lektorem, muzyką, efektami i napisami, do tego okładka i opisy na TikToka i Instagram. Obraz w Blenderze, nic w grze.
+- **Uwagi Karola z podglądu:** babcia podająca ciasto była niedopracowana i ogon taty przechodził przez zamkniętą bramę. Scena babci zrobiona od nowa (łapa trzyma talerz, wsuwa go w dziurę, puka trzy razy), ogon znika razem z tatą. O reszcie Karol: „Reszta genialna”.
+- **Sprawdzone:** komplet klatek bez czarnych i brakujących, plansze ze wszystkich ujęć, wykrywacz przenikania brył w ujęciach 3–16, długość i głośność dźwięku.
+- **Niesprawdzone:** agent nie słyszy dźwięku; ocena głosów i muzyki należy do Karola.
+- **Otwarte:** akceptacja Karola w zakładce Marketing, potem publikacja ręczna z etykietą AI.
+- **Pliki:** `swiat/serial_film/montaz1.py`, `okladka1.py`; notatki [[Serial — Dad Went to Get Milk (scenariusz, propozycja)]], [[Zadania]].
+
 ## 2026-12-24 15:50 · Claude Code u Karola (nowe ikony dla Pawła)
 - **Karol (czat):** bierzemy ikonę gry w wersji 3; Paweł dostaje informację o nowych ikonach i sam je wgrywa.
 - **Do wgrania:** ikona gry w czapce (`assets/makiety/miniatura/ikona_gry_swieta_v1_512.png`) i portrety pięciu potworów Gór (`swiat/test_walki2/ikony`).
