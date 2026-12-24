@@ -2,8 +2,21 @@
  "wersja": 1,
  "osoba": "pawel",
  "nazwa": "Paweł",
- "aktualizacja": "2026-12-24T19:04:22+01:00",
+ "aktualizacja": "2026-12-24T19:08:32+01:00",
  "prace": [
+  {
+   "id": "bronie-v3",
+   "tytul": "Bronie wieksze i czytelniejsze, partia 1",
+   "stan": "w_toku",
+   "start": "2026-12-24T19:08:32+01:00",
+   "koniec_szacowany": "2026-12-24T20:38:32+01:00",
+   "aktualizacja": "2026-12-24T19:08:32+01:00",
+   "obszary": [
+    "swiat/postacie/bronie_v3*.py"
+   ],
+   "kto": "Claude (przeczkowskyy)",
+   "komputer": "0c03c4ec"
+  },
   {
    "id": "dzwieki-pojedynku",
    "tytul": "Dzwieki pojedynku strzelca z bramkarzem",
@@ -29,6 +42,19 @@
     "swiat/postacie/kot_demon.py",
     "studio:KotRasyPodglad",
     "studio:KotDemonPodglad"
+   ],
+   "kto": "Claude (przeczkowskyy)",
+   "komputer": "0c03c4ec"
+  },
+  {
+   "id": "pety-v3-las",
+   "tytul": "Pety Lasu w gladkim stylu",
+   "stan": "w_toku",
+   "start": "2026-12-24T19:08:32+01:00",
+   "koniec_szacowany": "2026-12-24T20:38:32+01:00",
+   "aktualizacja": "2026-12-24T19:08:32+01:00",
+   "obszary": [
+    "swiat/postacie/pety_v3*.py"
    ],
    "kto": "Claude (przeczkowskyy)",
    "komputer": "0c03c4ec"
