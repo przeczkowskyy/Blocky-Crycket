@@ -98,6 +98,16 @@ python -B tools/szkic_vfx.py film <Efekt> <folder poza repo>            # dział
 - **Kamera:** `pylDo` działa tylko w Play, więc tam moduł ustawia `CurrentCamera`.
 - **Gładka podłoga** odbija lampę pionową kreską, widoczną dopiero na filmie. Dawaj `Plaster`.
 
+## Broń, portal i rozdarcie (Abyssal Reaper, `swiat/atak_otchlani`)
+- **Ślad cięcia licz z toru broni:** wiersze siatki to kąt ostrza teraz i w poprzednich chwilach. Na początku zamachu zwężaj go do zera, inaczej widać uciętą ściankę.
+- **Kosa z portalu:** nieprzezroczysta broń rusza zza czarnej tafli i przechodzi przez nią, więc wyłania się sama. Wychodzi pod kątem ok. 50°; ostrzem prosto w kamerę widać tylko kreskę.
+- **Płaską broń przechylaj płazem do kamery** przy zamachu i po cięciu. W samym cięciu leży w jego płaszczyźnie.
+- **Ręka sięga do drzewca** najkrótszym obrotem (`CFrame.fromRotationBetweenVectors`). Oś dobierana warunkiem przeskakiwała o 180°.
+- **Rozdarcie:** brzeg z szerokich zatok, średnich załamań i kilku długich kolców. Wnętrze ma własny, wygładzony brzeg i łagodną zmianę barwy; losowe kolumny dają prążki.
+- **Płomienie i macki** to te same języki co pioruny (`Siec:piorun` z `profil` w `Klocki.luau`), tylko z falą biegnącą ku czubkowi.
+- **Czerń widać dopiero na jaśniejszym tle** i z fioletowym brzegiem.
+- **Czas największej zmiany** w `szkic_vfx.py film` jest przy pętli ok. 10 s podany błędnie. Sprawdź chwilę na klatkach filmu.
+
 ## Zanim efekt trafi do gry
 - Szkic ma w szczycie ok. 170 włączonych `Beam`. To za dużo na telefon: zetnij do budżetu ze `SKILL.md`, zaczynając od iskier i podwójnych warstw.
 - Sprawdź kolory na jasnej krainie. Ciemne tło szkicu schlebia każdemu efektowi.

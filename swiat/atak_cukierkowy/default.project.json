@@ -42,6 +42,9 @@
         },
         "LodowyFeniks": {
           "$path": "../atak_feniksa/zrodla/Atak"
+        },
+        "AbyssalReaper": {
+          "$path": "../atak_otchlani/zrodla/Atak"
         }
       }
     },

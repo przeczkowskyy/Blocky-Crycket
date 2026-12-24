@@ -6,6 +6,15 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-24 14:02 · Claude Code u Pawła (szkic „Abyssal Reaper” — nic w grze)
+- **Prośba Pawła (24.12, czat):** atak według arkusza „Abyssal Reaper” (sześć kadrów) i promptu, bez tła: tylko efekt i niezbędne elementy.
+- **Szkic:** pieczęć i macki, portal, kosa wychodzi z otchłani, obrotowe cięcie, rozdarcie, blizna i rozpad kosy; pętla 10 s.
+- **Bez tła:** gładka fioletowa pustka. Została postać, bo to ona trzyma kosę i tnie.
+- **Sprawdzone:** Play na komputerze Pawła, 60 kl./s; skoki ruchu i szew pętli zmierzone; cztery efekty przełączają się bez błędów pamięci.
+- **Niesprawdzone:** telefon i jasna kraina. Efekt ma 676 wstęg w puli i 190 części, więc do gry trzeba go odchudzić i skrócić.
+- **Otwarte:** czyj to ma być atak i czy wchodzi do gry (decyzja Pawła albo Karola).
+- **Pliki:** `swiat/atak_otchlani/`, wpis w `swiat/atak_cukierkowy/default.project.json`, skill `animacje-i-efekty` (`references/plynny-efekt.md`); plik `.rbxl` i film tylko u Pawła.
+
 ## 2026-12-24 13:46 · Claude Code u Pawła (szkic „Lodowy Feniks” — nic w grze)
 - **Prośba Pawła (24.12, czat):** atak według arkusza „Frost Phoenix” (sześć kadrów) i promptu, w oknie Studio ze szkicami ataków.
 - **Szkic:** bohater przywołuje kryształy, z wiru składa się feniks, wznosi się, nurkuje, uderza, a pole bitwy zamarza; pętla 12,5 s.
