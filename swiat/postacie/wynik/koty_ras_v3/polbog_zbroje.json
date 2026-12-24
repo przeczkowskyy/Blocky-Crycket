@@ -1,0 +1,388 @@
+{
+ "unique_smok": {
+  "przebicia": [],
+  "ruch": [],
+  "odslania": []
+ },
+ "unique_ninja": {
+  "przebicia": [],
+  "ruch": [],
+  "odslania": []
+ },
+ "unique_arcykot": {
+  "przebicia": [],
+  "ruch": [],
+  "odslania": []
+ },
+ "legenda_krol_topieli": {
+  "przebicia": [],
+  "ruch": [],
+  "odslania": []
+ },
+ "legenda_lowca_ognikow": {
+  "przebicia": [],
+  "ruch": [],
+  "odslania": []
+ },
+ "legenda_arcydruid": {
+  "przebicia": [],
+  "ruch": [],
+  "odslania": []
+ },
+ "legenda_pancernik": {
+  "przebicia": [],
+  "ruch": [],
+  "odslania": []
+ },
+ "legenda_jaguar": {
+  "przebicia": [],
+  "ruch": [],
+  "odslania": []
+ },
+ "legenda_kaplan_zacmienia": {
+  "przebicia": [],
+  "ruch": [],
+  "odslania": []
+ },
+ "bagno_flisak": {
+  "przebicia": [],
+  "ruch": [],
+  "odslania": []
+ },
+ "bagno_muchomor": {
+  "przebicia": [],
+  "ruch": [],
+  "odslania": []
+ },
+ "bagno_komarnik": {
+  "przebicia": [],
+  "ruch": [],
+  "odslania": []
+ },
+ "bagno_klodoklap": {
+  "przebicia": [],
+  "ruch": [],
+  "odslania": []
+ },
+ "bagno_szperacz": {
+  "przebicia": [],
+  "ruch": [],
+  "odslania": []
+ },
+ "bagno_trzcinowy": {
+  "przebicia": [],
+  "ruch": [],
+  "odslania": []
+ },
+ "bagno_lowca_wazek": {
+  "przebicia": [],
+  "ruch": [],
+  "odslania": []
+ },
+ "bagno_rechotek": {
+  "przebicia": [],
+  "ruch": [],
+  "odslania": []
+ },
+ "bagno_wedkarz": {
+  "przebicia": [],
+  "ruch": [],
+  "odslania": []
+ },
+ "bagno_zarodnikarz": {
+  "przebicia": [],
+  "ruch": [],
+  "odslania": [
+   [
+    "bagno_zarodnikarz_klata/Szata_Dol",
+    "LowerTorso",
+    0.03,
+    1,
+    [
+     0.18,
+     0.34,
+     -0.4
+    ]
+   ]
+  ]
+ },
+ "bagno_swietlikarz": {
+  "przebicia": [],
+  "ruch": [],
+  "odslania": []
+ },
+ "bagno_bulgotnik": {
+  "przebicia": [],
+  "ruch": [],
+  "odslania": []
+ },
+ "dzungla_turysta": {
+  "przebicia": [],
+  "ruch": [],
+  "odslania": []
+ },
+ "dzungla_ananas": {
+  "przebicia": [],
+  "ruch": [],
+  "odslania": []
+ },
+ "dzungla_pirat": {
+  "przebicia": [],
+  "ruch": [],
+  "odslania": []
+ },
+ "dzungla_poszukiwacz": {
+  "przebicia": [],
+  "ruch": [],
+  "odslania": []
+ },
+ "dzungla_banan": {
+  "przebicia": [],
+  "ruch": [],
+  "odslania": []
+ },
+ "dzungla_papuga": {
+  "przebicia": [],
+  "ruch": [],
+  "odslania": []
+ },
+ "dzungla_influencer": {
+  "przebicia": [],
+  "ruch": [],
+  "odslania": [
+   [
+    "dzungla_influencer_buty/But_Stopa",
+    "LeftFoot",
+    0.073,
+    22,
+    [
+     0.54,
+     0.07,
+     -0.13
+    ]
+   ],
+   [
+    "dzungla_influencer_buty/But_Stopa",
+    "LeftFoot",
+    0.069,
+    15,
+    [
+     0.07,
+     0.09,
+     -0.13
+    ]
+   ],
+   [
+    "dzungla_influencer_buty/But_Stopa",
+    "LeftFoot",
+    0.071,
+    18,
+    [
+     0.53,
+     0.09,
+     -0.15
+    ]
+   ],
+   [
+    "dzungla_influencer_buty/But_Stopa (P)",
+    "RightFoot",
+    0.073,
+    30,
+    [
+     -0.06,
+     0.07,
+     -0.13
+    ]
+   ],
+   [
+    "dzungla_influencer_buty/But_Stopa (P)",
+    "RightFoot",
+    0.069,
+    25,
+    [
+     -0.53,
+     0.09,
+     -0.13
+    ]
+   ],
+   [
+    "dzungla_influencer_buty/But_Stopa (P)",
+    "RightFoot",
+    0.071,
+    19,
+    [
+     -0.07,
+     0.09,
+     -0.15
+    ]
+   ]
+  ]
+ },
+ "dzungla_kokos": {
+  "przebicia": [],
+  "ruch": [],
+  "odslania": [
+   [
+    "dzungla_kokos_klata/Szata_Dol",
+    "LowerTorso",
+    0.03,
+    1,
+    [
+     0.18,
+     0.34,
+     -0.4
+    ]
+   ]
+  ]
+ },
+ "dzungla_wrozbita": {
+  "przebicia": [],
+  "ruch": [],
+  "odslania": [
+   [
+    "dzungla_wrozbita_klata/Szata_Dol",
+    "LowerTorso",
+    0.03,
+    1,
+    [
+     0.18,
+     0.34,
+     -0.4
+    ]
+   ]
+  ]
+ },
+ "dzungla_kaplan_slonca": {
+  "przebicia": [],
+  "ruch": [],
+  "odslania": []
+ },
+ "las_mag1": {
+  "przebicia": [],
+  "ruch": [],
+  "odslania": [
+   [
+    "mag_szlafrok_w_gwiazdki/Szata_Dol",
+    "LowerTorso",
+    0.03,
+    1,
+    [
+     0.18,
+     0.34,
+     -0.4
+    ]
+   ]
+  ]
+ },
+ "las_mag2": {
+  "przebicia": [],
+  "ruch": [],
+  "odslania": []
+ },
+ "las_mag3": {
+  "przebicia": [],
+  "ruch": [],
+  "odslania": [
+   [
+    "mag_szata_z_zaslony/Szata_Dol",
+    "LowerTorso",
+    0.03,
+    1,
+    [
+     0.18,
+     0.34,
+     -0.4
+    ]
+   ]
+  ]
+ },
+ "las_mag4": {
+  "przebicia": [],
+  "ruch": [],
+  "odslania": []
+ },
+ "las_zwiad1": {
+  "przebicia": [],
+  "ruch": [],
+  "odslania": []
+ },
+ "las_zwiad2": {
+  "przebicia": [],
+  "ruch": [],
+  "odslania": []
+ },
+ "las_zwiad3": {
+  "przebicia": [],
+  "ruch": [],
+  "odslania": [
+   [
+    "zwiad_opaska_z_lopianu/Helm",
+    "Head",
+    0.03,
+    6,
+    [
+     -0.84,
+     3.1,
+     0.52
+    ]
+   ]
+  ]
+ },
+ "las_zwiad4": {
+  "przebicia": [],
+  "ruch": [],
+  "odslania": []
+ },
+ "las_woj1": {
+  "przebicia": [],
+  "ruch": [],
+  "odslania": []
+ },
+ "las_woj2": {
+  "przebicia": [],
+  "ruch": [],
+  "odslania": []
+ },
+ "las_woj3": {
+  "przebicia": [],
+  "ruch": [],
+  "odslania": []
+ },
+ "las_woj4": {
+  "przebicia": [],
+  "ruch": [],
+  "odslania": []
+ },
+ "las_woj5": {
+  "przebicia": [],
+  "ruch": [],
+  "odslania": []
+ },
+ "sala_wojownik": {
+  "przebicia": [],
+  "ruch": [],
+  "odslania": []
+ },
+ "sala_zwiadowca": {
+  "przebicia": [],
+  "ruch": [],
+  "odslania": []
+ },
+ "sala_mag": {
+  "przebicia": [],
+  "ruch": [],
+  "odslania": [
+   [
+    "sala_mag_klata/Szata_Dol",
+    "LowerTorso",
+    0.03,
+    1,
+    [
+     0.18,
+     0.34,
+     -0.4
+    ]
+   ]
+  ]
+ }
+}

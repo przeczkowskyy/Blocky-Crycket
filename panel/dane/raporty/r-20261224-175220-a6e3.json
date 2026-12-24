@@ -1,0 +1,20 @@
+{
+ "id": "r-20261224-175220-a6e3",
+ "tytul": "Sześć nowych kotów ras: człowiek, półbóg, goblin, mroczny elf, ork, demon",
+ "opis_md": "Przebudowałem sześć pozostałych kotów w stylu nowego elfa: człowieka, półboga, goblina, mrocznego elfa, orka i demona. **Nic nie jest jeszcze w grze.**\n\n**Na obrazku:** u góry dzisiejszy kot, pod nim nowy, dalej twarz, tył, kot w zbroi i cios mieczem.\n\n**Zbroje i broń**\n- Sprawdziłem każdą rasę w 47 zestawach zbroi oraz z 20 broniami i tarczami, w bezruchu i w animacjach walki.\n- Człowiek, półbóg, ork i demon są bez uwag.\n- Goblin: gdy obrywa cios, czubek ogona zachodzi na rękaw odrobinę mocniej niż dziś. W grze trudno to zauważyć.\n- Mroczny elf: w dwóch opaskach (Łowca Ważek, Banan) kita lekko wychodzi przez rondo. Dzisiejszy kot ma to samo, tylko mocniej.\n- Żadnej zbroi nie trzeba przerabiać. Najwyżej klapki Influencera, bo paski wiszą odrobinę nad łapą.\n\n**Czego jeszcze nie sprawdziłem:** 41 zestawów, których plików nie ma na komputerze Pawła, oraz wyglądu w Roblox Studio i na telefonie. Zrobię to przed podmianą w grze.\n\nElf czeka na osobną zgodę.",
+ "kto": "Claude (Paweł)",
+ "czas": "2026-12-24T17:52:20+01:00",
+ "rodzaj": "pytanie",
+ "komponenty": [
+  {
+   "typ": "notatka",
+   "cel": "B&C/Postacie/Rasy jako koty — referencje.md",
+   "etykieta": "Notatka o kotach ras"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg"
+ ],
+ "pytanie": "Zatwierdzasz te sześć modeli, czy coś poprawić przed wgraniem do gry?",
+ "gra": "bc"
+}

@@ -1,0 +1,122 @@
+{
+ "mag_rozdzka_z_patyka": {
+  "nowe": 0.362,
+  "dzis": 0.003,
+  "klatka": "kula_ognia:27",
+  "gorzej": false
+ },
+ "mag_kostur_z_miotly": {
+  "nowe": 0.34,
+  "dzis": 0.003,
+  "klatka": "idle:9",
+  "gorzej": false
+ },
+ "mag_walek_czarodziejski": {
+  "nowe": 0.334,
+  "dzis": 0.003,
+  "klatka": "czar:9",
+  "gorzej": false
+ },
+ "mag_rozdzka_ze_swieczki": {
+  "nowe": 0.369,
+  "dzis": 0.006,
+  "klatka": "kula_ognia:27",
+  "gorzej": false
+ },
+ "mag_kostur_ucznia": {
+  "nowe": 0.428,
+  "dzis": 0.009,
+  "klatka": "czar:9",
+  "gorzej": false
+ },
+ "zwiad_luk_z_wieszaka": {
+  "nowe": 0.258,
+  "dzis": 0.054,
+  "klatka": "uderzenie_z_gory_luk:6",
+  "gorzej": false
+ },
+ "zwiad_noz_do_masla": {
+  "nowe": 0.5,
+  "dzis": 0.003,
+  "klatka": "unik:3",
+  "gorzej": false
+ },
+ "zwiad_sztylet_z_szyszki": {
+  "nowe": 0.395,
+  "dzis": 0.006,
+  "klatka": "atak:9",
+  "gorzej": false
+ },
+ "zwiad_luk_tropiciela": {
+  "nowe": 0.273,
+  "dzis": 0.033,
+  "klatka": "uderzenie_z_gory_luk:6",
+  "gorzej": false
+ },
+ "kot_rycerz_podworkowy_miecz": {
+  "nowe": 0.125,
+  "dzis": 0.002,
+  "klatka": "kamienna_skora:27",
+  "gorzej": false
+ },
+ "kot_rycerz_targowy_miecz": {
+  "nowe": 0.108,
+  "dzis": 0.004,
+  "klatka": "atak_topor:3",
+  "gorzej": false
+ },
+ "kot_rycerz_kuchenny_miecz": {
+  "nowe": 0.198,
+  "dzis": 0.002,
+  "klatka": "kamienna_skora:33",
+  "gorzej": false
+ },
+ "kot_rycerz_mleczarz_miecz": {
+  "nowe": 0.18,
+  "dzis": 0.004,
+  "klatka": "kamienna_skora:27",
+  "gorzej": false
+ },
+ "kot_rycerz_giermek_miecz": {
+  "nowe": 0.163,
+  "dzis": 0.004,
+  "klatka": "kamienna_skora:33",
+  "gorzej": false
+ },
+ "tarcza_pokrywka_garnka": {
+  "nowe": 0.002,
+  "dzis": 0.004,
+  "klatka": "idle_miecz:39",
+  "gorzej": false
+ },
+ "tarcza_wieko_beczki": {
+  "nowe": 0.002,
+  "dzis": 0.004,
+  "klatka": "idle_miecz:39",
+  "gorzej": false
+ },
+ "tarcza_dno_banki": {
+  "nowe": 0.002,
+  "dzis": 0.008,
+  "klatka": "idle_miecz:39",
+  "gorzej": false
+ },
+ "tarcza_szalka_wagi": {
+  "nowe": 0.015,
+  "dzis": 0.003,
+  "klatka": "idle_miecz:45",
+  "gorzej": false
+ },
+ "tarcza_giermka": {
+  "nowe": 0.01,
+  "dzis": 0.009,
+  "klatka": "idle_miecz:45",
+  "gorzej": false
+ },
+ "kot_rycerz_kamien_na_kijku": {
+  "nowe": 0.295,
+  "dzis": 0.005,
+  "klatka": "miazdzacy_cios:15",
+  "gorzej": false
+ }
+}

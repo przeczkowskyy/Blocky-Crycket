@@ -23,6 +23,17 @@ Paweł 24.12: ulepszyć modele kotów ras; najpierw sam elf i makieta, reszta ra
 - **Kontrola:** 47 z 88 zestawów ma pliki na komputerze Pawła. W 45 nic nie przebija; pod opaskami `bagno_lowca_wazek` i `dzungla_banan` włosy wystają najwyżej o 0,03 studa. W ruchu i klipach walki klasy 27 zestawów wypada nie gorzej niż dziś, a w 20 kot wchodzi w zbroję najwyżej o 0,07 studa głębiej: w 16 to ogon w rękawie w chwili oberwania (w dwóch zmierzonych dokładniej dzisiejszy wchodzi tam na 0,30, nowy na 0,34). Film z animacjami robi komenda `koty_ras_v3.py film elf` (plik `elf_animacje.mp4` tylko u Pawła). Broń i tarcze: 20 sprawdzonych, żadna gorzej niż dziś.
 - **Niesprawdzone:** 41 zestawów bez plików (Pustynia, Góry, epickie i legendarne z Lasu, dwa z Dżungli, trzy Unique) oraz wygląd w Studio i na telefonie. Zrobić przed podmianą w grze.
 
+## Gładkie modele v3: pozostałe sześć ras (24.12, czeka na zgodę Pawła)
+Paweł 24.12 (czat): przebudować wszystkie koty w stylu nowego elfa, z nowymi referencjami w tym stylu. O zbrojach: „musimy tak dostosowac modele zeby aktualne zbroje itp pasowaly do nich ew przerobic zbroje pod nowe modele”.
+- **Makieta:** `swiat/postacie/wynik/koty_ras_v3/rasy_makieta.jpg` (człowiek, półbóg, goblin, mroczny elf, ork, demon: dzisiejszy i nowy, twarz, tył, w zbroi, w ciosie). Nic nie jest wgrane do gry.
+- **Budowa:** od 16 do 25 tys. trójkątów na kota, jedna tekstura z kolorami na rasę. Głowa zostaje kanciasta jak w grze. Kości, klipy i chwyty bez zmian.
+- **Cechy ras:** człowiek ma pręgi i rumieńce, półbóg aureolę i znak słońca, goblin irokez, wielkie uszy i złoty ząb, mroczny elf kitę, półksiężyc i płomień na ogonie, ork kok, kły i naderwane ucho, demon rogi i kieł. Każdy ma jedną parę uszu.
+- **Zbroje (47 z 88 zestawów, tyle jest na komputerze Pawła):** człowiek, półbóg, ork i demon bez przebić i bez pogorszeń w ruchu, także w klipach walki. Goblin: bez przebić, ale gdy obrywa cios, kita ogona wchodzi w rękaw 13 zestawów o 0,03 studa głębiej niż dziś. Mroczny elf: pod opaskami `bagno_lowca_wazek` i `dzungla_banan` kita wychodzi o 0,06 studa (na dzisiejszym kocie włosy przecinają rondo mocniej), a rękawica tych zestawów w skoku wchodzi w głowę o ok. 0,035 głębiej niż dziś.
+- **Broń i tarcze:** 20 sprawdzonych na każdej rasie, żadna nie leży gorzej niż dziś.
+- **Zbroje do przeróbki:** żadna nie musi. Kandydat: klapki zestawu Influencer (`dzungla_influencer`), paski wiszą 0,07 studa nad zaokrągloną łapą, widać to tylko z bliska.
+- **Niesprawdzone:** 41 zestawów bez plików, wygląd w Studio i na telefonie. Zrobić przed podmianą w grze.
+- **Pliki:** `swiat/postacie/koty_ras_v3_rasy.py` (uruchamianie), `koty_ras_v3_wspolne.py` (wspólne części), `koty_ras_v3_<rasa>.py`. Referencje: `assets/raw/RasyKoty/styl_v3/`, poza repozytorium; ork według arkusza Pawła z listopada.
+
 ## Baza bliżej referencji (25.11)
 Paweł 25.11: „żeby modele kotów bardziej przypominały te z Higgsfielda” i „popraw bazowe modele, a nie tylko dodatki”. Zrobione w naszych plikach (`swiat/postacie/kot_demon.py`, `koty_ras.py`), plik Karola `kot_mag.py` bez zmian — kości i klipy te same:
 - **Baza (wszystkie rasy, także demon i człowiek):** większe uszy mocniej odchylone na boki (wystają poza rondo, jak na referencjach), szersze rondo kapelusza, większa kolorowa tęczówka ze źrenicą, jasna lamówka pod peleryną. Funkcje `ulepsz_baze`, `szersze_rondo`, `obszycie_peleryny` w `kot_demon.py`.

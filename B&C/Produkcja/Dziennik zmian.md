@@ -6,6 +6,18 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-24 17:52 · Claude Code u Pawła (sześć pozostałych kotów ras w stylu nowego elfa — makieta do zatwierdzenia, nic w grze)
+- **Prośba Pawła (24.12, czat):** przebudować wszystkie koty pod styl nowego elfa. Aktualne zbroje mają pasować, a w razie potrzeby przerobić zbroje pod nowe modele.
+- **Zrobione:** gładkie modele człowieka, półboga, goblina, mrocznego elfa, orka i demona. Głowa zostaje kanciasta. Kości, klipy i chwyty bez zmian.
+- **Sprawdzone na każdej rasie:** 47 zestawów zbroi w spoczynku i w klipach (także walki) oraz 20 broni i tarcz. Człowiek, półbóg, ork i demon bez uwag.
+- **Goblin:** gdy obrywa cios, kita ogona wchodzi w rękaw o 0,03 studa głębiej niż dziś (13 zestawów).
+- **Mroczny elf:** w dwóch opaskach kita wychodzi o 0,06 studa, a rękawica w skoku wchodzi w głowę o ok. 0,035 głębiej niż dziś.
+- **Zbroje do przeróbki:** żadna nie musi; kandydat to klapki zestawu Influencer.
+- **Niesprawdzone:** 41 zestawów, których plików nie ma na tym komputerze, Studio i telefon.
+- **Koszt referencji (Higgsfield, Nano Banana 2.1):** 10 kredytów za pięć obrazków. Ork powstał według arkusza Pawła z listopada, bo generator dwa razy odrzucił zlecenie (kredyty wróciły).
+- **Otwarte:** zgoda Pawła, potem wgranie i podmiana w grze.
+- **Pliki:** `swiat/postacie/koty_ras_v3_*.py`, `wynik/koty_ras_v3/`; notatki [[Rasy jako koty — referencje]], [[Zadania]].
+
 ## 2026-12-24 17:40 · Claude Code u Pawła (szkic strzału Zero Hour z kotkiem — nic w grze)
 - **Prośba Pawła (24.12, czat):** kolejny strzał zrobiony tak samo jak Inkborn Dragon, do osobnej gry. Arkusz z GPT Image 2.6 Sunburst.
 - **Efekt (11 s, pętla):** kotek zatrzymuje czas zegarkiem, cztery złote echa kopią zamrożoną piłkę, a obok leci plansza z nazwą. O dwunastej wszystkie kopnięcia odpalają naraz: tunel zegarów, wskazówka jako włócznia, gol i pęknięta wielka tarcza. Drugie kliknięcie cofa czas, aż piłka wróci pod łapę.

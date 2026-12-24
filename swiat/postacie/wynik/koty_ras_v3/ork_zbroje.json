@@ -1,0 +1,611 @@
+{
+ "unique_smok": {
+  "przebicia": [],
+  "ruch": [],
+  "odslania": [
+   [
+    "unique_smok_helm/Helm",
+    "Head",
+    0.104,
+    17,
+    [
+     0.39,
+     2.07,
+     0.85
+    ]
+   ]
+  ]
+ },
+ "unique_ninja": {
+  "przebicia": [],
+  "ruch": [],
+  "odslania": [
+   [
+    "unique_ninja_helm/Helm",
+    "Head",
+    0.103,
+    40,
+    [
+     -0.36,
+     2.07,
+     0.86
+    ]
+   ],
+   [
+    "unique_ninja_klata/Naramiennik",
+    "LeftUpperArm",
+    0.014,
+    1,
+    [
+     1.06,
+     1.61,
+     0.28
+    ]
+   ],
+   [
+    "unique_ninja_klata/Naramiennik (P)",
+    "RightUpperArm",
+    0.014,
+    1,
+    [
+     -1.06,
+     1.61,
+     0.28
+    ]
+   ]
+  ]
+ },
+ "unique_arcykot": {
+  "przebicia": [],
+  "ruch": [],
+  "odslania": []
+ },
+ "legenda_krol_topieli": {
+  "przebicia": [],
+  "ruch": [],
+  "odslania": []
+ },
+ "legenda_lowca_ognikow": {
+  "przebicia": [],
+  "ruch": [],
+  "odslania": [
+   [
+    "legenda_lowca_ognikow_helm/Helm",
+    "Head",
+    0.103,
+    40,
+    [
+     -0.36,
+     2.07,
+     0.86
+    ]
+   ]
+  ]
+ },
+ "legenda_arcydruid": {
+  "przebicia": [],
+  "ruch": [],
+  "odslania": []
+ },
+ "legenda_pancernik": {
+  "przebicia": [],
+  "ruch": [],
+  "odslania": [
+   [
+    "legenda_pancernik_klata/Naramiennik",
+    "LeftUpperArm",
+    0.017,
+    2,
+    [
+     1.1,
+     1.53,
+     0.06
+    ]
+   ],
+   [
+    "legenda_pancernik_klata/Naramiennik (P)",
+    "RightUpperArm",
+    0.017,
+    2,
+    [
+     -1.1,
+     1.53,
+     0.06
+    ]
+   ]
+  ]
+ },
+ "legenda_jaguar": {
+  "przebicia": [],
+  "ruch": [],
+  "odslania": []
+ },
+ "legenda_kaplan_zacmienia": {
+  "przebicia": [],
+  "ruch": [],
+  "odslania": []
+ },
+ "bagno_flisak": {
+  "przebicia": [],
+  "ruch": [],
+  "odslania": []
+ },
+ "bagno_muchomor": {
+  "przebicia": [],
+  "ruch": [],
+  "odslania": []
+ },
+ "bagno_komarnik": {
+  "przebicia": [],
+  "ruch": [],
+  "odslania": []
+ },
+ "bagno_klodoklap": {
+  "przebicia": [],
+  "ruch": [],
+  "odslania": [
+   [
+    "bagno_klodoklap_helm/Helm",
+    "Head",
+    0.111,
+    21,
+    [
+     0.39,
+     2.06,
+     0.86
+    ]
+   ]
+  ]
+ },
+ "bagno_szperacz": {
+  "przebicia": [],
+  "ruch": [],
+  "odslania": [
+   [
+    "bagno_szperacz_helm/Helm",
+    "Head",
+    0.103,
+    40,
+    [
+     -0.36,
+     2.07,
+     0.86
+    ]
+   ]
+  ]
+ },
+ "bagno_trzcinowy": {
+  "przebicia": [],
+  "ruch": [],
+  "odslania": []
+ },
+ "bagno_lowca_wazek": {
+  "przebicia": [],
+  "ruch": [],
+  "odslania": []
+ },
+ "bagno_rechotek": {
+  "przebicia": [],
+  "ruch": [],
+  "odslania": [
+   [
+    "bagno_rechotek_helm/Helm",
+    "Head",
+    0.103,
+    40,
+    [
+     -0.36,
+     2.07,
+     0.86
+    ]
+   ]
+  ]
+ },
+ "bagno_wedkarz": {
+  "przebicia": [],
+  "ruch": [],
+  "odslania": []
+ },
+ "bagno_zarodnikarz": {
+  "przebicia": [],
+  "ruch": [],
+  "odslania": [
+   [
+    "bagno_zarodnikarz_klata/Szata_Dol",
+    "LowerTorso",
+    0.04,
+    3,
+    [
+     0.16,
+     0.34,
+     -0.39
+    ]
+   ]
+  ]
+ },
+ "bagno_swietlikarz": {
+  "przebicia": [],
+  "ruch": [],
+  "odslania": []
+ },
+ "bagno_bulgotnik": {
+  "przebicia": [],
+  "ruch": [],
+  "odslania": []
+ },
+ "dzungla_turysta": {
+  "przebicia": [],
+  "ruch": [],
+  "odslania": []
+ },
+ "dzungla_ananas": {
+  "przebicia": [],
+  "ruch": [],
+  "odslania": []
+ },
+ "dzungla_pirat": {
+  "przebicia": [],
+  "ruch": [],
+  "odslania": []
+ },
+ "dzungla_poszukiwacz": {
+  "przebicia": [],
+  "ruch": [],
+  "odslania": []
+ },
+ "dzungla_banan": {
+  "przebicia": [],
+  "ruch": [],
+  "odslania": [
+   [
+    "dzungla_banan_helm/Helm",
+    "Head",
+    0.044,
+    11,
+    [
+     -0.06,
+     3.57,
+     0.04
+    ]
+   ]
+  ]
+ },
+ "dzungla_papuga": {
+  "przebicia": [],
+  "ruch": [],
+  "odslania": [
+   [
+    "dzungla_papuga_helm/Helm",
+    "Head",
+    0.103,
+    40,
+    [
+     -0.36,
+     2.07,
+     0.86
+    ]
+   ]
+  ]
+ },
+ "dzungla_influencer": {
+  "przebicia": [],
+  "ruch": [],
+  "odslania": [
+   [
+    "dzungla_influencer_buty/But_Stopa",
+    "LeftFoot",
+    0.073,
+    22,
+    [
+     0.54,
+     0.07,
+     -0.13
+    ]
+   ],
+   [
+    "dzungla_influencer_buty/But_Stopa",
+    "LeftFoot",
+    0.069,
+    15,
+    [
+     0.07,
+     0.09,
+     -0.13
+    ]
+   ],
+   [
+    "dzungla_influencer_buty/But_Stopa",
+    "LeftFoot",
+    0.071,
+    18,
+    [
+     0.53,
+     0.09,
+     -0.15
+    ]
+   ],
+   [
+    "dzungla_influencer_buty/But_Stopa (P)",
+    "RightFoot",
+    0.073,
+    30,
+    [
+     -0.06,
+     0.07,
+     -0.13
+    ]
+   ],
+   [
+    "dzungla_influencer_buty/But_Stopa (P)",
+    "RightFoot",
+    0.069,
+    25,
+    [
+     -0.53,
+     0.09,
+     -0.13
+    ]
+   ],
+   [
+    "dzungla_influencer_buty/But_Stopa (P)",
+    "RightFoot",
+    0.071,
+    19,
+    [
+     -0.07,
+     0.09,
+     -0.15
+    ]
+   ]
+  ]
+ },
+ "dzungla_kokos": {
+  "przebicia": [],
+  "ruch": [],
+  "odslania": [
+   [
+    "dzungla_kokos_klata/Szata_Dol",
+    "LowerTorso",
+    0.04,
+    3,
+    [
+     0.16,
+     0.34,
+     -0.39
+    ]
+   ]
+  ]
+ },
+ "dzungla_wrozbita": {
+  "przebicia": [],
+  "ruch": [],
+  "odslania": [
+   [
+    "dzungla_wrozbita_klata/Szata_Dol",
+    "LowerTorso",
+    0.04,
+    3,
+    [
+     0.16,
+     0.34,
+     -0.39
+    ]
+   ]
+  ]
+ },
+ "dzungla_kaplan_slonca": {
+  "przebicia": [],
+  "ruch": [],
+  "odslania": []
+ },
+ "las_mag1": {
+  "przebicia": [],
+  "ruch": [],
+  "odslania": [
+   [
+    "mag_szlafrok_w_gwiazdki/Szata_Dol",
+    "LowerTorso",
+    0.04,
+    3,
+    [
+     0.16,
+     0.34,
+     -0.39
+    ]
+   ]
+  ]
+ },
+ "las_mag2": {
+  "przebicia": [],
+  "ruch": [],
+  "odslania": []
+ },
+ "las_mag3": {
+  "przebicia": [],
+  "ruch": [],
+  "odslania": [
+   [
+    "mag_szata_z_zaslony/Szata_Dol",
+    "LowerTorso",
+    0.04,
+    3,
+    [
+     0.16,
+     0.34,
+     -0.39
+    ]
+   ]
+  ]
+ },
+ "las_mag4": {
+  "przebicia": [],
+  "ruch": [],
+  "odslania": []
+ },
+ "las_zwiad1": {
+  "przebicia": [],
+  "ruch": [],
+  "odslania": [
+   [
+    "zwiad_kaptur_z_worka/Helm",
+    "Head",
+    0.103,
+    40,
+    [
+     -0.36,
+     2.07,
+     0.86
+    ]
+   ]
+  ]
+ },
+ "las_zwiad2": {
+  "przebicia": [],
+  "ruch": [],
+  "odslania": []
+ },
+ "las_zwiad3": {
+  "przebicia": [],
+  "ruch": [],
+  "odslania": [
+   [
+    "zwiad_opaska_z_lopianu/Helm",
+    "Head",
+    0.03,
+    6,
+    [
+     -0.84,
+     3.1,
+     0.52
+    ]
+   ]
+  ]
+ },
+ "las_zwiad4": {
+  "przebicia": [],
+  "ruch": [],
+  "odslania": [
+   [
+    "zwiad_kaptur_klusownika/Helm",
+    "Head",
+    0.103,
+    40,
+    [
+     -0.36,
+     2.07,
+     0.86
+    ]
+   ]
+  ]
+ },
+ "las_woj1": {
+  "przebicia": [],
+  "ruch": [],
+  "odslania": []
+ },
+ "las_woj2": {
+  "przebicia": [],
+  "ruch": [],
+  "odslania": []
+ },
+ "las_woj3": {
+  "przebicia": [],
+  "ruch": [],
+  "odslania": []
+ },
+ "las_woj4": {
+  "przebicia": [],
+  "ruch": [],
+  "odslania": []
+ },
+ "las_woj5": {
+  "przebicia": [],
+  "ruch": [],
+  "odslania": [
+   [
+    "kot_rycerz_giermek_zbroja/Naramiennik",
+    "LeftUpperArm",
+    0.014,
+    1,
+    [
+     1.06,
+     1.61,
+     0.28
+    ]
+   ],
+   [
+    "kot_rycerz_giermek_zbroja/Naramiennik (P)",
+    "RightUpperArm",
+    0.014,
+    1,
+    [
+     -1.06,
+     1.61,
+     0.28
+    ]
+   ]
+  ]
+ },
+ "sala_wojownik": {
+  "przebicia": [],
+  "ruch": [],
+  "odslania": [
+   [
+    "sala_wojownik_klata/Naramiennik",
+    "LeftUpperArm",
+    0.015,
+    1,
+    [
+     1.02,
+     1.59,
+     0.29
+    ]
+   ],
+   [
+    "sala_wojownik_klata/Naramiennik (P)",
+    "RightUpperArm",
+    0.015,
+    1,
+    [
+     -1.02,
+     1.59,
+     0.29
+    ]
+   ]
+  ]
+ },
+ "sala_zwiadowca": {
+  "przebicia": [],
+  "ruch": [],
+  "odslania": [
+   [
+    "sala_zwiadowca_helm/Helm",
+    "Head",
+    0.103,
+    40,
+    [
+     -0.36,
+     2.07,
+     0.86
+    ]
+   ]
+  ]
+ },
+ "sala_mag": {
+  "przebicia": [],
+  "ruch": [],
+  "odslania": [
+   [
+    "sala_mag_klata/Szata_Dol",
+    "LowerTorso",
+    0.04,
+    3,
+    [
+     0.16,
+     0.34,
+     -0.39
+    ]
+   ]
+  ]
+ }
+}
