@@ -281,7 +281,7 @@ local function swietliki(e)
 		end
 	end
 	local lat = u.model:FindFirstChild("Latarenka")
-	local szklo = lat and lat:FindFirstChild("Latarenka swiatlo")
+	local szklo = lat and (lat:FindFirstChild("Latarenka swiatlo") or lat) -- gładki pet (D-341) nie ma bryły szkła: światło w kości
 	if szklo then
 		e.latarka = swiatlo(szklo, hex("FFCF70"), H * 1.6)
 		emiter(e, punkt(szklo, Vector3.zero), { Rate = 3, Speed = NumberRange.new(0), LockedToPart = true,

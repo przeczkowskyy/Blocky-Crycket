@@ -466,8 +466,8 @@ def yeti_maluch(m):
     romb, faset = _romb(m, (0, 2.68, zc + 0.1), (1.0, 1.0, 0.52), (4, 0, 0), "B8FFF2", "2FE3D0", "12A8AC")
     m.b("Krysztal", "Tulow", [Cz(romb, faset)] + cz, tri=330, h=0.016, uv=1.6, cien="0E4A5A", moc=0.3, polysk=0.3)
 
-    gl = m.kostka((0, 5.47, 1.15), (3.95, 3.55, 3.4), 1.68)
-    buz = m.kula((0, 5.1, 2.0), (3.3, 2.75, 2.0))
+    gl = m.kostka((0, 5.52, 1.2), (3.7, 3.45, 3.35), 1.66)
+    buz = m.kula((0, 5.1, 2.0), (3.24, 2.7, 2.0))
     glp = B.suma(gl, buz, k=0.06 * s)
     futg = _futro(m, B.cien_dolu(barwa(SN), "BCCBF6", 0.6), SN_C, (4.6, 5.4, 6.2), n=11, amp=0.19, szer=0.4, moc=0.75, os_=(0, 1.15),
                   gdzie=lambda x, y, z: B.gl(1.6, 0.9, z))
@@ -479,7 +479,7 @@ def yeti_maluch(m):
         K = B.mies(futg(P, N), B.hexc(GR), B.gl(1.03, 0.97, r) * (z > 1.7))
         return B.mies(K, B.hexc(GR_J), 0.7 * B.gl(1.0, 0.4, np.hypot(x / 0.85, (y - 4.75) / 0.5)) * (z > 1.7))
     grz = [((0, 6.9, 1.3), (0.0, 7.65, 1.75)), ((0.5, 6.85, 1.1), (0.75, 7.55, 1.4)), ((-0.5, 6.85, 1.1), (-0.8, 7.5, 1.5)), ((0.1, 6.9, 0.7), (0.3, 7.6, 0.6)),
-           ((1.75, 4.7, 1.3), (2.18, 4.36, 1.75)), ((-1.75, 4.7, 1.3), (-2.18, 4.36, 1.75)), ((1.8, 5.4, 1.0), (2.28, 5.05, 1.3)), ((-1.8, 5.4, 1.0), (-2.28, 5.05, 1.3)),
+           ((1.5, 4.8, 1.5), (1.86, 4.52, 2.0)), ((-1.5, 4.8, 1.5), (-1.86, 4.52, 2.0)), ((1.62, 5.6, 1.15), (2.0, 5.3, 1.5)), ((-1.62, 5.6, 1.15), (-2.0, 5.3, 1.5)),
            ((0.0, 5.0, -0.3), (0.0, 4.35, -0.85)), ((0.9, 5.1, -0.2), (1.15, 4.4, -0.7)), ((-0.9, 5.1, -0.2), (-1.15, 4.4, -0.7))]
     m.b("Glowa", "Glowa", [(glp, malowane(twarz, m.luk(glp, 4.56, 0.66, 0.17, 0.09, "1E2244", z=1.7)))] + kosmyki(grz, 0.36, 0.12), tri=1050, h=0.03, uv=1.5,
         cien=CIEN, moc=0.45)
@@ -494,7 +494,7 @@ def yeti_maluch(m):
     m.b("Rogi", "Glowa", rogi, tri=260, h=0.018, uv=1.4, cien="1E5AA0", moc=0.3, polysk=0.3)
 
     for zn, st in ((1, "L"), (-1, "P")):
-        ramie = m.kapsula((zn * 2.3, 4.2, 0.3), (zn * 2.75, 3.0, 0.6), 0.82, 0.78)
+        ramie = m.kapsula((zn * 2.45, 4.0, 0.25), (zn * 2.78, 2.98, 0.6), 0.7, 0.74)
         futr = _futro(m, B.cien_dolu(barwa(SN), "BCCBF6", 0.7), SN_C, (3.35, 4.1), n=7, amp=0.16, szer=0.36, moc=0.75, os_=(zn * 2.6, 0.45))
         man = []
         for i in range(7):
@@ -528,7 +528,7 @@ def yeti_maluch(m):
     m.b("Latarenka", "Latarenka", lat, tri=330, h=0.014, uv=1.6, cien="14182E", moc=0.3, polysk=0.4)
 
     m.b("Sniezynka1", "Sniezynka1", _sniezynka(m, (2.45, 7.4, -0.4), 0.62, "BDEFFF", (0, 20, 0)), tri=250, h=0.009, bez_cienia=True, polysk=0.35)
-    m.b("Sniezynka2", "Sniezynka2", _sniezynka(m, (-2.85, 6.65, 0.3), 0.5, "BDEFFF", (0, -25, 0)), tri=250, h=0.009, bez_cienia=True, polysk=0.35)
+    m.b("Sniezynka2", "Sniezynka2", _sniezynka(m, (-2.6, 6.55, -0.08), 0.5, "BDEFFF", (0, -25, 0)), tri=250, h=0.009, bez_cienia=True, polysk=0.35)
 
 
 PETY = {"swistaczek": swistaczek, "owieczka_chmurka": owieczka_chmurka, "pandka": pandka, "irbis": irbis, "yeti_maluch": yeti_maluch}

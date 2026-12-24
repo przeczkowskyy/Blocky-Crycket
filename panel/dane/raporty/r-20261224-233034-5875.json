@@ -1,0 +1,19 @@
+{
+ "id": "r-20261224-233034-5875",
+ "tytul": "25 nowych petów w grze w Studio",
+ "opis_md": "25 petów z pięciu jajek (Las, Bagno, Dżungla, Pustynia, Góry) ma w Studio nowe, gładkie modele.\n\n- **Bez zmian:** animacje, statystyki, szanse i ceny.\n- **Sprawdzone w Play:** pokaz, popisy i chodzenie za graczem; konsola bez błędów z petów.\n- **Lodowiec:** pięć petów czeka w plikach, wejdą razem z krainą.\n- **Gra nie jest opublikowana**, gracze jeszcze tego nie widzą.",
+ "kto": "Claude (Paweł)",
+ "czas": "2026-12-24T23:30:34+01:00",
+ "rodzaj": "informacja",
+ "komponenty": [
+  {
+   "typ": "notatka",
+   "cel": "B&C/Produkcja/Rejestr decyzji.md",
+   "etykieta": "Decyzje D-341 i D-346"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg"
+ ],
+ "gra": "bc"
+}

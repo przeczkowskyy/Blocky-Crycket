@@ -6,6 +6,17 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-24 23:29 · Claude Code u Pawła (25 nowych petów w grze w Studio — gra nieopublikowana)
+- **Polecenie Pawła (24.12, czat):** „Nie pytaj mnie o wgrywanie, tylko od razu sobie wgraj” (D-346).
+- **W Studio:** pety Lasu, Bagna, Dżungli, Pustyni i Gór mają gładkie modele z D-341. Animacje, statystyki, szanse i ceny bez zmian.
+- **Technika:** jedna siatka na kość w `ReplicatedStorage/PetySiatki`, ok. 4–5,5 tys. trójkątów na peta. Świecą tylko klejnoty, korony i latarenki.
+- **Sprawdzone:** pokaz, popisy i chodzenie za graczem w Play, konsola bez błędów z petów. Klatki w Studio: od 50 do 60 na sekundę z pięcioma petami; na telefonie niesprawdzone.
+- **Testy:** serwer petów 26 na 26. Trzy testy ekonomii (4a, 4b, 4c) nie przechodzą, tak samo na wersji sprzed tej zmiany, więc to osobny, starszy problem. Test 2c nie znalazł na tym komputerze pliku `zoledziak.glb`, którego nie ma w repozytorium.
+- **Poprawione na końcu:** Yeti Maluch, Mały Narwal, Mamucik i Mszysta Myszka.
+- **Zostało:** pety Lodowca wejdą razem z krainą; Paweł ogląda całość, najlepiej na telefonie.
+- **Powrót do starych petów:** usunąć `"siatki": "v3"` w `swiat/pety_proba/ustawienia.json`, wygenerować dane i wdrożyć skrypty.
+- **Pliki:** `swiat/pety_proba/` (`pety_v3_gra.py`, `pety_siatki.py`, `dane_petow.py`, `ustawienia.json`, `zrodla/`, `testy/`), `swiat/postacie/pety_v3_gory.py`, `pety_v3_lodowiec.py`, `DOKUMENTACJA.md`, [[Rejestr decyzji]], [[Zadania]].
+
 ## 2026-12-24 23:14 · Claude Code u Pawła (sklep premium: karnety setów i ikony produktów w Roblox — gra nieopublikowana)
 - **Polecenie Pawła (24.12, czat):** „zrób sobie wszystko, co musisz, nie pytaj mnie o zgody” (D-336).
 - **W Roblox:** karnety LIONHEART, KITSUNE i PRISM ARCHMAGE po 499 Robuxów oraz ikony wszystkich siedmiu produktów. Wszystko wyłączone ze sprzedaży.

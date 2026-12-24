@@ -64,5 +64,287 @@
   "moderacja": "Approved",
   "use": true,
   "wstawione": true
+ },
+ "_porzucone": [
+  {
+   "pet": "swietlikowka",
+   "asset": "87297943632314",
+   "powod": "próba maski przez emissiveTexture"
+  }
+ ],
+ "swietlikowka": {
+  "etap": "zasob",
+  "plik": "swiat/postacie/wynik/pety_v3/gra/swietlikowka.glb",
+  "sha256": "a1591cedfc9f87ac04313d43795ff083e9d7cea6e9da39994ec9999653f5530e",
+  "czas": "2026-12-24 23:13",
+  "operacja": "5a7d130b-cba2-44dc-b848-5d3ffa1d2fce",
+  "asset": "124157923119798",
+  "moderacja": "Approved",
+  "use": true,
+  "wstawione": true
+ },
+ "zoledziak": {
+  "etap": "zasob",
+  "plik": "swiat/postacie/wynik/pety_v3/gra/zoledziak.glb",
+  "sha256": "cdd9f3919237d6ae95ceead05a1803de7d147e0d8c3040404438b9f2e7925a09",
+  "czas": "2026-12-24 23:14",
+  "operacja": "fde25e94-b001-4744-ad9a-88b7767e4db3",
+  "asset": "82213385080285",
+  "moderacja": "Approved",
+  "use": true,
+  "wstawione": true
+ },
+ "mchowy_slimak": {
+  "etap": "zasob",
+  "plik": "swiat/postacie/wynik/pety_v3/gra/mchowy_slimak.glb",
+  "sha256": "707f3ea7c5f6ab011e21e96988dd3844c002648bf0a7f63fe0efef0deab979cb",
+  "czas": "2026-12-24 23:14",
+  "operacja": "bc052e11-9a08-4cbe-afac-43d3875281c5",
+  "asset": "117472405727184",
+  "moderacja": "Approved",
+  "use": true,
+  "wstawione": true
+ },
+ "lisciolis": {
+  "etap": "zasob",
+  "plik": "swiat/postacie/wynik/pety_v3/gra/lisciolis.glb",
+  "sha256": "b29c60dcb2406cdb194809d844c114813f5c843e0e7ddfc6d116f65d5af0364a",
+  "czas": "2026-12-24 23:14",
+  "operacja": "418eebb2-11b6-4bf9-9891-6089de759ad9",
+  "asset": "79542550721205",
+  "moderacja": "Approved",
+  "use": true,
+  "wstawione": true
+ },
+ "jelonek_gaju": {
+  "etap": "zasob",
+  "plik": "swiat/postacie/wynik/pety_v3/gra/jelonek_gaju.glb",
+  "sha256": "eb17431cad66c2bca6b93328e235a2f4d6d5051773665c21edb93308a35df1e5",
+  "czas": "2026-12-24 23:14",
+  "operacja": "e9c3bf3c-6c59-4107-87c0-79f331ba2ba8",
+  "asset": "126809011436162",
+  "moderacja": "Approved",
+  "use": true,
+  "wstawione": true
+ },
+ "palkus": {
+  "etap": "zasob",
+  "plik": "swiat/postacie/wynik/pety_v3/gra/palkus.glb",
+  "sha256": "330d01c0a6b3ae78a7c2405601e5217e3d96a751d515c43bc5c3b675c65f7100",
+  "czas": "2026-12-24 23:14",
+  "operacja": "2e1ad38b-e7e2-4750-9155-135907001988",
+  "asset": "135652920837384",
+  "moderacja": "Approved",
+  "use": true,
+  "wstawione": true
+ },
+ "nenufarek": {
+  "etap": "zasob",
+  "plik": "swiat/postacie/wynik/pety_v3/gra/nenufarek.glb",
+  "sha256": "f7aca7b2abddee2a3d74aa5a9a55b91c616f34b16f2790bd6149e4b4b98cb675",
+  "czas": "2026-12-24 23:15",
+  "operacja": "de3a2392-6a3e-4b1a-b134-b9d687b162e0",
+  "asset": "94388205524645",
+  "moderacja": "Approved",
+  "use": true,
+  "wstawione": true
+ },
+ "wazeczka": {
+  "etap": "zasob",
+  "plik": "swiat/postacie/wynik/pety_v3/gra/wazeczka.glb",
+  "sha256": "c6e85efbc3a626ab60cf2c327c7a47dc024692a8ae59c62208b5f588b426ded4",
+  "czas": "2026-12-24 23:15",
+  "operacja": "82d1a2e8-15a0-4e39-a420-f3f7193cc816",
+  "asset": "83582337758115",
+  "moderacja": "Approved",
+  "use": true,
+  "wstawione": true
+ },
+ "ognik": {
+  "etap": "zasob",
+  "plik": "swiat/postacie/wynik/pety_v3/gra/ognik.glb",
+  "sha256": "7ee74f4544e7987d0f6bb7e6b7deacd71f7fd46dad83c796e5bf91f5c4972f98",
+  "czas": "2026-12-24 23:15",
+  "operacja": "b24ed796-a1fc-4bef-af28-38a3413c59b0",
+  "asset": "93112979184063",
+  "moderacja": "Approved",
+  "use": true,
+  "wstawione": true
+ },
+ "perlowa_wydra": {
+  "etap": "zasob",
+  "plik": "swiat/postacie/wynik/pety_v3/gra/perlowa_wydra.glb",
+  "sha256": "3a3f1910d45cbe8aea93f591ea3a775cbbcbf7259a0ed8a37ae0f7846a1b3d77",
+  "czas": "2026-12-24 23:15",
+  "operacja": "3f237cd0-f684-4b1a-88ac-95088abfd08c",
+  "asset": "127319848250204",
+  "moderacja": "Approved",
+  "use": true,
+  "wstawione": true
+ },
+ "ananasik": {
+  "etap": "zasob",
+  "plik": "swiat/postacie/wynik/pety_v3/gra/ananasik.glb",
+  "sha256": "50da0f39ea93f97bcd47027c407e0cff587839b384f3d1ae3a14b7896092716b",
+  "czas": "2026-12-24 23:15",
+  "operacja": "a51ee6ee-9794-4508-9f29-f4f3810120ad",
+  "asset": "90325662697159",
+  "moderacja": "Approved",
+  "use": true,
+  "wstawione": true
+ },
+ "leniwczyk": {
+  "etap": "zasob",
+  "plik": "swiat/postacie/wynik/pety_v3/gra/leniwczyk.glb",
+  "sha256": "e570abcedab382d1e79ffef16b32c0fd445f6f942027cf448fdde17e23ee9ea1",
+  "czas": "2026-12-24 23:15",
+  "operacja": "47c77450-a866-4420-b274-a3b48a3668fa",
+  "asset": "94675001620578",
+  "moderacja": "Approved",
+  "use": true,
+  "wstawione": true
+ },
+ "tukanik": {
+  "etap": "zasob",
+  "plik": "swiat/postacie/wynik/pety_v3/gra/tukanik.glb",
+  "sha256": "754bd6fa598858071fa85c7f7aa5447ae561c94663d3cf49b97e6c54aa0eaabb",
+  "czas": "2026-12-24 23:15",
+  "operacja": "9144396c-98c1-4a5d-ac80-2f2b38a51734",
+  "asset": "96978924820208",
+  "moderacja": "Approved",
+  "use": true,
+  "wstawione": true
+ },
+ "posazek": {
+  "etap": "zasob",
+  "plik": "swiat/postacie/wynik/pety_v3/gra/posazek.glb",
+  "sha256": "5a3ec6c8d15838bc8bbd2913b03a142358aa3aff9bf44ce42c97bb040a7720b4",
+  "czas": "2026-12-24 23:16",
+  "operacja": "50513e8c-3cb6-4b51-adb3-06c01d60c6df",
+  "asset": "89041790273630",
+  "moderacja": "Approved",
+  "use": true,
+  "wstawione": true
+ },
+ "jaguarek": {
+  "etap": "zasob",
+  "plik": "swiat/postacie/wynik/pety_v3/gra/jaguarek.glb",
+  "sha256": "155d9f1d234da5ddd742e6fe1ce80f4c6ce86c7c991c156d8997f21596e9f165",
+  "czas": "2026-12-24 23:16",
+  "operacja": "f1a7e72b-ec56-4398-befb-9ecbaa40494e",
+  "asset": "106599720178113",
+  "moderacja": "Approved",
+  "use": true,
+  "wstawione": true
+ },
+ "kaktusik": {
+  "etap": "zasob",
+  "plik": "swiat/postacie/wynik/pety_v3/gra/kaktusik.glb",
+  "sha256": "3020fbe5281b269ec30e2c1ae65a1f0a9d813e92df1691c48a27557fd28b085f",
+  "czas": "2026-12-24 23:16",
+  "operacja": "3af52895-04b5-4b12-9489-1c199572a4fe",
+  "asset": "113402020990264",
+  "moderacja": "Approved",
+  "use": true,
+  "wstawione": true
+ },
+ "fenek": {
+  "etap": "zasob",
+  "plik": "swiat/postacie/wynik/pety_v3/gra/fenek.glb",
+  "sha256": "a0e299aedf3730cd6e77134f5f0194283799c3f4ddc9138bd3e68f6c207d0257",
+  "czas": "2026-12-24 23:16",
+  "operacja": "21145d37-343b-468c-8fde-ca6cd1d25ba3",
+  "asset": "79545598344215",
+  "moderacja": "Approved",
+  "use": true,
+  "wstawione": true
+ },
+ "wielbladek": {
+  "etap": "zasob",
+  "plik": "swiat/postacie/wynik/pety_v3/gra/wielbladek.glb",
+  "sha256": "54ba367b1cd6f6e28459a8abf00ef8774c9cc6a2380ddd7d05fb7c1853a787e9",
+  "czas": "2026-12-24 23:16",
+  "operacja": "5334f41f-4c27-4dcb-a0f2-a8a1288ab659",
+  "asset": "77363444143001",
+  "moderacja": "Approved",
+  "use": true,
+  "wstawione": true
+ },
+ "skarabeusz": {
+  "etap": "zasob",
+  "plik": "swiat/postacie/wynik/pety_v3/gra/skarabeusz.glb",
+  "sha256": "7c9b0e948a70361cfd8afc377c4d157df4ee226198675b56d0fa681a1dddfe65",
+  "czas": "2026-12-24 23:16",
+  "operacja": "b1cd7d39-6f76-4983-b2d4-3bb45d4b74ae",
+  "asset": "94012851371697",
+  "moderacja": "Approved",
+  "use": true,
+  "wstawione": true
+ },
+ "sfinksik": {
+  "etap": "zasob",
+  "plik": "swiat/postacie/wynik/pety_v3/gra/sfinksik.glb",
+  "sha256": "084ca7fa6f4e531e488546b79e25c061ae52ba33702066a6183baa107e9ee41d",
+  "czas": "2026-12-24 23:17",
+  "operacja": "852a7dcf-574c-4db5-81d4-0acca5eb5924",
+  "asset": "81223023759463",
+  "moderacja": "Approved",
+  "use": true,
+  "wstawione": true
+ },
+ "swistaczek": {
+  "etap": "zasob",
+  "plik": "swiat/postacie/wynik/pety_v3/gra/swistaczek.glb",
+  "sha256": "d0ade1e6d6ebf881ddd85416904e21764b3e7b3160de315ffddc28a2efef9067",
+  "czas": "2026-12-24 23:17",
+  "operacja": "2eba2d73-4bc5-45e6-a66f-c624231cb581",
+  "asset": "119279177987899",
+  "moderacja": "Approved",
+  "use": true,
+  "wstawione": true
+ },
+ "owieczka_chmurka": {
+  "etap": "zasob",
+  "plik": "swiat/postacie/wynik/pety_v3/gra/owieczka_chmurka.glb",
+  "sha256": "ad371a4b5cd88fe9d317dff96326a75375022494aa61d35f307283685a79e525",
+  "czas": "2026-12-24 23:17",
+  "operacja": "f45ed9ce-061b-4844-9234-ee65c66cf3b1",
+  "asset": "71137130842356",
+  "moderacja": "Approved",
+  "use": true,
+  "wstawione": true
+ },
+ "pandka": {
+  "etap": "zasob",
+  "plik": "swiat/postacie/wynik/pety_v3/gra/pandka.glb",
+  "sha256": "c04ad21cde1f00ce9f6c90286c881ec9512e82baf42d81cb496b0fc5dae0ed19",
+  "czas": "2026-12-24 23:17",
+  "operacja": "1435f192-34a2-4a06-ac60-081c4a1a51fa",
+  "asset": "75095555468585",
+  "moderacja": "Approved",
+  "use": true,
+  "wstawione": true
+ },
+ "irbis": {
+  "etap": "zasob",
+  "plik": "swiat/postacie/wynik/pety_v3/gra/irbis.glb",
+  "sha256": "127dab254ca85eb4351d0436a39780194f028d50515f83f9917424553fa8c243",
+  "czas": "2026-12-24 23:17",
+  "operacja": "81c102e7-8a26-45d6-8a85-aadac468630f",
+  "asset": "123026371539281",
+  "moderacja": "Approved",
+  "use": true,
+  "wstawione": true
+ },
+ "yeti_maluch": {
+  "etap": "zasob",
+  "plik": "swiat/postacie/wynik/pety_v3/gra/yeti_maluch.glb",
+  "sha256": "e362f3faece9d8505780e28169001c6b6a121efb80ee8fa92705348861bc0376",
+  "czas": "2026-12-24 23:17",
+  "operacja": "3fc99b75-3b30-4e2c-9f68-e2a27bef919d",
+  "asset": "101276780768587",
+  "moderacja": "Approved",
+  "use": true,
+  "wstawione": true
  }
 }

@@ -57,7 +57,8 @@ U = DP.ustawienia()
 # siatki z Blendera (pole siatki, pety_siatki.py) zamiast klocków — testy pul, cen i modeli dotyczą NORMALNE, a jajka premium pilnuje TestJajkaPremium (8)
 NORMALNE = [p for p in U["pety"] if not p.get("premium")]
 Z_MODELEM = [p for p in U["pety"] if not p.get("zastepczy_rig")]
-Z_KLOCKOW = [p for p in Z_MODELEM if not p.get("siatki")]
+Z_KLOCKOW = [p for p in Z_MODELEM if p.get("siatki") is not True]       # model z brył: kości i klipy także gładkich petów (D-341)
+GLADKIE = [p for p in Z_MODELEM if p.get("siatki") == "v3"]
 RZ_JAJEK = [r["id"] for r in U["rzadkosci"] if r["id"] != "unikat"]
 ZR = os.path.join(PAKIET, "zrodla")
 # Limit części jednego peta (test_2a). Do 29.11.2026: 45. Od 29.11.2026 150 — Karol na sesji głównej (18:59, pytanie 129,
@@ -343,6 +344,7 @@ class TestModeli(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.rigi = DP.rigi(U)
+        cls.klocki = {p["id"]: DP.rig_klockow(p) for p in Z_KLOCKOW}
 
     def test_2a_klipy_i_czesci(self):
         for p in Z_KLOCKOW:
@@ -374,7 +376,7 @@ class TestModeli(unittest.TestCase):
         for j in D["jajka"]:
             neony = []
             for pid in j["pula"]:
-                R = self.rigi[pid]
+                R = self.klocki[pid]
                 xs = [abs(c[3]) + c[9] / 2 for c in R["czesci"]]
                 zs = [c[5] for c in R["czesci"]]
                 wymiary.append((round(R["wysokosc"], 1), round(2 * max(xs), 1), round(max(zs) - min(zs), 1)))
@@ -386,6 +388,25 @@ class TestModeli(unittest.TestCase):
             # się w grze w plamę; przy wykluciu oba dostają słup światła (KlientPetow, nr rzadkości ≥ 4)
             self.assertTrue(neony[3] >= 3 and neony[4] >= 3, (j["id"], neony))
         self.assertEqual(len(set(wymiary)), len(wymiary), wymiary)
+
+    def test_2b2_gladkie_pety(self):
+        """24.12.2026 (D-341, Paweł): pety krain mają gładkie siatki, a kości, klipy i wysokość z modelu z brył."""
+        with open(os.path.join(PAKIET, "pety_v3_siatki.json"), encoding="utf-8") as f:
+            siatki = json.load(f)
+        with open(os.path.join(PAKIET, "pety_siatki_zasoby.json"), encoding="utf-8") as f:
+            stan = json.load(f)
+        self.assertEqual({p["id"] for p in GLADKIE}, set(siatki))
+        for p in GLADKIE:
+            R, K, S = self.rigi[p["id"]], self.klocki[p["id"]], siatki[p["id"]]
+            self.assertEqual((R["siatki"], R["czesci"]), (p["id"], []))
+            self.assertEqual({k: R[k] for k in ("kosci", "klipy", "glowa", "hrp", "wysokosc")},
+                             {k: K[k] for k in ("kosci", "klipy", "glowa", "hrp", "wysokosc")}, p["id"])
+            self.assertEqual({k[0] for k in R["kosci"]}, set(S["kosci"]), "siatka na każdą kość")
+            self.assertTrue(3500 <= S["trojkaty"] <= 5600, (p["id"], S["trojkaty"]))
+            wys = max(s["srodek"][1] + s["rozmiar"][1] / 2 for s in S["kosci"].values()) * p.get("skala", 1.0)
+            self.assertLess(abs(wys - R["wysokosc"]), 0.16, (p["id"], wys, R["wysokosc"]))
+            self.assertEqual(S["swieci"], p["rzadkosc"] in ("epicki", "legendarny"), "świecą tylko epickie i legendarne")
+            self.assertTrue(stan[p["id"]]["wstawione"] and stan[p["id"]]["moderacja"] == "Approved", p["id"])
 
     def test_2c_plansze_i_portrety_z_blendera(self):
         modele = [(p["id"], p["id"]) for p in Z_KLOCKOW]

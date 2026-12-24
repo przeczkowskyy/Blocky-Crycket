@@ -407,9 +407,19 @@ def rigi(U):
     Pety z rigiem zastępczym dostają tylko moduł-odnośnik: luau_zastepczego_rigu."""
     from swiat.pety_proba.pety_siatki import rig_siatek
     zast = zastepcze_rigi(U)
-    return {p["id"]: rig_siatek(p["id"], p.get("skala", 1.0)) if p.get("siatki")
-            else rig_modelu(_postac_z_modulu(p["id"], p["id"]), p.get("skala", 1.0)) for p in U["pety"]
-            if p["id"] not in zast}
+    return {p["id"]: rig_gladki(p) if p.get("siatki") == "v3" else rig_siatek(p["id"], p.get("skala", 1.0)) if p.get("siatki")
+            else rig_klockow(p) for p in U["pety"] if p["id"] not in zast}
+
+
+def rig_klockow(p):
+    """Rig peta z brył modelu swiat/postacie/<id>.py (kości, klipy, zaczep głowy; bryły w `czesci`)."""
+    return rig_modelu(_postac_z_modulu(p["id"], p["id"]), p.get("skala", 1.0))
+
+
+def rig_gladki(p):
+    """Gładki pet krainy (D-341, "siatki": "v3"): kości, klipy, zaczep i wysokość z rigu z klocków, wygląd z siatek
+    ReplicatedStorage/PetySiatki/<id>. Usunięcie pola `siatki` w ustawienia.json przywraca bryły."""
+    return {k: v for k, v in dict(rig_klockow(p), czesci=[], materialy=[], siatki=p["id"]).items() if k != "uwagi"}
 
 
 def nazwa_rigu(model_id, U=None):
@@ -637,6 +647,11 @@ def luau_danych(D):
 
 
 def luau_rigu(R):
+    if R.get("siatki") and R.get("glowa"):
+        return ("--[[\n\t%s — rig gładkiego peta (D-341): kości i klipy z modelu swiat/postacie (%s, skala %s), wygląd z siatek\n"
+                "\tReplicatedStorage/PetySiatki/%s (swiat/pety_proba/pety_siatki.py). WYGENEROWANY przez swiat/pety_proba/dane_petow.py.\n"
+                "\tUkład jak w rigach z klocków (przód −Z, początek = ziemia pod petem). NIE EDYTUJ RĘCZNIE.\n]]\n"
+                % (nazwa_rigu(R["id"]), R["id"], _liczba(R["skala"]), R["id"]) + STRAZNIK + _luau(R) + "\n")
     if R.get("siatki"):
         return ("--[[\n\t%s — rig peta z siatek Blendera (swiat/postacie/wynik/%s/%s_rig.json, skala %s), WYGENEROWANY przez\n"
                 "\tswiat/pety_proba/dane_petow.py. Siatki: ReplicatedStorage/PetySiatki/%s (swiat/pety_proba/pety_siatki.py).\n"

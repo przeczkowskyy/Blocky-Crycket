@@ -51,9 +51,11 @@ tags: [produkcja, zadania]
 - [x] Bronie w mocniejszym stylu: pierwsza partia 12 sztuk, styl przyjęty przez Pawła (D-340) · agent Pawła · #gra/bc · ✅ 2026-12-24
 - [x] Bronie w mocniejszym stylu: trzy poprawki i Las do oceny (25 z 30 broni) · agent Pawła · #gra/bc · ✅ 2026-12-24
 - [x] Paweł: ocenić styl trzech nowych broni z pilota — przyjęty (D-345) · Paweł · #gra/bc · ✅ 2026-12-24
-- [ ] Bronie od nowa według ikon (D-342): pilot przyjęty (D-345), w toku trzymanie łuku z próbnym kosturem i sześć broni Wojownika, potem reszta łuków, bronie Maga i siedem tarcz; wgranie dopiero po osobnej zgodzie Pawła · agent Pawła · #gra/bc
+- [ ] Bronie od nowa według ikon (D-342): pilot przyjęty (D-345), sześć broni Wojownika gotowych, w toku trzymanie łuku z próbnym kosturem, potem reszta łuków, bronie Maga i siedem tarcz; gotowe bronie wchodzą do gry w Studio od razu (D-346) · agent Pawła · #gra/bc
 - [x] Paweł: ocenić styl pięciu gładkich petów Lasu — przyjęty (D-341) · Paweł · #gra/bc · ✅ 2026-12-24
-- [ ] Pety w gładkim stylu (D-341): wszystkie sześć krain gotowe (24.12), w toku ostatnie poprawki czterech petów; wgranie dopiero po osobnej zgodzie Pawła · agent Pawła · #gra/bc
+- [x] Pety w gładkim stylu (D-341): 25 petów z pięciu krain jest w grze w Studio (D-346), gra nieopublikowana · agent Pawła · #gra/bc · ✅ 2026-12-24
+- [ ] Pety Lodowca (D-341): pięć modeli gotowych w plikach, wejdą do gry razem z krainą · agent Pawła · #gra/bc
+- [ ] Paweł: obejrzeć nowe pety w Studio, najlepiej na telefonie · Paweł · #gra/bc
 - [x] Walka: ciosy, uniki, kryty, dymki, powiadomienia o obrażeniach i efektach; bez zmian obrażeń i szans — w Studio, sprawdzone w Play ([[Walka v2 — silnik, klasy i umiejętności]]) · agent Pawła · #gra/bc · ✅ 2026-12-24
 - [ ] Paweł: obejrzeć nowe ciosy, krytyki i dymki w Studio oraz na telefonie · Paweł · #gra/bc
 - [x] Panel admina: testowanie gry w Studio (walki, animacje, sceny, okna, dane) — sprawdzone w Play (`swiat/panel_admina/README.md`) · agent Pawła · #gra/bc · ✅ 2026-12-24

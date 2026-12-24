@@ -2443,7 +2443,7 @@ Gra: bc
 - **Najpierw poprawki:** peleryna Acornego, tył głowy Grove Fawn i świetliki Glow Owl.
 - **Potem 25 petów:** Bagno, Dżungla, Pustynia, Góry i Lodowiec.
 - **Bez zmian:** animacje, szkielet, rozmiar, statystyki i szanse.
-- **Bez zgody:** wgranie do Roblox i podmiana w grze (osobne pytanie po obejrzeniu gotowych petów).
+- **Wgranie i podmiana w Studio:** zgoda w D-346.
 
 ### D-342 Od nowa według ikon tylko bronie startowe, legendy i Unique
 ✅ zatwierdzona · przedmioty / modele · 2026-12-24 · źródło: Paweł na czacie z agentem 24.12, w odpowiedzi na pytanie „Którą opcję wybierasz dla broni: A, B czy C?”: „A” · zdecydował: Paweł 2026-12-24
@@ -2452,7 +2452,7 @@ Gra: bc
 - **Reszta broni:** zostaje dzisiejsza. Obrót ostrza dostaje tylko broń, której to pomaga.
 - **Lista (24 bronie):** 3 startowe, 15 legend z krain i 6 Unique. Setów premium nie rusza, bo mają nowe modele.
 - **Tarcze:** siedem tarcz (legendy i Unique) powstaje po broniach; propozycja agenta, Paweł potwierdził 24.12.2026 („oki to tak zrob”).
-- **Bez zgody:** wgranie do Roblox i podmiana w grze (osobne pytanie po obejrzeniu gotowych broni).
+- **Wgranie i podmiana w Studio:** zgoda w D-346.
 
 ### D-343 Serial, odcinek 3: scenariusz „My First Boss Fight”
 ✅ zatwierdzona · marketing / serial · 2026-12-24 · źródło: Karol na czacie z agentem 24.12: „Akceptuję scenariusz trzeciego odcinka, rób ścieżkę dźwiękową” · zaproponował: Claude Code · zdecydował: Karol 2026-12-24
@@ -2475,4 +2475,10 @@ Gra: bc
 - **Co:** reszta broni z listy D-342 powstaje w stylu pilota (`swiat/postacie/wynik/bronie_v4/pilot.jpg`).
 - **Łuk:** poprawić kształt i to, jak kot go trzyma w spoczynku i przy strzale; dotyczy wszystkich siedmiu łuków z listy.
 - **Kolejność:** łuk i jeden kostur na próbę, równolegle sześć broni Wojownika, potem reszta łuków i broni Maga, na końcu siedem tarcz.
-- **Bez zgody:** wgranie do Roblox i podmiana w grze (osobne pytanie po obejrzeniu gotowych broni).
+- **Wgranie i podmiana w Studio:** zgoda w D-346.
+
+### D-346 Nowe pety i bronie wchodzą do gry w Studio bez pytania
+✅ zatwierdzona · pety / przedmioty / wdrożenie · 2026-12-24 · źródło: Paweł na czacie z agentem 24.12: „Nie pytaj mnie o wgrywanie, tylko od razu sobie wgraj” · zdecydował: Paweł 2026-12-24
+Gra: bc
+- **Co:** gotowe i sprawdzone modele z serii D-341 (pety) i D-342 / D-345 (bronie) agent od razu wgrywa do Roblox i podmienia w Studio.
+- **Odczytanie agenta:** zgoda dotyczy tylko tych serii. Publikacja gry dalej wymaga osobnej zgody.

@@ -2,7 +2,7 @@
 """Próba modeli, klipów i efektów petów jednego jajka w Play (moduł EfektyPetow). Sama włącza i wyłącza Play (przez
 tools/studio_mcp.py — znacznik próby chroni prawdziwy zapis gracza), niczego nie zapisuje ani nie publikuje.
 
-    python -B swiat/pety_proba/testy/proba_efektow.py <folder wyników POZA repo> [las|bagno|dzungla|pustynia|gory]
+    python -B swiat/pety_proba/testy/proba_efektow.py <folder wyników POZA repo> [las|bagno|dzungla|pustynia|gory] [--studio <id>]
 
 1. pięć petów obok siebie (haczyk "pokaz"): seria zrzutów, w niej popisy epickiego i legendarnego oraz psoty;
 2. epicki i legendarny kupione haczykiem, ustawione jako aktywne, marsz postacią: ślad kwiatów, smugi;
@@ -34,12 +34,18 @@ FPS = ('local n, t0 = 0, os.clock() while os.clock() - t0 < 2 do game:GetService
 
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
-    out = sys.argv[1]
-    jajko, PETY = JAJKA[sys.argv[2] if len(sys.argv) > 2 else "las"]
+    argi = sys.argv[1:]
+    studio = None
+    if "--studio" in argi:                     # gdy otwartych jest kilka okien Studio
+        i = argi.index("--studio")
+        studio = argi[i + 1]
+        del argi[i:i + 2]
+    out = argi[0]
+    jajko, PETY = JAJKA[argi[1] if len(argi) > 1 else "las"]
     os.makedirs(out, exist_ok=True)
     with StudioMCP() as s:
         s.studios(wait=15)
-        sid = wybierz_studio(s, None)
+        sid = wybierz_studio(s, studio)
 
         def luau(kod, dm):
             r = s.call("execute_luau", {"code": kod, "datamodel_type": dm, "studio_id": sid}, timeout=60)

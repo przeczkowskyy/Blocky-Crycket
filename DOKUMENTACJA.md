@@ -322,6 +322,8 @@ Blocky&Crycket/
 | `src/shared/Config.luau` | wspólna konfiguracja serwera i klienta (na razie nazwa gry) |
 | `swiat/postacie/koty_ras_v3*.py` | gładkie koty ras: wszystkie siedem w Studio (D-337, D-339), gra nieopublikowana; wgranie, podmiana i cofnięcie: `koty_ras_v3_roblox.py` |
 | `swiat/postacie/przymiarka_v3.py` | przymiarka wszystkich przedmiotów z gry (zbroje, bronie, tarcze, kołczany) na gładkim kocie: przebicia, prześwity, ruch, plansze |
+| `swiat/postacie/pety_v3*.py`, `swiat/pety_proba/pety_v3_gra.py`, `pety_siatki.py` | gładkie pety (D-341): modele w Blenderze, plik na każdą kość, wgranie i wstawienie do `ReplicatedStorage/PetySiatki`; 25 petów w Studio od 24.12.2026, gra nieopublikowana; powrót do brył: usunąć `"siatki": "v3"` w `swiat/pety_proba/ustawienia.json` i wdrożyć `zbuduj.py --skrypty` |
+| `swiat/postacie/bronie_ikony_v4*.py`, `bronie_v4_gra.py` | bronie startowe, legendy i Unique od nowa według ikon (D-342, D-345): modele i podmiana samych siatek w `ReplicatedStorage/BronieKlas` |
 | `src/shared/StrojeKota.luau` | 💡 stroje na kocie gracza: bryły przedmiotów przypinane do kości kota, osłony uszu z uszu rasy (D-183); podgląd `tools/studio/koty_zestawy_podglad.py` |
 | `src/shared/KlipyKota/` | 💡 14 klipów ruchu kota jako dane i odtwarzacz (tory jak `AnimationTrack`) — ruch kota w świecie działa także w opublikowanej grze; konwerter `tools/studio/klipy_kota_z_animsaves.py`, próba `tools/studio/klipy_kota_proba_play.py` |
 | `src/server/KotyKlatkiPorzadki.server.luau` | 💡 poza Studio usuwa na starcie foldery `AnimSaves` z `KotyRasSwiat` i `WyborKlasyModele` (91 tys. obiektów mniej dla gracza) |

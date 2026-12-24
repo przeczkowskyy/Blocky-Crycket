@@ -37,7 +37,7 @@ def mszysta_myszka(m):
                 continue                                          # miejsce na pyszczek
             q = _elip(C, (S[0] - 0.95, S[1] - 0.95, S[2] - 0.95), az, w)
             kepy.append(m.kula(q, (rozm, rozm, rozm)))
-    kepy.append(m.kula((0.05, 4.95, 1.55), (1.75, 1.05, 1.1)))         # kępka nad czołem
+    kepy.append(m.kula((0.05, 4.8, 1.5), (1.75, 1.0, 1.05)))         # kępka nad czołem
     mech = B.suma(kula, *kepy, k=0.1 * s)
     plamy = [(_elip(C, (S[0] + 0.4, S[1] + 0.4, S[2] + 0.4), az, w), r) for az, w, r in
              ((85, 24, 0.5), (130, 50, 0.45), (175, 18, 0.55), (-85, 24, 0.5), (-130, 50, 0.45), (140, -12, 0.4), (-145, -10, 0.45), (0, 62, 0.42))]
@@ -56,18 +56,25 @@ def mszysta_myszka(m):
     malunek = malowane(buzia, *_rumience(m, baza, 1.45, 2.92, 0.33, 0.22), *m.usmiech(baza, 2.6, 0.8, 0.09, "3A2A1E"))
     nosek = m.plama(baza, 0, 3.08, 0.25, 0.18, "F0708A")
     ptaszki = _ptaszki(m, mech, [(0, 4.1, 0), (-0.9, 3.6, 0), (0.9, 3.6, 0), (0, 2.9, 0), (-1.0, 2.3, 0), (1.0, 2.3, 0)], 0.2, 0.055, "2C5A1C")
-    kw = _kwiat(m, B.na_powierzchni(mech, m.v(0.85, 3.6, 0), (0, 0.45, -1))[0] / s + (0, -0.06, 0.12), -28, 180, 0.66, "FFFFFF", "FFD257")      # kwiatek z tyłu
-    m.b("Tulow", "Tulow", [(mech, malowane(zielen, *ptaszki)), Cz(twarz, malowane(malunek, nosek), 0.0)] + kw, tri=1900, h=0.028, uv=1.3, cien=CIEN, moc=0.5)
+    # kwiatek z tyłu: na czubku kępki, osobna bryła (w siatce mchu ginął przy upraszczaniu), płatki pochylone za kępką
+    c, n = B.na_powierzchni(mech, m.v(_elip(C, (3.4, 3.4, 3.2), -150, 24)), _elip((0, 0, 0), (2, 2, 2), -150, 24))
+    M_, r = B.uklad(n), 0.86
+    kw = [Cz(m.kula(c / s + n * 0.12, (r * 0.4, r * 0.4, r * 0.3), (0, 0, 0)), "FFD257")]
+    for i in range(5):
+        R = M_ @ B.obr(0, 0, 72 * i) @ B.obr(14, 0, 0)
+        kw.append(Cz(B.elipsoida(c + n * m.sk * 0.06 + R @ m.v(0, r * 0.36, 0), m.v(r * 0.23, r * 0.3, r * 0.1), R), "FFFFFF", 0.004))
+    m.b("Kwiatek", "Tulow", kw, tri=260, h=0.011, uv=1.4, cien="8A9AC0", moc=0.3)
+    m.b("Tulow", "Tulow", [(mech, malowane(zielen, *ptaszki)), Cz(twarz, malowane(malunek, nosek), 0.0)], tri=1900, h=0.028, uv=1.3, cien=CIEN, moc=0.5)
     m.oczy(baza, 0.92, 3.68, 0.53, 0.66, "8CC63E", MASKA, kosc="Tulow")
 
     for zn, st in ((1, "L"), (-1, "P")):
-        ucho = m.kula((zn * 1.88, 5.75, 0.1), (2.45, 2.45, 0.95), (0, 0, zn * -24))
+        ucho = m.kula((zn * 1.92, 5.75, 0.1), (2.4, 2.45, 0.95), (0, 0, zn * -24))
 
         def ucho_kol(P, N):
             K = np.tile(B.hexc(M), (len(P), 1))
             return B.mies(K, B.hexc(M_C), 0.85 * B.gl(0.1, -0.5, N[:, 2]))
         cz = [(ucho, malowane(ucho_kol, m.plama(ucho, zn * 1.9, 5.72, 0.8, 0.82, "FF93A2", z=0.1, miekko=0.08))),
-              Cz(m.kula((zn * 1.42, 4.95, 0.3), (1.1, 0.8, 0.95)), M, 0.08)]
+              Cz(m.kula((zn * 1.52, 4.95, 0.3), (1.05, 0.8, 0.95)), M, 0.08)]
         if st == "L":                                              # pomarańczowa metka na sznurku
             c = (2.82, 4.72, 0.72)
             met = m.kostka(c, (1.05, 0.72, 0.2), 0.09, (0, 0, -14))
@@ -267,14 +274,15 @@ def maly_narwal(m):
     C, S = (0, 3.9, -0.4), (4.3, 3.8, 5.6)
     cetki = [(_elip(C, S, az, w), r) for az, w, r in ((118, 48, 0.3), (150, 28, 0.32), (100, 22, 0.26), (-112, 40, 0.3), (-145, 52, 0.26), (-128, 16, 0.3), (180, 38, 0.3),
                                                       (165, 60, 0.22), (-95, 26, 0.2), (135, 10, 0.2))]
-    m.b("Tulow", "Tulow", [(B.suma(m.kula(C, S), m.kula((0, 3.15, -0.15), (3.6, 2.7, 4.9)), k=0.3 * s), dwa_kolory(cetki))], tri=560, h=0.03, uv=1.15, cien=CIEN, moc=0.3)
+    m.b("Tulow", "Tulow", [(B.suma(m.kula(C, S), m.kula((0, 3.15, -0.15), (3.6, 2.7, 4.9)), k=0.3 * s), dwa_kolory(cetki))], tri=640, h=0.03, uv=1.15, cien=CIEN, moc=0.3)
 
     gl = m.kostka((0, 4.1, 1.35), (4.35, 3.75, 4.0), 1.8)
     grzbiet = m.kula((0, 5.88, 0.0), (0.7, 0.55, 1.9))
     cg = [((1.3, 5.55, 0.3), 0.24), ((-1.45, 5.4, 0.1), 0.26), ((0.75, 5.85, 1.2), 0.16), ((-0.6, 5.9, 0.9), 0.18)]
     m.b("Glowa", "Glowa", [(gl, malowane(dwa_kolory(cg), *_rumience(m, gl, 1.72, 3.72, 0.38, 0.25, z=1.35), m.luk(gl, 3.32, 1.1, 0.3, 0.12, "26305E", z=1.35),
                                          m.plama(gl, -1.2, 5.75, 0.4, 0.13, "A8C4FF", z=1.6, kier=(-0.2, 0.7, 0.7), moc=0.85))), Cz(grzbiet, GR_C, 0.1)],
-        tri=900, h=0.03, uv=1.5, cien=CIEN, moc=0.3)
+        tri=1000, h=0.03, uv=1.5, cien=CIEN, moc=0.3,
+        odejmij=[(m.kula((zn * 2.35, 3.05, 0.2), (2.0, 1.6, 1.8)), 0.12 * s) for zn in (1, -1)])          # wybranie pod płetwy: pod spodem ten sam kolor tułowia
     m.oczy(gl, 1.22, 4.5, 0.6, 0.74, "B878FF", GR, z=1.35)
 
     kat = math.radians(48.0)
@@ -299,7 +307,7 @@ def maly_narwal(m):
         tri=460, h=0.016, uv=1.5, cien="5A3A8A", moc=0.35, polysk=0.35)
 
     for zn, st in ((1, "L"), (-1, "P")):
-        pl = m.wstega([(zn * 1.7, 3.25, 0.0), (zn * 2.4, 3.04, 0.0), (zn * 3.15, 2.76, -0.12), (zn * 3.7, 2.52, -0.38)], (0.45, 0.68, 0.55, 0.08), (0.18, 0.22, 0.18, 0.07), n=(zn * 0.35, 1, 0))
+        pl = m.wstega([(zn * 1.8, 3.18, 0.15), (zn * 2.4, 3.0, 0.15), (zn * 3.15, 2.74, 0.02), (zn * 3.72, 2.5, -0.26)], (0.36, 0.66, 0.55, 0.08), (0.18, 0.22, 0.18, 0.07), n=(zn * 0.35, 1, 0))
 
         def pletwa(P, N, ws=pl):
             t, u, _v = ws.param(P)
@@ -341,7 +349,7 @@ def mamucik(m):
     tl = B.suma(m.kula((0, 3.2, -1.1), (4.7, 4.1, 5.0)), m.kula((0, 4.9, -0.4), (2.7, 1.9, 2.4)), k=0.35 * s)
     fut = _futro(m, barwa(FU), FU_C, (1.95, 2.75, 3.6), n=13, amp=0.17, szer=0.36, moc=0.65, os_=(0, -1.1), gdzie=lambda x, y, z: B.gl(0.9, 0.1, z))
     kepki = _ptaszki(m, tl, [(0, 4.3, 0), (-0.7, 3.9, 0), (0.7, 3.9, 0)], 0.24, 0.06, WL_C)
-    m.b("Tulow", "Tulow", [(tl, malowane(fut, *kepki))], tri=480, h=0.03, uv=1.1, cien=CIEN, moc=0.35)
+    m.b("Tulow", "Tulow", [(tl, malowane(fut, *kepki))], tri=460, h=0.03, uv=1.1, cien=CIEN, moc=0.35)
 
     gl = m.kostka((0, 5.02, 1.2), (4.7, 4.15, 3.95), 1.95)
 
@@ -349,20 +357,26 @@ def mamucik(m):
         x, y, z = (P / s).T
         K = np.tile(B.hexc(FU), (len(P), 1))
         K = B.mies(K, B.hexc(FU_J), 0.55 * B.gl(1.1, 0.4, np.hypot(x / 1.2, (y - 4.2) / 0.9)) * (z > 1.5))
-        return B.mies(K, B.hexc(WL), B.gl(1.06, 0.92, np.hypot((np.abs(x) - 1.05) / 0.4, (y - 6.4) / 0.17)) * (z > 1.5))
+        return B.mies(K, B.hexc(WL), B.gl(1.06, 0.92, np.hypot((np.abs(x) - 1.1) / 0.36, (y - 6.42) / 0.13)) * (z > 1.5))
     kepki = _ptaszki(m, gl, [(0, 5.6, 0), (-0.8, 5.2, 0), (0.8, 5.2, 0), (0, 4.6, 0)], 0.24, 0.06, WL_C)
-    kosm = []                                                      # zmierzwiona czupryna: grube, zaokrąglone kosmyki na boki i do przodu
-    for x0, z0, x1, y1, z1, r in ((0.0, 1.2, 0.35, 8.05, 1.5, 0.72), (0.6, 1.4, 1.45, 7.75, 1.75, 0.62), (-0.55, 1.3, -1.2, 7.95, 1.4, 0.64), (0.5, 2.0, 0.95, 7.2, 2.95, 0.52),
-                                  (-0.3, 2.0, -0.35, 7.3, 3.05, 0.54), (-0.9, 1.7, -1.5, 7.1, 2.45, 0.5), (1.0, 1.1, 1.95, 7.05, 1.2, 0.52), (-0.9, 1.0, -1.95, 7.1, 1.0, 0.52),
-                                  (0.4, 0.5, 0.75, 7.7, -0.05, 0.6), (-0.4, 0.5, -0.5, 7.75, -0.15, 0.6), (0.0, 0.3, 0.15, 7.0, -0.75, 0.52)):
-        kosm.append(m.kapsula((x0, 6.8, z0), (x1, y1, z1), r, 0.24))
-    czup = B.suma(m.kula((0, 6.85, 1.2), (2.5, 1.3, 2.3)), *kosm, k=0.05 * s)
+    kosm = []                                                      # grzywka z ikony: miękkie, zaokrąglone kosmyki leżące na głowie
+    for x0, y0, z0, x1, y1, z1, r0, r1 in (
+            (-0.25, 7.1, 1.4, -0.42, 6.86, 2.5, 0.54, 0.42), (0.35, 7.1, 1.4, 0.4, 6.98, 2.52, 0.46, 0.33), (0.8, 7.1, 1.3, 1.08, 7.0, 2.28, 0.44, 0.31),      # nad czołem
+            (-0.8, 7.1, 1.3, -1.18, 6.97, 2.25, 0.46, 0.35), (1.0, 7.0, 1.2, 1.62, 6.92, 1.8, 0.44, 0.31), (-1.0, 7.0, 1.2, -1.7, 6.76, 1.72, 0.48, 0.4),
+            (1.0, 7.0, 0.9, 1.88, 6.64, 1.05, 0.5, 0.4), (-1.0, 7.0, 0.9, -1.86, 6.84, 0.98, 0.44, 0.31), (0.9, 7.0, 0.7, 1.68, 6.88, 0.35, 0.44, 0.31),       # boki
+            (-0.9, 7.0, 0.7, -1.66, 6.62, 0.26, 0.5, 0.41), (0.6, 7.0, 0.5, 0.95, 6.66, -0.24, 0.5, 0.41), (0.2, 7.0, 0.5, 0.22, 6.84, -0.5, 0.46, 0.33),       # tył
+            (-0.3, 7.0, 0.5, -0.55, 6.6, -0.42, 0.5, 0.42), (-0.7, 7.0, 0.5, -1.18, 6.86, -0.08, 0.46, 0.32),
+            (0.45, 7.35, 0.9, -0.72, 7.9, 1.3, 0.62, 0.42), (0.45, 7.35, 1.0, 1.18, 7.7, 1.2, 0.52, 0.34), (-0.4, 7.35, 0.8, -1.28, 7.5, 0.72, 0.5, 0.34),       # czubek
+            (0.15, 7.4, 1.1, 0.3, 7.68, 1.75, 0.5, 0.33), (0.1, 7.35, 0.7, 0.4, 7.74, 0.05, 0.52, 0.34)):
+        kosm.append(m.kapsula((x0, y0, z0), (x1, y1, z1), r0, r1))
 
     def wlosy(P, N):
         x, y, z = (P / s).T
-        a = np.arctan2(x, z - 1.2) / (2 * np.pi) * 14
-        return B.mies(np.tile(B.hexc(WL), (len(P), 1)), B.hexc(FU_J), 0.55 * B.gl(0.55, 0.95, _tri(a + y * 0.35)) * B.gl(6.9, 7.3, y))
-    m.b("Glowa", "Glowa", [(gl, malowane(mordka, *_rumience(m, gl, 1.88, 4.72, 0.38, 0.25, z=1.2), *kepki)), Cz(czup, wlosy, 0.03)], tri=1150, h=0.03, uv=1.35,
+        D = np.sort(np.stack([k(P) for k in kosm], 1), 1) / s
+        K = B.mies(np.tile(B.hexc(WL), (len(P), 1)), B.hexc(FU), 0.75 * B.gl(0.35, 0.95, N[:, 1]) * B.gl(6.85, 7.4, y))
+        return B.mies(K, B.hexc(WL_C), 0.85 * B.gl(0.075, 0.02, D[:, 1] - D[:, 0]))              # ciemna linia między kosmykami
+    m.b("Czupryna", "Glowa", [(B.suma(m.kula((0, 6.85, 1.05), (3.0, 1.6, 2.75)), *kosm, k=0.05 * s), wlosy)], tri=680, h=0.024, uv=1.35, cien=CIEN, moc=0.4)
+    m.b("Glowa", "Glowa", [(gl, malowane(mordka, *_rumience(m, gl, 1.88, 4.72, 0.38, 0.25, z=1.2), *kepki))], tri=560, h=0.03, uv=1.35,
         cien=CIEN, moc=0.4)
     m.oczy(gl, 1.2, 5.55, 0.56, 0.7, "3FD8D0", FU, z=1.2)
 
@@ -426,7 +440,7 @@ def mamucik(m):
             p = B.na_powierzchni(tl, m.v(0, 2.5, zc + dz), (zn, 0, 0))[0] / s + (zn * 0.16, 0, 0)
             p = p + (zn * 0.06, -0.06, 0)
             cz += [Cz(m.kula(p, (0.4, 0.4, 0.4)), ZL_J), Cz(m.kapsula(p - (0, 0.24, 0), p - (zn * 0.05, 0.66, 0), 0.1, 0.24), ZL)]
-    m.b("Derka", "Derka", cz, tri=760, h=0.026, uv=1.2, cien="8A3A08", moc=0.35)
+    m.b("Derka", "Derka", cz, tri=640, h=0.026, uv=1.2, cien="8A3A08", moc=0.35)
 
     for zn, st in ((1, "L"), (-1, "P")):
         for para, z in (("Przod", 0.45), ("Tyl", -2.55)):
@@ -442,15 +456,19 @@ def mamucik(m):
     m.b("Ogon", "Ogon", [(_krzywa(m, [(0, 3.7, -3.4), (0, 3.05, -3.8), (0, 2.5, -4.02)], (0.27, 0.23, 0.2), 5), FU),
                          Cz(m.kula((0, 2.25, -4.1), (0.72, 0.8, 0.72)), WL, 0.04), Cz(m.kapsula((0, 2.15, -4.12), (0, 1.6, -4.22), 0.3, 0.05), WL, 0.06)], tri=150, h=0.022, cien=CIEN)
 
-    for kosc, p, zn in (("Zorza1", (2.7, 7.3, -0.6), 1), ("Zorza2", (-2.7, 7.0, -0.6), -1)):         # druga nieco wyżej niż dziś: nie przecina czupryny
-        pk = [(p[0] - zn * 0.45 * (2 * u) ** 2, p[1] + 0.24 * math.sin((u + 0.5) * 6.4), p[2] + u * 2.9) for u in (-0.5, -0.25, 0.0, 0.25, 0.5)]
-        ws = m.wstega(pk, (0.1, 0.32, 0.36, 0.32, 0.1), (0.05, 0.1, 0.12, 0.1, 0.05), n=(1, 0, 0))
+    # strzępy zorzy: falujące wstęgi po łuku wokół osi swojej kości (krążą nad głową, więc leżą wyżej niż grzywka)
+    for kosc, r, y0, zn in (("Zorza1", 2.85, 7.8, 1), ("Zorza2", 3.2, 7.3, -1)):
+        pk = []
+        for u in np.linspace(-1, 1, 11):
+            a = math.radians(90 + 52 * u)
+            pk.append((zn * r * math.sin(a), y0 + 0.27 * math.sin(u * 5.6), -0.6 + r * math.cos(a)))
+        ws = m.wstega(pk, (0.14,) + (0.34,) * 9 + (0.14,), (0.06,) + (0.1,) * 9 + (0.06,), n=(1, 0, 0), ile=40)
 
         def wstazka(P, N, ws=ws, zn=zn):
             t, u, _v = ws.param(P)
             K = B.paleta([B.hexc(h) for h in ZORZA[1:]], t if zn > 0 else 1 - t)
-            return B.mies(K, np.ones(3), 0.45 * B.gl(0.5, 0.0, np.abs(u + 0.25)))
-        m.b(kosc, kosc, [(ws, wstazka)], tri=170, h=0.014, uv=1.3, bez_cienia=True, polysk=0.35)
+            return B.mies(K, np.ones(3), 0.55 * B.gl(0.24, 0.0, np.abs(u + 0.3)))
+        m.b(kosc, kosc, [(ws, wstazka)], tri=200, h=0.014, uv=1.3, bez_cienia=True, polysk=0.35)
 
 
 PETY = {"mszysta_myszka": mszysta_myszka, "pingwin_slizgacz": pingwin_slizgacz, "maly_mors": maly_mors, "maly_narwal": maly_narwal, "mamucik": mamucik}
