@@ -71,6 +71,14 @@ tags: [marketing, film, blender, serial, know-how, pipeline]
 - **Podgląd ruchu całości** (270×480, 6 próbek) trwa 8–10 minut; wykrywacz przenikania dla wszystkich ujęć ok. 2 minut na procesorze.
 - **Fałszywe alarmy wykrywacza:** otwarta skorupa (namiot, chusta, rant talerza) i łapa zaciśnięta na uchwycie. Każdy inny wynik trzeba obejrzeć.
 
+## Szybki render i składanie: lekcje z odcinka 2
+- **13 próbek zamiast 48 skraca klatkę z 8,9 do 2,7 sekundy.** Futro, kamień i oczy wyglądają tak samo. Różnicę widać tylko wewnątrz przezroczystych ciał: bąbelki w slimie się rozmywają. Zbliżenia slime'a renderować na 40 próbkach, resztę na 16–20.
+- **Film składa się w trakcie renderu:** każde gotowe ujęcie od razu dostaje kolor, dźwięk i napisy (`montaz2.py --od … --do …`), a `sklej.sh` łączy kawałki klatka w klatkę. Cały film był gotowy półtorej minuty po ostatniej klatce.
+- **Tablica wszystkich podpisów** przed sklejeniem: po jednej klatce z każdego podpisu. Podpisy w trzech miejscach zasłaniały oczy albo pysk, choć w planie wyglądały dobrze.
+- **Tytuł okładki w środkowych 3:4 kadru**, bo tak przycina siatka profilu na Instagramie. Kadr przesuwa opcja `--dol` w `okladka2_kadr.py`.
+- **Po przerwaniu zadania w Windows Blender działa dalej** i zajmuje kartę. Trzeba zatrzymać go osobno, po wierszu poleceń.
+- **Dwa pliki:** wersja do wgrania ok. 70 MB i lekka na telefon ok. 25 MB. Oryginał w pełnej jakości zostaje poza repozytorium.
+
 ## Dźwięk: lekcje z odcinka 2
 - **Agent nie słyszy, więc sprawdza zrozumiałość transkrypcją.** Lokalny Whisper słucha najpierw każdego nagrania, a potem gotowego miksu. Wykrył „No” zamiast „Knock” i zdanie „A son?” utopione w pogłosie.
 - **Jednosylabowe kwestie generować w kilku głosach** i brać tę, którą transkrypcja rozpoznaje. Pogłos dopiero po słowie, nie na nim.

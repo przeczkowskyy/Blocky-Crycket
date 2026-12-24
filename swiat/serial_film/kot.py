@@ -325,7 +325,10 @@ def zbuduj(imie, paleta, skala=1.0, stroj="crycket", zageszcz=1.0):
         vr, fr = superel((0.195, 0.195, dlR / 2 + 0.13), 3.0, 12)
         F.futro(imie + "_ram_f", vr, fr, r, kon, 0.075, G, (0, 0.1, -1), None, (0, 0, -dlR / 2))
         vr, fr = superel((0.185, 0.185, dlP / 2 + 0.13), 3.0, 12)
-        F.futro(imie + "_prz_f", vr, fr, pr, kon, 0.075, G, (0, 0.1, -1), None, (0, 0, -dlP / 2))
+        # pod rękawem babci nie ma włosa, a ręka jest szczuplejsza: przy zgiętym łokciu nic nie przebija przez materiał
+        if stroj == "babcia":
+            vr = np.where(vr[:, 2:3] > -0.12, vr * np.array([0.62, 0.62, 0.55]), vr)
+        F.futro(imie + "_prz_f", vr, fr, pr, kon, 0.075, G, (0, 0.1, -1), (lambda p: p[:, 2] < -0.09) if stroj == "babcia" else None, (0, 0, -dlP / 2))
         lapa(imie, d, zn, k, G, tylko=(stroj == "tata"))
     for zn, s in ((1, "L"), (-1, "P")):
         u = pusty(imie + "_udo" + s, B["biodra"], (zn * 0.31, 0, -0.08))
@@ -438,6 +441,9 @@ def _stroj_babcia(K, G):
     obiekt(im + "_spod", siatka("spodnica", v, f, suk), B["spodnica"])
     for s in "LP":
         v, f = superel((0.25, 0.25, 0.34), 3.0, 12)
+        for o in B["ramie" + s].children_recursive:
+            if o.name.startswith(im + "_ram_f"):
+                o.hide_render = True
         obiekt(im + "_rekaw", siatka("rekawB", v, f, suk), B["ramie" + s], (0, 0, -0.18))
         v, f = superel((0.225, 0.225, 0.24), 3.0, 12)
         obiekt(im + "_rekaw2", siatka("rekawB2", v, f, suk), B["przed" + s], (0, 0, -0.12))

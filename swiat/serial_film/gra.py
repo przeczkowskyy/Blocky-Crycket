@@ -64,11 +64,12 @@ def graj(K, fn, N, zycie=1.0, ziarno=0, wiatr=0.0, mrug=(), po=None, rozbieg=16)
         c, s = math.cos(rad(-kier)), math.sin(rad(-kier))
         a_przod, a_bok = -(s * a[0] + c * a[1]), c * a[0] - s * a[1]
         pochyl = tu[0] + br[0]
+        wi = wiatr(t) if callable(wiatr) else wiatr                                # stały wiatr albo podmuch w czasie
         for _ in range(3):
             h = dt / 3
             for i in range(6):
-                ca = (max(0.0, pochyl) * 0.9 + 5 if i == 0 else -0.10 * max(0.0, pochyl)) + wiatr * (6 if i else 9) * (0.6 + szum(t - 0.08 * i, 50, 1.7))
-                cb = (-tu[2] - br[2] if i == 0 else 0) + wiatr * 7 * szum(t - 0.09 * i, 60, 1.4)
+                ca = (max(0.0, pochyl) * 0.9 + 5 if i == 0 else -0.10 * max(0.0, pochyl)) + wi * (6 if i else 9) * (0.6 + szum(t - 0.08 * i, 50, 1.7))
+                cb = (-tu[2] - br[2] if i == 0 else 0) + wi * 7 * szum(t - 0.09 * i, 60, 1.4)
                 fa = 90 * (ca - sz[i, 0]) - 9 * szv[i, 0] - a_przod * (22 if i == 0 else 9) - (szv[i - 1, 0] * 3.0 if i else 0)
                 fb = 80 * (cb - sz[i, 1]) - 8 * szv[i, 1] - a_bok * (20 if i == 0 else 8) - obr * (1.6 if i == 0 else 0.6) - (szv[i - 1, 1] * 3.0 if i else 0)
                 szv[i] += h * np.array([fa, fb])
@@ -93,6 +94,8 @@ def graj(K, fn, N, zycie=1.0, ziarno=0, wiatr=0.0, mrug=(), po=None, rozbieg=16)
         p["uchoP"] = (p["uchoP"][0] + u, p["uchoP"][1])
         pop = dict(poz=poz, v=v, kier=kier + tu[1] + br[1], g=g)
         C.poza(K, kl, p, t)
+        if "pysk" in K:                                                          # nowa buzia: uśmiech i mówienie naraz
+            K["pysk"](kl, p.get("usmiech", 0.0))
         if po:
             po(kl, t, K)
 

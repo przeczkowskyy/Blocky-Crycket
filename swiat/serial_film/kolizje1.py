@@ -19,15 +19,20 @@ import bpy  # noqa: E402
 from mathutils import Vector  # noqa: E402
 from mathutils.bvhtree import BVHTree  # noqa: E402
 
-import odcinek1 as o  # noqa: E402
+import importlib  # noqa: E402
+
+o = importlib.import_module("odcinek" + os.environ.get("ODC", "1"))
 
 nr = int(A[0])
-_, od, do, nazwa = o.UJECIA[(13 if nr == 17 else nr) - 1]
-N = int(round(do * o.KL)) - int(round(od * o.KL))
-c13 = int(round(o.CIECIE13 * o.KL))
-N = N - c13 if nr == 17 else (c13 if nr == 13 else N)
-AKTORZY = ("crycket", "babcia", "tata", "lapa")
-POMIN = ("deszcz", "mgla", "rozbryzg", "pyl", "dym", "plomien", "bruk", "kaluz", "ziemia", "tlo", "krop")
+if hasattr(o, "zakres"):
+    nazwa, od, N = o.zakres(nr)[:3]
+else:                                                                     # odcinek 1
+    _, od, do, nazwa = o.UJECIA[(13 if nr == 17 else nr) - 1]
+    N = int(round(do * o.KL)) - int(round(od * o.KL))
+    c13 = int(round(o.CIECIE13 * o.KL))
+    N = N - c13 if nr == 17 else (c13 if nr == 13 else N)
+AKTORZY = ("crycket", "babcia", "tata", "lapa", "slime", "bron", "mlotek", "talerzN", "latarnia", "straznik", "drutM")
+POMIN = ("deszcz", "mgla", "rozbryzg", "pyl", "dym", "plomien", "bruk", "kaluz", "ziemia", "tlo", "krop", "podloz", "trawa", "paproc", "liana", "lisc", "wior", "szmata", "skarpeta")
 o.R.nowa_scena()
 getattr(o, "u%d" % nr)(N, od)
 
@@ -89,6 +94,8 @@ for kl in list(range(1, N + 1, CO)) + [N]:
             a, b = p.min(axis=0), p.max(axis=0)
             for x, (c, d) in cele:
                 if (a > d).any() or (b < c).any():
+                    continue
+                if x.name.startswith("bron_petla"):                                # cienka włóczka z odwróconymi ścianami: fałszywe trafienia
                     continue
                 w = p[((p > c) & (p < d)).all(axis=1)]
                 if not len(w):

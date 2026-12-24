@@ -7,7 +7,7 @@ tags: [marketing, serial, scenariusz, tiktok, instagram, blender]
 
 > [!info] W skrócie
 > Rano babcia zabija dziurę w bramie gwoździami i mówi, że to był zły sen. Crycket ma jednak talerz, a na nim cztery słowa wydrapane pazurem: DON'T LOOK FOR ME. W nocy puka trzy razy. Coś odpukuje trzy razy… i puka czwarty raz. To mały slime, który powtarza wszystko, co usłyszy. Słyszał też tatę.
-> **Długość:** 69 s, 18 ujęć. **Stan (24.12.2026):** scenariusz przyjęty przez Karola, ścieżka dźwiękowa gotowa i czeka na odsłuch. Obrazu jeszcze nie ma: czeka na wolną kartę graficzną.
+> **Długość:** 69 s, 18 ujęć. **Stan (24.12.2026):** film gotowy. Karol o podglądzie z dźwiękiem: „WSPANIAŁY ODCINEK”, do poprawy była buzia kota i babci przy mówieniu — poprawiona. Karol o gotowym filmie (24.12, 23:46): „Świetny odcinek. Go też puszczę pod promo, ale to jutro”. Publikuje Karol 25.12.
 
 ## Po co ten odcinek
 | | |
@@ -82,13 +82,12 @@ Czasy są z gotowej ścieżki dźwiękowej (24.12.2026). Dokładne chwile zdarze
 | Krok | Karta graficzna | Szacunek |
 |---|---|---|
 | 1. Zgoda Karola na scenariusz | nie | ✅ 24.12 |
-| 2. Dźwięk całości i odsłuch Karola | nie | dźwięk ✅ 24.12 (17,8 kredytu), odsłuch czeka |
-| 3. Blocky, rekwizyty, ruch wszystkich ujęć, wykrywacz przenikania | nie, ale obciąża procesor, więc po renderach Sagi | ok. 2 godz. |
-| 4. Klatki próbne i podgląd ruchu całości | tak | ok. 0,5 godz. |
-| 5. Pełny render (ok. 1540 klatek) | tak | ok. 3 godz. |
-| 6. Montaż, okładka, opisy, kontrola | trochę | ok. 0,5 godz. |
+| 2. Dźwięk całości i odsłuch Karola | nie | ✅ 24.12 (17,8 kredytu); Karol słyszał całość w podglądzie ruchu |
+| 3. Blocky, rekwizyty, ruch wszystkich ujęć, wykrywacz przenikania | nie | ✅ 24.12 |
+| 4. Klatki próbne i podgląd ruchu całości | tak | ✅ 24.12 |
+| 5. Pełny render (1660 klatek) | tak | ✅ 24.12 |
+| 6. Montaż, okładka, opisy, kontrola | trochę | ✅ 24.12 |
 
-- **Karta graficzna jest na razie dla Sagi.** Kroków 3–6 nie zaczynamy, dopóki Karol nie da znać.
 - **Nowość względem odcinka 1:** Karol słucha całej ścieżki przed obrazem. Agent nie słyszy dźwięku, a w tym odcinku niesie on prawie wszystko.
 - **Kredyty (wydane):** 17,8 zamiast szacowanych 15: głosy i efekty 13,4, podkład 4,4. Nadwyżka to powtórki kwestii, które były niewyraźne.
 
@@ -97,12 +96,15 @@ Czasy są z gotowej ścieżki dźwiękowej (24.12.2026). Dokładne chwile zdarze
 - **Głos taty** to ten sam aktor co lektor, obniżony do dorosłego. Ojciec i syn brzmią jak rodzina, a głos da się powtórzyć w każdym odcinku.
 - **Slime** powtarza prawdziwy fragment zdania lektora, tylko wyżej. „Daddy?” zza deski to nagranie z odcinka 1, obniżone i z pogłosem.
 - **Sprawdzone pomiarem:** wszystkie kwestie w gotowym miksie rozpoznaje program do transkrypcji, głos jest o 9–40 dB głośniejszy od tła, puknięcia i gwoździe trafiają w czas z planu co do klatki lub dwóch.
-- **Niesprawdzone:** jak to brzmi dla człowieka. Agent nie słyszy, ocenia Karol.
+- **Do ulepszenia, gdy karta będzie wolna (ok. 55 min):** zbliżenia slime'a w ujęciach 14–18. W szybkim renderze bąbelki w środku są rozmyte, w dokładnym ostre. Film nadaje się do publikacji także bez tego.
+- **Ocena człowieka:** Karol obejrzał podgląd z dźwiękiem 24.12 i do dźwięku nie miał uwag.
 
-## Opisy do publikacji (szkic, po angielsku)
-- **TikTok:** Count the knocks. 🚪 The Gate Took My Dad, ep. 2 #roblox #storytime #cat #series
-- **Instagram:** My dad knocks three times. This thing knocked four. 🚪 The Gate Took My Dad, episode 2.
-- **Okładka:** deska z gwoździami i dwoje oczu w szparze, napis COUNT THE KNOCKS.
+## Opisy do publikacji (po angielsku)
+Pełne teksty i kroki: folder `Roblox filmy/Serial`, plik „Odcinek 2 - My Dad Knocks Three Times - opisy.txt”.
+- **TikTok:** My dad always knocks three times. Count the knocks 🐱🚪 The Gate Took My Dad, ep. 2 #roblox #robloxstory #animation #storytime #catcraftia
+- **Instagram (pierwsza linijka):** My dad always knocks three times. So count the knocks. 🐱🚪
+- **Komentarz do przypięcia:** How many knocks did YOU count? 👇
+- **Okładka:** Crycket przy desce z gwoździami i dwoje oczu w szparze, napis MY DAD KNOCKS THREE TIMES.
 
 ## Zdanie agenta (D-114)
 - **Najmocniejsze:** tytuł daje widzowi zasadę, a czwarte puknięcie ją łamie. To działa także na kogoś, kto nie widział odcinka 1.

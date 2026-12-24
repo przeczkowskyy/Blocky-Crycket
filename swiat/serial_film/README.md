@@ -1,6 +1,6 @@
 # Serial „The Gate Took My Dad” — film animowany w Blenderze z kodu
 
-Odcinek 1: 59,5 s, pion, 24 klatki/s, 16 ujęć. Modele, ruch, światło i kamera są w kodzie, więc każdą poprawkę da się powtórzyć co do klatki.
+Odcinek 1: 59,5 s, 16 ujęć. Odcinek 2: 69,2 s, 18 ujęć. Pion, 24 klatki/s. Modele, ruch, światło i kamera są w kodzie, więc każdą poprawkę da się powtórzyć co do klatki.
 Scenariusz: `B&C/Marketing/Serial — Dad Went to Get Milk (scenariusz, propozycja).md`. Metoda i lekcje: `B&C/Marketing/Filmy w Blenderze — jak je robimy.md`.
 Klatki, dźwięk i gotowy film leżą poza repozytorium: `%LOCALAPPDATA%\BlockyCrycket\marketing\` (`film/serial/`, `muzyka/s1e1/`, `lektor/s1e1/`, `efekty/s1e1/`).
 
@@ -13,6 +13,8 @@ sh swiat/serial_film/render.sh <katalog> [ujęcia…]                       # 4.
 python -B swiat/serial_film/kontrola1.py <katalog>                       # 5. braki, czarne klatki, skoki jasności, plansze do przejrzenia
 python -B swiat/serial_film/montaz1.py <katalog> <film.mp4>              # 6. obróbka koloru, napisy, dźwięk
 ```
+Odcinek 2: te same polecenia z `ODC=2` na początku (`proby.sh`, `render.sh`, `kolizje1.py`, `kontrola1.py`), a do tego `dzwiek2.py` i `montaz2.py`. Lista ujęć do `render.sh`: `1 2 … 12 19 13 … 18` (`u19` to druga część ujęcia 12).
+
 Jedno ujęcie od nowa: usuń folder `uNN` i puść `render.sh` z numerem ujęcia.
 
 ## Pliki
@@ -27,10 +29,12 @@ Jedno ujęcie od nowa: usuń folder `uNN` i puść `render.sh` z numerem ujęcia
 | `czasy1.py`, `odcinek1_lata.py` | chwile zdarzeń wspólne dla obrazu, napisów i dźwięku |
 | `odcinek1.py` | ujęcia (`u1`…`u17`; `u17` to druga część ujęcia 13) |
 | `dzwiek1.py` | plan dźwięku → `tools/marketing/sciezka.py` |
-| `czasy2.py`, `dzwiek2.py`, `odsluch2.py` | odcinek 2: chwile zdarzeń, ścieżka dźwiękowa i film do odsłuchu z opisem ujęć (obrazu jeszcze nie ma) |
-| `czasy3.py`, `dzwiek3.py`, `odsluch3.py` | odcinek 3: to samo; obraz czeka na zgodę |
-| `odsluch.py` | składanie filmu do odsłuchu, wspólne dla odcinków |
 | `montaz1.py` | poświata, krzywa, chłodne cienie, winieta, ziarno, napisy zgrane ze słowami, tabliczki |
+| `czasy2.py`, `dzwiek2.py`, `odcinek2.py`, `montaz2.py`, `okladka2_kadr.py` | to samo dla odcinka 2; napisy i korekcję barw bierze z `montaz1.py` |
+| `rekwizyty2.py` | leśny slime (przeciskanie, mowa, poświata), pęknięta deska, gwoździe, młotek, Rock on a Stick, talerz z napisem, namiot z kołdry |
+| `sklej.sh` | łączy kawałki filmu (`montazN.py … --od … --do …`) klatka w klatkę i dokłada całą ścieżkę dźwiękową; dzięki temu montaż idzie już w trakcie renderu |
+| `odsluch.py`, `odsluch2.py`, `odsluch3.py` | film do odsłuchu: dźwięk i opis ujęcia na ekranie, zanim powstanie obraz; `odsluch.py` jest wspólny |
+| `czasy3.py`, `dzwiek3.py` | odcinek 3: chwile zdarzeń i ścieżka dźwiękowa; obraz w przygotowaniu |
 | `kontrola1.py`, `tablica.py`, `proby.sh`, `render.sh` | sprawdzanie i render |
 | `kolizje1.py` | wykrywacz przenikania brył bez renderu (ok. 20 s na ujęcie): puścić przed pełnym renderem |
 | `okladka1_kadr.py`, `okladka1.py` | osobny kadr na okładkę (Blender) i tytuł na nim (Python) |

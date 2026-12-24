@@ -6,6 +6,15 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-24 23:55 · Claude Code u Karola (serial: odcinek 2 gotowy; moc komputera dla Sagi)
+- **Odcinek 2, „My Dad Knocks Three Times”:** film z dźwiękiem, okładka i opisy gotowe, 69 s. Leży w folderze `Roblox filmy/Serial`, w panelu jest raport z filmem, a klip czeka w zakładce Marketing.
+- **Karol (24.12, czat):** „Świetny odciek. Go też puszcze pod promo, ale to jutro. Powiedz sesji sagi że oddajemy mu całą moc obliczeniowa”.
+- **Zrobione od razu:** wszystkie rendery i testy serialu zatrzymane, sesje Sagi powiadomione. Obraz odcinka 3 czeka na wolny komputer.
+- **Sprawdzone:** komplet 1660 klatek, brak czarnych i skaczących, głośność −14,9 LUFS, każdy podpis obejrzany (w trzech miejscach przesunięte, bo zasłaniały oczy albo pysk).
+- **Niesprawdzone:** jak film wygląda po kompresji TikToka.
+- **Do ulepszenia:** zbliżenia slime'a w wyższej jakości, ok. 55 minut karty. Film nadaje się do publikacji także bez tego.
+- **Pliki:** [[Serial — odcinek 2, My Dad Knocks Three Times (scenariusz, propozycja)]], [[Serial — odcinek 3, My First Boss Fight (scenariusz, propozycja)]], [[Filmy w Blenderze — jak je robimy]], [[Zadania]], `swiat/serial_film/`.
+
 ## 2026-12-24 23:42 · Claude Code u Pawła (siedem nowych broni Wojownika w grze w Studio — gra nieopublikowana)
 - **Podstawa:** D-342, D-345 i D-346 (Paweł 24.12).
 - **W Studio:** Miecz Strażnika Gaju, Szabla Króla Topieli, Kamienny Młot Pancernika, Młot Strażnika Klepsydry, Bijak-Dzwon, Kordelas Złotej Ryby i Miecz Gromu. Zmieniły się same modele i zaczepy efektów; statystyki, chwyt i lista efektów zostały.

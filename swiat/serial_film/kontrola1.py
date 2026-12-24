@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Kontrola klatek odcinka 1 przed montażem.
+"""Kontrola klatek odcinka przed montażem (numer odcinka w ODC, domyślnie 1).
 
     python -B swiat/serial_film/kontrola1.py <katalog klatek> [--plansze <folder>] [ujęcia…]
 
@@ -16,10 +16,14 @@ import numpy as np
 from PIL import Image, ImageDraw
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from czasy1 import UJECIA  # noqa: E402
+import importlib  # noqa: E402
+
+UJECIA = importlib.import_module("czasy" + os.environ.get("ODC", "1")).UJECIA
 
 KL = 24
 SPODZIEWANE = {1: (1, 8), 2: (76, 84), 3: (1, 103), 4: (98, 113), 6: (24, 34), 12: (27, 60), 13: (1, 81), 16: (58, 67)}   # tu jasność ma skakać
+if os.environ.get("ODC") == "2":
+    SPODZIEWANE = {12: (58, 61), 16: (1, 40), 18: (80, 113)}
 
 
 def mala(p):

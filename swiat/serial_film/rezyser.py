@@ -31,7 +31,22 @@ def nowa_scena():
     return sc
 
 
+def pierwszenstwo():
+    """Render na karcie dostaje wyższy priorytet procesora (Windows): cudze obliczenia na wszystkich rdzeniach potrafią
+    spowolnić go trzykrotnie. Próby na procesorze (BC_PROCESOR) zostają w tle."""
+    if os.name != "nt" or os.environ.get("BC_PROCESOR"):
+        return
+    try:
+        import ctypes
+        k = ctypes.windll.kernel32
+        k.GetCurrentProcess.restype = ctypes.c_void_p
+        k.SetPriorityClass(ctypes.c_void_p(k.GetCurrentProcess()), 0x8000)
+    except Exception:
+        pass
+
+
 def ustaw(szer=1080, wys=1920, probki=48, ruch=True, mgla=True):
+    pierwszenstwo()
     sc = bpy.context.scene
     r, c = sc.render, sc.cycles
     r.resolution_x, r.resolution_y, r.resolution_percentage = szer, wys, 100
