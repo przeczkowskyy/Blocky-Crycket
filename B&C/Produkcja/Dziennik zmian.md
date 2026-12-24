@@ -6,6 +6,18 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-24 15:04 · Claude Code u Pawła (szkic „Sonic Fracture” z kotkiem — nic w grze)
+- **Prośba Pawła (24.12, czat):** atak piłkarski według arkusza „Sonic Fracture” (sześć kadrów): napisy jak poprzednio na pół ekranu, piłka ma wpaść do bramki, a piłkarzem ma być kotek z BLOCKY & CRYCKET.
+- **Szkic:** kopnięcie rozbija powietrze na świecące tafle, piłka leci przez fale dźwięku i wpada do siatki, na bramce rośnie kopuła z gwiazdkami; pętla 8,4 s.
+- **Kotek:** ten sam rudy model co u gracza, w białej koszulce, fioletowych spodenkach i słuchawkach z arkusza. Strój istnieje tylko w szkicu.
+- **Tło:** cukierkowa arena w niebie z odbiciem w posadzce, bo tak pokazuje arkusz.
+- **Znaki:** nazwę 音速破砕 („naddźwiękowe roztrzaskanie”) wymyślił agent. Przed publikacją ma ją sprawdzić ktoś, kto zna japoński.
+- **Poprawka we wszystkich szkicach:** czarne kreski przy nieprzezroczystych częściach zniknęły (`Klocki.naroza`).
+- **Sprawdzone:** Play na komputerze Pawła, 59 kl./s; skoki ruchu zmierzone w całej pętli razem ze szwem. Ostatnią poprawkę stopy przy zamachu sprawdzono już tylko w Edit, a pozostałe pięć szkiców nadal się buduje.
+- **Niesprawdzone:** telefon i inne proporcje ekranu. Efekt ma ok. 330 części i 660 wstęg w puli, a buduje się ok. 6 s.
+- **Otwarte:** do czego ma służyć (gra nie ma dziś piłki nożnej) i czy wchodzi do gry (decyzja Pawła albo Karola).
+- **Pliki:** `swiat/atak_dzwieku/`, wpis w `swiat/atak_cukierkowy/default.project.json`, `swiat/atak_pryzmatu/napis.py`, skill `animacje-i-efekty` (`references/plynny-efekt.md`); plik `.rbxl` tylko u Pawła.
+
 ## 2026-12-24 14:45 · Claude Code u Pawła (szkic „Prism Overdrive” ze wstawką — nic w grze)
 - **Prośba Pawła (24.12, czat):** atak piłkarski według arkusza „Prism Overdrive” (osiem kadrów) i promptu: tylko zawodnik, piłka, bramka i efekt, bez tła.
 - **Szkic:** kryształy budują pryzmat wokół piłki, kopnięcie rozbija go na setki odłamków, jedna prawdziwa piłka leci wśród złudzeń, wybuch w bramce; pętla 10,4 s.

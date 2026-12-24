@@ -178,8 +178,10 @@ end
 -- Niewidoczne naroża: środek siatki zostaje w zerze, a rozmiar jest stały.
 function Klocki.naroza(em, r)
 	local k = em:AddColor(Color3.new(), 0)
-	local a, b, c = em:AddVertex(V3(-r, -r, -r)), em:AddVertex(V3(r, r, r)), em:AddVertex(V3(r, r, r - 0.01))
-	em:SetFaceColors(em:AddTriangle(a, b, c), { k, k, k })
+	for _, z in { -r, r } do -- po jednym trójkącie o zerowym polu w obu narożnikach: jeden długi było widać jako czarną kreskę
+		local p = V3(z, z, z)
+		em:SetFaceColors(em:AddTriangle(em:AddVertex(p), em:AddVertex(p), em:AddVertex(p)), { k, k, k })
+	end
 end
 -- Siatka, której wierzchołki ruszamy w trakcie: kopia o stałym rozmiarze (te same numery, dużo mniej pamięci).
 function Klocki.zywa(em)

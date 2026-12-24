@@ -126,6 +126,16 @@ python -B tools/szkic_vfx.py film <Efekt> <folder poza repo>            # dział
 - **Biel liter przygaś** do ok. 0,78 i osłab bloom na czas napisów. W Edit wyglądały dobrze, a w Play poświata zjadała obwódkę.
 - **Nagrywanie miesza w podglądzie:** `play`, `film` i `alfa` przejmują okno. Uprzedź człowieka, a po przerwaniu przywróć `Tempo` = 1 i skasuj `TloKolor`.
 
+## Kotek z gry, pęknięte powietrze i kopuła (Sonic Fracture, `swiat/atak_dzwieku`)
+- **Kotek 1:1 z gry:** `kot_dane.py` bierze bryły z `swiat/postacie/koty_wg_rzutow.py` i zapisuje je jako siatki na kościach (`DaneKota.luau`). Strój dokłada się w tym samym pliku. Do zbliżenia na planszy skopiuj gotowe siatki, nie buduj drugi raz.
+- **Krótkie nogi:** kopnięcie robi biodro (podskok) i szeroko rozrzucone ręce. Ciało obróć ok. 35° ku kamerze, inaczej przy strzale widać tył głowy.
+- **Stopa jednym kątem:** `CFrame:Lerp` przy obrocie bliskim 180° wybiera raz jedną, raz drugą stronę i stopa przeskakuje.
+- **Pęknięte powietrze:** trzy pierścienie po 11 tafli o wspólnych, poszarpanych wierzchołkach. Każda ma jasny brzeg i słabe wypełnienie, rusza później im dalej od środka.
+- **Kopuła:** półkula z tafli o różnym kryciu, a obrys to osobny krąg zawsze przodem do kamery. Bez niego brzeg ginie.
+- **Odbicie w posadzce:** lustrzana kopia scenerii pod półprzezroczystą podłogą.
+- **Tło ciemniejsze niż efekt:** na bladym fiolecie białe tafle i fale znikały.
+- **Rozmiar siatki** wyznaczaj trójkątami o zerowym polu w narożnikach. Jeden długi trójkąt widać na nieprzezroczystej części jako czarną kreskę.
+
 ## Zanim efekt trafi do gry
 - Szkic ma w szczycie ok. 170 włączonych `Beam`. To za dużo na telefon: zetnij do budżetu ze `SKILL.md`, zaczynając od iskier i podwójnych warstw.
 - Sprawdź kolory na jasnej krainie. Ciemne tło szkicu schlebia każdemu efektowi.

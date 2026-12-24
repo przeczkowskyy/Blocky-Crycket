@@ -1,6 +1,7 @@
-"""Napisy wstawki Prism Overdrive: kontury z fontu → trójkąty dla EditableMesh (zrodla/Atak/Napisy.luau).
+"""Napisy wstawek z nazwą ataku: kontury z fontu → trójkąty dla EditableMesh (zrodla/Atak/Napisy.luau).
 
 python -B swiat/atak_pryzmatu/napis.py <ReggaeOne-Regular.ttf>      (potrzebne: fonttools, shapely>=2.1)
+python -B swiat/atak_pryzmatu/napis.py <font> <folder Atak> <cztery znaki> <czytanie> <słowo 1> <słowo 2>    # inny szkic
 Font Reggae One (fontworks-fonts/Reggae, licencja SIL OFL 1.1): github.com/google/fonts/tree/main/ofl/reggaeone
 Każdy napis ma trzy warstwy: 1 lico, 2 jasna obwódka, 3 ciemna obwódka. Wysokość pisma = 1, środek napisu w zerze.
 """
@@ -14,10 +15,11 @@ from shapely import affinity
 from shapely.geometry import Polygon
 from shapely.ops import unary_union
 
-NAPISY = [  # nazwa, tekst, pochylenie, obwódki, odstęp liter
-    ("K1", "虹", 0.0, (0.030, 0.075), 0), ("K2", "晶", 0.0, (0.030, 0.075), 0), ("K3", "突", 0.0, (0.030, 0.075), 0), ("K4", "破", 0.0, (0.030, 0.075), 0),
-    ("KANA", "プリズム・オーバードライブ", 0.0, (0.055, 0.13), 0.02),
-    ("NAZWA1", "PRISM", 0.16, (0.050, 0.12), 0.05), ("NAZWA2", "OVERDRIVE", 0.16, (0.050, 0.12), 0.05),
+TU = os.path.dirname(os.path.abspath(__file__))
+CEL, ZNAKI, KANA, N1, N2 = sys.argv[2:7] if len(sys.argv) > 2 else (os.path.join(TU, "zrodla", "Atak"), "虹晶突破", "プリズム・オーバードライブ", "PRISM", "OVERDRIVE")
+NAPISY = [("K%d" % (i + 1), z, 0.0, (0.030, 0.075), 0) for i, z in enumerate(ZNAKI)] + [  # nazwa, tekst, pochylenie, obwódki, odstęp liter
+    ("KANA", KANA, 0.0, (0.055, 0.13), 0.02),
+    ("NAZWA1", N1, 0.16, (0.050, 0.12), 0.05), ("NAZWA2", N2, 0.16, (0.050, 0.12), 0.05),
 ]
 
 
@@ -92,7 +94,7 @@ def main():
         out.append("\t} },")
         print(nazwa, tekst, "trójkątów", n, "%.2f x %.2f" % (c - a, d - b))
     out.append("}")
-    p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "zrodla", "Atak", "Napisy.luau")
+    p = os.path.join(CEL, "Napisy.luau")
     open(p, "w", encoding="utf-8", newline="\n").write("\n".join(out) + "\n")
     print("znaków w pliku:", os.path.getsize(p))
 

@@ -48,6 +48,9 @@
         },
         "PrismOverdrive": {
           "$path": "../atak_pryzmatu/zrodla/Atak"
+        },
+        "SonicFracture": {
+          "$path": "../atak_dzwieku/zrodla/Atak"
         }
       }
     },
