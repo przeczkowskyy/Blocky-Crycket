@@ -88,6 +88,16 @@ python -B tools/szkic_vfx.py film <Efekt> <folder poza repo>            # dział
 - Nagranie w Studio kończy się po ok. 30 s. Skrypt dobiera zwolnienie tak, żeby zmieściła się cała pętla, i nagrywa po rozbiegu, bo pył po zmianie tempa psuje szew.
 - **Szew:** różnica klatek na szwie ma być jak w spokojnej części (Epicki Atak 0,2; Gniew Gromu 1,3 przy sąsiednich 0,8–0,9), a w szczycie ataku jest ok. 9–10.
 
+## Stwór w efekcie (Lodowy Feniks, `swiat/atak_feniksa`)
+- **Pióra to osobne części** z jednej siatki, ustawiane co klatkę (`BulkMoveTo`): ok. 270 piór i cała reszta to ok. 1,5 ms na klatkę. Pełne (`Transparency` 0) nie migoczą przy sortowaniu; zamiast blednąć rosną i maleją.
+- **Machanie:** ta sama fala biegnie od barku do czubka z opóźnieniem 0,65 rad na staw, a pióra biorą kąt sprzed 0,09 s.
+- **Ogon i smugi** licz z toru sprzed chwili (`rama(t − q)`), wtedy same układają się w łuk.
+- **Obrót wzdłuż toru:** grzbiet liczony wprost ze stałego kierunku „w górę” odwraca stwora, gdy lot jest do niego równoległy (skok o 28 studów, niewidoczny na zdjęciach). Nieś go wzdłuż toru i zapisz w tablicy.
+- **Skoki znajduj liczbą:** druga różnica położeń części co 1/60 s przez całą pętlę. Zdjęcia ich nie pokażą.
+- **Tysiące drobin** to jedna siatka z okruchami, w ruchu tylko obrót i skala.
+- **Kamera:** `pylDo` działa tylko w Play, więc tam moduł ustawia `CurrentCamera`.
+- **Gładka podłoga** odbija lampę pionową kreską, widoczną dopiero na filmie. Dawaj `Plaster`.
+
 ## Zanim efekt trafi do gry
 - Szkic ma w szczycie ok. 170 włączonych `Beam`. To za dużo na telefon: zetnij do budżetu ze `SKILL.md`, zaczynając od iskier i podwójnych warstw.
 - Sprawdź kolory na jasnej krainie. Ciemne tło szkicu schlebia każdemu efektowi.

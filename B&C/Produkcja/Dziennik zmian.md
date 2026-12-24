@@ -6,6 +6,16 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-24 13:46 · Claude Code u Pawła (szkic „Lodowy Feniks” — nic w grze)
+- **Prośba Pawła (24.12, czat):** atak według arkusza „Frost Phoenix” (sześć kadrów) i promptu, w oknie Studio ze szkicami ataków.
+- **Szkic:** bohater przywołuje kryształy, z wiru składa się feniks, wznosi się, nurkuje, uderza, a pole bitwy zamarza; pętla 12,5 s.
+- **Feniks:** ok. 270 osobnych lodowych piór na szkielecie; skrzydła mają trzy stawy, a ogon ciągnie się po torze lotu.
+- **Nowe w szkicach:** kamera śledzi lot i drga raz przy uderzeniu; jest sceneria z ruinami i bohater z arkusza.
+- **Sprawdzone:** Play na komputerze Pawła, 60 kl./s; skoki ruchu i szew pętli zmierzone; przełączanie trzech efektów bez błędów.
+- **Niesprawdzone:** telefon i jasna kraina. W szczycie jest ok. 280 wstęg i 600 części, więc do gry trzeba go mocno odchudzić i skrócić.
+- **Otwarte:** czyj to ma być atak i czy wchodzi do gry (decyzja Pawła albo Karola).
+- **Pliki:** `swiat/atak_feniksa/`, wpis w `swiat/atak_cukierkowy/default.project.json`, skill `animacje-i-efekty` (`references/plynny-efekt.md`); plik `.rbxl` i film tylko u Pawła.
+
 ## 2026-12-24 13:35 · Claude Code u Pawła (panel admina: testowanie gry — w Studio, tylko w Studio)
 - **Prośba Pawła (24.12, czat):** „admin panel służący do testowania gry, pozwalający na odpalanie z silnika poszczególnych rzeczy, jak np. walki z przeciwnikami, animacje, dane, podgląd okien”.
 - **Jest:** pięć nowych zakładek w panelu ADM Karola: Walka (25 przeciwników, symulacja 200 walk), Animacje (28 postaci, klatka po klatce), Sceny, Okna (22) i Dane.

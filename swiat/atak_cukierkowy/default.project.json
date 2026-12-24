@@ -39,6 +39,9 @@
         },
         "GniewGromu": {
           "$path": "../atak_gromu/zrodla/Atak"
+        },
+        "LodowyFeniks": {
+          "$path": "../atak_feniksa/zrodla/Atak"
         }
       }
     },
