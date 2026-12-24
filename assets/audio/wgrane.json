@@ -195,6 +195,19 @@
       "assetId": "100879512869430",
       "moderacja": "Reviewing",
       "blad": null
+    },
+    {
+      "plik": "assets/audio/arkusz/kotki_komplet.ogg",
+      "sha256": "f445a99c03500f52de59e684236bb64266b1a85a224ddd77faf9e4fb84561cae",
+      "nazwa": "Kotki komplet 2",
+      "droga": "studio",
+      "kiedy": "2026-12-24 22:23",
+      "etap": "gotowe",
+      "operacja": "aa7b0354-850b-4b5f-995d-760ace7df369",
+      "gotowe": true,
+      "assetId": "98242704767304",
+      "moderacja": "Reviewing",
+      "blad": null
     }
   ]
 }

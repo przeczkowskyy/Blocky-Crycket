@@ -11,9 +11,14 @@ python -B tools/szkic_vfx.py wgraj                                # Edit: wszyst
 python -B tools/szkic_vfx.py klatki <efekt> <wyniki> 0.2 0.4 …    # Edit: arkusz klatek
 python -B tools/szkic_vfx.py play <efekt> <wyniki> 0.2 0.4 …      # działające Play: wierny obraz
 python -B tools/szkic_vfx.py film <efekt> <wyniki>                # działające Play: film 60 kl./s i pomiar szwu
+python -B tools/szkic_vfx.py tura <efekt[,efekt]> <wyniki> 0.2 0.4 … [--kamera x,y,z,x,y,z]
+        # stop → wgranie tylko tych efektów → Play → kadry → błędy z konsoli. Na końcu pracy zawsze pełne `wgraj`.
 python -B tools/szkic_vfx.py alfa <efekt> <wyniki> [od] [do] [kl/s] # działające Play: klatki PNG z przezroczystością (efekt bez emiterów)
+python -B tools/szkic_vfx.py pokaz [efekt] [--bez efekt,efekt]     # okno dla człowieka: wszystkie efekty i Play; inne polecenia odmawiają do `oddaj`
+python -B tools/szkic_vfx.py oddaj                                 # człowiek skończył oglądać, okno znów dla agentów
+Okno jest wspólne dla kilku agentów: każde polecenie czeka na swoją kolej (blokada w katalogu tymczasowym, do 6 min).
 """
-import glob, json, os, subprocess, sys
+import glob, json, os, subprocess, sys, tempfile, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import studio_mcp as SM
 
@@ -55,8 +60,10 @@ class Okno:
         open(plik, "wb").write(r["images"][0])
 
 
-def wgraj(o):
+def wgraj(o, tylko=None):
     efekty, pokaz = zrodla()
+    if tylko:
+        efekty = {n: efekty[n] for n in tylko}
     kod = ["local R=game.ReplicatedStorage for _,n in {'Atak','Efekty'} do local z=R:FindFirstChild(n) if z then z:Destroy() end end",
            "local F=Instance.new('Folder') F.Name='Efekty'"]
     for e, pliki in efekty.items():
@@ -100,6 +107,64 @@ def play(o, efekt, out, czasy):
 
 
 PARZYSTE = "crop=trunc(iw/2)*2:trunc(ih/2)*2,"  # okno Studio miewa nieparzystą szerokość, a x264 jej nie przyjmuje
+
+
+def tura(o, efekty, out, czasy, kamera=None):
+    """Cała kolejka pracy agenta w jednym kroku; kadry pierwszego efektu nazywają się k<czas>.jpg, kolejnych <efekt>_k<czas>.jpg."""
+    gra = lambda st: o.s.call("start_stop_play", dict(is_start=st, studio_id=o.id), timeout=60)
+    gra(False)
+    wgraj(o, efekty)
+    gra(True)
+    for nr, e in enumerate(efekty):
+        t0 = time.time()
+        wybierz(o, e)
+        print("%s zbudowany w %.1f s" % (e, time.time() - t0))
+        kat = out if nr == 0 else os.path.join(out, e)
+        os.makedirs(kat, exist_ok=True)
+        for t in czasy:
+            o.luau("local w=workspace w:SetAttribute('BezPrzyciskow',true) w:SetAttribute('Tempo',0) "
+                   "for _,x in {0,%f,%f} do w:SetAttribute('UstawCzas',x) task.wait(0.08) end" % (max(0, t - 0.02), t), "Client")
+            o.zrzut(os.path.join(kat, "k%03d.jpg" % round(t * 100)), "Client", kamera)
+        if czasy:
+            arkusz(kat, czasy)
+    o.luau("workspace:SetAttribute('Tempo',1) workspace:SetAttribute('BezPrzyciskow',nil)", "Client")
+    k = o.s.call("get_console_output", dict(studio_id=o.id))["text"]
+    print("KONSOLA:\n" + "\n".join(dict.fromkeys(x for x in k.splitlines() if "203785492" not in x))[-3000:])
+
+
+PAUZA = os.path.join(tempfile.gettempdir(), "szkic_vfx.pauza")  # jest plik = w oknie ogląda człowiek
+
+
+def pokaz(o, efekt=None, bez=()):
+    gra = lambda st: o.s.call("start_stop_play", dict(is_start=st, studio_id=o.id), timeout=60)
+    gra(False)
+    wgraj(o, [n for n in zrodla()[0] if n not in bez])
+    gra(True)
+    if efekt:
+        wybierz(o, efekt)
+
+
+class Zamek:
+    """Jedno okno Studio, kilku agentów: kto utworzy katalog, ten ma okno. Blokada starsza niż 10 min to pozostałość po przerwanym poleceniu."""
+    def __enter__(self):
+        self.p = os.path.join(tempfile.gettempdir(), "szkic_vfx.zamek")
+        koniec = time.time() + 360
+        while True:
+            try:
+                return os.mkdir(self.p)
+            except FileExistsError:
+                try:
+                    if time.time() - os.path.getmtime(self.p) > 600:
+                        os.rmdir(self.p)
+                        continue
+                except FileNotFoundError:
+                    continue
+                if time.time() > koniec:
+                    sys.exit("Okno Studio zajęte od ponad 6 minut, spróbuj za chwilę.")
+                time.sleep(1)
+
+    def __exit__(self, *_):
+        os.rmdir(self.p)
 
 
 def film(o, efekt, out):
@@ -199,13 +264,33 @@ def arkusz(out, czasy, kol=3, W=640):
 
 def main():
     a = sys.argv[1:]
-    if not a or a[0] not in ("wgraj", "klatki", "play", "film", "alfa") or (a[0] != "wgraj" and len(a) < 3):
+    kamera = None
+    if "--kamera" in a:
+        i = a.index("--kamera")
+        kamera = [float(x) for x in a[i + 1].split(",")]
+        del a[i:i + 2]
+    bez = []
+    if "--bez" in a:
+        i = a.index("--bez")
+        bez = a[i + 1].split(",")
+        del a[i:i + 2]
+    if a[:1] == ["oddaj"]:
+        return os.path.exists(PAUZA) and os.remove(PAUZA)
+    if not a or a[0] not in ("wgraj", "klatki", "play", "film", "alfa", "tura", "pokaz") or (a[0] not in ("wgraj", "pokaz") and len(a) < 3):
         sys.exit(__doc__)
-    with SM.StudioMCP(timeout=90) as s:
+    if a[0] == "pokaz":
+        open(PAUZA, "w").close()  # od razu, żeby czekające polecenia agentów już nie weszły
+    with Zamek(), SM.StudioMCP(timeout=90) as s:
+        if a[0] != "pokaz" and os.path.exists(PAUZA):
+            sys.exit("W oknie Studio ogląda człowiek. Pracuj bez Studio, aż główna sesja napisze, że okno jest wolne.")
         o = Okno(s)
+        if a[0] == "pokaz":
+            return pokaz(o, *a[1:2], bez=bez)
         if a[0] == "wgraj":
             return wgraj(o)
         efekt, out, czasy = a[1], a[2], [float(x) for x in a[3:]]
+        if a[0] == "tura":
+            return tura(o, efekt.split(","), out, czasy, kamera)
         if efekt not in zrodla()[0]:
             sys.exit("Nie ma efektu %s. Są: %s" % (efekt, ", ".join(zrodla()[0])))
         os.makedirs(out, exist_ok=True)

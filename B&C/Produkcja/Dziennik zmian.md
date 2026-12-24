@@ -6,6 +6,13 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-24 22:35 · Claude Code u Pawła (szkice strzałów z kotkiem: nowy dźwięk w Roblox, nic w grze)
+- **Wgrane za zgodą Pawła (24.12, czat: „wgraj dzwieki”):** jeden plik z czterema strzałami i oboma pojedynkami, zasób `98242704767304`, moderacja w toku. Strzelec ma w nim mocniejszy japoński akcent, a drugi pojedynek (Nine Lives kontra Tidal Claw) gra już w szkicu z dźwiękiem. Zastępuje zasób `100879512869430`.
+- **Limit:** według rejestru to 7. z 10 wgrań dźwięku w grudniu.
+- **Narzędzia:** `tools/szkic_vfx.py pokaz` oddaje okno szkicu człowiekowi (wszystkie efekty i Play), a `oddaj` zwraca je agentom. `tools/roblox_upload_audio.py` nie nadpisuje już wpisu o poprzedniej wersji tego samego pliku, bo zaniżało to licznik wgrań.
+- **W toku:** trzeci pojedynek, Galaxy Yarn kontra Cardboard Titan (`propozycja`).
+- **Pliki:** `assets/audio/wgrane.json`, `assets/audio/zgoda_wgrania.json`, `swiat/atak_cukierkowy/zrodla/Pokaz.client.luau`, `tools/szkic_vfx.py`, `tools/roblox_upload_audio.py`.
+
 ## 2026-12-24 22:23 · Claude Code u Pawła (okrągłe ikony siedmiu ras w Studio — gra nieopublikowana)
 - **Zgoda Pawła (24.12, czat):** „tak” na siedem okrągłych ikon z nowych modeli, wgranie i podmianę w Studio.
 - **Zrobione:** ikony na ekranie wyboru rasy pokazują nowe koty. Bez generowania obrazów, więc bez kosztu.

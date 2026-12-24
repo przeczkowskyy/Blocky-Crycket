@@ -101,14 +101,14 @@ def wgrane_w_tym_miesiacu() -> int:
 
 def cmd_plan(_: argparse.Namespace) -> int:
     zg = wczytaj(ZGODA, {"zgody": []})["zgody"]
-    wg = {w["plik"]: w for w in wczytaj(WGRANE, {"wgrane": []})["wgrane"]}
+    wg = {(w["plik"], w.get("sha256")): w for w in wczytaj(WGRANE, {"wgrane": []})["wgrane"]}
     print("Wgrane w tym miesiącu (według rejestru): %d; limit bez weryfikacji tożsamości: %d, z weryfikacją: 100"
           % (wgrane_w_tym_miesiacu(), LIMIT_MIESIAC_BEZ_WERYFIKACJI))
     if not zg:
         print("Brak zapisanych zgód — nic nie zostanie wgrane.")
     for z in zg:
-        stan = "wgrany: %s (%s)" % (wg[z["plik"]].get("assetId"), wg[z["plik"]].get("moderacja")) \
-            if z["plik"] in wg else "czeka na wgranie"
+        w = wg.get((z["plik"], z.get("sha256")))  # nowa wersja pliku to osobne wgranie, stare wpisy zostają w rejestrze i w limicie
+        stan = "wgrany: %s (%s)" % (w.get("assetId"), w.get("moderacja")) if w else "czeka na wgranie"
         print("  %-55s zgoda: %s %s · %s" % (z["plik"], z.get("kto"), z.get("kiedy"), stan))
     return 0
 
@@ -184,7 +184,7 @@ def cmd_wgraj(a: argparse.Namespace) -> int:
         "assetId": odp.get("assetId"),
         "moderacja": (odp.get("moderationResult") or {}).get("moderationState"),
     }
-    rejestr["wgrane"] = [w for w in rejestr["wgrane"] if w.get("plik") != rel] + [wpis]
+    rejestr["wgrane"] = [w for w in rejestr["wgrane"] if (w.get("plik"), w.get("sha256")) != (rel, sha256(p))] + [wpis]
     zapisz(WGRANE, rejestr)
     print(json.dumps(wpis, ensure_ascii=False, indent=2))
     return 0 if wpis["assetId"] else 1
@@ -251,7 +251,7 @@ def cmd_wgraj_studio(a: argparse.Namespace) -> int:
         wpis = {"plik": rel, "sha256": suma, "nazwa": a.nazwa[:50], "droga": "studio",
                 "kiedy": dt.datetime.now().strftime("%Y-%m-%d %H:%M")}
         wpis.update(pola)
-        rejestr["wgrane"] = [w for w in rejestr["wgrane"] if w.get("plik") != rel] + [wpis]
+        rejestr["wgrane"] = [w for w in rejestr["wgrane"] if (w.get("plik"), w.get("sha256")) != (rel, suma)] + [wpis]
         zapisz(WGRANE, rejestr)
         return wpis
 
@@ -303,7 +303,7 @@ def cmd_wgraj_studio(a: argparse.Namespace) -> int:
                 wyjatek = e
             etap, op, opis = RI.ocen_wyslanie(kod, dane, tekst, wyjatek, blad_post)
             if etap == "nie_wyslano":
-                rejestr["wgrane"] = [w for w in rejestr["wgrane"] if w.get("plik") != rel]
+                rejestr["wgrane"] = [w for w in rejestr["wgrane"] if (w.get("plik"), w.get("sha256")) != (rel, suma)]
                 zapisz(WGRANE, rejestr)
                 print(json.dumps({"blad": "NIE WGRANO", "powod": "Studio odrzuciło plik: folder nie jest zatwierdzony do "
                                   "wgrywania (approved upload directories). Nic nie wysłano."}, ensure_ascii=False, indent=2))

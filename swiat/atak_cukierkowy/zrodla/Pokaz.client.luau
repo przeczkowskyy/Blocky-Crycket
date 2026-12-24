@@ -6,7 +6,12 @@ local Lighting = game:GetService("Lighting")
 
 local lista = {}
 for _, m in game:GetService("ReplicatedStorage"):WaitForChild("Efekty"):GetChildren() do
-	table.insert(lista, { id = m.Name, modul = require(m), studio = require(m:WaitForChild("Studio")) })
+	local ok, modul = pcall(require, m) -- jeden zepsuty szkic nie może zabrać pozostałych
+	if ok then
+		table.insert(lista, { id = m.Name, modul = modul, studio = require(m:WaitForChild("Studio")) })
+	else
+		warn("Szkic " .. m.Name .. " nie wczytał się: " .. tostring(modul))
+	end
 end
 table.sort(lista, function(a, b) return a.modul.KOLEJNOSC < b.modul.KOLEJNOSC end)
 
@@ -30,7 +35,7 @@ local function rzad(nazwa, kolumna, wys, tekst)
 	local u = Instance.new("UIListLayout")
 	u.FillDirection = if kolumna then Enum.FillDirection.Vertical else Enum.FillDirection.Horizontal
 	u.HorizontalAlignment = if kolumna then Enum.HorizontalAlignment.Left else Enum.HorizontalAlignment.Center
-	u.VerticalAlignment, u.Padding = Enum.VerticalAlignment.Center, UDim.new(0, 8)
+	u.VerticalAlignment, u.Padding = Enum.VerticalAlignment.Center, UDim.new(0, if kolumna then 5 else 8)
 	u.SortOrder = Enum.SortOrder.LayoutOrder
 	u.Parent = r
 	r.Parent = ekran
@@ -51,7 +56,7 @@ local function rzad(nazwa, kolumna, wys, tekst)
 		for _, b in przyciski do b.BackgroundColor3 = if b.Name == id then WYBRANY else ZWYKLY end
 	end
 end
-local dodajEfekt, zaznaczEfekt = rzad("Efekty", true, 44, 18)
+local dodajEfekt, zaznaczEfekt = rzad("Efekty", true, 36, 16)
 local dodajTempo, zaznaczTempo = rzad("Tempo", false, 34, 14)
 for _, e in lista do
 	dodajEfekt(e.id, e.modul.NAZWA, function() workspace:SetAttribute("Efekt", e.id) end)
@@ -69,12 +74,13 @@ ekran.Parent = Players.LocalPlayer:WaitForChild("PlayerGui")
 ---------------------------------------------------------------- dźwięk
 -- Wszystkie ścieżki leżą w jednym nagraniu (swiat/strzaly_dzwiek/arkusz.py, arkusz.json): tu jego numer i sekunda, w której zaczyna się ścieżka.
 local NAGRANIA = {
-	Kotki = "rbxassetid://100879512869430",
+	Kotki = "rbxassetid://98242704767304",
 }
 local SCIEZKI = {
 	SonicFracture = { "Kotki", 0 }, NineLives = { "Kotki", 9.4 },
 	InkbornDragon = { "Kotki", 20.2 }, ZeroHour = { "Kotki", 31.6 },
 	PojedynekObrona = { "Kotki", 43.6 }, PojedynekGol = { "Kotki", 60.6 },
+	FalaObrona = { "Kotki", 77.6 }, FalaGol = { "Kotki", 94.6 },
 }
 local SoundService = game:GetService("SoundService")
 local wyjscie = Instance.new("AudioDeviceOutput")
