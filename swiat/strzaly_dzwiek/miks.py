@@ -22,12 +22,13 @@ from scipy import signal
 from scipy.ndimage import maximum_filter1d
 
 import kiedy
+import kiedy_fala
 import kiedy_pojedynek
 
 TU = pathlib.Path(__file__).resolve().parent
 SR = 48000
 CEL_LUFS = -15.0  # wszystkie strzały tak samo głośne
-STRZALY = {**kiedy.STRZALY, **kiedy_pojedynek.STRZALY}
+STRZALY = {**kiedy.STRZALY, **kiedy_pojedynek.STRZALY, **kiedy_fala.STRZALY}
 
 
 def wczytaj(nazwa):

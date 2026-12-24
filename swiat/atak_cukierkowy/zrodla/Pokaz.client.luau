@@ -94,6 +94,10 @@ local function ucisz()
 		if glos.IsPlaying then glos:Stop() end
 	end
 end
+local function slychac(id)
+	local s = SCIEZKI[id]
+	return s ~= nil and glosy[s[1]] ~= nil and glosy[s[1]].IsPlaying
+end
 local poprawka = 0
 local function graj(id, chwila, tempo, skok)
 	local s = SCIEZKI[id]
@@ -114,6 +118,20 @@ end
 
 ---------------------------------------------------------------- wybór efektu
 local gotowe, aktywny, t, nr = {}, nil, 0, 0
+local TRZYMAJ = 4 -- tyle zbudowanych efektów mieści się z zapasem w pamięci na siatki; przy sześciu najcięższych już jej brakuje
+local kolejka = {} -- numery zbudowanych efektów, najdawniej oglądany pierwszy
+local function zwolnij(id)
+	local dom = gotowe[id].stan.dom
+	gotowe[id] = nil
+	table.remove(kolejka, table.find(kolejka, id))
+	-- samo dom:Destroy() oddaje pamięć dopiero przy sprzątaniu; Destroy() na siatce oddaje ją od razu
+	for _, m in dom:GetDescendants() do
+		local siatka = m:IsA("MeshPart") and m.MeshContent.Object
+		if siatka then siatka:Destroy() end
+	end
+	dom:Destroy()
+end
+local budowa = false -- naraz powstaje jeden efekt, także przy szybkim klikaniu
 local function wybierz(id)
 	local e = lista[1]
 	for _, x in lista do if x.id == id then e = x end end
@@ -124,21 +142,28 @@ local function wybierz(id)
 	if aktywny then aktywny.stan.dom.Parent = nil end
 	ucisz()
 	aktywny = nil
-	-- budowa siatek trwa chwilę, więc każdy efekt powstaje raz, a potem tylko się chowa
-	if not gotowe[e.id] then
-		local ok, stan = pcall(e.modul.nowy, nil)
-		if not ok then -- brak pamięci na siatki: zwolnij pozostałe efekty i spróbuj jeszcze raz
-			warn("Efekt " .. e.id .. " nie zbudował się za pierwszym razem: " .. tostring(stan))
-			for id, g in gotowe do
-				g.stan.dom:Destroy()
-				gotowe[id] = nil
-			end
-			task.wait(0.5)
-			stan = e.modul.nowy(nil)
-		end
-		gotowe[e.id] = { id = e.id, modul = e.modul, stan = stan }
-	end
+	while budowa do task.wait() end
 	if moj ~= nr then return end -- w międzyczasie kliknięto inny
+	-- budowa siatek trwa chwilę, więc ostatnio oglądane efekty tylko się chowają
+	if not gotowe[e.id] then
+		budowa = true
+		while #kolejka >= TRZYMAJ do zwolnij(kolejka[1]) end
+		local ok, stan = pcall(e.modul.nowy, nil)
+		for proba = 1, 5 do -- brak pamięci na siatki: zwolnij resztę i poczekaj, aż zniknie też niedokończona budowa
+			if ok then break end
+			warn("Efekt " .. e.id .. " nie zbudował się, próba " .. proba .. ": " .. tostring(stan))
+			while kolejka[1] do zwolnij(kolejka[1]) end
+			task.wait(proba)
+			ok, stan = pcall(e.modul.nowy, nil)
+		end
+		budowa = false
+		assert(ok, stan)
+		gotowe[e.id] = { id = e.id, modul = e.modul, stan = stan }
+	else
+		table.remove(kolejka, table.find(kolejka, e.id))
+	end
+	table.insert(kolejka, e.id)
+	if moj ~= nr then return end
 	e.studio(workspace, Lighting)
 	local k = e.modul.KAMERA
 	kamera.FieldOfView, kamera.CFrame = k[3], CFrame.lookAt(k[1], k[2])
@@ -161,7 +186,8 @@ RunService.PreRender:Connect(function(dt)
 		workspace:SetAttribute("UstawCzas", nil)
 	end
 	local tempo = workspace:GetAttribute("Tempo")
-	local n = (t + math.min(dt, 0.1) * tempo) % D
+	-- po długim przycięciu obraz dogania dźwięk, który grał dalej; zaraz po zbudowaniu efektu (cisza) nie wolno przeskoczyć początku
+	local n = (t + math.min(dt, if slychac(aktywny.id) then 1 else 0.1) * tempo) % D
 	aktywny.stan:pylDo(t, n, tempo)
 	graj(aktywny.id, n, tempo, skok ~= nil or n < t)
 	t = n

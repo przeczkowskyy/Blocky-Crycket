@@ -925,6 +925,166 @@
    "prompt": "英語が得意な日本人の男性声優。低くて温かく力強い声で、スポーツアニメのゴールキーパーが必殺技の名前を叫ぶ。英語の名前を、少し日本語訛りの英語で、短く勢いよく叫ぶ。間に二秒の完全な静寂を入れて、同じ名前を三回だけ叫ぶ。「Lucky Fortoresu!」「Lucky Fortoresu!」「Lucky... Fortoresu!」最後に二秒の静寂。ほかの言葉は言わない。はっきりした発音、近いマイク、スタジオ録音、音楽なし、効果音なし、残響なし、雑音なし。",
    "bez": "",
    "zlecenie_higgsfield": "7ec8aad0-1318-4c05-a537-f65ab35dede3"
+  },
+  {
+   "id": "glos_fala",
+   "strzal": "fala",
+   "opis": "głos drugiego bramkarza: TIDAL CLAW trzy razy, z japońskim akcentem",
+   "model": "seed_audio",
+   "dlugosc_zamowiona_s": null,
+   "prompt": "英語が得意な日本人の男性声優。低くて温かく力強い声で、スポーツアニメのゴールキーパーが必殺技の名前を叫ぶ。英語の名前を、日本語訛りの英語で、短く勢いよく叫ぶ。間に二秒の完全な静寂を入れて、同じ名前を三回だけ叫ぶ。「Taidaru Kuroo!」「Taidaru Kuroo!」「Taidaru... Kuroo!」最後に二秒の静寂。ほかの言葉は言わない。はっきりした発音、近いマイク、スタジオ録音、音楽なし、効果音なし、残響なし、雑音なし。",
+   "bez": "",
+   "zlecenie_higgsfield": "0ecc44a2-f37a-4649-9afa-69855c681afd"
+  },
+  {
+   "id": "fala_rosnie",
+   "strzal": "fala",
+   "opis": "olbrzymia fala rośnie za bramką",
+   "model": "mirelo_text_to_sfx_2",
+   "dlugosc_zamowiona_s": 2.2,
+   "prompt": "A colossal ocean wave rises up fast out of calm water: deep rumbling water swell that grows and grows and ends curling over with a heavy watery rush. Epic fantasy video game sound effect.",
+   "bez": "speech, voice, music, melody, seagulls, wind, background noise",
+   "zlecenie_higgsfield": "e33378db-f656-4182-a398-6f7ac9098932"
+  },
+  {
+   "id": "fala_uderzenie",
+   "strzal": "fala",
+   "opis": "kometa uderza w ścianę wody: plusk i para",
+   "model": "mirelo_text_to_sfx_2",
+   "dlugosc_zamowiona_s": 2.4,
+   "prompt": "A blazing fireball slams into a giant wall of water: one massive splash impact followed by a loud burst of sizzling steam. Immediate attack. Epic fantasy video game sound effect.",
+   "bez": "speech, voice, music, melody, background noise",
+   "zlecenie_higgsfield": "7723dee9-06fa-4f98-b614-02c21c93d68b"
+  },
+  {
+   "id": "fala_napor",
+   "strzal": "fala",
+   "opis": "ogień i woda napierają na siebie",
+   "model": "mirelo_text_to_sfx_2",
+   "dlugosc_zamowiona_s": 3,
+   "prompt": "Fire pushes against water without a pause: constant intense sizzling steam, roaring flames and churning water fighting each other under high pressure. Fantasy video game sound effect.",
+   "bez": "speech, voice, music, melody, background noise",
+   "zlecenie_higgsfield": "f964a112-2ee3-4524-baef-52be2ded66fc"
+  },
+  {
+   "id": "fala_gasi",
+   "strzal": "fala",
+   "opis": "fala zamyka się i gasi ogień",
+   "model": "mirelo_text_to_sfx_2",
+   "dlugosc_zamowiona_s": 1.8,
+   "prompt": "A giant wave closes over a fire and puts it out: a deep heavy gulp of water, then a long extinguished hiss of steam fading away. Immediate attack. Fantasy video game sound effect.",
+   "bez": "speech, voice, music, melody, background noise",
+   "zlecenie_higgsfield": "94e4c42d-65ce-4853-8fce-91603d2036d8"
+  },
+  {
+   "id": "fala_peka",
+   "strzal": "fala",
+   "opis": "fala rozpada się na krople",
+   "model": "mirelo_text_to_sfx_2",
+   "dlugosc_zamowiona_s": 2.4,
+   "prompt": "A giant wave explodes and bursts apart: one huge watery blast, then hundreds of heavy water splashes falling on a hard floor. Immediate attack. Epic fantasy video game sound effect.",
+   "bez": "speech, voice, music, melody, background noise",
+   "zlecenie_higgsfield": "1facfc27-d6ee-459b-a175-4ab02d053955"
+  },
+  {
+   "id": "fala_ksiezyc",
+   "strzal": "fala",
+   "opis": "księżyc podnosi wodę, krople unoszą się z posadzki",
+   "model": "mirelo_text_to_sfx_2",
+   "dlugosc_zamowiona_s": 2,
+   "prompt": "Magical moon tide awakens: a soft deep water shimmer swells, round water droplets lift off and float upwards with gentle bubbling tones and a calm airy whoosh. Fantasy video game sound effect.",
+   "bez": "speech, voice, music, melody, seagulls, background noise",
+   "zlecenie_higgsfield": "c9c4ea73-d41b-4159-a6d7-96a54526eec7"
+  },
+  {
+   "id": "fala_deszcz",
+   "strzal": "fala",
+   "opis": "wielkie krople spadają na posadzkę",
+   "model": "mirelo_text_to_sfx_2",
+   "dlugosc_zamowiona_s": 2.8,
+   "prompt": "Rain of big heavy round water drops falling on a wet stone floor, many separate juicy plops and splashes, dense at first, then fewer and fewer. Stylized video game sound effect.",
+   "bez": "speech, voice, music, thunder, wind, background noise",
+   "zlecenie_higgsfield": "1bb6b64a-33f3-4601-9b46-0b34c8b1cce1"
+  },
+  {
+   "id": "fala_wrze",
+   "strzal": "fala",
+   "opis": "woda zaczyna wrzeć",
+   "model": "mirelo_text_to_sfx_2",
+   "dlugosc_zamowiona_s": 1.2,
+   "prompt": "Water suddenly starts to boil violently: rapid deep bubbling and hissing steam pressure growing louder and louder until the end. Stylized video game sound effect.",
+   "bez": "speech, voice, music, melody, background noise",
+   "zlecenie_higgsfield": "5801e52b-4b21-4dcc-8e3a-d53b8e3d537d"
+  },
+  {
+   "id": "fala_wiadro",
+   "strzal": "fala",
+   "opis": "ostatnia porcja wody spada na bramkarza",
+   "model": "mirelo_text_to_sfx_2",
+   "dlugosc_zamowiona_s": 1,
+   "prompt": "A full bucket of water is dumped on a character: one big wet slap of water and a short splash on the floor. Immediate attack. Cartoon video game sound effect.",
+   "bez": "speech, voice, music, metal bucket clang, background noise",
+   "zlecenie_higgsfield": "da5d6301-8cec-4672-a2d9-afacd7de4b8b"
+  },
+  {
+   "id": "fala_otrzasa",
+   "strzal": "fala",
+   "opis": "bramkarz otrząsa się z wody",
+   "model": "mirelo_text_to_sfx_2",
+   "dlugosc_zamowiona_s": 1.1,
+   "prompt": "A small wet animal shakes water off its fur: very fast flapping wet fur flutter with a spray of tiny droplets. Immediate attack. Cartoon sound effect.",
+   "bez": "speech, voice, music, bark, background noise",
+   "zlecenie_higgsfield": "ca364eb2-1189-4fa1-97a6-59a0402ac08b"
+  },
+  {
+   "id": "fala_duchy",
+   "strzal": "fala",
+   "opis": "mokre duchy kotków marudzą",
+   "model": "seed_audio",
+   "dlugosc_zamowiona_s": null,
+   "prompt": "Three tiny kittens complain one after another with short, soft, sad little meows, high pitched, cute and sulking, like wet kittens after a bath. Close microphone, clean studio recording. No human voice, no words, no music, no background noise.",
+   "bez": "",
+   "zlecenie_higgsfield": "f3e19c81-6b0d-409f-a754-d005688984b3"
+  },
+  {
+   "id": "fala_rosnie_b",
+   "strzal": "fala",
+   "opis": "olbrzymia fala rośnie za bramką (druga próba)",
+   "model": "mirelo_text_to_sfx_2",
+   "dlugosc_zamowiona_s": 2.4,
+   "prompt": "A big ocean wave rolling in close to the microphone: realistic wet rushing sea water, splashing and gurgling, growing louder and louder as the wave rises and curls over.",
+   "bez": "wind, whoosh, synthesizer, speech, voice, music, seagulls, static noise",
+   "zlecenie_higgsfield": "025aff99-7660-47ed-8355-7cd44ededf10"
+  },
+  {
+   "id": "fala_deszcz_b",
+   "strzal": "fala",
+   "opis": "wielkie krople spadają na posadzkę (druga próba)",
+   "model": "mirelo_text_to_sfx_2",
+   "dlugosc_zamowiona_s": 2.8,
+   "prompt": "Many big water drops splashing into puddles, close and wet: juicy plops and splats of water, dense at first, then only a few single drops.",
+   "bez": "metal, coins, clinking, glass, thunder, wind, speech, voice, music",
+   "zlecenie_higgsfield": "9266c579-6683-4be6-a371-0c554c8a6fbd"
+  },
+  {
+   "id": "fala_wrze_b",
+   "strzal": "fala",
+   "opis": "woda zaczyna wrzeć (druga próba)",
+   "model": "mirelo_text_to_sfx_2",
+   "dlugosc_zamowiona_s": 1.4,
+   "prompt": "A large pot of water boiling furiously, close up: deep fat bubbles bursting quickly, bubbling louder and faster.",
+   "bez": "static noise, white noise, hiss, wind, speech, voice, music",
+   "zlecenie_higgsfield": "37576fde-e3f6-4179-8ebf-4f39d85955e1"
+  },
+  {
+   "id": "fala_otrzasa_b",
+   "strzal": "fala",
+   "opis": "bramkarz otrząsa się z wody (druga próba)",
+   "model": "mirelo_text_to_sfx_2",
+   "dlugosc_zamowiona_s": 1.3,
+   "prompt": "A wet dog shakes its whole body to dry off, close up: loud rapid flapping of wet ears and fur, slowing down at the end, with water drops flying.",
+   "bez": "fizz, soda, static noise, bark, speech, voice, music, wind",
+   "zlecenie_higgsfield": "9e0675e6-d257-4c67-8526-6f21d4946a1a"
   }
  ]
 }

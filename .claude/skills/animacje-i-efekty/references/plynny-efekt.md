@@ -62,6 +62,7 @@ Biały rdzeń trzymaj wąski: bloom sam go poszerzy i zje kolor.
 - **Kliny na łączeniach wstęgi:** daje je `FaceCamera = true`. Ustaw `false` i licz oś Y zaczepu jako `(kamera − punkt) × styczna`.
 - **Krycie wierzchołków działa** dopiero przy `Transparency` części większej od zera (0,02).
 - **Limit pamięci `EditableMesh` widać dopiero w Play** („reaching memory budget limits”); w Edit go nie ma. Siatkę nieruchomą zamień przez `CreateDataModelContentAsync` i zniszcz edytowalną, żywą skopiuj przez `CreateEditableMeshAsync` z `FixedSize = true` (numery wierzchołków i kolorów zostają). Wzór: `Klocki.czesc`, `Klocki.zywa`.
+- **Usunięty efekt nadal trzyma pamięć na siatki.** `dom:Destroy()` oddaje ją dopiero przy sprzątaniu, więc ósmy efekt z rzędu się nie zbudował. Przy usuwaniu wywołaj `Destroy()` na `MeshPart.MeshContent.Object` każdej części. Odtwarzacz szkiców trzyma cztery ostatnie efekty; po dodaniu nowego przejdź w Play przez wszystkie po kolei.
 - **Zamiana siatki gubi wierzchołki bez trójkątów**, więc przesuwa się jej środek. Naroża trzymające rozmiar podepnij niewidocznym trójkątem (`Klocki.naroza`).
 - **Jedna siatka ma najwyżej 20 tys. trójkątów.** Wstęga zwrócona do kamery nie potrzebuje tylnej strony.
 - **Kolejność w siatce** decyduje, co jest na wierzchu: najpierw wszystkie ciemne szczeliny, potem cały żar.
@@ -195,6 +196,7 @@ python -B tools/szkic_vfx.py film <Efekt> <folder poza repo>            # dział
 - **Bramkarz tyłem do kamery:** przy ruchu w bok wystarczy obrót ciała ok. 40° i głowa skręcona ku widzowi. Przy 65° widać tylko tył głowy.
 - **Krótka łapa kota nie sięga nad głowę.** Uniesioną pięść odchyl w bok, od strony środka kadru, i lekko wydłuż.
 - **Kopia siatki po zmianie rozmiaru** skaluje się drugi raz. Najpierw zrób kopie, potem ustaw `Size`.
+- **Położone uszy to nadal dwa osobne trójkąty.** Zlane z czołem i z równymi strużkami wody pod brodą dawały meduzę w kapeluszu. Pomogły: okrągłe czoło między uszami, wnętrze ucha, wąsy i nierówne krople. Sylwetkę oglądaj w rozmiarze z filmu, nie tylko na zbliżeniu.
 
 ## Zanim efekt trafi do gry
 - Szkic ma w szczycie ok. 170 włączonych `Beam`. To za dużo na telefon: zetnij do budżetu ze `SKILL.md`, zaczynając od iskier i podwójnych warstw.

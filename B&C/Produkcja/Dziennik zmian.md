@@ -6,6 +6,19 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-24 21:26 · Claude Code u Pawła (szkic: drugi pojedynek, Nine Lives kontra Tidal Claw, z dźwiękiem — nic w grze)
+- **Prośba Pawła (24.12, czat):** kolejna, inna obrona bramkarza z dźwiękiem i napisem, z referencją i wzorem prompta jak poprzednio, oraz nowy pojedynek z innym strzałem.
+- **Efekt (16 s, pętla):** strzelec wypuszcza dziewięć ognistych duchów (NINE LIVES), bramkarz wzywa falę z kocią łapą z piany (TIDAL CLAW). Plansze 97.6K ataku i 99.1K obrony przepychają się do zera.
+- **Dwa zakończenia, dwa przyciski:** „Pojedynek 2: OBRONA” (łapa zamyka się na piłce, mokre duchy obrażone odpływają, SAVED!) i „Pojedynek 2: GOL” (ognista łapa rozbija falę, woda spada na bramkarza, GOAL!).
+- **Dźwięk:** okrzyki obu kotów z lekkim japońskim akcentem oraz nowe nagrania wody, ognia i kotów (16 razem z powtórkami). Na razie słychać go tylko w filmach; w Studio pojedynek jest niemy do czasu wgrania pliku.
+- **Sprawdzone:** filmy obu zakończeń z Play (60 kl./s), szew pętli, uderzenia dźwięku trafiają w obraz z dokładnością do ok. 0,06 s. Analiza filmu bez podpowiedzi rozpoznała oba okrzyki i nie zgłosiła rozjazdów.
+- **Poprawka po oględzinach:** przestraszone i mokre duchy wyglądały z daleka jak meduzy; mają teraz okrągłe głowy, osobne uszy i wąsy.
+- **Odtwarzacz szkiców:** po przycięciu obrazu animacja dogania dźwięk. Zmierzone w Play na pierwszych sześciu efektach: średnio do 0,1 s, a po przycięciu na 1,3 s wraca od razu.
+- **Naprawiony błąd szkicu:** po przejściu przez osiem efektów Zero Hour się nie budował, bo brakowało pamięci na siatki. Odtwarzacz trzyma teraz cztery ostatnie efekty; wszystkie trzynaście przechodzi po kolei bez błędów. Budowa najcięższych trwa ok. 9 s.
+- **Niesprawdzone:** telefon. Napisy japońskie wymyślił agent: przed publikacją musi je sprawdzić osoba znająca japoński.
+- **Otwarte:** zgoda Pawła na wgranie `assets/audio/arkusz/kotki_komplet.ogg` (osiem ścieżek, mocniejszy akcent strzelca) do Roblox.
+- **Pliki:** `swiat/pojedynek_fala/`, `swiat/strzaly_dzwiek/`, `swiat/atak_cukierkowy/zrodla/Pokaz.client.luau`, skill `animacje-i-efekty`. Status: `propozycja`.
+
 ## 2026-12-24 21:25 · Claude Code u Pawła (walka: nowe ciosy, uniki, krytyki i dymki w Studio — gra nieopublikowana)
 - **Polecenie Pawła (24.12, czat):** poprawić animacje uników, ataków i krytyka, efekty walki, dymki oraz powiadomienia o obrażeniach i stanach.
 - **Ciosy:** wyraźny zamach, krótkie zatrzymanie przy trafieniu i odrzut zależny od siły ciosu. Każda broń i każdy potwór z listy ma własny rozbłysk i słowo, np. „BONK!”, „SLASH!”.

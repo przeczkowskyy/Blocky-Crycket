@@ -59,6 +59,14 @@
    "gol": {
     "od": 60.6,
     "dlugosc": 16.0
+   },
+   "fala_obrona": {
+    "od": 77.6,
+    "dlugosc": 16.0
+   },
+   "fala_gol": {
+    "od": 94.6,
+    "dlugosc": 16.0
    }
   }
  }

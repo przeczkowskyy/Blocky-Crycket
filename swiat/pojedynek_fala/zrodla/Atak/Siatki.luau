@@ -284,10 +284,11 @@ function S.duch(wersja)
 	local em = nowa(1.15)
 	local USZY = if wersja == 1
 		then { { 0.55, 0.16 }, { 0.53, 0.36 }, { 0.47, 0.70 }, { 0.33, 0.57 }, { 0.17, 0.43 } }
-		else { { 0.56, 0.00 }, { 0.74, 0.06 }, { 0.96, 0.17 }, { 0.72, 0.36 }, { 0.28, 0.45 } }
+		-- uszy odchylone na boki muszą zostać osobnymi trójkątami nad okrągłą głową; zlane z czołem wyglądają jak kapelusz
+		else { { 0.57, 0.05 }, { 0.72, 0.21 }, { 0.87, 0.38 }, { 0.49, 0.36 }, { 0.27, 0.47 } }
 	local K = { { -0.50, -0.26 }, { -0.55, -0.04 } }
 	for i = 1, 5 do table.insert(K, { -USZY[i][1], USZY[i][2] }) end
-	table.insert(K, { 0, 0.42 })
+	table.insert(K, { 0, if wersja == 1 then 0.42 else 0.50 })
 	for i = 5, 1, -1 do table.insert(K, { USZY[i][1], USZY[i][2] }) end
 	for _, q in { { 0.55, -0.04 }, { 0.50, -0.26 }, { 0.34, -0.39 }, { 0, -0.42 }, { -0.34, -0.39 } } do table.insert(K, q) end
 	local n, sr = #K, V3(0, -0.04, 0)
@@ -323,6 +324,12 @@ function S.duch(wersja)
 			czworo(em, Vector3.zAxis, P - d, Q - d, Q + d, P + d, a, a, a, a)
 		end
 	end
+	if wersja > 1 then -- wnętrze położonych uszu
+		local u = em:AddColor(E(if wersja == 2 then RGB(214, 60, 40) else RGB(232, 150, 180)), 1)
+		for _, x in { -1, 1 } do
+			sciana(em, Vector3.zAxis, V3(0.58 * x, 0.15, 0.11), V3(0.77 * x, 0.33, 0.07), V3(0.52 * x, 0.32, 0.11), u, u, u)
+		end
+	end
 	if wersja < 3 then
 		for _, x in { -0.23, 0.23 } do -- świecące oczy
 			if wersja == 1 then
@@ -348,10 +355,17 @@ function S.duch(wersja)
 			owal(0.33 * z, -0.12, 0.055, 0.035, 0.19, RGB(236, 160, 186), RGB(224, 150, 182))
 		end
 		kreska({ { -0.09, -0.235 }, { -0.05, -0.195 }, { 0, -0.180 }, { 0.05, -0.195 }, { 0.09, -0.235 } }, 0.020, CZ) -- podkówka
-		for i, x in { -0.36, -0.12, 0.15, 0.38 } do -- woda kapie z brody
-			local dl = 0.13 + 0.06 * (i % 2)
-			owal(x, -0.40 - dl * 0.5, 0.045, dl, 0.05, RGB(150, 236, 240), RGB(90, 206, 222))
-			owal(x, -0.42 - dl * 1.25, 0.062, 0.070, 0.06, RGB(200, 250, 250), RGB(90, 206, 222))
+		for _, x in { -1, 1 } do -- oklapnięte wąsy
+			kreska({ { 0.44 * x, -0.09 }, { 0.62 * x, -0.12 }, { 0.76 * x, -0.20 } }, 0.014, RGB(238, 242, 255))
+			kreska({ { 0.42 * x, -0.17 }, { 0.58 * x, -0.23 }, { 0.68 * x, -0.33 } }, 0.014, RGB(238, 242, 255))
+		end
+		-- woda kapie nierówno: dwie strużki z brody i pojedyncze krople (cztery równe strużki wyglądały jak macki meduzy)
+		for _, s in { { -0.24, 0.09 }, { 0.13, 0.16 } } do
+			owal(s[1], -0.40 - s[2] * 0.5, 0.045, s[2], 0.05, RGB(150, 236, 240), RGB(90, 206, 222))
+			owal(s[1], -0.42 - s[2] * 1.25, 0.062, 0.070, 0.06, RGB(200, 250, 250), RGB(90, 206, 222))
+		end
+		for _, s in { { -0.86, 0.17, 0.055 }, { 0.84, 0.09, 0.045 }, { -0.10, -0.74, 0.050 } } do
+			owal(s[1], s[2], s[3], s[3] * 1.35, 0.05, RGB(200, 250, 250), RGB(90, 206, 222))
 		end
 	end
 	return gotowa(em, 0.02, true)
