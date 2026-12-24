@@ -1085,6 +1085,166 @@
    "prompt": "A wet dog shakes its whole body to dry off, close up: loud rapid flapping of wet ears and fur, slowing down at the end, with water drops flying.",
    "bez": "fizz, soda, static noise, bark, speech, voice, music, wind",
    "zlecenie_higgsfield": "9e0675e6-d257-4c67-8526-6f21d4946a1a"
+  },
+  {
+   "id": "glos_strzelca_wloczka",
+   "strzal": "karton",
+   "opis": "głos strzelca: GALAXY YARN trzy razy, z japońskim akcentem",
+   "model": "seed_audio",
+   "dlugosc_zamowiona_s": null,
+   "prompt": "日本人の若い声優。少年のような明るく元気な声で、スポーツアニメの主人公が必殺技の名前を叫ぶ。英語の名前を、日本語訛りの英語で、短く勢いよく叫ぶ。間に二秒の完全な静寂を入れて、同じ名前を三回だけ叫ぶ。「Gyarakushii Yaan!」「Gyarakushii Yaan!」「Gyarakushii... Yaan!」最後に二秒の静寂。ほかの言葉は言わない。はっきりした発音、近いマイク、スタジオ録音、音楽なし、効果音なし、残響なし、雑音なし。",
+   "bez": "",
+   "zlecenie_higgsfield": "2586d804-ed85-45a0-ac6a-da9a9ca36283"
+  },
+  {
+   "id": "glos_karton",
+   "strzal": "karton",
+   "opis": "głos trzeciego bramkarza: CARDBOARD TITAN trzy razy, z japońskim akcentem",
+   "model": "seed_audio",
+   "dlugosc_zamowiona_s": null,
+   "prompt": "英語が得意な日本人の男性声優。低くて温かく力強い声で、スポーツアニメのゴールキーパーが必殺技の名前を叫ぶ。英語の名前を、日本語訛りの英語で、短く勢いよく叫ぶ。間に二秒の完全な静寂を入れて、同じ名前を三回だけ叫ぶ。「Kaadoboodo Taitan!」「Kaadoboodo Taitan!」「Kaadoboodo... Taitan!」最後に二秒の静寂。ほかの言葉は言わない。はっきりした発音、近いマイク、スタジオ録音、音楽なし、効果音なし、残響なし、雑音なし。",
+   "bez": "",
+   "zlecenie_higgsfield": "5afab555-433b-4a9a-9ea8-94553323d5e1"
+  },
+  {
+   "id": "karton_sklada",
+   "strzal": "karton",
+   "opis": "arkusze tektury składają się w pudła i stają na miejscu",
+   "model": "mirelo_text_to_sfx_2",
+   "dlugosc_zamowiona_s": 1.9,
+   "prompt": "Many cardboard sheets being folded very fast into boxes and stacked on top of each other, close up: crisp flapping, folding creases and hollow box thuds one after another, getting faster and heavier.",
+   "bez": "speech, voice, music, background noise, hiss",
+   "zlecenie_higgsfield": "fb5b6833-3c32-4a7c-b6cb-4112b9475074"
+  },
+  {
+   "id": "karton_uderzenie",
+   "strzal": "karton",
+   "opis": "wielkie pudło uderza w posadzkę",
+   "model": "mirelo_text_to_sfx_2",
+   "dlugosc_zamowiona_s": 1.3,
+   "prompt": "One huge heavy cardboard crate slams down on a stone floor, deep hollow boom with a short crunchy cardboard crumple.",
+   "bez": "speech, voice, music, metal, glass, background noise, hiss",
+   "zlecenie_higgsfield": "ce4097ad-bded-423f-b65a-a9f692b4b4e8"
+  },
+  {
+   "id": "karton_tasma",
+   "strzal": "karton",
+   "opis": "taśma owija szwy",
+   "model": "mirelo_text_to_sfx_2",
+   "dlugosc_zamowiona_s": 1,
+   "prompt": "Packing tape pulled off the roll quickly in one long loud screeching rip and slapped onto a cardboard box, close up.",
+   "bez": "speech, voice, music, background noise",
+   "zlecenie_higgsfield": "1e0f7063-e036-45cf-beef-ab1ed995c230"
+  },
+  {
+   "id": "karton_pudlo",
+   "strzal": "karton",
+   "opis": "klapy wielkiego pudła zatrzaskują się",
+   "model": "mirelo_text_to_sfx_2",
+   "dlugosc_zamowiona_s": 1.1,
+   "prompt": "The four flaps of a very big cardboard box slam shut one after another, last one the heaviest, hollow cardboard thumps, close up.",
+   "bez": "speech, voice, music, metal, wood door, background noise",
+   "zlecenie_higgsfield": "879ff2b5-0020-400b-b619-d85bd8b2edc8"
+  },
+  {
+   "id": "karton_rozpad",
+   "strzal": "karton",
+   "opis": "tytan rozpada się na pudła",
+   "model": "mirelo_text_to_sfx_2",
+   "dlugosc_zamowiona_s": 2.8,
+   "prompt": "A tall tower of dozens of empty cardboard boxes bursts apart and collapses: a loud crunchy burst, then many hollow boxes tumble and bounce on a hard floor, fewer and fewer at the end.",
+   "bez": "speech, voice, music, metal, glass, explosion fire, background noise",
+   "zlecenie_higgsfield": "6101241a-7f00-4a40-ab88-6c023ad9bbf0"
+  },
+  {
+   "id": "karton_napor",
+   "strzal": "karton",
+   "opis": "tektura trzeszczy pod naporem",
+   "model": "mirelo_text_to_sfx_2",
+   "dlugosc_zamowiona_s": 3,
+   "prompt": "Thick cardboard slowly bending and creaking under heavy pressure, crumpling and crackling, tension growing, close up.",
+   "bez": "speech, voice, music, wood, metal, background noise, hiss",
+   "zlecenie_higgsfield": "94e1aaa1-777d-4f8a-bf21-c3adcc46dd64"
+  },
+  {
+   "id": "karton_glowa",
+   "strzal": "karton",
+   "opis": "pudło spada bramkarzowi na głowę",
+   "model": "mirelo_text_to_sfx_2",
+   "dlugosc_zamowiona_s": 0.8,
+   "prompt": "A single empty cardboard box falls and lands upside down with one short funny hollow bonk, close up, single event.",
+   "bez": "speech, voice, music, background noise, hiss",
+   "zlecenie_higgsfield": "76edae81-7378-4cb2-a765-f8a38ff9d0c0"
+  },
+  {
+   "id": "nitka_swieci",
+   "strzal": "karton",
+   "opis": "nitka z szalika zaczyna świecić",
+   "model": "mirelo_text_to_sfx_2",
+   "dlugosc_zamowiona_s": 1.8,
+   "prompt": "A magical glowing thread is pulled out and sings: soft harp-like string glissando rising upwards with tiny sparkling bells, dreamy cosmic shimmer.",
+   "bez": "speech, voice, drums, background noise, hiss",
+   "zlecenie_higgsfield": "350c23f3-c2e0-4f0a-b027-fd95103a530c"
+  },
+  {
+   "id": "nitka_nawija",
+   "strzal": "karton",
+   "opis": "nitka owija piłkę w kłębek; nieudane, brzmi jak kliknięcia",
+   "model": "mirelo_text_to_sfx_2",
+   "dlugosc_zamowiona_s": 1.6,
+   "prompt": "Yarn being wound around a ball extremely fast: soft whirring spool, quick rhythmic swishes speeding up and rising in pitch, ending with a tight snap.",
+   "bez": "speech, voice, music, engine, background noise, hiss",
+   "zlecenie_higgsfield": "06d2d17d-17e6-4b55-b098-9296454bcbf5"
+  },
+  {
+   "id": "nitka_lot",
+   "strzal": "karton",
+   "opis": "warkocze nitek lecą za piłką",
+   "model": "mirelo_text_to_sfx_2",
+   "dlugosc_zamowiona_s": 2,
+   "prompt": "A bundle of long ropes spins and swishes through the air past the microphone, airy rotating whooshes with a soft shimmering cosmic tail.",
+   "bez": "speech, voice, music, fire, engine, background noise, hiss",
+   "zlecenie_higgsfield": "09c158b2-b289-4eaf-a64c-cef696c91df0"
+  },
+  {
+   "id": "nitka_lapie",
+   "strzal": "karton",
+   "opis": "nitki owijają łapy tytana",
+   "model": "mirelo_text_to_sfx_2",
+   "dlugosc_zamowiona_s": 1,
+   "prompt": "Thick soft ropes whip around a big cardboard tube and wrap it several times, quick whipping swishes ending with a tight grab.",
+   "bez": "speech, voice, music, gun, background noise, hiss",
+   "zlecenie_higgsfield": "f24f5d55-441a-4c6b-bef8-a2433656921a"
+  },
+  {
+   "id": "nitka_zacisk",
+   "strzal": "karton",
+   "opis": "nitki zaciskają się na tytanie; nieudane, brzmi jak grzechotka",
+   "model": "mirelo_text_to_sfx_2",
+   "dlugosc_zamowiona_s": 1,
+   "prompt": "Thick ropes are pulled tight around a big cardboard parcel: stretching rope creak rising in pitch and cardboard crumpling, then a sudden stop.",
+   "bez": "speech, voice, music, metal, background noise, hiss",
+   "zlecenie_higgsfield": "324e4a2f-857d-4e81-b926-acb433f7104c"
+  },
+  {
+   "id": "nitka_nawija_b",
+   "strzal": "karton",
+   "opis": "nitka owija piłkę w kłębek (druga próba)",
+   "model": "mirelo_text_to_sfx_2",
+   "dlugosc_zamowiona_s": 1.8,
+   "prompt": "Fishing reel spinning faster and faster, smooth continuous whirring of a line being wound onto a spool, rising in pitch, close up.",
+   "bez": "speech, voice, music, clicks, water, background noise, hiss",
+   "zlecenie_higgsfield": "51284157-5a80-49d6-a947-52d4b01bade7"
+  },
+  {
+   "id": "nitka_zacisk_b",
+   "strzal": "karton",
+   "opis": "nitki zaciskają się na tytanie (druga próba)",
+   "model": "mirelo_text_to_sfx_2",
+   "dlugosc_zamowiona_s": 2,
+   "prompt": "A thick ship rope stretched to its limit: long deep creaking and groaning of a tight rope under heavy strain, rising in pitch.",
+   "bez": "speech, voice, music, water, rattle, background noise, hiss",
+   "zlecenie_higgsfield": "b71a5a79-9a10-4d2c-b97b-7fa50891ccd4"
   }
  ]
 }

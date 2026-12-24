@@ -4,6 +4,7 @@
     python swiat/strzaly_dzwiek/film.py              # cztery strzały
     python swiat/strzaly_dzwiek/film.py pojedynek    # oba zakończenia pojedynku
     python swiat/strzaly_dzwiek/film.py pojedynek2   # oba zakończenia drugiego pojedynku (Nine Lives kontra Tidal Claw)
+    python swiat/strzaly_dzwiek/film.py pojedynek3   # oba zakończenia trzeciego pojedynku (Galaxy Yarn kontra Cardboard Titan)
 
 Obraz z `tools/szkic_vfx.py film` zaczyna się blisko t = 0; przesunięcie mierzę po klatce, w której rozsypuje się tablica.
 """
@@ -24,7 +25,9 @@ ZESTAWY = {"wszystkie_strzaly": {"sonic": ("atak_dzwieku/podglad/sonic_fracture.
            "pojedynek": {"obrona": ("pojedynek_bramkarz/podglad/obrona.mp4", 10.35, None),
                          "gol": ("pojedynek_bramkarz/podglad/gol.mp4", 10.35, None)},
            "pojedynek2": {"fala_obrona": ("pojedynek_fala/podglad/obrona.mp4", 10.35, None),
-                          "fala_gol": ("pojedynek_fala/podglad/gol.mp4", 10.35, None)}}
+                          "fala_gol": ("pojedynek_fala/podglad/gol.mp4", 10.35, None)},
+           "pojedynek3": {"klebek_obrona": ("pojedynek_klebek/podglad/obrona.mp4", 10.35, None),
+                          "klebek_gol": ("pojedynek_klebek/podglad/gol.mp4", 10.35, None)}}
 FILMY = {n: f for z in ZESTAWY.values() for n, f in z.items()}
 
 

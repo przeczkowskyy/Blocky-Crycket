@@ -22,7 +22,7 @@ from miks import STRZALY
 TU = pathlib.Path(__file__).resolve().parent
 SR, ZAPAS, PRZERWA = 48000, 0.5, 0.5
 ARKUSZE = {"strzaly_kotka_glos": ("sonic", "nine", "tusz", "czas"), "pojedynek": ("obrona", "gol"),
-           "kotki_komplet": ("sonic", "nine", "tusz", "czas", "obrona", "gol", "fala_obrona", "fala_gol")}
+           "kotki_komplet": ("sonic", "nine", "tusz", "czas", "obrona", "gol", "fala_obrona", "fala_gol", "klebek_obrona", "klebek_gol")}
 
 
 def main():

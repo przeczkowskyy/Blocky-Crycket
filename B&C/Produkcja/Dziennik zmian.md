@@ -6,6 +6,14 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-24 23:15 · Claude Code u Pawła (trzeci pojedynek: Galaxy Yarn kontra Cardboard Titan — szkic, nic w grze)
+- **Zlecenie Pawła (24.12, czat):** nowy strzał i nowa obrona, robione równolegle, sklejone w pojedynek z planszami.
+- **Zrobione:** strzał Galaxy Yarn (kłębek-galaktyka z włóczki), obrona Cardboard Titan (kot z kartonu), dwa zakończenia: gol i obrona, japońskie napisy, dźwięk z okrzykami.
+- **Budowa:** strzał i obrona to osobne moduły z tymi samymi funkcjami, więc da się je łączyć z innymi.
+- **Sprawdzone w Studio:** oba zakończenia, 55–59 klatek na sekundę, konsola bez błędów.
+- **Niesprawdzone:** telefon, tablet, napisy przez osobę znającą japoński. Dźwięk tego pojedynku nie jest jeszcze w Roblox.
+- **Pliki:** `swiat/pojedynek_klebek/`, `swiat/strzaly_dzwiek/`, `swiat/atak_cukierkowy/default.project.json`.
+
 ## 2026-12-24 23:00 · Claude Code u Pawła (pety Gór i Lodowca w gładkim stylu — nic w grze)
 - **Zrobione według D-341:** pięć petów Gór i pięć Lodowca, razem z wcześniejszymi krainami 30 petów. Little Sphinx ma chustę zamkniętą z tyłu.
 - **W toku, ostatnia runda:** Little Yeti i Narwhal Calf (części za mocno wchodzą w siebie), grzywka Little Mammoth i kwiatek Moss Mouse.

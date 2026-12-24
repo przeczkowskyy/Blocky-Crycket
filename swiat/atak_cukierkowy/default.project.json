@@ -72,7 +72,9 @@
         },
         "FalaGol": {
           "$path": "../pojedynek_fala/zrodla/Atak"
-        }
+        },
+        "KlebekObrona": {"$path": "../pojedynek_klebek/zrodla/Atak"},
+        "KlebekGol": {"$path": "../pojedynek_klebek/zrodla/Atak"}
       }
     },
     "Players": {

@@ -7,8 +7,10 @@ Adresy są w `oryginaly/adresy.json` ({id: adres}) i zostają lokalnie, bo zawie
 """
 import json
 import pathlib
+import subprocess
 import sys
 import urllib.request
+import wave
 from concurrent.futures import ThreadPoolExecutor
 
 TU = pathlib.Path(__file__).resolve().parent
@@ -25,6 +27,12 @@ def jeden(d, adresy):
     if dane[:4] != b"RIFF":
         return f"{d['id']}: BŁĄD, to nie jest WAV"
     plik.write_bytes(dane)
+    with wave.open(str(plik)) as w:
+        inne = w.getframerate() != 48000
+    if inne:  # głosy z Seed Audio przychodzą czasem w 24 kHz, a miks liczy w 48 kHz
+        tym = plik.with_suffix(".tmp.wav")
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(plik), "-ar", "48000", "-c:a", "pcm_s16le", str(tym)], check=True)
+        tym.replace(plik)
     return f"{d['id']}: {len(dane) // 1024} KB"
 
 

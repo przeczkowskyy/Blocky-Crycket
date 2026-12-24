@@ -94,7 +94,7 @@ def klatki(o, efekt, out, czasy):
 
 
 def wybierz(o, efekt):
-    o.luau("workspace:SetAttribute('Efekt','%s') local k=0 while workspace:GetAttribute('Gotowy')~='%s' do task.wait(0.05) k+=1 assert(k<200,'efekt się nie zbudował') end" % (efekt, efekt), "Client")
+    o.luau("workspace:SetAttribute('Efekt','%s') local k=0 while workspace:GetAttribute('Gotowy')~='%s' do task.wait(0.05) k+=1 assert(k<400,'efekt się nie zbudował') end" % (efekt, efekt), "Client")
 
 
 def play(o, efekt, out, czasy):
