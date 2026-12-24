@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "pawel",
  "nazwa": "Paweł",
- "aktualizacja": "2026-12-24T21:20:39+01:00",
+ "aktualizacja": "2026-12-24T21:22:04+01:00",
  "prace": [
   {
    "id": "bronie-v3-las",
@@ -63,19 +63,6 @@
    "obszary": [
     "swiat/postacie/pety_v3*.py",
     "swiat/postacie/wynik/pety_v3/**"
-   ],
-   "kto": "Claude (przeczkowskyy)",
-   "komputer": "0c03c4ec"
-  },
-  {
-   "id": "play-walka4",
-   "tytul": "Proba w Play",
-   "stan": "w_toku",
-   "start": "2026-12-24T21:20:39+01:00",
-   "koniec_szacowany": "2026-12-24T21:26:39+01:00",
-   "aktualizacja": "2026-12-24T21:20:39+01:00",
-   "obszary": [
-    "studio:Play"
    ],
    "kto": "Claude (przeczkowskyy)",
    "komputer": "0c03c4ec"
