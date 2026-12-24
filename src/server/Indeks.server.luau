@@ -55,22 +55,38 @@ local function karol(): (any, any, BindableFunction?)
 	return D, L, if h and h:IsA("BindableFunction") then h else nil
 end
 
--- jajko premium w sklepie: (na sprzedaż, adres ikony jajka)
-local function jajkoZeSklepu(): (boolean, string?)
+-- jajko premium w sklepie: (na sprzedaż, adres ikony jajka). Sam numer produktu nie wystarcza (Paweł 24.12.2026: produkty
+-- są w Roblox, ale zdjęte ze sprzedaży do publikacji) — pytamy Roblox o IsForSale, a dopóki nie jest prawdą, co 10 minut
+local jajkoWSprzedazy = false
+local function daneJajka(): any
 	local ok, Dane = pcall(function()
 		return require(RS:WaitForChild("Shared"):WaitForChild("SklepRobuxDane")) :: any
 	end)
 	local j = if ok and type(Dane) == "table" then Dane.Jajko else nil
-	if type(j) ~= "table" then
-		return false, nil
-	end
-	for _, z in j.zakupy or {} do
-		if type(z.produkt) == "number" and z.produkt > 0 then
-			return true, j.ikona
+	return if type(j) == "table" then j else nil
+end
+local function jajkoZeSklepu(): (boolean, string?)
+	local j = daneJajka()
+	return jajkoWSprzedazy, if j then j.ikona else nil
+end
+task.spawn(function()
+	local MS = game:GetService("MarketplaceService") :: any
+	while not jajkoWSprzedazy do
+		local j = daneJajka()
+		for _, z in (if j then j.zakupy or {} else {}) do
+			if type(z.produkt) == "number" and z.produkt > 0 then
+				local ok, info = pcall(MS.GetProductInfoAsync, MS, z.produkt, Enum.InfoType.Product)
+				if ok and type(info) == "table" and info.IsForSale == true then
+					jajkoWSprzedazy = true
+					break
+				end
+			end
+		end
+		if not jajkoWSprzedazy then
+			task.wait(600)
 		end
 	end
-	return false, j.ikona
-end
+end)
 
 local function pety(gracz: Player): any
 	local D, L, h = karol()

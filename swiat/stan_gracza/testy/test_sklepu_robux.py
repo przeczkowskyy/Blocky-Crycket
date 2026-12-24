@@ -354,7 +354,8 @@ def bez(lista_, *napisy):
 
 @unittest.skipIf(LM is None, "brak tools/walka/luau_mini.py")
 class TestJajkaZaRobuxy(unittest.TestCase):
-    BEZ_PRODUKTU = {("jajko", 1): 0, ("jajko", 2): 0, ("jajko", 3): 0}   # od 24.12.2026 jajko ma numery w Roblox
+    BEZ_PRODUKTU = {("jajko", 1): 0, ("jajko", 2): 0, ("jajko", 3): 0,    # od 24.12.2026 jajko i sety
+                    ("set", 1): 0, ("set", 2): 0, ("set", 3): 0}                    # mają numery w Roblox
     PRODUKTY = {("jajko", 1): 9001, ("jajko", 2): 9005, ("jajko", 3): 9010}
 
     def test_s1_stan_i_odmowy(self):

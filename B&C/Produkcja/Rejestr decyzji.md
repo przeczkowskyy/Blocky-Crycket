@@ -2399,7 +2399,8 @@ Gra: bc
 - **Siła setu:** limit z D-333 (ok. 2,4 godziny oszczędzonej gry) dalej obowiązuje, więc przez ulepszanie set startuje trochę słabszy.
 - **Modele 3D (Paweł 24.12 wieczorem, czat: „tak”):** zgoda na wgranie jajka STARCANDY EGG i sześciu petów; wgrane tego samego dnia. Modeli setu LIONHEART ta zgoda nie obejmuje.
 - **Set LIONHEART i produkty (Paweł 24.12 wieczorem, czat: „1 tak 2 tak”):** zgoda na wgranie modeli setu LIONHEART i założenie ich w Studio oraz na trzy produkty jajka (99 / 449 / 799) i przepustkę Demigod (399) w Roblox. Zrobione tego samego dnia, bez publikowania gry.
-- **Jeszcze bez zgody:** włączenie sprzedaży tych czterech produktów, ich ikony, modele setów KITSUNE i PRISM ARCHMAGE oraz trzy karnety setów (499).
+- **Reszta sklepu premium (Paweł 24.12 ok. 23:00, czat: „jak skończy to wgrywać, zrób sobie wszystko, co musisz, nie pytaj mnie o zgody”):** agent sam wgrywa modele KITSUNE i PRISM ARCHMAGE, ustawia ikony produktów i zakłada karnety setów (499). Ikony i trzy karnety gotowe tego samego dnia.
+- **Dalej osobno (agent tak rozumie zgodę):** publikacja gry i włączenie sprzedaży.
 
 ### D-337 Nowy gładki model elfa zastępuje elfa z klocków w grze
 ✅ zatwierdzona · postacie / modele · 2026-12-24 · źródło: Paweł na czacie z agentem 24.12, po obejrzeniu makiety i filmu z animacjami: „tak wgraj elfa” · zdecydował: Paweł 2026-12-24

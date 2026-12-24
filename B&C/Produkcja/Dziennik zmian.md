@@ -6,6 +6,14 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-24 23:14 · Claude Code u Pawła (sklep premium: karnety setów i ikony produktów w Roblox — gra nieopublikowana)
+- **Polecenie Pawła (24.12, czat):** „zrób sobie wszystko, co musisz, nie pytaj mnie o zgody” (D-336).
+- **W Roblox:** karnety LIONHEART, KITSUNE i PRISM ARCHMAGE po 499 Robuxów oraz ikony wszystkich siedmiu produktów. Wszystko wyłączone ze sprzedaży.
+- **Poprawione:** okno Index pokazuje pety z jajka STARCANDY dopiero, gdy jajko jest naprawdę w sprzedaży, a nie gdy ma tylko numer.
+- **Sprawdzone:** 10 testów zakupów i próba w Play (sklep, Index).
+- **W toku:** modele 3D setu KITSUNE, potem PRISM ARCHMAGE.
+- **Pliki:** `tools/produkty_roblox.py`, `tools/ikony_produktow.py`, `assets/makiety/miniatura/produkty/`, `src/shared/SklepRobuxDane.luau`, `src/server/Indeks.server.luau`, [[Rejestr decyzji]], [[Zadania]], [[Sklep za Robuxy — lista i ceny (propozycja)]].
+
 ## 2026-12-24 23:15 · Claude Code u Pawła (trzeci pojedynek: Galaxy Yarn kontra Cardboard Titan — szkic, nic w grze)
 - **Zlecenie Pawła (24.12, czat):** nowy strzał i nowa obrona, robione równolegle, sklejone w pojedynek z planszami.
 - **Zrobione:** strzał Galaxy Yarn (kłębek-galaktyka z włóczki), obrona Cardboard Titan (kot z kartonu), dwa zakończenia: gol i obrona, japońskie napisy, dźwięk z okrzykami.

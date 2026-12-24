@@ -12,6 +12,7 @@ Produktu ani przepustki NIE da się w Roblox usunąć, dlatego:
 - numer trafia do pliku stanu; do src/shared/SklepRobuxDane.luau (pole produkt) wpisuje go komenda `wpisz`.
 
     python -B tools/produkty_roblox.py wpisz                                    # numery ze stanu → SklepRobuxDane.luau
+    python -B tools/produkty_roblox.py ikony --studio <id> --tylko …            # obrazki z tools/ikony_produktow.py
     python -B tools/produkty_roblox.py sprzedaz-wlacz|sprzedaz-wylacz --studio <id> --tylko …
 
 Nowa pozycja powstaje ZDJĘTA ze sprzedaży („nie sprzedajemy czegoś, co jeszcze nie działa”, 19.12.2026). Sprzedaż włącza
@@ -31,9 +32,12 @@ TU = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(TU)
 STAN = os.path.join(TU, "produkty_roblox.json")
 DANE = os.path.join(REPO, "src", "shared", "SklepRobuxDane.luau")
+IKONY = os.path.join(REPO, "assets", "makiety", "miniatura", "produkty")     # folder dopuszczony do wgrywania w Studio
 UNIWERSUM = 10776202722
 JAJKO = ("Each egg holds one random pet that only comes from this egg. The chance for every pet is shown in the shop "
          "before you buy. Not available in every region.")
+SET = ("Legendary set of %s pieces for your %s: %s. Yours forever, and every piece can be upgraded. "
+       "Full set bonus: %s.")
 # id z SklepRobuxDane → (rodzaj, nazwa w Roblox, cena, opis)
 PRODUKTY = {
     "jajko1": ("produkt", "1 STARCANDY EGG", 99, "One STARCANDY EGG. " + JAJKO),
@@ -41,6 +45,13 @@ PRODUKTY = {
     "jajko10": ("produkt", "10 STARCANDY EGGS", 799, "Ten STARCANDY EGGS. " + JAJKO),
     "demigod": ("pass", "DEMIGOD", 399, "Unlocks the Demigod race for your cat, forever: +6% to all six stats. "
                                         "You can switch to it even if you already picked a race."),
+    # sety klas (D-333, D-336); premie z PremieSetow, liczby części z sety_premium_sklep.py
+    "set_lionheart": ("pass", "LIONHEART SET", 499, SET % ("7", "Warrior", "sword, shield, helmet, armor, gloves, belt and boots",
+                                                           "+15% Strength and +10% Constitution")),
+    "set_kitsune": ("pass", "KITSUNE SET", 499, SET % ("6", "Scout", "bow, hood, cloak, gloves, sash and boots",
+                                                       "+15% Dexterity and +10% Luck")),
+    "set_prism": ("pass", "PRISM ARCHMAGE SET", 499, SET % ("6", "Mage", "staff, hat, robe, gloves, belt and boots",
+                                                            "+15% Intelligence and +10% Constitution")),
 }
 KONCOWKI = {
     "produkt": ("/developer-products/v2/universes/%d/developer-products" % UNIWERSUM, "developerProducts", "productId",
@@ -82,7 +93,7 @@ def main():
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
     ap = argparse.ArgumentParser()
-    ap.add_argument("co", choices=["plan", "zaloz", "wpisz", "sprzedaz-wlacz", "sprzedaz-wylacz"])
+    ap.add_argument("co", choices=["plan", "zaloz", "wpisz", "ikony", "sprzedaz-wlacz", "sprzedaz-wylacz"])
     ap.add_argument("--studio")
     ap.add_argument("--tylko", default="")
     a = ap.parse_args()
@@ -97,10 +108,12 @@ def main():
     from roblox_import import rozbierz_odpowiedz
     from studio_mcp import StudioMCP
     with StudioMCP(timeout=120) as s:
-        def chmura(metoda, adres, zakres, cialo=None):
+        def chmura(metoda, adres, zakres, cialo=None, plik=None):
             arg = {"method": metoda, "endpoint": adres, "scopes": [zakres], "studio_id": a.studio}
             if cialo is not None:
                 arg["body"], arg["bodyEncoding"] = json.dumps(cialo), "multipart"
+            if plik:
+                arg["files"] = [{"name": "imageFile", "path": plik.replace("\\", "/"), "contentType": "image/png"}]
             r = s.call("open_cloud_invoke", arg, timeout=120)
             kod, dane = rozbierz_odpowiedz(r["text"] or "")
             return kod, dane, (r["text"] or "")[:600]
@@ -114,7 +127,8 @@ def main():
                 if kod != 200 or not isinstance(dane, dict) or pole not in dane:
                     sys.exit("lista (%s) nie działa: %s" % (rodzaj, tekst))
                 for p in dane[pole]:
-                    w[p["name"]] = (p[nr], p["isForSale"], (p.get("priceInformation") or {}).get("defaultPriceInRobux"))
+                    w[p["name"]] = (p[nr], p["isForSale"], (p.get("priceInformation") or {}).get("defaultPriceInRobux"),
+                                    p.get("iconImageAssetId") or p.get("iconAssetId"))
                 znak = dane.get("nextPageToken") or ""
                 if not znak:
                     return w
@@ -130,11 +144,21 @@ def main():
                     if kod not in (200, 204):
                         sys.exit("%s: %s" % (i, tekst))
             jest = {r: lista(r) for r in KONCOWKI}
+        if a.co == "ikony":
+            for i in chce:
+                rodzaj, nazwa, _cena, _opis = PRODUKTY[i]
+                w = jest[rodzaj].get(nazwa) or sys.exit("%s: nie ma w Roblox" % i)
+                kod, _d, tekst = chmura("PATCH", "%s/%d" % (KONCOWKI[rodzaj][0], w[0]), KONCOWKI[rodzaj][3] + ":write",
+                                        {"name": nazwa}, os.path.join(IKONY, i + ".png"))
+                if kod not in (200, 204):
+                    sys.exit("%s: ikona odrzucona: %s" % (i, tekst))
+            jest = {r: lista(r) for r in KONCOWKI}
         st = stan()
         for i, (rodzaj, nazwa, cena, opis) in PRODUKTY.items():
             w = jest[rodzaj].get(nazwa)
             if w:
-                st[i] = dict(st.get(i) or {}, etap="jest", numer=w[0], cena=w[2], sprzedaz=w[1], nazwa=nazwa, rodzaj=rodzaj)
+                st[i] = dict(st.get(i) or {}, etap="jest", numer=w[0], cena=w[2], sprzedaz=w[1], nazwa=nazwa, rodzaj=rodzaj,
+                             ikona=w[3])
                 zapisz(st)
             elif a.co == "zaloz" and i in chce:
                 if st.get(i):
@@ -156,8 +180,8 @@ def main():
                              cena=(dane.get("priceInformation") or {}).get("defaultPriceInRobux"))
                 zapisz(st)
             z = st.get(i) or {}
-            print("  %-8s %-18s %4d R$  %s" % (i, nazwa, cena, "numer %s, cena %s, sprzedaż %s" % (
-                z.get("numer"), z.get("cena"), z.get("sprzedaz")) if z.get("numer") else "BRAK w Roblox"))
+            print("  %-13s %-18s %4d R$  %s" % (i, nazwa, cena, "numer %s, cena %s, sprzedaż %s, ikona %s" % (
+                z.get("numer"), z.get("cena"), z.get("sprzedaz"), z.get("ikona")) if z.get("numer") else "BRAK w Roblox"))
 
 
 if __name__ == "__main__":

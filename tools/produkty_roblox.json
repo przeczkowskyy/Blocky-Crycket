@@ -6,7 +6,8 @@
   "czas": "2026-12-24 22:25",
   "numer": 3751572501,
   "sprzedaz": false,
-  "cena": 99
+  "cena": 99,
+  "ikona": 91863260925334
  },
  "jajko5": {
   "etap": "jest",
@@ -15,7 +16,8 @@
   "czas": "2026-12-24 22:25",
   "numer": 3751572505,
   "sprzedaz": false,
-  "cena": 449
+  "cena": 449,
+  "ikona": 109780056904530
  },
  "jajko10": {
   "etap": "jest",
@@ -24,7 +26,8 @@
   "czas": "2026-12-24 22:25",
   "numer": 3751572513,
   "sprzedaz": false,
-  "cena": 799
+  "cena": 799,
+  "ikona": 107530954848582
  },
  "demigod": {
   "etap": "jest",
@@ -33,6 +36,37 @@
   "czas": "2026-12-24 22:25",
   "numer": 2130163890,
   "sprzedaz": false,
-  "cena": 399
+  "cena": 399,
+  "ikona": 91156049117436
+ },
+ "set_lionheart": {
+  "etap": "jest",
+  "nazwa": "LIONHEART SET",
+  "rodzaj": "pass",
+  "czas": "2026-12-24 23:09",
+  "numer": 2133114675,
+  "sprzedaz": false,
+  "cena": 499,
+  "ikona": 127388689222936
+ },
+ "set_kitsune": {
+  "etap": "jest",
+  "nazwa": "KITSUNE SET",
+  "rodzaj": "pass",
+  "czas": "2026-12-24 23:09",
+  "numer": 2133078747,
+  "sprzedaz": false,
+  "cena": 499,
+  "ikona": 137265686822740
+ },
+ "set_prism": {
+  "etap": "jest",
+  "nazwa": "PRISM ARCHMAGE SET",
+  "rodzaj": "pass",
+  "czas": "2026-12-24 23:09",
+  "numer": 2133376699,
+  "sprzedaz": false,
+  "cena": 499,
+  "ikona": 74068820556147
  }
 }
