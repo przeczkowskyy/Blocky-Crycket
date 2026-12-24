@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "pawel",
  "nazwa": "Paweł",
- "aktualizacja": "2026-12-24T22:54:38+01:00",
+ "aktualizacja": "2026-12-24T22:56:43+01:00",
  "prace": [
   {
    "id": "bronie-v4-luk",
@@ -44,26 +44,6 @@
     "swiat/postacie/kot_demon.py",
     "studio:KotRasyPodglad",
     "studio:KotDemonPodglad"
-   ],
-   "kto": "Claude (przeczkowskyy)",
-   "komputer": "0c03c4ec"
-  },
-  {
-   "id": "lionheart-gra",
-   "tytul": "Set LIONHEART do gry, produkty sklepu",
-   "stan": "w_toku",
-   "etap": "dane gry i wstawienie do Studio",
-   "start": "2026-12-24T20:47:12+01:00",
-   "koniec_szacowany": "2026-12-24T23:30:00+01:00",
-   "aktualizacja": "2026-12-24T22:26:30+01:00",
-   "obszary": [
-    "model:set_lionheart",
-    "swiat/postacie/tarcze_gra.py",
-    "swiat/postacie/zbroje_gladkie.py",
-    "swiat/postacie/bronie_klas.py",
-    "src/shared/SklepRobuxDane.luau",
-    "studio:ZbrojeKota",
-    "studio:BronieKlas"
    ],
    "kto": "Claude (przeczkowskyy)",
    "komputer": "0c03c4ec"
