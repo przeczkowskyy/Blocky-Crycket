@@ -52,6 +52,9 @@ Tu leżą aktualne makiety okien w stylu Candy Sky (D-249). To podgląd do budow
 | `45_troll_candy_model.jpg` | Nowy model Leśnego Trolla w stylu Candy Sky (szkielet i klipy trolla Karola, bryły nowe; bez generowania AI) obok obecnego — generator `swiat/troll_candy_podglad/troll_candy.py` | pytanie 214 | propozycja |
 | `46_zakladka_umiejetnosci.jpg` | Okno drzewka, trzecia zakładka SKILLS: trzy sloty walki (zajęty, pusty, zamknięty z ceną), siatka umiejętności klasy (niekupione IN TREE), karta umiejętności z liczbami D-276, EQUIP / UPGRADE — z istniejących części, bez generacji | pytanie 227 | propozycja |
 | `47_okno_opcji.jpg` | Okno OPTIONS: zakładki SETTINGS (dźwięk, auto-sprzedaż) i CHANGELOG, sekcja CODES do okna sklepu, przycisk z zębatką do HUD | D-312 | makieta 20.12.2026 · czeka na akceptację Pawła |
+| `48_sklep_premium.jpg` (arkusz), `48a`–`48h` (okna 1920 × 1080) | Nowe okno sklepu: karta jajka premium z szansami i okienkiem ODDS, karta setu (Wojownik, Zwiadowca, Mag) ze statystykami po dotknięciu, Demigod przed zakupem i po zakupie, dotychczasowe karnety i Diamenty; narzędzie `tools/sklep_premium_makieta.py`, części `assets/processed/SklepPremium/` (niewgrane) | D-332, D-333, D-334 | makieta 24.12.2026 · czeka na akceptację Pawła |
+| `48i_arkusz_jajko_premium.jpg`, `48j`–`48l` (sety klas) | Projekt jajka STARCANDY EGG z 6 petami oraz setów LIONHEART, KITSUNE i PRISM ARCHMAGE z listą części i statystykami (liczby to propozycja) | D-332, D-333 | czeka na akceptację Pawła |
+| `48m_ikony_petow.jpg` | 15 ikon petów (Pustynia, Góry, Lodowiec): render modelu obok propozycji 2D | lista Pawła 24.12, pkt 11 | czeka na akceptację Pawła |
 
 Uwagi:
 - Ikony statystyk w `02_ekwipunek.jpg` dorysował generator (księga z krzyżem, miecz przy STR). W grze wchodzi wspólny zestaw `assets/processed/StatIkony` (D-256).
