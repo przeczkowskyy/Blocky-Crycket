@@ -19,6 +19,14 @@ Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i n
 - **Otwarte:** zgoda Pawła na wgranie `assets/audio/arkusz/kotki_komplet.ogg` (osiem ścieżek, mocniejszy akcent strzelca) do Roblox.
 - **Pliki:** `swiat/pojedynek_fala/`, `swiat/strzaly_dzwiek/`, `swiat/atak_cukierkowy/zrodla/Pokaz.client.luau`, skill `animacje-i-efekty`. Status: `propozycja`.
 
+## 2026-12-24 21:50 · Claude Code u Pawła (bronie Lasu w mocniejszym stylu — seria wstrzymana, nic w grze)
+- **Zrobione według D-340:** trzy poprawki i wszystkie bronie Lasu. 25 z 30 ma nową wersję, 5 zostaje dzisiejszych.
+- **Sprzeciw agenta:** wyraźnie lepszych jest około ośmiu, reszta wygląda prawie jak dziś. Dalsze krainy czekają na decyzję Pawła: [[Pytania otwarte]] #285.
+- **Błąd do wiadomości Pawła:** plansza, przy której zapadła D-340, miała niepełny pomiar. Po poprawce część broni trzeba było zmniejszyć.
+- **W toku:** test obrotu chwytu na pięciu broniach (tylko plansza i pomiar).
+- **Niesprawdzone:** Studio, telefon, broń w ruchu, inne zbroje.
+- **Pliki:** `swiat/postacie/bronie_v3*.py`, plansze `swiat/postacie/wynik/bronie_v3/las_1.jpg` do `las_3.jpg`, `poprawki_3.jpg`.
+
 ## 2026-12-24 21:25 · Claude Code u Pawła (walka: nowe ciosy, uniki, krytyki i dymki w Studio — gra nieopublikowana)
 - **Polecenie Pawła (24.12, czat):** poprawić animacje uników, ataków i krytyka, efekty walki, dymki oraz powiadomienia o obrażeniach i stanach.
 - **Ciosy:** wyraźny zamach, krótkie zatrzymanie przy trafieniu i odrzut zależny od siły ciosu. Każda broń i każdy potwór z listy ma własny rozbłysk i słowo, np. „BONK!”, „SLASH!”.
@@ -41,7 +49,7 @@ Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i n
 - **Zrobione:** portrety z nowych modeli kotów, tła w dawnych motywach narysowane kodem. Bez generowania obrazów, więc bez kosztu.
 - **Gdzie widać:** róg ekranu, ekwipunek, drzewko (zakładka Hero) i walka.
 - **Sprawdzone w Play:** wszystkie siedem się wczytuje i zmienia razem z rasą; ekwipunek i drzewko obejrzane na goblinie. Walki i telefonu nie sprawdzano.
-- **Zostały stare:** okrągłe ikony ras na wyborze rasy i pionek u Mistrza Gier pokazują jeszcze ludziki.
+- **Zostały stare:** okrągłe ikony ras na wyborze rasy i u Mistrza Gier pokazują jeszcze koty sprzed v3 (sprostowanie z 21:30: wcześniej było tu błędnie „ludziki”).
 - **Poprawka narzędzia:** `tools/asset_wgraj_serie.py` wybiera okno z grą, gdy obok otwarty jest plik szkiców.
 - **Pliki:** `swiat/postacie/portrety_ras_v3.py`, `portrety_ras_v3_blender.py`, `src/shared/RacePortraits.luau`, `tools/raceportraits_assets.py`, `wynik/koty_ras_v3/portrety_w_grze.jpg`, [[HUD]], [[Rasy jako koty — referencje]], [[Zadania]].
 

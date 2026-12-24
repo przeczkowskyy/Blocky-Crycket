@@ -1,0 +1,1142 @@
+{
+ "mag_rozdzka_z_patyka": {
+  "glowa": 0.0,
+  "tulow": 0.0,
+  "zbroja": 0.05,
+  "ziemia": -0.003,
+  "luz": 0.002,
+  "trojkaty": 1880,
+  "otwarte": 0,
+  "rasy": {
+   "czlowiek": {
+    "glowa": 0.0,
+    "tulow": 0.0,
+    "reszta": 0.0,
+    "zbroja": 0.05,
+    "ziemia": -0.003,
+    "luz": 0.002,
+    "odkryte": 0.16
+   },
+   "ork": {
+    "glowa": 0.0,
+    "tulow": 0.0,
+    "reszta": 0.0,
+    "zbroja": 0.05,
+    "ziemia": -0.003,
+    "luz": 0.002,
+    "odkryte": 0.16
+   },
+   "mroczny_elf": {
+    "glowa": 0.0,
+    "tulow": 0.0,
+    "reszta": 0.0,
+    "zbroja": 0.05,
+    "ziemia": -0.003,
+    "luz": 0.002,
+    "odkryte": 0.14
+   }
+  }
+ },
+ "zwiad_proca_z_galezi": {
+  "glowa": 0.0,
+  "tulow": 0.0,
+  "zbroja": 0.072,
+  "ziemia": 0.427,
+  "luz": 0.002,
+  "trojkaty": 4240,
+  "otwarte": 0,
+  "rasy": {
+   "czlowiek": {
+    "glowa": 0.0,
+    "tulow": 0.0,
+    "reszta": 0.0,
+    "zbroja": 0.072,
+    "ziemia": 0.427,
+    "luz": 0.002,
+    "odkryte": 0.13
+   },
+   "ork": {
+    "glowa": 0.0,
+    "tulow": 0.0,
+    "reszta": 0.0,
+    "zbroja": 0.072,
+    "ziemia": 0.427,
+    "luz": 0.002,
+    "odkryte": 0.12
+   },
+   "mroczny_elf": {
+    "glowa": 0.0,
+    "tulow": 0.0,
+    "reszta": 0.0,
+    "zbroja": 0.072,
+    "ziemia": 0.427,
+    "luz": 0.002,
+    "odkryte": 0.1
+   }
+  }
+ },
+ "kot_rycerz_podworkowy_miecz": {
+  "glowa": 0.043,
+  "tulow": 0.0,
+  "zbroja": 0.222,
+  "ziemia": 0.133,
+  "luz": 0.002,
+  "trojkaty": 1984,
+  "otwarte": 0,
+  "rasy": {
+   "czlowiek": {
+    "glowa": 0.0,
+    "tulow": 0.0,
+    "reszta": 0.0,
+    "zbroja": 0.222,
+    "ziemia": 0.133,
+    "luz": 0.001,
+    "odkryte": 0.16
+   },
+   "ork": {
+    "glowa": 0.0,
+    "tulow": 0.0,
+    "reszta": 0.0,
+    "zbroja": 0.222,
+    "ziemia": 0.133,
+    "luz": 0.002,
+    "odkryte": 0.2
+   },
+   "mroczny_elf": {
+    "glowa": 0.043,
+    "tulow": 0.0,
+    "reszta": 0.0,
+    "zbroja": 0.222,
+    "ziemia": 0.133,
+    "luz": 0.002,
+    "odkryte": 0.13
+   }
+  }
+ },
+ "kot_rycerz_kamien_na_kijku": {
+  "glowa": 0.0,
+  "tulow": 0.0,
+  "zbroja": 0.122,
+  "ziemia": 0.374,
+  "luz": 0.0,
+  "trojkaty": 3450,
+  "otwarte": 0,
+  "rasy": {
+   "czlowiek": {
+    "glowa": 0.0,
+    "tulow": 0.0,
+    "reszta": 0.0,
+    "zbroja": 0.122,
+    "ziemia": 0.374,
+    "luz": 0.0,
+    "odkryte": 0.12
+   },
+   "ork": {
+    "glowa": 0.0,
+    "tulow": 0.0,
+    "reszta": 0.0,
+    "zbroja": 0.122,
+    "ziemia": 0.374,
+    "luz": 0.0,
+    "odkryte": 0.12
+   },
+   "mroczny_elf": {
+    "glowa": 0.0,
+    "tulow": 0.0,
+    "reszta": 0.0,
+    "zbroja": 0.122,
+    "ziemia": 0.374,
+    "luz": 0.0,
+    "odkryte": 0.09
+   }
+  }
+ },
+ "las_epik_wilk": {
+  "glowa": 0.0,
+  "tulow": 0.045,
+  "zbroja": 0.123,
+  "ziemia": 0.316,
+  "luz": 0.003,
+  "trojkaty": 4032,
+  "otwarte": 0,
+  "rasy": {
+   "czlowiek": {
+    "glowa": 0.0,
+    "tulow": 0.035,
+    "reszta": 0.0,
+    "zbroja": 0.123,
+    "ziemia": 0.316,
+    "luz": 0.003,
+    "odkryte": 0.08
+   },
+   "ork": {
+    "glowa": 0.0,
+    "tulow": 0.045,
+    "reszta": 0.0,
+    "zbroja": 0.123,
+    "ziemia": 0.316,
+    "luz": 0.003,
+    "odkryte": 0.08
+   },
+   "mroczny_elf": {
+    "glowa": 0.0,
+    "tulow": 0.035,
+    "reszta": 0.0,
+    "zbroja": 0.123,
+    "ziemia": 0.316,
+    "luz": 0.003,
+    "odkryte": 0.06
+   }
+  }
+ },
+ "klasyk_zwiadowca_luk": {
+  "glowa": 0.0,
+  "tulow": 0.0,
+  "zbroja": 0.078,
+  "ziemia": 0.32,
+  "luz": 0.001,
+  "trojkaty": 3292,
+  "otwarte": 0,
+  "rasy": {
+   "czlowiek": {
+    "glowa": 0.0,
+    "tulow": 0.0,
+    "reszta": 0.0,
+    "zbroja": 0.078,
+    "ziemia": 0.32,
+    "luz": 0.001,
+    "odkryte": 0.13
+   },
+   "ork": {
+    "glowa": 0.0,
+    "tulow": 0.0,
+    "reszta": 0.0,
+    "zbroja": 0.078,
+    "ziemia": 0.32,
+    "luz": 0.001,
+    "odkryte": 0.13
+   },
+   "mroczny_elf": {
+    "glowa": 0.0,
+    "tulow": 0.0,
+    "reszta": 0.0,
+    "zbroja": 0.078,
+    "ziemia": 0.32,
+    "luz": 0.001,
+    "odkryte": 0.12
+   }
+  }
+ },
+ "mag_kostur_z_miotly": {
+  "glowa": 0.0,
+  "tulow": 0.005,
+  "zbroja": 0.103,
+  "ziemia": 0.076,
+  "luz": 0.002,
+  "trojkaty": 3936,
+  "otwarte": 0,
+  "rasy": {
+   "czlowiek": {
+    "glowa": 0.0,
+    "tulow": 0.005,
+    "reszta": 0.0,
+    "zbroja": 0.103,
+    "ziemia": 0.076,
+    "luz": 0.002,
+    "odkryte": 0.04
+   },
+   "ork": {
+    "glowa": 0.0,
+    "tulow": 0.005,
+    "reszta": 0.0,
+    "zbroja": 0.103,
+    "ziemia": 0.076,
+    "luz": 0.002,
+    "odkryte": 0.04
+   },
+   "mroczny_elf": {
+    "glowa": 0.0,
+    "tulow": 0.005,
+    "reszta": 0.0,
+    "zbroja": 0.103,
+    "ziemia": 0.076,
+    "luz": 0.002,
+    "odkryte": 0.04
+   }
+  }
+ },
+ "zwiad_luk_z_wieszaka": {
+  "glowa": 0.0,
+  "tulow": 0.0,
+  "zbroja": 0.121,
+  "ziemia": 0.351,
+  "luz": 0.002,
+  "trojkaty": 1908,
+  "otwarte": 0,
+  "rasy": {
+   "czlowiek": {
+    "glowa": 0.0,
+    "tulow": 0.0,
+    "reszta": 0.0,
+    "zbroja": 0.121,
+    "ziemia": 0.351,
+    "luz": 0.002,
+    "odkryte": 0.07
+   },
+   "ork": {
+    "glowa": 0.0,
+    "tulow": 0.0,
+    "reszta": 0.0,
+    "zbroja": 0.121,
+    "ziemia": 0.351,
+    "luz": 0.002,
+    "odkryte": 0.07
+   },
+   "mroczny_elf": {
+    "glowa": 0.0,
+    "tulow": 0.0,
+    "reszta": 0.0,
+    "zbroja": 0.121,
+    "ziemia": 0.351,
+    "luz": 0.002,
+    "odkryte": 0.07
+   }
+  }
+ },
+ "kot_rycerz_targowy_miecz": {
+  "glowa": 0.01,
+  "tulow": 0.016,
+  "zbroja": 0.103,
+  "ziemia": 0.26,
+  "luz": 0.001,
+  "trojkaty": 1764,
+  "otwarte": 0,
+  "rasy": {
+   "czlowiek": {
+    "glowa": 0.0,
+    "tulow": 0.016,
+    "reszta": 0.0,
+    "zbroja": 0.103,
+    "ziemia": 0.26,
+    "luz": 0.001,
+    "odkryte": 0.21
+   },
+   "ork": {
+    "glowa": 0.0,
+    "tulow": 0.016,
+    "reszta": 0.0,
+    "zbroja": 0.103,
+    "ziemia": 0.26,
+    "luz": 0.001,
+    "odkryte": 0.2
+   },
+   "mroczny_elf": {
+    "glowa": 0.01,
+    "tulow": 0.016,
+    "reszta": 0.0,
+    "zbroja": 0.103,
+    "ziemia": 0.26,
+    "luz": 0.001,
+    "odkryte": 0.17
+   }
+  }
+ },
+ "las_legenda_straznik": {
+  "glowa": 0.0,
+  "tulow": 0.034,
+  "zbroja": 0.16,
+  "ziemia": 0.509,
+  "luz": 0.002,
+  "trojkaty": 4126,
+  "otwarte": 0,
+  "rasy": {
+   "czlowiek": {
+    "glowa": 0.0,
+    "tulow": 0.034,
+    "reszta": 0.0,
+    "zbroja": 0.16,
+    "ziemia": 0.509,
+    "luz": 0.002,
+    "odkryte": 0.07
+   },
+   "ork": {
+    "glowa": 0.0,
+    "tulow": 0.034,
+    "reszta": 0.0,
+    "zbroja": 0.16,
+    "ziemia": 0.509,
+    "luz": 0.002,
+    "odkryte": 0.07
+   },
+   "mroczny_elf": {
+    "glowa": 0.0,
+    "tulow": 0.034,
+    "reszta": 0.0,
+    "zbroja": 0.16,
+    "ziemia": 0.509,
+    "luz": 0.001,
+    "odkryte": 0.03
+   }
+  }
+ },
+ "las_epik_szlam": {
+  "glowa": 0.0,
+  "tulow": 0.0,
+  "zbroja": 0.128,
+  "ziemia": 0.032,
+  "luz": 0.002,
+  "trojkaty": 4284,
+  "otwarte": 0,
+  "rasy": {
+   "czlowiek": {
+    "glowa": 0.0,
+    "tulow": 0.0,
+    "reszta": 0.0,
+    "zbroja": 0.128,
+    "ziemia": 0.032,
+    "luz": 0.002,
+    "odkryte": 0.12
+   },
+   "ork": {
+    "glowa": 0.0,
+    "tulow": 0.0,
+    "reszta": 0.0,
+    "zbroja": 0.128,
+    "ziemia": 0.032,
+    "luz": 0.002,
+    "odkryte": 0.12
+   },
+   "mroczny_elf": {
+    "glowa": 0.0,
+    "tulow": 0.0,
+    "reszta": 0.0,
+    "zbroja": 0.128,
+    "ziemia": 0.032,
+    "luz": 0.002,
+    "odkryte": 0.09
+   }
+  }
+ },
+ "klasyk_zwiadowca_las_luk": {
+  "glowa": 0.0,
+  "tulow": 0.0,
+  "zbroja": 0.083,
+  "ziemia": 0.277,
+  "luz": 0.002,
+  "trojkaty": 3952,
+  "otwarte": 0,
+  "rasy": {
+   "czlowiek": {
+    "glowa": 0.0,
+    "tulow": 0.0,
+    "reszta": 0.0,
+    "zbroja": 0.083,
+    "ziemia": 0.277,
+    "luz": 0.002,
+    "odkryte": 0.13
+   },
+   "ork": {
+    "glowa": 0.0,
+    "tulow": 0.0,
+    "reszta": 0.0,
+    "zbroja": 0.083,
+    "ziemia": 0.277,
+    "luz": 0.002,
+    "odkryte": 0.13
+   },
+   "mroczny_elf": {
+    "glowa": 0.0,
+    "tulow": 0.0,
+    "reszta": 0.0,
+    "zbroja": 0.083,
+    "ziemia": 0.277,
+    "luz": 0.002,
+    "odkryte": 0.12
+   }
+  }
+ },
+ "mag_walek_czarodziejski": {
+  "glowa": 0.0,
+  "tulow": 0.0,
+  "zbroja": 0.0,
+  "ziemia": 0.042,
+  "luz": 0.001,
+  "trojkaty": 3796,
+  "otwarte": 0,
+  "rasy": {
+   "czlowiek": {
+    "glowa": 0.0,
+    "tulow": 0.0,
+    "reszta": 0.0,
+    "zbroja": 0.0,
+    "ziemia": 0.042,
+    "luz": 0.001,
+    "odkryte": 0.07
+   },
+   "ork": {
+    "glowa": 0.0,
+    "tulow": 0.0,
+    "reszta": 0.0,
+    "zbroja": 0.0,
+    "ziemia": 0.042,
+    "luz": 0.001,
+    "odkryte": 0.07
+   },
+   "mroczny_elf": {
+    "glowa": 0.0,
+    "tulow": 0.0,
+    "reszta": 0.0,
+    "zbroja": 0.0,
+    "ziemia": 0.042,
+    "luz": 0.001,
+    "odkryte": 0.04
+   }
+  }
+ },
+ "zwiad_noz_do_masla": {
+  "glowa": 0.0,
+  "tulow": 0.0,
+  "zbroja": 0.0,
+  "ziemia": 0.171,
+  "luz": 0.001,
+  "trojkaty": 1440,
+  "otwarte": 0,
+  "rasy": {
+   "czlowiek": {
+    "glowa": 0.0,
+    "tulow": 0.0,
+    "reszta": 0.0,
+    "zbroja": 0.0,
+    "ziemia": 0.171,
+    "luz": 0.001,
+    "odkryte": 0.15
+   },
+   "ork": {
+    "glowa": 0.0,
+    "tulow": 0.0,
+    "reszta": 0.0,
+    "zbroja": 0.0,
+    "ziemia": 0.171,
+    "luz": 0.001,
+    "odkryte": 0.15
+   },
+   "mroczny_elf": {
+    "glowa": 0.0,
+    "tulow": 0.0,
+    "reszta": 0.0,
+    "zbroja": 0.0,
+    "ziemia": 0.171,
+    "luz": 0.001,
+    "odkryte": 0.11
+   }
+  }
+ },
+ "kot_rycerz_kuchenny_miecz": {
+  "glowa": 0.0,
+  "tulow": 0.0,
+  "zbroja": 0.192,
+  "ziemia": 0.091,
+  "luz": 0.002,
+  "trojkaty": 1032,
+  "otwarte": 0,
+  "rasy": {
+   "czlowiek": {
+    "glowa": 0.0,
+    "tulow": 0.0,
+    "reszta": 0.0,
+    "zbroja": 0.192,
+    "ziemia": 0.091,
+    "luz": 0.002,
+    "odkryte": 0.26
+   },
+   "ork": {
+    "glowa": 0.0,
+    "tulow": 0.0,
+    "reszta": 0.0,
+    "zbroja": 0.192,
+    "ziemia": 0.091,
+    "luz": 0.002,
+    "odkryte": 0.27
+   },
+   "mroczny_elf": {
+    "glowa": 0.0,
+    "tulow": 0.0,
+    "reszta": 0.0,
+    "zbroja": 0.192,
+    "ziemia": 0.091,
+    "luz": 0.002,
+    "odkryte": 0.2
+   }
+  }
+ },
+ "las_legenda_jelen": {
+  "glowa": 0.036,
+  "tulow": 0.014,
+  "zbroja": 0.12,
+  "ziemia": 0.293,
+  "luz": 0.003,
+  "trojkaty": 4072,
+  "otwarte": 0,
+  "rasy": {
+   "czlowiek": {
+    "glowa": 0.0,
+    "tulow": 0.014,
+    "reszta": 0.0,
+    "zbroja": 0.12,
+    "ziemia": 0.293,
+    "luz": 0.003,
+    "odkryte": 0.09
+   },
+   "ork": {
+    "glowa": 0.0,
+    "tulow": 0.014,
+    "reszta": 0.0,
+    "zbroja": 0.12,
+    "ziemia": 0.293,
+    "luz": 0.003,
+    "odkryte": 0.09
+   },
+   "mroczny_elf": {
+    "glowa": 0.036,
+    "tulow": 0.014,
+    "reszta": 0.0,
+    "zbroja": 0.12,
+    "ziemia": 0.293,
+    "luz": 0.003,
+    "odkryte": 0.08
+   }
+  }
+ },
+ "klasyk_rycerz_miecz": {
+  "glowa": 0.0,
+  "tulow": 0.079,
+  "zbroja": 0.213,
+  "ziemia": 0.635,
+  "luz": 0.001,
+  "trojkaty": 2520,
+  "otwarte": 0,
+  "rasy": {
+   "czlowiek": {
+    "glowa": 0.0,
+    "tulow": 0.079,
+    "reszta": 0.0,
+    "zbroja": 0.213,
+    "ziemia": 0.635,
+    "luz": 0.001,
+    "odkryte": 0.1
+   },
+   "ork": {
+    "glowa": 0.0,
+    "tulow": 0.079,
+    "reszta": 0.0,
+    "zbroja": 0.213,
+    "ziemia": 0.635,
+    "luz": 0.001,
+    "odkryte": 0.11
+   },
+   "mroczny_elf": {
+    "glowa": 0.0,
+    "tulow": 0.079,
+    "reszta": 0.0,
+    "zbroja": 0.213,
+    "ziemia": 0.635,
+    "luz": 0.001,
+    "odkryte": 0.04
+   }
+  }
+ },
+ "klasyk_zwiadowca_las_sztylet": {
+  "glowa": 0.0,
+  "tulow": 0.0,
+  "zbroja": 0.113,
+  "ziemia": 0.473,
+  "luz": 0.001,
+  "trojkaty": 2876,
+  "otwarte": 0,
+  "rasy": {
+   "czlowiek": {
+    "glowa": 0.0,
+    "tulow": 0.0,
+    "reszta": 0.0,
+    "zbroja": 0.113,
+    "ziemia": 0.473,
+    "luz": 0.001,
+    "odkryte": 0.12
+   },
+   "ork": {
+    "glowa": 0.0,
+    "tulow": 0.0,
+    "reszta": 0.0,
+    "zbroja": 0.113,
+    "ziemia": 0.473,
+    "luz": 0.001,
+    "odkryte": 0.12
+   },
+   "mroczny_elf": {
+    "glowa": 0.0,
+    "tulow": 0.0,
+    "reszta": 0.0,
+    "zbroja": 0.113,
+    "ziemia": 0.473,
+    "luz": 0.001,
+    "odkryte": 0.08
+   }
+  }
+ },
+ "mag_rozdzka_ze_swieczki": {
+  "glowa": 0.0,
+  "tulow": 0.0,
+  "zbroja": 0.047,
+  "ziemia": 0.022,
+  "luz": 0.002,
+  "trojkaty": 2408,
+  "otwarte": 0,
+  "rasy": {
+   "czlowiek": {
+    "glowa": 0.0,
+    "tulow": 0.0,
+    "reszta": 0.0,
+    "zbroja": 0.047,
+    "ziemia": 0.022,
+    "luz": 0.002,
+    "odkryte": 0.14
+   },
+   "ork": {
+    "glowa": 0.0,
+    "tulow": 0.0,
+    "reszta": 0.0,
+    "zbroja": 0.047,
+    "ziemia": 0.022,
+    "luz": 0.002,
+    "odkryte": 0.15
+   },
+   "mroczny_elf": {
+    "glowa": 0.0,
+    "tulow": 0.0,
+    "reszta": 0.0,
+    "zbroja": 0.047,
+    "ziemia": 0.022,
+    "luz": 0.002,
+    "odkryte": 0.11
+   }
+  }
+ },
+ "zwiad_sztylet_z_szyszki": {
+  "glowa": 0.0,
+  "tulow": 0.092,
+  "zbroja": 0.238,
+  "ziemia": 0.338,
+  "luz": 0.001,
+  "trojkaty": 1196,
+  "otwarte": 0,
+  "rasy": {
+   "czlowiek": {
+    "glowa": 0.0,
+    "tulow": 0.092,
+    "reszta": 0.0,
+    "zbroja": 0.238,
+    "ziemia": 0.338,
+    "luz": 0.001,
+    "odkryte": 0.18
+   },
+   "ork": {
+    "glowa": 0.0,
+    "tulow": 0.092,
+    "reszta": 0.0,
+    "zbroja": 0.238,
+    "ziemia": 0.338,
+    "luz": 0.001,
+    "odkryte": 0.18
+   },
+   "mroczny_elf": {
+    "glowa": 0.0,
+    "tulow": 0.092,
+    "reszta": 0.0,
+    "zbroja": 0.238,
+    "ziemia": 0.338,
+    "luz": 0.001,
+    "odkryte": 0.12
+   }
+  }
+ },
+ "kot_rycerz_mleczarz_miecz": {
+  "glowa": 0.0,
+  "tulow": 0.0,
+  "zbroja": 0.123,
+  "ziemia": 0.332,
+  "luz": 0.001,
+  "trojkaty": 2292,
+  "otwarte": 0,
+  "rasy": {
+   "czlowiek": {
+    "glowa": 0.0,
+    "tulow": 0.0,
+    "reszta": 0.0,
+    "zbroja": 0.123,
+    "ziemia": 0.332,
+    "luz": 0.001,
+    "odkryte": 0.21
+   },
+   "ork": {
+    "glowa": 0.0,
+    "tulow": 0.0,
+    "reszta": 0.0,
+    "zbroja": 0.123,
+    "ziemia": 0.332,
+    "luz": 0.001,
+    "odkryte": 0.22
+   },
+   "mroczny_elf": {
+    "glowa": 0.0,
+    "tulow": 0.0,
+    "reszta": 0.0,
+    "zbroja": 0.123,
+    "ziemia": 0.332,
+    "luz": 0.001,
+    "odkryte": 0.14
+   }
+  }
+ },
+ "las_legenda_zoladz": {
+  "glowa": 0.0,
+  "tulow": 0.0,
+  "zbroja": 0.263,
+  "ziemia": 0.038,
+  "luz": 0.001,
+  "trojkaty": 3996,
+  "otwarte": 16,
+  "rasy": {
+   "czlowiek": {
+    "glowa": 0.0,
+    "tulow": 0.0,
+    "reszta": 0.0,
+    "zbroja": 0.263,
+    "ziemia": 0.038,
+    "luz": 0.001,
+    "odkryte": 0.04
+   },
+   "ork": {
+    "glowa": 0.0,
+    "tulow": 0.0,
+    "reszta": 0.0,
+    "zbroja": 0.263,
+    "ziemia": 0.038,
+    "luz": 0.001,
+    "odkryte": 0.03
+   },
+   "mroczny_elf": {
+    "glowa": 0.0,
+    "tulow": 0.0,
+    "reszta": 0.0,
+    "zbroja": 0.263,
+    "ziemia": 0.038,
+    "luz": 0.001,
+    "odkryte": 0.01
+   }
+  }
+ },
+ "klasyk_rycerz_las_miecz": {
+  "glowa": 0.0,
+  "tulow": 0.095,
+  "zbroja": 0.241,
+  "ziemia": 0.547,
+  "luz": 0.001,
+  "trojkaty": 4286,
+  "otwarte": 0,
+  "rasy": {
+   "czlowiek": {
+    "glowa": 0.0,
+    "tulow": 0.095,
+    "reszta": 0.0,
+    "zbroja": 0.241,
+    "ziemia": 0.547,
+    "luz": 0.001,
+    "odkryte": 0.21
+   },
+   "ork": {
+    "glowa": 0.0,
+    "tulow": 0.095,
+    "reszta": 0.0,
+    "zbroja": 0.241,
+    "ziemia": 0.547,
+    "luz": 0.001,
+    "odkryte": 0.23
+   },
+   "mroczny_elf": {
+    "glowa": 0.0,
+    "tulow": 0.095,
+    "reszta": 0.0,
+    "zbroja": 0.241,
+    "ziemia": 0.547,
+    "luz": 0.001,
+    "odkryte": 0.09
+   }
+  }
+ },
+ "klasyk_kot_mag_kostur": {
+  "glowa": 0.0,
+  "tulow": 0.0,
+  "zbroja": 0.145,
+  "ziemia": 0.033,
+  "luz": 0.002,
+  "trojkaty": 1820,
+  "otwarte": 0,
+  "rasy": {
+   "czlowiek": {
+    "glowa": 0.0,
+    "tulow": 0.0,
+    "reszta": 0.0,
+    "zbroja": 0.145,
+    "ziemia": 0.033,
+    "luz": 0.002,
+    "odkryte": 0.09
+   },
+   "ork": {
+    "glowa": 0.0,
+    "tulow": 0.0,
+    "reszta": 0.0,
+    "zbroja": 0.145,
+    "ziemia": 0.033,
+    "luz": 0.002,
+    "odkryte": 0.08
+   },
+   "mroczny_elf": {
+    "glowa": 0.0,
+    "tulow": 0.0,
+    "reszta": 0.0,
+    "zbroja": 0.145,
+    "ziemia": 0.033,
+    "luz": 0.001,
+    "odkryte": 0.05
+   }
+  }
+ },
+ "mag_kostur_ucznia": {
+  "glowa": 0.0,
+  "tulow": 0.0,
+  "zbroja": 0.07,
+  "ziemia": 0.053,
+  "luz": 0.002,
+  "trojkaty": 1316,
+  "otwarte": 0,
+  "rasy": {
+   "czlowiek": {
+    "glowa": 0.0,
+    "tulow": 0.0,
+    "reszta": 0.0,
+    "zbroja": 0.07,
+    "ziemia": 0.053,
+    "luz": 0.001,
+    "odkryte": 0.03
+   },
+   "ork": {
+    "glowa": 0.0,
+    "tulow": 0.0,
+    "reszta": 0.0,
+    "zbroja": 0.07,
+    "ziemia": 0.053,
+    "luz": 0.002,
+    "odkryte": 0.05
+   },
+   "mroczny_elf": {
+    "glowa": 0.0,
+    "tulow": 0.0,
+    "reszta": 0.0,
+    "zbroja": 0.07,
+    "ziemia": 0.053,
+    "luz": 0.001,
+    "odkryte": 0.02
+   }
+  }
+ },
+ "zwiad_luk_tropiciela": {
+  "glowa": 0.0,
+  "tulow": 0.004,
+  "zbroja": 0.136,
+  "ziemia": 0.323,
+  "luz": 0.003,
+  "trojkaty": 2848,
+  "otwarte": 0,
+  "rasy": {
+   "czlowiek": {
+    "glowa": 0.0,
+    "tulow": 0.004,
+    "reszta": 0.0,
+    "zbroja": 0.136,
+    "ziemia": 0.323,
+    "luz": 0.003,
+    "odkryte": 0.12
+   },
+   "ork": {
+    "glowa": 0.0,
+    "tulow": 0.004,
+    "reszta": 0.0,
+    "zbroja": 0.136,
+    "ziemia": 0.323,
+    "luz": 0.003,
+    "odkryte": 0.12
+   },
+   "mroczny_elf": {
+    "glowa": 0.0,
+    "tulow": 0.004,
+    "reszta": 0.0,
+    "zbroja": 0.136,
+    "ziemia": 0.323,
+    "luz": 0.003,
+    "odkryte": 0.11
+   }
+  }
+ },
+ "kot_rycerz_giermek_miecz": {
+  "glowa": 0.041,
+  "tulow": 0.001,
+  "zbroja": 0.223,
+  "ziemia": 0.09,
+  "luz": 0.002,
+  "trojkaty": 1256,
+  "otwarte": 0,
+  "rasy": {
+   "czlowiek": {
+    "glowa": 0.0,
+    "tulow": 0.001,
+    "reszta": 0.0,
+    "zbroja": 0.223,
+    "ziemia": 0.09,
+    "luz": 0.001,
+    "odkryte": 0.19
+   },
+   "ork": {
+    "glowa": 0.0,
+    "tulow": 0.001,
+    "reszta": 0.0,
+    "zbroja": 0.223,
+    "ziemia": 0.09,
+    "luz": 0.002,
+    "odkryte": 0.22
+   },
+   "mroczny_elf": {
+    "glowa": 0.041,
+    "tulow": 0.001,
+    "reszta": 0.0,
+    "zbroja": 0.223,
+    "ziemia": 0.09,
+    "luz": 0.002,
+    "odkryte": 0.13
+   }
+  }
+ },
+ "las_epik_troll": {
+  "glowa": 0.0,
+  "tulow": 0.054,
+  "zbroja": 0.184,
+  "ziemia": 0.438,
+  "luz": 0.001,
+  "trojkaty": 3228,
+  "otwarte": 0,
+  "rasy": {
+   "czlowiek": {
+    "glowa": 0.0,
+    "tulow": 0.054,
+    "reszta": 0.0,
+    "zbroja": 0.184,
+    "ziemia": 0.438,
+    "luz": 0.001,
+    "odkryte": 0.12
+   },
+   "ork": {
+    "glowa": 0.0,
+    "tulow": 0.054,
+    "reszta": 0.0,
+    "zbroja": 0.184,
+    "ziemia": 0.438,
+    "luz": 0.001,
+    "odkryte": 0.15
+   },
+   "mroczny_elf": {
+    "glowa": 0.0,
+    "tulow": 0.054,
+    "reszta": 0.0,
+    "zbroja": 0.184,
+    "ziemia": 0.438,
+    "luz": 0.001,
+    "odkryte": 0.08
+   }
+  }
+ },
+ "klasyk_zwiadowca_sztylet": {
+  "glowa": 0.0,
+  "tulow": 0.0,
+  "zbroja": 0.204,
+  "ziemia": 0.301,
+  "luz": 0.001,
+  "trojkaty": 2252,
+  "otwarte": 0,
+  "rasy": {
+   "czlowiek": {
+    "glowa": 0.0,
+    "tulow": 0.0,
+    "reszta": 0.0,
+    "zbroja": 0.204,
+    "ziemia": 0.301,
+    "luz": 0.001,
+    "odkryte": 0.14
+   },
+   "ork": {
+    "glowa": 0.0,
+    "tulow": 0.0,
+    "reszta": 0.0,
+    "zbroja": 0.204,
+    "ziemia": 0.301,
+    "luz": 0.001,
+    "odkryte": 0.13
+   },
+   "mroczny_elf": {
+    "glowa": 0.0,
+    "tulow": 0.0,
+    "reszta": 0.0,
+    "zbroja": 0.204,
+    "ziemia": 0.301,
+    "luz": 0.001,
+    "odkryte": 0.11
+   }
+  }
+ },
+ "klasyk_kot_mag_las_kostur": {
+  "glowa": 0.0,
+  "tulow": 0.0,
+  "zbroja": 0.158,
+  "ziemia": 0.044,
+  "luz": 0.002,
+  "trojkaty": 3822,
+  "otwarte": 0,
+  "rasy": {
+   "czlowiek": {
+    "glowa": 0.0,
+    "tulow": 0.0,
+    "reszta": 0.0,
+    "zbroja": 0.158,
+    "ziemia": 0.044,
+    "luz": 0.002,
+    "odkryte": 0.11
+   },
+   "ork": {
+    "glowa": 0.0,
+    "tulow": 0.0,
+    "reszta": 0.0,
+    "zbroja": 0.158,
+    "ziemia": 0.044,
+    "luz": 0.002,
+    "odkryte": 0.12
+   },
+   "mroczny_elf": {
+    "glowa": 0.0,
+    "tulow": 0.0,
+    "reszta": 0.0,
+    "zbroja": 0.158,
+    "ziemia": 0.044,
+    "luz": 0.002,
+    "odkryte": 0.08
+   }
+  }
+ }
+}

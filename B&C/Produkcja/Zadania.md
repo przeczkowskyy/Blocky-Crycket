@@ -48,7 +48,8 @@ tags: [produkcja, zadania]
 - [x] Przerobione klapki Influencera i cztery kołczany wgrane i podmienione w Studio (zgoda Pawła: „tak”) · agent Pawła · #mały #gra/bc · ✅ 2026-12-24
 - [ ] Obejrzeć klapki Influencera i kołczany w walce i na telefonie · Paweł · #mały #gra/bc
 - [x] Bronie w mocniejszym stylu: pierwsza partia 12 sztuk, styl przyjęty przez Pawła (D-340) · agent Pawła · #gra/bc · ✅ 2026-12-24
-- [ ] Bronie w mocniejszym stylu (D-340): trzy poprawki i Las, potem Bagno, Dżungla, Pustynia, Góry, Unique i tarcze; wgranie dopiero po osobnej zgodzie Pawła · agent Pawła · #gra/bc
+- [x] Bronie w mocniejszym stylu: trzy poprawki i Las do oceny (25 z 30 broni) · agent Pawła · #gra/bc · ✅ 2026-12-24
+- [ ] Bronie w mocniejszym stylu (D-340), wstrzymane do odpowiedzi na pytanie 285: Bagno, Dżungla, Pustynia, Góry, Unique i tarcze; wgranie dopiero po osobnej zgodzie Pawła · agent Pawła · #gra/bc
 - [x] Paweł: ocenić styl pięciu gładkich petów Lasu — przyjęty (D-341) · Paweł · #gra/bc · ✅ 2026-12-24
 - [ ] Pety w gładkim stylu (D-341): Las i Bagno gotowe (24.12), w toku Dżungla, potem Pustynia, Góry i Lodowiec; wgranie dopiero po osobnej zgodzie Pawła · agent Pawła · #gra/bc
 - [x] Walka: ciosy, uniki, kryty, dymki, powiadomienia o obrażeniach i efektach; bez zmian obrażeń i szans — w Studio, sprawdzone w Play ([[Walka v2 — silnik, klasy i umiejętności]]) · agent Pawła · #gra/bc · ✅ 2026-12-24

@@ -1,0 +1,572 @@
+{
+ "mag_rozdzka_z_patyka": {
+  "dzis": {
+   "glowa": 0.0,
+   "tulow": 0.0,
+   "zbroja": 0.05,
+   "ziemia": -0.003,
+   "luz": 0.002,
+   "trojkaty": 1880
+  },
+  "nowa": {
+   "glowa": 0.0,
+   "tulow": 0.0,
+   "zbroja": 0.054,
+   "ziemia": 0.707,
+   "luz": 0.002,
+   "trojkaty": 2060
+  },
+  "niezdane": []
+ },
+ "zwiad_proca_z_galezi": {
+  "dzis": {
+   "glowa": 0.0,
+   "tulow": 0.0,
+   "zbroja": 0.072,
+   "ziemia": 0.427,
+   "luz": 0.002,
+   "trojkaty": 4240
+  },
+  "nowa": {
+   "glowa": 0.0,
+   "tulow": 0.0,
+   "zbroja": 0.122,
+   "ziemia": 0.163,
+   "luz": 0.003,
+   "trojkaty": 4240
+  },
+  "niezdane": []
+ },
+ "kot_rycerz_podworkowy_miecz": {
+  "dzis": {
+   "glowa": 0.043,
+   "tulow": 0.0,
+   "zbroja": 0.222,
+   "ziemia": 0.133,
+   "luz": 0.002,
+   "trojkaty": 1984
+  },
+  "nowa": {
+   "glowa": 0.039,
+   "tulow": 0.015,
+   "zbroja": 0.185,
+   "ziemia": 0.411,
+   "luz": 0.002,
+   "trojkaty": 824
+  },
+  "niezdane": []
+ },
+ "kot_rycerz_kamien_na_kijku": {
+  "dzis": {
+   "glowa": 0.0,
+   "tulow": 0.0,
+   "zbroja": 0.122,
+   "ziemia": 0.374,
+   "luz": 0.0,
+   "trojkaty": 3450
+  },
+  "nowa": {
+   "glowa": 0.0,
+   "tulow": 0.0,
+   "zbroja": 0.127,
+   "ziemia": 0.276,
+   "luz": 0.001,
+   "trojkaty": 3658
+  },
+  "niezdane": []
+ },
+ "las_epik_wilk": {
+  "dzis": {
+   "glowa": 0.0,
+   "tulow": 0.045,
+   "zbroja": 0.123,
+   "ziemia": 0.316,
+   "luz": 0.003,
+   "trojkaty": 4032
+  },
+  "nowa": {
+   "glowa": 0.0,
+   "tulow": 0.068,
+   "zbroja": 0.121,
+   "ziemia": 0.308,
+   "luz": 0.002,
+   "trojkaty": 4032
+  },
+  "niezdane": []
+ },
+ "klasyk_zwiadowca_luk": {
+  "dzis": {
+   "glowa": 0.0,
+   "tulow": 0.0,
+   "zbroja": 0.078,
+   "ziemia": 0.32,
+   "luz": 0.001,
+   "trojkaty": 3292
+  },
+  "nowa": {
+   "glowa": 0.0,
+   "tulow": 0.013,
+   "zbroja": 0.11,
+   "ziemia": 0.314,
+   "luz": 0.001,
+   "trojkaty": 3292
+  },
+  "niezdane": []
+ },
+ "mag_kostur_z_miotly": {
+  "dzis": {
+   "glowa": 0.0,
+   "tulow": 0.005,
+   "zbroja": 0.103,
+   "ziemia": 0.076,
+   "luz": 0.002,
+   "trojkaty": 3936
+  },
+  "nowa": {
+   "glowa": 0.0,
+   "tulow": 0.045,
+   "zbroja": 0.145,
+   "ziemia": 0.07,
+   "luz": 0.002,
+   "trojkaty": 3936
+  },
+  "niezdane": []
+ },
+ "zwiad_luk_z_wieszaka": {
+  "dzis": {
+   "glowa": 0.0,
+   "tulow": 0.0,
+   "zbroja": 0.121,
+   "ziemia": 0.351,
+   "luz": 0.002,
+   "trojkaty": 1908
+  },
+  "nowa": {
+   "glowa": 0.0,
+   "tulow": 0.05,
+   "zbroja": 0.123,
+   "ziemia": 0.332,
+   "luz": 0.002,
+   "trojkaty": 1908
+  },
+  "niezdane": []
+ },
+ "kot_rycerz_targowy_miecz": {
+  "dzis": {
+   "glowa": 0.01,
+   "tulow": 0.016,
+   "zbroja": 0.103,
+   "ziemia": 0.26,
+   "luz": 0.001,
+   "trojkaty": 1764
+  },
+  "nowa": {
+   "glowa": 0.016,
+   "tulow": 0.043,
+   "zbroja": 0.124,
+   "ziemia": 0.373,
+   "luz": 0.001,
+   "trojkaty": 1408
+  },
+  "niezdane": []
+ },
+ "las_legenda_straznik": {
+  "dzis": {
+   "glowa": 0.0,
+   "tulow": 0.034,
+   "zbroja": 0.16,
+   "ziemia": 0.509,
+   "luz": 0.002,
+   "trojkaty": 4126
+  },
+  "nowa": {
+   "glowa": 0.0,
+   "tulow": 0.034,
+   "zbroja": 0.16,
+   "ziemia": 0.509,
+   "luz": 0.002,
+   "trojkaty": 4126
+  },
+  "niezdane": []
+ },
+ "las_epik_szlam": {
+  "dzis": {
+   "glowa": 0.0,
+   "tulow": 0.0,
+   "zbroja": 0.128,
+   "ziemia": 0.032,
+   "luz": 0.002,
+   "trojkaty": 4284
+  },
+  "nowa": {
+   "glowa": 0.0,
+   "tulow": 0.0,
+   "zbroja": 0.078,
+   "ziemia": 0.03,
+   "luz": 0.002,
+   "trojkaty": 4284
+  },
+  "niezdane": []
+ },
+ "klasyk_zwiadowca_las_luk": {
+  "dzis": {
+   "glowa": 0.0,
+   "tulow": 0.0,
+   "zbroja": 0.083,
+   "ziemia": 0.277,
+   "luz": 0.002,
+   "trojkaty": 3952
+  },
+  "nowa": {
+   "glowa": 0.0,
+   "tulow": 0.004,
+   "zbroja": 0.127,
+   "ziemia": 0.25,
+   "luz": 0.0,
+   "trojkaty": 3952
+  },
+  "niezdane": []
+ },
+ "mag_walek_czarodziejski": {
+  "dzis": {
+   "glowa": 0.0,
+   "tulow": 0.0,
+   "zbroja": 0.0,
+   "ziemia": 0.042,
+   "luz": 0.001,
+   "trojkaty": 3796
+  },
+  "nowa": {
+   "glowa": 0.0,
+   "tulow": 0.0,
+   "zbroja": 0.022,
+   "ziemia": 0.001,
+   "luz": 0.001,
+   "trojkaty": 3796
+  },
+  "niezdane": []
+ },
+ "zwiad_noz_do_masla": {
+  "dzis": {
+   "glowa": 0.0,
+   "tulow": 0.0,
+   "zbroja": 0.0,
+   "ziemia": 0.171,
+   "luz": 0.001,
+   "trojkaty": 1440
+  },
+  "nowa": {
+   "glowa": 0.0,
+   "tulow": 0.0,
+   "zbroja": 0.012,
+   "ziemia": 0.066,
+   "luz": 0.0,
+   "trojkaty": 1440
+  },
+  "niezdane": []
+ },
+ "kot_rycerz_kuchenny_miecz": {
+  "dzis": {
+   "glowa": 0.0,
+   "tulow": 0.0,
+   "zbroja": 0.192,
+   "ziemia": 0.091,
+   "luz": 0.002,
+   "trojkaty": 1032
+  },
+  "nowa": {
+   "glowa": 0.0,
+   "tulow": 0.012,
+   "zbroja": 0.151,
+   "ziemia": 0.262,
+   "luz": 0.001,
+   "trojkaty": 1032
+  },
+  "niezdane": []
+ },
+ "las_legenda_jelen": {
+  "dzis": {
+   "glowa": 0.036,
+   "tulow": 0.014,
+   "zbroja": 0.12,
+   "ziemia": 0.293,
+   "luz": 0.003,
+   "trojkaty": 4072
+  },
+  "nowa": {
+   "glowa": 0.034,
+   "tulow": 0.044,
+   "zbroja": 0.122,
+   "ziemia": 0.286,
+   "luz": 0.002,
+   "trojkaty": 4072
+  },
+  "niezdane": []
+ },
+ "klasyk_rycerz_miecz": {
+  "dzis": {
+   "glowa": 0.0,
+   "tulow": 0.079,
+   "zbroja": 0.213,
+   "ziemia": 0.635,
+   "luz": 0.001,
+   "trojkaty": 2520
+  },
+  "nowa": {
+   "glowa": 0.0,
+   "tulow": 0.079,
+   "zbroja": 0.213,
+   "ziemia": 0.635,
+   "luz": 0.001,
+   "trojkaty": 2520
+  },
+  "niezdane": []
+ },
+ "klasyk_zwiadowca_las_sztylet": {
+  "dzis": {
+   "glowa": 0.0,
+   "tulow": 0.0,
+   "zbroja": 0.113,
+   "ziemia": 0.473,
+   "luz": 0.001,
+   "trojkaty": 2876
+  },
+  "nowa": {
+   "glowa": 0.0,
+   "tulow": 0.0,
+   "zbroja": 0.163,
+   "ziemia": 0.447,
+   "luz": 0.001,
+   "trojkaty": 2876
+  },
+  "niezdane": []
+ },
+ "mag_rozdzka_ze_swieczki": {
+  "dzis": {
+   "glowa": 0.0,
+   "tulow": 0.0,
+   "zbroja": 0.047,
+   "ziemia": 0.022,
+   "luz": 0.002,
+   "trojkaty": 2408
+  },
+  "nowa": {
+   "glowa": 0.0,
+   "tulow": 0.0,
+   "zbroja": 0.063,
+   "ziemia": 0.625,
+   "luz": 0.001,
+   "trojkaty": 1352
+  },
+  "niezdane": []
+ },
+ "zwiad_sztylet_z_szyszki": {
+  "dzis": {
+   "glowa": 0.0,
+   "tulow": 0.092,
+   "zbroja": 0.238,
+   "ziemia": 0.338,
+   "luz": 0.001,
+   "trojkaty": 1196
+  },
+  "nowa": {
+   "glowa": 0.0,
+   "tulow": 0.109,
+   "zbroja": 0.256,
+   "ziemia": 0.309,
+   "luz": 0.002,
+   "trojkaty": 1196
+  },
+  "niezdane": []
+ },
+ "kot_rycerz_mleczarz_miecz": {
+  "dzis": {
+   "glowa": 0.0,
+   "tulow": 0.0,
+   "zbroja": 0.123,
+   "ziemia": 0.332,
+   "luz": 0.001,
+   "trojkaty": 2292
+  },
+  "nowa": {
+   "glowa": 0.014,
+   "tulow": 0.0,
+   "zbroja": 0.128,
+   "ziemia": 0.199,
+   "luz": 0.002,
+   "trojkaty": 2292
+  },
+  "niezdane": []
+ },
+ "las_legenda_zoladz": {
+  "dzis": {
+   "glowa": 0.0,
+   "tulow": 0.0,
+   "zbroja": 0.263,
+   "ziemia": 0.038,
+   "luz": 0.001,
+   "trojkaty": 3996
+  },
+  "nowa": {
+   "glowa": 0.0,
+   "tulow": 0.0,
+   "zbroja": 0.21,
+   "ziemia": 0.037,
+   "luz": 0.002,
+   "trojkaty": 3996
+  },
+  "niezdane": []
+ },
+ "klasyk_rycerz_las_miecz": {
+  "dzis": {
+   "glowa": 0.0,
+   "tulow": 0.095,
+   "zbroja": 0.241,
+   "ziemia": 0.547,
+   "luz": 0.001,
+   "trojkaty": 4286
+  },
+  "nowa": {
+   "glowa": 0.0,
+   "tulow": 0.113,
+   "zbroja": 0.241,
+   "ziemia": 0.435,
+   "luz": 0.001,
+   "trojkaty": 4286
+  },
+  "niezdane": []
+ },
+ "klasyk_kot_mag_kostur": {
+  "dzis": {
+   "glowa": 0.0,
+   "tulow": 0.0,
+   "zbroja": 0.145,
+   "ziemia": 0.033,
+   "luz": 0.002,
+   "trojkaty": 1820
+  },
+  "nowa": {
+   "glowa": 0.0,
+   "tulow": 0.0,
+   "zbroja": 0.193,
+   "ziemia": 0.033,
+   "luz": 0.002,
+   "trojkaty": 1820
+  },
+  "niezdane": []
+ },
+ "mag_kostur_ucznia": {
+  "dzis": {
+   "glowa": 0.0,
+   "tulow": 0.0,
+   "zbroja": 0.07,
+   "ziemia": 0.053,
+   "luz": 0.002,
+   "trojkaty": 1316
+  },
+  "nowa": {
+   "glowa": 0.0,
+   "tulow": 0.0,
+   "zbroja": 0.095,
+   "ziemia": 0.05,
+   "luz": 0.002,
+   "trojkaty": 1316
+  },
+  "niezdane": []
+ },
+ "zwiad_luk_tropiciela": {
+  "dzis": {
+   "glowa": 0.0,
+   "tulow": 0.004,
+   "zbroja": 0.136,
+   "ziemia": 0.323,
+   "luz": 0.003,
+   "trojkaty": 2848
+  },
+  "nowa": {
+   "glowa": 0.0,
+   "tulow": 0.004,
+   "zbroja": 0.136,
+   "ziemia": 0.323,
+   "luz": 0.003,
+   "trojkaty": 2848
+  },
+  "niezdane": []
+ },
+ "kot_rycerz_giermek_miecz": {
+  "dzis": {
+   "glowa": 0.041,
+   "tulow": 0.001,
+   "zbroja": 0.223,
+   "ziemia": 0.09,
+   "luz": 0.002,
+   "trojkaty": 1256
+  },
+  "nowa": {
+   "glowa": 0.036,
+   "tulow": 0.017,
+   "zbroja": 0.21,
+   "ziemia": 0.103,
+   "luz": 0.002,
+   "trojkaty": 1256
+  },
+  "niezdane": []
+ },
+ "las_epik_troll": {
+  "dzis": {
+   "glowa": 0.0,
+   "tulow": 0.054,
+   "zbroja": 0.184,
+   "ziemia": 0.438,
+   "luz": 0.001,
+   "trojkaty": 3228
+  },
+  "nowa": {
+   "glowa": 0.0,
+   "tulow": 0.054,
+   "zbroja": 0.184,
+   "ziemia": 0.438,
+   "luz": 0.001,
+   "trojkaty": 3228
+  },
+  "niezdane": []
+ },
+ "klasyk_zwiadowca_sztylet": {
+  "dzis": {
+   "glowa": 0.0,
+   "tulow": 0.0,
+   "zbroja": 0.204,
+   "ziemia": 0.301,
+   "luz": 0.001,
+   "trojkaty": 2252
+  },
+  "nowa": {
+   "glowa": 0.0,
+   "tulow": 0.0,
+   "zbroja": 0.204,
+   "ziemia": 0.301,
+   "luz": 0.001,
+   "trojkaty": 2252
+  },
+  "niezdane": []
+ },
+ "klasyk_kot_mag_las_kostur": {
+  "dzis": {
+   "glowa": 0.0,
+   "tulow": 0.0,
+   "zbroja": 0.158,
+   "ziemia": 0.044,
+   "luz": 0.002,
+   "trojkaty": 3822
+  },
+  "nowa": {
+   "glowa": 0.0,
+   "tulow": 0.0,
+   "zbroja": 0.11,
+   "ziemia": 0.038,
+   "luz": 0.002,
+   "trojkaty": 3822
+  },
+  "niezdane": []
+ }
+}
