@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "pawel",
  "nazwa": "Paweł",
- "aktualizacja": "2026-12-25T00:31:18+01:00",
+ "aktualizacja": "2026-12-25T00:32:30+01:00",
  "prace": [
   {
    "id": "bronie-v4-gra",
@@ -45,6 +45,23 @@
     "swiat/postacie/kot_demon.py",
     "studio:KotRasyPodglad",
     "studio:KotDemonPodglad"
+   ],
+   "kto": "Claude (przeczkowskyy)",
+   "komputer": "0c03c4ec"
+  },
+  {
+   "id": "sety-premium-gra",
+   "tytul": "Sety Kitsune i Prism do gry",
+   "stan": "w_toku",
+   "start": "2026-12-25T00:32:30+01:00",
+   "koniec_szacowany": "2026-12-25T01:52:30+01:00",
+   "aktualizacja": "2026-12-25T00:32:30+01:00",
+   "obszary": [
+    "model:set_kitsune",
+    "model:set_prism",
+    "studio:ZbrojeKota",
+    "studio:BronieKlas",
+    "swiat/stroje_proba/dane.py"
    ],
    "kto": "Claude (przeczkowskyy)",
    "komputer": "0c03c4ec"
