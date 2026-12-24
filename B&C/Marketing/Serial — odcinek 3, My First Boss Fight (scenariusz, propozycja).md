@@ -7,7 +7,7 @@ tags: [marketing, serial, scenariusz, tiktok, instagram, blender]
 
 > [!info] W skrócie
 > Coś w ciemności dowiedziało się, że tata ma syna. Crycket musi znaleźć tatę pierwszy. Blocky wygryza dziurę i razem wychodzą na drugą stronę bramy. Jest tam pięknie, a pod wrotami stoi siedem wypalonych świeczek: tata też zapalał jedną na każde urodziny. Wtedy drzewo obok otwiera oczy. Pierwsza walka z bossem trwa jedną sekundę.
-> **Tytuł na ekranie:** MY FIRST BOSS FIGHT. **Długość:** 82 s, 20 ujęć. **Stan (24.12.2026):** scenariusz przyjęty przez Karola, ścieżka dźwiękowa gotowa do odsłuchu. Obrazu jeszcze nie ma.
+> **Tytuł na ekranie:** MY FIRST BOSS FIGHT. **Długość:** 82 s, 20 ujęć. **Stan (24.12.2026):** scenariusz przyjęty przez Karola, ścieżka dźwiękowa odsłuchana przez Karola („Super odcinek 3”). Obraz dopiero po odcinku 2 i osobnej zgodzie.
 
 ## Po co ten odcinek
 | | |

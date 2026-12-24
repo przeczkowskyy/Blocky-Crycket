@@ -595,7 +595,8 @@ tags: [produkcja, zadania]
 - [x] 2026-12-24: Marketing: scenariusz odcinka 3 serialu „My First Boss Fight” (20 ujęć, logika, zgodność z grą, plan pracy) · [[Serial — odcinek 3, My First Boss Fight (scenariusz, propozycja)]] · agent: Karol · #średni #gra/wspolne
 - [x] 2026-12-24: Karol: scenariusz odcinka 3 serialu przyjęty (D-343) · [[Serial — odcinek 3, My First Boss Fight (scenariusz, propozycja)]] · Karol · #średni #gra/wspolne
 - [x] 2026-12-24: Marketing: ścieżka dźwiękowa odcinka 3 serialu (82 s) i podgląd do odsłuchu · [[Serial — odcinek 3, My First Boss Fight (scenariusz, propozycja)]] · agent: Karol · #średni #gra/wspolne
-- [ ] Karol: odsłuchać dźwięk odcinka 3 serialu i ocenić głosy (folder „Roblox filmy”, podfolder „Serial”) · Karol · #mały #gra/wspolne
+- [x] 2026-12-24: Karol: dźwięk odcinka 3 serialu odsłuchany, „Super odcinek 3” · Karol · #mały #gra/wspolne
+- [ ] Marketing: obraz odcinka 3 serialu (Strażnik, las za bramą, 20 ujęć) — po ukończeniu odcinka 2 i osobnej zgodzie Karola · [[Serial — odcinek 3, My First Boss Fight (scenariusz, propozycja)]] · agent: Karol · #duży #gra/wspolne
 - [ ] Marketing: poszukiwanie streamerów i twórców, którzy zagrają w grę i ją ocenią (osobne okno „Twórcy i streamerzy”; lista osób poza repozytorium) · agent: Karol · #średni #gra/bc
 - [x] 2026-12-21: Marketing: know-how filmów z Roblox Studio spisane w sejfie (metoda, kontrola przed pokazaniem, pułapki, koszt, ściąga na nowy film) i w skillu marketingu · [[Filmy z Roblox Studio — jak je robimy]] · agent: Karol · #wysoki #gra/wspolne
 - [x] 2026-12-21: Marketing: folder filmów `OneDrive\Dokumenty\Roblox filmy` (Lore, Reklamy, Gameplay, Konto) z dwoma gotowymi filmami, okładkami i opisami na TikToka i Instagram; dane profilu Blocky Crycket Studio i awatar (ikona gry) · [[Konta — zestaw startowy]] · agent: Karol · #wysoki #gra/wspolne
