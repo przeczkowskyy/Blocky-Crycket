@@ -2,21 +2,6 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-24T20:01:13+01:00",
- "prace": [
-  {
-   "id": "serial-odc2-dzwiek",
-   "tytul": "Serial, odcinek 2: ścieżka dźwiękowa do odsłuchu",
-   "stan": "w_toku",
-   "start": "2026-12-24T20:01:13+01:00",
-   "koniec_szacowany": "2026-12-24T21:06:13+01:00",
-   "aktualizacja": "2026-12-24T20:01:13+01:00",
-   "obszary": [
-    "swiat/serial_film/dzwiek2.py",
-    "swiat/serial_film/czasy2.py"
-   ],
-   "kto": "Claude (Karol)",
-   "komputer": "3f925810"
-  }
- ]
+ "aktualizacja": "2026-12-24T20:12:10+01:00",
+ "prace": []
 }
