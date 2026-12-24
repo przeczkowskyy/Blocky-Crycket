@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "pawel",
  "nazwa": "Paweł",
- "aktualizacja": "2026-12-24T19:50:46+01:00",
+ "aktualizacja": "2026-12-24T19:51:44+01:00",
  "prace": [
   {
    "id": "kolczany-uchwyty",
@@ -29,20 +29,6 @@
     "swiat/postacie/kot_demon.py",
     "studio:KotRasyPodglad",
     "studio:KotDemonPodglad"
-   ],
-   "kto": "Claude (przeczkowskyy)",
-   "komputer": "0c03c4ec"
-  },
-  {
-   "id": "pety-v3-las",
-   "tytul": "Pety Lasu w gladkim stylu",
-   "stan": "w_toku",
-   "etap": "finalne tekstury i plansza",
-   "start": "2026-12-24T19:08:32+01:00",
-   "koniec_szacowany": "2026-12-24T20:38:32+01:00",
-   "aktualizacja": "2026-12-24T19:39:07+01:00",
-   "obszary": [
-    "swiat/postacie/pety_v3*.py"
    ],
    "kto": "Claude (przeczkowskyy)",
    "komputer": "0c03c4ec"
