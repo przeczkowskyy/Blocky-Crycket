@@ -2990,3 +2990,29 @@ Gra: wspolne
 Szczegóły: [[Serial — Dad Went to Get Milk (scenariusz, propozycja)]] (obsada, osiem odcinków, scenariusz odcinka 1 ujęcie po ujęciu, wygląd, koszt). Wariant (a) przyjmuje też imiona Crycket i Blocky oraz to, że porwana kotka króla jest mamą Crycketa. Propozycja: D-331.
 **Odpowiedź:** Karol (czat z agentem, 2026-12-24): (b), robimy ze zmianami — „W porządku. Sporządź pierwszy odcienk. Dodajmy morku i hooki. Dźwięk będzie bardzo ważny”; oś historii to szukanie taty, nie mleko; poszlaka od babci; tata jest za bramą; wygląd filmowy, inny niż w grze.
 Rozstrzyga: D-331
+
+## 281. Paweł, Karol: jajko premium za Robuxy mimo D-015 i D-086?
+- Paweł 24.12 zatwierdził na liście jajko premium za Robuxy z widocznymi szansami, x1 / x5 / x10.
+- D-015 i D-086 mówią odwrotnie: losowania i jajka tylko za walutę z gry; D-066 (paczki jajek za Robuxy) odrzucona.
+- (a) sprzedajemy jajko za Robuxy, nowa decyzja zastępuje ten punkt D-015 i D-086; (b) to samo jajko za Diamenty; (c) pet premium kupowany wprost, bez losowania — poleca agent.
+Gra: bc
+
+Szczegóły: przy (a) Roblox wymaga szans w % przed zakupem i ukrycia oferty graczom, którym PolicyService zabrania płatnych losowań. Diamenty też sprzedajemy za Robuxy, więc (b) podlega tym samym zasadom. Zdanie agenta (D-114): (c) nie zmienia waszych decyzji i nie wyklucza nikogo, ale zarobi pewnie mniej od (a). Zmienię zdanie, jeśli uznacie, że ryzyko z uzasadnienia D-015 (najszersze grono graczy) już się nie liczy. Projekt jajka, petów i karty sklepu powstaje niezależnie od odpowiedzi; sprzedaż jest wyłączona.
+**Odpowiedź:**
+
+## 282. Paweł: set za Robuxy — jak mocny i za ile?
+- Osobny legendarny set dla każdej klasy, w sklepie za Robuxy (lista Pawła 24.12, punkt 12).
+- (a) mocny na start, wyprzedza grę o jedną krainę i potem ustępuje łupom — poleca agent; (b) najlepszy w całej grze; (c) tylko wygląd.
+- Do podania: cena za set.
+Gra: bc
+
+Szczegóły: przy (b) gracz nie ma po co kuć i walczyć o łup, a to główna pętla gry. (a) przyspiesza początek i zostawia powód do grania dalej. Set ma stałą zawartość, bez losowania, więc nie kłóci się z D-015.
+**Odpowiedź:**
+
+## 283. Paweł: Demigod — jaka premia i cena?
+- Rasa za Robuxy z lepszymi statystykami jest zatwierdzona (D-080); brakuje liczb.
+- Do podania: premia do statystyk i cena w Robuxach.
+Gra: bc
+
+Szczegóły: propozycję liczb w porównaniu z innymi rasami agent dopisze po sprawdzeniu premii w `src/shared/RaceData.luau`. Do odpowiedzi zakup jest wyłączony.
+**Odpowiedź:**
