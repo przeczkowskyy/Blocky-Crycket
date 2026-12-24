@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "pawel",
  "nazwa": "Paweł",
- "aktualizacja": "2026-12-24T23:30:58+01:00",
+ "aktualizacja": "2026-12-24T23:31:10+01:00",
  "prace": [
   {
    "id": "bronie-v4-gra",
@@ -44,21 +44,6 @@
     "swiat/postacie/kot_demon.py",
     "studio:KotRasyPodglad",
     "studio:KotDemonPodglad"
-   ],
-   "kto": "Claude (przeczkowskyy)",
-   "komputer": "0c03c4ec"
-  },
-  {
-   "id": "pety-v3-gra",
-   "tytul": "Gladkie pety do gry (wgranie i podmiana w Studio)",
-   "stan": "w_toku",
-   "start": "2026-12-24T23:09:15+01:00",
-   "koniec_szacowany": "2026-12-25T00:24:15+01:00",
-   "aktualizacja": "2026-12-24T23:09:15+01:00",
-   "obszary": [
-    "swiat/pety_proba/*",
-    "studio:PetyProba",
-    "studio:PetySiatki"
    ],
    "kto": "Claude (przeczkowskyy)",
    "komputer": "0c03c4ec"
