@@ -6,12 +6,17 @@ tags: [marketing, twórcy, streamerzy, plan]
 # Twórcy i streamerzy — plan (propozycja)
 
 > [!info] W skrócie
-> Agent sprawdził 38 kanałów i wybrał pierwszą dziesiątkę. Do nikogo jeszcze nie piszemy. Agent poleca napisać **7–10 dni przed publiczną premierą**, z wcześniejszym dostępem i bez płacenia. Lista osób, kontakty i wiadomości są poza repozytorium, na komputerze Karola. Tu jest tylko plan, zasady i liczby zbiorcze.
+> Agent sprawdził 38 kanałów i wybrał pierwszą dziesiątkę. Do nikogo jeszcze nie piszemy. Karol 24.12: publikacja ogólna **za około 3 dni**, czyli ok. 27.12. Agent poleca pisać **od dnia premiery, w dwóch falach**, z linkiem do działającej gry i bez płacenia. Lista osób, kontakty i wiadomości są poza repozytorium, na komputerze Karola. Tu jest tylko plan, zasady i liczby zbiorcze.
 
-## Dlaczego nie teraz
-- **Widzowie nie mogą dziś wejść do gry.** Jest prywatna, więc film wydany teraz niczego nam nie da.
-- **Miejsc dla testerów jest mało.** Tryb „Early testers” wpuszcza najwyżej 10 osób i tylko znajomych właściciela gry. Czy tryb „Playtesters” wpuści więcej, jest niesprawdzone.
-- **Po premierze pierwsi wejdą gracze 16+ ze sprawdzonym wiekiem.** Trzeba 100 mocno zaangażowanych w 60 dni ([[Algorytm Roblox 2026 — weryfikacja w źródłach]]). Dlatego szukamy kanałów o RPG-ach, a nie kanałów dziecięcych.
+## Kiedy piszemy (zmienione 25.12.2026)
+| Fala | Kiedy | Ilu twórców | Po co |
+|---|---|---|---|
+| 1 | w dniu premiery, ok. 18:00, po wejściu z obcego konta i próbie w kilka osób | 3 | uwagi od osób, które zagrają na świeżo |
+| 2 | dwa dni później, jeśli nic poważnego nie wyszło | 7 | zasięg |
+
+- **Dawny plan (7–10 dni wcześniej) odpada,** bo do premiery zostały ok. 3 dni i święta. Wcześniejszy dostęp i tak byłby trudny: „Early testers” to najwyżej 10 osób, tylko znajomi właściciela gry w podobnym wieku.
+- **Dwie fale zamiast jednej:** pierwsze wrażenie jest jedno. Jeśli nowi gracze trafią na poważny błąd, siedem kanałów z większym zasięgiem jeszcze go nie zobaczy.
+- **Po premierze pierwsi wejdą gracze 16+ ze sprawdzonym wiekiem.** Dotyczy to też twórców, więc każda wiadomość o tym mówi. Trzeba 100 mocno zaangażowanych w 60 dni ([[Algorytm Roblox 2026 — weryfikacja w źródłach]]). Dlatego szukamy kanałów o RPG-ach, a nie kanałów dziecięcych.
 
 ## Co znaleźliśmy (24.12.2026)
 | Grupa | Ile kanałów | Kto to |
@@ -32,7 +37,7 @@ Część twórców i tak odmówi: w sprawdzonych filmach dwa inne kanały z list
 ## Trzy warianty współpracy
 | Wariant | Co dajemy | Koszt |
 |---|---|---|
-| 1. Darmowy (poleca agent) | wcześniejszy dostęp i stronę z planem nagrania | 0 zł |
+| 1. Darmowy (poleca agent) | link do gry i stronę z planem nagrania | 0 zł |
 | 2. Podziękowanie w grze | nazwę kanału na tablicy w miasteczku, bez mocy i przedmiotów | praca w Studio, zgoda Pawła |
 | 3. Płatny film | zapłatę za film, nigdy za opinię | poradniki podają 20–200 USD przy 1–10 tys. subskrypcji, 200–1000 USD przy 10–100 tys. |
 
@@ -40,19 +45,22 @@ Płacić warto dopiero, gdy co najmniej 30% graczy wraca następnego dnia ([[00 
 
 ## Zasady
 1. Twórca mówi, co myśli. Nie prosimy o dobrą ocenę ani o film do wglądu.
-2. Wcześniejszy dostęp, podziękowanie i zapłata to korzyść, więc twórca mówi o niej w filmie. Po polsku oznaczenie też jest po polsku; samo „#ad” UOKiK uznaje za za mało.
+2. Podziękowanie w grze i zapłata to korzyść, więc twórca mówi o niej w filmie. Sam link do darmowej gry nią nie jest. Po polsku oznaczenie też jest po polsku; samo „#ad” UOKiK uznaje za za mało.
 3. Tylko dorośli albo kontakt przez opiekuna lub agencję.
 4. Żadnych kupionych wyświetleń, botów i namawiania widzów do wydawania Robuxów.
 5. Wiadomości wysyła Karol. Agent do nikogo nie pisze.
 6. Jedno przypomnienie po 5–7 dniach i koniec.
 
 ## Co twórca może nagrać w 10 minut
-Walka toczy się sama, więc sama walka nie wystarczy na film. Proponowana kolejność: wybór kota i klasy → król i pierwszy slime → pierwsze kucie → koło ocen przy ulepszaniu → jajko → Strażnik Gaju, najpierw przegrany → werdykt. Strona dla twórców po angielsku jest gotowa jako szkic; link jest prywatny, dopóki Karol go nie udostępni.
+Walka toczy się sama, więc sama walka nie wystarczy na film. Proponowana kolejność: wybór kota i klasy → król i pierwszy slime → pierwsze kucie → koło ocen przy ulepszaniu → jajko → Strażnik Gaju, najpierw przegrany → werdykt. Strona dla twórców po angielsku jest gotowa w wersji na premierę; link jest prywatny, dopóki Karol go nie udostępni.
 
 ## Co musi być gotowe przed wysłaniem
-- [ ] data publicznej premiery (Karol i Paweł)
-- [ ] sprawdzone, ilu twórców wpuścimy przed premierą (Paweł)
-- [ ] próba gry na prawdziwym telefonie i próba z kilkoma graczami naraz
+- [ ] ocena treści gry w Creator Hub (Paweł): 25.12 w nocy publiczny adres Roblox pokazywał grę jako nieocenioną („Unrated”)
+- [ ] sprawdzony wiek na koncie właściciela gry (Paweł): bez tego Roblox nie pozwoli publikować dla wszystkich
+- [ ] gra jest publiczna i ktoś spoza zespołu, 16+ i ze sprawdzonym wiekiem, wchodzi do niej z linku na telefonie
+- [ ] próba z kilkoma graczami naraz
+- [ ] strona dla twórców udostępniona publicznie (Karol)
+- [ ] zgoda na zdanie o AI (Karol)
 - [ ] adres e-mail studia do odpowiedzi (Karol)
 - [ ] liczby i kontakty pierwszej dziesiątki sprawdzone jeszcze raz w dniu wysyłki (agent)
 
@@ -62,6 +70,8 @@ Walka toczy się sama, więc sama walka nie wystarczy na film. Proponowana kolej
 - **Płacenie za wyświetlenia krótkich filmów:** jedna z firm podaje 0,83–1,46 USD za 1000 i kampanie od 1000 USD. To dane sprzedawcy, a widownia jest raczej młodsza.
 
 ## Źródła
+- [Dokumentacja Roblox: warunki publikacji gry](https://create.roblox.com/docs/en-us/production/publishing/publish-experiences-and-places) (25.12.2026)
+- [Dokumentacja Roblox: dostęp dla młodszych graczy](https://create.roblox.com/docs/en-us/production/publishing/kids-and-select) (25.12.2026)
 - [Dokumentacja Roblox: program partnerski i Creator Rewards](https://create.roblox.com/docs/en-us/affiliates)
 - [Wymagania Roblox Video Stars](https://influencers.roblox.com/requirements)
 - [Zalecenia UOKiK o oznaczaniu reklam, omówienie CMS](https://cms.law/en/pol/legal-updates/no-more-hidden-advertising-of-products-by-influencers-recommendations-of-the-polish-competition-authority-on-the-labelling-of-social-media-adverti?contentLang=pol-PL)

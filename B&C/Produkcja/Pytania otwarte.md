@@ -3043,17 +3043,19 @@ Rozstrzyga: D-342
 
 ## 286. Karol: kiedy piszemy do twórców gry?
 - Pierwsza dziesiątka i wiadomości są gotowe, nikt nic nie dostał.
-- (a) 7–10 dni przed publiczną premierą, z wcześniejszym dostępem — poleca agent; (b) teraz; (c) dopiero po premierze.
-- Przy (a) potrzebna jest data premiery.
+- (a) od dnia premiery, w dwóch falach: 3 twórców, a dwa dni później 7 — poleca agent; (b) cała dziesiątka w dniu premiery; (c) później.
+- Premiera: ok. 27.12 (Karol 24.12, czat: „za około 3 dni”).
 Gra: bc
 
-Szczegóły: dziś gra jest prywatna, więc widzowie po filmie nie mieliby gdzie zagrać. Przy (c) film nie pomoże w pierwszych dniach, gdy najbardziej potrzebujemy graczy 16+. Plan: [[Twórcy i streamerzy — plan (propozycja)]].
+Szczegóły: pytanie zmienione 25.12.2026, bo dawny wariant „7–10 dni przed premierą” już się nie zmieści. Mała pierwsza fala chroni przed pokazaniem poważnego błędu największym kanałom naraz. Plan: [[Twórcy i streamerzy — plan (propozycja)]].
 
 ## 287. Paweł: ilu twórców wpuścimy przed premierą?
 - Tryb „Early testers” wpuszcza najwyżej 10 osób, tylko znajomych Twojego konta.
 - Do sprawdzenia w Creator Hub, w ustawieniach odbiorców gry: czy tryb „Playtesters” pozwala dodać więcej osób i ile miejsc jest już zajętych.
 - Potrzebna jest jedna liczba: ilu twórców możemy zaprosić.
 Gra: bc
+
+Dopisek z 2026-12-25 (agent Karola): pytanie przestaje być potrzebne, jeśli piszemy dopiero od dnia premiery (pytanie 286). Pilniejsza jest ocena treści gry przed publikacją, zadanie w [[Zadania]].
 
 Szczegóły: dokumentacja Roblox mówi, że przy grze na koncie prywatnym prawo gry można nadać dowolnemu użytkownikowi, ale agent nie sprawdził tego w ustawieniach. Bez tej liczby Karol nie może obiecać nikomu wcześniejszego dostępu. Plan: [[Twórcy i streamerzy — plan (propozycja)]].
 

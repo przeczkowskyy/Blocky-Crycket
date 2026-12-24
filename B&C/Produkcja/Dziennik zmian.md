@@ -6,6 +6,13 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-25 00:02 · Claude Code u Karola (twórcy: plan pod premierę za ok. 3 dni; nikt nic nie dostał)
+- **Karol (24.12, czat):** „Gra wejdzie do publikacji ogólnej za około 3 dni”, czyli ok. 27.12.
+- **Zalecenie agenta (`propozycja`, zmienione):** pisać od dnia premiery w dwóch falach, najpierw 3 twórców, dwa dni później 7. Dawne „7–10 dni przed premierą” już się nie zmieści.
+- **Do zrobienia przed publikacją (Paweł):** publiczny adres Roblox pokazuje grę jako nieocenioną („Unrated”). Dokumentacja wymaga odpowiedzi w kwestionariuszu treści i sprawdzonego wieku na koncie właściciela. Stanu konta agent nie widzi.
+- **Zmienione:** wiadomości i strona dla twórców mają link do gry i informację o wieku 16+; zniknął wcześniejszy dostęp. Wiadomości są poza repozytorium.
+- **Pliki:** [[Twórcy i streamerzy — plan (propozycja)]], [[Pytania otwarte]] (286, 287), [[Zadania]].
+
 ## 2026-12-24 23:58 · Claude Code u Pawła (Crycket 11: grywalny prototyp piłkarski w osobnym pliku Studio — nic w BLOCKY & CRYCKET)
 - **Polecenie Pawła (24.12, nagranie):** nowy projekt z boiskiem, bramkarzem i wszystkimi skillami; rudy kotek prowadzi piłkę i ładuje strzał.
 - **Uwaga Pawła po pierwszej próbie:** żadnej osobnej scenki. Skill ma grać na kotku, na tym samym ekranie, ze ściętymi planszami strzelca i bramkarza.
