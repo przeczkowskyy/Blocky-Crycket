@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "pawel",
  "nazwa": "Paweł",
- "aktualizacja": "2026-12-25T00:14:24+01:00",
+ "aktualizacja": "2026-12-25T00:15:13+01:00",
  "prace": [
   {
    "id": "bronie-v4-gra",
@@ -28,21 +28,6 @@
    "aktualizacja": "2026-12-25T00:00:49+01:00",
    "obszary": [
     "swiat/postacie/bronie_ikony_v4_tarcze.py"
-   ],
-   "kto": "Claude (przeczkowskyy)",
-   "komputer": "0c03c4ec"
-  },
-  {
-   "id": "bronie-v4-trzymanie",
-   "tytul": "Trzymanie lukow w spoczynku",
-   "stan": "w_toku",
-   "etap": "plansza i testy",
-   "start": "2026-12-24T23:32:35+01:00",
-   "koniec_szacowany": "2026-12-25T00:50:33+01:00",
-   "aktualizacja": "2026-12-25T00:10:33+01:00",
-   "obszary": [
-    "swiat/postacie/kot_zwiadowca.py",
-    "swiat/test_walki2/dane/kot_zwiadowca.json"
    ],
    "kto": "Claude (przeczkowskyy)",
    "komputer": "0c03c4ec"
@@ -74,6 +59,19 @@
     "swiat/postacie/kot_demon.py",
     "studio:KotRasyPodglad",
     "studio:KotDemonPodglad"
+   ],
+   "kto": "Claude (przeczkowskyy)",
+   "komputer": "0c03c4ec"
+  },
+  {
+   "id": "play-bronie-v4",
+   "tytul": "Proba w Play",
+   "stan": "w_toku",
+   "start": "2026-12-25T00:15:13+01:00",
+   "koniec_szacowany": "2026-12-25T00:25:13+01:00",
+   "aktualizacja": "2026-12-25T00:15:13+01:00",
+   "obszary": [
+    "studio:Play"
    ],
    "kto": "Claude (przeczkowskyy)",
    "komputer": "0c03c4ec"
