@@ -6,6 +6,17 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-25 00:58 · Claude Code u Pawła (sześć nowych tarcz w grze w Studio — gra nieopublikowana)
+- **Podstawa:** D-342 i D-346 (Paweł 24.12).
+- **W Studio:** Muszla Przypływu, Zwinięty Pancernik, Tarcza Zegara Słonecznego, Mur Kopczyków, Skrzydło Smoka Burzy i Ster Okrętu mają nowe modele według ikon. Statystyki, chwyt i lista efektów bez zmian.
+- **Liczby:** od 13% do 44% więcej pikseli w ataku, 1,6–2,6 tys. trójkątów (było 3,0–4,5 tys.), żadnych dziur w siatce.
+- **Sprawdzone w Play:** wszystkie sześć w świecie, Skrzydło i Ster także w walce; efekty działają, konsola czysta. Kolory obejrzane na zdjęciu ze Studio.
+- **Słabe miejsce:** Zwinięty Pancernik z kamery walki czyta się jak kamienna bryła, bo widać go od spodu.
+- **Znalezione:** Wojownik z tarczą paruje w walce bronią, a tarcza zostaje przy kolanie, bo klip bloku powstał przed tarczami. W toku osobny ruch bloku tarczą i poza z łukiem widocznym w czasie czekania na turę.
+- **Niesprawdzone:** telefon; tarcze ze zbrojami innymi niż próbna i zbroja własnego setu.
+- **Powrót:** numery starych modeli są w `swiat/postacie/bronie_klas_zasoby.json` (pole „poprzednie”).
+- **Pliki:** `swiat/postacie/bronie_ikony_v4_tarcze.py`, `swiat/postacie/wynik/bronie_v4/` (`tarcze.jpg`, `tarcze_studio.jpg`), `swiat/efekty_broni/testy/proba_play.py`, [[Zadania]].
+
 ## 2026-12-25 00:32 · Claude Code u Pawła (bronie startowe, Maga, siedem łuków i nowe trzymanie łuku w grze w Studio — gra nieopublikowana)
 - **Podstawa:** D-342, D-345 („zwrócić uwagę na trzymanie łuku”) i D-346 (Paweł 24.12).
 - **Bronie startowe:** Kamień na Kijku, Spiralny Kostur i Proca mają nowe modele. Widać je na ekranie wyboru klasy i w walce gracza bez kupionej broni.

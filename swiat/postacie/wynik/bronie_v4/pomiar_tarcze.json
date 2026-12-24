@@ -1,0 +1,1358 @@
+{
+ "tarcza_muszla_przyplywu": {
+  "chwyt": {
+   "dzis": {
+    "odstep_min": [
+     "goły",
+     0.066,
+     "atak_mlot",
+     "Kepka mala (Head)"
+    ],
+    "ziemia_min": 0.006,
+    "luka": {
+     "lapa": 0.179,
+     "przedramie": 0.287,
+     "wzdluz_przedramienia": [
+      0.308,
+      0.364,
+      0.43
+     ],
+     "lewa_min": 0.179
+    },
+    "swiat_min": [
+     0.038,
+     "goblin",
+     "chod",
+     "Ogon kepka 1 (TailTip)"
+    ],
+    "czysto": true
+   },
+   "nowa": {
+    "odstep_min": [
+     "goły",
+     0.054,
+     "atak_mlot",
+     "Kepka (Head)"
+    ],
+    "ziemia_min": 0.011,
+    "luka": {
+     "lapa": 0.17,
+     "przedramie": 0.272,
+     "wzdluz_przedramienia": [
+      0.308,
+      0.377,
+      0.448
+     ],
+     "lewa_min": 0.17
+    },
+    "swiat_min": [
+     0.033,
+     "goblin",
+     "chod",
+     "Ogon kepka 1 (TailTip)"
+    ],
+    "czysto": true
+   }
+  },
+  "piksele": {
+   "spoczynek": [
+    4187,
+    4985
+   ],
+   "blok": [
+    3858,
+    4313
+   ],
+   "atak": [
+    2292,
+    3032
+   ],
+   "wlasny blok": [
+    9,
+    18
+   ],
+   "wlasny atak": [
+    2388,
+    2904
+   ]
+  },
+  "piksele_rasy": {
+   "dzis": {
+    "czlowiek": {
+     "spoczynek": 4145,
+     "blok": 3826,
+     "atak": 2245,
+     "wlasny blok": 9,
+     "wlasny atak": 2299
+    },
+    "ork": {
+     "spoczynek": 4144,
+     "blok": 3837,
+     "atak": 2245,
+     "wlasny blok": 8,
+     "wlasny atak": 2307
+    },
+    "mroczny_elf": {
+     "spoczynek": 4273,
+     "blok": 3912,
+     "atak": 2386,
+     "wlasny blok": 10,
+     "wlasny atak": 2557
+    }
+   },
+   "nowa": {
+    "czlowiek": {
+     "spoczynek": 4947,
+     "blok": 4272,
+     "atak": 2991,
+     "wlasny blok": 10,
+     "wlasny atak": 2827
+    },
+    "ork": {
+     "spoczynek": 4944,
+     "blok": 4275,
+     "atak": 2991,
+     "wlasny blok": 29,
+     "wlasny atak": 2822
+    },
+    "mroczny_elf": {
+     "spoczynek": 5064,
+     "blok": 4392,
+     "atak": 3113,
+     "wlasny blok": 15,
+     "wlasny atak": 3063
+    }
+   }
+  },
+  "kontrola": {
+   "dzis": {
+    "czlowiek": {
+     "glowa": 0.0,
+     "tulow": 0.0,
+     "reszta": 0.079,
+     "zbroja": 0.097,
+     "ziemia": 0.006,
+     "zbroja_setu": 0.097,
+     "luz": 0.001,
+     "bron": 0.0,
+     "bron_gdzie": "",
+     "twarz": 0.0
+    },
+    "ork": {
+     "glowa": 0.0,
+     "tulow": 0.0,
+     "reszta": 0.079,
+     "zbroja": 0.097,
+     "ziemia": 0.006,
+     "zbroja_setu": 0.097,
+     "luz": 0.001,
+     "bron": 0.0,
+     "bron_gdzie": "",
+     "twarz": 0.0
+    },
+    "mroczny_elf": {
+     "glowa": 0.0,
+     "tulow": 0.0,
+     "reszta": 0.11,
+     "zbroja": 0.097,
+     "ziemia": 0.006,
+     "zbroja_setu": 0.097,
+     "luz": 0.001,
+     "bron": 0.0,
+     "bron_gdzie": "",
+     "twarz": 0.0
+    }
+   },
+   "nowa": {
+    "czlowiek": {
+     "glowa": 0.0,
+     "tulow": 0.0,
+     "reszta": 0.136,
+     "zbroja": 0.086,
+     "ziemia": 0.007,
+     "zbroja_setu": 0.111,
+     "luz": 0.002,
+     "bron": 0.0,
+     "bron_gdzie": "",
+     "twarz": 0.0
+    },
+    "ork": {
+     "glowa": 0.0,
+     "tulow": 0.0,
+     "reszta": 0.136,
+     "zbroja": 0.086,
+     "ziemia": 0.007,
+     "zbroja_setu": 0.111,
+     "luz": 0.002,
+     "bron": 0.0,
+     "bron_gdzie": "",
+     "twarz": 0.0
+    },
+    "mroczny_elf": {
+     "glowa": 0.0,
+     "tulow": 0.0,
+     "reszta": 0.11,
+     "zbroja": 0.086,
+     "ziemia": 0.007,
+     "zbroja_setu": 0.111,
+     "luz": 0.002,
+     "bron": 0.0,
+     "bron_gdzie": "",
+     "twarz": 0.0
+    }
+   },
+   "dzis_siatka": {
+    "trojkaty": 3000,
+    "otwarte": 0,
+    "rozmiar": [
+     1.23,
+     1.6,
+     0.41
+    ],
+    "tyl": 0.293
+   },
+   "nowa_siatka": {
+    "trojkaty": 2308,
+    "otwarte": 0,
+    "rozmiar": [
+     1.29,
+     1.58,
+     0.47
+    ],
+    "tyl": 0.32
+   },
+   "niezdane": []
+  },
+  "niezdane": []
+ },
+ "tarcza_zwiniety_pancernik": {
+  "chwyt": {
+   "dzis": {
+    "odstep_min": [
+     "czlowiek",
+     0.168,
+     "chod",
+     "Ogon koncowka (TailTip)"
+    ],
+    "ziemia_min": 0.086,
+    "luka": {
+     "lapa": 0.001,
+     "przedramie": 0.048,
+     "wzdluz_przedramienia": [
+      0.123,
+      0.161,
+      0.214
+     ],
+     "lewa_min": 0.001
+    },
+    "swiat_min": [
+     0.033,
+     "goblin",
+     "chod",
+     "Ogon kepka 1 (TailTip)"
+    ],
+    "czysto": true
+   },
+   "nowa": {
+    "odstep_min": [
+     "czlowiek",
+     0.084,
+     "chod",
+     "Ogon pasek 2 (TailTip)"
+    ],
+    "ziemia_min": 0.066,
+    "luka": {
+     "lapa": 0.023,
+     "przedramie": 0.071,
+     "wzdluz_przedramienia": [
+      0.122,
+      0.165,
+      0.206
+     ],
+     "lewa_min": 0.023
+    },
+    "swiat_min": [
+     0.033,
+     "goblin",
+     "chod",
+     "Ogon kepka 1 (TailTip)"
+    ],
+    "czysto": true
+   }
+  },
+  "piksele": {
+   "spoczynek": [
+    4429,
+    5412
+   ],
+   "blok": [
+    4341,
+    5195
+   ],
+   "atak": [
+    4101,
+    5242
+   ],
+   "wlasny blok": [
+    78,
+    89
+   ],
+   "wlasny atak": [
+    1336,
+    1779
+   ]
+  },
+  "piksele_rasy": {
+   "dzis": {
+    "czlowiek": {
+     "spoczynek": 4377,
+     "blok": 4308,
+     "atak": 4050,
+     "wlasny blok": 78,
+     "wlasny atak": 1258
+    },
+    "ork": {
+     "spoczynek": 4400,
+     "blok": 4330,
+     "atak": 4043,
+     "wlasny blok": 77,
+     "wlasny atak": 1312
+    },
+    "mroczny_elf": {
+     "spoczynek": 4511,
+     "blok": 4384,
+     "atak": 4210,
+     "wlasny blok": 79,
+     "wlasny atak": 1439
+    }
+   },
+   "nowa": {
+    "czlowiek": {
+     "spoczynek": 5375,
+     "blok": 5173,
+     "atak": 5197,
+     "wlasny blok": 89,
+     "wlasny atak": 1665
+    },
+    "ork": {
+     "spoczynek": 5380,
+     "blok": 5186,
+     "atak": 5195,
+     "wlasny blok": 87,
+     "wlasny atak": 1749
+    },
+    "mroczny_elf": {
+     "spoczynek": 5481,
+     "blok": 5226,
+     "atak": 5335,
+     "wlasny blok": 90,
+     "wlasny atak": 1923
+    }
+   }
+  },
+  "kontrola": {
+   "dzis": {
+    "czlowiek": {
+     "glowa": 0.0,
+     "tulow": 0.0,
+     "reszta": 0.0,
+     "zbroja": 0.035,
+     "ziemia": 0.11,
+     "zbroja_setu": 0.026,
+     "luz": 0.001,
+     "bron": 0.0,
+     "bron_gdzie": "",
+     "twarz": 0.0
+    },
+    "ork": {
+     "glowa": 0.0,
+     "tulow": 0.0,
+     "reszta": 0.0,
+     "zbroja": 0.035,
+     "ziemia": 0.11,
+     "zbroja_setu": 0.026,
+     "luz": 0.001,
+     "bron": 0.0,
+     "bron_gdzie": "",
+     "twarz": 0.0
+    },
+    "mroczny_elf": {
+     "glowa": 0.0,
+     "tulow": 0.0,
+     "reszta": 0.0,
+     "zbroja": 0.035,
+     "ziemia": 0.11,
+     "zbroja_setu": 0.026,
+     "luz": 0.001,
+     "bron": 0.0,
+     "bron_gdzie": "",
+     "twarz": 0.0
+    }
+   },
+   "nowa": {
+    "czlowiek": {
+     "glowa": 0.0,
+     "tulow": 0.0,
+     "reszta": 0.018,
+     "zbroja": 0.037,
+     "ziemia": 0.197,
+     "zbroja_setu": 0.041,
+     "luz": 0.002,
+     "bron": 0.0,
+     "bron_gdzie": "",
+     "twarz": 0.0
+    },
+    "ork": {
+     "glowa": 0.0,
+     "tulow": 0.0,
+     "reszta": 0.018,
+     "zbroja": 0.037,
+     "ziemia": 0.197,
+     "zbroja_setu": 0.041,
+     "luz": 0.002,
+     "bron": 0.0,
+     "bron_gdzie": "",
+     "twarz": 0.0
+    },
+    "mroczny_elf": {
+     "glowa": 0.0,
+     "tulow": 0.0,
+     "reszta": 0.078,
+     "zbroja": 0.037,
+     "ziemia": 0.197,
+     "zbroja_setu": 0.041,
+     "luz": 0.002,
+     "bron": 0.0,
+     "bron_gdzie": "",
+     "twarz": 0.0
+    }
+   },
+   "dzis_siatka": {
+    "trojkaty": 4094,
+    "otwarte": 0,
+    "rozmiar": [
+     1.34,
+     1.22,
+     0.57
+    ],
+    "tyl": 0.293
+   },
+   "nowa_siatka": {
+    "trojkaty": 2028,
+    "otwarte": 0,
+    "rozmiar": [
+     1.34,
+     1.26,
+     0.61
+    ],
+    "tyl": 0.32
+   },
+   "niezdane": []
+  },
+  "niezdane": []
+ },
+ "tarcza_zegar_sloneczny": {
+  "chwyt": {
+   "dzis": {
+    "odstep_min": [
+     "goły",
+     0.158,
+     "kamienna_skora",
+     "Kepka mala (Head)"
+    ],
+    "ziemia_min": 0.145,
+    "luka": {
+     "lapa": -0.002,
+     "przedramie": 0.046,
+     "wzdluz_przedramienia": [
+      0.119,
+      0.162,
+      0.237
+     ],
+     "lewa_min": -0.002
+    },
+    "swiat_min": [
+     0.037,
+     "goblin",
+     "chod",
+     "Ogon kepka 1 (TailTip)"
+    ],
+    "czysto": true
+   },
+   "nowa": {
+    "odstep_min": [
+     "goły",
+     0.108,
+     "wiwat",
+     "Kepka mala (Head)"
+    ],
+    "ziemia_min": 0.086,
+    "luka": {
+     "lapa": 0.006,
+     "przedramie": 0.056,
+     "wzdluz_przedramienia": [
+      0.121,
+      0.162,
+      0.222
+     ],
+     "lewa_min": 0.006
+    },
+    "swiat_min": [
+     0.033,
+     "goblin",
+     "chod",
+     "Ogon kepka 1 (TailTip)"
+    ],
+    "czysto": true
+   }
+  },
+  "piksele": {
+   "spoczynek": [
+    3072,
+    3746
+   ],
+   "blok": [
+    3516,
+    4145
+   ],
+   "atak": [
+    3685,
+    4494
+   ],
+   "wlasny blok": [
+    90,
+    145
+   ],
+   "wlasny atak": [
+    1111,
+    1488
+   ]
+  },
+  "piksele_rasy": {
+   "dzis": {
+    "czlowiek": {
+     "spoczynek": 3033,
+     "blok": 3487,
+     "atak": 3636,
+     "wlasny blok": 90,
+     "wlasny atak": 1013
+    },
+    "ork": {
+     "spoczynek": 3043,
+     "blok": 3495,
+     "atak": 3628,
+     "wlasny blok": 88,
+     "wlasny atak": 1076
+    },
+    "mroczny_elf": {
+     "spoczynek": 3139,
+     "blok": 3567,
+     "atak": 3790,
+     "wlasny blok": 91,
+     "wlasny atak": 1245
+    }
+   },
+   "nowa": {
+    "czlowiek": {
+     "spoczynek": 3717,
+     "blok": 4129,
+     "atak": 4444,
+     "wlasny blok": 145,
+     "wlasny atak": 1367
+    },
+    "ork": {
+     "spoczynek": 3717,
+     "blok": 4136,
+     "atak": 4445,
+     "wlasny blok": 143,
+     "wlasny atak": 1460
+    },
+    "mroczny_elf": {
+     "spoczynek": 3805,
+     "blok": 4170,
+     "atak": 4594,
+     "wlasny blok": 146,
+     "wlasny atak": 1636
+    }
+   }
+  },
+  "kontrola": {
+   "dzis": {
+    "czlowiek": {
+     "glowa": 0.0,
+     "tulow": 0.0,
+     "reszta": 0.0,
+     "zbroja": 0.035,
+     "ziemia": 0.217,
+     "zbroja_setu": 0.026,
+     "luz": 0.001,
+     "bron": 0.0,
+     "bron_gdzie": "",
+     "twarz": 0.0
+    },
+    "ork": {
+     "glowa": 0.0,
+     "tulow": 0.0,
+     "reszta": 0.0,
+     "zbroja": 0.035,
+     "ziemia": 0.217,
+     "zbroja_setu": 0.026,
+     "luz": 0.001,
+     "bron": 0.0,
+     "bron_gdzie": "",
+     "twarz": 0.0
+    },
+    "mroczny_elf": {
+     "glowa": 0.0,
+     "tulow": 0.0,
+     "reszta": 0.0,
+     "zbroja": 0.035,
+     "ziemia": 0.217,
+     "zbroja_setu": 0.026,
+     "luz": 0.001,
+     "bron": 0.0,
+     "bron_gdzie": "",
+     "twarz": 0.0
+    }
+   },
+   "nowa": {
+    "czlowiek": {
+     "glowa": 0.0,
+     "tulow": 0.0,
+     "reszta": 0.02,
+     "zbroja": 0.053,
+     "ziemia": 0.168,
+     "zbroja_setu": 0.043,
+     "luz": 0.002,
+     "bron": 0.0,
+     "bron_gdzie": "",
+     "twarz": 0.0
+    },
+    "ork": {
+     "glowa": 0.0,
+     "tulow": 0.0,
+     "reszta": 0.02,
+     "zbroja": 0.053,
+     "ziemia": 0.168,
+     "zbroja_setu": 0.043,
+     "luz": 0.002,
+     "bron": 0.0,
+     "bron_gdzie": "",
+     "twarz": 0.0
+    },
+    "mroczny_elf": {
+     "glowa": 0.0,
+     "tulow": 0.0,
+     "reszta": 0.08,
+     "zbroja": 0.053,
+     "ziemia": 0.168,
+     "zbroja_setu": 0.043,
+     "luz": 0.002,
+     "bron": 0.0,
+     "bron_gdzie": "",
+     "twarz": 0.0
+    }
+   },
+   "dzis_siatka": {
+    "trojkaty": 3604,
+    "otwarte": 12,
+    "rozmiar": [
+     1.14,
+     1.14,
+     0.19
+    ],
+    "tyl": 0.293
+   },
+   "nowa_siatka": {
+    "trojkaty": 1596,
+    "otwarte": 0,
+    "rozmiar": [
+     1.23,
+     1.23,
+     0.33
+    ],
+    "tyl": 0.32
+   },
+   "niezdane": []
+  },
+  "niezdane": []
+ },
+ "tarcza_mur_kopczykow": {
+  "chwyt": {
+   "dzis": {
+    "odstep_min": [
+     "czlowiek",
+     0.051,
+     "chod",
+     "Ogon koncowka (TailTip)"
+    ],
+    "ziemia_min": -0.0,
+    "luka": {
+     "lapa": 0.052,
+     "przedramie": 0.137,
+     "wzdluz_przedramienia": [
+      0.165,
+      0.205,
+      0.247
+     ],
+     "lewa_min": 0.052
+    },
+    "swiat_min": [
+     0.037,
+     "goblin",
+     "chod",
+     "Ogon kepka 1 (TailTip)"
+    ],
+    "czysto": true
+   },
+   "nowa": {
+    "odstep_min": [
+     "goły",
+     0.055,
+     "atak_mlot",
+     "Kepka mala (Head)"
+    ],
+    "ziemia_min": 0.018,
+    "luka": {
+     "lapa": 0.055,
+     "przedramie": 0.117,
+     "wzdluz_przedramienia": [
+      0.154,
+      0.197,
+      0.248
+     ],
+     "lewa_min": 0.055
+    },
+    "swiat_min": [
+     0.044,
+     "goblin",
+     "chod",
+     "Ogon kepka 1 (TailTip)"
+    ],
+    "czysto": true
+   }
+  },
+  "piksele": {
+   "spoczynek": [
+    3239,
+    3708
+   ],
+   "blok": [
+    3742,
+    4259
+   ],
+   "atak": [
+    3802,
+    4298
+   ],
+   "wlasny blok": [
+    198,
+    175
+   ],
+   "wlasny atak": [
+    1502,
+    1712
+   ]
+  },
+  "piksele_rasy": {
+   "dzis": {
+    "czlowiek": {
+     "spoczynek": 3172,
+     "blok": 3711,
+     "atak": 3758,
+     "wlasny blok": 198,
+     "wlasny atak": 1375
+    },
+    "ork": {
+     "spoczynek": 3180,
+     "blok": 3728,
+     "atak": 3749,
+     "wlasny blok": 197,
+     "wlasny atak": 1458
+    },
+    "mroczny_elf": {
+     "spoczynek": 3366,
+     "blok": 3787,
+     "atak": 3898,
+     "wlasny blok": 199,
+     "wlasny atak": 1674
+    }
+   },
+   "nowa": {
+    "czlowiek": {
+     "spoczynek": 3675,
+     "blok": 4245,
+     "atak": 4242,
+     "wlasny blok": 175,
+     "wlasny atak": 1576
+    },
+    "ork": {
+     "spoczynek": 3660,
+     "blok": 4249,
+     "atak": 4253,
+     "wlasny blok": 174,
+     "wlasny atak": 1686
+    },
+    "mroczny_elf": {
+     "spoczynek": 3788,
+     "blok": 4284,
+     "atak": 4398,
+     "wlasny blok": 176,
+     "wlasny atak": 1874
+    }
+   }
+  },
+  "kontrola": {
+   "dzis": {
+    "czlowiek": {
+     "glowa": 0.0,
+     "tulow": 0.0,
+     "reszta": 0.0,
+     "zbroja": 0.052,
+     "ziemia": 0.094,
+     "zbroja_setu": 0.119,
+     "luz": 0.004,
+     "bron": 0.0,
+     "bron_gdzie": "",
+     "twarz": 0.0
+    },
+    "ork": {
+     "glowa": 0.0,
+     "tulow": 0.0,
+     "reszta": 0.0,
+     "zbroja": 0.052,
+     "ziemia": 0.094,
+     "zbroja_setu": 0.119,
+     "luz": 0.004,
+     "bron": 0.0,
+     "bron_gdzie": "",
+     "twarz": 0.0
+    },
+    "mroczny_elf": {
+     "glowa": 0.0,
+     "tulow": 0.0,
+     "reszta": 0.015,
+     "zbroja": 0.052,
+     "ziemia": 0.094,
+     "zbroja_setu": 0.119,
+     "luz": 0.004,
+     "bron": 0.0,
+     "bron_gdzie": "",
+     "twarz": 0.0
+    }
+   },
+   "nowa": {
+    "czlowiek": {
+     "glowa": 0.0,
+     "tulow": 0.0,
+     "reszta": 0.058,
+     "zbroja": 0.053,
+     "ziemia": 0.119,
+     "zbroja_setu": 0.125,
+     "luz": 0.005,
+     "bron": 0.0,
+     "bron_gdzie": "",
+     "twarz": 0.0
+    },
+    "ork": {
+     "glowa": 0.0,
+     "tulow": 0.0,
+     "reszta": 0.058,
+     "zbroja": 0.053,
+     "ziemia": 0.119,
+     "zbroja_setu": 0.125,
+     "luz": 0.005,
+     "bron": 0.0,
+     "bron_gdzie": "",
+     "twarz": 0.0
+    },
+    "mroczny_elf": {
+     "glowa": 0.0,
+     "tulow": 0.0,
+     "reszta": 0.105,
+     "zbroja": 0.053,
+     "ziemia": 0.119,
+     "zbroja_setu": 0.125,
+     "luz": 0.005,
+     "bron": 0.0,
+     "bron_gdzie": "",
+     "twarz": 0.0
+    }
+   },
+   "dzis_siatka": {
+    "trojkaty": 4488,
+    "otwarte": 724,
+    "rozmiar": [
+     1.09,
+     1.48,
+     0.29
+    ],
+    "tyl": 0.291
+   },
+   "nowa_siatka": {
+    "trojkaty": 2470,
+    "otwarte": 0,
+    "rozmiar": [
+     1.15,
+     1.42,
+     0.29
+    ],
+    "tyl": 0.32
+   },
+   "niezdane": []
+  },
+  "niezdane": []
+ },
+ "tarcza_skrzydlo_smoka": {
+  "chwyt": {
+   "dzis": {
+    "odstep_min": [
+     "goły",
+     0.054,
+     "wiwat",
+     "Ogon zawijas (TailTip)"
+    ],
+    "ziemia_min": 0.016,
+    "luka": {
+     "lapa": 0.045,
+     "przedramie": 0.132,
+     "wzdluz_przedramienia": [
+      0.198,
+      0.247,
+      0.306
+     ],
+     "lewa_min": 0.045
+    },
+    "swiat_min": [
+     0.044,
+     "goblin",
+     "chod",
+     "Ogon kepka 1 (TailTip)"
+    ],
+    "czysto": true
+   },
+   "nowa": {
+    "odstep_min": [
+     "goły",
+     0.071,
+     "atak_mlot",
+     "Kepka (Head)"
+    ],
+    "ziemia_min": 0.005,
+    "luka": {
+     "lapa": 0.03,
+     "przedramie": 0.126,
+     "wzdluz_przedramienia": [
+      0.187,
+      0.245,
+      0.307
+     ],
+     "lewa_min": 0.03
+    },
+    "swiat_min": [
+     0.033,
+     "goblin",
+     "chod",
+     "Ogon kepka 1 (TailTip)"
+    ],
+    "czysto": true
+   }
+  },
+  "piksele": {
+   "spoczynek": [
+    4451,
+    5383
+   ],
+   "blok": [
+    3442,
+    4277
+   ],
+   "atak": [
+    2339,
+    3041
+   ],
+   "wlasny blok": [
+    160,
+    41
+   ],
+   "wlasny atak": [
+    2064,
+    2709
+   ]
+  },
+  "piksele_rasy": {
+   "dzis": {
+    "czlowiek": {
+     "spoczynek": 4413,
+     "blok": 3414,
+     "atak": 2300,
+     "wlasny blok": 161,
+     "wlasny atak": 1976
+    },
+    "ork": {
+     "spoczynek": 4425,
+     "blok": 3419,
+     "atak": 2299,
+     "wlasny blok": 166,
+     "wlasny atak": 1998
+    },
+    "mroczny_elf": {
+     "spoczynek": 4515,
+     "blok": 3494,
+     "atak": 2418,
+     "wlasny blok": 154,
+     "wlasny atak": 2217
+    }
+   },
+   "nowa": {
+    "czlowiek": {
+     "spoczynek": 5342,
+     "blok": 4239,
+     "atak": 2997,
+     "wlasny blok": 40,
+     "wlasny atak": 2618
+    },
+    "ork": {
+     "spoczynek": 5346,
+     "blok": 4269,
+     "atak": 3000,
+     "wlasny blok": 42,
+     "wlasny atak": 2635
+    },
+    "mroczny_elf": {
+     "spoczynek": 5462,
+     "blok": 4322,
+     "atak": 3125,
+     "wlasny blok": 41,
+     "wlasny atak": 2873
+    }
+   }
+  },
+  "kontrola": {
+   "dzis": {
+    "czlowiek": {
+     "glowa": 0.0,
+     "tulow": 0.002,
+     "reszta": 0.134,
+     "zbroja": 0.122,
+     "ziemia": 0.013,
+     "zbroja_setu": 0.122,
+     "luz": 0.002,
+     "bron": 0.0,
+     "bron_gdzie": "",
+     "twarz": 0.0
+    },
+    "ork": {
+     "glowa": 0.0,
+     "tulow": 0.002,
+     "reszta": 0.134,
+     "zbroja": 0.122,
+     "ziemia": 0.013,
+     "zbroja_setu": 0.122,
+     "luz": 0.002,
+     "bron": 0.0,
+     "bron_gdzie": "",
+     "twarz": 0.0
+    },
+    "mroczny_elf": {
+     "glowa": 0.0,
+     "tulow": 0.002,
+     "reszta": 0.11,
+     "zbroja": 0.122,
+     "ziemia": 0.013,
+     "zbroja_setu": 0.122,
+     "luz": 0.002,
+     "bron": 0.0,
+     "bron_gdzie": "",
+     "twarz": 0.0
+    }
+   },
+   "nowa": {
+    "czlowiek": {
+     "glowa": 0.0,
+     "tulow": 0.0,
+     "reszta": 0.113,
+     "zbroja": 0.119,
+     "ziemia": 0.005,
+     "zbroja_setu": 0.098,
+     "luz": 0.004,
+     "bron": 0.0,
+     "bron_gdzie": "",
+     "twarz": 0.0
+    },
+    "ork": {
+     "glowa": 0.0,
+     "tulow": 0.0,
+     "reszta": 0.113,
+     "zbroja": 0.119,
+     "ziemia": 0.005,
+     "zbroja_setu": 0.098,
+     "luz": 0.004,
+     "bron": 0.0,
+     "bron_gdzie": "",
+     "twarz": 0.0
+    },
+    "mroczny_elf": {
+     "glowa": 0.0,
+     "tulow": 0.0,
+     "reszta": 0.11,
+     "zbroja": 0.119,
+     "ziemia": 0.005,
+     "zbroja_setu": 0.098,
+     "luz": 0.004,
+     "bron": 0.0,
+     "bron_gdzie": "",
+     "twarz": 0.0
+    }
+   },
+   "dzis_siatka": {
+    "trojkaty": 3660,
+    "otwarte": 12,
+    "rozmiar": [
+     1.06,
+     1.75,
+     0.18
+    ],
+    "tyl": 0.293
+   },
+   "nowa_siatka": {
+    "trojkaty": 1656,
+    "otwarte": 0,
+    "rozmiar": [
+     1.18,
+     1.67,
+     0.36
+    ],
+    "tyl": 0.32
+   },
+   "niezdane": []
+  },
+  "niezdane": []
+ },
+ "tarcza_ster_okretu": {
+  "chwyt": {
+   "dzis": {
+    "odstep_min": [
+     "czlowiek",
+     0.123,
+     "chod",
+     "Ogon koncowka (TailTip)"
+    ],
+    "ziemia_min": 0.016,
+    "luka": {
+     "lapa": -0.007,
+     "przedramie": 0.015,
+     "wzdluz_przedramienia": [
+      0.077,
+      0.13,
+      0.166
+     ],
+     "lewa_min": -0.007
+    },
+    "swiat_min": [
+     0.037,
+     "goblin",
+     "chod",
+     "Ogon kepka 1 (TailTip)"
+    ],
+    "czysto": true
+   },
+   "nowa": {
+    "odstep_min": [
+     "goły",
+     0.089,
+     "atak_mlot",
+     "Kepka mala (Head)"
+    ],
+    "ziemia_min": 0.003,
+    "luka": {
+     "lapa": 0.002,
+     "przedramie": 0.006,
+     "wzdluz_przedramienia": [
+      0.076,
+      0.126,
+      0.175
+     ],
+     "lewa_min": 0.002
+    },
+    "swiat_min": [
+     0.039,
+     "goblin",
+     "chod",
+     "Ogon kepka 1 (TailTip)"
+    ],
+    "czysto": true
+   }
+  },
+  "piksele": {
+   "spoczynek": [
+    3801,
+    5127
+   ],
+   "blok": [
+    2942,
+    3684
+   ],
+   "atak": [
+    2207,
+    3168
+   ],
+   "wlasny blok": [
+    0,
+    0
+   ],
+   "wlasny atak": [
+    1540,
+    2253
+   ]
+  },
+  "piksele_rasy": {
+   "dzis": {
+    "czlowiek": {
+     "spoczynek": 3744,
+     "blok": 2914,
+     "atak": 2171,
+     "wlasny blok": 0,
+     "wlasny atak": 1457
+    },
+    "ork": {
+     "spoczynek": 3751,
+     "blok": 2924,
+     "atak": 2172,
+     "wlasny blok": 0,
+     "wlasny atak": 1493
+    },
+    "mroczny_elf": {
+     "spoczynek": 3908,
+     "blok": 2987,
+     "atak": 2279,
+     "wlasny blok": 1,
+     "wlasny atak": 1671
+    }
+   },
+   "nowa": {
+    "czlowiek": {
+     "spoczynek": 5077,
+     "blok": 3659,
+     "atak": 3132,
+     "wlasny blok": 0,
+     "wlasny atak": 2174
+    },
+    "ork": {
+     "spoczynek": 5097,
+     "blok": 3671,
+     "atak": 3128,
+     "wlasny blok": 0,
+     "wlasny atak": 2211
+    },
+    "mroczny_elf": {
+     "spoczynek": 5208,
+     "blok": 3721,
+     "atak": 3244,
+     "wlasny blok": 1,
+     "wlasny atak": 2373
+    }
+   }
+  },
+  "kontrola": {
+   "dzis": {
+    "czlowiek": {
+     "glowa": 0.0,
+     "tulow": 0.032,
+     "reszta": 0.077,
+     "zbroja": 0.123,
+     "ziemia": 0.016,
+     "zbroja_setu": 0.179,
+     "luz": 0.002,
+     "bron": 0.0,
+     "bron_gdzie": "",
+     "twarz": 0.0
+    },
+    "ork": {
+     "glowa": 0.0,
+     "tulow": 0.039,
+     "reszta": 0.077,
+     "zbroja": 0.123,
+     "ziemia": 0.016,
+     "zbroja_setu": 0.179,
+     "luz": 0.002,
+     "bron": 0.0,
+     "bron_gdzie": "",
+     "twarz": 0.0
+    },
+    "mroczny_elf": {
+     "glowa": 0.0,
+     "tulow": 0.032,
+     "reszta": 0.106,
+     "zbroja": 0.123,
+     "ziemia": 0.016,
+     "zbroja_setu": 0.179,
+     "luz": 0.002,
+     "bron": 0.0,
+     "bron_gdzie": "",
+     "twarz": 0.0
+    }
+   },
+   "nowa": {
+    "czlowiek": {
+     "glowa": 0.0,
+     "tulow": 0.023,
+     "reszta": 0.118,
+     "zbroja": 0.125,
+     "ziemia": 0.0,
+     "zbroja_setu": 0.141,
+     "luz": 0.002,
+     "bron": 0.0,
+     "bron_gdzie": "",
+     "twarz": 0.0
+    },
+    "ork": {
+     "glowa": 0.0,
+     "tulow": 0.023,
+     "reszta": 0.118,
+     "zbroja": 0.125,
+     "ziemia": 0.0,
+     "zbroja_setu": 0.141,
+     "luz": 0.002,
+     "bron": 0.0,
+     "bron_gdzie": "",
+     "twarz": 0.0
+    },
+    "mroczny_elf": {
+     "glowa": 0.0,
+     "tulow": 0.023,
+     "reszta": 0.11,
+     "zbroja": 0.125,
+     "ziemia": 0.0,
+     "zbroja_setu": 0.141,
+     "luz": 0.002,
+     "bron": 0.0,
+     "bron_gdzie": "",
+     "twarz": 0.0
+    }
+   },
+   "dzis_siatka": {
+    "trojkaty": 4475,
+    "otwarte": 623,
+    "rozmiar": [
+     1.19,
+     1.35,
+     0.22
+    ],
+    "tyl": 0.292
+   },
+   "nowa_siatka": {
+    "trojkaty": 2576,
+    "otwarte": 0,
+    "rozmiar": [
+     1.27,
+     1.42,
+     0.26
+    ],
+    "tyl": 0.32
+   },
+   "niezdane": []
+  },
+  "niezdane": []
+ }
+}

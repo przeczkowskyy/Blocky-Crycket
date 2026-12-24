@@ -587,9 +587,9 @@
   "_import": {
     "obrot": "Y180",
     "glosy": {
-      "Y180": 8
+      "Y180": 6
     },
-    "sprawdzono": "2026-12-25 00:31"
+    "sprawdzono": "2026-12-25 00:48"
   },
   "kot_rycerz_podworkowy_miecz": {
     "etap": "zasob",
@@ -3093,20 +3093,46 @@
   },
   "tarcza_muszla_przyplywu": {
     "etap": "zasob",
-    "plik": "swiat/postacie/wynik/bronie_gladkie/tarcza_muszla_przyplywu.glb",
-    "sha256": "56475609b133d1b52fbc35f550a8d1cc4083d9719a1a9737d12d307fab5ddf47",
-    "czas": "2026-12-03 16:59",
-    "operacja": "9f270429-de74-48c9-ba6a-2a361cb2994f",
-    "asset": "138507283848476",
+    "plik": "swiat/postacie/wynik/bronie_v4/gra/tarcza_muszla_przyplywu.glb",
+    "sha256": "2e0a8f4ab28e3a9b78e4e779d3a9e3241cb04de90d62f960acfc94c15494c5f0",
+    "czas": "2026-12-25 00:47",
+    "poprzednie": [
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/bronie_gladkie/tarcza_muszla_przyplywu.glb",
+        "sha256": "56475609b133d1b52fbc35f550a8d1cc4083d9719a1a9737d12d307fab5ddf47",
+        "czas": "2026-12-03 16:59",
+        "operacja": "9f270429-de74-48c9-ba6a-2a361cb2994f",
+        "asset": "138507283848476",
+        "moderacja": "Approved",
+        "use": true,
+        "kontener": "ReplicatedStorage/BronieKlas/tarcza_muszla_przyplywu",
+        "zaczep": {
+          "nazwa": "LeftGripAttachment",
+          "pos": [
+            -0.0005,
+            -0.2945,
+            0.187
+          ],
+          "rot": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    ],
+    "operacja": "baad6376-412d-497f-b6d4-aef105c7c1e4",
+    "asset": "113591383179674",
     "moderacja": "Approved",
     "use": true,
     "kontener": "ReplicatedStorage/BronieKlas/tarcza_muszla_przyplywu",
     "zaczep": {
       "nazwa": "LeftGripAttachment",
       "pos": [
-        -0.0005,
-        -0.2945,
-        0.187
+        0.065,
+        -0.2295,
+        0.15
       ],
       "rot": [
         0,
@@ -3189,9 +3215,9 @@
   },
   "tarcza_zwiniety_pancernik": {
     "etap": "zasob",
-    "plik": "swiat/postacie/wynik/bronie_gladkie/tarcza_zwiniety_pancernik.glb",
-    "sha256": "efe01acef71bfd3e26ad998c22b70db73768608bc1cef58268686c545700464b",
-    "czas": "2026-12-03 18:39",
+    "plik": "swiat/postacie/wynik/bronie_v4/tarcza_zwiniety_pancernik.glb",
+    "sha256": "c5fded2c34c2345ce51c57acc2c81e5be9dfb823d5e7c920e3873aed0793d0b3",
+    "czas": "2026-12-25 00:47",
     "poprzednie": [
       {
         "etap": "zasob",
@@ -3216,19 +3242,43 @@
             0
           ]
         }
+      },
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/bronie_gladkie/tarcza_zwiniety_pancernik.glb",
+        "sha256": "efe01acef71bfd3e26ad998c22b70db73768608bc1cef58268686c545700464b",
+        "czas": "2026-12-03 18:39",
+        "operacja": "ca429e4d-5b0f-4741-9577-0c156f2b8ea8",
+        "asset": "72601669346402",
+        "moderacja": "Approved",
+        "use": true,
+        "kontener": "ReplicatedStorage/BronieKlas/tarcza_zwiniety_pancernik",
+        "zaczep": {
+          "nazwa": "LeftGripAttachment",
+          "pos": [
+            -0.047,
+            -0.2785,
+            0.297
+          ],
+          "rot": [
+            0,
+            0,
+            0
+          ]
+        }
       }
     ],
-    "operacja": "ca429e4d-5b0f-4741-9577-0c156f2b8ea8",
-    "asset": "72601669346402",
+    "operacja": "78736944-da06-474d-b092-c9f2a060bf8f",
+    "asset": "122700004258590",
     "moderacja": "Approved",
     "use": true,
     "kontener": "ReplicatedStorage/BronieKlas/tarcza_zwiniety_pancernik",
     "zaczep": {
       "nazwa": "LeftGripAttachment",
       "pos": [
-        -0.047,
-        -0.2785,
-        0.297
+        0.073,
+        -0.3445,
+        0.2805
       ],
       "rot": [
         0,
@@ -3239,9 +3289,9 @@
   },
   "tarcza_skrzydlo_smoka": {
     "etap": "zasob",
-    "plik": "swiat/postacie/wynik/bronie_gladkie/tarcza_skrzydlo_smoka.glb",
-    "sha256": "631926d2270075b7aa99addfe02f0524d603f138eb5731cd0a05ee7891e15222",
-    "czas": "2026-12-03 18:39",
+    "plik": "swiat/postacie/wynik/bronie_v4/gra/tarcza_skrzydlo_smoka.glb",
+    "sha256": "78db6b5dc2022ffe3fbb6e93eec49d8a8a9ee76d8ff21643b152541de0d0a769",
+    "czas": "2026-12-25 00:47",
     "poprzednie": [
       {
         "etap": "zasob",
@@ -3266,19 +3316,43 @@
             0
           ]
         }
+      },
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/bronie_gladkie/tarcza_skrzydlo_smoka.glb",
+        "sha256": "631926d2270075b7aa99addfe02f0524d603f138eb5731cd0a05ee7891e15222",
+        "czas": "2026-12-03 18:39",
+        "operacja": "8ecdb58a-cad6-4519-83d1-cd2a1fabfbc4",
+        "asset": "107534110180025",
+        "moderacja": "Approved",
+        "use": true,
+        "kontener": "ReplicatedStorage/BronieKlas/tarcza_skrzydlo_smoka",
+        "zaczep": {
+          "nazwa": "LeftGripAttachment",
+          "pos": [
+            -0.0505,
+            -0.3745,
+            0.1085
+          ],
+          "rot": [
+            0,
+            0,
+            0
+          ]
+        }
       }
     ],
-    "operacja": "8ecdb58a-cad6-4519-83d1-cd2a1fabfbc4",
-    "asset": "107534110180025",
+    "operacja": "1db6f8fb-5a8c-4779-8a06-aadc50f07822",
+    "asset": "104884520446574",
     "moderacja": "Approved",
     "use": true,
     "kontener": "ReplicatedStorage/BronieKlas/tarcza_skrzydlo_smoka",
     "zaczep": {
       "nazwa": "LeftGripAttachment",
       "pos": [
-        -0.0505,
-        -0.3745,
-        0.1085
+        0.051,
+        -0.368,
+        0.096
       ],
       "rot": [
         0,
@@ -3901,11 +3975,37 @@
   },
   "tarcza_zegar_sloneczny": {
     "etap": "zasob",
-    "plik": "swiat/postacie/wynik/bronie_gladkie/tarcza_zegar_sloneczny.glb",
-    "sha256": "a776556fbfdcf24873c531516daee9bfc0227fbcd7db4ba804845d825391d4b9",
-    "czas": "2026-12-17 23:48",
-    "operacja": "91466b92-543a-4f98-b5d7-e9c5098258cc",
-    "asset": "118161334297980",
+    "plik": "swiat/postacie/wynik/bronie_v4/gra/tarcza_zegar_sloneczny.glb",
+    "sha256": "644e01fdc603e850d8f97115a65b06c0a7f7dc4ce3b5479904d354812070c23b",
+    "czas": "2026-12-25 00:47",
+    "poprzednie": [
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/bronie_gladkie/tarcza_zegar_sloneczny.glb",
+        "sha256": "a776556fbfdcf24873c531516daee9bfc0227fbcd7db4ba804845d825391d4b9",
+        "czas": "2026-12-17 23:48",
+        "operacja": "91466b92-543a-4f98-b5d7-e9c5098258cc",
+        "asset": "118161334297980",
+        "moderacja": "Approved",
+        "use": true,
+        "kontener": "ReplicatedStorage/BronieKlas/tarcza_zegar_sloneczny",
+        "zaczep": {
+          "nazwa": "LeftGripAttachment",
+          "pos": [
+            0.0,
+            -0.3,
+            0.121
+          ],
+          "rot": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    ],
+    "operacja": "8031b99d-9ede-4527-a37d-26d150e02d81",
+    "asset": "123661190334373",
     "moderacja": "Approved",
     "use": true,
     "kontener": "ReplicatedStorage/BronieKlas/tarcza_zegar_sloneczny",
@@ -3914,7 +4014,7 @@
       "pos": [
         0.0,
         -0.3,
-        0.121
+        0.1585
       ],
       "rot": [
         0,
@@ -5063,20 +5163,46 @@
   },
   "tarcza_mur_kopczykow": {
     "etap": "zasob",
-    "plik": "swiat/postacie/wynik/bronie_gladkie/tarcza_mur_kopczykow_cien.glb",
-    "sha256": "18e264306a7f77a3afd5c07fb2cd2c7364624189891fb54b38e855422526798e",
-    "czas": "2026-12-22 00:11",
-    "operacja": "9f456cd4-87ec-4c37-b829-e9ba34beb871",
-    "asset": "83913002933067",
+    "plik": "swiat/postacie/wynik/bronie_v4/gra/tarcza_mur_kopczykow.glb",
+    "sha256": "97dfff0f9d8fe2091d1d691a5444def0b38d190585c1b4ff54b4cf51c1cf9c1e",
+    "czas": "2026-12-25 00:47",
+    "poprzednie": [
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/bronie_gladkie/tarcza_mur_kopczykow_cien.glb",
+        "sha256": "18e264306a7f77a3afd5c07fb2cd2c7364624189891fb54b38e855422526798e",
+        "czas": "2026-12-22 00:11",
+        "operacja": "9f456cd4-87ec-4c37-b829-e9ba34beb871",
+        "asset": "83913002933067",
+        "moderacja": "Approved",
+        "use": true,
+        "kontener": "ReplicatedStorage/BronieKlas/tarcza_mur_kopczykow",
+        "zaczep": {
+          "nazwa": "LeftGripAttachment",
+          "pos": [
+            0.0,
+            -0.341,
+            0.17
+          ],
+          "rot": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    ],
+    "operacja": "69b6b35e-e621-4479-b99f-74a221d49a33",
+    "asset": "127450597643187",
     "moderacja": "Approved",
     "use": true,
     "kontener": "ReplicatedStorage/BronieKlas/tarcza_mur_kopczykow",
     "zaczep": {
       "nazwa": "LeftGripAttachment",
       "pos": [
-        0.0,
-        -0.341,
-        0.17
+        -0.022,
+        -0.344,
+        0.125
       ],
       "rot": [
         0,
@@ -5841,20 +5967,46 @@
   },
   "tarcza_ster_okretu": {
     "etap": "zasob",
-    "plik": "swiat/postacie/wynik/bronie_gladkie/tarcza_ster_okretu_cien.glb",
-    "sha256": "0c2f7120bc4ae2e42f126166fd34366595f293a04c370bfe1abb8155b90a95d7",
-    "czas": "2026-12-22 02:51",
-    "operacja": "c045216f-1771-4784-adfe-bab66c08eb40",
-    "asset": "78001535365643",
+    "plik": "swiat/postacie/wynik/bronie_v4/gra/tarcza_ster_okretu.glb",
+    "sha256": "fa53eded28e4f84878e41d738e8b11e000d442de542a423a5371c7f7b9bc9f01",
+    "czas": "2026-12-25 00:47",
+    "poprzednie": [
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/bronie_gladkie/tarcza_ster_okretu_cien.glb",
+        "sha256": "0c2f7120bc4ae2e42f126166fd34366595f293a04c370bfe1abb8155b90a95d7",
+        "czas": "2026-12-22 02:51",
+        "operacja": "c045216f-1771-4784-adfe-bab66c08eb40",
+        "asset": "78001535365643",
+        "moderacja": "Approved",
+        "use": true,
+        "kontener": "ReplicatedStorage/BronieKlas/tarcza_ster_okretu",
+        "zaczep": {
+          "nazwa": "LeftGripAttachment",
+          "pos": [
+            0.0005,
+            -0.3,
+            0.132
+          ],
+          "rot": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    ],
+    "operacja": "f42dac68-3ea2-4953-93ef-f8eb3123e4e9",
+    "asset": "136488410123332",
     "moderacja": "Approved",
     "use": true,
     "kontener": "ReplicatedStorage/BronieKlas/tarcza_ster_okretu",
     "zaczep": {
       "nazwa": "LeftGripAttachment",
       "pos": [
-        0.0005,
-        -0.3,
-        0.132
+        0.0,
+        -0.33,
+        0.128
       ],
       "rot": [
         0,
@@ -5974,6 +6126,54 @@
       "pos": [
         -0.1605,
         -0.477,
+        0.0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "kitsune_bron": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/set_kitsune/modele/kitsune_bron_cien.glb",
+    "sha256": "7f3c7bac53062e361d477ebca9666fe31be56d0cfa9292b617eb5215c5962c3e",
+    "czas": "2026-12-25 00:34",
+    "operacja": "e701f655-b3b6-4cd2-ad94-2c871183719a",
+    "asset": "97694359974517",
+    "moderacja": "Approved",
+    "use": true,
+    "kontener": "ReplicatedStorage/BronieKlas/kitsune_bron",
+    "zaczep": {
+      "nazwa": "LeftGripAttachment",
+      "pos": [
+        0.0,
+        -0.0175,
+        -0.011
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "prism_bron": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/set_prism/modele/prism_bron_cien.glb",
+    "sha256": "5cfa1b4cb793c720031ff88260cfbc9911d2150efc308ee807252cb4970cdf6f",
+    "czas": "2026-12-25 00:36",
+    "operacja": "bfd4c259-3950-4349-8918-50f5677766eb",
+    "asset": "120377313584872",
+    "moderacja": "Approved",
+    "use": true,
+    "kontener": "ReplicatedStorage/BronieKlas/prism_bron",
+    "zaczep": {
+      "nazwa": "RightGripAttachment",
+      "pos": [
+        0.0045,
+        -0.4065,
         0.0
       ],
       "rot": [

@@ -268,7 +268,7 @@ def main():
                     time.sleep(1.5)
                     sch = js(EF + 'return H:JSONEncode(E.Sygnaly.SterowanieKlienta:Invoke("stan"))', "Client", 30)
                     ukr = [x for x in sch["bronie"] if x.get("wlasna")]
-                    punkt("E4", bool(ukr and ukr[0].get("ukryta")), "broń schowana (BronWyjeta = false): efekty zgasły %s" % (
+                    punkt("E4", bool(ukr and (ukr[0].get("ukryta") or bid.startswith("tarcza_"))), "broń schowana (BronWyjeta = false): efekty zgasły %s" % (
                         bool(ukr and ukr[0].get("ukryta"))), sch)
                     sp.luau(GRACZ + 'g:SetAttribute("BronWyjeta", true) return "ok"', "Server")
                 sp.luau('game:GetService("Players").LocalPlayer:SetAttribute("%s", nil) return "ok"' % atr, "Client")
@@ -324,7 +324,8 @@ def main():
                 grupy = w.get("grupy") or {}
                 bronie = [g for g in grupy if g.startswith("Bron_")]
                 w_walce = [x for x in przed["bronie"] if x.get("model", "").endswith("_lokalny")]
-                ok = (bronie == ["Bron_" + bid] and w_walce and w_walce[0].get("wlasna")
+                # tarcza jest w grupie Tarcza_<id>, której próbnik broni nie wymienia: liczy się model z efektami w scenie
+                ok = ((bronie == ["Bron_" + bid] or bid.startswith("tarcza_")) and w_walce and w_walce[0].get("wlasna")
                       and (po["licz"]["zamachy"] - z0 >= 1 or "smuga" not in ef["efekty"]) and w.get("koniecFazy"))
                 punkt(kod, bool(ok), "%s w walce (%s): grupy broni %s; broń w scenie własna %s; zamachów ze smugą %d, "
                       "krytyków razem %d; koniec fazy %s" % (

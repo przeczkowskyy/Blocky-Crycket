@@ -1,0 +1,84 @@
+{
+ "id": "tarcza_ster_okretu",
+ "nazwa": "Ster Okrętu",
+ "set": "Kapitan Kocia Bródka",
+ "klasa": "wojownik",
+ "rzadkosc": "unique",
+ "kolor_efektu": "FFC94A",
+ "kolor_efektu2": "8FF0E0",
+ "efekty": "aura,puls,krytyk,pryzmat,swiatlo",
+ "zaczepy": {
+  "Efekt_Orbita": {
+   "pos": [
+    0.0,
+    0.33,
+    0.59
+   ],
+   "rot": [
+    90.0,
+    0.0,
+    0.0
+   ],
+   "opis": "kotwica w iluminatorze; rozbłysk przy bloku"
+  },
+  "Efekt_Iskry": {
+   "pos": [
+    0.0,
+    0.33,
+    0.59
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "opis": "złote drobinki wokół kotwicy (aura)"
+  },
+  "Efekt_Smuga0": {
+   "pos": [
+    0.0,
+    -0.375,
+    0.428
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "opis": "dół tarczy (zapas)"
+  },
+  "Efekt_Smuga1": {
+   "pos": [
+    0.0,
+    1.035,
+    0.428
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "opis": "góra tarczy (zapas)"
+  }
+ },
+ "czesci": {
+  "Swiec_Szklo": {
+   "neon": "A6F7E6",
+   "puls": 0.7
+  }
+ },
+ "orbita": {
+  "predkosc": 0,
+  "os": "Efekt_Orbita"
+ },
+ "promien_efektu": 0.6,
+ "budzet_czasteczek": {
+  "wlasna_spoczynek": 10,
+  "wlasna_ruch_max": 20,
+  "inni": "połowa, bez PointLight",
+  "niska_jakosc": "same Swiec_ (bez cząsteczek, światła i obwódki)"
+ },
+ "rodzaj": "tarcza",
+ "nazwa_en": "Ship Helm Shield",
+ "set_en": "Captain Whiskerbeard"
+}
