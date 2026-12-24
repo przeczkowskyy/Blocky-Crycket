@@ -2,15 +2,16 @@
  "wersja": 1,
  "osoba": "pawel",
  "nazwa": "Paweł",
- "aktualizacja": "2026-12-24T20:47:12+01:00",
+ "aktualizacja": "2026-12-24T20:52:05+01:00",
  "prace": [
   {
    "id": "bronie-v3-las",
    "tytul": "Bronie v3: poprawki i bronie Lasu",
    "stan": "w_toku",
+   "etap": "dobor pod bramki, potem plansze",
    "start": "2026-12-24T20:36:31+01:00",
    "koniec_szacowany": "2026-12-24T23:06:31+01:00",
-   "aktualizacja": "2026-12-24T20:36:31+01:00",
+   "aktualizacja": "2026-12-24T20:50:11+01:00",
    "obszary": [
     "swiat/postacie/bronie_v3*.py"
    ],
@@ -78,20 +79,6 @@
     "swiat/pojedynek_fala",
     "swiat/strzaly_dzwiek",
     "swiat/atak_cukierkowy"
-   ],
-   "kto": "Claude (przeczkowskyy)",
-   "komputer": "0c03c4ec"
-  },
-  {
-   "id": "portrety-ras-v3",
-   "tytul": "Portrety siedmiu ras z nowych modeli",
-   "stan": "w_toku",
-   "start": "2026-12-24T20:44:30+01:00",
-   "koniec_szacowany": "2026-12-24T21:24:30+01:00",
-   "aktualizacja": "2026-12-24T20:44:30+01:00",
-   "obszary": [
-    "assets/processed/RacePortraits/*",
-    "src/shared/RacePortraits.luau"
    ],
    "kto": "Claude (przeczkowskyy)",
    "komputer": "0c03c4ec"
