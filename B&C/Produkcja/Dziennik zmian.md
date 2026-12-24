@@ -6,6 +6,15 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-24 22:05 · Claude Code u Karola (serial: scenariusz odcinka 3 — propozycja)
+- **Polecenie Karola (24.12, czat):** „Zaplanuj w międzyczasie scenariusz trzeciego odcinka”.
+- **Odcinek 3, „My First Boss Fight”:** Crycket i Blocky przechodzą na drugą stronę bramy, znajdują siedem świeczek taty i przegrywają ze Strażnikiem Gaju w jedną sekundę. Kończy babcia z drutami jak z mieczami.
+- **Plan sezonu:** odcinek 4 zaczyna się walką babci; w odcinku 5 zamiast siedmiu rysunków jest ściana rysunków.
+- **Odcinek 2:** Karol obejrzał podgląd („WSPANIAŁY ODCINEK”) i zgłosił buzię kota i babci przy mówieniu. Poprawiona, pełny render w toku.
+- **Promocja:** Karol kupił promocję TikToka za 6 € dla pierwszego filmu serialu. Kupione wyświetlenia nie liczą się do progów próby ([[Wyniki klipów]]).
+- **Czeka na Karola:** przyjęcie scenariusza odcinka 3.
+- **Pliki:** [[Serial — odcinek 3, My First Boss Fight (scenariusz, propozycja)]], [[Serial — Dad Went to Get Milk (scenariusz, propozycja)]], [[Filmy w Blenderze — jak je robimy]], [[Zadania]].
+
 ## 2026-12-24 21:26 · Claude Code u Pawła (szkic: drugi pojedynek, Nine Lives kontra Tidal Claw, z dźwiękiem — nic w grze)
 - **Prośba Pawła (24.12, czat):** kolejna, inna obrona bramkarza z dźwiękiem i napisem, z referencją i wzorem prompta jak poprzednio, oraz nowy pojedynek z innym strzałem.
 - **Efekt (16 s, pętla):** strzelec wypuszcza dziewięć ognistych duchów (NINE LIVES), bramkarz wzywa falę z kocią łapą z piany (TIDAL CLAW). Plansze 97.6K ataku i 99.1K obrony przepychają się do zera.

@@ -53,6 +53,24 @@ tags: [marketing, film, blender, serial, know-how, pipeline]
 | białe światło na pyszczku przy świecy | płomień ma być jasny, a światło z niego słabe |
 | deszcz zagłuszał pierwsze zdanie | pod lektorem deszcz i grzmoty cichną; mierzymy odstęp głosu od tła |
 
+## Obraz: lekcje z odcinka 2
+| Co się stało | Zasada |
+|---|---|
+| dwie postacie jedna za drugą: broń w głowie, kamera musiała patrzeć z boku | rozmowę dwóch postaci ustawiać równolegle do bramy, z kamerą na wprost; obie twarze w trzech czwartych |
+| podniesiona broń wchodziła w głowę | koty mają szerokie głowy: łapa z bronią obok głowy dopiero ponad metr od osi ciała albo wystawiona przed siebie (gotowe pozy `BRON_G`, `BRON_P`, `BRON_D` w `odcinek2.py`) |
+| w świecącym slimie widać było białą kulę | lampa wewnątrz przezroczystego ciała ma być niewidoczna także dla promieni przechodzących (`visible_transmission`) |
+| przy zgiętym łokciu futro babci przebijało przez rękaw | pod ubraniem nie ma włosa, a kończyna jest szczuplejsza; łokieć obejrzeć z bliska |
+| duże kłęby dymu wyszły czarne | dym tylko drobny; zamiast kłębów lecące drobiny kurzu |
+| światło na postaci zostawiało plamę we mgle | światło obrysowe przypisane tylko do postaci (`light_linking`) |
+| w szparach przy łuku bramy prześwitywało niebo | za wrotami w planie ogólnym stoi czarna plansza |
+| uśmiech był sztywnym łukiem na pyszczku: przy mówieniu buzia stała, a gwoździe babci wisiały na nim jak koraliki (Karol, 24.12) | buzia to jedna całość: wargi, wnętrze, język i kiełki. Uśmiech i mówienie działają naraz (`usmiech` w `rekwizyty2.py`, poza: `p["usmiech"]`, `p["usta"]`). Rekwizyt trzymany w ustach siedzi w kąciku, a postać mówi drugą stroną |
+| słowo z „D” na początku było nieczytelne z ruchu ust | przed spółgłoską zwartą (D, B, P, M) usta się domykają, na samogłosce otwierają szeroko, po słowie wracają do uśmiechu |
+| postać opuściła broń, a w następnym ujęciu znów ją trzymała w górze | obok siebie postawić ostatnią klatkę ujęcia i pierwszą następnego |
+
+- **Klatki próbne w 0,7 sekundy:** 405×720 i 16 próbek. Całe 18 ujęć po kilka klatek to 3 minuty, więc kadry poprawia się rundami po kilkanaście naraz.
+- **Podgląd ruchu całości** (270×480, 6 próbek) trwa 8–10 minut; wykrywacz przenikania dla wszystkich ujęć ok. 2 minut na procesorze.
+- **Fałszywe alarmy wykrywacza:** otwarta skorupa (namiot, chusta, rant talerza) i łapa zaciśnięta na uchwycie. Każdy inny wynik trzeba obejrzeć.
+
 ## Dźwięk: lekcje z odcinka 2
 - **Agent nie słyszy, więc sprawdza zrozumiałość transkrypcją.** Lokalny Whisper słucha najpierw każdego nagrania, a potem gotowego miksu. Wykrył „No” zamiast „Knock” i zdanie „A son?” utopione w pogłosie.
 - **Jednosylabowe kwestie generować w kilku głosach** i brać tę, którą transkrypcja rozpoznaje. Pogłos dopiero po słowie, nie na nim.

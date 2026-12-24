@@ -43,14 +43,14 @@ tags: [marketing, serial, scenariusz, tiktok, instagram, brainrot, blender]
 |---|---|---|---|
 | **1. The gate took my dad** | świeczki, babcia w burzy, łapa z pręgami | tata żyje, a babcia o tym wie | „Why is he hiding?” |
 | **2. My dad knocks three times** | babcia zabija dziurę gwoździami; na oddanym talerzu wydrapane DON'T LOOK FOR ME; w nocy coś puka cztery razy. To Blocky, slime, który powtarza wszystko, co usłyszy | głosem taty: „He can never know I have a son.” | ktoś to usłyszał: „…A son?” |
-| **3. One hit** | Blocky nadgryza deski i razem przechodzą na drugą stronę; Strażnik kończy walkę jednym ciosem | „Your father asked me to keep you out.” Tata sam kazał pilnować przejścia | „And now he knows.” Kto? |
-| **4. Grandma is level 99** | kowal kuje Crycketowi prawdziwą broń; w nocy przez dziurę wchodzi wilk, a babcia odbija go drutem; pod jej łóżkiem stoi skrzynia | zdjęcie: tata w smoczej zbroi obok białej kotki | „Who is SHE?” |
-| **5. He was watching** | król daje klucz („Your dad had one too”); rewanż ze Strażnikiem, brama otwiera się na bagno | obozowisko i siedem rysunków, po jednym na urodziny: tata co roku patrzył przez szparę | ognisko jest jeszcze ciepłe |
+| **3. My first boss fight** | Blocky wygryza dziurę i razem przechodzą na drugą stronę; stoi tam siedem świeczek taty; Strażnik kończy walkę jednym palcem | „He is not hiding from you. He is hiding you.” | babcia z drutami jak z mieczami: „Get behind me.” Kim ona jest? |
+| **4. Grandma is level 99** | przez dziurę wchodzą wilki, a babcia odbija je drutami; pod jej łóżkiem stoi skrzynia; kowal kuje Crycketowi prawdziwą broń | zdjęcie: tata w smoczej zbroi obok białej kotki | „Who is SHE?” |
+| **5. He was watching** | król daje klucz („Your dad had one too”); rewanż ze Strażnikiem, brama otwiera się na bagno | obozowisko i ściana rysunków, po jednym na każdy dzień: tata codziennie patrzył przez szparę | ognisko jest jeszcze ciepłe |
 | **6. It called me Dad** | pisklę bierze Crycketa za tatę. „Stay here. I'll be right back.” | Crycket rozumie, jak można odejść i kochać | „…Oh no.” |
 | **7. Same time tomorrow, boss** | noc w dżungli; ktoś w hełmie z bańki niesie mleko do zamku | tata służy czarnoksiężnikowi | „DAD?!” |
 | **8. I went to get your mom** | tata mówi prawdę; w klatce siedzi biała kotka | po co odszedł i czemu się ukrywał | jeden cios, obaj wracają na poziom 1; babcia odkłada druty: „Fine. **I'll** go.” |
 
-> Odcinki 2–5 przestawione 24.12.2026 przy planowaniu odcinka 2: [[Serial — odcinek 2, My Dad Knocks Three Times (scenariusz, propozycja)]]. Król, kowal i klucz przeszli do odcinków 4 i 5.
+> Odcinki 2–5 przestawione 24.12.2026 przy planowaniu odcinka 2: [[Serial — odcinek 2, My Dad Knocks Three Times (scenariusz, propozycja)]]. Król, kowal i klucz przeszli do odcinków 4 i 5. Odcinki 3–5 doprecyzowane tego samego dnia: [[Serial — odcinek 3, My First Boss Fight (scenariusz, propozycja)]].
 
 Druga nitka: w każdym odcinku od drugiego Blocky powtarza jedno zdanie taty, zawsze w złym momencie.
 
@@ -117,5 +117,5 @@ Nitka na cały sezon: w każdym odcinku w tle jest łatka z kołdry. Nie mówimy
 - Spadek gier „brainrot”: [[Trendy TikTok i Instagram — grudzień 2026 (propozycja)]]
 
 ## Powiązane
-- [[Serial — odcinek 2, My Dad Knocks Three Times (scenariusz, propozycja)]]
+- [[Serial — odcinek 2, My Dad Knocks Three Times (scenariusz, propozycja)]] · [[Serial — odcinek 3, My First Boss Fight (scenariusz, propozycja)]]
 - [[00 Marketing]] · [[Seria z historią — Zamknięte bramy (propozycja)]] · [[Zapowiedź gry — In this town (scenariusz, propozycja)]] · [[Filmy z Roblox Studio — jak je robimy]] · [[Formaty klipów]]

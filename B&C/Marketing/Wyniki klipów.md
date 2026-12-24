@@ -1,7 +1,7 @@
 ---
 status: propozycja
 tags: [marketing, wyniki, metryki]
-źródło: "agent 1.12.2026; progi z D-126"
+źródło: "agent 1.12.2026; progi z D-126; promocja odcinka 1: Karol na czacie 24.12.2026"
 ---
 # Wyniki klipów
 
@@ -17,7 +17,9 @@ tags: [marketing, wyniki, metryki]
 ## Klipy
 | Data | Klip | Format | Postać | TikTok (wyśw.) | Instagram (wyśw.) | Uwagi |
 |---|---|---|---|---|---|---|
-| — | — | — | — | — | — | — |
+| 2026-12-24 | Serial, odcinek 1: The Gate Took My Dad | historia w odcinkach | — | brak liczb | brak liczb | Karol dokupił promocję TikToka za 6 €; link i liczby po 48 godzinach czekają |
+
+> **Promocja a progi:** wyświetlenia kupione nie liczą się do progów próby. Porównujemy tylko ruch zwykły (w statystykach filmu: źródła ruchu, „Dla Ciebie”) oraz to, ile osób ogląda do końca i zaczyna obserwować.
 
 ## Podsumowania tygodni
 (pierwsze po tygodniu publikacji)
