@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "pawel",
  "nazwa": "Paweł",
- "aktualizacja": "2026-12-24T15:04:52+01:00",
+ "aktualizacja": "2026-12-24T15:05:36+01:00",
  "prace": [
   {
    "id": "koty-ras-v3-elf",
@@ -104,6 +104,20 @@
    "obszary": [
     "src/client/SklepRobuxClient.client.luau",
     "src/shared/IkonyPetow.luau"
+   ],
+   "kto": "Claude (przeczkowskyy)",
+   "komputer": "0c03c4ec"
+  },
+  {
+   "id": "strzal-nine-lives",
+   "tytul": "Szkic efektu strzalu Nine Lives (Crycket)",
+   "stan": "w_toku",
+   "start": "2026-12-24T15:05:36+01:00",
+   "koniec_szacowany": "2026-12-24T16:35:36+01:00",
+   "aktualizacja": "2026-12-24T15:05:36+01:00",
+   "obszary": [
+    "swiat/atak_dziewieciu_zyc",
+    "swiat/atak_cukierkowy/default.project.json"
    ],
    "kto": "Claude (przeczkowskyy)",
    "komputer": "0c03c4ec"
