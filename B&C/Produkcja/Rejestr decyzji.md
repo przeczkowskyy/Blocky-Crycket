@@ -2351,3 +2351,28 @@ Gra: wspolne
 - **Uwaga agenta (D-114):** zgoda. „Kto odpukał?” to mocniejszy hak niż żart o mleku. Najpierw dwa odcinki i liczby po 48 godzinach, dopiero potem reszta sezonu.
 - **Rozstrzyga** pytanie 280 wariantem (b). Scenariusz: [[Serial — Dad Went to Get Milk (scenariusz, propozycja)]].
 
+### D-332 Jajko premium za Robuxy, z jawnymi szansami
+✅ zatwierdzona · monetyzacja / pety / sklep · 2026-12-24 · źródło: Paweł na czacie z agentem 24.12, odpowiedź na pytanie 281: „1 niech będzie jajko premium” · zdecydował: Paweł 2026-12-24
+Gra: bc
+- **Co:** w sklepie za Robuxy jajko premium z własnymi petami, zakup x1, x5 i x10, szansa każdego peta widoczna przed zakupem.
+- **Zastępuje** w tym jednym punkcie D-015 („losowania tylko za walutę z gry”) i D-086 („jajka wyłącznie za Złoto”). Reszta obu decyzji obowiązuje: jajka krain dalej tylko za walutę z gry.
+- **Warunki Roblox:** szanse w % przed zakupem; graczom, którym PolicyService zabrania płatnych losowań, oferty nie pokazujemy, a serwer jej nie sprzedaje.
+- **Otwarte:** ceny x1 / x5 / x10, lista petów i szanse — do zatwierdzenia razem z makietą.
+- **Uwaga agenta (D-114):** wolałbym peta premium kupowanego wprost, bo nie wyklucza graczy z krajów z zakazem i nie cofa D-015. Zmienię zdanie, jeśli jajko będzie sprzedawać wyraźnie lepiej niż karnety.
+- **Karol:** jeśli się nie zgadza, spór idzie do pytań (D-248); uzasadnienie D-015 jest jego.
+
+### D-333 Set legendarny za Robuxy: mocny na start, 499 za klasę
+✅ zatwierdzona · monetyzacja / przedmioty · 2026-12-24 · źródło: Paweł na czacie z agentem 24.12, odpowiedź na pytanie 282: „2 mocny s taryt sam zdecduj ile robox” · zdecydował: Paweł 2026-12-24 (siła; wybór ceny oddał agentowi)
+Gra: bc
+- **Co:** osobny legendarny set dla Wojownika, Zwiadowcy i Maga, stała zawartość, bez losowania.
+- **Siła:** wyprzedza grę o jedną krainę, potem ustępuje łupom.
+- **Cena:** 499 Robuxów za set jednej klasy (wybór agenta). Więcej niż SKIP PASS (399), bo to cały komplet.
+- **Do sprawdzenia przed sprzedażą:** kryterium z D-305 — ok. 210 Robuxów za godzinę oszczędzonej gry, czyli set nie powinien oszczędzać więcej niż ok. 2,4 godziny. Gdy wyjdzie więcej, agent osłabia set, nie zmienia ceny.
+
+### D-334 Demigod: +6% do wszystkich statystyk, 399 Robuxów, zmiana rasy po zakupie
+✅ zatwierdzona · monetyzacja / rasy · 2026-12-24 · źródło: Paweł na czacie z agentem 24.12, odpowiedź na pytanie 283: „3 tak” · zdecydował: Paweł 2026-12-24
+Gra: bc
+- **Premia:** +6% do każdej z sześciu statystyk; bez kary.
+- **Cena:** 399 Robuxów, na zawsze, na konto.
+- **Zmiana rasy:** gracz, który ma już rasę, po zakupie może przejść na Demigoda.
+- Uzupełnia D-080 (rasa premium z lepszymi statystykami).

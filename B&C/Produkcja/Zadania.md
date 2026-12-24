@@ -17,9 +17,9 @@ tags: [produkcja, zadania]
   - [ ] 7. Mruganie struktur przy armadillach (Dżungla) · #gra/bc
   - [ ] 8. Źle przycięte guziki w opcjach · #gra/bc
   - [ ] 9. Źle wcięty przycisk CODES w sklepie · #gra/bc
-  - [ ] 10. Jajko premium w sklepie: szanse, x1 / x5 / x10, model i ikona jajka, pety i ikony — sprzedaż czeka na pytanie 281 · #gra/bc
+  - [ ] 10. Jajko premium w sklepie: szanse, x1 / x5 / x10, model i ikona jajka, pety i ikony (D-332) · #gra/bc
   - [ ] 11. Sprawdzić, czy wszystkie pety mają ikony, i dorobić brakujące · #gra/bc
-  - [ ] 12. Set za Robuxy osobny dla każdej klasy: modele i ikony — siła i cena w pytaniu 282 · #gra/bc
+  - [ ] 12. Set za Robuxy osobny dla każdej klasy: modele i ikony (D-333: mocny na start, 499) · #gra/bc
   - [ ] 13. Przebudowa okna sklepu: duże karty z przewijaniem, karta jajka, baner setu z kotkiem i kwadraciki przedmiotów ze statystykami · #gra/bc
   - [ ] 13.1. Projekt peta Unique do tęczowej ramki w karcie jajka · #gra/bc
   - [ ] 14. Grafiki sklepu z Higgsfield (Nano Banana 2.1 albo 3), spójne z Candy Sky · #gra/bc
@@ -30,7 +30,7 @@ tags: [produkcja, zadania]
   - [ ] 19. Upgrader: drugi pasek też niebieski, nic nie wystaje · #gra/bc
   - [ ] 20. Lista czarów u enchantera mieści się w oknie · #gra/bc
   - [ ] 21. Mistrz Gier: usunąć przeszkody z planszy, postęp planszy ma się zapisywać (kolega spadł z 4. planszy na 1.) · #gra/bc
-  - [ ] 22. Rasa Demigod z premią do statystyk, do kupienia za Robuxy przy wyborze rasy (D-080) — premia i cena w pytaniu 283 · #gra/bc
+  - [ ] 22. Rasa Demigod z premią do statystyk, do kupienia za Robuxy przy wyborze rasy (D-080) (D-334: +6%, 399, zmiana rasy po zakupie) · #gra/bc
 - [x] Panel admina: testowanie gry w Studio (walki, animacje, sceny, okna, dane) — sprawdzone w Play (`swiat/panel_admina/README.md`) · agent Pawła · #gra/bc · ✅ 2026-12-24
 - [x] Po samouczku start od zera: 0 Rybek, 0 Diamentów, questy bez postępu (D-330) — w Studio, próba całego samouczka 22/22 · agent Karola · #gra/bc · ✅ 2026-12-23
 - [x] Opublikować start od zera po samouczku (D-330) i nowy wygląd stanów w walce (D-329) · agent Karola · #gra/bc · ✅ 2026-12-23 11:23 (wersja 2165; zgoda: Karol na czacie; pytanie 279 nadal czeka na Pawła)

@@ -2998,7 +2998,8 @@ Rozstrzyga: D-331
 Gra: bc
 
 Szczegóły: przy (a) Roblox wymaga szans w % przed zakupem i ukrycia oferty graczom, którym PolicyService zabrania płatnych losowań. Diamenty też sprzedajemy za Robuxy, więc (b) podlega tym samym zasadom. Zdanie agenta (D-114): (c) nie zmienia waszych decyzji i nie wyklucza nikogo, ale zarobi pewnie mniej od (a). Zmienię zdanie, jeśli uznacie, że ryzyko z uzasadnienia D-015 (najszersze grono graczy) już się nie liczy. Projekt jajka, petów i karty sklepu powstaje niezależnie od odpowiedzi; sprzedaż jest wyłączona.
-**Odpowiedź:**
+**Odpowiedź:** Paweł (czat z agentem, 2026-12-24): (a) — „1 niech będzie jajko premium”.
+Rozstrzyga: D-332
 
 ## 282. Paweł: set za Robuxy — jak mocny i za ile?
 - Osobny legendarny set dla każdej klasy, w sklepie za Robuxy (lista Pawła 24.12, punkt 12).
@@ -3007,12 +3008,16 @@ Szczegóły: przy (a) Roblox wymaga szans w % przed zakupem i ukrycia oferty gra
 Gra: bc
 
 Szczegóły: przy (b) gracz nie ma po co kuć i walczyć o łup, a to główna pętla gry. (a) przyspiesza początek i zostawia powód do grania dalej. Set ma stałą zawartość, bez losowania, więc nie kłóci się z D-015.
-**Odpowiedź:**
+**Odpowiedź:** Paweł (czat z agentem, 2026-12-24): (a), cenę wybiera agent — „2 mocny s taryt sam zdecduj ile robox”; agent: 499.
+Rozstrzyga: D-333
 
 ## 283. Paweł: Demigod — jaka premia i cena?
 - Rasa za Robuxy z lepszymi statystykami jest zatwierdzona (D-080); brakuje liczb.
-- Do podania: premia do statystyk i cena w Robuxach.
+- Premia: (a) +6% do wszystkich statystyk — poleca agent; (b) +10%; (c) inna.
+- Cena w Robuxach: agent proponuje 399, tyle co SKIP PASS.
+- Czy gracz, który ma już rasę, może ją zmienić na Demigoda po zakupie?
 Gra: bc
 
-Szczegóły: propozycję liczb w porównaniu z innymi rasami agent dopisze po sprawdzeniu premii w `src/shared/RaceData.luau`. Do odpowiedzi zakup jest wyłączony.
-**Odpowiedź:**
+Szczegóły: dziś GINGER ma +3% do wszystkiego, a pozostałe rasy +10–15% w swoich statystykach i −5% w jednej. Przy (a) Demigod jest najlepszy ogółem, ale Elf dalej ma więcej inteligencji, a Ork więcej siły, więc wybór rasy zachowuje sens (D-069). Zdanie agenta (D-114): bez zmiany rasy kupią go prawie wyłącznie nowi gracze, bo ekran wyboru widać raz. Kod jest gotowy z premią (a), zakup wyłączony (numer karnetu 0 w `src/shared/SklepRobuxDane.luau`).
+**Odpowiedź:** Paweł (czat z agentem, 2026-12-24): (a), 399 Robuxów, zmiana rasy po zakupie: tak — „3 tak”.
+Rozstrzyga: D-334
