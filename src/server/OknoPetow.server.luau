@@ -65,7 +65,7 @@ local DODATKOWYCH_MAKS = 2 -- pety poza aktywnym: miejsce 2 i (z THIRD PET) miej
 local ATRYBUTY_DODATKOWYCH = { "PetAktywny2", "PetAktywny3" }
 local ZRODLA_DODATKOWYCH = { "pety2", "pety3" } -- D-292: premia pety2; pety3 — Karol 22.12
 local LIMIT = 0.25 -- najmniejszy odstęp poleceń jednego gracza (s)
-local KOLEJNOSC = { pospolity = 1, zwykly = 2, rzadki = 3, epicki = 4, legendarny = 5 }
+local KOLEJNOSC = { pospolity = 1, zwykly = 2, rzadki = 3, epicki = 4, legendarny = 5, unikat = 6 } -- unikat: D-332
 
 local F = RS:FindFirstChild("OknoPetow") :: RemoteFunction?
 if not F then
@@ -136,6 +136,17 @@ local function opisPremii(P: any, krotki: boolean?, wiez: number?): string
 	end
 	local czesci = {}
 	local pr = if type(m.procent) == "table" then m.procent else {}
+	-- D-332: te same procenty wszystkich statystyk (Prism Pegasus) jako jeden napis
+	local wspolny = pr[SKROTY_STATYSTYK[1][1]]
+	for _, s in SKROTY_STATYSTYK do
+		if pr[s[1]] ~= wspolny then
+			wspolny = nil
+		end
+	end
+	if type(wspolny) == "number" and wspolny > 0 then
+		table.insert(czesci, "+" .. procent(wspolny * W) .. "% ALL STATS")
+		pr = {}
+	end
 	for _, s in SKROTY_STATYSTYK do
 		local v = pr[s[1]]
 		if type(v) == "number" and v > 0 then

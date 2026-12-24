@@ -18,8 +18,12 @@ local RS = game:GetService("ReplicatedStorage")
 -- Karol 18.12 (zadanie: Pustynia — wiersz DESERT w zakładce PETS: pety jajka Pustyni, DanePetow.jajka[].kraina = "pustynia")
 local KRAINY = { { id = "las", nazwa = "FOREST" }, { id = "bagno", nazwa = "SWAMP" }, { id = "dzungla", nazwa = "JUNGLE" },
 	{ id = "pustynia", nazwa = "DESERT" }, { id = "gory", nazwa = "PEAKS" } } -- Paweł 21.12: + wiersz jajka Gór (Peak Egg)
-local KOLEJNOSC = { pospolity = 1, zwykly = 2, rzadki = 3, epicki = 4, legendarny = 5 }
-local NAZWY_RZADKOSCI = { pospolity = "Common", zwykly = "Uncommon", rzadki = "Rare", epicki = "Epic", legendarny = "Legendary" }
+local KOLEJNOSC = { pospolity = 1, zwykly = 2, rzadki = 3, epicki = 4, legendarny = 5, unikat = 6 }
+local NAZWY_RZADKOSCI = { pospolity = "Common", zwykly = "Uncommon", rzadki = "Rare", epicki = "Epic", legendarny = "Legendary",
+	unikat = "Unique" }
+-- D-332 (Paweł 24.12.2026): wiersz jajka za Robuxy (DanePetow.jajkaPremium) — widzi go gracz, który ma peta z tego jajka,
+-- a pozostali dopiero, gdy jajko jest w sprzedaży i PolicyService pozwala im na płatne losowania (jak karta w sklepie)
+local PREMIUM = { id = "premium", nazwa = "STARCANDY" }
 local LIMIT = 0.5
 
 local F = RS:FindFirstChild("OknoIndeksu") :: RemoteFunction?
@@ -51,6 +55,23 @@ local function karol(): (any, any, BindableFunction?)
 	return D, L, if h and h:IsA("BindableFunction") then h else nil
 end
 
+-- jajko premium w sklepie: (na sprzedaż, adres ikony jajka)
+local function jajkoZeSklepu(): (boolean, string?)
+	local ok, Dane = pcall(function()
+		return require(RS:WaitForChild("Shared"):WaitForChild("SklepRobuxDane")) :: any
+	end)
+	local j = if ok and type(Dane) == "table" then Dane.Jajko else nil
+	if type(j) ~= "table" then
+		return false, nil
+	end
+	for _, z in j.zakupy or {} do
+		if type(z.produkt) == "number" and z.produkt > 0 then
+			return true, j.ikona
+		end
+	end
+	return false, j.ikona
+end
+
 local function pety(gracz: Player): any
 	local D, L, h = karol()
 	if not (D and L) then
@@ -74,12 +95,24 @@ local function pety(gracz: Player): any
 	for _, j in ipairs(D.jajka or {}) do
 		krainaJajka[j.id] = j.kraina
 	end
+	local krainy = table.clone(KRAINY)
+	local maPremium = false
+	for _, j in ipairs(D.jajkaPremium or {}) do
+		krainaJajka[j.id] = PREMIUM.id
+	end
+	for _, p in ipairs(D.pety) do
+		maPremium = maPremium or (p.premium == true and mam[p.id] == true)
+	end
+	local naSprzedaz, ikonaPremium = jajkoZeSklepu()
+	if maPremium or (naSprzedaz and gracz:GetAttribute("DiamentyZakazane") == false) then
+		table.insert(krainy, PREMIUM)
+	end
 	local kolory: { [string]: string } = {}
 	for _, r in ipairs(D.rzadkosci or {}) do
 		kolory[r.id] = r.kolor
 	end
 	local wynik, ile, moje = {}, 0, 0
-	for _, k in ipairs(KRAINY) do
+	for _, k in ipairs(krainy) do
 		local lista = {}
 		for _, p in ipairs(D.pety) do
 			if krainaJajka[p.jajko] == k.id then
@@ -104,7 +137,7 @@ local function pety(gracz: Player): any
 			return a.nazwa < b.nazwa
 		end)
 		if #lista > 0 then
-			table.insert(wynik, { id = k.id, nazwa = k.nazwa, pety = lista })
+			table.insert(wynik, { id = k.id, nazwa = k.nazwa, pety = lista, ikona = if k == PREMIUM then ikonaPremium else nil })
 		end
 	end
 	return { ok = true, krainy = wynik, mam = moje, wszystkich = ile }

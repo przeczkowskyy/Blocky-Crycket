@@ -6,6 +6,18 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-24 18:21 · Claude Code u Pawła (nowy sklep w Studio: jajko premium, sety, Demigod; sprzedaż nowych rzeczy wyłączona)
+- **Sklep (punkty 9, 13, 13.1, 14 listy Pawła, D-336):** duże karty na przewijanej liście. Na górze STARCANDY EGG z sześcioma petami i szansami, niżej set klasy z kotkiem na banerze i kwadracikami przedmiotów, potem rasa Demigod i dotychczasowe produkty.
+- **Uwagi Pawła z 24.12:** ciemny obrys dostało całe pole sklepu, karta setu i okno nowych petów. Ikony części setu są mniejsze (62% kwadratu zamiast 76%) i nie wychodzą poza ramki.
+- **Jajko:** losuje serwer. Po x1 pokazuje się karta peta, po x5 i x10 lista „YOUR NEW PETS”. Szanse są pod przyciskiem ODDS.
+- **Sety:** po zakupie wszystkie części trafiają do plecaka z ocenami F i można je ulepszać. Karta przedmiotu wygląda jak w ekwipunku.
+- **Sprawdzone w Play (próbne zakupy w Studio):** x1 i x10 dały 11 petów, powtórzony paragon nic nie dodał, a przy zakazie płatnych losowań serwer odmówił. Set dał 7 części, da się go założyć i sprzedać, a ponowne nadanie go nie dubluje. Po zakupie Demigod zmienia się rasa i portret. Do tego CODES, zakładki klas i wygląd na telefonie; konsola bez błędów sklepu.
+- **Testy bez Studio:** kuźnia 32/32, serwer sklepu 10/10, pety 68/72 (te same 4 błędy co przed zmianami).
+- **Modele 3D jajka i sześciu petów** gotowe w Blenderze, nic nie wgrane: `swiat/jajka_candy/filmy/premium_plansza.jpg`.
+- **Niesprawdzone:** prawdziwy zakup za Robuxy (nie ma jeszcze produktów w Roblox) oraz ukrywanie karty jajka przy zakazie losowań w żywej grze (tylko test bez Studio).
+- **Otwarte:** zgoda Pawła na wgranie modeli i na założenie produktów; modele 3D trzech setów — do tego czasu broni setu nie widać na kocie.
+- **Pliki:** `src/client/SklepPremium.luau`, `SklepRobuxClient`, `WynikiJajkaPremiumClient`, `PodpowiedzPrzedmiotu`, `CandyRama`; `src/server/SklepRobux`, `Indeks`, `OknoPetow`; `src/shared/SklepRobuxDane`; `swiat/kuznia`, `swiat/pety_proba`, `swiat/jajka_candy`; notatki [[Okno sklepu Robux (propozycja)]], [[Sklep za Robuxy — lista i ceny (propozycja)]], [[Zadania]].
+
 ## 2026-12-24 18:16 · Claude Code u Karola (scenariusz odcinka 2 serialu — propozycja, nic nie renderowane)
 - **Prośba Karola (24.12, czat):** „Zaplanuj następny odcinek, ale rendery zostaw na razie sesji Saga”.
 - **Zrobione:** scenariusz „My Dad Knocks Three Times”: ok. 65 s, 18 ujęć, dźwięk, logika, lista rzeczy do zbudowania i kolejność pracy.

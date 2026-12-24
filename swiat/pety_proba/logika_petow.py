@@ -43,6 +43,20 @@ def jajko_krainy(D, kraina):
     return None
 
 
+def jajko_premium(D, jid):
+    """Jajko za Robuxy (D-332) po id albo None; jajek za Rybki tu nie ma."""
+    for j in D.get("jajkaPremium") or []:
+        if j["id"] == jid:
+            return j
+    return None
+
+
+def losuj_premium(D, j, losy):
+    """Jajko premium: jeden los r ∈ [0, 1) na jajko → lista id petów. Same szanse jajka, po kolei — bez litości, szczęścia,
+    gniazda i bliźniaka (to samo, co pokazuje okno sklepu)."""
+    return [losuj({}, {"szanse": j["szanse"]}, r) for r in losy]
+
+
 def rzadkosc(D, rid):
     for r in D["rzadkosci"]:
         if r["id"] == rid:
@@ -343,7 +357,8 @@ def czesci_skilla(D, p):
             if not znaleziona:
                 grupy.append((n, [D["statystyki"][a]]))
     for n, nazwy in grupy:
-        czesci.append("+%d%% %s" % (n, _lista(nazwy)))
+        wszystkie = len(nazwy) == len(D["kolejnosc_statystyk"])      # D-332: Prism Pegasus
+        czesci.append("+%d%% %s" % (n, "All Stats" if wszystkie else _lista(nazwy)))
     lup = m.get("lup") or {}
     z, x = _proc(lup.get("zloto", 0)), _proc(lup.get("doswiadczenie", 0))
     if z > 0 and x > 0 and z == x:
@@ -879,7 +894,16 @@ def przypadki(D):
     for p in D["pety"]:
         P["skill"].append({"pet": p["id"], "wynik": opis_skilla(D, p), "krotko": opis_skilla_krotki(D, p),
                            "premia": premia_peta(D, p["id"]), "mod": mod_peta(D, p["id"])})
-        P["jajko_peta"].append({"pet": p["id"], "wynik": jajko_peta(D, p["id"])["id"]})
+        if not p.get("premium"):
+            P["jajko_peta"].append({"pet": p["id"], "wynik": jajko_peta(D, p["id"])["id"]})
+    # D-332: jajko premium — granice przedziałów szans i los spoza zakresu
+    P["losuj_premium"] = []
+    for j in D.get("jajkaPremium") or []:
+        losy, suma = [0.0, 0.5, 0.999999], 0.0
+        for s in j["szanse"]:
+            suma += s["szansa"]
+            losy += [round(suma - 1e-6, 9), round(suma + 1e-6, 9)]
+        P["losuj_premium"].append({"jajko": j["id"], "losy": losy, "wynik": losuj_premium(D, j, losy)})
     pierwsze = [j["pula"][0] for j in D["jajka"]]
     ostatnie = [j["pula"][-1] for j in D["jajka"]]
     for kopie, akt in (({}, None), ({pierwsze[0]: 3, ostatnie[0]: 1}, ostatnie[0]),

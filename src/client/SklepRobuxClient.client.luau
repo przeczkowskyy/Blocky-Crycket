@@ -15,6 +15,10 @@
 	- Paweł 20.12 (D-312): guzik CODES i karta z polem na kod (serwer: src/server/Opcje, lista kodów na razie pusta).
 	  Paweł 23.12.2026: „zakładka kody zamiast napisu pssst” — CODES stoi pod handlarzem w nagłówku (dawniej na dolnej
 	  ramie), a plakietka handlarza pokazuje się w tym miejscu tylko wtedy, gdy handlarz odpowiada (powiedz).
+	- Paweł 24.12.2026 (makiety 48a–48h; D-332, D-333, D-334, D-336): okno jest przewijaną listą: jajko premium
+	  z szansami, legendarne sety klas, rasa Demigod (rysuje je SklepPremium), niżej dotychczasowe pakiety, karnety
+	  i Diamenty. Jajko widać tylko, gdy serwer odpowie `jajkoDozwolone = true` (SklepRobuxZdalna „stan”; PolicyService
+	  sprawdza serwer). `produkt = 0` w danych = guzik „COMING SOON” bez prośby o zakup.
 	- Karol 19.12 (zadanie: D-306): sekcja BUNDLES (STARTER PACK, 2X EXP 30 MIN), karnety VIP i 2X EXP; pozycje zdjęte
 	  ze sprzedaży w Roblox nie pokazują się; opisy bez Diamentów, gdy serwer ustawi DiamentyZakazane; nad paskiem EXP
 	  w HUD plakietka „2X EXP mm:ss” trwającego boostu i krótkie komunikaty (STARTER PACK, VIP, boost).
@@ -31,11 +35,21 @@ local Liczby = require(Shared:WaitForChild("Liczby")) :: any
 local Rama = require(script.Parent:WaitForChild("CandyRama")) :: any
 local CandyOkno = require(Shared:WaitForChild("CandyOkno")) :: any -- Karol 17.12 (zadanie: napisy na telefonie)
 local OknoTelefon = require(script.Parent:WaitForChild("OknoTelefon")) :: any -- Karol 18.12 (zadanie: sklep Robux na telefonie)
+local Premium = require(script.Parent:WaitForChild("SklepPremium")) :: any -- duże karty: jajko, sety, Demigod
 
 local player = Players.LocalPlayer
-local gui = player:WaitForChild("PlayerGui"):WaitForChild("SklepRobux") :: ScreenGui
+-- Okna z StarterGui trafiają do PlayerGui dopiero z pierwszą postacią gracza, a ta czeka na ekran ładowania i wybór klasy.
+-- Zwykłe WaitForChild ostrzega wtedy po 5 s „Infinite yield possible”; czekanie turami z limitem — nie.
+local function czekajNa(rodzic: Instance, nazwa: string): Instance
+	local o = rodzic:WaitForChild(nazwa, 30)
+	while not o do
+		o = rodzic:WaitForChild(nazwa, 30)
+	end
+	return o :: Instance
+end
+local gui = czekajNa(czekajNa(player, "PlayerGui"), "SklepRobux") :: ScreenGui
 local S = Kit.Okna.Sklep
-local new, napis, tresc, plytka = Rama.new, Rama.napis, Rama.tresc, Rama.plytka
+local new, napis, plytka = Rama.new, Rama.napis, Rama.plytka
 local ZOLTY = Color3.fromHex("FFD24A")
 local POP = TweenInfo.new(0.3, Enum.EasingStyle.Back, Enum.EasingDirection.Out)
 
@@ -102,27 +116,74 @@ local ODMOWY = {
 	profil = "WAIT A MOMENT... YOUR BAG IS STILL LOADING",
 	za_szybko = "EASY, EASY... ONE AT A TIME!",
 }
+-- Karol 19.12 (zadanie: D-306): produkt zdjęty ze sprzedaży w Roblox (IsForSale = false) nie pokazuje się w oknie —
+-- nowe produkty czekają poza sprzedażą, aż kod trafi do wydanej gry. Próby w Studio: atrybut ScreenGui
+-- PokazWszystko = true pokazuje i takie. Duże karty (jajko, set, Demigod) zostają z guzikiem „COMING SOON”.
+local niedostepne: { [string]: boolean } = {}
+local function wSprzedazy(p: any): boolean
+	return type(p.produkt) == "number" and p.produkt > 0 and (niedostepne[p.id] ~= true or gui:GetAttribute("PokazWszystko") == true)
+end
+local przebudujKarty: () -> () = function() end
+
 local zakupZdalna: RemoteFunction? = nil
+local function zdalnaSklepu(): RemoteFunction?
+	if not zakupZdalna then
+		local z = RS:FindFirstChild("SklepRobuxZdalna")
+		zakupZdalna = if z and z:IsA("RemoteFunction") then z else nil
+	end
+	return zakupZdalna
+end
+
+-- Jajko premium to płatne losowanie: kartę i szanse widać tylko po wyraźnym `jajkoDozwolone = true` od serwera
+-- (PolicyService). Brak odpowiedzi albo pola = jajka nie ma w oknie.
+local jajkoDozwolone: boolean? = nil
+local function przyjmijStan(w: any)
+	if type(w) == "table" and type(w.jajkoDozwolone) == "boolean" and w.jajkoDozwolone ~= jajkoDozwolone then
+		jajkoDozwolone = w.jajkoDozwolone
+		przebudujKarty()
+	end
+end
+local function zapytajOStan()
+	local z = zdalnaSklepu()
+	if z then
+		local ok, w = pcall(z.InvokeServer, z, "stan")
+		if ok then
+			przyjmijStan(w)
+		end
+	end
+end
+task.spawn(function()
+	for _, czekaj in { 1, 4, 10, 30, 60 } do -- serwer albo PolicyService mogą odpowiedzieć później
+		task.wait(czekaj)
+		if jajkoDozwolone ~= nil then
+			return
+		end
+		zapytajOStan()
+	end
+end)
+
 local function kup(pozycja: any)
 	if pozycja.rodzaj == "pass" and pozycja.atrybut and player:GetAttribute(pozycja.atrybut) == true then
 		powiedz(ODMOWY.masz_juz)
 		return
 	end
-	if not zakupZdalna then
-		local z = RS:FindFirstChild("SklepRobuxZdalna")
-		zakupZdalna = if z and z:IsA("RemoteFunction") then z else nil
+	if not wSprzedazy(pozycja) then
+		powiedz("COMING SOON... STAY TUNED!")
+		return
 	end
-	if not zakupZdalna then
+	if not zdalnaSklepu() then
 		powiedz("THE SHOP IS OPENING... TRY AGAIN!")
 		return
 	end
 	powiedz(if pozycja.rodzaj == "pass" then "GOOD CHOICE..." else "SHINY, ISN'T IT?")
 	task.spawn(function()
 		local ok, w = pcall((zakupZdalna :: RemoteFunction).InvokeServer, zakupZdalna :: RemoteFunction, "kup", pozycja.id)
+		przyjmijStan(w)
 		if not ok or type(w) ~= "table" then
 			powiedz("HMM... TRY AGAIN IN A MOMENT")
 		elseif w.ok ~= true then
-			powiedz(ODMOWY[w.powod] or "HMM... TRY AGAIN IN A MOMENT")
+			powiedz(if w.powod == "region" and pozycja.jajek then "SORRY... EGGS ARE NOT SOLD IN YOUR REGION"
+				else ODMOWY[w.powod] or "HMM... TRY AGAIN IN A MOMENT")
 		end
 	end)
 end
@@ -215,53 +276,125 @@ end
 -- cena z Roblox (ceny regionalne) i stan kupionego karnetu na guzikach kart
 local MS = game:GetService("MarketplaceService")
 local cenyRoblox: { [string]: number } = {}
--- Karol 19.12 (zadanie: D-306): produkt zdjęty ze sprzedaży w Roblox (IsForSale = false) nie pokazuje się w oknie —
--- nowe produkty czekają poza sprzedażą, aż kod trafi do wydanej gry. Próby w Studio: atrybut ScreenGui
--- PokazWszystko = true pokazuje i takie.
-local niedostepne: { [string]: boolean } = {}
-local przebudujKarty: () -> () = function() end
-local guzikiCen: { [string]: { cena: TextLabel, robux: ImageLabel, p: any } } = {}
+-- guziki cen: tło (zielone / szare), „BUY” albo „5 EGGS” z przodu, znak Robuxów i cena; stan liczy odswiezGuzik
+type GuzikCeny = { guzik: ImageButton, przed: TextLabel?, robux: ImageLabel, cena: TextLabel, p: any, px: number, w: number, h: number }
+local guzikiCen: { [string]: GuzikCeny } = {}
+local SZARA = Kit.Male.Pigulka.Szara
+
+local function szerNapisu(t: string, px: number): number
+	return game:GetService("TextService"):GetTextSize(t, px, Enum.Font.LuckiestGuy, Vector2.new(1e5, 1e5)).X
+end
+
 local function odswiezGuzik(id: string)
 	local g = guzikiCen[id]
-	if not g or not g.cena.Parent then
+	if not g or not g.guzik.Parent then
 		return
 	end
 	local p = g.p
 	local ma = p.rodzaj == "pass" and p.atrybut and player:GetAttribute(p.atrybut) == true
-	g.robux.Visible = not ma
-	g.cena.Text = if ma then "OWNED" else Liczby.skrot(cenyRoblox[id] or p.cena)
+	local wkrotce = not ma and not wSprzedazy(p)
+	local czesc = if ma or wkrotce then SZARA else S.Kup
+	local r = math.floor(czesc[3] / 2) - 2
+	g.guzik.Image = czesc[1]
+	g.guzik.SliceCenter = Rect.new(r, r, czesc[2] - r, czesc[3] - r)
+	g.guzik.SliceScale = g.h / czesc[3]
+	g.robux.Visible = not ma and not wkrotce
+	local przed = if g.przed then g.przed.Text else ""
+	if g.przed then
+		g.przed.Visible = not ma and not wkrotce
+	end
+	-- „COMING SOON” na guziku paczki jajek stoi pod jej nazwą, żeby było widać, co to za paczka
+	local dwie = wkrotce and p.jajek ~= nil
+	local cena = if ma then "OWNED" elseif dwie then przed .. "\nCOMING SOON" elseif wkrotce then "COMING SOON"
+		else Liczby.skrot(cenyRoblox[id] or p.cena)
+	g.cena.Text = cena
+	g.cena.TextXAlignment = if dwie then Enum.TextXAlignment.Center else Enum.TextXAlignment.Left
+	-- rozmiar: wszystko w jednym rzędzie ma się zmieścić na guziku
+	local px = if dwie then math.floor(g.h * 0.36) else g.px
+	while px > 14 do
+		local szer = szerNapisu(cena, px)
+		if g.robux.Visible then
+			szer += px + 7 + (if g.przed then szerNapisu(przed, px) + px * 0.35 + 7 else 0)
+		end
+		if szer <= g.w * 0.88 then
+			break
+		end
+		px -= 1
+	end
+	g.cena.TextSize = px
+	g.robux.Size = UDim2.fromOffset(px, px)
+	if g.przed then
+		g.przed.TextSize = px
+	end
+end
+
+local function guzikCeny(rodzic: Instance, p: any, x: number, y: number, w: number, h: number, px: number, przed: string?, z: number): ImageButton
+	local guzik = plytka(rodzic, S.Kup, { Name = "Buy", Position = UDim2.fromOffset(x, y), Size = UDim2.fromOffset(w, h), ZIndex = z },
+		nil, h / S.Kup[3], "ImageButton")
+	local srodek = new("Frame", { Name = "Cena", BackgroundTransparency = 1, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.47),
+		Size = UDim2.fromScale(0.94, 0.8), Active = false, ZIndex = z + 1 }, nil)
+	new("UIListLayout", { FillDirection = Enum.FillDirection.Horizontal, HorizontalAlignment = Enum.HorizontalAlignment.Center,
+		VerticalAlignment = Enum.VerticalAlignment.Center, Padding = UDim.new(0, 7), SortOrder = Enum.SortOrder.LayoutOrder }, srodek)
+	local function etykieta(nazwa: string, t: string, kolejnosc: number): TextLabel
+		local l = napis(srodek, t, { Name = nazwa, LayoutOrder = kolejnosc, Size = UDim2.fromScale(0, 1), AutomaticSize = Enum.AutomaticSize.X,
+			ZIndex = z + 1 }, px, math.max(2.5, px * 0.085))
+		l.TextScaled = false
+		return l
+	end
+	local lPrzed: TextLabel? = nil
+	if przed then
+		local l = etykieta("Before", przed, 1)
+		new("UIPadding", { PaddingRight = UDim.new(0, px * 0.35) }, l)
+		lPrzed = l
+	end
+	local robux = new("ImageLabel", { Name = "Robux", BackgroundTransparency = 1, Image = S.Robux[1], ScaleType = Enum.ScaleType.Fit,
+		LayoutOrder = 2, Size = UDim2.fromOffset(px, px), ZIndex = z + 1 }, srodek)
+	local cena = etykieta("Price", "", 3)
+	srodek.Parent = guzik
+	guzikiCen[p.id] = { guzik = guzik, przed = lPrzed, robux = robux, cena = cena, p = p, px = px, w = w, h = h }
+	odswiezGuzik(p.id)
+	Rama.sprezyna(guzik)
+	guzik.Activated:Connect(function()
+		kup(p)
+	end)
+	return guzik
+end
+
+-- cała oferta: sekcje, paczki jajek, sety i rasy
+local oferta: { any } = {}
+for _, s in ipairs(Dane.Sekcje) do
+	table.move(s.pozycje, 1, #s.pozycje, #oferta + 1, oferta)
+end
+for _, l in ipairs({ Dane.Jajko.zakupy, Dane.Sety, Dane.Rasy }) do
+	table.move(l, 1, #l, #oferta + 1, oferta)
 end
 task.spawn(function()
-	for _, s in ipairs(Dane.Sekcje) do
-		for _, p in ipairs(s.pozycje) do
-			if type(p.produkt) == "number" and p.produkt > 0 then
-				local typ = if p.rodzaj == "pass" then Enum.InfoType.GamePass else Enum.InfoType.Product
-				local ok, info = pcall(function()
-					return (MS :: any):GetProductInfoAsync(p.produkt, typ)
-				end)
-				if not ok then
-					ok, info = pcall(MS.GetProductInfo, MS, p.produkt, typ)
-				end
-				if ok and type(info) == "table" and type(info.PriceInRobux) == "number" and info.PriceInRobux > 0 then
-					cenyRoblox[p.id] = info.PriceInRobux
-					odswiezGuzik(p.id)
-				end
-				local zdjety = ok and type(info) == "table" and info.IsForSale == false
-				if zdjety ~= (niedostepne[p.id] == true) then
-					niedostepne[p.id] = if zdjety then true else nil
-					przebudujKarty()
-				end
+	for _, p in ipairs(oferta) do
+		if type(p.produkt) == "number" and p.produkt > 0 then
+			local typ = if p.rodzaj == "pass" then Enum.InfoType.GamePass else Enum.InfoType.Product
+			local ok, info = pcall(function()
+				return (MS :: any):GetProductInfoAsync(p.produkt, typ)
+			end)
+			if not ok then
+				ok, info = pcall(MS.GetProductInfo, MS, p.produkt, typ)
+			end
+			if ok and type(info) == "table" and type(info.PriceInRobux) == "number" and info.PriceInRobux > 0 then
+				cenyRoblox[p.id] = info.PriceInRobux
+				odswiezGuzik(p.id)
+			end
+			local zdjety = ok and type(info) == "table" and info.IsForSale == false
+			if zdjety ~= (niedostepne[p.id] == true) then
+				niedostepne[p.id] = if zdjety then true else nil
+				przebudujKarty()
 			end
 		end
 	end
 end)
-for _, s in ipairs(Dane.Sekcje) do
-	for _, p in ipairs(s.pozycje) do
-		if p.atrybut then
-			player:GetAttributeChangedSignal(p.atrybut):Connect(function()
-				odswiezGuzik(p.id)
-			end)
-		end
+for _, p in ipairs(oferta) do
+	if p.atrybut then
+		player:GetAttributeChangedSignal(p.atrybut):Connect(function()
+			odswiezGuzik(p.id)
+		end)
 	end
 end
 -- Karol 22.12 (zadanie: karta przedmiotu na telefonie — znalezione w próbie): broń ze STARTER PACK dopisuje serwer kuźni,
@@ -304,6 +437,13 @@ task.spawn(function()
 			elseif rodzaj == "starter_pelno" then
 				komunikat("STARTER PACK: FREE A SLOT IN YOUR BAG FOR YOUR RARE WEAPON")
 				return
+			elseif rodzaj == "set_pelno" then -- D-333: plecak pełny, reszta setu przyjdzie po zwolnieniu miejsca
+				local s = Dane.pozycja(id)
+				if s and type(ile) == "number" then
+					komunikat(s.nazwa .. " SET: FREE " .. ile .. (if ile == 1 then " SLOT" else " SLOTS") .. " IN YOUR BAG FOR THE REST")
+				end
+				pokazBronStartera() -- część setu mogła się już zmieścić
+				return
 			elseif rodzaj == "vip_dzienne" then
 				if type(id) == "number" then
 					komunikat("VIP: +" .. Liczby.skrot(id) .. " DIAMONDS TODAY")
@@ -313,7 +453,12 @@ task.spawn(function()
 				return
 			end
 			local p = Dane.pozycja(id)
-			if p and type(p.boostS) == "number" then
+			if p and p.jajek then
+				komunikat("THANK YOU! " .. p.nazwa .. (if p.jajek == 1 then " IS YOURS" else " ARE YOURS"))
+			elseif p and p.przedmioty then
+				komunikat("THANK YOU! THE " .. p.nazwa .. " SET IS YOURS")
+				pokazBronStartera() -- części setu dopisuje serwer kuźni, jak broń ze STARTER PACK
+			elseif p and type(p.boostS) == "number" then
 				komunikat("THANK YOU! +" .. tostring(math.floor((tonumber(ile) or p.boostS) / 60)) .. " MIN OF 2X EXP")
 			elseif p and p.rodzaj == "produkt" and type(ile) == "number" then
 				komunikat("THANK YOU! +" .. Liczby.skrot(ile) .. " DIAMONDS", "diamenty")
@@ -327,223 +472,192 @@ task.spawn(function()
 	end
 end)
 
------------------------------------------------------------- sekcje i karty (piksele makiety, pole okna Kit.Okna.Wnetrze)
--- Karol 17.12 (zadanie: napisy w oknach na telefonie co najmniej ok. 11 px — pytanie 246, wariant a): okno jest
--- w pikselach ekranu 1920 × 1080 i na telefonie maleje w całości (Samsung A06 705 × 338: skala 0,31), więc opisy kart
--- miały 6–8 px. Na małym ekranie (CandyOkno.telefon()) karty idą po DWIE w rzędzie na przewijanej liście,
--- z większymi napisami (opis 38 px projektu ≈ 12 px na A06, cena ≈ 13 px, naklejka ≈ 10 px). Komputer i tablet bez zmian.
+------------------------------------------------------------ lista: karty i sekcje (piksele makiety, pole okna Kit.Okna.Wnetrze)
+-- Paweł 24.12.2026 (makiety 48a–48h): jedna przewijana lista na komputerze i telefonie. Okno jest w pikselach ekranu
+-- 1920 × 1080 i na telefonie maleje w całości (Samsung A06 705 × 338: skala 0,31), więc telefon (CandyOkno.telefon())
+-- ma własny układ: napisy ≥ 36 px projektu (≈ 11 px ekranu), guziki ≥ 104 px (≈ 32 px), karty wyższe.
 -- Układ wybiera się przy otwarciu okna (ekran może się zmienić po starcie, np. symulator w Studio).
 local W = r.W
-local X0, X1 = W[1] + 14, W[3] - 14
-local SZER_ETYKIETY = { Bundles = 178, Passes = 226, Gems = 196 }
-local KARTA_H, ODST = 172, 16
+local WYS_LISTY = W[4] - W[2] - 10 -- lista kończy się nad obrysem pola okna
+Rama.obrysPola(r, 4) -- nad listą, pod oknem szans
 local KARTA = S.Karta
 local kartyDiamentow: { GuiObject } = {}
--- rozmiary układu telefonu (piksele projektu; × ok. 0,33 = punkty na A06)
--- Karol 18.12 (zadanie: sklep Robux na telefonie): guzik ceny 104 px wysokości (≥ 32 px ekranu, wcześniej 74 → 24 px),
--- karta wyższa (opis w trzech liniach nad guzikiem), napisy stałym rozmiarem ≥ 36 px projektu (≥ 11 px ekranu) zamiast
--- TextScaled, który pod skalą okna ścinał je poniżej 11 px; pigułki sekcji, naklejki i nagłówek tak samo
--- Karol 19.12 (zadanie: D-306 — okno na telefonie, pomiar --min-napis 12): opis i naklejka 40 px projektu (≈ 12,6 px
--- na A06, było 36 ≈ 11 px), opis do czterech linii (opisH 168), karta wyższa (360), żeby opis nie wchodził pod guzik
-local TEL = { kartaH = 360, kolumn = 2, odst = 20, ikona = 212, nazwa = 48, nazwaH = 56, opis = 40, opisY = 74, opisH = 168,
-	guzikW = 240, guzikH = 104, naklejkaW = 250, naklejkaPx = 40, sekcjaH = 64, sekcjaPx = 40, sekcjaMnoz = 1.5 }
+type Uklad = { kolumn: number, kolumnGemow: number, kartaH: number, gemH: number, odst: number, ikona: number, nazwa: number,
+	nazwaH: number, opis: number, opisMin: number, guzikW: number, guzikH: number, cenaPx: number, naklejkaW: number, naklejkaPx: number,
+	sekcjaH: number, sekcjaPx: number, x0: number, szer: number, start: number, przerwa: number }
+local KOMPUTER: Uklad = { kolumn = 2, kolumnGemow = 3, kartaH = 240, gemH = 206, odst = 18, ikona = 0, nazwa = 46, nazwaH = 52, opis = 28, opisMin = 20,
+	guzikW = 220, guzikH = 66, cenaPx = 38, naklejkaW = 136, naklejkaPx = 30, sekcjaH = 48, sekcjaPx = 30, x0 = 6, szer = 1500, start = 10, przerwa = 18 }
+-- telefon: karty produktów jak dotąd (Karol 18–19.12: guzik ceny ≥ 32 px ekranu, opis w czterech liniach nad guzikiem)
+local TELEFON: Uklad = { kolumn = 2, kolumnGemow = 2, kartaH = 360, gemH = 360, odst = 20, ikona = 212, nazwa = 48, nazwaH = 56, opis = 40, opisMin = 36,
+	guzikW = 240, guzikH = 104, cenaPx = 58, naklejkaW = 234, naklejkaPx = 40, sekcjaH = 64, sekcjaPx = 42, x0 = 8, szer = 1488, start = 4, przerwa = 20 }
 local PX_MIN = OknoTelefon.PX_MIN
 local TelNaglowek = OknoTelefon.nowy() -- nagłówek okna na telefonie (przywracany na komputerze)
 
-local function karta(p: any, rodzic: Instance, pozycja: UDim2, w: number, waska: boolean, sekcjaId: string, tel: boolean,
-	khKomputer: number?)
-	-- Karol 18.12 (zadanie: sklep Robux — prawdziwe zakupy): mniej sekcji = wyższe karty na komputerze (khKomputer)
-	local kh = if tel then TEL.kartaH else (khKomputer or KARTA_H)
-	local k = plytka(rodzic, KARTA, { Name = "Karta_" .. p.id, Position = pozycja, Size = UDim2.fromOffset(w, kh), ZIndex = 3 }, 34, 0.8)
-	if sekcjaId == "Gems" then
+-- czerwona naklejka (ONE TIME, -9%); środek w (cx, cy)
+local function naklejka(rodzic: Instance, tekst: string, cx: number, cy: number, w: number, px: number, z: number)
+	local n = new("ImageLabel", { Name = "Sticker", BackgroundTransparency = 1, Image = S.Naklejka[1], ScaleType = Enum.ScaleType.Fit,
+		AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(cx, cy), Size = UDim2.fromOffset(w, w * S.Naklejka[3] / S.Naklejka[2]),
+		ZIndex = z }, rodzic)
+	local px2 = px
+	while px2 > 10 and szerNapisu(tekst, px2) > w * 0.8 do
+		px2 -= 1
+	end
+	local t = napis(n, tekst, { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.47), Size = UDim2.fromScale(0.9, 0.6),
+		Rotation = -9, ZIndex = z + 1 }, px2, 2.5)
+	t.TextScaled, t.TextSize = false, px2
+end
+
+-- karta pakietu, karnetu albo paczki Diamentów
+local function karta(p: any, rodzic: Instance, x: number, y: number, w: number, kh: number, U: Uklad, gemy: boolean)
+	local k = plytka(rodzic, KARTA, { Name = "Karta_" .. p.id, Position = UDim2.fromOffset(x, y), Size = UDim2.fromOffset(w, kh), ZIndex = 3 }, 34, 0.9)
+	if gemy then
 		table.insert(kartyDiamentow, k)
 	end
-	-- Paweł 22.12 (błędy UI): na wąskiej karcie (GAME PASSES) opis miał ok. 60 px wysokości i TextScaled ścinał go do
-	-- 8 px ekranu; guzik ceny stoi teraz pod mniejszą ikoną, a opis ma całą prawą stronę karty
-	local bok = if tel then TEL.ikona elseif waska then kh - 16 - 52 else KARTA_H - 16
-	local KOL_WASKA = 138
+	local bok = if U.ikona > 0 then U.ikona else kh - 24
 	local ramka = new("ImageLabel", { Name = "IconBox", BackgroundTransparency = 1, Image = S.RamkaIkony[1], ScaleType = Enum.ScaleType.Stretch,
-		Position = UDim2.fromOffset(if tel then 14 elseif waska then 8 + (KOL_WASKA - bok) / 2 else 8, if tel then (kh - bok) / 2 else 8), Size = UDim2.fromOffset(bok, bok), ZIndex = 4 }, k)
+		Position = UDim2.fromOffset(12, (kh - bok) / 2), Size = UDim2.fromOffset(bok, bok), ZIndex = 4 }, k)
 	new("ImageLabel", { Name = "Icon", BackgroundTransparency = 1, Image = Icons[p.ikona] or "", ScaleType = Enum.ScaleType.Fit,
 		AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromScale(0.84, 0.84), ZIndex = 5 }, ramka)
 	if p.naklejka then
-		local nw = if tel then TEL.naklejkaW else 122
-		local n = new("ImageLabel", { Name = "Sticker", BackgroundTransparency = 1, Image = S.Naklejka[1], ScaleType = Enum.ScaleType.Fit,
-			Position = UDim2.fromOffset(if tel then -16 else -8, if tel then -22 else -12), Size = UDim2.fromOffset(nw, nw * S.Naklejka[3] / S.Naklejka[2]),
-			ZIndex = 6 }, k)
-		local nl = napis(n, p.naklejka, { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.47), Size = UDim2.fromScale(if tel then 0.86 else 0.8, 0.46),
-			Rotation = -9, ZIndex = 7 }, if tel then TEL.naklejkaPx else 20, 2)
-		if tel then
-			nl.TextScaled, nl.TextSize = false, TEL.naklejkaPx -- Karol 18.12 (zadanie: sklep Robux na telefonie)
-		end
+		naklejka(k, p.naklejka, U.naklejkaW / 2 - 2, 14 + (kh - bok) / 4, U.naklejkaW, U.naklejkaPx, 7)
 	end
-	local tx = if waska and not tel then KOL_WASKA + 20 else bok + (if tel then 38 else 26)
-	napis(k, p.nazwa, { Name = "Name", Position = UDim2.fromOffset(tx, if tel then 14 else 12),
-		Size = UDim2.new(1, -tx - 12, 0, if tel then TEL.nazwaH elseif waska then 36 else 44),
-		TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 5 }, if tel then TEL.nazwa elseif waska then 34 else 42, 3)
+	local tx = bok + 34
+	local szer = w - tx - 18
+	Premium.napis(k, p.nazwa, tx, 12, szer, U.nazwaH, U.nazwa, { nazwa = "Name", obrys = 3.5, min = U.opisMin, z = 5 })
 	-- Karol 19.12 (zadanie: D-306): bez Diamentów w regionie gracza (atrybut DiamentyZakazane od serwera) — opis bez nich
-	local tekstOpisu = if player:GetAttribute("DiamentyZakazane") == true and type(p.opisBezDiamentow) == "string"
-		then p.opisBezDiamentow else p.opis
-	local opis = tresc(k, tekstOpisu, { Name = "Desc", Position = UDim2.fromOffset(tx, if tel then TEL.opisY elseif waska then 50 else 60),
-		Size = UDim2.new(1, -tx - 14, 0, if tel then TEL.opisH elseif waska then kh - 50 - 10 else math.max(46, kh - 60 - 60 - 24)),
-		TextXAlignment = Enum.TextXAlignment.Left,
-		TextYAlignment = Enum.TextYAlignment.Top, TextWrapped = true, ZIndex = 5 }, if tel then TEL.opis elseif waska then 21 else 25)
-	opis.TextScaled = true
-	if tel then
-		-- Karol 18.12 (zadanie: sklep Robux na telefonie): stały rozmiar nazwy i opisu (zmniejszany najwyżej do PX_MIN)
-		local nazwaL = k:FindFirstChild("Name") :: TextLabel
-		local szerTekstu = w - tx - 14
-		for _, l in ipairs({ { nazwaL, TEL.nazwa, TEL.nazwaH }, { opis, TEL.opis, TEL.opisH } }) do
-			local t: TextLabel, px: number, h: number = l[1], l[2], l[3]
-			t.TextScaled = false
-			local f = if t == opis then Enum.Font.FredokaOne else Enum.Font.LuckiestGuy
-			local r = px
-			while r > PX_MIN do
-				local v = game:GetService("TextService"):GetTextSize(t.Text, r, f, Vector2.new(if t.TextWrapped then szerTekstu * 0.95 else 1e5, 1e5))
-				if v.X <= szerTekstu * 0.95 and v.Y <= h + 2 then
-					break
-				end
-				r -= 1
-			end
-			t.TextSize = r
-		end
-	else
-		-- stały rozmiar zamiast TextScaled (pod skalą okna każdy opis malał inaczej)
-		opis.TextScaled = false
-		local px = if waska or sekcjaId == "Gems" then 20 else 22
-		while px > 15 do
-			local v = game:GetService("TextService"):GetTextSize(opis.Text, px, Enum.Font.FredokaOne, Vector2.new((w - tx - 14) * 0.96, 1e5))
-			if v.Y <= opis.Size.Y.Offset then
-				break
-			end
-			px -= 1
-		end
-		opis.TextSize = px
-	end
-	local podIkona = waska and not tel
-	local gw, gh = if tel then TEL.guzikW elseif waska then KOL_WASKA else 210, if tel then TEL.guzikH elseif waska then 46 else 60
-	local guzik = plytka(k, S.Kup, { Name = "Buy", AnchorPoint = if podIkona then Vector2.new(0, 1) else Vector2.new(1, 1),
-		Position = if podIkona then UDim2.new(0, 8, 1, -8) else UDim2.new(1, -12, 1, -12),
-		Size = UDim2.fromOffset(gw, gh), ZIndex = 6 }, nil, gh / S.Kup[3], "ImageButton")
-	local cena = Instance.new("Frame")
-	cena.BackgroundTransparency = 1
-	cena.AnchorPoint = Vector2.new(0.5, 0.5)
-	cena.Position = UDim2.fromScale(0.5, 0.47)
-	cena.Size = UDim2.fromScale(0.9, 0.66)
-	cena.ZIndex = 7
-	new("UIListLayout", { FillDirection = Enum.FillDirection.Horizontal, HorizontalAlignment = Enum.HorizontalAlignment.Center,
-		VerticalAlignment = Enum.VerticalAlignment.Center, Padding = UDim.new(0, 6), SortOrder = Enum.SortOrder.LayoutOrder }, cena)
-	local robux = new("ImageLabel", { Name = "Robux", BackgroundTransparency = 1, Image = S.Robux[1], ScaleType = Enum.ScaleType.Fit,
-		LayoutOrder = 1, Size = UDim2.fromOffset(gh * 0.5, gh * 0.5), ZIndex = 7 }, cena)
-	local t = napis(cena, tostring(p.cena), { Name = "Price", LayoutOrder = 2, Size = UDim2.fromOffset(gw * 0.5, gh * 0.62),
-		TextXAlignment = Enum.TextXAlignment.Left, AutomaticSize = Enum.AutomaticSize.X, ZIndex = 7 }, gh * 0.6, 3)
-	t.TextScaled = false
-	t.TextSize = math.floor(gh * 0.56)
-	t.Size = UDim2.fromOffset(0, gh * 0.62)
-	cena.Parent = guzik
-	guzikiCen[p.id] = { cena = t, robux = robux, p = p }
-	odswiezGuzik(p.id)
-	Rama.sprezyna(guzik)
-	guzik.Activated:Connect(function()
-		kup(p)
-	end)
+	local opis = if player:GetAttribute("DiamentyZakazane") == true and type(p.opisBezDiamentow) == "string" then p.opisBezDiamentow else p.opis
+	local oy = 12 + U.nazwaH + 2
+	Premium.napis(k, opis, tx, oy, szer, kh - oy - U.guzikH - 18, U.opis, { nazwa = "Desc", tresc = true, kolor = Rama.GRANAT, zawin = true,
+		pion = Enum.TextYAlignment.Top, min = U.opisMin, z = 5 })
+	guzikCeny(k, p, w - U.guzikW - 14, kh - U.guzikH - 12, U.guzikW, U.guzikH, U.cenaPx, nil, 6)
 	return k
 end
 
--- elementy listy (karty i pigułki sekcji) — przy zmianie układu niszczone i budowane od nowa
-local elementyListy: { Instance } = {}
-local ukladTelefonu: boolean? = nil
+-- karta z szansami jajka (ODDS) nad listą
+local zamknijSzanse: (() -> ())? = nil
+local function schowajSzanse()
+	if zamknijSzanse then
+		zamknijSzanse()
+	end
+end
+
 local lista: ScrollingFrame? = nil
-local yDiamentow = 0 -- telefon: gdzie na liście zaczyna się sekcja DIAMONDS („+” przewija do niej)
+local pasek: Frame? = nil
+local ukladTelefonu: boolean? = nil
+local yDiamentow = 0 -- gdzie na liście zaczyna się sekcja DIAMONDS („+” przewija do niej)
+
+-- pasek przewijania z makiety: jasny tor i niebieski uchwyt z obrysem. Rysuje go okno, a przeciąga niewidoczny pasek
+-- ScrollingFrame leżący dokładnie nad nim (działa mysz, kółko, palec).
+local function zbudujPasek(l: ScrollingFrame, grubosc: number)
+	local wys = WYS_LISTY
+	local tor = new("Frame", { Name = "PasekListy", BackgroundColor3 = Color3.fromRGB(196, 220, 242), BorderSizePixel = 0, AnchorPoint = Vector2.new(1, 0),
+		Position = P(W[3] - 6, W[2] + 10), Size = UDim2.fromOffset(grubosc, wys - 20), Active = false, ZIndex = 3 }, panel)
+	new("UICorner", { CornerRadius = UDim.new(0.5, 0) }, tor)
+	local uchwyt = new("Frame", { Name = "Uchwyt", BackgroundColor3 = Color3.fromRGB(58, 142, 222), BorderSizePixel = 0, Active = false, ZIndex = 4 }, tor)
+	new("UICorner", { CornerRadius = UDim.new(0.5, 0) }, uchwyt)
+	new("UIStroke", { Color = Color3.fromRGB(20, 14, 28), Thickness = 3 }, uchwyt)
+	local function uloz()
+		local czesc = math.min(1, wys / math.max(1, l.CanvasSize.Y.Offset)) -- widoczna część listy
+		local skok = l.AbsoluteCanvasSize.Y - l.AbsoluteWindowSize.Y -- najdalsze przewinięcie, w pikselach ekranu
+		uchwyt.Size = UDim2.fromScale(1, czesc)
+		uchwyt.Position = UDim2.fromScale(0, (1 - czesc) * (if skok > 0 then math.clamp(l.CanvasPosition.Y / skok, 0, 1) else 0))
+		tor.Visible = czesc < 1
+	end
+	for _, w in { "CanvasPosition", "CanvasSize", "AbsoluteCanvasSize", "AbsoluteWindowSize" } do
+		l:GetPropertyChangedSignal(w):Connect(uloz)
+	end
+	uloz()
+	pasek = tor
+end
 
 local function zbudujKarty(wymus: boolean?)
-	local tel = CandyOkno.telefon() -- skala okna < 0,45: iPhone 14 0,36, Galaxy A06 0,31; iPad 0,53+ bez zmian
+	local tel = CandyOkno.telefon() -- skala okna < 0,45: iPhone 14 0,36, Galaxy A06 0,31; iPad 0,53+ jak komputer
 	if tel == ukladTelefonu and not wymus then
 		return
 	end
+	-- przebudowa otwartego okna (cena, region, klasa) zostawia listę tam, gdzie gracz ją przewinął
+	local przewiniete = if lista and tel == ukladTelefonu then lista.CanvasPosition else Vector2.zero
 	ukladTelefonu = tel
-	for _, e in ipairs(elementyListy) do
-		e:Destroy()
+	schowajSzanse()
+	if lista then
+		lista:Destroy()
 	end
-	table.clear(elementyListy)
+	if pasek then
+		pasek:Destroy()
+	end
 	table.clear(kartyDiamentow)
-	lista = nil
-	local rodzic: Instance = panel
-	local x0, x1 = X0, X1
-	local function poz(x: number, y: number): UDim2
-		return P(x, y)
+	table.clear(guzikiCen)
+	local U = if tel then TELEFON else KOMPUTER
+	local l = new("ScrollingFrame", { Name = "Lista", Position = P(W[1], W[2]), Size = UDim2.fromOffset(W[3] - W[1], WYS_LISTY),
+		BackgroundTransparency = 1, BorderSizePixel = 0, ScrollingDirection = Enum.ScrollingDirection.Y, ScrollBarThickness = if tel then 24 else 22,
+		ScrollBarImageTransparency = 1, CanvasSize = UDim2.fromOffset(0, 0), ZIndex = 3, ElasticBehavior = Enum.ElasticBehavior.WhenScrollable }, panel) :: ScrollingFrame
+	lista = l
+
+	local K = { gracz = player, tel = tel, kup = kup, powiedz = powiedz, wSprzedazy = wSprzedazy, guzikCeny = guzikCeny, naklejka = naklejka,
+		pokazSzanse = function() end }
+	K.pokazSzanse = function()
+		schowajSzanse()
+		l.ScrollingEnabled = false
+		zamknijSzanse = Premium.szanse(panel, P, K, function()
+			zamknijSzanse = nil
+			l.ScrollingEnabled = true
+		end)
 	end
-	local y = W[2] + 10
+
+	local y = U.start
+	-- duże karty; błąd w jednej z nich nie może zabrać graczowi całego sklepu
+	for _, nazwa in { "jajko", "set", "demigod" } do
+		if nazwa ~= "jajko" or jajkoDozwolone == true then
+			local przedtem = #l:GetChildren()
+			local ok, h = pcall(Premium[nazwa], l, U.x0, y, U.szer, K)
+			if not ok then
+				warn("[SklepRobuxClient] karta " .. nazwa .. ": " .. tostring(h))
+				for i, c in l:GetChildren() do
+					if i > przedtem then
+						c:Destroy() -- niedokończona karta
+					end
+				end
+			elseif h > 0 then
+				y += h + U.przerwa
+			end
+		end
+	end
+
 	-- Karol 19.12 (zadanie: D-306): tylko pozycje w sprzedaży w Roblox (próby w Studio: PokazWszystko), bez pustych sekcji
-	local wszystko = gui:GetAttribute("PokazWszystko") == true
-	local sekcje = {}
-	for _, s in ipairs(Dane.Sekcje) do
+	for _, sekcja in ipairs(Dane.Sekcje) do
 		local pozycje = {}
-		for _, p in ipairs(s.pozycje) do
-			if wszystko or not niedostepne[p.id] then
+		for _, p in ipairs(sekcja.pozycje) do
+			if wSprzedazy(p) then
 				table.insert(pozycje, p)
 			end
 		end
 		if #pozycje > 0 then
-			table.insert(sekcje, { id = s.id, tytul = s.tytul, kolor = s.kolor, pozycje = pozycje })
-		end
-	end
-	-- Karol 18.12 (zadanie: sklep Robux — prawdziwe zakupy): na komputerze karty wypełniają okno (dziś 2 sekcje po
-	-- jednym rzędzie), cała oferta wyśrodkowana w pionie
-	local nSek = #sekcje
-	local khKomputer = math.clamp(math.floor((W[4] - W[2] - 20 - nSek * 58 + 12) / math.max(nSek, 1)), KARTA_H, 250)
-	if not tel then
-		local razem = nSek * (46 + khKomputer + 12) - 12
-		y = W[2] + math.max(10, math.floor((W[4] - W[2] - razem) / 2))
-	end
-	if tel then
-		local l = new("ScrollingFrame", { Name = "Lista", Position = P(W[1], W[2]), Size = UDim2.fromOffset(W[3] - W[1], W[4] - W[2]),
-			BackgroundTransparency = 1, BorderSizePixel = 0, ScrollingDirection = Enum.ScrollingDirection.Y, ScrollBarThickness = 22,
-			ScrollBarImageColor3 = Rama.GRANAT, CanvasSize = UDim2.fromOffset(0, 0), ZIndex = 3, ElasticBehavior = Enum.ElasticBehavior.Always }, panel)
-		table.insert(elementyListy, l)
-		lista = l
-		rodzic = l
-		x0, x1 = 22, (W[3] - W[1]) - 34 -- miejsce na pasek przewijania
-		poz = function(x: number, yy: number): UDim2
-			return UDim2.fromOffset(x, yy)
-		end
-		y = 18
-	end
-	for _, sekcja in ipairs(sekcje) do
-		local sw = (SZER_ETYKIETY[sekcja.id] or 200) * (if tel then TEL.sekcjaMnoz else 1)
-		local sh = if tel then TEL.sekcjaH else 40
-		local pig = S["Sekcja" .. sekcja.kolor] or S.SekcjaNiebieska
-		local e = plytka(rodzic, pig, { Name = "Sekcja_" .. sekcja.id, Position = poz(x0, y), Size = UDim2.fromOffset(sw, sh), ZIndex = 4 },
-			nil, sh / pig[3])
-		table.insert(elementyListy, e)
-		local st = napis(e, sekcja.tytul, { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromScale(0.84, 0.66),
-			ZIndex = 5 }, if tel then TEL.sekcjaPx else 26, 2.5)
-		if tel then
-			-- Karol 18.12 (zadanie: sklep Robux na telefonie): stały rozmiar (TextScaled ścinał „BUNDLES” do ok. 10 px)
-			st.TextScaled, st.TextSize, st.Size = false, TEL.sekcjaPx, UDim2.new(0.9, 0, 0, sh - 8)
-		end
-		if sekcja.id == "Gems" then
-			yDiamentow = y
-		end
-		y += sh + 6
-		local n = #sekcja.pozycje
-		local kol = if tel then TEL.kolumn else n
-		local odst = if tel then TEL.odst else ODST
-		local kh = if tel then TEL.kartaH else khKomputer
-		local w = (x1 - x0 - (kol - 1) * odst) / kol
-		for i, p in ipairs(sekcja.pozycje) do
-			local c, rz = (i - 1) % kol, (i - 1) // kol
-			local k = karta(p, rodzic, poz(x0 + c * (w + odst), y + rz * (kh + odst)), w, not tel and n >= 4, sekcja.id, tel,
-				khKomputer)
-			if not tel then
-				table.insert(elementyListy, k) -- na telefonie karty giną razem z listą
+			local gemy = sekcja.id == "Gems"
+			local pig = S["Sekcja" .. sekcja.kolor] or S.SekcjaNiebieska
+			local sw = szerNapisu(sekcja.tytul, U.sekcjaPx) + U.sekcjaH * 1.4
+			local e = plytka(l, pig, { Name = "Sekcja_" .. sekcja.id, Position = UDim2.fromOffset(U.x0, y), Size = UDim2.fromOffset(sw, U.sekcjaH), ZIndex = 4 },
+				nil, U.sekcjaH / pig[3])
+			Premium.napis(e, sekcja.tytul, 0, 0, sw, U.sekcjaH * 0.94, U.sekcjaPx, { wyr = Enum.TextXAlignment.Center, obrys = 3, z = 5 })
+			if gemy then
+				yDiamentow = y
 			end
+			y += U.sekcjaH + 12
+			local kol, kh = if gemy then U.kolumnGemow else U.kolumn, if gemy then U.gemH else U.kartaH
+			local w = (U.szer - (kol - 1) * U.odst) / kol
+			for i, p in ipairs(pozycje) do
+				karta(p, l, U.x0 + ((i - 1) % kol) * (w + U.odst), y + ((i - 1) // kol) * (kh + U.odst), w, kh, U, gemy)
+			end
+			y += math.ceil(#pozycje / kol) * (kh + U.odst) - U.odst + U.przerwa
 		end
-		y += math.ceil(n / kol) * (kh + odst) - odst + (if tel then 22 else 12)
 	end
-	if lista then
-		(lista :: ScrollingFrame).CanvasSize = UDim2.fromOffset(0, y + 10)
+	l.CanvasSize = UDim2.fromOffset(0, y)
+	zbudujPasek(l, if tel then 24 else 16)
+	if przewiniete.Y > 0 then
+		task.defer(function() -- nowa lista ma swój rozmiar dopiero po ułożeniu
+			l.CanvasPosition = przewiniete
+		end)
 	end
+
 	-- nagłówek: napis handlarza i licznik Diamentów większe na telefonie
 	TelNaglowek:przywroc() -- Karol 18.12 (zadanie: sklep Robux na telefonie): najpierw pierwotne wartości, potem układ
 	pssst.Size = if tel then UDim2.fromOffset(500, 78) else UDim2.fromOffset(326, 52)
@@ -581,6 +695,7 @@ przebudujKarty = function()
 end
 player:GetAttributeChangedSignal("DiamentyZakazane"):Connect(przebudujKarty)
 gui:GetAttributeChangedSignal("PokazWszystko"):Connect(przebudujKarty)
+player:GetAttributeChangedSignal("Class"):Connect(przebudujKarty) -- zakładka setu klasy gracza idzie pierwsza
 
 plus.Activated:Connect(function()
 	for _, k in ipairs(kartyDiamentow) do
@@ -589,7 +704,8 @@ plus.Activated:Connect(function()
 		TS:Create(sc, POP, { Scale = 1 }):Play()
 	end
 	if lista then
-		(lista :: ScrollingFrame).CanvasPosition = Vector2.new(0, math.max(0, yDiamentow - 10)) -- telefon: przewiń do DIAMONDS
+		local skala = lista.AbsoluteCanvasSize.Y / math.max(1, lista.CanvasSize.Y.Offset) -- piksele projektu -> piksele ekranu
+		TS:Create(lista, TweenInfo.new(0.35, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), { CanvasPosition = Vector2.new(0, math.max(0, yDiamentow - 10) * skala) }):Play()
 	end
 	powiedz("DIAMONDS? RIGHT HERE!")
 end)
@@ -656,9 +772,14 @@ do
 			pole:ReleaseFocus()
 		end
 	end
-	guzik.Activated:Connect(function()
+	local function przelaczKody()
 		pokazKody(not karta.Visible)
-	end)
+	end
+	guzik.Activated:Connect(przelaczKody)
+	-- telefon: sama pigułka mieści się w niebieskim pasku okna, a pole dotyku (≥ 32 px ekranu) jest większe i niewidoczne
+	local dotyk = new("TextButton", { Name = "Dotyk", AnchorPoint = SR, Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.new(1, 12, 0, 106),
+		BackgroundTransparency = 1, Text = "", AutoButtonColor = false, ZIndex = 12, Visible = false }, guzik)
+	dotyk.Activated:Connect(przelaczKody)
 	zaslona.Activated:Connect(function()
 		pokazKody(false)
 	end)
@@ -702,17 +823,19 @@ do
 		end
 	end)
 
-	-- telefon: guzik co najmniej ok. 32 px ekranu wysokości; układ wybierany przy otwarciu sklepu
+	-- telefon: większe napisy; układ wybierany przy otwarciu sklepu (Paweł 24.12: 104 px wysokości wchodziło na ramę okna)
 	gui:GetPropertyChangedSignal("Enabled"):Connect(function()
 		if not gui.Enabled then
 			pokazKody(false)
+			schowajSzanse()
 			return
 		end
 		local tel = CandyOkno.telefon()
-		guzik.Size = if tel then UDim2.fromOffset(400, 104) else UDim2.fromOffset(300, 70)
-		guzik.Position = if tel then P(330, 143) else P(297, 143)
-		guzikIkona.Size = if tel then UDim2.fromOffset(92, 92) else UDim2.fromOffset(64, 64)
-		guzikIkona.Position = UDim2.new(0, if tel then 70 else 52, 0.5, -2)
+		guzik.Size = if tel then UDim2.fromOffset(350, 78) else UDim2.fromOffset(300, 70)
+		guzik.Position = if tel then P(322, 143) else P(297, 143)
+		dotyk.Visible = tel
+		guzikIkona.Size = if tel then UDim2.fromOffset(74, 74) else UDim2.fromOffset(64, 64)
+		guzikIkona.Position = UDim2.new(0, if tel then 60 else 52, 0.5, -2)
 		guzikNapis.TextSize = if tel then 52 else 40
 	end)
 end
@@ -746,6 +869,9 @@ task.spawn(function()
 					r.zamknij()
 				else
 					odswiezGemy()
+					if jajkoDozwolone == nil then
+						task.spawn(zapytajOStan)
+					end
 					zbudujKarty() -- Karol 17.12 (zadanie: napisy na telefonie): układ telefonu / komputera według ekranu przy otwarciu
 					r.otworz()
 				end
@@ -756,15 +882,26 @@ task.spawn(function()
 	end
 end)
 
--- wczytanie grafik okna z góry, żeby nie pojawiało się kawałkami
-task.spawn(function()
-	local lista = {}
+-- wczytanie grafik okna z góry, żeby nie pojawiało się kawałkami; drugi raz, gdy serwer pozwoli na kartę jajka
+local function wczytajGrafiki()
+	local obrazy = {}
 	for _, d in ipairs(panel:GetDescendants()) do
 		if d:IsA("ImageLabel") or d:IsA("ImageButton") then
-			table.insert(lista, d)
+			table.insert(obrazy, d)
 		end
 	end
 	pcall(function()
-		game:GetService("ContentProvider"):PreloadAsync(lista)
+		game:GetService("ContentProvider"):PreloadAsync(obrazy)
 	end)
+end
+task.spawn(wczytajGrafiki)
+task.spawn(function()
+	local t0 = os.clock()
+	while jajkoDozwolone == nil and os.clock() - t0 < 120 do
+		task.wait(1)
+	end
+	if jajkoDozwolone and not r.otwarte() then
+		zbudujKarty()
+		wczytajGrafiki()
+	end
 end)

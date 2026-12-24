@@ -136,6 +136,12 @@ KATALOGI_BRONI_KUZNI = ["bronie_unique_sklep.json",
                         "bronie_stare_zestawy_sklep.json",
                         "bronie_gory_sklep.json"]          # Karol 21.12 (zadanie: Góry — D-319): sety_gory_sklep.py
 
+# D-333 (Paweł 24.12.2026): legendarne sety klas za Robuxy (swiat/postacie/sety_premium_sklep.py). Przedmioty z polem
+# „sklep” są w D.przedmioty (egzemplarz, UPGRADE, zaklęcia, sprzedaż i Index działają jak zwykle), ale NIE ma ich
+# w pulach ani w katalogu klasy — nie da się ich wykuć ani wylosować. Przyznaje je serwer (D.setySklepu, L.nadajSet).
+KATALOGI_SKLEPU = ["zbroje_gladkie_premium_sklep.json", "bronie_premium_sklep.json"]
+OCENA_SETU_SKLEPU = "F"   # ocena startowa każdej części; wyżej gracz ulepsza je sam w oknie UPGRADE
+
 
 def _przedmioty_katalogu(nazwa):
     sciezka = os.path.join(POSTACIE, nazwa)
@@ -251,6 +257,7 @@ def podstawa():
             pule.setdefault(z["klasa"], {}).setdefault(z["slot"], {}).setdefault(k, []).append(pid)
         katalog.setdefault(z["klasa"], []).append(pid)
     zapas_szczebli(krainy, kolejnosc_krain, pule, przedmioty)
+    sety_sklepu = sety_za_robuxy(przedmioty, krainy, sloty, DK)
     staty = [s[0] for s in UK["statystyki"]]
     for s in U["dodatkowa"]["statystyki"]:
         if s not in staty:
@@ -312,7 +319,7 @@ def podstawa():
         "sloty": list(sloty),
         "zakladki": U["zakladki"],
         "klasyGracza": dict(UK["klasy_gracza"]), "klasaDomyslna": UK["klasa_domyslna"],
-        "przedmioty": przedmioty, "pule": pule, "katalog": katalog,
+        "przedmioty": przedmioty, "pule": pule, "katalog": katalog, "setySklepu": sety_sklepu,
         "statystyki": staty,
         "koszty": U["koszty"],
         "szanse": U["szanse"],
@@ -351,6 +358,33 @@ def podstawa():
     if not (0 < S["czasS"] <= 6 and 10 <= S["zasiegSt"] <= 200):
         raise BladDanych("scenka: czasS 0..6 s, zasiegSt 10..200")
     return D
+
+
+def sety_za_robuxy(przedmioty, krainy, sloty, DK):
+    """D-333: dopisuje przedmioty setów za Robuxy do `przedmioty` (pole sklep = id pozycji w Shared.SklepRobuxDane) i
+    zwraca D.setySklepu: id setu → klasa, rzadkość, kraina (koszt rolki), ocena startowa i części { id, uid } w kolejności
+    slotów. Stałe uid (np. „LION_Helmet”) sprawia, że ponowne przyznanie niczego nie dubluje."""
+    sety, uidy = {}, set()
+    lista = [p for nazwa in KATALOGI_SKLEPU for p in _przedmioty_katalogu(nazwa)]
+    for z in sorted(lista, key=lambda p: (p["sklep"], sloty.index(p["slot"]))):
+        pid = z["id"]
+        if pid in przedmioty:
+            raise BladDanych("set za Robuxy: id %s jest już w danych kuźni" % pid)
+        if z["stopien"] not in krainy or z["rzadkosc"] != "legendary":
+            raise BladDanych("set za Robuxy %s: kraina %s, rzadkość %s" % (pid, z["stopien"], z["rzadkosc"]))
+        przedmioty[pid] = {"id": pid, "nazwa": z["nazwa_en"], "slot": z["slot"], "klasa": z["klasa"],
+                           "kraina": z["stopien"], "poziom": z["poziom"], "baza": DK.skaluj_staty(dict(z["baza"])),
+                           "stopien": "legendary", "sklep": z["sklep"]}
+        uid = "%s_%s" % (pid[:4].upper(), z["slot"])
+        if len(uid) > 16 or uid in uidy:
+            raise BladDanych("set za Robuxy %s: uid %s za długie albo powtórzone" % (pid, uid))
+        uidy.add(uid)
+        s = sety.setdefault(z["sklep"], {"klasa": z["klasa"], "rzadkosc": "legendary", "kraina": z["stopien"],
+                                         "ocena": OCENA_SETU_SKLEPU, "przedmioty": []})
+        if s["klasa"] != z["klasa"]:
+            raise BladDanych("set za Robuxy %s: części różnych klas" % z["sklep"])
+        s["przedmioty"].append({"id": pid, "uid": uid})
+    return sety
 
 
 def zapas_szczebli(krainy, kolejnosc_krain, pule, przedmioty):
@@ -513,6 +547,7 @@ FUNKCJE = {
     "planUlepszenia": LK.plan_ulepszenia, "ulepsz": LK.ulepsz,
     "indeksOceny": LK.indeks_oceny, "wartoscOceny": LK.wartosc_oceny, "ocenaZLosu": LK.ocena_z_losu,
     "ocenaStatystyki": LK.ocena_statystyki, "ocenyEgzemplarza": LK.oceny_egzemplarza,
+    "nadajSet": LK.nadaj_set,   # D-333: legendarny set za Robuxy
     "cenaSprzedazy": LK.cena_sprzedazy, "potwierdzSprzedaz": LK.potwierdz_sprzedaz, "sprzedaz": LK.sprzedaz,
 }
 
@@ -629,7 +664,7 @@ def przypadki(D):
         for slot in D["sloty"]:
             dodaj("pula", kl, slot, "las")
     dodaj("pula", "nikt", "Weapon", "las")
-    pids = sorted(D["przedmioty"])
+    pids = sorted(p for p, P in D["przedmioty"].items() if not P.get("sklep"))   # sety za Robuxy mają własne przypadki
     for i in range(12):   # D-283: 16 zamiast 24 (limit Source 200 000 znaków); Karol 18.12: 12 (zapas pod sety Pustyni)
         pid = pids[(i * 7) % len(pids)]
         r = D["rzadkosci"]["kolejnosc"][i % 5]
@@ -791,6 +826,25 @@ def przypadki(D):
             (zs, kl, "nie lista", True, 0)):
         dodaj("sprzedaz", dane_s, kl_, uidy, potw, bk)
     # cudza klasa, limit uid na wywołanie i kwotaMaks sprawdza test_kuzni.py (lustro na losowych listach)
+    # D-333 (Paweł 24.12.2026): set za Robuxy — pierwsze przyznanie, ponowne (nic nowego), dokończenie po sprzedanej części
+    # (sprzedana nie wraca), nieznany set, cena sprzedaży części niezależna od ocen i zaklęcia, ulepszenie
+    for sid in sorted(D["setySklepu"]):
+        dodaj("nadajSet", nowe, sid, 1766600000)
+    dodaj("nadajSet", nowe, "nie_ma", 1)
+    if D["setySklepu"]:
+        sid = sorted(D["setySklepu"])[0]
+        cz = D["setySklepu"][sid]["przedmioty"]
+        ds, _n, _b = LK.nadaj_set(D, nowe, sid, 1766600000)
+        dodaj("nadajSet", ds, sid, 1766600001)
+        reszta = dict(ds, egzemplarze=ds["egzemplarze"][:2], odkryte={cz[i]["id"]: True for i in (0, 1, 2)})
+        dodaj("nadajSet", reszta, sid, 1766600002)
+        czesc = ds["egzemplarze"][0]
+        dodaj("cenaSprzedazy", czesc)
+        dodaj("cenaSprzedazy", dict(czesc, oceny={s: "SSS" for s in czesc["statystyki"]},
+                                    zaklecie={"id": "trucizna", "rzadkosc": "rare"}))
+        dodaj("potwierdzSprzedaz", czesc)
+        lekki_s = {"egzemplarze": ds["egzemplarze"][:1], "zalozone": {}}
+        dodaj("planUlepszenia", lekki_s, czesc["uid"], "bron", "S")
     # czyste: dobre, zepsute, nadmiar
     dodaj("czyste", zal)
     dodaj("czyste", dict(zal, skalaStatystyk=1))   # Karol 18.12 (statystyki ×10): zapis sprzed skali — liczby ×10 raz
@@ -878,7 +932,7 @@ def main(argv):
     print("zapisano: swiat/kuznia/zrodla/DaneKuzni.luau (%d znaków) i DaneKuzniPrzypadki.luau, …2.luau (%s znaków), skrót %s"
           % (len(luau_danych(D)), " + ".join(str(len(luau_przypadkow(D, i))) for i in (1, 2)), D["skrot"]))
     print("  składników %d, przedmiotów w puli %d (%s), przypadków wzorcowych %d"
-          % (len(D["skladniki"]), len(D["przedmioty"]), ", ".join("%s %d" % kv for kv in sorted(pule.items())),
+          % (len(D["skladniki"]), sum(1 for p in D["przedmioty"].values() if not p.get("sklep")), ", ".join("%s %d" % kv for kv in sorted(pule.items())),
              len(D["przypadki"])))
     return 0
 

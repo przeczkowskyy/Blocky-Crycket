@@ -1242,6 +1242,9 @@ end
 -- krainy, gdy broń ma zaklęcie), w dół, najmniej D.sprzedaz.najmniej. Liczy tylko serwer (klient nigdy nie wysyła ceny).
 function L.cenaSprzedazy(D, e)
 	local SP = D.sprzedaz
+	if D.przedmioty[e.id].sklep ~= nil then
+		return SP.najmniej -- D-333: część setu za Robuxy — cena stała, oceny ani zaklęcie jej nie podnoszą
+	end
 	local oc = L.ocenyEgzemplarza(D, e)
 	local suma, n = 0, 0
 	for i = 1, #D.statystyki do
@@ -1257,6 +1260,50 @@ function L.cenaSprzedazy(D, e)
 		cena = cena + D.koszty.zaklecie[e.kraina] * SP.udzialZaklecia
 	end
 	return math.max(SP.najmniej, math.floor(cena + 1e-6))
+end
+
+-- D-333 (Paweł 24.12.2026): legendarny set za Robuxy (D.setySklepu; woła tylko serwer po zakupie karnetu). Dokłada części
+-- setu `sid`, których gracz jeszcze nie dostał: część ze stałym uid w plecaku albo już odkryta (dostał ją i sprzedał) nie
+-- wraca. Statystyki stałe — baza przedmiotu × rzadkość × ocena startowa, bez losowania i statystyki dodatkowej, więc UPGRADE
+-- liczy je jak zwykły egzemplarz. Pełny plecak przerywa w tym miejscu, resztę dokłada następne wywołanie.
+-- → nowe dane, ile dołożono, ile jeszcze brakuje
+function L.nadajSet(D, dane, sid, kiedy)
+	local w = kopia(dane)
+	local S = if type(sid) == "string" and D.setySklepu ~= nil then D.setySklepu[sid] else nil
+	if S == nil then
+		return w, 0, 0
+	end
+	local nowe, brak = 0, 0
+	for i = 1, #S.przedmioty do
+		local C = S.przedmioty[i]
+		local P = D.przedmioty[C.id]
+		if w.odkryte[C.id] ~= true and L.egzemplarz(w, C.uid) == nil then
+			if #w.egzemplarze >= D.egzemplarzeMaks then
+				brak = brak + 1
+			else
+				local st, oc, bz = {}, {}, {}
+				for j = 1, #D.statystyki do
+					local s = D.statystyki[j]
+					local b = P.baza[s]
+					if b ~= nil and b ~= 0 then
+						bz[s] = b
+						oc[s] = S.ocena
+						st[s] = L.wartoscOceny(D, C.id, S.rzadkosc, S.kraina, s, S.ocena, false, bz)
+					end
+				end
+				local e = { uid = C.uid, id = C.id, rzadkosc = S.rzadkosc, kraina = S.kraina, kiedy = kiedy,
+					statystyki = st, oceny = oc, bazy = bz }
+				if P.slot == "Weapon" then
+					local RB = D.oceny.rozrzutBroni
+					e.rozrzut = math.floor((RB.min + RB.max) / 2 * 100 + 0.5) / 100
+				end
+				table.insert(w.egzemplarze, e)
+				w.odkryte[C.id] = true
+				nowe = nowe + 1
+			end
+		end
+	end
+	return w, nowe, brak
 end
 
 -- czy sprzedaż wymaga potwierdzenia: rzadkość od potwierdzOd (Epic), zaklęcie albo ocena od potwierdzOcenaOd (S)

@@ -62,6 +62,13 @@ Polecenie Pawła z 8.12 (czat z agentem): ostatnie okno z lewych przycisków HUD
   - Nad paskiem EXP w HUD jest plakietka „2X EXP mm:ss” z odliczaniem boostu.
   - Na telefonie opisy i naklejki mają ok. 12,6 px (było ok. 11), karty są wyższe: pomiar `ui_okna_telefon.py`, próg 12 px, wynik OK.
   - Produkty, ceny i działanie: [[Sklep za Robuxy — lista i ceny (propozycja)]], sekcja „W grze od 19.12 (D-306)”.
+- [x] 2026-12-24 (agent Pawła, D-332, D-333, D-334, D-336): **sklep premium według makiety 48.**
+  - Kolejność listy: STARCANDY EGG, set klasy, rasa Demigod, potem BUNDLES, GAME PASSES i DIAMONDS. Pasek przewijania po prawej.
+  - Karta jajka: sześć petów z szansami i premią, ODDS z pełną tabelą, trzy przyciski x1 / x5 / x10. Karty nie widzi gracz, któremu Roblox zakazuje płatnych losowań.
+  - Karta setu: zakładki WARRIOR / SCOUT / MAGE (pierwsza klasa gracza), baner z kotkiem i kwadraciki części. Najechanie albo stuknięcie pokazuje kartę przedmiotu z ocenami F.
+  - Obrys: ciemna linia wokół całego pola okna (`CandyRama.obrysPola`) i całej karty setu. Ikona części zajmuje 62% kwadratu.
+  - Pozycja bez produktu w Roblox ma szary przycisk COMING SOON.
+- [ ] Produkty w Roblox: jajko x1 / x5 / x10, trzy sety, Demigod — po zgodzie Pawła. Numery wpisuje się w `src/shared/SklepRobuxDane.luau`.
 
 ## Powiązane
 - [[Okno drzewka umiejętności]] · [[HUD]] · [[Retencja i monetyzacja — co wolno i co działa]] · [[Rejestr decyzji]] · [[Pipeline assetów]] · [[00 Start]]

@@ -1,0 +1,56 @@
+{
+ "id": "lolli_chameleon",
+ "nazwa": "Lolli Chameleon",
+ "pl": "Lizakowy Kameleon",
+ "rzadkosc": "epicki",
+ "status": "propozycja (Paweł ogląda, nic nie wgrane)",
+ "wysokosc": 2.798,
+ "trojkaty": 9864,
+ "trojkaty_na_kosc": {
+  "Tulow": 1420,
+  "Glowa": 1200,
+  "OkoL": 650,
+  "PowiekaL": 110,
+  "OkoP": 650,
+  "PowiekaP": 110,
+  "NogaPrzodL": 800,
+  "NogaPrzodP": 800,
+  "NogaTylL": 800,
+  "NogaTylP": 800,
+  "Ogon": 448,
+  "Ogon2": 576,
+  "Lizak": 1500
+ },
+ "siatki": 13,
+ "kosci": 13,
+ "materialy": 1,
+ "tekstura": "lolli_chameleon_kolor.png 1024 × 1024",
+ "klipy": [
+  {
+   "n": "spoczynek",
+   "klatki": 100,
+   "petla": true
+  },
+  {
+   "n": "chod",
+   "klatki": 24,
+   "petla": true
+  },
+  {
+   "n": "radosc",
+   "klatki": 36,
+   "petla": false
+  },
+  {
+   "n": "wyklucie",
+   "klatki": 30,
+   "petla": false
+  },
+  {
+   "n": "popis",
+   "klatki": 120,
+   "petla": false
+  }
+ ],
+ "ponowny_import": "OK"
+}

@@ -54,7 +54,7 @@ local OknoTelefon = require(script.Parent:WaitForChild("OknoTelefon")) :: any
 local TelP = OknoTelefon.nowy()
 local telUklad: boolean? = nil
 
-local RZADKOSC = { pospolity = "common", zwykly = "uncommon", rzadki = "rare", epicki = "epic", legendarny = "legendary" }
+local RZADKOSC = { pospolity = "common", zwykly = "uncommon", rzadki = "rare", epicki = "epic", legendarny = "legendary", unikat = "unique" }
 local SLOTOW_PLECAKA = 18
 local CZERWONY, ZOLTY = Color3.fromRGB(232, 78, 70), Color3.fromRGB(255, 214, 64)
 local ZIELONY_TXT, SZARY_TXT = Color3.fromRGB(46, 138, 62), Color3.fromRGB(120, 140, 166)

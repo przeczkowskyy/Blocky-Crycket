@@ -158,6 +158,7 @@ class Swiat:
         task = LM.Tabela()
         task.set("delay", lambda t, fn, *a: self.zadania.append((self.czas + t, fn, a)))
         task.set("spawn", lambda fn, *a: self.wolaj(fn, *a))
+        task.set("defer", lambda fn, *a: self.zadania.append((self.czas, fn, a)))  # po bieżącym kroku (24.12.2026)
         task.set("wait", lambda s=0.03: self.krok(float(s)) or float(s))  # tylko BindToClose: czas płynie, zadania idą
         g["task"] = task
         os_ = LM.Tabela()

@@ -23,13 +23,13 @@ tags: [produkcja, zadania]
   - [x] 6. Miganie tekstur między strefą kwiatków a strefą goryli (Dżungla) — w Studio · #gra/bc · ✅ 2026-12-24
   - [x] 7. Mruganie struktur przy armadillach (Dżungla) — w Studio · #gra/bc · ✅ 2026-12-24
   - [x] 8. Źle przycięte guziki w opcjach — w Studio, sprawdzone na telefonie i komputerze · #gra/bc · ✅ 2026-12-24
-  - [ ] 9. Źle wcięty przycisk CODES w sklepie · #gra/bc
-  - [ ] 10. Jajko premium w sklepie: szanse, x1 / x5 / x10, model i ikona jajka, pety i ikony (D-332) · #gra/bc
+  - [x] 9. Źle wcięty przycisk CODES w sklepie — w Studio, okienko kodów otwiera się po kliknięciu · #gra/bc · ✅ 2026-12-24
+  - [ ] 10. Jajko premium w sklepie: szanse, x1 / x5 / x10, model i ikona jajka, pety i ikony (D-332) — karta, losowanie i ikony działają w Studio; modele 3D gotowe w Blenderze, czekają na zgodę na wgranie; do sprzedaży brakuje produktów w Roblox · #gra/bc
   - [x] 11. Sprawdzić, czy wszystkie pety mają ikony, i dorobić brakujące — 15 nowych albo poprawionych ikon 2D, wgrane · #gra/bc · ✅ 2026-12-24
-  - [ ] 12. Set za Robuxy osobny dla każdej klasy: modele i ikony (D-333: mocny na start, 499) · #gra/bc
-  - [ ] 13. Przebudowa okna sklepu: duże karty z przewijaniem, karta jajka, baner setu z kotkiem i kwadraciki przedmiotów ze statystykami · #gra/bc
-  - [ ] 13.1. Projekt peta Unique do tęczowej ramki w karcie jajka · #gra/bc
-  - [ ] 14. Grafiki sklepu z Higgsfield (Nano Banana 2.1 albo 3), spójne z Candy Sky · #gra/bc
+  - [ ] 12. Set za Robuxy osobny dla każdej klasy: modele i ikony (D-333: mocny na start, 499) — karta, ikony, statystyki, zakładanie i ulepszanie działają w Studio; brakuje modeli 3D trzech setów i karnetów w Roblox · #gra/bc
+  - [x] 13. Przebudowa okna sklepu: duże karty z przewijaniem, karta jajka, baner setu z kotkiem i kwadraciki przedmiotów ze statystykami — w Studio, sprawdzone na komputerze i telefonie · #gra/bc · ✅ 2026-12-24
+  - [x] 13.1. Projekt peta Unique do tęczowej ramki w karcie jajka — Prism Pegasus, ikona w grze, model 3D gotowy w Blenderze · #gra/bc · ✅ 2026-12-24
+  - [x] 14. Grafiki sklepu z Higgsfield (Nano Banana 2.1 albo 3), spójne z Candy Sky — wgrane za zgodą Pawła (D-336) · #gra/bc · ✅ 2026-12-24
   - [x] 15. Upgrader: pasek niebieski zamiast żółtego, S pomarańczowe, SS żółte, białe literki — w Studio · #gra/bc · ✅ 2026-12-24
   - [x] 16. Kuźnia: szanse i pasek GUARANTEED LEGENDARY mieszczą się w karcie, malejące procenty na czerwono — w Studio · #gra/bc · ✅ 2026-12-24
   - [x] 17. Upgrader: zielona podpowiedź „Each roll starts…” mieści się w oknie — w Studio · #gra/bc · ✅ 2026-12-24

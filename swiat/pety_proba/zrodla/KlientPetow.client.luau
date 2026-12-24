@@ -374,7 +374,8 @@ local function nowyEfekt(u, petId: string, unoszenie: number?)
 	folder.Parent = u.model
 	local e = { u = u, H = H, ue = ue, wl = wl, kol = kol, folder = folder, unoszenie = unoszenie or 0,
 		faza = math.random() * 10, orbity = {}, dymki = {}, nastepny = os.clock() + losZ(ue.popis_co_s, 10) * 0.5,
-		uderzenie = -math.huge, bylUderz = false, widoczny = true, legendarny = p.rzadkosc == "legendarny" }
+		uderzenie = -math.huge, bylUderz = false, widoczny = true,
+		legendarny = p.rzadkosc == "legendarny" or p.rzadkosc == "unikat" } -- unikat: D-332
 	local d = ue.krag * H
 	e.krag = czescEfektu(folder, "Krag", Vector3.new(0.05, d, d), kol, Enum.PartType.Cylinder, ue.krag_przezr)
 	e.fala = czescEfektu(folder, "Fala", Vector3.new(0.04, 0.2, 0.2), kol:Lerp(Color3.new(1, 1, 1), 0.4), Enum.PartType.Cylinder, 1)

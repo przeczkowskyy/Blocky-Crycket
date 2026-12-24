@@ -344,4 +344,15 @@ function CandyRama.zbuduj(gui: ScreenGui, opcje: { tytul: string, przyZamknieciu
 	}
 end
 
+-- Granatowy obrys pola okna (Paweł 24.12.2026: „w karcie shop dodaj outline jak na każdym innym oknie”): leży na jasnej
+-- linii wmalowanej w płytę (pomiar: x 101–1884, y 212–1036 z 1984 × 1150 px). Dla okien, których treść leży wprost na
+-- płycie; tam, gdzie pole zakrywają panele, obrys dają im ObrysyOkienClient.
+function CandyRama.obrysPola(r: Rama, z: number?): Frame
+	local f = new("Frame", { Name = "ObrysPola", BackgroundTransparency = 1, Active = false, Position = r.P(189, 224),
+		Size = UDim2.fromOffset(1544, 710), ZIndex = z or 2 }, r.panel)
+	new("UICorner", { CornerRadius = UDim.new(0, 21) }, f)
+	new("UIStroke", { Name = "ObrysOkna", Color = Color3.fromHex("1C2D57"), Thickness = 4, ApplyStrokeMode = Enum.ApplyStrokeMode.Border }, f)
+	return f
+end
+
 return CandyRama

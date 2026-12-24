@@ -10,6 +10,9 @@
 3. Lustro: LogikaKuzni.luau w luau_mini = logika_kuzni.py — przypadki wzorcowe i 400 losowych wywołań.
 4. Balans i reguły: szanse z tabeli (interpolacja), połowa szczęścia z niższej krainy, ochrona (pierwsze ≥ Rare,
    po 10 bez Epic → Epic), rozkład rzadkości z losowania, statystyki (Legendary ≥ 1,5× Common), wejście 4–16.
+5. Sprzedaż (D-277).
+6. Sety klas za Robuxy (D-333, D-336): zgodność z ofertą sklepu (src/shared/SklepRobuxDane.luau), brak w pulach,
+   przyznanie bez dubli, sprzedaż za 1 Rybkę, ulepszanie ocen.
 """
 import importlib.util
 import json
@@ -120,6 +123,8 @@ class TestDanych(unittest.TestCase):
     def test_1c_pula(self):
         for pid, P in D["przedmioty"].items():
             self.assertIn(P["kraina"], D["krainy"], pid)
+            if P.get("sklep"):
+                continue        # D-333: sety za Robuxy są poza pulami (test_6a)
             self.assertIn(pid, D["pule"][P["klasa"]][P["slot"]][P["kraina"]])
         for k in ("wojownik", "zwiadowca", "mag"):
             for kr in D["kolejnoscKrain"]:
@@ -899,6 +904,122 @@ class TestSprzedazy(unittest.TestCase):
         self.assertIn('zrodla = { "PetyProba", "Kuznia", "Bizuteria" }', czytaj(STAN, "zrodla", "DaneStanu.luau"))
         for powod in ("nie_masz", "zalozony", "potwierdz", "ostatnia_bron", "za_duzo", "zajety", "nieczynna"):
             self.assertIn(powod, self.SP["teksty"])
+
+
+# ------------------------------------------------------------------------------------------------ 6. sety za Robuxy
+@unittest.skipIf(LM is None, "brak tools/walka/luau_mini.py — Luau nie wykonany")
+class TestSetowSklepu(unittest.TestCase):
+    """D-333, D-336 (Paweł 24.12.2026): legendarne sety klas za 499 R$ — stała zawartość, raz na konto, do ulepszania."""
+    KLASY = {"Warrior": "wojownik", "Scout": "zwiadowca", "Mage": "mag"}
+
+    @classmethod
+    def setUpClass(cls):
+        import luau_typy as LT
+        cls.oferta = LT.modul_danych(os.path.join(REPO, "src", "shared", "SklepRobuxDane.luau"))["Sety"]
+        cls.sw, cls.Dl, cls.Ll, cls.Pl = luau_logika()
+
+    def nadaj(self, dane, sid):
+        """L.nadajSet w Luau i w Pythonie — ma wyjść to samo."""
+        py = LK.nadaj_set(D, dane, sid, 77)
+        w = self.sw.wolaj(self.Ll.get("nadajSet"), self.Dl, LM.do_luau(dane), sid, 77.0)
+        lu = [LM.z_luau(x) for x in w]
+        self.assertEqual((lu[1], lu[2]), (py[1], py[2]), sid)
+        self.assertEqual(lu[0]["egzemplarze"] or [], json.loads(json.dumps(py[0]["egzemplarze"])), sid)
+        return py
+
+    def test_6a_oferta_zgodna_z_kuznia(self):
+        self.assertEqual({s["id"] for s in self.oferta}, set(D["setySklepu"]))
+        RB = D["oceny"]["rozrzutBroni"]
+        w_pulach = {pid for kl in D["pule"].values() for sl in kl.values() for kr in sl.values() for pid in kr}
+        sklepowe = {pid for pid, P in D["przedmioty"].items() if P.get("sklep")}
+        self.assertFalse(sklepowe & w_pulach, "setu nie da się wykuć ani wylosować")
+        katalog = json.dumps(D["katalog"], ensure_ascii=False)
+        for s in self.oferta:
+            S = D["setySklepu"][s["id"]]
+            self.assertEqual(self.KLASY[s["klasa"]], S["klasa"], s["id"])
+            self.assertEqual(sorted(s["przedmioty"]), sorted(c["id"] for c in S["przedmioty"]), s["id"])
+            self.assertEqual(s["oceny"], S["ocena"], s["id"])
+            self.assertEqual(s["rozrzut"], math.floor((RB["min"] + RB["max"]) / 2 * 100 + 0.5) / 100, s["id"])
+            self.assertEqual((s["cena"], s["rodzaj"]), (499, "pass"))
+            self.assertGreater(s.get("silnyDo") or 99, s["poziom"])  # pole nieobowiązkowe: bez niego sklep nie podaje poziomu
+            for pid in s["przedmioty"]:
+                P = D["przedmioty"][pid]
+                self.assertEqual((P["klasa"], P["sklep"], P["poziom"]), (S["klasa"], s["id"], s["poziom"]), pid)
+                self.assertNotIn('"%s"' % pid, katalog, "katalog kucia bez setu")
+        self.assertEqual(sorted(p for s in self.oferta for p in s["przedmioty"]), sorted(sklepowe))
+        uidy = [c["uid"] for S in D["setySklepu"].values() for c in S["przedmioty"]]
+        self.assertEqual(len(set(uidy)), len(uidy))
+
+    def test_6b_przyznanie_bez_dubli_i_pelny_plecak(self):
+        for sid, S in D["setySklepu"].items():
+            n = len(S["przedmioty"])
+            dane, nowe, brak = self.nadaj(LK.nowe(D), sid)
+            self.assertEqual((nowe, brak), (n, 0), sid)
+            for e, c in zip(dane["egzemplarze"], S["przedmioty"]):
+                self.assertEqual((e["uid"], e["id"], e["rzadkosc"], e["kraina"]), (c["uid"], c["id"], "legendary", S["kraina"]))
+                self.assertEqual(set(e["oceny"].values()), {S["ocena"]})
+                self.assertEqual(set(e["statystyki"]), {s for s, b in D["przedmioty"][e["id"]]["baza"].items() if b})
+                self.assertEqual("rozrzut" in e, D["przedmioty"][e["id"]]["slot"] == "Weapon", e["id"])
+            self.assertEqual(LK.czyste(D, json.loads(json.dumps(dane)))["egzemplarze"], dane["egzemplarze"],
+                             "zapis i odczyt profilu nic nie gubi")
+            self.assertEqual(self.nadaj(dane, sid)[1:], (0, 0), "drugie wywołanie nic nie dodaje")
+            # sprzedana część nie wraca, a cena to zawsze 1 Rybka (żadnej maszynki do Rybek)
+            kl = S["klasa"]
+            w = LK.sprzedaz(D, dane, kl, [c["uid"] for c in S["przedmioty"]], True, 1)
+            self.assertEqual((len(w["sprzedane"]), w["suma"], w["odmowy"]), (n, n, {}), sid)
+            self.assertEqual(self.nadaj(w["dane"], sid)[1:], (0, 0), "po sprzedaży set nie wraca")
+            # pełny plecak: tyle, ile się mieści; reszta przy następnym wywołaniu, każda część raz
+            pid = D["pule"][kl]["Weapon"]["las"][0]
+            pelny = LK.nowe(D)
+            pelny["egzemplarze"] = [_egz(pid, "common", "las", uid="K%d" % i) for i in range(D["egzemplarzeMaks"] - 2)]
+            dane, nowe, brak = self.nadaj(pelny, sid)
+            self.assertEqual((nowe, brak, len(dane["egzemplarze"])), (2, n - 2, D["egzemplarzeMaks"]))
+            dane["egzemplarze"] = dane["egzemplarze"][10:]
+            dane, nowe, brak = self.nadaj(dane, sid)
+            self.assertEqual((nowe, brak), (n - 2, 0))
+            self.assertEqual(sum(1 for e in dane["egzemplarze"] if e["uid"] in {c["uid"] for c in S["przedmioty"]}), n)
+        self.assertEqual(self.nadaj(LK.nowe(D), "set_nieznany")[1:], (0, 0))
+
+    def test_6c_ulepszanie_i_sprzedaz_ulepszonej(self):
+        """Oceny części rosną jak w zwykłym przedmiocie (F → SSS, rolka w cenie krainy setu), a cena sprzedaży nie."""
+        G = D["oceny"]
+        for sid, S in D["setySklepu"].items():
+            dane = LK.nadaj_set(D, LK.nowe(D), sid, 1)[0]
+            for c in S["przedmioty"]:
+                e = LK.egzemplarz(dane, c["uid"])
+                for st in list(e["statystyki"]):
+                    ok, pl = LK.plan_ulepszenia(D, dane, c["uid"], st, "SSS")
+                    self.assertTrue(ok, (c, st, pl))
+                    self.assertEqual(pl["kosztRolki"], G["kosztRolki"][S["kraina"]])
+                    dane, sukces, _ = LK.ulepsz(D, dane, pl, [0.0] * len(pl["kroki"]))
+                    self.assertTrue(sukces)
+                    po = LK.egzemplarz(dane, c["uid"])
+                    self.assertGreater(po["statystyki"][st], e["statystyki"][st], (c, st))
+                    self.assertEqual(po["oceny"][st], "SSS")
+                self.assertEqual(LK.cena_sprzedazy(D, LK.egzemplarz(dane, c["uid"])), D["sprzedaz"]["najmniej"])
+                self.assertTrue(LK.potwierdz_sprzedaz(D, LK.egzemplarz(dane, c["uid"])), "sprzedaż zawsze z pytaniem")
+            self.assertEqual(LK.czyste(D, json.loads(json.dumps(dane)))["egzemplarze"], dane["egzemplarze"])
+
+    def test_6d_legendy_nastepnej_krainy_wygrywaja(self):
+        """Kryterium Pawła: set wyprzedza grę o jedną krainę, potem ustępuje — legenda Dżungli (F) bije część setu (F)
+        w cios broni w każdej klasie, a legenda Lasu nie."""
+        for sid, S in D["setySklepu"].items():
+            bron = next(c["id"] for c in S["przedmioty"] if D["przedmioty"][c["id"]]["slot"] == "Weapon")
+            cios = LK.wartosc_oceny(D, bron, "legendary", S["kraina"], "bron", "F", False, dict(D["przedmioty"][bron]["baza"]))
+
+            def najlepsza(kr):
+                return max(LK.wartosc_oceny(D, p, "legendary", kr, "bron", "F", False, dict(D["przedmioty"][p]["baza"]))
+                           for p in D["pule"][S["klasa"]]["Weapon"][kr] if D["przedmioty"][p]["stopien"] == "legendary")
+            self.assertGreater(cios, najlepsza("las"), sid)
+            self.assertLess(cios, najlepsza("dzungla"), sid)
+
+    def test_6e_serwer_wola_tylko_sklep(self):
+        s = czytaj(ZRODLA, "SerwerKuzni.server.luau")
+        f = s[s.index("local function setZaRobuxy("):s.index("-- skrót testera")]
+        self.assertLess(f.index("st.zajety"), f.index("L.nadajSet("))
+        self.assertLess(f.index("L.nadajSet("), f.index("zapisz(gracz, st, w)"))
+        self.assertIn('elseif polecenie == "set" then', s[s.index("sygnalSklepu.OnInvoke"):])
+        self.assertNotIn("setZaRobuxy", s[s.index("local AKCJE"):s.index("local sygnalPoradnika")], "klient tego nie wywoła")
 
 
 @unittest.skipIf(LM is None, "brak tools/walka/luau_mini.py — Luau nie wykonany")

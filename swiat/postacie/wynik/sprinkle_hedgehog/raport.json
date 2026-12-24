@@ -1,0 +1,54 @@
+{
+ "id": "sprinkle_hedgehog",
+ "nazwa": "Sprinkle Hedgehog",
+ "pl": "Jeżyk z Posypką",
+ "rzadkosc": "rzadki",
+ "status": "propozycja (Paweł ogląda, nic nie wgrane)",
+ "wysokosc": 2.687,
+ "trojkaty": 10286,
+ "trojkaty_na_kosc": {
+  "Tulow": 620,
+  "Glowa": 1470,
+  "Powieki": 220,
+  "UchoL": 230,
+  "UchoP": 230,
+  "NogaPrzodL": 300,
+  "NogaPrzodP": 300,
+  "NogaTylL": 300,
+  "NogaTylP": 300,
+  "Ogon": 80,
+  "Paczek": 6236
+ },
+ "siatki": 11,
+ "kosci": 11,
+ "materialy": 1,
+ "tekstura": "sprinkle_hedgehog_kolor.png 1024 × 1024",
+ "klipy": [
+  {
+   "n": "spoczynek",
+   "klatki": 90,
+   "petla": true
+  },
+  {
+   "n": "chod",
+   "klatki": 24,
+   "petla": true
+  },
+  {
+   "n": "radosc",
+   "klatki": 36,
+   "petla": false
+  },
+  {
+   "n": "wyklucie",
+   "klatki": 30,
+   "petla": false
+  },
+  {
+   "n": "psota",
+   "klatki": 110,
+   "petla": false
+  }
+ ],
+ "ponowny_import": "OK"
+}

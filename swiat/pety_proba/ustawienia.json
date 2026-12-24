@@ -8,7 +8,8 @@
     {"id": "zwykly", "nazwa": "Uncommon", "kolor": "6BD66B"},
     {"id": "rzadki", "nazwa": "Rare", "kolor": "4FB3FF"},
     {"id": "epicki", "nazwa": "Epic", "kolor": "C27BFF"},
-    {"id": "legendarny", "nazwa": "Legendary", "kolor": "FFC23D"}
+    {"id": "legendarny", "nazwa": "Legendary", "kolor": "FFC23D"},
+    {"id": "unikat", "nazwa": "Unique", "kolor": "E24896"}
   ],
   "pety": [
     {"id": "zoledziak", "nazwa": "Acorny", "rzadkosc": "pospolity", "skala": 1.0,
@@ -85,7 +86,25 @@
      "wyglad": "kocię irbisa w szare cętki z bardzo długim ogonem, świecącymi szronowymi łapkami i płatkiem śniegu na obroży; popis: skok i lądowanie na płatku śniegu"},
     {"id": "yeti_maluch", "nazwa": "Little Yeti", "rzadkosc": "legendarny", "skala": 0.9,
      "skill": {"nazwa": "Avalanche Roar", "zywiol": "woda", "mod": {"procent": {"Constitution": 0.5}, "lup": {"zloto": 0.06, "doswiadczenie": 0.06}}},
-     "wyglad": "biała kopuła z płatów śniegu z granitową buzią i pięściami, lodowymi różkami, brodą z sopli, kryształem na piersi i latarenką; popis: tupie i ryczy, budzi lawinę"}
+     "wyglad": "biała kopuła z płatów śniegu z granitową buzią i pięściami, lodowymi różkami, brodą z sopli, kryształem na piersi i latarenką; popis: tupie i ryczy, budzi lawinę"},
+    {"id": "gummy_cub", "nazwa": "Gummy Cub", "rzadkosc": "rzadki", "skala": 1.0, "premium": true, "zastepczy_rig": "pandka",
+     "skill": {"nazwa": "Gummy Hug", "mod": {"procent": {"Strength": 0.2}}},
+     "wyglad": "niedźwiadek z żelka (Starcandy Egg, arkusz 48i)"},
+    {"id": "sprinkle_hedgehog", "nazwa": "Sprinkle Hedgehog", "rzadkosc": "rzadki", "skala": 1.0, "premium": true, "zastepczy_rig": "lisciolis",
+     "skill": {"nazwa": "Lucky Sprinkles", "mod": {"procent": {"Luck": 0.2}}},
+     "wyglad": "jeżyk z kolcami z posypki (Starcandy Egg, arkusz 48i)"},
+    {"id": "lolli_chameleon", "nazwa": "Lolli Chameleon", "rzadkosc": "epicki", "skala": 1.0, "premium": true, "zastepczy_rig": "irbis",
+     "skill": {"nazwa": "Swirl Focus", "mod": {"procent": {"Intelligence": 0.35}}},
+     "wyglad": "kameleon z ogonem jak lizak (Starcandy Egg, arkusz 48i)"},
+    {"id": "cupcake_crab", "nazwa": "Cupcake Crab", "rzadkosc": "epicki", "skala": 1.0, "premium": true, "zastepczy_rig": "skarabeusz",
+     "skill": {"nazwa": "Frosting Shell", "mod": {"procent": {"Armor": 0.35}}},
+     "wyglad": "krab z babeczką na grzbiecie (Starcandy Egg, arkusz 48i)"},
+    {"id": "cosmic_axolotl", "nazwa": "Cosmic Axolotl", "rzadkosc": "legendarny", "skala": 1.0, "premium": true, "zastepczy_rig": "perlowa_wydra",
+     "skill": {"nazwa": "Starlight Dash", "mod": {"procent": {"Dexterity": 0.5}}},
+     "wyglad": "gwiezdny aksolotl (Starcandy Egg, arkusz 48i)"},
+    {"id": "prism_pegasus", "nazwa": "Prism Pegasus", "rzadkosc": "unikat", "skala": 1.0, "premium": true, "zastepczy_rig": "jelonek_gaju",
+     "skill": {"nazwa": "Prism Wings", "mod": {"procent": {"Strength": 0.2, "Dexterity": 0.2, "Intelligence": 0.2, "Constitution": 0.2, "Luck": 0.2, "Armor": 0.2}}},
+     "wyglad": "pegaz z tęczową grzywą (Starcandy Egg, arkusz 48i)"}
   ],
   "zywioly": {
     "ogien": {"nazwa": "Fire", "opis": "sets the enemy ablaze on hit (25%)", "zaklecie": "podpalenie",
@@ -175,6 +194,12 @@
      "kolor": "DDEBFF",
      "opis_miejsca": "w Obozie pod Przełęczą (Base Camp) w Górach"}
   ],
+  "jajka_premium": [
+    {"_opis": "24.12.2026 (D-332, D-336, Paweł): jajko za Robuxy z jawnymi szansami — Shared.SklepRobuxDane.Jajko, sprzedaż i paragony src/server/SklepRobux. NIE ma go w „jajka”: nie da się go kupić za Rybki ani Diamenty, nie ma ceny, litości ani wpływu węzłów drzewka. szanse w procentach (suma 100, od najczęstszego) muszą być równe Dane.Jajko.pety (pilnuje test 8a). podloga_laczenia: liczby łączenia w gwiazdki jak dla petów Bagna (cena jajka 750); mnożnik zagrody jajko_premium 2,5 = też Bagno; sprzedaz_kopii: 1 Rybka za kopię, żeby Robuxów nie dało się zamienić na Rybki (D-307). Te trzy liczby to propozycja agenta.",
+     "id": "jajko_premium", "nazwa": "Starcandy Egg", "tytul": "STARCANDY EGG", "kolor": "FF8FD0",
+     "szanse": [["gummy_cub", 36], ["sprinkle_hedgehog", 26], ["lolli_chameleon", 20], ["cupcake_crab", 12], ["cosmic_axolotl", 5], ["prism_pegasus", 1]],
+     "podloga_laczenia": 750, "sprzedaz_kopii": 1}
+  ],
   "zagroda": {
     "znaczniki": "swiat/miasteczko_bazar/znaczniki.json",
     "id_okna": "zagroda_petow",
@@ -197,8 +222,8 @@
     ],
     "cel_ulepszenia": "zagroda_miejsca",
     "_balans_v5": "10.12.2026 (Karol: „ile pety będą pieniędzy overtime dawać”; balans v5, propozycja wdrożona — pytanie 207): stawki_s × 2,5 (było 0.015 / 0.025 / 0.04 / 0.065 / 0.1); mnozniki_jajek zostają 1 / 2,5 / 4,5 — pełna zagroda z petów bieżącej krainy daje ok. 10% Rybek z walk w lesie i 25–30% w Bagnie i Dżungli (było 4% i 10–12%; rachunek ekonomia_zagrody.py). Wersja 1 / 4 / 8,5 z notatki balansu dawała przy jajkach po 750 / 1700 prawie połowę dochodu z walk — nie wdrożona. Powrót: liczby z nawiasu.",
-    "stawki_s": {"pospolity": 0.0375, "zwykly": 0.0625, "rzadki": 0.1, "epicki": 0.1625, "legendarny": 0.25},
-    "mnozniki_jajek": {"jajko_lesne": 1, "jajko_bagienne": 2.5, "jajko_dzungli": 4.5, "jajko_pustyni": 7, "jajko_gor": 10},
+    "stawki_s": {"pospolity": 0.0375, "zwykly": 0.0625, "rzadki": 0.1, "epicki": 0.1625, "legendarny": 0.25, "unikat": 0.4},
+    "mnozniki_jajek": {"jajko_lesne": 1, "jajko_bagienne": 2.5, "jajko_dzungli": 4.5, "jajko_pustyni": 7, "jajko_gor": 10, "jajko_premium": 2.5},
     "tik_s": 5,
     "tik_maks_s": 15,
     "pakiet_danych": "PetyProba",
@@ -212,7 +237,7 @@
       "mnozniki": [2.0, 3.0, 4.5],
       "ceny": {
         "_opis": "16.12.2026 (D-292, propozycja agenta, liczby robocze): cena łączenia w Rybkach = podłoga ceny jajka peta × ulamki_rzadkosci[rzadkość] × mnozniki_krokow[gwiazdka, którą pet dostaje], zaokrąglona do zaokraglenie (najmniej zaokraglenie). Las (jajko 300): Common 150 / 300 / 600, Legendary 750 / 1500 / 3000; Bagno ×2,5, Dżungla ×5,7. Płaci StanGracza (WydajZloto, źródło PetyProba, cel polacz_petow) razem z zabraniem kopii.",
-        "ulamki_rzadkosci": {"pospolity": 0.5, "zwykly": 0.75, "rzadki": 1.0, "epicki": 1.5, "legendarny": 2.5},
+        "ulamki_rzadkosci": {"pospolity": 0.5, "zwykly": 0.75, "rzadki": 1.0, "epicki": 1.5, "legendarny": 2.5, "unikat": 4.0},
         "mnozniki_krokow": [1, 2, 4],
         "zaokraglenie": 10,
         "cel": "polacz_petow"
@@ -261,7 +286,7 @@
   },
   "sprzedaz": {
     "_opis": "26.11.2026 (zlecenie Karola: „dodaj opcję sprzedawania petów, np. jakiś selektor”, PROPOZYCJA — liczby do zatwierdzenia). Serwer płaci za KOPIĘ peta: max(1, floor(podłoga ceny jajka peta × ulamki_rzadkosci[rzadkość])). Podłoga ceny = najniższa cena, jaką jajko może mieć w KAŻDYM trybie z „cena.tryby” (stała, rosnąca od startu, kalkulator) — cena jajka nigdy nie spada poniżej niej, więc zwrot liczony od podłogi jest najgorszym przypadkiem. dane_petow.py sprawdza: oczekiwany zwrot ze sprzedaży peta z jednego jajka (szanse × ceny) ≤ maks_zwrot_oczekiwany i najdroższy pet ≤ maks_zwrot_pojedynczy (oba < 1 — kupno jajka i sprzedaż peta nigdy się nie opłaca ani nie wychodzi na zero). Ostatniej kopii aktywnego peta i peta stojącego w zagrodzie serwer nie sprzedaje, ani ostatniego peta gracza. Rybki dopisuje StanGracza (Pety „sprzedaj”: kopie i Rybki jednym wywołaniem).",
-    "ulamki_rzadkosci": {"pospolity": 0.06, "zwykly": 0.12, "rzadki": 0.25, "epicki": 0.45, "legendarny": 0.8},
+    "ulamki_rzadkosci": {"pospolity": 0.06, "zwykly": 0.12, "rzadki": 0.25, "epicki": 0.45, "legendarny": 0.8, "unikat": 0.9},
     "maks_zwrot_oczekiwany": 0.2,
     "maks_zwrot_pojedynczy": 0.85,
     "odstep_s": 1.0,
@@ -315,6 +340,9 @@
     "legendarny": {"krag": 1.85, "krag_przezr": 0.72, "orbity": 3, "orbita_promien": 0.95, "orbita_wys": 0.72, "orbita_v": 0.36,
                    "orbita_rozmiar": 0.1, "orbita_pochylenie": 28, "slad": true, "iskry": 9, "fala": 3.3, "swiatlo": [8, 0.75],
                    "popis_co_s": [7, 11]},
+    "unikat": {"krag": 1.95, "krag_przezr": 0.7, "orbity": 4, "orbita_promien": 1.0, "orbita_wys": 0.74, "orbita_v": 0.38,
+               "orbita_rozmiar": 0.1, "orbita_pochylenie": 28, "slad": true, "iskry": 11, "fala": 3.5, "swiatlo": [8, 0.8],
+               "popis_co_s": [7, 11]},
     "pety": {
       "swietlikowka": {"kolor": "FFE27A", "uderzenie": 0.42, "motyw": "swietliki"},
       "ognik": {"kolor": "7EECAA", "uderzenie": 0.42, "motyw": "ogniki"},
@@ -327,7 +355,11 @@
       "sfinksik": {"kolor": "FFC93A", "uderzenie": 0.52, "motyw": "sfinks", "dymek": "mew", "dymek_kolor": "2F9BE8"},
       "irbis": {"kolor": "8FD8FF", "uderzenie": 0.62, "motyw": "szron"},
       "yeti_maluch": {"kolor": "7FD4FF", "uderzenie": 0.5, "motyw": "lawina", "dymek": "ROAR!", "dymek_kolor": "2F7FD0", "dymek2": "mew",
-                      "dymek2_kolor": "2F9BE8"}
+                      "dymek2_kolor": "2F9BE8"},
+      "lolli_chameleon": {"kolor": "FF7FC4"},
+      "cupcake_crab": {"kolor": "FFB0A0"},
+      "cosmic_axolotl": {"kolor": "A98BFF"},
+      "prism_pegasus": {"kolor": "FF9AE0"}
     }
   },
   "limity": {

@@ -67,6 +67,10 @@
 	  szczescie = %, gniazdo = { za, co }?, blizniak = % }
 	| ("druzyna", gracz?, lista?) — pety z miejsc 2 i 3 w zapisie: { wczytany, pety }; z listą — zapisuje.
 	| ("litosc", gracz?, { [id jajka] = n }?) — D-309, tylko próby (w wydaniu wycięte): odczyt / ustawienie licznika litości.
+	| ("premium_losuj", gracz, idJajka, ile) → { ok, wyniki = { { pet, nazwa, rzadkosc, rzadkoscNazwa, kolor, skill } } } —
+	  D-332 (Paweł 24.12.2026): losowanie jajek za Robuxy (D.jajkaPremium), same jawne szanse; nic nie zapisuje
+	| ("premium_daj", gracz, { id petów }) → { ok, dane = { { pet, nowy, kopie } }, reszta = { id nieprzyjętych } } — pety
+	  z zakupu do magazynu gracza. Oba woła tylko src/server/SklepRobux przy paragonie (jajka nie kupi się za Rybki).
 	Działa tylko w Roblox Studio: poza Studio usuwa cały kontener, jak pozostałe prototypy.
 ]]
 if not game:GetService("RunService"):IsStudio() then
@@ -95,7 +99,7 @@ end
 kontener:SetAttribute("SerwerPetowGotowy", false)
 for _, n in { "LicznikZakupow", "LicznikOdmow", "LicznikWyborow", "LicznikModyfikatorow", "LicznikPrzychodow",
 	"LicznikUlepszen", "LicznikZmianZagrody", "LicznikSprzedazy", "LicznikOdmowSprzedazy", "LicznikPolaczen", "LicznikOffline",
-	"LicznikBlizniakow" } do
+	"LicznikBlizniakow", "LicznikPetowPremium" } do
 	kontener:SetAttribute(n, 0)
 end
 
@@ -1110,6 +1114,65 @@ Players.PlayerRemoving:Connect(function(gracz: Player)
 	zmianaZagrody[gracz] = nil
 end)
 
+------------------------------------------------------------------ jajko premium (D-332): losowanie i pety z zakupu
+local PREMIUM_MAKS = 100 -- najwięcej jajek / petów w jednym wywołaniu
+
+local function premiumLosuj(gracz: any, idJajka: any, ile: any): any
+	local j = L.jajkoPremium(D, idJajka)
+	if not graczOk(gracz) or not j then
+		return { ok = false, powod = "nieznane_jajko" }
+	end
+	if type(ile) ~= "number" or ile ~= math.floor(ile) or ile < 1 or ile > PREMIUM_MAKS then
+		return { ok = false, powod = "zla_liczba" }
+	end
+	local losy = {}
+	for i = 1, ile do
+		losy[i] = los:NextNumber()
+	end
+	local wyniki = {}
+	for _, id in L.losujPremium(D, j, losy) do
+		local p = L.pet(D, id)
+		local rz = L.rzadkosc(D, p.rzadkosc)
+		table.insert(wyniki, { pet = id, nazwa = p.nazwa, rzadkosc = p.rzadkosc, rzadkoscNazwa = rz.nazwa, kolor = rz.kolor,
+			skill = L.opisSkillaKrotki(D, p) })
+	end
+	return { ok = true, wyniki = wyniki }
+end
+
+local function premiumDaj(gracz: any, pety: any): any
+	if not graczOk(gracz) or type(pety) ~= "table" or #pety < 1 or #pety > PREMIUM_MAKS then
+		return { ok = false, powod = "zle_dane" }
+	end
+	if not sygnalPetow() then
+		return { ok = false, powod = "brak_stanu" }
+	end
+	local dane, reszta = {}, {}
+	for _, id in pety do
+		local p = L.pet(D, id)
+		if p and p.premium == true then
+			local w = wolajPety("dodaj", gracz, { pet = id, zrodlo = D.kontener, cel = p.jajko })
+			if w and w.ok then
+				table.insert(dane, { pet = id, nowy = w.nowy == true, kopie = w.kopie })
+				dolicz("LicznikPetowPremium")
+			else
+				table.insert(reszta, id)
+			end
+		else
+			warn(P .. "premium_daj: nieznany pet " .. tostring(id)) -- zostaje w reszcie: nic z zakupu nie ginie
+			table.insert(reszta, id)
+		end
+	end
+	if #dane > 0 then
+		-- po oddaniu wyniku: lista petów u klienta (zagroda, tablica) — bez przerwy w środku paragonu
+		task.defer(function()
+			if gracz.Parent then
+				wyslijListe(gracz)
+			end
+		end)
+	end
+	return { ok = true, dane = dane, reszta = reszta }
+end
+
 ------------------------------------------------------------------ haczyk testowy
 local function ktory(g: any): Player?
 	if typeof(g) == "Instance" and g:IsA("Player") then
@@ -1121,6 +1184,10 @@ end
 sterowanie.OnInvoke = function(polecenie: string, a: any, b: any, c: any)
 	if polecenie == "zgodnosc" then
 		return zgodnosc()
+	elseif polecenie == "premium_losuj" then -- D-332: tylko podany gracz, bez zastępstwa z ktory()
+		return premiumLosuj(a, b, c)
+	elseif polecenie == "premium_daj" then
+		return premiumDaj(a, b)
 	end
 	local g = ktory(a)
 	if not g then

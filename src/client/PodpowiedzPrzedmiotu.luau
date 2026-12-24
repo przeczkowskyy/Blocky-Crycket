@@ -240,6 +240,20 @@ local function bazowy(id: string?): string?
 	return if d and d.bazaId then d.bazaId else id
 end
 
+-- przedmiot setu za Robuxy (D-333: `sklep = true` w katalogu): na karcie „SHOP SET” zamiast krainy. Egzemplarz z kuźni ma
+-- własne uid, więc katalog szukamy po id bazowym. Zwraca też rzadkość setu — Index pokazuje przedmiot z katalogu, bez
+-- egzemplarza, a sam katalog rzadkości nie ma
+local POCHODZENIE_SKLEPU = "SHOP SET"
+local function zeSklepu(id: string): (boolean, string?)
+	local b = bazowy(id)
+	local k = b and wgId[b]
+	if not (k and k.sklep == true) then
+		return false, nil
+	end
+	local z = PremieSetow and PremieSetow.zestawy[PremieSetow.czesc[b] or k.zestaw or ""]
+	return true, if z then z.rzadkosc else nil
+end
+
 -- tekst setu przedmiotu albo nil: nagłówek z licznikiem założonych części i premia za komplet
 -- (naKarte = barwy na białe tło karty; bez niego jasne barwy na ciemne tabliczki innych okien)
 function P.tekstSetu(id: string?, naKarte: boolean?): string?
@@ -601,6 +615,9 @@ end
 -- przedział obrażeń „10.95-11.2K”: gdy obie liczby mają tę samą literę, zostaje jedna na końcu (makieta 03)
 local function przedzial(od: number, do_: number): string
 	local a, b = Liczby.skrot(od), Liczby.skrot(do_)
+	if od == do_ then
+		return a
+	end
 	local la, lb = string.match(a, "%a$"), string.match(b, "%a$")
 	if la and la == lb then
 		a = string.sub(a, 1, -2)
@@ -653,7 +670,7 @@ end
 -- mnożnik ciosu i rozrzut broni egzemplarza z kuźni (nil = zwykła broń)
 local function parametryBroni(id: string?, definicja: any?): (number?, number?)
 	if definicja then -- przedmiot ze sklepu: ocena F nie mnoży ciosu, rozrzut stoi w danych setu (gdy jest)
-		return nil, tonumber(definicja.rozrzut)
+		return nil, tonumber(definicja.rozrzut) or 0 -- bez pola: jedna liczba (środek), nie zgadnięty przedział
 	end
 	local d: any = id and Stan.definicja(id)
 	local e = d and d.egz
@@ -770,11 +787,14 @@ function P.pokaz(id: string?, opcje: any?)
 	local ulep = opcje.ulepszenie or (if obca then 0 else ulepszenieZeStanu(id))
 	tNazwa.Text = (if p then p.nazwa elseif d then d.name else id) .. (if ulep > 0 then "  +" .. ulep else "")
 	local stopien = p and p.stopien or (d and d.stopien) or nil
+	local sklepowy, rzadkoscSetu = zeSklepu(id)
+	local pochodzenie = if sklepowy or obca then POCHODZENIE_SKLEPU else NAZWY_STOPNI[stopien or ""]
 	-- rzadkość egzemplarza z kuźni (D-194): nagłówek w jej kolorze; przedmioty bez rzadkości — COMMON
-	local rz = d and d.rzadkosc and RZADKOSCI[d.rzadkosc]
-	tRzadkosc.Text = (if rz then string.upper(rz.nazwa) elseif d and d.rzadkosc then string.upper(d.rzadkosc) else "COMMON")
-		.. (if stopien and NAZWY_STOPNI[stopien] then " · " .. NAZWY_STOPNI[stopien] else "")
-	local klucz = if d and d.rzadkosc then string.lower(d.rzadkosc) else "common"
+	local rzadkosc = d and d.rzadkosc or rzadkoscSetu
+	local rz = rzadkosc and RZADKOSCI[rzadkosc]
+	tRzadkosc.Text = (if rz then string.upper(rz.nazwa) elseif rzadkosc then string.upper(rzadkosc) else "COMMON")
+		.. (if pochodzenie then " · " .. pochodzenie else "")
+	local klucz = if rzadkosc then string.lower(rzadkosc) else "common"
 	kolorNaglowka(Color3.fromHex(Kit.Kolor[klucz] or Kit.Kolor.common))
 
 	-- porównanie z założonym w tym samym slocie
@@ -915,7 +935,7 @@ function P.pokaz(id: string?, opcje: any?)
 		tZestaw.Visible = false
 	end
 	-- D-269: przedmiot z kuźni — podpis, że statystyki losują się przy każdym wykuciu
-	if d and type((d :: any).egz) == "table" then
+	if d and type((d :: any).egz) == "table" and not sklepowy then -- część setu ze sklepu ma stałe statystyki
 		tLosowe.Position = UDim2.fromOffset(32, y + 2)
 		tLosowe.Size = UDim2.fromOffset(SZER - 64, OPIS_MALY + 4)
 		tLosowe.Visible = true

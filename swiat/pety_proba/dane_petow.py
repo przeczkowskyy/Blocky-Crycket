@@ -171,6 +171,8 @@ def szanse_i_cena(U):
         for i, pid in enumerate(j["pula"]):
             if pid not in pety:
                 raise BladDanych("jajko %s: nieznany pet %s" % (j["id"], pid))
+            if pety[pid].get("premium"):
+                raise BladDanych("jajko %s: pet %s jest tylko w jajku premium (D-332)" % (j["id"], pid))
             if pid in gdzie:
                 raise BladDanych("pet %s w dwóch jajkach (%s, %s)" % (pid, gdzie[pid], j["id"]))
             if pety[pid]["rzadkosc"] != rz[i]:
@@ -198,13 +200,41 @@ def szanse_i_cena(U):
         if lit is not None:
             wpis["litosc"] = lit
         jajka.append(wpis)
-    bez = sorted(set(pety) - set(gdzie))
+    bez = sorted(p for p in set(pety) - set(gdzie) if not pety[p].get("premium"))
     if bez:
         raise BladDanych("pety bez jajka: %s" % ", ".join(bez))
     for nazwa in ("id", "kraina"):
         if len({j[nazwa] for j in jajka}) != len(jajka):
             raise BladDanych("jajka muszą mieć różne „%s”" % nazwa)
     return jajka
+
+
+def jajka_premium(U):
+    """Jajka za Robuxy (D-332, D-336; Paweł 24.12.2026) → [{id, nazwa, tytul, kolor, szanse: [{pet, szansa}]}]. Osobna
+    lista poza D["jajka"]: bez ceny w Rybkach, litości i węzłów drzewka — zakup za Rybki nie zna tych jajek. Szanse w
+    ustawieniach w procentach (suma 100, malejące); każdy pet z „premium”: true w dokładnie jednym takim jajku."""
+    pety = {p["id"]: p for p in U["pety"]}
+    gdzie, w = {}, []
+    for j in U.get("jajka_premium") or []:
+        if not re.match(r"^[A-Za-z0-9_]{1,24}$", j["id"]) or any(j["id"] == x["id"] for x in U["jajka"] + w):
+            raise BladDanych("jajko premium %s: złe albo powtórzone id" % j["id"])
+        pr = [s for _p, s in j["szanse"]]
+        if any(isinstance(s, bool) or not isinstance(s, (int, float)) or s <= 0 for s in pr) or abs(sum(pr) - 100) > 1e-9 \
+                or any(b > a for a, b in zip(pr, pr[1:])):
+            raise BladDanych("jajko premium %s: szanse muszą być > 0, malejące i dawać razem 100" % j["id"])
+        for pid, _s in j["szanse"]:
+            if pid not in pety or not pety[pid].get("premium") or pid in gdzie:
+                raise BladDanych("jajko premium %s: pet %s bez „premium” albo w dwóch jajkach" % (j["id"], pid))
+            gdzie[pid] = j["id"]
+        if not (isinstance(j["podloga_laczenia"], int) and j["podloga_laczenia"] > 0
+                and isinstance(j["sprzedaz_kopii"], int) and j["sprzedaz_kopii"] >= 1):
+            raise BladDanych("jajko premium %s: podloga_laczenia i sprzedaz_kopii muszą być całkowite ≥ 1" % j["id"])
+        w.append({"id": j["id"], "nazwa": j["nazwa"], "tytul": j["tytul"], "kolor": j["kolor"],
+                  "szanse": [{"pet": pid, "szansa": round(s / 100.0, 9)} for pid, s in j["szanse"]]})
+    bez = sorted(p for p in pety if pety[p].get("premium") and p not in gdzie)
+    if bez:
+        raise BladDanych("pety premium bez jajka: %s" % ", ".join(bez))
+    return w
 
 
 def litosc_jajka(U, j, szanse, rz):
@@ -353,11 +383,30 @@ def rig_modelu(p, skala=1.0):
             "uwagi": d["uwagi"]}
 
 
-def rigi(U):
+def ma_model(pid):
+    return os.path.isfile(os.path.join(POSTACIE, pid + ".py"))
+
+
+def zastepcze_rigi(U):
+    """D-332: pet premium bez własnego modelu w swiat/postacie dostaje na razie rig istniejącego peta tej samej grupy
+    rzadkości (pole zastepczy_rig) → {id peta: id peta z modelem}. Gdy pojawi się swiat/postacie/<id>.py, znika stąd."""
+    pety = {p["id"]: p for p in U["pety"]}
     w = {}
     for p in U["pety"]:
-        w[p["id"]] = rig_modelu(_postac_z_modulu(p["id"], p["id"]), p.get("skala", 1.0))
+        z = p.get("zastepczy_rig")
+        if z is None or ma_model(p["id"]):
+            continue
+        if z not in pety or pety[z].get("zastepczy_rig") or not ma_model(z):
+            raise BladDanych("pet %s: zastepczy_rig %s nie ma modelu" % (p["id"], z))
+        w[p["id"]] = z
     return w
+
+
+def rigi(U):
+    """Rigi petów z modelem (pety z rigiem zastępczym dostają tylko moduł-odnośnik: luau_zastepczego_rigu)."""
+    zast = zastepcze_rigi(U)
+    return {p["id"]: rig_modelu(_postac_z_modulu(p["id"], p["id"]), p.get("skala", 1.0)) for p in U["pety"]
+            if p["id"] not in zast}
 
 
 def nazwa_rigu(model_id, U=None):
@@ -471,19 +520,26 @@ def podstawa():
     if LC["tryb"] not in TRYBY_LICZNIKA:
         raise BladDanych("licznik_ceny.tryb %r spoza %s" % (LC["tryb"], TRYBY_LICZNIKA))
     jajka = szanse_i_cena(U)
+    premium = jajka_premium(U)          # D-332 (24.12.2026): jajko za Robuxy — poza listą jajek za Rybki
+    zrodla_premium = {j["id"]: j for j in U.get("jajka_premium") or []}
     jajko_peta = {pid: j["id"] for j in jajka for pid in j["pula"]}
+    jajko_peta.update({s["pet"]: j["id"] for j in premium for s in j["szanse"]})
     stawki = stawki_zagrody(U, jajko_peta)
     sprzedaz, _zwroty = ceny_sprzedazy(U, jajka)
-    laczenie = ceny_laczenia(U, jajka)  # D-292 (16.12.2026): cena łączenia w Rybkach, po jednej na gwiazdkę
+    sprzedaz.update({s["pet"]: zrodla_premium[j["id"]]["sprzedaz_kopii"] for j in premium for s in j["szanse"]})
+    # D-292 (16.12.2026): cena łączenia w Rybkach, po jednej na gwiazdkę
+    laczenie = ceny_laczenia(U, jajka + [dict(j, podloga_ceny=zrodla_premium[j["id"]]["podloga_laczenia"])
+                                         for j in premium])
     D = {
         "wersja": 2,
         "kontener": U["kontener"],
         "prefiks": U["prefiks"],
         "rzadkosci": U["rzadkosci"],
-        "pety": [dict(p, jajko=jajko_peta[p["id"]], rybki_s=stawki[p["id"]], sprzedaz=sprzedaz[p["id"]],
-                      cena_laczenia=laczenie[p["id"]])
+        "pety": [dict({k: v for k, v in p.items() if k != "zastepczy_rig"}, jajko=jajko_peta[p["id"]],
+                      rybki_s=stawki[p["id"]], sprzedaz=sprzedaz[p["id"]], cena_laczenia=laczenie[p["id"]])
                  for p in U["pety"]],
         "jajka": jajka,
+        "jajkaPremium": premium,
         "licznik_ceny": {"tryb": LC["tryb"]},
         "zywioly": {k: {kk: z[kk] for kk in ("nazwa", "opis", "pasywki", "zaklecie") if kk in z}
                     for k, z in U["zywioly"].items()},
@@ -560,6 +616,13 @@ def _luau(v, wciecie=1):
     return "{\n" + "".join(tab + c + ",\n" for c in czesci) + "\t" * (wciecie - 1) + "}"
 
 
+def _bez_opisow(v):
+    """Pola „_…” z ustawień to notatki dla ludzi — do modułu Luau nie idą (limit 200 000 znaków, 24.12.2026)."""
+    if isinstance(v, dict):
+        return {k: _bez_opisow(x) for k, x in v.items() if not (isinstance(k, str) and k.startswith("_"))}
+    return [_bez_opisow(x) for x in v] if isinstance(v, (list, tuple)) else v
+
+
 STRAZNIK = 'if not game:GetService("RunService"):IsStudio() then\n\treturn {}\nend\n\nreturn '
 
 
@@ -567,7 +630,7 @@ def luau_danych(D):
     naglowek = ("--[[\n\tDanePetow — WYGENEROWANE przez swiat/pety_proba/dane_petow.py z ustawienia.json, tools/walka/progresja.py,\n"
                 "\tznaczników mapy bazaru (zagroda) i modeli petów swiat/postacie. NIE EDYTUJ RĘCZNIE: zmień źródło i uruchom\n"
                 "\tpython -B swiat/pety_proba/dane_petow.py (testy i zbuduj.py --sucho pilnują aktualności). Status: propozycja.\n]]\n")
-    return naglowek + STRAZNIK + _luau(D) + "\n"
+    return naglowek + STRAZNIK + _luau(_bez_opisow(D)) + "\n"
 
 
 def luau_rigu(R):
@@ -580,6 +643,14 @@ def luau_rigu(R):
     return naglowek + STRAZNIK + _luau(bez_uwag) + "\n"
 
 
+def luau_zastepczego_rigu(pid, zast):
+    """Moduł-odnośnik: pet premium bez własnego modelu używa rigu innego peta (te same klipy i bryły)."""
+    return ("--[[\n\t%s — TYMCZASOWO rig peta „%s” (D-332: model 3D peta premium jeszcze nie jest w grze). WYGENEROWANY przez\n"
+            "\tswiat/pety_proba/dane_petow.py; gdy pojawi się swiat/postacie/%s.py, generator zapisze tu własny rig.\n"
+            "\tNIE EDYTUJ RĘCZNIE.\n]]\n" % (nazwa_rigu(pid), zast, pid)
+            + STRAZNIK + 'require(script.Parent:WaitForChild("%s"))\n' % nazwa_rigu(zast))
+
+
 def wszystkie_pliki():
     """{ścieżka względem zrodla/: tekst} — DanePetow.luau i rigi."""
     D = dane_z_przypadkami()
@@ -587,6 +658,8 @@ def wszystkie_pliki():
     w = {PLIK_DANYCH: luau_danych(D)}
     for mid, R in rigi(U).items():
         w["rigi/%s.luau" % nazwa_rigu(mid, U)] = luau_rigu(R)
+    for pid, zast in zastepcze_rigi(U).items():
+        w["rigi/%s.luau" % nazwa_rigu(pid, U)] = luau_zastepczego_rigu(pid, zast)
     return D, w
 
 

@@ -219,7 +219,25 @@ Wielkość zależy od najwyższej odblokowanej krainy. Paczka to tyle, ile typow
   - zmierzyć w grze czas krain: moment i poziom pokonania Strażnika (jak w pytaniu 253);
   - jeśli darmowe trzy krainy wyjdą krótsze niż ok. 5 h, zdjąć 2X EXP i ULTIMATE ze sprzedaży (w Creator Hub, bez kodu).
 
-### Zmienię zdanie, jeśli
+### Sklep premium od 24.12 (D-332 – D-336, w Studio)
+Decyzje Pawła: jajko 99 / 449 / 799 R$, set 499 R$ za klasę z możliwością ulepszania, Demigod 399 R$ (+6% do statystyk). Sprzedaż jest wyłączona, dopóki nie ma produktów w Roblox.
+
+> [!question] Dobrane przez agenta, nikt tego jeszcze nie zatwierdził
+> Liczby poniżej to propozycja.
+
+- **Siła setu:** części jak legendy z poziomu 17, wszystkie oceny F. Według symulacji set oszczędza 2,2–2,4 godziny gry (mediana), ale średnio 2,5–2,6 godziny. Limit z D-333 to ok. 2,4 godziny, więc przy średniej jest lekko przekroczony.
+- **Premia pełnego setu:**
+
+| Set | Klasa | Premia |
+|---|---|---|
+| Lionheart | Warrior | +15% STR, +10% CON |
+| Kitsune | Scout | +15% DEX, +10% LUCK |
+| Prism Archmage | Mage | +15% INT, +10% CON |
+
+- **Pety z jajka:** szanse 36 / 26 / 20 / 12 / 5 / 1%. Unikat Prism Pegasus daje +20% do wszystkich statystyk.
+- **Bez obchodzenia ekonomii:** część setu sprzedaje się za 1 Rybkę, dodatkowy pet z jajka też.
+
+## Zmienię zdanie, jeśli
 - pomiar pokaże, że darmowe trzy krainy trwają mniej niż ok. 5 h — wtedy 2X EXP i ULTIMATE czekają;
 - Rybki zaczną się kończyć (nowe wydatki) — wtedy paczki Rybek nabierają sensu;
 - pierwsze dane sprzedaży pokażą, że prawie nikt nie kupuje karnetów za 499–799 — wtedy 1.5X EXP za 399 zamiast 2X EXP.

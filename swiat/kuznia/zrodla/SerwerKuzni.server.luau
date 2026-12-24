@@ -84,6 +84,9 @@
 	  ("starter", gracz) → { ok, juz?, przedmiot? } | { ok = false, powod = "pelno" | "zajety" | "nieczynna" | … }: broń
 	  Rare poziomu 1 klasy gracza, każda statystyka z oceną B, uid "STARTER" (najwyżej jedna na gracza); woła ją tylko
 	  src/server/SklepRobux.
+	  D-333 (24.12.2026, set za Robuxy): ("set", gracz, idSetu z Dane.Sety) → { ok = true, nowe, brak = 0 } | { ok = false,
+	  powod = "pelno", nowe, brak } | { ok = false, powod = "zly_set" | "zajety" | "nieczynna" | … }: brakujące części
+	  setu ze stałymi uid (raz na konto, ponowne wywołanie niczego nie dubluje); woła ją tylko src/server/SklepRobux.
 ]]
 if not game:GetService("RunService"):IsStudio() then
 	script.Parent:Destroy()
@@ -567,6 +570,18 @@ local function widok(gracz, st)
 	for k, v in D.krainy do
 		krainy[k] = v.nr
 	end
+	-- D-333: części setów za Robuxy, które gracz dostał (nie ma ich w `katalog`, bo nie da się ich wykuć) — okno Index
+	-- pokazuje set także po sprzedaniu części
+	local odkryteSklepu = {}
+	for _, Zs in D.setySklepu do
+		if Zs.klasa == klasa then
+			for _, C in Zs.przedmioty do
+				if st.dane.odkryte[C.id] == true then
+					table.insert(odkryteSklepu, C.id)
+				end
+			end
+		end
+	end
 	-- Paweł 23.12.2026: okno pokazuje litość z D-309 jako pasek { ile = wykucia bez Legendary, prog = które wykucie jest
 	-- pewne }. Pewne = punkty litości zabrały wszystko niższym rzadkościom (zostaje Legendary i Unique, oba zerują licznik).
 	local litosc = nil
@@ -582,7 +597,7 @@ local function widok(gracz, st)
 	return {
 		ok = true, litosc = litosc, klasa = gracz:GetAttribute(S.atrybutKlasy), klasaKatalogu = klasa,
 		rybki = liczbaAtrybutu(gracz, S.atrybutZlota, 0), tokeny = tokeny(gracz, st),
-		katalog = katalog, skladniki = skladniki,
+		katalog = katalog, odkryteSklepu = odkryteSklepu, skladniki = skladniki,
 		granice = { min = G.min, max = G.max, sloty = G.sloty, stos = G.stos },
 		koszty = L.kopia(D.koszty.wykucie), szanse = okragle(szanse), unique = okragle(szanse).unique,
 		gwarancja = L.gwarancja(D, st.dane), pozycji = D.pozycji, wyzej = L.kopia(D.drabina.wyzej),
@@ -1542,6 +1557,32 @@ local function bronStartera(gracz, st)
 	return { ok = true, przedmiot = widokEgzemplarza(st, e) }
 end
 
+-- D-333 (Paweł 24.12.2026): legendarny set klasy za Robuxy — Sygnaly/Sklep ("set", gracz, id setu z Shared.SklepRobuxDane).
+-- Woła ją tylko src/server/SklepRobux, gdy gracz ma karnet setu. Części mają stałe uid i statystyki (D.setySklepu,
+-- L.nadajSet): ponowne wywołanie niczego nie dubluje, a część sprzedana nie wraca. Set idzie do plecaka niezależnie od klasy
+-- gracza (egzemplarze wszystkich klas są w jednej liście; założy go tylko klasa setu). Odpowiedź: { ok = true, nowe, brak = 0 }
+-- albo { ok = false, powod = "pelno", nowe, brak } (plecak pełny: dano `nowe` części, resztę dołoży następne wywołanie),
+-- "zajety" (trwa kucie), "zly_set", "blad" (zapis odrzucony — nic nie dano).
+local function setZaRobuxy(gracz, st, sid)
+	if type(sid) ~= "string" or D.setySklepu[sid] == nil then
+		return { ok = false, powod = "zly_set" }
+	end
+	if st.zajety then
+		return { ok = false, powod = "zajety" }
+	end
+	local w, nowe, brak = L.nadajSet(D, st.dane, sid, os.time())
+	if nowe > 0 then
+		if not zapisz(gracz, st, w) then
+			return { ok = false, powod = "blad" }
+		end
+		dolicz("LicznikSetowSklepu")
+	end
+	if brak > 0 then
+		return { ok = false, powod = "pelno", nowe = nowe, brak = brak }
+	end
+	return { ok = true, nowe = nowe, brak = 0 }
+end
+
 -- skrót testera (23.12.2026, swiat/panel_admina „tester_gor”; uprawnienia sprawdza panel): komplet Epic podanej krainy
 -- dla klasy gracza, od razu założony. Slot z przedmiotem tej krainy (albo dalszej) co najmniej Epic zostaje, więc drugie
 -- użycie niczego nie dubluje; poprzednie przedmioty zostają w plecaku. Przedmiot = najwyższy szczebel Epic w puli slotu.
@@ -1616,6 +1657,8 @@ sygnalSklepu.OnInvoke = function(polecenie, gracz, arg)
 	local ok, w = pcall(function()
 		if polecenie == "starter" then
 			return bronStartera(gracz, st)
+		elseif polecenie == "set" then
+			return setZaRobuxy(gracz, st, arg) -- D-333
 		elseif polecenie == "zestaw_testera" then
 			return zestawTestera(gracz, st, arg)
 		end

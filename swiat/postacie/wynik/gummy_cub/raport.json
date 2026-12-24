@@ -1,0 +1,54 @@
+{
+ "id": "gummy_cub",
+ "nazwa": "Gummy Cub",
+ "pl": "Żelkowy Miś",
+ "rzadkosc": "rzadki",
+ "status": "propozycja (Paweł ogląda, nic nie wgrane)",
+ "wysokosc": 2.448,
+ "trojkaty": 8578,
+ "trojkaty_na_kosc": {
+  "Tulow": 1300,
+  "Glowa": 2260,
+  "Powieki": 220,
+  "UchoL": 560,
+  "UchoP": 560,
+  "RekaL": 460,
+  "RekaP": 460,
+  "NogaL": 760,
+  "NogaP": 760,
+  "Ogon": 340,
+  "Muszka": 898
+ },
+ "siatki": 11,
+ "kosci": 11,
+ "materialy": 1,
+ "tekstura": "gummy_cub_kolor.png 1024 × 1024",
+ "klipy": [
+  {
+   "n": "spoczynek",
+   "klatki": 90,
+   "petla": true
+  },
+  {
+   "n": "chod",
+   "klatki": 24,
+   "petla": true
+  },
+  {
+   "n": "radosc",
+   "klatki": 36,
+   "petla": false
+  },
+  {
+   "n": "wyklucie",
+   "klatki": 30,
+   "petla": false
+  },
+  {
+   "n": "psota",
+   "klatki": 110,
+   "petla": false
+  }
+ ],
+ "ponowny_import": "OK"
+}

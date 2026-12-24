@@ -1,0 +1,59 @@
+{
+ "id": "cupcake_crab",
+ "nazwa": "Cupcake Crab",
+ "pl": "Babeczkowy Krab",
+ "rzadkosc": "epicki",
+ "status": "propozycja (Paweł ogląda, nic nie wgrane)",
+ "wysokosc": 2.869,
+ "trojkaty": 11302,
+ "trojkaty_na_kosc": {
+  "Tulow": 320,
+  "Glowa": 950,
+  "OkoL": 390,
+  "OkoP": 390,
+  "SzczypceL": 1250,
+  "SzczypceP": 1250,
+  "PalecL": 340,
+  "PalecP": 340,
+  "Noga1L": 270,
+  "Noga1P": 270,
+  "Noga2L": 270,
+  "Noga2P": 270,
+  "Noga3L": 270,
+  "Noga3P": 270,
+  "Babeczka": 820,
+  "Krem": 3632
+ },
+ "siatki": 16,
+ "kosci": 16,
+ "materialy": 1,
+ "tekstura": "cupcake_crab_kolor.png 1024 × 1024",
+ "klipy": [
+  {
+   "n": "spoczynek",
+   "klatki": 96,
+   "petla": true
+  },
+  {
+   "n": "chod",
+   "klatki": 24,
+   "petla": true
+  },
+  {
+   "n": "radosc",
+   "klatki": 36,
+   "petla": false
+  },
+  {
+   "n": "wyklucie",
+   "klatki": 30,
+   "petla": false
+  },
+  {
+   "n": "popis",
+   "klatki": 120,
+   "petla": false
+  }
+ ],
+ "ponowny_import": "OK"
+}

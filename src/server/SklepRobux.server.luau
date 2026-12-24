@@ -47,7 +47,26 @@
 	  skrypt (pętla co sekundę), klient go nie zmieni.
 	• Atrybut DiamentyZakazane (true / false, gdy PolicyService odpowie) — okno pokazuje wtedy opis bez Diamentów.
 	• Próba w Studio: ServerStorage/SklepRobux/ProbaD306 (BindableFunction, tylko Studio) — "stan", gracz · "korzysci",
-	  gracz (STARTER i VIP od razu) · "zapisz_boost", gracz · "polityka", gracz, true/false/nil · "dzien_plus", n.
+	  gracz (STARTER, VIP i sety od razu) · "zapisz_boost", gracz · "polityka", gracz, true/false/nil · "dzien_plus", n.
+
+	Paweł 24.12.2026 (D-332, D-333, D-336; agent Pawła) — jajko premium i sety klas:
+	• "stan" → { ok = true, jajkoDozwolone = true | false }: czy gracz może kupować płatne losowania (PolicyService).
+	  Usługa nie odpowiada (trzy próby) = false, tak samo jak zakaz: karty jajka nie widać, a "kup" odmawia.
+	• JAJKO PREMIUM (Developer Products x1 / x5 / x10, pole `jajek`): zakup tylko, gdy PolicyService na pewno pozwala
+	  (zakaz albo błąd → powod "region"; to samo sprawdza paragon). Losuje serwer petów (Workspace/PetyProba,
+	  SterowanieSerwera "premium_losuj": jawne szanse z danych, bez litości i bez węzłów drzewka, każde jajko osobno).
+	  Kolejność w paragonie: PurchaseId + wylosowane pety w polu j pakietu (jeden zapis pakietu) → pety do magazynu
+	  gracza ("premium_daj"), nierozdane zostają w j → trwały zapis profilu → PurchaseGranted. Pety, których magazyn nie
+	  przyjął, czekają w j i idą do gracza później (co 30 s i przy wejściu). Limit 50 petów z gry (D-203) dotyczy tylko
+	  jajek za Rybki, więc nie zatrzymuje kupionych petów.
+	  Klient dostaje: "jajko", id pozycji, { wynik po wyniku: { pet, nazwa, rzadkosc, rzadkoscNazwa, kolor, skill, nowy } }
+	  (kartę wyników rysuje src/client/WynikiJajkaPremiumClient), a zaraz potem "przyznano", id pozycji, liczba jajek.
+	• SETY KLAS (Game Pass, atrybuty z Dane.Sety): części daje kuźnia (Sygnaly/Sklep "set": stałe uid, każda część
+	  najwyżej raz — sprzedana nie wraca), flaga w polu z = { [id setu] = true } dopiero po całości; pełny plecak → reszta
+	  co 30 s. Klient dostaje "przyznano", id setu, gdy części są w plecaku, i raz na sesję "set_pelno", id setu, ile
+	  części czeka na miejsce.
+	• Pakiet profilu ma więc też pola: j = { id petów czekających na magazyn }, z = { [id setu] = true }.
+	• Próba w Studio: dopóki jajko nie ma numeru produktu, ProbaParagonu przyjmuje ProductId = −(liczba jajek).
 ]]
 
 local Players = game:GetService("Players")
@@ -89,6 +108,11 @@ local VIP = Dane.VIP or { gemyDziennie = 30 }
 local BOOST_MAKS_S = 7 * 24 * 3600 -- zapas przeciw zepsutej liczbie w profilu (tydzień gry = ok. 336 zakupów)
 local CO_ILE_KORZYSCI = 30 -- s: ponowienie STARTER / VIP, zapis reszty boostu
 local TAG_VIP = "[VIP] "
+-- Paweł 24.12.2026 (D-332, D-333): jajko premium i sety klas
+local JAJKO = Dane.Jajko or { id = "", zakupy = {} }
+local SETY = Dane.Sety or {}
+local ODSTEP_STANU = 0.5 -- s: "stan" ma własny limit, żeby nie blokował zakupu
+local PROBY_POLITYKI, PRZERWA_POLITYKI = 3, 1 -- ile razy "stan" pyta PolicyService, zanim odpowie „nie”
 
 ------------------------------------------------------------ obiekty
 local function obiekt(rodzic: Instance, klasa: string, nazwa: string): any
@@ -110,6 +134,15 @@ for _, s in Dane.Sekcje do
 		if p.rodzaj == "produkt" and type(p.produkt) == "number" and p.produkt > 0
 			and (type(p.gemy) == "number" or type(p.boostS) == "number") then
 			PRODUKTY[p.produkt] = p
+		end
+	end
+end
+for _, p in JAJKO.zakupy do -- D-332: jajka premium; bez numeru (0) nie ma sprzedaży, w Studio numer próby = −jajek
+	if p.rodzaj == "produkt" and type(p.produkt) == "number" and type(p.jajek) == "number" then
+		if p.produkt > 0 then
+			PRODUKTY[p.produkt] = p
+		elseif STUDIO then
+			PRODUKTY[-p.jajek] = p
 		end
 	end
 end
@@ -226,7 +259,24 @@ end
 
 ------------------------------------------------------------ prośba o zakup (klient podaje tylko id pozycji)
 local ostatnio: { [Player]: number } = {}
+local ostatniStan: { [Player]: number } = {}
 zdalna.OnServerInvoke = function(gracz: Player, polecenie: any, id: any)
+	if polecenie == "stan" then -- D-332: czy pokazać jajko premium
+		local t = os.clock()
+		if ostatniStan[gracz] and t - ostatniStan[gracz] < ODSTEP_STANU then
+			return { ok = false, powod = "za_szybko" }
+		end
+		ostatniStan[gracz] = t
+		local wolno = politykaDiamentow(gracz)
+		for _ = 2, PROBY_POLITYKI do
+			if wolno ~= "?" or not gracz.Parent then
+				break
+			end
+			task.wait(PRZERWA_POLITYKI)
+			wolno = politykaDiamentow(gracz)
+		end
+		return { ok = true, jajkoDozwolone = wolno == "tak" }
+	end
 	if polecenie ~= "kup" then
 		return { ok = false, powod = "nieznana" }
 	end
@@ -247,7 +297,8 @@ zdalna.OnServerInvoke = function(gracz: Player, polecenie: any, id: any)
 		return { ok = true }
 	elseif p.rodzaj == "produkt" then
 		-- Karol 19.12 (zadanie: D-306): PolicyService tylko przy Diamentach (boost 2X EXP to nie losowanie)
-		if type(p.gemy) == "number" and not wolnoDiamenty(gracz) then
+		-- D-332: jajko premium to płatne losowanie — ten sam zakaz
+		if (type(p.gemy) == "number" or type(p.jajek) == "number") and not wolnoDiamenty(gracz) then
 			return { ok = false, powod = "region" }
 		end
 		if not profilPrzyjmie(gracz) then
@@ -325,6 +376,77 @@ local function zapiszBoost(gracz: Player, czekajS: number): boolean
 	return w
 end
 
+------------------------------------------------------------ jajko premium (D-332): losowanie i pety z pola j
+local jajkaCzekaja: { [Player]: boolean } = {} -- w polu j profilu są pety, których magazyn jeszcze nie przyjął
+local jajkaZablokowane: { [Player]: boolean } = {} -- pety dane, a pole j nie dało się wyczyścić: nic więcej w tej sesji
+local pokazJajek: { [Player]: { [string]: any } } = {} -- [PurchaseId] = wyniki do pokazania po trwałym zapisie
+
+local function serwerPetow(polecenie: string, gracz: Player, a: any, b: any): any
+	local k = workspace:FindFirstChild("PetyProba")
+	if not k or k:GetAttribute("SerwerPetowGotowy") ~= true then
+		return nil
+	end
+	local sy = k:FindFirstChild("Sygnaly")
+	local f = sy and sy:FindFirstChild("SterowanieSerwera")
+	if not (f and f:IsA("BindableFunction")) then
+		return nil
+	end
+	local ok, w = pcall(function()
+		return (f :: BindableFunction):Invoke(polecenie, gracz, a, b)
+	end)
+	if not ok or type(w) ~= "table" then
+		warn(P .. "serwer petów (" .. polecenie .. "): " .. tostring(w))
+		return nil
+	end
+	return w
+end
+
+-- pety z pola j pakietu → magazyn gracza; w j zostają tylko nieprzyjęte. Woła się pod blokadą, zaraz po odczycie albo
+-- zapisie pakietu (bez przerwy między „dane” a „wyczyszczone z j”). Zwraca { [id peta] = true } nowych gatunków.
+local function rozdajJajka(gracz: Player, pakiet: any): { [string]: boolean }
+	local nowe: { [string]: boolean } = {}
+	local czeka = if type(pakiet.j) == "table" then pakiet.j else {}
+	if #czeka == 0 or jajkaZablokowane[gracz] then
+		jajkaCzekaja[gracz] = nil
+		return nowe
+	end
+	local w = serwerPetow("premium_daj", gracz, czeka)
+	if not w or w.ok ~= true then
+		jajkaCzekaja[gracz] = true
+		return nowe
+	end
+	for _, d in w.dane do
+		if d.nowy then
+			nowe[d.pet] = true
+		end
+	end
+	if #w.dane > 0 then
+		local nowy = table.clone(pakiet)
+		nowy.j = if #w.reszta > 0 then w.reszta else nil
+		if not zapiszPakiet(gracz, nowy) and not zapiszPakiet(gracz, nowy) then
+			jajkaZablokowane[gracz] = true
+			warn(P .. "jajko premium: pety dane, a pole j zostało w profilu")
+		end
+		print(string.format("%sjajko premium: %d petów do magazynu, czeka %d", P, #w.dane, #w.reszta))
+	end
+	jajkaCzekaja[gracz] = if #w.reszta > 0 and not jajkaZablokowane[gracz] then true else nil
+	return nowe
+end
+
+-- pety, które zostały w polu j (magazyn wtedy ich nie przyjął albo serwer padł w trakcie); true = coś doszło
+local function dokonczJajka(gracz: Player): boolean
+	if not jajkaCzekaja[gracz] then
+		return false
+	end
+	local pakiet = czytajPakiet(gracz)
+	if not pakiet then
+		return false
+	end
+	local bylo = if type(pakiet.j) == "table" then #pakiet.j else 0
+	rozdajJajka(gracz, pakiet)
+	return bylo > 0 and not jajkaCzekaja[gracz]
+end
+
 ------------------------------------------------------------ paragony Developer Products (jedyny ProcessReceipt)
 local function przetworz(info: any): Enum.ProductPurchaseDecision
 	if type(info) ~= "table" then
@@ -356,6 +478,16 @@ local function przetworz(info: any): Enum.ProductPurchaseDecision
 	if not gracz.Parent or not profilPrzyjmie(gracz) then
 		return Enum.ProductPurchaseDecision.NotProcessedYet
 	end
+	-- D-332: jajko premium losujemy tylko graczowi, któremu PolicyService na to pozwala (okno zakupu może otworzyć
+	-- sam klient, z pominięciem "kup"); paragon już zapisany w profilu przechodzi dalej — tam nic się nie losuje
+	if type(p.jajek) == "number" then
+		local pakiet = czytajPakiet(gracz)
+		local znany = pakiet ~= nil and type(pakiet.p) == "table" and pakiet.p[idZakupu] ~= nil
+		if not znany and politykaDiamentow(gracz) ~= "tak" then
+			warn(P .. "jajko premium: PolicyService nie pozwala na płatne losowania — paragon czeka")
+			return Enum.ProductPurchaseDecision.NotProcessedYet
+		end
+	end
 	-- jeden zapis pakietu gracza naraz (odczyt → dopisanie → zapis)
 	if not zablokuj(gracz, 30) then
 		return Enum.ProductPurchaseDecision.NotProcessedYet
@@ -368,6 +500,16 @@ local function przetworz(info: any): Enum.ProductPurchaseDecision
 		end
 		local paragony = if type(pakiet.p) == "table" then pakiet.p else {}
 		local nowy = paragony[idZakupu] == nil
+		-- D-332: losowanie przed jakąkolwiek zmianą — bez serwera petów paragon czeka, nic nie zapisane
+		local wylosowane: { any }? = nil
+		if nowy and type(p.jajek) == "number" then
+			local w = serwerPetow("premium_losuj", gracz, JAJKO.id, p.jajek)
+			if not w or w.ok ~= true or type(w.wyniki) ~= "table" or #w.wyniki ~= p.jajek then
+				warn(P .. "jajko premium: serwer petów nie wylosował (" .. tostring(w and w.powod) .. ") — paragon czeka")
+				return Enum.ProductPurchaseDecision.NotProcessedYet
+			end
+			wylosowane = w.wyniki
+		end
 		if nowy then
 			paragony[idZakupu] = os.time()
 			-- najwyżej MAKS_PARAGONOW najnowszych (stary, już potwierdzony paragon Roblox nie poda drugi raz)
@@ -397,6 +539,16 @@ local function przetworz(info: any): Enum.ProductPurchaseDecision
 				doBoostu = math.min(math.ceil(resztaBoostu(gracz)) + p.boostS, BOOST_MAKS_S)
 				nowyPakiet.b = doBoostu
 			end
+			if wylosowane then
+				local czeka = {}
+				for _, id in if type(pakiet.j) == "table" then pakiet.j else {} do
+					table.insert(czeka, id)
+				end
+				for _, w in wylosowane do
+					table.insert(czeka, w.pet)
+				end
+				nowyPakiet.j = czeka
+			end
 			if not zapiszPakiet(gracz, nowyPakiet) then
 				return Enum.ProductPurchaseDecision.NotProcessedYet
 			end
@@ -407,6 +559,17 @@ local function przetworz(info: any): Enum.ProductPurchaseDecision
 			if doBoostu then
 				gracz:SetAttribute(ATR_BOOST, workspace:GetServerTimeNow() + doBoostu)
 				print(string.format("%s+%d s boostu 2X EXP (%s), razem %d s", P, p.boostS, p.id, doBoostu))
+			end
+			if wylosowane then
+				local nowe = rozdajJajka(gracz, nowyPakiet)
+				for _, w in wylosowane do -- „nowy” tylko przy pierwszej kopii gatunku w tym zakupie
+					w.nowy = nowe[w.pet] == true
+					nowe[w.pet] = nil
+				end
+				local moje = pokazJajek[gracz] or {}
+				moje[idZakupu] = wylosowane
+				pokazJajek[gracz] = moje
+				print(string.format("%sjajko premium: zakup %s, wylosowano %d", P, p.id, #wylosowane))
 			end
 		end
 		-- 5. trwały zapis przed potwierdzeniem (także dla paragonu już w pamięci — mógł jeszcze nie trafić do zapisu)
@@ -424,7 +587,16 @@ local function przetworz(info: any): Enum.ProductPurchaseDecision
 			if Telemetria and type(Telemetria.zakup) == "function" then
 				pcall(Telemetria.zakup, gracz, info.ProductId, info.CurrencySpent, p.nazwa)
 			end
-			zdarzenie:FireClient(gracz, "przyznano", p.id, if type(p.gemy) == "number" then p.gemy else p.boostS)
+			if type(p.jajek) ~= "number" then
+				zdarzenie:FireClient(gracz, "przyznano", p.id, if type(p.gemy) == "number" then p.gemy else p.boostS)
+			end
+		end
+		-- D-332: wynik losowania dopiero po trwałym zapisie (także gdy zapis udał się dopiero przy ponowionym paragonie)
+		local pokaz = if pokazJajek[gracz] then pokazJajek[gracz][idZakupu] else nil
+		if pokaz then
+			pokazJajek[gracz][idZakupu] = nil
+			zdarzenie:FireClient(gracz, "jajko", p.id, pokaz)
+			zdarzenie:FireClient(gracz, "przyznano", p.id, #pokaz)
 		end
 		return Enum.ProductPurchaseDecision.PurchaseGranted
 	end)
@@ -540,12 +712,69 @@ local function korzysciVip(gracz: Player): number?
 	return VIP.gemyDziennie
 end
 
+-- SETY KLAS (D-333): części z kuźni, flaga w polu z po całym secie; zwraca { { id, nowe, brak } } do pokazania
+local setPelny: { [Player]: { [string]: boolean } } = {} -- „zrób miejsce” najwyżej raz na sesję i set
+local function maSet(gracz: Player): boolean
+	for _, s in SETY do
+		if gracz:GetAttribute(s.atrybut) == true then
+			return true
+		end
+	end
+	return false
+end
+
+local function korzysciSetow(gracz: Player): { any }
+	local wynik = {}
+	if not maSet(gracz) then
+		return wynik
+	end
+	local pakiet = czytajPakiet(gracz)
+	if not pakiet then
+		return wynik
+	end
+	local dane = if type(pakiet.z) == "table" then table.clone(pakiet.z) else {}
+	local zmiana = false
+	for _, s in SETY do
+		if gracz:GetAttribute(s.atrybut) == true and dane[s.id] ~= true then
+			local f = sygnalKuzni()
+			if not f then
+				break -- kuźnia jeszcze wstaje: następna próba za 30 s
+			end
+			local okK, w = pcall(function()
+				return (f :: BindableFunction):Invoke("set", gracz, s.id)
+			end)
+			if okK and type(w) == "table" and (w.ok == true or w.powod == "pelno") then
+				if w.ok == true then
+					dane[s.id] = true
+					zmiana = true
+				end
+				local nowe, brak = tonumber(w.nowe) or 0, tonumber(w.brak) or 0
+				if nowe > 0 or brak > 0 then
+					table.insert(wynik, { id = s.id, nowe = nowe, brak = brak })
+				end
+				if nowe > 0 then
+					print(string.format("%sset %s: %d części, czeka %d", P, s.id, nowe, brak))
+				end
+			elseif not okK or type(w) ~= "table" or (w.powod ~= "zajety" and w.powod ~= "nieczynna") then
+				warn(P .. "kuźnia (set " .. s.id .. "): " .. tostring(if type(w) == "table" then w.powod else w))
+			end
+		end
+	end
+	if zmiana then
+		local nowy = table.clone(pakiet)
+		nowy.z = dane
+		zapiszPakiet(gracz, nowy) -- bez flagi nic się nie podwoi: kuźnia zna stałe uid i części już danych nie powtarza
+	end
+	return wynik
+end
+
 local korzysciTrwaja: { [Player]: boolean } = {}
 local function korzysci(gracz: Player, czekajS: number): boolean
 	if korzysciTrwaja[gracz] or not profilPrzyjmie(gracz) then
 		return false
 	end
-	if gracz:GetAttribute(ATR_STARTER) ~= true and gracz:GetAttribute(ATR_VIP) ~= true then
+	if gracz:GetAttribute(ATR_STARTER) ~= true and gracz:GetAttribute(ATR_VIP) ~= true and not maSet(gracz)
+		and not jajkaCzekaja[gracz] then
 		return true
 	end
 	korzysciTrwaja[gracz] = true
@@ -553,16 +782,31 @@ local function korzysci(gracz: Player, czekajS: number): boolean
 		if not zablokuj(gracz, czekajS) then
 			return
 		end
-		local okW, st, vip = pcall(function()
-			return korzysciStartera(gracz), korzysciVip(gracz)
+		local okW, st, vip, sety, jajka = pcall(function(): (any, any, any, any)
+			return korzysciStartera(gracz), korzysciVip(gracz), korzysciSetow(gracz), dokonczJajka(gracz)
 		end)
 		zajety[gracz] = nil
 		if not okW then
 			warn(P .. "korzyści karnetów: " .. tostring(st))
 			return
 		end
-		if st or vip then
+		local czesci = 0
+		for _, x in sety do
+			czesci += x.nowe
+		end
+		if st or vip or czesci > 0 or jajka then
 			zapiszTerazCicho(gracz)
+		end
+		for _, x in sety do
+			if x.nowe > 0 then
+				zdarzenie:FireClient(gracz, "przyznano", x.id, x.nowe)
+			end
+			local powiedziane = setPelny[gracz] or {}
+			if x.brak > 0 and not powiedziane[x.id] then
+				powiedziane[x.id] = true
+				setPelny[gracz] = powiedziane
+				zdarzenie:FireClient(gracz, "set_pelno", x.id, x.brak)
+			end
 		end
 		if st then
 			zdarzenie:FireClient(gracz, "starter", st.bron, st.gemy)
@@ -633,6 +877,10 @@ local function tik(gracz: Player, licznik: number)
 			local pakiet = czytajPakiet(gracz)
 			if pakiet then
 				wczytajBoost(gracz, pakiet)
+				if type(pakiet.j) == "table" and #pakiet.j > 0 then -- D-332: pety z zakupu, które czekają na magazyn
+					jajkaCzekaja[gracz] = true
+					pilne[gracz] = true
+				end
 			end
 		end)
 		zajety[gracz] = nil
@@ -651,7 +899,11 @@ end
 
 local function nowyGracz(gracz: Player)
 	pilne[gracz] = true
-	for _, a in { ATR_STARTER, ATR_VIP, "Class", "StanGraczaWczytany" } do
+	local atrybuty = { ATR_STARTER, ATR_VIP, "Class", "StanGraczaWczytany" }
+	for _, s in SETY do
+		table.insert(atrybuty, s.atrybut) -- D-333: części setu zaraz po zakupie
+	end
+	for _, a in atrybuty do
 		if a ~= "" then
 			gracz:GetAttributeChangedSignal(a):Connect(function()
 				pilne[gracz] = true
@@ -693,6 +945,11 @@ Players.PlayerRemoving:Connect(function(g)
 	pilne[g] = nil
 	pelnyPlecak[g] = nil
 	korzysciTrwaja[g] = nil
+	ostatniStan[g] = nil
+	setPelny[g] = nil
+	jajkaCzekaja[g] = nil
+	jajkaZablokowane[g] = nil
+	pokazJajek[g] = nil
 end)
 
 -- haczyki próby (tylko Studio): paragon tą samą ścieżką co ProcessReceipt; D-306 — korzyści karnetów i boost

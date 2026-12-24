@@ -937,6 +937,8 @@ def ulepsz(D, dane, pl, losy):
 # (+ udział ceny zaklęcia krainy, gdy broń ma zaklęcie), w dół, najmniej D.sprzedaz.najmniej. Liczy tylko serwer.
 def cena_sprzedazy(D, e):
     SP = D["sprzedaz"]
+    if D["przedmioty"][e["id"]].get("sklep") is not None:
+        return SP["najmniej"]  # D-333: część setu za Robuxy — cena stała, oceny ani zaklęcie jej nie podnoszą
     oc = oceny_egzemplarza(D, e)
     suma, n = 0, 0
     for s in D["statystyki"]:
@@ -949,6 +951,39 @@ def cena_sprzedazy(D, e):
     if e.get("zaklecie") is not None:
         cena = cena + D["koszty"]["zaklecie"][e["kraina"]] * SP["udzialZaklecia"]
     return max(SP["najmniej"], int(math.floor(cena + 1e-6)))
+
+
+def nadaj_set(D, dane, sid, kiedy):
+    """D-333 (Paweł 24.12.2026): legendarny set za Robuxy — lustro L.nadajSet. Dokłada części setu `sid`, których gracz
+    jeszcze nie dostał: część ze stałym uid w plecaku albo już odkryta (dostał ją i sprzedał) nie wraca. Pełny plecak
+    przerywa w tym miejscu, resztę dokłada następne wywołanie. → nowe dane, ile dołożono, ile brakuje."""
+    w = kopia(dane)
+    S = D.get("setySklepu", {}).get(sid) if isinstance(sid, str) else None
+    if S is None:
+        return w, 0, 0
+    nowe, brak = 0, 0
+    for C in S["przedmioty"]:
+        P = D["przedmioty"][C["id"]]
+        if w["odkryte"].get(C["id"]) is not True and egzemplarz(w, C["uid"]) is None:
+            if len(w["egzemplarze"]) >= D["egzemplarzeMaks"]:
+                brak = brak + 1
+            else:
+                st, oc, bz = {}, {}, {}
+                for s in D["statystyki"]:
+                    b = P["baza"].get(s)
+                    if b is not None and b != 0:
+                        bz[s] = b
+                        oc[s] = S["ocena"]
+                        st[s] = wartosc_oceny(D, C["id"], S["rzadkosc"], S["kraina"], s, S["ocena"], False, bz)
+                e = {"uid": C["uid"], "id": C["id"], "rzadkosc": S["rzadkosc"], "kraina": S["kraina"], "kiedy": kiedy,
+                     "statystyki": st, "oceny": oc, "bazy": bz}
+                if P["slot"] == "Weapon":
+                    RB = D["oceny"]["rozrzutBroni"]
+                    e["rozrzut"] = math.floor((RB["min"] + RB["max"]) / 2 * 100 + 0.5) / 100
+                w["egzemplarze"].append(e)
+                w["odkryte"][C["id"]] = True
+                nowe = nowe + 1
+    return w, nowe, brak
 
 
 def potwierdz_sprzedaz(D, e):

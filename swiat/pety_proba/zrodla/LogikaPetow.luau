@@ -8,6 +8,8 @@
 	D = DanePetow (wygenerowane przez dane_petow.py). Funkcje:
 		pet(D, id), jajko(D, id), rzadkosc(D, id)  → wpis albo nil
 		jajkoPeta(D, idPeta), jajkoKrainy(D, kraina) → jajko albo nil (każdy pet jest w puli jednego jajka)
+		jajkoPremium(D, id), losujPremium(D, jajko, losy) → D-332: jajko za Robuxy (osobna lista D.jajkaPremium; nie zna go
+		                                            zakup za Rybki) i lista petów, po jednym na los, same szanse jajka
 		kupione(D, jajko, wydatki, tryb?)         → ile jajek liczy się do ceny (licznik osobny / wspólny)
 		cena(D, jajko, kupione, tryb?)            → cena NASTĘPNEGO jajka: "stala" (domyślnie, decyzja 17.11),
 		                                            "rosnaca" (rośnie z kupionymi do maks) albo "kalkulator"
@@ -180,6 +182,25 @@ end
 
 -- n = ukryty licznik litości jajka (D-309; otwarcia od ostatniego legendarnego) — nil albo 0 = szanse bazowe;
 -- szczescie (%) i pewne — węzły jajek z drzewka (szanseJajka)
+-- D-332 (Paweł 24.12.2026): jajko za Robuxy
+function L.jajkoPremium(D, id)
+	for _, j in D.jajkaPremium or {} do
+		if j.id == id then
+			return j
+		end
+	end
+	return nil
+end
+
+-- jeden los r ∈ [0, 1) na jajko; bez litości, szczęścia, gniazda i bliźniaka — dokładnie szanse z okna sklepu
+function L.losujPremium(D, j, losy)
+	local w = {}
+	for _, r in losy do
+		table.insert(w, L.losuj(D, { szanse = j.szanse }, r))
+	end
+	return w
+end
+
 function L.losuj(D, j, r, n, szczescie, pewne): string
 	if not liczba(r) or r < 0 then
 		r = 0
@@ -457,7 +478,9 @@ function L.czesciSkilla(D, p)
 		end
 	end
 	for _, g in grupy do
-		table.insert(czesci, string.format("+%d%% ", g.n) .. lista(g.nazwy))
+		-- D-332: Prism Pegasus — te same procenty dla wszystkich statystyk
+		table.insert(czesci, string.format("+%d%% ", g.n)
+			.. (if #g.nazwy == #D.kolejnosc_statystyk then "All Stats" else lista(g.nazwy)))
 	end
 	local lup = m.lup or {}
 	local z, x = proc(lup.zloto or 0), proc(lup.doswiadczenie or 0)
@@ -1112,6 +1135,9 @@ function L.sprawdzPrzypadki(D)
 	end
 	for i, c in P.losuj do
 		sprawdz("losuj", i, L.losuj(D, L.jajko(D, c.jajko), c.r) == c.wynik)
+	end
+	for i, c in P.losuj_premium or {} do
+		sprawdz("losuj_premium", i, L.rowne(L.losujPremium(D, L.jajkoPremium(D, c.jajko), c.losy), c.wynik))
 	end
 	-- D-309: ukryta litość
 	for i, c in P.litosc or {} do

@@ -1,0 +1,64 @@
+{
+ "id": "prism_pegasus",
+ "nazwa": "Prism Pegasus",
+ "pl": "Pryzmatyczny Pegaz",
+ "rzadkosc": "unikat",
+ "status": "propozycja (Paweł ogląda, nic nie wgrane)",
+ "wysokosc": 3.311,
+ "trojkaty": 14806,
+ "trojkaty_na_kosc": {
+  "Tulow": 1918,
+  "Glowa": 3068,
+  "Powieki": 220,
+  "UchoL": 192,
+  "UchoP": 192,
+  "Rog": 60,
+  "GrzywaL": 630,
+  "GrzywaP": 630,
+  "GrzywaTyl": 576,
+  "Ogon": 560,
+  "Ogon2": 728,
+  "SkrzydloL": 1122,
+  "SkrzydloP": 1122,
+  "LotkaL": 864,
+  "LotkaP": 864,
+  "NogaPrzodL": 230,
+  "NogaPrzodP": 230,
+  "KolanoL": 330,
+  "KolanoP": 330,
+  "NogaTylL": 470,
+  "NogaTylP": 470
+ },
+ "siatki": 21,
+ "kosci": 21,
+ "materialy": 1,
+ "tekstura": "prism_pegasus_kolor.png 1024 × 1024",
+ "klipy": [
+  {
+   "n": "spoczynek",
+   "klatki": 96,
+   "petla": true
+  },
+  {
+   "n": "chod",
+   "klatki": 24,
+   "petla": true
+  },
+  {
+   "n": "radosc",
+   "klatki": 38,
+   "petla": false
+  },
+  {
+   "n": "wyklucie",
+   "klatki": 32,
+   "petla": false
+  },
+  {
+   "n": "popis",
+   "klatki": 124,
+   "petla": false
+  }
+ ],
+ "ponowny_import": "OK"
+}

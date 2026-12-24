@@ -229,7 +229,7 @@ local function rysujPety()
 			end
 		end
 		local jw = math.min(150, wys * 0.62)
-		new("ImageLabel", { Name = "Egg", BackgroundTransparency = 1, Image = I.Jajko[k.id] or "", ScaleType = Enum.ScaleType.Fit,
+		new("ImageLabel", { Name = "Egg", BackgroundTransparency = 1, Image = I.Jajko[k.id] or k.ikona or "", ScaleType = Enum.ScaleType.Fit,
 			AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.fromOffset(110, 8), Size = UDim2.fromOffset(jw * 0.9, jw), ZIndex = 4 }, rz)
 		napis(rz, string.format("%d/%d", mam, #k.pety), { Name = "Count", AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.new(0, 110, 1, -6),
 			Size = UDim2.fromOffset(150, math.min(50, wys * 0.24)), ZIndex = 4 }, 50, 3.5)
@@ -386,6 +386,10 @@ local function pobierzZnalezione()
 						rzadkoscKuzni[p.id] = RZADKOSC_STOPNIA[p.stopien]
 					end
 				end
+				-- D-333 (24.12.2026): części setów za Robuxy, które gracz dostał (kuźnia nie ma ich w katalogu)
+				for _, id in ipairs(if type(o.odkryteSklepu) == "table" then o.odkryteSklepu else {}) do
+					w[id] = true
+				end
 				for _, e in ipairs(if type(o.egzemplarze) == "table" then o.egzemplarze else {}) do
 					if type(e) == "table" and type(e.id) == "string" then
 						w[e.id] = true
@@ -406,6 +410,26 @@ end
 
 local function czyZnaleziony(id: string): boolean
 	return znalezione == nil or (znalezione :: { [string]: boolean })[id] == true
+end
+
+-- D-333 (24.12.2026): set za Robuxy (sklep = true) stoi w Index dopiero, gdy gracz ma jego część — nie da się go zdobyć
+-- grą, więc nie może zaniżać licznika FOUND ani wyglądać jak brakujący łup
+local function maZeSklepu(z: any): boolean
+	local w = znalezione
+	if w == nil then
+		return false
+	end
+	for _, p in ipairs(z.przedmioty) do
+		if w[p.id] then
+			return true
+		end
+	end
+	for _, p in ipairs(Przedmioty.przedmioty) do
+		if p.sklep and p.zestaw == z.id and w[p.id] then
+			return true
+		end
+	end
+	return false
 end
 
 local katalogId: { [string]: any } = {}
@@ -555,14 +579,14 @@ local function grupyKrainy(klasa: string, k: string): { Grupa }
 	if okGladkie then
 		for _, z in ipairs((Gladkie :: any).zestawy) do
 			local wKrainie = if k == "unique" then (z.kraina == "" or z.rzadkosc == "unique") else (z.kraina == k and z.rzadkosc ~= "unique")
-			if z.klasa == klasa and wKrainie then
+			if z.klasa == klasa and wKrainie and (not z.sklep or maZeSklepu(z)) then
 				local g: Grupa = { nazwa = string.upper(z.nazwa), lv = if z.poziom then "Lv " .. tostring(z.poziom) .. "+" else nil,
 					rzadkosc = z.rzadkosc, kafle = {} }
 				for _, p in ipairs(bronieZestawu[z.id] or {}) do
 					table.insert(g.kafle, { id = p.id, nazwa = p.nazwa, slot = p.slot, rzadkosc = z.rzadkosc })
 				end
 				for _, p in ipairs(z.przedmioty) do
-					table.insert(g.kafle, { id = p.id, nazwa = p.nazwa, slot = p.slot, przymiarka = true, rzadkosc = z.rzadkosc })
+					table.insert(g.kafle, { id = p.id, nazwa = p.nazwa, slot = p.slot, przymiarka = not z.bezModelu, rzadkosc = z.rzadkosc })
 				end
 				dodaj(g)
 			end
@@ -574,7 +598,7 @@ local function grupyKrainy(klasa: string, k: string): { Grupa }
 		for _, p in ipairs(Przedmioty.przedmioty) do
 			local krainaP = if p.stopien == "start" then "las" else p.stopien
 			if p.pula and not p.gladka and (p.slot == "Weapon" or p.slot == "OffHand") and krainaP == k
-				and table.find(p.klasy, klasa) and not uzyte[p.id] and not p.tylkoStart then
+				and table.find(p.klasy, klasa) and not uzyte[p.id] and not p.tylkoStart and not p.sklep then
 				table.insert(l, p)
 			end
 		end

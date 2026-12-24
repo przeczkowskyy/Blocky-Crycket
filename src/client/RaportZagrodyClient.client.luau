@@ -22,7 +22,7 @@ local okG, Gwiazdki = pcall(require, script.Parent:WaitForChild("GwiazdkiPetow")
 
 local ATRYBUT = "RaportZagrody"
 local SPOKOJ_S = 1.5 -- tyle ekran ma być wolny, zanim okno się otworzy
-local RZADKOSC = { pospolity = "common", zwykly = "uncommon", rzadki = "rare", epicki = "epic", legendarny = "legendary" }
+local RZADKOSC = { pospolity = "common", zwykly = "uncommon", rzadki = "rare", epicki = "epic", legendarny = "legendary", unikat = "unique" }
 local SRODEK = Vector2.new(0.5, 0.5)
 
 local player = Players.LocalPlayer

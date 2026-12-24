@@ -24,6 +24,8 @@
    TreningGra, Trwa chmur, ekrany), wiadomości klient–serwer w obie strony, pola danych używane przez klienta.
 7. Kontrola Luau (z wykryciem zepsutego pliku), zbuduj.py --sucho, kod do Studio parsuje się, proba_play --sprawdz,
    brak ścieżek lokalnych.
+8. Jajko premium za Robuxy (D-332): szanse, nazwy i premie = src/shared/SklepRobuxDane.luau (Dane.Jajko), losowanie bez
+   wpływu litości i szczęścia, nie da się go kupić za Rybki.
 """
 import json
 import math
@@ -51,6 +53,11 @@ import progresja  # noqa: E402
 LM = SLP.luau_mini()
 D = DP.dane_z_przypadkami()
 U = DP.ustawienia()
+# D-332 (Paweł 24.12.2026): pety jajka premium za Robuxy są poza jajkami za Rybki; dopóki nie ma ich modeli 3D, mają rig
+# innego peta (zastepczy_rig) — testy pul, cen i modeli dotyczą NORMALNE, a jajka premium pilnuje TestJajkaPremium (8)
+NORMALNE = [p for p in U["pety"] if not p.get("premium")]
+Z_MODELEM = [p for p in U["pety"] if not p.get("zastepczy_rig")]
+RZ_JAJEK = [r["id"] for r in U["rzadkosci"] if r["id"] != "unikat"]
 ZR = os.path.join(PAKIET, "zrodla")
 # Limit części jednego peta (test_2a). Do 29.11.2026: 45. Od 29.11.2026 150 — Karol na sesji głównej (18:59, pytanie 129,
 # wariant a): „niechaj wgra wszystkie te pety, które zrobiłeś i przygotowałeś, bez problemu”; przebudowane pety Pawła
@@ -95,7 +102,7 @@ class TestDanych(unittest.TestCase):
         self.assertEqual(len(pliki), 1 + len(U["pety"]))   # od 26.11.2026 bez rigów jajek
 
     def test_1b_szanse_i_cena_z_kalkulatora(self):
-        rz = [r["id"] for r in U["rzadkosci"]]
+        rz = RZ_JAJEK
         w_pulach = []
         for j in D["jajka"]:
             oczek = list(progresja.ZALOZENIA["szanse_jajka"])
@@ -107,12 +114,13 @@ class TestDanych(unittest.TestCase):
             # rzadkości w kolejności puli (pospolity … legendarny) — rzadszy pet = mniejsza szansa
             self.assertEqual([LP.pet(D, s["pet"])["rzadkosc"] for s in j["szanse"]], rz, j["id"])
             w_pulach += [s["pet"] for s in j["szanse"]]
-        self.assertEqual(sorted(w_pulach), sorted(p["id"] for p in U["pety"]), "każdy pet w puli dokładnie jednego jajka")
+        self.assertEqual(sorted(w_pulach), sorted(p["id"] for p in NORMALNE), "każdy pet w puli dokładnie jednego jajka")
         self.assertEqual(D["jajka"][0]["cena"]["kalkulator"], progresja.ZALOZENIA["ceny_jajek"][0])
         self.assertEqual([j["kraina"] for j in D["jajka"]], ["las", "bagno", "dzungla", "pustynia", "gory"])
         self.assertIn(D["licznik_ceny"]["tryb"], ("osobny", "wspolny"))
         for p in D["pety"]:
-            self.assertEqual(LP.jajko_peta(D, p["id"])["id"], p["jajko"])
+            if not p.get("premium"):
+                self.assertEqual(LP.jajko_peta(D, p["id"])["id"], p["jajko"])
 
     def test_1d_wybieg_z_legowisk(self):
         """26.11.2026: pety chodzą luzem — prostokąt wybiegu z miejsc petów na mapie i marginesów; klient ma spacer
@@ -235,7 +243,7 @@ class TestDanych(unittest.TestCase):
         widoczne += [v["en"] for v in U["sprzedaz"]["teksty"].values()] + U["sprzedaz"]["formy_peta"]["en"]
         for x in widoczne:
             self.assertIsNone(pl.search(x), "polski napis dla gracza: %r" % x)
-        self.assertEqual([r["nazwa"] for r in U["rzadkosci"]], ["Common", "Uncommon", "Rare", "Epic", "Legendary"],
+        self.assertEqual([r["nazwa"] for r in U["rzadkosci"]], ["Common", "Uncommon", "Rare", "Epic", "Legendary", "Unique"],
                          "te same nazwy rzadkości co Indeks Pawła")
         self.assertEqual([j["tytul"] for j in U["jajka"]], ["FOREST EGG", "SWAMP EGG", "JUNGLE EGG", "DESERT EGG", "PEAK EGG"],
                          "te same tytuły co tablice jajek Pawła")
@@ -249,7 +257,7 @@ class TestDanych(unittest.TestCase):
         # kupno jajka i sprzedaż peta nie może się opłacić ani wyjść na zero w żadnym trybie ceny i przy żadnej liczbie
         # kupionych jajek (cena jajka nigdy nie spada poniżej podłogi)
         S = U["sprzedaz"]
-        kolejnosc = [r["id"] for r in U["rzadkosci"]]
+        kolejnosc = RZ_JAJEK
         poprz = None
         for j in D["jajka"]:
             dol = j["podloga_ceny"]
@@ -336,7 +344,7 @@ class TestModeli(unittest.TestCase):
         cls.rigi = DP.rigi(U)
 
     def test_2a_klipy_i_czesci(self):
-        for p in U["pety"]:
+        for p in Z_MODELEM:
             R = self.rigi[p["id"]]
             # 29.11.2026 (Paweł: animacje rzadkich petów): epickie i legendarne mają też „popis” (bez pętli) — gra
             # puszcza go co kilka sekund w spoczynku razem z efektem rzadkości (efekty_rzadkosci w ustawieniach)
@@ -358,7 +366,7 @@ class TestModeli(unittest.TestCase):
             self.assertIsNotNone(R["glowa"], p["id"])
             self.assertTrue(1.4 <= R["wysokosc"] <= 3.4, (p["id"], R["wysokosc"]))
         # 26.11.2026: rigów jajek z klocków nie ma (jajka mają scenkę Pawła) — tylko pety
-        self.assertEqual(set(self.rigi), {p["id"] for p in U["pety"]})
+        self.assertEqual(set(self.rigi), {p["id"] for p in Z_MODELEM})
 
     def test_2b_rozne_sylwetki_i_efektowniejsze_rzadsze(self):
         wymiary = []
@@ -379,7 +387,7 @@ class TestModeli(unittest.TestCase):
         self.assertEqual(len(set(wymiary)), len(wymiary), wymiary)
 
     def test_2c_plansze_i_portrety_z_blendera(self):
-        modele = [(p["id"], p["id"]) for p in U["pety"]]
+        modele = [(p["id"], p["id"]) for p in Z_MODELEM]
         for folder, mid in modele:
             for przyrostek in ("_plansza.jpg", "_bohater.jpg", "_ikona.png", ".glb", ".fbx"):
                 sciezka = os.path.join(REPO, "swiat", "postacie", "wynik", folder, mid + przyrostek)
@@ -699,8 +707,10 @@ class TestZagrody(unittest.TestCase):
         self.assertEqual(LP.stawka(D, "obcy"), 0)
 
     def test_3h_kto_stoi_w_zagrodzie(self):
-        ids = [p["id"] for p in D["pety"]]
+        ids = [p["id"] for p in D["pety"] if not p.get("premium")]
         kopie = {x: 1 for x in ids}
+        # D-332: pet Unique z jajka premium stoi przed legendarnymi (najwyższa rzadkość)
+        self.assertEqual(LP.w_zagrodzie(D, dict(kopie, prism_pegasus=1), None, None, 2), ["prism_pegasus", "yeti_maluch"])
         # najrzadsze: legendarne trzech jajek, potem epickie; przy tej samej rzadkości wyższa stawka (dalszy biom)
         st = LP.w_zagrodzie(D, kopie, None, None, 8)
         self.assertEqual(st[:5], ["yeti_maluch", "sfinksik", "jaguarek", "perlowa_wydra", "jelonek_gaju"])   # 21.12: + Góry
@@ -2001,6 +2011,113 @@ class TestKontroli(unittest.TestCase):
                     tekst = czytaj(korzen, p)
                     for z in ("C:" + "\\Users", "C:" + "/Users", "/" + "Users/", "App" + "Data", "One" + "Drive"):
                         self.assertNotIn(z, tekst, "%s/%s" % (os.path.basename(korzen), p))
+
+
+# ============================================================================================== 8. jajko premium (D-332)
+@unittest.skipIf(LM is None, "brak tools/walka/luau_mini.py — Luau nie wykonany")
+class TestJajkaPremium(unittest.TestCase):
+    """Jajko za Robuxy z jawnymi szansami: to, co okno pokazuje graczowi, musi być tym, co losuje serwer."""
+    # rzadkość w danych petów → w oknie sklepu; statystyka → skrót na karcie (D-252)
+    RZ = {"rzadki": "rare", "epicki": "epic", "legendarny": "legendary", "unikat": "unique"}
+    SKROT = {"Strength": "STR", "Luck": "LUCK", "Intelligence": "INT", "Armor": "ARM", "Dexterity": "DEX", "Constitution": "CON"}
+
+    @classmethod
+    def setUpClass(cls):
+        import luau_typy as LT
+        cls.oferta = LT.modul_danych(os.path.join(REPO, "src", "shared", "SklepRobuxDane.luau"))["Jajko"]
+        cls.jajko = D["jajkaPremium"][0]
+
+    def test_8a_oferta_zgodna_z_losowaniem(self):
+        self.assertEqual(len(D["jajkaPremium"]), 1)
+        self.assertEqual((self.oferta["id"], self.oferta["nazwa"]), (self.jajko["id"], self.jajko["tytul"]))
+        self.assertEqual([(x["pet"], x["szansa"]) for x in self.oferta["pety"]],
+                         [(s["pet"], round(s["szansa"] * 100, 9)) for s in self.jajko["szanse"]],
+                         "szanse w oknie = szanse serwera")
+        self.assertEqual([x["szansa"] for x in self.oferta["pety"]], [36, 26, 20, 12, 5, 1], "D-332")
+        self.assertEqual(sum(x["szansa"] for x in self.oferta["pety"]), 100)
+        self.assertEqual([(z_["jajek"], z_["cena"], z_["rodzaj"]) for z_ in self.oferta["zakupy"]],
+                         [(1, 99, "produkt"), (5, 449, "produkt"), (10, 799, "produkt")])
+        ikony = czytaj(REPO, "src", "shared", "IkonyPetow.luau")
+        for x in self.oferta["pety"]:
+            p = LP.pet(D, x["pet"])
+            self.assertEqual((x["nazwa"], x["rzadkosc"]), (p["nazwa"].upper(), self.RZ[p["rzadkosc"]]), x["pet"])
+            procent = p["skill"]["mod"]["procent"]
+            if "stat" in x:
+                self.assertEqual(list(procent), [x["stat"]], x["pet"])
+                self.assertEqual(x["premia"], "+%d%% %s" % (round(procent[x["stat"]] * 100), self.SKROT[x["stat"]]), x["pet"])
+            else:
+                self.assertEqual(set(procent), set(self.SKROT), x["pet"])
+                self.assertEqual({x["premia"]}, {"+%d%% ALL STATS" % round(v * 100) for v in procent.values()}, x["pet"])
+            self.assertRegex(ikony, r"%s = \"rbxassetid://\d+\"" % x["pet"])
+
+    def test_8b_poza_jajkami_za_rybki(self):
+        premium = {s["pet"] for s in self.jajko["szanse"]}
+        self.assertEqual(premium, {p["id"] for p in U["pety"] if p.get("premium")})
+        self.assertNotIn(self.jajko["id"], [j["id"] for j in D["jajka"]])
+        for j in D["jajka"]:
+            self.assertFalse(premium & set(j["pula"]), j["id"])
+        self.assertFalse({"cena", "litosc", "atrybuty"} & set(self.jajko), "bez ceny w Rybkach i bez litości")
+        self.assertIsNone(LP.jajko(D, self.jajko["id"]))
+        # kopia peta premium sprzedaje się za 1 Rybkę: Robuxów nie da się zamienić na Rybki (D-307)
+        self.assertEqual({LP.cena_sprzedazy(D, x) for x in premium}, {1})
+        for x in premium:                       # rig (własny albo zastępczy) jest w pakiecie, więc pet stoi w grze bez błędu
+            self.assertTrue(os.path.isfile(os.path.join(ZR, "rigi", "Rig_%s.luau" % x)), x)
+
+    def test_8c_rozklad_luau_i_python(self):
+        """120 tys. losowań prawdziwej logiki Luau: częstości zgodne z jawnymi szansami i z lustrem w Pythonie."""
+        import atrapa_roblox as AR
+        sw = AR.Swiat()
+        Dl = sw.it.wykonaj(DANE_LUAU, "DanePetow")[0]
+        Ll = sw.it.wykonaj(LOGIKA, "LogikaPetow")[0]
+        jl = sw.wolaj(Ll.get("jajkoPremium"), Dl, self.jajko["id"])[0]
+        los, n, licz = random.Random(332), 120000, {}
+        for _ in range(n // 1000):
+            losy = [los.random() for _ in range(1000)]
+            lu = LM.z_luau(sw.wolaj(Ll.get("losujPremium"), Dl, jl, LM.do_luau(losy))[0])
+            self.assertEqual(lu, LP.losuj_premium(D, self.jajko, losy))
+            for x in lu:
+                licz[x] = licz.get(x, 0) + 1
+        for s in self.jajko["szanse"]:
+            sigma = (s["szansa"] * (1 - s["szansa"]) / n) ** 0.5
+            self.assertLess(abs(licz[s["pet"]] / n - s["szansa"]), 4.5 * sigma, (s, licz))
+
+    def _serwer(self, **k):
+        s = TestSerweraOffline("uruchom")
+        s.uruchom(**k)
+        return s
+
+    def test_8d_prawdziwy_serwer_petow(self):
+        s = self._serwer(zloto=100000)
+        # za Rybki się nie da: haczyk scenki jajek nie zna jajka premium i nic nie pobiera
+        w = s.hak("kup", s.gracz.t, self.jajko["id"], {"bezPokazu": True})
+        self.assertFalse(w.get("ok"), w)
+        self.assertEqual((s.atr("Gold"), s.atr("PetyLiczba")), (100000, 0))
+        # litość na maksimum i węzły drzewka (szczęście, gniazdo, bliźniak) nie ruszają jawnych szans ani liczby petów
+        for j in D["jajka"]:
+            s.hak("litosc", s.gracz.t, {j["id"]: 500})
+        for a in ("ST_EggLuck", "ST_EggTwin", "ST_EggNest"):
+            s.gracz.ustaw(a, 100)
+        licz, n = {}, 60
+        for _ in range(n):
+            w = s.hak("premium_losuj", s.gracz.t, self.jajko["id"], 100)
+            self.assertTrue(w["ok"])
+            self.assertEqual(len(w["wyniki"]), 100)
+            for x in w["wyniki"]:
+                licz[x["pet"]] = licz.get(x["pet"], 0) + 1
+        self.assertEqual(s.atr("PetyLiczba"), 0, "samo losowanie niczego nie daje")
+        for sz in self.jajko["szanse"]:
+            sigma = (sz["szansa"] * (1 - sz["szansa"]) / (n * 100)) ** 0.5
+            self.assertLess(abs(licz.get(sz["pet"], 0) / (n * 100) - sz["szansa"]), 4.5 * sigma, licz)
+        self.assertEqual(set(w["wyniki"][0]), {"pet", "nazwa", "rzadkosc", "rzadkoscNazwa", "kolor", "skill"})
+        # przyznanie: nowy gatunek raz, kopie liczone, obcy pet wraca w reszcie
+        w = s.hak("premium_daj", s.gracz.t, ["gummy_cub", "gummy_cub", "prism_pegasus", "zoledziak", "obcy"])
+        self.assertEqual([(d["pet"], d["nowy"], d["kopie"]) for d in w["dane"]],
+                         [("gummy_cub", True, 1), ("gummy_cub", False, 2), ("prism_pegasus", True, 1)])
+        self.assertEqual(w["reszta"], ["zoledziak", "obcy"], "z zakupu tylko pety premium")
+        self.assertEqual(s.atr("Gold"), 100000)
+        for zle in (0, -1, 1.5, 101, "3", None):
+            self.assertFalse(s.hak("premium_losuj", s.gracz.t, self.jajko["id"], zle)["ok"], zle)
+        self.assertFalse(s.hak("premium_losuj", s.gracz.t, "jajko_lesne", 1)["ok"])
 
 
 if __name__ == "__main__":

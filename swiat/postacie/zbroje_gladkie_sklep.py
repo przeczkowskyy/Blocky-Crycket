@@ -205,6 +205,12 @@ def indeks_luau():
     lista = [x for x in zestawy() + zestawy_lasu() + zestawy_lasu("zbroje_gladkie_pustynia_sklep.json", "pustynia")
              + zestawy_lasu("zbroje_gladkie_gory_sklep.json", "gory")   # Karol 21.12 (zadanie: Góry — D-319): sety_gory_sklep.py
              if all((zasoby.get(p["id"]) or {}).get("asset") for p in x[1]["przedmioty"])]
+    # D-333 (Paweł 24.12.2026): legendarne sety za Robuxy (sety_premium_sklep.py) — pole sklep = true: okno Index pokazuje
+    # je dopiero, gdy gracz ma choć jedną część; bez modelu 3D (bezModelu = true) nie da się ich przymierzyć
+    premium = zestawy_lasu("zbroje_gladkie_premium_sklep.json", "bagno")
+    bez_modelu = {x[0] for x in premium if not all((zasoby.get(p["id"]) or {}).get("asset") for p in x[1]["przedmioty"])}
+    sklepowe = {x[0] for x in premium}
+    lista += premium
     lista.sort(key=lambda x: ({"las": 0, "bagno": 1, "dzungla": 2, "pustynia": 3, "gory": 4}.get(x[2], 5), KOLEJNOSC[x[3]]))   # stabilne
     linie = ["-- WYGENEROWANE przez swiat/postacie/zbroje_gladkie_sklep.py — nie edytuj ręcznie.",
              "-- Zbroje gładkie (wzory w ReplicatedStorage.ZbrojeKota, ubiera je Shared.StrojeKotaSiatki) w oknie Index:",
@@ -212,8 +218,9 @@ def indeks_luau():
              "-- Shared.IndeksPrzedmioty. Status: propozycja (Paweł 4.12.2026: „dodawaj też do indeksu”).",
              "return {", "\tzestawy = {"]
     for zid, z, kraina, gra, _ms, _mc, poziom, en in lista:
-        linie.append("\t\t{ id = %s, nazwa = %s, klasa = %s, kraina = %s, rzadkosc = %s, poziom = %d, przedmioty = {"
-                     % (_lua(zid), _lua(en), _lua(KLASA_GRY[z["klasa"]]), _lua(kraina or ""), _lua(gra), poziom))
+        linie.append("\t\t{ id = %s, nazwa = %s, klasa = %s, kraina = %s, rzadkosc = %s, poziom = %d, %sprzedmioty = {"
+                     % (_lua(zid), _lua(en), _lua(KLASA_GRY[z["klasa"]]), _lua(kraina or ""), _lua(gra), poziom,
+                        ("sklep = true, " if zid in sklepowe else "") + ("bezModelu = true, " if zid in bez_modelu else "")))
         for p in z["przedmioty"]:
             linie.append("\t\t\t{ id = %s, nazwa = %s, slot = %s }," % (_lua(p["id"]), _lua(p.get("nazwa_en") or p["nazwa"]),
                                                                        _lua(SLOT[p["rzecz"]])))

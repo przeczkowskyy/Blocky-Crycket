@@ -155,9 +155,28 @@ def main():
             f"stopien = {lua_str(x.get('stopien') or '')}, poziom = {x.get('poziom', 1)}, cena = {x.get('cena', 0)}, "
             f"sprzedawany = {'true' if x.get('sprzedawany') else 'false'}, pula = true, gladka = true, "
             f"baza = {lua_staty(x.get('baza') or {})}, krok = {lua_staty(x.get('krok') or {})} }},")
+    # D-333 (Paweł 24.12.2026): legendarne sety klas za Robuxy (swiat/postacie/sety_premium_sklep.py). Pole sklep = true:
+    # okno Index pokazuje je dopiero po zdobyciu, atrapa kuźni ich nie wykuwa. `baza` to od razu liczby gotowej części
+    # (Legendary, ocena startowa F: dawne punkty × skala × 2), bo przedmiot ma zawsze te same statystyki — z nich okno
+    # sklepu pokazuje kartę części, której gracz jeszcze nie ma.
+    sklep = []
+    for plik in ("bronie_premium_sklep.json", "zbroje_gladkie_premium_sklep.json"):
+        sciezka = ROOT / "swiat/postacie" / plik
+        if sciezka.exists():
+            sklep += json.loads(sciezka.read_text(encoding="utf-8"))["przedmioty"]
+    mnoznik = json.loads((ROOT / "swiat/kuznia/ustawienia.json").read_text(encoding="utf-8"))["rzadkosci"]["legendary"]["mnoznik"]
+    for x in sklep:
+        gotowe_staty = {k: (round(v * mnoznik, 2) if k == "tarcza" else int(v * SKALA * mnoznik + 0.5)) for k, v in x["baza"].items()}
+        bron = x["slot"] in ("Weapon", "OffHand")
+        linie.append(
+            f"\t\t{{ id = {lua_str(x['id'])}, nazwa = {lua_str(x['nazwa_en'])}, klasy = {{ {lua_str(KLASA_GRY[x['klasa']])} }}, "
+            f"slot = {lua_str(x['slot'])}, stopien = {lua_str(x['stopien'])}, poziom = {x['poziom']}, cena = 0, "
+            f"sprzedawany = false, pula = true, sklep = true, "
+            + (f"zestaw = {lua_str(x['sklep'])}, ikona = {lua_str(x['ikona_roblox'])}, " if bron else "gladka = true, ")
+            + f"baza = {lua_tab(gotowe_staty)}, krok = {{  }} }},")
     linie += ["\t},", "}", ""]
     LUAU.write_text("\n".join(linie), encoding="utf-8")
-    print("ok", LUAU.relative_to(ROOT), len(it) - len(zastapione), "przedmiotów katalogu +", len(pula), "z puli +", len(gladkie), "zbroi gładkich")
+    print("ok", LUAU.relative_to(ROOT), len(it) - len(zastapione), "przedmiotów katalogu +", len(pula), "z puli +", len(gladkie), "zbroi gładkich +", len(sklep), "z setów za Robuxy")
     if "--bez-ikon" in sys.argv:   # same dane (bez ponownego przycinania ikon z renderów Blendera)
         return
 

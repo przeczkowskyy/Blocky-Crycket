@@ -151,6 +151,27 @@ return {
 			{ id = "legenda_arcydruid_pas", nazwa = "Ancient Toad Archdruid Belt", slot = "Belt" },
 			{ id = "legenda_arcydruid_buty", nazwa = "Ancient Toad Archdruid Boots", slot = "Boots" },
 		} },
+		{ id = "set_lionheart", nazwa = "Lionheart", klasa = "Warrior", kraina = "bagno", rzadkosc = "legendary", poziom = 17, sklep = true, bezModelu = true, przedmioty = {
+			{ id = "lionheart_helm", nazwa = "Lion Mane Helm", slot = "Helmet" },
+			{ id = "lionheart_zbroja", nazwa = "Royal Lion Plate", slot = "Chest" },
+			{ id = "lionheart_rekawice", nazwa = "Golden Claw Gauntlets", slot = "Gloves" },
+			{ id = "lionheart_pas", nazwa = "Pride Belt", slot = "Belt" },
+			{ id = "lionheart_buty", nazwa = "Lion Paw Greaves", slot = "Boots" },
+		} },
+		{ id = "set_kitsune", nazwa = "Kitsune", klasa = "Scout", kraina = "bagno", rzadkosc = "legendary", poziom = 17, sklep = true, bezModelu = true, przedmioty = {
+			{ id = "kitsune_helm", nazwa = "Fox Mask Hood", slot = "Helmet" },
+			{ id = "kitsune_zbroja", nazwa = "Nine-Tail Cloak", slot = "Chest" },
+			{ id = "kitsune_rekawice", nazwa = "Foxpaw Gloves", slot = "Gloves" },
+			{ id = "kitsune_pas", nazwa = "Spirit Bell Sash", slot = "Belt" },
+			{ id = "kitsune_buty", nazwa = "Moonstep Boots", slot = "Boots" },
+		} },
+		{ id = "set_prism", nazwa = "Prism Archmage", klasa = "Mage", kraina = "bagno", rzadkosc = "legendary", poziom = 17, sklep = true, bezModelu = true, przedmioty = {
+			{ id = "prism_helm", nazwa = "Prism Crown Hat", slot = "Helmet" },
+			{ id = "prism_zbroja", nazwa = "Prismweave Robe", slot = "Chest" },
+			{ id = "prism_rekawice", nazwa = "Shardlight Gloves", slot = "Gloves" },
+			{ id = "prism_pas", nazwa = "Rainbow Core Belt", slot = "Belt" },
+			{ id = "prism_buty", nazwa = "Crystal Boots", slot = "Boots" },
+		} },
 		{ id = "dzungla_turysta", nazwa = "Machete Tourist", klasa = "Warrior", kraina = "dzungla", rzadkosc = "common", poziom = 21, przedmioty = {
 			{ id = "dzungla_turysta_helm", nazwa = "Pinwheel Pith Helmet", slot = "Helmet" },
 			{ id = "dzungla_turysta_klata", nazwa = "Pineapple Shirt and Vest", slot = "Chest" },
