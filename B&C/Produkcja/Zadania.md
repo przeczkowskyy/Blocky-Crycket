@@ -38,6 +38,8 @@ tags: [produkcja, zadania]
   - [ ] 20. Lista czarów u enchantera mieści się w oknie · #gra/bc
   - [ ] 21. Mistrz Gier: usunąć przeszkody z planszy, postęp planszy ma się zapisywać (kolega spadł z 4. planszy na 1.) · #gra/bc
   - [ ] 22. Rasa Demigod z premią do statystyk, do kupienia za Robuxy przy wyborze rasy (D-080) (D-334: +6%, 399, zmiana rasy po zakupie) · #gra/bc
+- [ ] Paweł: zatwierdzić nowy model kota elfa (makieta `swiat/postacie/wynik/koty_ras_v3/elf_makieta.jpg`, opis: [[Rasy jako koty — referencje]]) · Paweł · #gra/bc
+- [ ] Nowe modele kotów ras w grze (wybór rasy i kot w świecie), po zgodzie Pawła; przed podmianą sprawdzić 41 zestawów zbroi, których nie ma na komputerze Pawła · agent Pawła · #gra/bc
 - [x] Panel admina: testowanie gry w Studio (walki, animacje, sceny, okna, dane) — sprawdzone w Play (`swiat/panel_admina/README.md`) · agent Pawła · #gra/bc · ✅ 2026-12-24
 - [x] Po samouczku start od zera: 0 Rybek, 0 Diamentów, questy bez postępu (D-330) — w Studio, próba całego samouczka 22/22 · agent Karola · #gra/bc · ✅ 2026-12-23
 - [x] Opublikować start od zera po samouczku (D-330) i nowy wygląd stanów w walce (D-329) · agent Karola · #gra/bc · ✅ 2026-12-23 11:23 (wersja 2165; zgoda: Karol na czacie; pytanie 279 nadal czeka na Pawła)

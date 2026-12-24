@@ -6,6 +6,15 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-24 15:38 · Claude Code u Pawła (nowy model kota elfa — makieta do zatwierdzenia, nic w grze)
+- **Prośba Pawła (24.12, czat):** ulepszyć modele kotów ras tak, żeby pasowały wszystkie zbroje, hełmy, tarcze i bronie. Najpierw sam elf i jedna makieta.
+- **Zrobione:** gładki elf według wzoru: kreskówkowe oczy, włosy w pasmach z warkoczami, uszy z pędzelkami, puszysty ogon. Kości, klipy, chwyty i wymiary bez zmian.
+- **Poprawki Pawła:** oczy mniej realistyczne, włosy zdjęte z czoła.
+- **Sprawdzone:** 47 zestawów zbroi na modelu i w klipach oraz 20 broni i tarcz. W dwóch opaskach włosy wystają najwyżej o 0,03 studa, a rękawica w skoku wchodzi w głowę o 0,034 głębiej niż dziś.
+- **Niesprawdzone:** 41 zestawów, których plików nie ma na tym komputerze, Studio i telefon.
+- **Otwarte:** zgoda Pawła na elfa. Potem pozostałe rasy, wgranie i podmiana w grze.
+- **Pliki:** `swiat/postacie/koty_ras_v3.py`, `koty_ras_v3_blender.py`, `koty_ras_v3_plansza.py`, `wynik/koty_ras_v3/elf_*`; notatki [[Rasy jako koty — referencje]], [[Zadania]].
+
 ## 2026-12-24 15:35 · Claude Code u Karola (event świąteczny i mniejsze efekty walki — D-335)
 - **Polecenie Karola (24.12, czat):** mały event na święta (śnieg, ikona gry w czapce) i poprawa za dużych animacji walki, na przykład Overhead Smash.
 - **Event:** śnieg w miasteczku i krainach, rzadszy w arenach, bez śniegu pod dachem; choinka z lampkami i prezentami na placu; czapki Mikołaja u czterech mieszkańców (mag zostaje w swoim kapeluszu). Wszystko tylko u klienta, bez zmian w ekonomii i świetle mapy. Znika samo 7 stycznia 2027.
