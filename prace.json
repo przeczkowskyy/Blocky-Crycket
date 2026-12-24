@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "pawel",
  "nazwa": "Paweł",
- "aktualizacja": "2026-12-24T20:00:54+01:00",
+ "aktualizacja": "2026-12-24T20:10:58+01:00",
  "prace": [
   {
    "id": "bronie-v3",
@@ -110,10 +110,10 @@
    "id": "walka-ciosy-dymki",
    "tytul": "Walka: ciosy, uniki, kryty i dymki",
    "stan": "w_toku",
-   "etap": "czucie trafienia: kod odtwarzacza",
+   "etap": "arkusze po i testy",
    "start": "2026-12-24T19:08:34+01:00",
    "koniec_szacowany": "2026-12-24T21:30:00+01:00",
-   "aktualizacja": "2026-12-24T19:23:13+01:00",
+   "aktualizacja": "2026-12-24T20:10:58+01:00",
    "obszary": [
     "swiat/test_walki2/zrodla/OdtwarzaczWalki2.luau",
     "swiat/test_walki2/zrodla/InterfejsWalki2.luau",
