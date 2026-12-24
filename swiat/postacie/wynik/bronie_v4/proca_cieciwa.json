@@ -1,0 +1,35 @@
+{
+ "rodzaj": "proca",
+ "gora": [
+  -0.67,
+  1.09,
+  0.185
+ ],
+ "dol": [
+  0.455,
+  1.19,
+  0.185
+ ],
+ "srodek": [
+  -0.1,
+  0.74,
+  0.4
+ ],
+ "promien": 0.034,
+ "kolor": "D8453C",
+ "swieci": false,
+ "kieszonka": {
+  "rozmiar": [
+   0.4,
+   0.24,
+   0.23
+  ],
+  "kolor": "66524C",
+  "siatka": "Guma_Kieszonka"
+ },
+ "kamyk": {
+  "rozmiar": 0.17,
+  "kolor": "8D949C"
+ },
+ "zrodlo": "swiat/postacie/bronie_ikony_v4_luki.py: gumki (Beam) poza siatką, koszyczek jako osobna siatka"
+}

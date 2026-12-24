@@ -105,6 +105,19 @@ def korekty_kota():
 
 KOREKTY_KOTA = korekty_kota()
 
+# ŁUK W ŁAPIE KOTA — chwyt MODELU łuku, jeden dla wszystkich łuków (D-345, Paweł 24.12.2026: „zwrócić uwagę na trzymanie
+# łuku”). Wpis „luk” wyżej zostaje bez zmian: z niego liczą się klipy (kot_walka.luk_w_chwycie) i zaczep PociskLuk
+# (test_walki2/aktorzy.punkt_luku), a w chwili strzału jest w nich pochylony o ok. 30°. Model łuku jest w łapie obrócony
+# względem niego o Rx(−20°) · Rz(10°) · Ry(10°), więc przy naciągu stoi do 10° od pionu, a majdan leży w pięści
+# (0,08 studa niżej w łapce). Nowe łuki nie dostają własnego pochylenia — kształt majdanu dopasowuje się w modelu.
+# Pomiar i bramki: swiat/postacie/luki_trzymanie.py; ta sama wartość: bronie_ikony_v4_luki_kostury.CHWYT_LUKU.
+LUK_W_LAPIE = ("LeftGripAttachment", (0.0, 0.0, 0.08), (66.22, 115.09, 33.35))
+
+
+def korekta_modelu(rodzaj):
+    """(zaczep kota, pos, obrot) MODELU broni w łapie: łuk — LUK_W_LAPIE, inne rodzaje — KOREKTY_KOTA."""
+    return LUK_W_LAPIE if rodzaj == "luk" else KOREKTY_KOTA[rodzaj]
+
 
 def dla_gry(korekty):
     """Rodzaje chwytu do danych gry (ekwipunek.json): {rodzaj: {lapa, zaczep_standardowy, opis, kot: {zaczep, pos,

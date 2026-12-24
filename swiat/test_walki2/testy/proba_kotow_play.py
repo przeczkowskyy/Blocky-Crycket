@@ -105,7 +105,12 @@ while os.clock() - t0 < 170 do
 		if bron and dlon then
 			local najbl = math.huge
 			for _, p in bron:GetDescendants() do
-				if p:IsA("BasePart") then najbl = math.min(najbl, (p.Position - dlon.Position).Magnitude) end
+				if p:IsA("BasePart") then
+					-- do najbliższego miejsca pudełka części (broń z jednej siatki ma środek daleko od chwytu)
+					local q, h = p.CFrame:PointToObjectSpace(dlon.Position), p.Size / 2
+					local naj = Vector3.new(math.clamp(q.X, -h.X, h.X), math.clamp(q.Y, -h.Y, h.Y), math.clamp(q.Z, -h.Z, h.Z))
+					najbl = math.min(najbl, (q - naj).Magnitude)
+				end
 			end
 			table.insert(odBroni, math.floor(najbl * 100) / 100)
 		end
@@ -166,7 +171,9 @@ for _, klucz in { "wojownik", "zwiadowca" } do
 		end
 		local mm = {}
 		for n, v in maks do mm[n] = math.floor(v) end
-		w.klipy[akcja] = { klip = nazwa, dlugosc = math.floor(dl * 1000) / 1000, tabela = wpis.dlugosci[nazwa], ruch = mm }
+		-- rodzaj broni w łapie podmienia klip (D-222: proca gra „atak_proca”), więc porównujemy klip naprawdę zagrany
+		local zagrany = tor and tor.nazwa or nazwa
+		w.klipy[akcja] = { klip = zagrany, dlugosc = math.floor(dl * 1000) / 1000, tabela = wpis.dlugosci[zagrany], ruch = mm }
 	end
 	w.zagrane = a.model:GetAttribute("ZagraneKlipy")
 	a:zniszcz()
@@ -272,7 +279,7 @@ def main():
                     kl = w.get("klient") or {}
                     ok = (not w.get("brak") and "Tail" in kosci and "LeftEar" in kosci and "StaffPivot" in kosci
                           and w.get("rasa") == rasa and (w.get("rasaBryly") or 0) > 0
-                          and len(bron) == 1 and spaw == ["StaffPivot"] and od and sorted(od)[len(od) // 2] < 0.6
+                          and len(bron) == 1 and spaw and "StaffPivot" in spaw and set(spaw) <= {"StaffPivot", "Siatka"} and od and sorted(od)[len(od) // 2] < 0.6
                           and len(set(katy)) > 5 and "idle" in nazwy and w.get("koniecFazy")
                           and kl.get("wynik") not in (None, "") and not kl.get("many") and not kl.get("paski")
                           and not kl.get("bledy"))

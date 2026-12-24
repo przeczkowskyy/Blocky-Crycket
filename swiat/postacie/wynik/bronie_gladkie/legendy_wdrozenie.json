@@ -103,12 +103,12 @@
    "pos": [
     0.0,
     0.0,
-    0.0
+    0.08
    ],
    "obrot": [
-    90.0,
-    90.0,
-    0.0
+    66.22,
+    115.09,
+    33.35
    ],
    "pochylenie": null
   },
@@ -350,12 +350,12 @@
    "pos": [
     0.0,
     0.0,
-    0.0
+    0.08
    ],
    "obrot": [
-    90.0,
-    90.0,
-    0.0
+    66.22,
+    115.09,
+    33.35
    ],
    "pochylenie": null
   },
@@ -600,13 +600,13 @@
    "zaczep": "LeftGripAttachment",
    "pos": [
     0.0,
-    0.08,
-    0.0
+    0.0,
+    0.08
    ],
    "obrot": [
-    90.0,
-    90.0,
-    0.0
+    66.22,
+    115.09,
+    33.35
    ],
    "pochylenie": null
   },
@@ -847,13 +847,13 @@
    "zaczep": "LeftGripAttachment",
    "pos": [
     0.0,
-    0.08,
-    0.0
+    0.0,
+    0.08
    ],
    "obrot": [
-    90.0,
-    90.0,
-    0.0
+    66.22,
+    115.09,
+    33.35
    ],
    "pochylenie": null
   },
@@ -1091,13 +1091,13 @@
    "zaczep": "LeftGripAttachment",
    "pos": [
     0.0,
-    0.08,
-    0.0
+    0.0,
+    0.08
    ],
    "obrot": [
-    90.0,
-    90.0,
-    0.0
+    66.22,
+    115.09,
+    33.35
    ],
    "pochylenie": null
   },
@@ -1340,20 +1340,15 @@
    "zaczep": "LeftGripAttachment",
    "pos": [
     0.0,
-    0.08,
-    0.0
+    0.0,
+    0.08
    ],
    "obrot": [
-    -75.0,
-    -90.0,
-    90.0
+    66.22,
+    115.09,
+    33.35
    ],
-   "pochylenie": [
-    0.0,
-    0.0,
-    -30.0,
-    15.0
-   ]
+   "pochylenie": null
   },
   "cieciwa": {
    "siatka": "Cieciwa",
@@ -1587,13 +1582,13 @@
    "zaczep": "LeftGripAttachment",
    "pos": [
     0.0,
-    0.08,
-    0.0
+    0.0,
+    0.08
    ],
    "obrot": [
-    90.0,
-    90.0,
-    0.0
+    66.22,
+    115.09,
+    33.35
    ],
    "pochylenie": null
   },
@@ -1905,13 +1900,13 @@
    "zaczep": "LeftGripAttachment",
    "pos": [
     0.0,
-    0.08,
-    0.0
+    0.0,
+    0.08
    ],
    "obrot": [
-    90.0,
-    90.0,
-    0.0
+    66.22,
+    115.09,
+    33.35
    ],
    "pochylenie": null
   },
@@ -2000,13 +1995,13 @@
    "zaczep": "LeftGripAttachment",
    "pos": [
     0.0,
-    0.08,
-    0.0
+    0.0,
+    0.08
    ],
    "obrot": [
-    90.0,
-    90.0,
-    0.0
+    66.22,
+    115.09,
+    33.35
    ],
    "pochylenie": null
   },
@@ -2665,20 +2660,15 @@
    "zaczep": "LeftGripAttachment",
    "pos": [
     0.0,
-    0.08,
-    0.0
+    0.0,
+    0.08
    ],
    "obrot": [
-    60.98,
-    -178.09,
-    92.05
+    66.22,
+    115.09,
+    33.35
    ],
-   "pochylenie": [
-    -91.0,
-    97.0,
-    -90.0,
-    202.0
-   ]
+   "pochylenie": null
   },
   "cieciwa": {
    "siatka": "Cieciwa",
@@ -2810,20 +2800,15 @@
    "zaczep": "LeftGripAttachment",
    "pos": [
     0.0,
-    0.08,
-    0.0
+    0.0,
+    0.08
    ],
    "obrot": [
-    63.0,
-    180.0,
-    90.0
+    66.22,
+    115.09,
+    33.35
    ],
-   "pochylenie": [
-    -90.0,
-    97.0,
-    -90.0,
-    200.0
-   ]
+   "pochylenie": null
   },
   "cieciwa": {
    "siatka": "Cieciwa",
@@ -2955,20 +2940,15 @@
    "zaczep": "LeftGripAttachment",
    "pos": [
     0.0,
-    0.08,
-    0.0
+    0.0,
+    0.08
    ],
    "obrot": [
-    63.0,
-    180.0,
-    90.0
+    66.22,
+    115.09,
+    33.35
    ],
-   "pochylenie": [
-    -90.0,
-    97.0,
-    -90.0,
-    200.0
-   ]
+   "pochylenie": null
   },
   "cieciwa": {
    "siatka": "Cieciwa",
@@ -3100,20 +3080,15 @@
    "zaczep": "LeftGripAttachment",
    "pos": [
     0.0,
-    0.08,
-    0.0
+    0.0,
+    0.08
    ],
    "obrot": [
-    50.0,
-    180.0,
-    90.0
+    66.22,
+    115.09,
+    33.35
    ],
-   "pochylenie": [
-    -90.0,
-    102.0,
-    -90.0,
-    208.0
-   ]
+   "pochylenie": null
   },
   "cieciwa": {
    "siatka": "Cieciwa",
@@ -3245,20 +3220,15 @@
    "zaczep": "LeftGripAttachment",
    "pos": [
     0.0,
-    0.08,
-    0.0
+    0.0,
+    0.08
    ],
    "obrot": [
-    63.0,
-    180.0,
-    90.0
+    66.22,
+    115.09,
+    33.35
    ],
-   "pochylenie": [
-    -90.0,
-    97.0,
-    -90.0,
-    200.0
-   ]
+   "pochylenie": null
   },
   "cieciwa": {
    "siatka": "Cieciwa",

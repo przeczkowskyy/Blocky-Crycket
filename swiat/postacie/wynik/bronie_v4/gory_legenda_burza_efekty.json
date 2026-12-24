@@ -1,0 +1,134 @@
+{
+ "id": "gory_legenda_burza",
+ "nazwa": "Berło-Piorunochron",
+ "set": "Wyrocznia Burzy",
+ "klasa": "mag",
+ "rzadkosc": "legendary",
+ "kolor_efektu": "FFDC3C",
+ "kolor_efektu2": "BFD0FF",
+ "efekty": "aura,opad,puls,luki,krytyk",
+ "zaczepy": {
+  "Efekt_Orbita": {
+   "pos": [
+    0.0,
+    1.92,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "opis": "środek chmury; rozbłysk pioruna przy krytyku"
+  },
+  "Efekt_Iskry": {
+   "pos": [
+    0.0,
+    1.5,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "opis": "spód chmury: krople deszczu i złote iskry spadają do liry (aura, opad)"
+  },
+  "Efekt_Luk0": {
+   "pos": [
+    -0.1111,
+    2.8,
+    0.3634
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "opis": "łuk 1: czubek lewego ostrza"
+  },
+  "Efekt_Luk1": {
+   "pos": [
+    0.0936,
+    2.74,
+    -0.306
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "opis": "łuk 1: czubek prawego ostrza"
+  },
+  "Efekt_Luk2": {
+   "pos": [
+    0.3302,
+    1.18,
+    0.2369
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "opis": "łuk 2: czubek błyskawicy"
+  },
+  "Efekt_Luk3": {
+   "pos": [
+    0.0478,
+    1.13,
+    0.0146
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "opis": "łuk 2: dno liry"
+  },
+  "Efekt_Smuga0": {
+   "pos": [
+    0.0,
+    0.9,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "opis": "dół smugi: pierścień (zapas)"
+  },
+  "Efekt_Smuga1": {
+   "pos": [
+    0.0,
+    2.8,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "opis": "góra smugi: nad ostrzami (zapas)"
+  }
+ },
+ "czesci": {
+  "Swiec_Pioruny": {
+   "neon": "FFDC3C",
+   "puls": 0.6,
+   "migotanie": 0.35
+  }
+ },
+ "orbita": {
+  "predkosc": 0,
+  "os": "Efekt_Orbita"
+ },
+ "promien_efektu": 0.6,
+ "budzet_czasteczek": {
+  "wlasna_spoczynek": 20,
+  "wlasna_ruch_max": 36,
+  "inni": "połowa, bez PointLight",
+  "niska_jakosc": "same Swiec_ (bez cząsteczek, smugi, światła, ruchu ogników)"
+ }
+}

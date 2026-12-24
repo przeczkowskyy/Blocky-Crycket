@@ -57,8 +57,7 @@ SETY = {
                        "stat": "Strength", "baza": 8, "tarcza": "ster_okretu", "tarcza_pl": "Ster Okrętu",
                        "tarcza_en": "Ship Helm Shield", "pochylenie": (-10.0, 23.0, 0.0, -25.0)},
     "unique_kosmokot": {"zestaw": "Kosmokot", "zestaw_en": "Cosmo Ranger", "klasa": "zwiadowca", "bron": "Łuk Półksiężyca",
-                        "bron_en": "Crescent Bow", "rodzaj": "luk", "chwyt": "luk", "stat": "Luck", "baza": 8,
-                        "pochylenie": (-90.0, 104.0, -86.0, 216.0)},
+                        "bron_en": "Crescent Bow", "rodzaj": "luk", "chwyt": "luk", "stat": "Luck", "baza": 8},      # bez „pochylenie”: chwyt wspólny łuków
     "unique_szef": {"zestaw": "Szef Kuchni Magii", "zestaw_en": "Master Chef Mage", "klasa": "mag", "bron": "Chochla Mistrza",
                     "bron_en": "Master Ladle", "rodzaj": "kostur", "chwyt": "drzewce", "stat": "Intelligence", "baza": 10,
                     "pochylenie": (6.0, 5.0, -55.0, -45.0)},
@@ -809,7 +808,8 @@ def zarejestruj():
             L.KLASY[id_] = s["klasa"]
             L.AKTORZY[id_] = dict(L._AK[s["klasa"]], klipy=KLIPY[s["klasa"]])
             L.RODZAJE_BRONI[id_] = s["rodzaj"]
-            L.POCHYLENIE[id_] = s["pochylenie"]
+            if s.get("pochylenie"):
+                L.POCHYLENIE[id_] = s["pochylenie"]
     L.AKTORZY["unique_kosmokot"]["atak"] = ("atak_luk", 16)
     t, s = "ster_okretu", SETY["unique_kapitan"]
     TT.IKONY[t] = (GW.POLE_TARCZY, 1.0, False, os.path.join(GW.ARKUSZE_ABS, "unique_kapitan.jpg"))

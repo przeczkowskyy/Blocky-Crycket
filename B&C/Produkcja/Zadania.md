@@ -57,7 +57,7 @@ tags: [produkcja, zadania]
 - [x] Bronie w mocniejszym stylu: pierwsza partia 12 sztuk, styl przyjęty przez Pawła (D-340) · agent Pawła · #gra/bc · ✅ 2026-12-24
 - [x] Bronie w mocniejszym stylu: trzy poprawki i Las do oceny (25 z 30 broni) · agent Pawła · #gra/bc · ✅ 2026-12-24
 - [x] Paweł: ocenić styl trzech nowych broni z pilota — przyjęty (D-345) · Paweł · #gra/bc · ✅ 2026-12-24
-- [ ] Bronie od nowa według ikon (D-342): pilot przyjęty (D-345), siedem broni Wojownika w grze w Studio; w toku reszta łuków z procą, bronie Maga i poza łuku w spoczynku, potem siedem tarcz; gotowe bronie wchodzą do gry w Studio od razu (D-346) · agent Pawła · #gra/bc
+- [ ] Bronie od nowa według ikon (D-342): pilot przyjęty (D-345); w grze w Studio są trzy bronie startowe, siedem broni Wojownika, siedem Maga i siedem łuków, a wszystkie łuki mają nowe trzymanie (25.12); w toku sześć tarcz; gotowe bronie wchodzą do gry w Studio od razu (D-346) · agent Pawła · #gra/bc
 - [x] Paweł: ocenić styl pięciu gładkich petów Lasu — przyjęty (D-341) · Paweł · #gra/bc · ✅ 2026-12-24
 - [x] Pety w gładkim stylu (D-341): 25 petów z pięciu krain jest w grze w Studio (D-346), gra nieopublikowana · agent Pawła · #gra/bc · ✅ 2026-12-24
 - [ ] Pety Lodowca (D-341): pięć modeli gotowych w plikach, wejdą do gry razem z krainą · agent Pawła · #gra/bc

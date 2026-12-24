@@ -132,6 +132,18 @@ def punkty_lapy(p, W, zaczep="RightGripAttachment"):
     return np.asarray(R) @ np.asarray(z["p"], float) + np.asarray(t)
 
 
+def punkt_pocisku(p, W):
+    """PociskLuk w układzie modelu: 0,5 studa przed chwytem łuku RODZAJU (aktorzy.punkt_luku) — zaczep łapy, nie modelu
+    łuku, więc chwyt modelu (chwyty.LUK_W_LAPIE) go nie przesuwa."""
+    import numpy as np
+    from swiat.postacie import chwyty as CH
+    from swiat.postacie import pula_wojownika as PW
+    zaczep, pos, ob = CH.KOREKTY_KOTA["luk"]
+    Rs, ts = PW._rama_korekty(p, zaczep, pos, ob)
+    R, t = W[p.zaczepy[zaczep]["kosc"]]
+    return np.asarray(R) @ (np.asarray(Rs) @ np.array([0.0, 0.0, 0.5]) + np.asarray(ts)) + np.asarray(t)
+
+
 def stan(p, rama_luku, cc, klip, f, pamiec=None, srodek_siatki=(0.0, 0.0, 0.0), rodzaj="luk"):
     """Cięciwa w klatce f klipu (jak CieciwaLuku.luau): {gora, dol, naciag, chwyt, przod, waga, strzala (środek, kier)
     albo None} w układzie modelu. rama_luku(W) → (R, t) łuku w modelu; cc = cieciwa_broni(id). pamiec — słownik:
@@ -169,7 +181,7 @@ def stan(p, rama_luku, cc, klip, f, pamiec=None, srodek_siatki=(0.0, 0.0, 0.0), 
            "waga": w, "strzala": None, "skala": [float(v) for v in sk], "kamyk": tp is None,
            "widly": (M(g_l) + M(d_l)) / 2}
     if w >= 1 and rodzaj == "luk":
-        pocisk = M(np.array([0.0, 0.0, 0.5]))                  # aktorzy.punkt_luku: 0,5 studa przed chwytem
+        pocisk = punkt_pocisku(p, W)
         wyn["strzala"] = (wyn["naciag"], _n(pocisk - wyn["naciag"]))
     return wyn
 
@@ -244,7 +256,7 @@ def guma_procy_startowej():
 
 def bron_kontroli(p, id_):
     """(kość, Rs, ts, punkty siatki w układzie broni (N×3), środek skrzynki, cięciwa / gumka) broni w łapie kota tak jak
-    w walce: łuki — korekta rodzaju „luk” (lewa łapa), proce — chwyt walki procy startowej (prawa łapa)."""
+    w walce: łuki — wspólny chwyt modelu (chwyty.LUK_W_LAPIE, lewa łapa), proce — chwyt walki procy startowej (prawa łapa)."""
     import copy
     import numpy as np
     from swiat.postacie import bronie_gladkie as BG
@@ -259,7 +271,7 @@ def bron_kontroli(p, id_):
         akc.czesci = [c for c in akc.czesci if c["n"] not in GUMA_STARTOWEJ]
     elif id_ in BK.BUDOWNICZE:
         akc = next(a for a in BK.akcesoria() if a.id == id_)
-        zaczep, pos, ob = CH.KOREKTY_KOTA["luk"] if akc.chwyt == "luk" else korekta_walki_puli(akc.chwyt)
+        zaczep, pos, ob = CH.LUK_W_LAPIE if akc.chwyt == "luk" else korekta_walki_puli(akc.chwyt)
         cc = cieciwa_broni(id_)
         akc = None if akc.chwyt == "luk" else akc
     else:

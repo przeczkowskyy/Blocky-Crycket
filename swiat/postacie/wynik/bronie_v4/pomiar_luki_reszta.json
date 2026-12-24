@@ -1,0 +1,1183 @@
+{
+ "unique_ninja": {
+  "kontrola": {
+   "dzis": {
+    "glowa": 0.0,
+    "tulow": 0.0,
+    "zbroja": 0.092,
+    "ziemia": 0.328,
+    "luz": 0.001,
+    "trojkaty": 3284,
+    "otwarte": 0
+   },
+   "nowa": {
+    "glowa": 0.0,
+    "tulow": 0.0,
+    "zbroja": 0.047,
+    "ziemia": 0.206,
+    "luz": 0.002,
+    "trojkaty": 1528,
+    "otwarte": 0
+   }
+  },
+  "wejscia": {
+   "dzis": {
+    "luk/glowa": [
+     0.0,
+     ""
+    ],
+    "luk/tulow": [
+     0.0,
+     ""
+    ],
+    "luk/nogi_ogon": [
+     0.0,
+     ""
+    ],
+    "luk/zbroja": [
+     0.092,
+     "chod_luk:18 las_legenda_straznik_pas/Pas"
+    ],
+    "cieciwa/glowa": [
+     0.0,
+     ""
+    ],
+    "cieciwa/tulow": [
+     0.008,
+     "strzal_luk:10 Dekolt"
+    ],
+    "cieciwa/nogi_ogon": [
+     0.068,
+     "atak_luk:18 Futro przedramie"
+    ],
+    "cieciwa/zbroja": [
+     0.124,
+     "strzal_luk:10 las_legenda_straznik_klata/Klata"
+    ],
+    "ziemia": [
+     0.329,
+     "uderzenie_z_gory_luk:27"
+    ]
+   },
+   "nowa": {
+    "luk/glowa": [
+     0.0,
+     ""
+    ],
+    "luk/tulow": [
+     0.0,
+     ""
+    ],
+    "luk/nogi_ogon": [
+     0.0,
+     ""
+    ],
+    "luk/zbroja": [
+     0.047,
+     "strzal_luk:4 las_legenda_straznik_pas/Pas"
+    ],
+    "cieciwa/glowa": [
+     0.02,
+     "atak_luk:18"
+    ],
+    "cieciwa/tulow": [
+     0.0,
+     ""
+    ],
+    "cieciwa/nogi_ogon": [
+     0.075,
+     "atak_luk:18 Futro przedramie"
+    ],
+    "cieciwa/zbroja": [
+     0.052,
+     "strzal_luk:24 las_legenda_straznik_klata/Klata"
+    ],
+    "ziemia": [
+     0.206,
+     "uderzenie_z_gory_luk:27"
+    ]
+   }
+  },
+  "twarz_zaslonieta_proc": [
+   0.0,
+   0.0
+  ],
+  "niezdane": [],
+  "piksele": {
+   "dzis": {
+    "sięga": 3032,
+    "pełny naciąg": 2606,
+    "puszczenie": 1979,
+    "przód": 2159
+   },
+   "nowa": {
+    "sięga": 8482,
+    "pełny naciąg": 7041,
+    "puszczenie": 5557,
+    "przód": 5655
+   }
+  },
+  "piksele_rasy": {
+   "czlowiek": {
+    "dzis": {
+     "sięga": 2991,
+     "pełny naciąg": 2578,
+     "puszczenie": 1966,
+     "przód": 2088
+    },
+    "nowa": {
+     "sięga": 8430,
+     "pełny naciąg": 7012,
+     "puszczenie": 5544,
+     "przód": 5593
+    }
+   },
+   "ork": {
+    "dzis": {
+     "sięga": 3069,
+     "pełny naciąg": 2651,
+     "puszczenie": 1990,
+     "przód": 2103
+    },
+    "nowa": {
+     "sięga": 8483,
+     "pełny naciąg": 7047,
+     "puszczenie": 5544,
+     "przód": 5609
+    }
+   },
+   "mroczny_elf": {
+    "dzis": {
+     "sięga": 3036,
+     "pełny naciąg": 2589,
+     "puszczenie": 1980,
+     "przód": 2287
+    },
+    "nowa": {
+     "sięga": 8532,
+     "pełny naciąg": 7065,
+     "puszczenie": 5582,
+     "przód": 5763
+    }
+   }
+  },
+  "atak": [
+   2539,
+   7027
+  ],
+  "spoczynek": [
+   2159,
+   5655
+  ]
+ },
+ "las_legenda_jelen": {
+  "kontrola": {
+   "dzis": {
+    "glowa": 0.036,
+    "tulow": 0.014,
+    "zbroja": 0.12,
+    "ziemia": 0.293,
+    "luz": 0.003,
+    "trojkaty": 4072,
+    "otwarte": 0
+   },
+   "nowa": {
+    "glowa": 0.0,
+    "tulow": 0.0,
+    "zbroja": 0.088,
+    "ziemia": 0.223,
+    "luz": 0.001,
+    "trojkaty": 1528,
+    "otwarte": 0
+   }
+  },
+  "wejscia": {
+   "dzis": {
+    "luk/glowa": [
+     0.036,
+     "idle_luk:39"
+    ],
+    "luk/tulow": [
+     0.013,
+     "skupienie_luk:24 Pas"
+    ],
+    "luk/nogi_ogon": [
+     0.0,
+     ""
+    ],
+    "luk/zbroja": [
+     0.12,
+     "strzal_luk:2 las_legenda_straznik_pas/Pas"
+    ],
+    "cieciwa/glowa": [
+     0.0,
+     ""
+    ],
+    "cieciwa/tulow": [
+     0.008,
+     "strzal_luk:10 Dekolt"
+    ],
+    "cieciwa/nogi_ogon": [
+     0.068,
+     "atak_luk:18 Futro przedramie"
+    ],
+    "cieciwa/zbroja": [
+     0.124,
+     "strzal_luk:10 las_legenda_straznik_klata/Klata"
+    ],
+    "ziemia": [
+     0.293,
+     "uderzenie_z_gory_luk:27"
+    ]
+   },
+   "nowa": {
+    "luk/glowa": [
+     0.004,
+     "strzal_luk:22"
+    ],
+    "luk/tulow": [
+     0.0,
+     ""
+    ],
+    "luk/nogi_ogon": [
+     0.0,
+     ""
+    ],
+    "luk/zbroja": [
+     0.098,
+     "strzal_luk:38 las_legenda_straznik_pas/Pas"
+    ],
+    "cieciwa/glowa": [
+     0.0,
+     ""
+    ],
+    "cieciwa/tulow": [
+     0.0,
+     ""
+    ],
+    "cieciwa/nogi_ogon": [
+     0.073,
+     "atak_luk:18 Futro przedramie"
+    ],
+    "cieciwa/zbroja": [
+     0.052,
+     "strzal_luk:24 las_legenda_straznik_klata/Klata"
+    ],
+    "ziemia": [
+     0.223,
+     "chod_luk:18"
+    ]
+   }
+  },
+  "twarz_zaslonieta_proc": [
+   0.0,
+   0.1
+  ],
+  "niezdane": [],
+  "piksele": {
+   "dzis": {
+    "sięga": 3650,
+    "pełny naciąg": 3198,
+    "puszczenie": 2582,
+    "przód": 2779
+   },
+   "nowa": {
+    "sięga": 8246,
+    "pełny naciąg": 6902,
+    "puszczenie": 5698,
+    "przód": 5578
+   }
+  },
+  "piksele_rasy": {
+   "czlowiek": {
+    "dzis": {
+     "sięga": 3611,
+     "pełny naciąg": 3184,
+     "puszczenie": 2569,
+     "przód": 2697
+    },
+    "nowa": {
+     "sięga": 8192,
+     "pełny naciąg": 6868,
+     "puszczenie": 5683,
+     "przód": 5516
+    }
+   },
+   "ork": {
+    "dzis": {
+     "sięga": 3670,
+     "pełny naciąg": 3207,
+     "puszczenie": 2586,
+     "przód": 2732
+    },
+    "nowa": {
+     "sięga": 8253,
+     "pełny naciąg": 6924,
+     "puszczenie": 5684,
+     "przód": 5525
+    }
+   },
+   "mroczny_elf": {
+    "dzis": {
+     "sięga": 3669,
+     "pełny naciąg": 3203,
+     "puszczenie": 2592,
+     "przód": 2907
+    },
+    "nowa": {
+     "sięga": 8292,
+     "pełny naciąg": 6913,
+     "puszczenie": 5726,
+     "przód": 5694
+    }
+   }
+  },
+  "atak": [
+   3143,
+   6948
+  ],
+  "spoczynek": [
+   2779,
+   5578
+  ]
+ },
+ "legenda_lowca_ognikow": {
+  "kontrola": {
+   "dzis": {
+    "glowa": 0.008,
+    "tulow": 0.004,
+    "zbroja": 0.093,
+    "ziemia": 0.255,
+    "luz": 0.001,
+    "trojkaty": 3472,
+    "otwarte": 0
+   },
+   "nowa": {
+    "glowa": 0.0,
+    "tulow": 0.0,
+    "zbroja": 0.073,
+    "ziemia": 0.221,
+    "luz": 0.002,
+    "trojkaty": 2016,
+    "otwarte": 0
+   }
+  },
+  "wejscia": {
+   "dzis": {
+    "luk/glowa": [
+     0.008,
+     "wiwat_luk:15"
+    ],
+    "luk/tulow": [
+     0.0,
+     ""
+    ],
+    "luk/nogi_ogon": [
+     0.0,
+     ""
+    ],
+    "luk/zbroja": [
+     0.114,
+     "atak_luk:2 las_legenda_straznik_pas/Pas"
+    ],
+    "cieciwa/glowa": [
+     0.0,
+     ""
+    ],
+    "cieciwa/tulow": [
+     0.0,
+     "strzal_luk:24 Dekolt"
+    ],
+    "cieciwa/nogi_ogon": [
+     0.065,
+     "atak_luk:18 Futro przedramie"
+    ],
+    "cieciwa/zbroja": [
+     0.123,
+     "strzal_luk:10 las_legenda_straznik_klata/Klata"
+    ],
+    "ziemia": [
+     0.255,
+     "uderzenie_z_gory_luk:27"
+    ]
+   },
+   "nowa": {
+    "luk/glowa": [
+     0.006,
+     "strzal_luk:22"
+    ],
+    "luk/tulow": [
+     0.0,
+     ""
+    ],
+    "luk/nogi_ogon": [
+     0.0,
+     ""
+    ],
+    "luk/zbroja": [
+     0.084,
+     "strzal_luk:38 las_legenda_straznik_pas/Pas"
+    ],
+    "cieciwa/glowa": [
+     0.0,
+     ""
+    ],
+    "cieciwa/tulow": [
+     0.0,
+     ""
+    ],
+    "cieciwa/nogi_ogon": [
+     0.073,
+     "atak_luk:18 Futro przedramie"
+    ],
+    "cieciwa/zbroja": [
+     0.052,
+     "strzal_luk:24 las_legenda_straznik_klata/Klata"
+    ],
+    "ziemia": [
+     0.221,
+     "chod_luk:18"
+    ]
+   }
+  },
+  "twarz_zaslonieta_proc": [
+   0.0,
+   0.2
+  ],
+  "niezdane": [],
+  "piksele": {
+   "dzis": {
+    "sięga": 3637,
+    "pełny naciąg": 3107,
+    "puszczenie": 2466,
+    "przód": 2643
+   },
+   "nowa": {
+    "sięga": 8583,
+    "pełny naciąg": 7130,
+    "puszczenie": 5908,
+    "przód": 5822
+   }
+  },
+  "piksele_rasy": {
+   "czlowiek": {
+    "dzis": {
+     "sięga": 3592,
+     "pełny naciąg": 3079,
+     "puszczenie": 2455,
+     "przód": 2568
+    },
+    "nowa": {
+     "sięga": 8535,
+     "pełny naciąg": 7103,
+     "puszczenie": 5895,
+     "przód": 5756
+    }
+   },
+   "ork": {
+    "dzis": {
+     "sięga": 3678,
+     "pełny naciąg": 3149,
+     "puszczenie": 2462,
+     "przód": 2598
+    },
+    "nowa": {
+     "sięga": 8588,
+     "pełny naciąg": 7149,
+     "puszczenie": 5893,
+     "przód": 5769
+    }
+   },
+   "mroczny_elf": {
+    "dzis": {
+     "sięga": 3641,
+     "pełny naciąg": 3093,
+     "puszczenie": 2480,
+     "przód": 2763
+    },
+    "nowa": {
+     "sięga": 8626,
+     "pełny naciąg": 7138,
+     "puszczenie": 5937,
+     "przód": 5940
+    }
+   }
+  },
+  "atak": [
+   3070,
+   7207
+  ],
+  "spoczynek": [
+   2643,
+   5822
+  ]
+ },
+ "legenda_jaguar": {
+  "kontrola": {
+   "dzis": {
+    "glowa": 0.0,
+    "tulow": 0.017,
+    "zbroja": 0.113,
+    "ziemia": 0.281,
+    "luz": 0.002,
+    "trojkaty": 5696,
+    "otwarte": 0
+   },
+   "nowa": {
+    "glowa": 0.0,
+    "tulow": 0.0,
+    "zbroja": 0.092,
+    "ziemia": 0.166,
+    "luz": 0.003,
+    "trojkaty": 2440,
+    "otwarte": 0
+   }
+  },
+  "wejscia": {
+   "dzis": {
+    "luk/glowa": [
+     0.0,
+     ""
+    ],
+    "luk/tulow": [
+     0.004,
+     "strzal_luk:40 Spodenki"
+    ],
+    "luk/nogi_ogon": [
+     0.0,
+     ""
+    ],
+    "luk/zbroja": [
+     0.109,
+     "chod_luk:18 las_legenda_straznik_pas/Pas"
+    ],
+    "cieciwa/glowa": [
+     0.0,
+     ""
+    ],
+    "cieciwa/tulow": [
+     0.008,
+     "strzal_luk:10 Dekolt"
+    ],
+    "cieciwa/nogi_ogon": [
+     0.066,
+     "atak_luk:18 Futro przedramie"
+    ],
+    "cieciwa/zbroja": [
+     0.125,
+     "strzal_luk:10 las_legenda_straznik_klata/Klata"
+    ],
+    "ziemia": [
+     0.281,
+     "uderzenie_z_gory_luk:27"
+    ]
+   },
+   "nowa": {
+    "luk/glowa": [
+     0.0,
+     ""
+    ],
+    "luk/tulow": [
+     0.0,
+     ""
+    ],
+    "luk/nogi_ogon": [
+     0.0,
+     ""
+    ],
+    "luk/zbroja": [
+     0.085,
+     "strzal_luk:4 las_legenda_straznik_pas/Pas"
+    ],
+    "cieciwa/glowa": [
+     0.007,
+     "atak_luk:18"
+    ],
+    "cieciwa/tulow": [
+     0.0,
+     ""
+    ],
+    "cieciwa/nogi_ogon": [
+     0.074,
+     "atak_luk:18 Futro przedramie"
+    ],
+    "cieciwa/zbroja": [
+     0.052,
+     "strzal_luk:24 las_legenda_straznik_klata/Klata"
+    ],
+    "ziemia": [
+     0.166,
+     "uderzenie_z_gory_luk:30"
+    ]
+   }
+  },
+  "twarz_zaslonieta_proc": [
+   0.0,
+   0.0
+  ],
+  "niezdane": [],
+  "piksele": {
+   "dzis": {
+    "sięga": 4677,
+    "pełny naciąg": 4008,
+    "puszczenie": 3292,
+    "przód": 3597
+   },
+   "nowa": {
+    "sięga": 9446,
+    "pełny naciąg": 8054,
+    "puszczenie": 6689,
+    "przód": 6588
+   }
+  },
+  "piksele_rasy": {
+   "czlowiek": {
+    "dzis": {
+     "sięga": 4638,
+     "pełny naciąg": 3986,
+     "puszczenie": 3280,
+     "przód": 3522
+    },
+    "nowa": {
+     "sięga": 9394,
+     "pełny naciąg": 8022,
+     "puszczenie": 6674,
+     "przód": 6521
+    }
+   },
+   "ork": {
+    "dzis": {
+     "sięga": 4689,
+     "pełny naciąg": 4031,
+     "puszczenie": 3289,
+     "przód": 3562
+    },
+    "nowa": {
+     "sięga": 9445,
+     "pełny naciąg": 8065,
+     "puszczenie": 6671,
+     "przód": 6536
+    }
+   },
+   "mroczny_elf": {
+    "dzis": {
+     "sięga": 4703,
+     "pełny naciąg": 4007,
+     "puszczenie": 3306,
+     "przód": 3708
+    },
+    "nowa": {
+     "sięga": 9499,
+     "pełny naciąg": 8076,
+     "puszczenie": 6723,
+     "przód": 6708
+    }
+   }
+  },
+  "atak": [
+   3992,
+   8063
+  ],
+  "spoczynek": [
+   3597,
+   6588
+  ]
+ },
+ "pustynia_legenda_sfinks": {
+  "kontrola": {
+   "dzis": {
+    "glowa": 0.0,
+    "tulow": 0.007,
+    "zbroja": 0.164,
+    "ziemia": 0.24,
+    "luz": 0.001,
+    "trojkaty": 4648,
+    "otwarte": 0
+   },
+   "nowa": {
+    "glowa": 0.0,
+    "tulow": 0.009,
+    "zbroja": 0.141,
+    "ziemia": 0.204,
+    "luz": 0.002,
+    "trojkaty": 1912,
+    "otwarte": 0
+   }
+  },
+  "wejscia": {
+   "dzis": {
+    "luk/glowa": [
+     0.0,
+     ""
+    ],
+    "luk/tulow": [
+     0.0,
+     ""
+    ],
+    "luk/nogi_ogon": [
+     0.0,
+     ""
+    ],
+    "luk/zbroja": [
+     0.164,
+     "chod_luk:12 las_legenda_straznik_klata/Naramiennik"
+    ],
+    "cieciwa/glowa": [
+     0.0,
+     ""
+    ],
+    "cieciwa/tulow": [
+     0.01,
+     "atak_luk:6 Koszulka"
+    ],
+    "cieciwa/nogi_ogon": [
+     0.07,
+     "atak_luk:18 Futro przedramie"
+    ],
+    "cieciwa/zbroja": [
+     0.125,
+     "strzal_luk:10 las_legenda_straznik_klata/Klata"
+    ],
+    "ziemia": [
+     0.241,
+     "uderzenie_z_gory_luk:27"
+    ]
+   },
+   "nowa": {
+    "luk/glowa": [
+     0.0,
+     ""
+    ],
+    "luk/tulow": [
+     0.008,
+     "strzal_luk:38 Spodenki"
+    ],
+    "luk/nogi_ogon": [
+     0.0,
+     ""
+    ],
+    "luk/zbroja": [
+     0.141,
+     "chod_luk:12 las_legenda_straznik_klata/Naramiennik"
+    ],
+    "cieciwa/glowa": [
+     0.013,
+     "atak_luk:18"
+    ],
+    "cieciwa/tulow": [
+     0.0,
+     ""
+    ],
+    "cieciwa/nogi_ogon": [
+     0.075,
+     "atak_luk:18 Futro przedramie"
+    ],
+    "cieciwa/zbroja": [
+     0.052,
+     "strzal_luk:24 las_legenda_straznik_klata/Klata"
+    ],
+    "ziemia": [
+     0.205,
+     "uderzenie_z_gory_luk:27"
+    ]
+   }
+  },
+  "twarz_zaslonieta_proc": [
+   0.0,
+   0.0
+  ],
+  "niezdane": [],
+  "piksele": {
+   "dzis": {
+    "sięga": 3305,
+    "pełny naciąg": 3046,
+    "puszczenie": 2524,
+    "przód": 2642
+   },
+   "nowa": {
+    "sięga": 7882,
+    "pełny naciąg": 7445,
+    "puszczenie": 6275,
+    "przód": 5805
+   }
+  },
+  "piksele_rasy": {
+   "czlowiek": {
+    "dzis": {
+     "sięga": 3262,
+     "pełny naciąg": 3012,
+     "puszczenie": 2502,
+     "przód": 2553
+    },
+    "nowa": {
+     "sięga": 7829,
+     "pełny naciąg": 7415,
+     "puszczenie": 6259,
+     "przód": 5745
+    }
+   },
+   "ork": {
+    "dzis": {
+     "sięga": 3329,
+     "pełny naciąg": 3072,
+     "puszczenie": 2532,
+     "przód": 2600
+    },
+    "nowa": {
+     "sięga": 7871,
+     "pełny naciąg": 7456,
+     "puszczenie": 6259,
+     "przód": 5756
+    }
+   },
+   "mroczny_elf": {
+    "dzis": {
+     "sięga": 3325,
+     "pełny naciąg": 3055,
+     "puszczenie": 2537,
+     "przód": 2773
+    },
+    "nowa": {
+     "sięga": 7946,
+     "pełny naciąg": 7465,
+     "puszczenie": 6306,
+     "przód": 5915
+    }
+   }
+  },
+  "atak": [
+   2958,
+   7201
+  ],
+  "spoczynek": [
+   2642,
+   5805
+  ]
+ },
+ "gory_legenda_yeti": {
+  "kontrola": {
+   "dzis": {
+    "glowa": 0.0,
+    "tulow": 0.035,
+    "zbroja": 0.134,
+    "ziemia": 0.035,
+    "luz": 0.001,
+    "trojkaty": 4380,
+    "otwarte": 208
+   },
+   "nowa": {
+    "glowa": 0.0,
+    "tulow": 0.02,
+    "zbroja": 0.149,
+    "ziemia": 0.176,
+    "luz": 0.002,
+    "trojkaty": 2582,
+    "otwarte": 0
+   }
+  },
+  "wejscia": {
+   "dzis": {
+    "luk/glowa": [
+     0.0,
+     ""
+    ],
+    "luk/tulow": [
+     0.029,
+     "strzal_luk:4 Koszulka rabek"
+    ],
+    "luk/nogi_ogon": [
+     0.0,
+     ""
+    ],
+    "luk/zbroja": [
+     0.121,
+     "chod_luk:12 las_legenda_straznik_klata/Naramiennik"
+    ],
+    "cieciwa/glowa": [
+     0.0,
+     ""
+    ],
+    "cieciwa/tulow": [
+     0.0,
+     ""
+    ],
+    "cieciwa/nogi_ogon": [
+     0.065,
+     "atak_luk:18 Futro przedramie"
+    ],
+    "cieciwa/zbroja": [
+     0.053,
+     "strzal_luk:10 las_legenda_straznik_klata/Klata"
+    ],
+    "ziemia": [
+     0.039,
+     "uderzenie_z_gory_luk:27"
+    ]
+   },
+   "nowa": {
+    "luk/glowa": [
+     0.0,
+     ""
+    ],
+    "luk/tulow": [
+     0.0,
+     ""
+    ],
+    "luk/nogi_ogon": [
+     0.0,
+     ""
+    ],
+    "luk/zbroja": [
+     0.149,
+     "chod_luk:12 las_legenda_straznik_klata/Naramiennik"
+    ],
+    "cieciwa/glowa": [
+     0.006,
+     "atak_luk:18"
+    ],
+    "cieciwa/tulow": [
+     0.0,
+     ""
+    ],
+    "cieciwa/nogi_ogon": [
+     0.076,
+     "atak_luk:18 Futro przedramie"
+    ],
+    "cieciwa/zbroja": [
+     0.052,
+     "strzal_luk:24 las_legenda_straznik_klata/Klata"
+    ],
+    "ziemia": [
+     0.178,
+     "uderzenie_z_gory_luk:30"
+    ]
+   }
+  },
+  "twarz_zaslonieta_proc": [
+   0.0,
+   0.0
+  ],
+  "niezdane": [],
+  "piksele": {
+   "dzis": {
+    "sięga": 5723,
+    "pełny naciąg": 5146,
+    "puszczenie": 4556,
+    "przód": 4683
+   },
+   "nowa": {
+    "sięga": 10259,
+    "pełny naciąg": 8899,
+    "puszczenie": 7430,
+    "przód": 7511
+   }
+  },
+  "piksele_rasy": {
+   "czlowiek": {
+    "dzis": {
+     "sięga": 5677,
+     "pełny naciąg": 5112,
+     "puszczenie": 4534,
+     "przód": 4591
+    },
+    "nowa": {
+     "sięga": 10212,
+     "pełny naciąg": 8865,
+     "puszczenie": 7414,
+     "przód": 7452
+    }
+   },
+   "ork": {
+    "dzis": {
+     "sięga": 5739,
+     "pełny naciąg": 5170,
+     "puszczenie": 4545,
+     "przód": 4638
+    },
+    "nowa": {
+     "sięga": 10261,
+     "pełny naciąg": 8914,
+     "puszczenie": 7412,
+     "przód": 7469
+    }
+   },
+   "mroczny_elf": {
+    "dzis": {
+     "sięga": 5752,
+     "pełny naciąg": 5155,
+     "puszczenie": 4588,
+     "przód": 4819
+    },
+    "nowa": {
+     "sięga": 10305,
+     "pełny naciąg": 8919,
+     "puszczenie": 7463,
+     "przód": 7612
+    }
+   }
+  },
+  "atak": [
+   5141,
+   8863
+  ],
+  "spoczynek": [
+   4683,
+   7511
+  ]
+ },
+ "proca": {
+  "kontrola": {
+   "dzis": {
+    "glowa": 0.0,
+    "tulow": 0.0,
+    "zbroja": 0.194,
+    "ziemia": 0.622,
+    "luz": 0.001,
+    "trojkaty": 696,
+    "otwarte": 0
+   },
+   "nowa": {
+    "glowa": 0.0,
+    "tulow": 0.014,
+    "zbroja": 0.22,
+    "ziemia": 0.47,
+    "luz": 0.001,
+    "trojkaty": 1738,
+    "otwarte": 0
+   }
+  },
+  "wejscia": {
+   "dzis": {
+    "luk/glowa": [
+     0.011,
+     "strzal:40"
+    ],
+    "luk/tulow": [
+     0.0,
+     ""
+    ],
+    "luk/zbroja": [
+     0.195,
+     "strzal:40 las_legenda_straznik_klata/Naramiennik (P)"
+    ],
+    "cieciwa/glowa": [
+     0.0,
+     ""
+    ],
+    "cieciwa/tulow": [
+     0.0,
+     ""
+    ],
+    "cieciwa/zbroja": [
+     0.0,
+     ""
+    ],
+    "ziemia": [
+     0.622,
+     "uderzenie_z_gory:27"
+    ]
+   },
+   "nowa": {
+    "luk/glowa": [
+     0.034,
+     "strzal:40"
+    ],
+    "luk/tulow": [
+     0.014,
+     "unik:9"
+    ],
+    "luk/zbroja": [
+     0.214,
+     "skupienie:6 las_legenda_straznik_klata/Naramiennik (P)"
+    ],
+    "cieciwa/glowa": [
+     0.0,
+     ""
+    ],
+    "cieciwa/tulow": [
+     0.0,
+     ""
+    ],
+    "cieciwa/zbroja": [
+     0.0,
+     ""
+    ],
+    "ziemia": [
+     0.469,
+     "uderzenie_z_gory:27"
+    ]
+   }
+  },
+  "twarz_zaslonieta_proc": [
+   0.0,
+   0.0
+  ],
+  "niezdane": [],
+  "piksele": {
+   "dzis": {
+    "sięga": 5123,
+    "pełny naciąg": 1957,
+    "puszczenie": 1402,
+    "przód": 6345
+   },
+   "nowa": {
+    "sięga": 6330,
+    "pełny naciąg": 2989,
+    "puszczenie": 2169,
+    "przód": 8439
+   }
+  },
+  "piksele_rasy": {
+   "czlowiek": {
+    "dzis": {
+     "sięga": 5021,
+     "pełny naciąg": 2065,
+     "puszczenie": 1394,
+     "przód": 6270
+    },
+    "nowa": {
+     "sięga": 6248,
+     "pełny naciąg": 3208,
+     "puszczenie": 2258,
+     "przód": 8380
+    }
+   },
+   "ork": {
+    "dzis": {
+     "sięga": 4972,
+     "pełny naciąg": 2066,
+     "puszczenie": 1396,
+     "przód": 6270
+    },
+    "nowa": {
+     "sięga": 6199,
+     "pełny naciąg": 3206,
+     "puszczenie": 2260,
+     "przód": 8373
+    }
+   },
+   "mroczny_elf": {
+    "dzis": {
+     "sięga": 5375,
+     "pełny naciąg": 1740,
+     "puszczenie": 1417,
+     "przód": 6494
+    },
+    "nowa": {
+     "sięga": 6543,
+     "pełny naciąg": 2552,
+     "puszczenie": 1989,
+     "przód": 8565
+    }
+   }
+  },
+  "atak": [
+   2827,
+   3829
+  ],
+  "spoczynek": [
+   6345,
+   8439
+  ]
+ }
+}

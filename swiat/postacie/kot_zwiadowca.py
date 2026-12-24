@@ -73,7 +73,12 @@ def poza_bazowa(p, nogi_proste=False):
 # Od 3.12.2026 (pięść na majdanie — chwyty.py „luk”: przedramię prostopadle do łuku, lico od wnętrza łapki) łapa
 # trzyma łuk z przedramieniem do przodu i łokciem przy boku; łuk z boku ciała, cięciwa od strony ciała.
 # (dobrane przeszukaniem 3.12.2026: cięciwa ≥ +0,10 od głowy, łuk ≥ +0,03 od przedramienia, nadgarstek zgięty ≤ 25°)
-LUK_SPOCZYNEK = dict(chwyt=(1.2, 1.42, 0.47), os=(0.32, 1, 0.1), przod=(0.25, 0, -0.18), biegun=(1.35, -1, -1))
+# 24.12.2026 (D-345, Paweł: „zwrócić uwagę na trzymanie łuku”): poza dobrana razem z chwytem modelu chwyty.LUK_W_LAPIE
+# (jeden dla wszystkich łuków). `os` i `przod` opisują dalej chwyt RODZAJU (z niego liczą się klipy), a model łuku jest
+# względem niego obrócony, dlatego liczby wyglądają na skos, choć łuk w łapie stoi: 14° od pionu w spoczynku i 15°
+# w chodzie. Przeszukanie i bramki (głowa, tułów, zbroja, ziemia; 30 łuków, 3 rasy): swiat/postacie/luki_trzymanie.py.
+# Dawna poza (3.12.2026): chwyt (1.2, 1.42, 0.47), os (0.32, 1, 0.1), przod (0.25, 0, -0.18), biegun (1.35, -1, -1).
+LUK_SPOCZYNEK = dict(chwyt=(1.24, 1.53, 0.5), os=(0.48, 0.84, -0.26), przod=(0.8, -0.54, -0.28), biegun=(1.2, -0.8, -1.3))
 PRAWA_LUZEM = dict(cel=(-0.4, -0.43, 0.18), palce=(-0.1, -1, 0.15), wnetrze=(1, 0, 0.2))
 OGON_LUK = dict(Tail=(24, 50, 0), TailTip=(-10, 0, 0))
 # dawne ułożenie łuku przy boku (D-222, 2.12.2026) — zostaje w środku wariantów klipów wspólnych (_warianty_z_lukiem)
@@ -482,7 +487,7 @@ def skupienie(p, dl=36):
 
 # klipy Zwiadowcy i wspólne z Kotem-Magiem w wersji z łukiem: te same pozy, ale zaczynają się i kończą w spoczynku
 # z łukiem (idle_luk), a lewa łapa trzyma łuk pionowo, lekko na zewnątrz (KW.luk) zamiast wolnej łapki — inaczej łuk
-# wchodził w tułów (koszulka do 0,45 studa). W upadku leżący kot ma łuk częściowo w ziemi (do 0,7 studa, kl. 25–40).
+# wchodził w tułów (koszulka do 0,45 studa). Upadek z łukiem: własna droga lewej łapy (_luk_w_upadku).
 WARIANTY_LUKU = ("wiwat", "unik", "trafienie", "upadek", "uderzenie_z_gory", "skupienie")
 # Karol 19.12.2026 (poprawki modeli starych broni, kontrola klatek 18.12): w radości, uniku i trafieniu z łukiem lewa
 # łapa trzyma łuk CAŁY CZAS jak w spoczynku z łukiem (idle_luk) — dawniej w 2–4 klatki przechodziła do ułożenia
@@ -493,6 +498,40 @@ WARIANTY_LUKU = ("wiwat", "unik", "trafienie", "upadek", "uderzenie_z_gory", "sk
 # w nich w zbroję do 0,36 i w tułów do 0,17 (bron_w_zbroi.py, każdy łuk), teraz tak czysto jak w spoczynku (ciało co najmniej 0,10 od łuku).
 WARIANTY_LUK_JAK_SPOCZYNEK = ("wiwat", "unik", "trafienie", "uderzenie_z_gory", "skupienie")
 OGON_WARIANTOW_RY = OGON_LUK["Tail"][1]
+
+
+# Upadek z łukiem (25.12.2026, D-345): leżący kot miał łuk do 0,6 studa w ziemi i do 0,3 w tułowiu. Teraz łapa trzyma łuk
+# jak w spoczynku (z lekkim odsunięciem, gdy głowa kiwa się na bok), a gdy kot przewraca się na lewy bok, wynosi go
+# przed pierś i łuk leży na ziemi przed kotem. Ułożenia w układzie tułowia (UpperTorso): środek chwytu łuku, oś, lico
+# (chwyt RODZAJU, jak LUK_SPOCZYNEK); 0 = spoczynek z łukiem, 1 — łuk odsunięty od głowy, 2 — w połowie przewrotu, 3 — leży;
+# UPADEK_LUK_DROGA = (klatka, ułożenie), między klatkami liniowo. Dobrane przeszukaniem (głowa, tułów, zbroja, ziemia,
+# prosty nadgarstek) i sprawdzone na 30 łukach: luki_trzymanie.py, klip upadek_luk.
+UPADEK_LUK = (dict(chwyt=(1.266, 0.559, 0.455), os=(0.568, 0.758, -0.322), przod=(0.701, -0.65, -0.293), biegun=(1.2, -0.8, -1.3)),
+              dict(chwyt=(0.968, 0.623, 0.618), os=(0.289, 0.802, -0.522), przod=(0.301, -0.594, -0.746), biegun=(0.0, -1.0, -0.5)),
+              dict(chwyt=(0.64, 0.69, 0.77), os=(0.14, 0.964, -0.219), przod=(0.965, -0.132, -0.226), biegun=(0.0, -1.0, -0.5)))
+UPADEK_LUK_DROGA = ((0, 0.0), (2, 0.0), (10, 1.0), (24, 1.0), (26, 1.32), (27, 1.4), (30, 2.0), (31, 2.4), (32, 3.0), (60, 3.0))
+
+
+def _luk_w_upadku(p, k):
+    """Lewa łapa z łukiem w każdej klatce klipu upadku k: ułożenie łuku względem tułowia z UPADEK_LUK (UPADEK_LUK_DROGA)."""
+    W = KM._fk(p, KM._poza_klatki(p, next(q for q in p.klipy if q.nazwa == "idle_luk"), 0))
+    (R, t), L = W["UpperTorso"], LUK_SPOCZYNEK
+    do_tulowia = lambda v: KM.razy_wektor(KM._tr(R), v)                                                      # noqa: E731
+    ulozenia = (dict(chwyt=do_tulowia(tuple(L["chwyt"][i] - t[i] for i in range(3))), os=KM._n(do_tulowia(L["os"])),
+                     przod=KM._n(do_tulowia(L["przod"])), biegun=do_tulowia(L["biegun"])),) + UPADEK_LUK
+    poprz = {}
+    for f in range(k.dlugosc + 1):
+        (f0, s0), (f1, s1) = next((a, b) for a, b in zip(UPADEK_LUK_DROGA, UPADEK_LUK_DROGA[1:]) if f <= b[0])
+        s = s0 + (s1 - s0) * (f - f0) / float(f1 - f0)
+        i = min(int(s), len(ulozenia) - 2)
+        pz = KM._poza_klatki(p, k, f)
+        R, t = KM._fk(p, pz)["UpperTorso"]
+        m = {q: KM.razy_wektor(R, tuple(a + (b - a) * (s - i) for a, b in zip(ulozenia[i][q], ulozenia[i + 1][q])))
+             for q in ("chwyt", "os", "przod", "biegun")}
+        KW.luk_w_chwycie(p, pz, **dict(m, chwyt=tuple(m["chwyt"][j] + t[j] for j in range(3))))
+        for n in LEWA_LAPA:
+            poprz[n] = KM._ciaglosc(pz[n]["obrot"], poprz.get(n))
+            k.klucz(f, n, obrot=tuple(round(v, 3) for v in poprz[n]), wyg="liniowo")
 
 
 def _z_ogon_luku(baza, **zmiany):
@@ -551,6 +590,8 @@ def _warianty_z_lukiem(p):
             KM._z, ja["_z"] = stary_z, stary_z_ja
             KW._ODCHYL[0] = (0.0, 0.0, 0.0)
         nowy = next(k for k in p.klipy if k.nazwa == nazwa)
+        if nazwa == "upadek":
+            _luk_w_upadku(p, nowy)
         nowy.nazwa = nazwa + "_luk"
         stary.nazwa = nazwa
 

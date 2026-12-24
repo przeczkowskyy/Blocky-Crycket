@@ -399,6 +399,34 @@ local function kolczanLuku(wzorBroni: Instance, model: Model, g: Model)
 	model:SetAttribute("KolczanLuku", true)
 end
 
+-- kopia uchwytu broni (MeshPart z zaczepem dłoni i częściami efektów) w łapie kota: zaczep kota `cel`, korekta chwytu
+-- p, r w układzie biblioteki postaci; zwraca uchwyt i grupę `nazwaGrupy`
+local function wlozUchwyt(model: Model, uchwyt: BasePart, zaczepBroni: Attachment, cel: Attachment, p: any, r: any, nazwaGrupy: string): (BasePart, Model)
+	local kosc = cel.Parent :: BasePart
+	local korekta = CFrame.new(-p[1], p[2], -p[3]) * CFrame.fromOrientation(math.rad(-r[1]), math.rad(r[2]), math.rad(-r[3]))
+	local h = uchwyt:Clone()
+	h.Anchored = false
+	h.CanCollide, h.CanTouch, h.CanQuery, h.Massless = false, false, false, true
+	for _, x in h:GetChildren() do
+		if spaw(x) or x:IsA("LuaSourceContainer") then
+			x:Destroy()
+		end
+	end
+	local c0 = cel.CFrame * korekta * zaczepBroni.CFrame:Inverse()
+	h.CFrame = kosc.CFrame * c0
+	local w = Instance.new("Weld")
+	w.Name = "SpawStroju"
+	w.Part0 = kosc
+	w.Part1 = h
+	w.C0 = c0
+	w.Parent = h
+	local g = Instance.new("Model")
+	g.Name = nazwaGrupy
+	h.Parent = g
+	g.Parent = model
+	return h, g
+end
+
 local function bronKowalaKota(klucz: string, wzor: Model, model: Model, stroj: any): boolean
 	if stroj == false then
 		return false
@@ -448,28 +476,8 @@ local function bronKowalaKota(klucz: string, wzor: Model, model: Model, stroj: a
 		if cw then
 			p, r = cw.pos, cw.rot
 		end
-		local korekta = CFrame.new(-p[1], p[2], -p[3]) * CFrame.fromOrientation(math.rad(-r[1]), math.rad(r[2]), math.rad(-r[3]))
-		local h = uchwyt:Clone()
+		local h, g = wlozUchwyt(model, uchwyt, zaczepBroni, cel, p, r, (if tarcza then "Tarcza_" else "Bron_") .. a.nazwa)
 		h.Name = a.nazwa
-		h.Anchored = false
-		h.CanCollide, h.CanTouch, h.CanQuery, h.Massless = false, false, false, true
-		for _, x in h:GetChildren() do
-			if spaw(x) or x:IsA("LuaSourceContainer") then
-				x:Destroy()
-			end
-		end
-		local c0 = cel.CFrame * korekta * zaczepBroni.CFrame:Inverse()
-		h.CFrame = cel.Parent.CFrame * c0
-		local w = Instance.new("Weld")
-		w.Name = "SpawStroju"
-		w.Part0 = cel.Parent
-		w.Part1 = h
-		w.C0 = c0
-		w.Parent = h
-		local g = Instance.new("Model")
-		g.Name = (if tarcza then "Tarcza_" else "Bron_") .. a.nazwa
-		h.Parent = g
-		g.Parent = model
 		if not tarcza then
 			kolczanLuku(wzorBroni, model, g) -- Karol 18.12 (zadanie: stare bronie zestawów): kołczan na plecach
 		end
@@ -529,6 +537,19 @@ local function bronStartowa(klucz: string, wzor: Model, model: Model): boolean
 	local w = klasa and modele and (modele:FindFirstChild("Weapon_" .. klasa .. "_Kot") or modele:FindFirstChild("Weapon_" .. klasa))
 	if not (w and w:IsA("Model")) then
 		return false
+	end
+	-- 25.12.2026 (D-342): gładka broń startowa — siatka z zaczepem dłoni i chwytem kota w atrybutach modelu, wkładana do
+	-- łapy tak samo jak broń od kowala (własna długość, gumka procy ze swoimi zaczepami)
+	local siatka = w:FindFirstChild("Siatka")
+	local zb = siatka and siatka:FindFirstChild("RightGripAttachment")
+	if siatka and siatka:IsA("BasePart") and zb and zb:IsA("Attachment") then
+		local cel = model:FindFirstChild(tostring(w:GetAttribute("KotZaczep")), true)
+		local p, r = trzyLiczby(w:GetAttribute("KotPos")), trzyLiczby(w:GetAttribute("KotRot"))
+		if not (cel and cel:IsA("Attachment") and cel.Parent and cel.Parent:IsA("BasePart") and p and r) then
+			return false
+		end
+		wlozUchwyt(model, siatka, zb, cel, p, r, "BronStartowa_" .. w.Name)
+		return true
 	end
 	local kosciW, kosciM = koscPoNazwie(wzor), koscPoNazwie(model)
 	local grupa, koscW

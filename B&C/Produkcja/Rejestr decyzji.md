@@ -2452,6 +2452,7 @@ Gra: bc
 - **Reszta broni:** zostaje dzisiejsza. Obrót ostrza dostaje tylko broń, której to pomaga.
 - **Lista (24 bronie):** 3 startowe, 15 legend z krain i 6 Unique. Setów premium nie rusza, bo mają nowe modele.
 - **Tarcze:** siedem tarcz (legendy i Unique) powstaje po broniach; propozycja agenta, Paweł potwierdził 24.12.2026 („oki to tak zrob”).
+- **Sprostowanie agenta (25.12.2026):** nowych tarcz jest sześć. Siódma to tarcza setu LIONHEART, która ma już nowy model.
 - **Wgranie i podmiana w Studio:** zgoda w D-346.
 
 ### D-343 Serial, odcinek 3: scenariusz „My First Boss Fight”

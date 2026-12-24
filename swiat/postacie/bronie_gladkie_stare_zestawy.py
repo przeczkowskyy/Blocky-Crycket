@@ -1624,8 +1624,7 @@ POCHYLENIE.update({i: (20.0, 0.0, 155.0, 0.0) for i in TARCZE})
 POCHYLENIE.update({
     "zwiadowca_sztylet": (20.0, 0.0, 0.0, -45.0), "zwiadowca_las_sztylet": (5.0, 0.0, 0.0, -45.0),
     "zwiadowca_bagno_sztylet": (0.0, 0.0, 0.0, -30.0), "zwiadowca_dzungla_sztylet": (20.0, 0.0, 0.0, -60.0),
-    "zwiadowca_las_luk": (-100.0, 100.0, -90.0, 180.0), "zwiadowca_luk": (-100.0, 100.0, -90.0, 180.0),
-    "zwiadowca_bagno_luk": (-100.0, 100.0, -90.0, 195.0), "zwiadowca_dzungla_luk": (-100.0, 100.0, -80.0, 180.0),
+    # łuki bez własnego pochylenia — chwyt wspólny łuków (chwyty.LUK_W_LAPIE, D-345)
     "rycerz_miecz": (0.0, 0.0, 0.0, 0.0), "rycerz_bagno_miecz": (0.0, 10.0, -15.0, -30.0),
     "rycerz_dzungla_miecz": (5.0, 5.0, 0.0, -15.0),
 })

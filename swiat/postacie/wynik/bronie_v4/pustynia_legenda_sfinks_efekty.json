@@ -1,0 +1,145 @@
+{
+ "id": "pustynia_legenda_sfinks",
+ "nazwa": "Łuk Spojrzenia Sfinksa",
+ "set": "Spojrzenie Sfinksa",
+ "klasa": "zwiadowca",
+ "rzadkosc": "legendary",
+ "kolor_efektu": "5CF2E6",
+ "kolor_efektu2": "D8FFFA",
+ "efekty": "puls,smuga,aura",
+ "zaczepy": {
+  "Efekt_Orbita": {
+   "pos": [
+    0.0,
+    0.365,
+    0.045
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "opis": "górne kocie oko łęczyska (rozbłysk przy strzale)"
+  },
+  "Efekt_Iskry": {
+   "pos": [
+    0.0,
+    0.365,
+    0.045
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "opis": "turkusowe drobinki przy górnym oku (aura)"
+  },
+  "Efekt_Smuga0": {
+   "pos": [
+    0.0,
+    0.0,
+    -0.05
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "opis": "początek smugi strzału: cięciwa w majdanie"
+  },
+  "Efekt_Smuga1": {
+   "pos": [
+    0.0,
+    0.0,
+    0.45
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "opis": "koniec smugi: przed łukiem (kierunek strzału +Z)"
+  },
+  "Cieciwa_Gora": {
+   "pos": [
+    0.0,
+    0.905,
+    -0.4
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "opis": "górne zaczepienie cięciwy na końcu łęczyska (cięciwa w spoczynku)"
+  },
+  "Cieciwa_Dol": {
+   "pos": [
+    0.0,
+    -0.905,
+    -0.4
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "opis": "dolne zaczepienie cięciwy na końcu łęczyska (cięciwa w spoczynku)"
+  },
+  "Cieciwa_Srodek": {
+   "pos": [
+    0.0,
+    0.0,
+    -0.4
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "opis": "środek cięciwy w spoczynku; przy naciągu odciąga go łapa"
+  }
+ },
+ "czesci": {
+  "Swiec_Turkus": {
+   "neon": "5CF2E6",
+   "puls": 0.7
+  }
+ },
+ "orbita": {
+  "predkosc": 0,
+  "os": "Efekt_Orbita"
+ },
+ "promien_efektu": 0.5,
+ "budzet_czasteczek": {
+  "wlasna_spoczynek": 20,
+  "wlasna_ruch_max": 36,
+  "inni": "połowa, bez PointLight",
+  "niska_jakosc": "same Swiec_ (bez cząsteczek, smugi, światła, ruchu ogników)"
+ },
+ "cieciwa": {
+  "siatka": "Cieciwa",
+  "stan": "spoczynek: prosta",
+  "promien": 0.034,
+  "punkty": {
+   "Cieciwa_Gora": [
+    0.0,
+    0.905,
+    -0.4
+   ],
+   "Cieciwa_Dol": [
+    0.0,
+    -0.905,
+    -0.4
+   ],
+   "Cieciwa_Srodek": [
+    0.0,
+    0.0,
+    -0.4
+   ]
+  },
+  "uwaga": "w grze cięciwę zastępują dwa cienkie odcinki Gora–Srodek i Srodek–Dol",
+  "kolor": "5CF2E6",
+  "swieci": true
+ }
+}

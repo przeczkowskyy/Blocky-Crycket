@@ -39,17 +39,18 @@ Siatka, norm, powloka, tuba = GW.Siatka, GW.norm, GW.powloka, GW.tuba
 KLIPY = ("idle_luk", "chod_luk", "atak_luk", "strzal_luk", "wiwat_luk", "unik_luk", "trafienie_luk")
 KAMERA_STRZALU = (-0.95, 0.18, 0.45)
 
+# łuki nie mają pola „pochylenie”: chwyt w łapie jest wspólny dla wszystkich łuków (chwyty.LUK_W_LAPIE, D-345)
 SETY = {
     "gory_legenda_yeti": {"zestaw": "Skóra Yeti", "zestaw_en": "Yeti Hide", "rzadkosc": "legenda", "poziom": 50,
-                          "bron": "Łuk Lawiny", "bron_en": "Avalanche Bow", "pochylenie": (-91.0, 97.0, -90.0, 202.0)},
+                          "bron": "Łuk Lawiny", "bron_en": "Avalanche Bow"},
     "gory_epik_skalnik": {"zestaw": "Skalnik", "zestaw_en": "Rockhopper", "rzadkosc": "epicki", "poziom": 48,
-                          "bron": "Gwiżdżący Łuk", "bron_en": "Whistle Bow", "pochylenie": (-90.0, 97.0, -90.0, 200.0)},
+                          "bron": "Gwiżdżący Łuk", "bron_en": "Whistle Bow"},
     "gory_rzadki_wspinacz": {"zestaw": "Wspinacz", "zestaw_en": "Climber", "rzadkosc": "rzadki", "poziom": 45,
-                             "bron": "Łuk z Karabinków", "bron_en": "Carabiner Bow", "pochylenie": (-90.0, 97.0, -90.0, 200.0)},
+                             "bron": "Łuk z Karabinków", "bron_en": "Carabiner Bow"},
     "gory_zwykly_jodlujacy": {"zestaw": "Jodłujący", "zestaw_en": "Yodeler", "rzadkosc": "zwykly", "poziom": 43,
-                              "bron": "Łuk z Rogu Alpejskiego", "bron_en": "Alphorn Bow", "pochylenie": (-90.0, 102.0, -90.0, 208.0)},
+                              "bron": "Łuk z Rogu Alpejskiego", "bron_en": "Alphorn Bow"},
     "gory_zwykly_deskarz": {"zestaw": "Deskarz", "zestaw_en": "Snowboarder", "rzadkosc": "zwykly", "poziom": 41,
-                            "bron": "Łuk z Deski", "bron_en": "Board Bow", "pochylenie": (-90.0, 97.0, -90.0, 200.0)},
+                            "bron": "Łuk z Deski", "bron_en": "Board Bow"},
 }
 BRONIE = {}
 

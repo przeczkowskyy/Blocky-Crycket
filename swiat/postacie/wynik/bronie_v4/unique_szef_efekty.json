@@ -1,0 +1,121 @@
+{
+ "id": "unique_szef",
+ "nazwa": "Chochla Mistrza",
+ "set": "Szef Kuchni Magii",
+ "klasa": "mag",
+ "rzadkosc": "unique",
+ "kolor_efektu": "FFC23C",
+ "kolor_efektu2": "FFF1C4",
+ "efekty": "aura,wir,puls,smuga,pyl,krytyk,pryzmat,swiatlo",
+ "zaczepy": {
+  "Efekt_Orbita": {
+   "pos": [
+    -0.002,
+    1.66,
+    0.1166
+   ],
+   "rot": [
+    80.0,
+    30.0,
+    0.0
+   ],
+   "opis": "środek zupy; oś Y = oś mieszania (wir), rozprysk złotej zupy przy krytyku"
+  },
+  "Efekt_Iskry": {
+   "pos": [
+    0.078,
+    1.71,
+    0.2552
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "opis": "nad zupą: złote iskierki i para (aura)"
+  },
+  "Efekt_Smuga0": {
+   "pos": [
+    0.0,
+    0.9,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "opis": "dół smugi: gałka"
+  },
+  "Efekt_Smuga1": {
+   "pos": [
+    0.04,
+    2.32,
+    0.0693
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "opis": "góra smugi: brzeg czarki"
+  }
+ },
+ "czesci": {
+  "Swiec_Zupa": {
+   "neon": "FFC23C",
+   "puls": 0.35,
+   "wir": 35
+  },
+  "Swiec_Blik": {
+   "neon": "FFF6CC",
+   "puls": 0.6,
+   "wir": 35
+  }
+ },
+ "orbita": {
+  "predkosc": 0,
+  "os": "Efekt_Orbita"
+ },
+ "promien_efektu": 0.45,
+ "budzet_czasteczek": {
+  "wlasna_spoczynek": 10,
+  "wlasna_ruch_max": 26,
+  "inni": "połowa, bez PointLight",
+  "niska_jakosc": "same Swiec_"
+ },
+ "nazwa_en": "Master Ladle",
+ "set_en": "Master Chef Mage",
+ "gra": {
+  "w_grze": true,
+  "klasa": "mag",
+  "chwyt": "drzewce",
+  "rodzaj": "kostur",
+  "poziom": 30,
+  "cena": 0,
+  "baza": {
+   "bron": 12,
+   "Intelligence": 10
+  },
+  "krok": {
+   "bron": 2,
+   "Intelligence": 1
+  },
+  "pula": "Unique (wspólna dla wszystkich krain)",
+  "kraina": null,
+  "glowna": "unique_szef",
+  "kot": {
+   "zaczep": "KosturAttachment",
+   "pos": [
+    -0.12,
+    0.03,
+    0.0
+   ],
+   "rot": [
+    9.694,
+    -82.113,
+    90.642
+   ]
+  }
+ }
+}

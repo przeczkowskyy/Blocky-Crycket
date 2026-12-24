@@ -398,7 +398,7 @@ local TIPS = {
 	"Hatch eggs to find rare pets",
 	"Upgrade your stats grade by grade",
 	"Explore new islands as you level up",
-	"Unique items glow with a rainbow outline",
+	"Unique items glow and sparkle",
 }
 
 local gui = RF:WaitForChild("LoadingScreen"):Clone()

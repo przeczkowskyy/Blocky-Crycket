@@ -89,13 +89,13 @@
    "zaczep": "LeftGripAttachment",
    "pos": [
     0.0,
-    0.08,
-    0.0
+    0.0,
+    0.08
    ],
    "rot": [
-    90.0,
-    90.0,
-    0.0
+    66.22,
+    115.09,
+    33.35
    ]
   },
   "tarcza": {
@@ -210,13 +210,13 @@
     "zaczep": "LeftGripAttachment",
     "pos": [
      0.0,
-     0.08,
-     0.0
+     0.0,
+     0.08
     ],
     "rot": [
-     90.0,
-     90.0,
-     0.0
+     66.22,
+     115.09,
+     33.35
     ]
    },
    "upadek": "lewa"
@@ -808,13 +808,13 @@
      "zaczep": "LeftGripAttachment",
      "pos": [
       0.0,
-      0.08,
-      0.0
+      0.0,
+      0.08
      ],
      "rot": [
-      90.0,
-      90.0,
-      0.0
+      66.22,
+      115.09,
+      33.35
      ],
      "chwyt": "luk",
      "zaczep_standardowy": "LeftGripAttachment",
@@ -1057,13 +1057,13 @@
      "zaczep": "LeftGripAttachment",
      "pos": [
       0.0,
-      0.08,
-      0.0
+      0.0,
+      0.08
      ],
      "rot": [
-      90.0,
-      90.0,
-      0.0
+      66.22,
+      115.09,
+      33.35
      ],
      "chwyt": "luk",
      "zaczep_standardowy": "LeftGripAttachment",

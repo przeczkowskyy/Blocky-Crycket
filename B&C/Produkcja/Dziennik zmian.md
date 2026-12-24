@@ -6,6 +6,22 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-25 00:32 · Claude Code u Pawła (bronie startowe, Maga, siedem łuków i nowe trzymanie łuku w grze w Studio — gra nieopublikowana)
+- **Podstawa:** D-342, D-345 („zwrócić uwagę na trzymanie łuku”) i D-346 (Paweł 24.12).
+- **Bronie startowe:** Kamień na Kijku, Spiralny Kostur i Proca mają nowe modele. Widać je na ekranie wyboru klasy i w walce gracza bez kupionej broni.
+- **Mag:** Kostur Pradawnej Ropuchy, Berło Zaćmienia, Berło Złotego Żołędzia, Berło Kociego Faraona, Berło-Piorunochron, Kostur Czarnej Dziury i Chochla Mistrza. W ataku od 117% do 306% więcej pikseli niż stare.
+- **Łuki:** Półksiężyca, Nowiu, Świetlistego Jelenia, Łowcy Błędnych Ogników, Jaguara Cienia, Spojrzenia Sfinksa i Lawiny. W ataku od 72% do 177% więcej pikseli (Łuku Półksiężyca w tym pomiarze nie ma).
+- **Trzymanie, wszystkie łuki w grze:** jeden chwyt i jedna poza. Odchylenie od pionu przy naciągu spadło z 32–51° do 10°, w spoczynku z 18–33° do 14°. Łuk z Kaktusowych Kulek leżał poziomo (104°), teraz stoi. Pokonany kot ma łuk przed sobą, a nie w brzuchu.
+- **Kolory pod światło gry:** złoto świecące i malowane jest o ton cieplejsze w piętnastu nowych broniach (Wojownik, Mag, łuki), bo w Studio wychodziło cytrynowe albo oliwkowe. Sprawdzone na zdjęciu ze Studio.
+- **Ekran ładowania:** podpowiedź „Unique items glow with a rainbow outline” zmieniona na „Unique items glow and sparkle”, bo obwódki już nie ma (D-344).
+- **Sprawdzone w Play:** trzy klasy z bronią startową, siedem broni Maga i siedem łuków w świecie, cztery bronie w walce, naciąg pięciu łuków na zdjęciach z walki; efekty działają, konsola czysta. Test postaci walki 29 z 29.
+- **Słabe miejsce:** gdy Zwiadowca czeka na turę, z kamery walki ciało zasłania łuk. Następny krok.
+- **Niesprawdzone:** telefon; dokładny pomiar upadku z łukiem (szybki pomiar: Łuk Sfinksa w jednej klatce wchodzi w głowę na 0,05 studa).
+- **Znalezione, starsze:** cztery testy przymierzalni i trzy testy ekonomii petów padają także bez tych zmian.
+- **W toku:** sześć tarcz (nie siedem: tarcza LIONHEART ma już nowy model).
+- **Powrót:** numery starych modeli są w `swiat/postacie/bronie_klas_zasoby.json` (pole „poprzednie”), startowe przywraca `tools/studio/bronie_kot.py`.
+- **Pliki:** `swiat/postacie/` (`bronie_v4_gra.py`, `bronie_ikony_v4_mag.py`, `bronie_ikony_v4_luki.py`, `luki_trzymanie.py`, `chwyty.py`, `kot_zwiadowca.py`, katalogi broni), `swiat/test_walki2/` (`Aktorzy.luau`, klipy Zwiadowcy, testy), `swiat/stroje_proba/zrodla/`, `tools/studio/ekran_ladowania_klient.luau`, [[Zadania]], [[Rejestr decyzji]].
+
 ## 2026-12-25 00:26 · Claude Code u Pawła (Crycket 11: szatnia, moc z aurą i trzy założone skille — osobny plik Studio, nic w BLOCKY & CRYCKET)
 - **Polecenie Pawła (25.12, nagranie):** dwa arkusze UI, skille pod jednym przyciskiem, pasek mocy jak w Overwatchu, aura z cyfrą wokół kotka, do trzech założonych skilli zależnie od siły i poczekalnia, z której kotek wychodzi. Zgoda na wgrywanie: „wszystko wgrywaj, co tam potrzebujesz”.
 - **Zrobione:** wszystkie sześć punktów, w Studio. Doszedł też Zero Hour, więc na boisku gra pięć strzałów i trzy obrony.

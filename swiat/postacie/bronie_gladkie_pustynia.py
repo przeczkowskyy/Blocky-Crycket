@@ -950,9 +950,8 @@ NAZWY_E = {"pustynia_epik_skarabeusz": "Piaskowy Korbacz (Pancerz Skarabeusza, e
 KLASY_E = {"pustynia_epik_skarabeusz": "wojownik", "pustynia_epik_cierniogon": "zwiadowca", "pustynia_epik_piaskowir": "mag"}
 RODZAJE_E = {"pustynia_epik_skarabeusz": "mlot", "pustynia_epik_cierniogon": "luk", "pustynia_epik_piaskowir": "kostur"}
 # własne pochylenie w łapie (szukaj_pochylenia 17.12): korbacz chód +0,30, idle +0,14, atak +0,18, ziemia +0,26;
-# łuk idle +0,125, chód +0,108, atak +0,118
-POCHYLENIE_E = {"pustynia_epik_skarabeusz": (10.0, 10.0, -30.0, -45.0),
-                "pustynia_epik_cierniogon": (0.0, 0.0, -30.0, 15.0)}
+# łuk bez własnego pochylenia — chwyt wspólny łuków (chwyty.LUK_W_LAPIE, D-345)
+POCHYLENIE_E = {"pustynia_epik_skarabeusz": (10.0, 10.0, -30.0, -45.0)}
 
 
 def _rzadkosc_epik():

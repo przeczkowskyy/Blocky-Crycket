@@ -1,5 +1,5 @@
 --[[
-	DaneStrojow — WYGENEROWANE przez swiat/stroje_proba/dane.py (nie edytuj ręcznie), skrót d183ac9e4aca.
+	DaneStrojow — WYGENEROWANE przez swiat/stroje_proba/dane.py (nie edytuj ręcznie), skrót bbd73ec0febd.
 	Źródła: swiat/postacie/przedmioty.json, moduły bohaterów (cialo(), przedmioty()), ustawienia.json;
 	przedmioty stopni (swiat/postacie/stopnie.py, sklep_przedmioty.json) w modułach DaneStrojowLas, DaneStrojowBagno, DaneStrojowDzungla — scalane na końcu.
 	Bryła = { kształt (0 klocek, 1 kula, 2 walec, 3 klin, 4 narożnik), nazwa, x, y, z, rx, ry, rz, sx, sy, sz,
@@ -13,7 +13,7 @@ end
 
 local D = {}
 D.wersja = 1
-D.skrot = "d183ac9e4aca"
+D.skrot = "bbd73ec0febd"
 D.kontener = "StrojeProba"
 D.atrybut = "StrojProba_"
 D.dobor = "klasa"
@@ -2857,7 +2857,7 @@ D.przedmioty["klasyk_zwiadowca_luk"] = {
 		zaczep = "LeftGripAttachment",
 		chwyt = "luk",
 		lapa = "lewa",
-		kot = { zaczep = "LeftGripAttachment", pos = { 0, 0.08, 0 }, rot = { 75.89, -134.56, 134.56 } },
+		kot = { zaczep = "LeftGripAttachment", pos = { 0, 0, 0.08 }, rot = { 66.22, 115.09, 33.35 } },
 	},
 }
 D.przedmioty["klasyk_zwiadowca_luk"].segmenty = {}
@@ -2873,7 +2873,7 @@ D.przedmioty["zwiad_luk_z_wieszaka"] = {
 		zaczep = "LeftGripAttachment",
 		chwyt = "luk",
 		lapa = "lewa",
-		kot = { zaczep = "LeftGripAttachment", pos = { 0, 0.08, 0 }, rot = { 90, 90, 0 } },
+		kot = { zaczep = "LeftGripAttachment", pos = { 0, 0, 0.08 }, rot = { 66.22, 115.09, 33.35 } },
 	},
 }
 D.przedmioty["zwiad_luk_z_wieszaka"].segmenty = {}
@@ -2889,7 +2889,7 @@ D.przedmioty["klasyk_zwiadowca_las_luk"] = {
 		zaczep = "LeftGripAttachment",
 		chwyt = "luk",
 		lapa = "lewa",
-		kot = { zaczep = "LeftGripAttachment", pos = { 0, 0.08, 0 }, rot = { 75.89, -134.56, 134.56 } },
+		kot = { zaczep = "LeftGripAttachment", pos = { 0, 0, 0.08 }, rot = { 66.22, 115.09, 33.35 } },
 	},
 }
 D.przedmioty["klasyk_zwiadowca_las_luk"].segmenty = {}
@@ -2953,7 +2953,7 @@ D.przedmioty["las_epik_wilk"] = {
 		zaczep = "LeftGripAttachment",
 		chwyt = "luk",
 		lapa = "lewa",
-		kot = { zaczep = "LeftGripAttachment", pos = { 0, 0.08, 0 }, rot = { 90, 90, 0 } },
+		kot = { zaczep = "LeftGripAttachment", pos = { 0, 0, 0.08 }, rot = { 66.22, 115.09, 33.35 } },
 	},
 }
 D.przedmioty["las_epik_wilk"].segmenty = {}
@@ -2969,7 +2969,7 @@ D.przedmioty["las_legenda_jelen"] = {
 		zaczep = "LeftGripAttachment",
 		chwyt = "luk",
 		lapa = "lewa",
-		kot = { zaczep = "LeftGripAttachment", pos = { 0, 0.08, 0 }, rot = { 90, 90, 0 } },
+		kot = { zaczep = "LeftGripAttachment", pos = { 0, 0, 0.08 }, rot = { 66.22, 115.09, 33.35 } },
 	},
 }
 D.przedmioty["las_legenda_jelen"].segmenty = {}
@@ -2986,7 +2986,7 @@ D.przedmioty["zwiad_luk_tropiciela"] = {
 		zaczep = "LeftGripAttachment",
 		chwyt = "luk",
 		lapa = "lewa",
-		kot = { zaczep = "LeftGripAttachment", pos = { 0, 0.08, 0 }, rot = { 90, 90, 0 } },
+		kot = { zaczep = "LeftGripAttachment", pos = { 0, 0, 0.08 }, rot = { 66.22, 115.09, 33.35 } },
 	},
 }
 D.przedmioty["zwiad_luk_tropiciela"].segmenty = {}
@@ -3018,7 +3018,7 @@ D.przedmioty["klasyk_zwiadowca_bagno_luk"] = {
 		zaczep = "LeftGripAttachment",
 		chwyt = "luk",
 		lapa = "lewa",
-		kot = { zaczep = "LeftGripAttachment", pos = { 0, 0.08, 0 }, rot = { 63.11, -158.23, 112.21 } },
+		kot = { zaczep = "LeftGripAttachment", pos = { 0, 0, 0.08 }, rot = { 66.22, 115.09, 33.35 } },
 	},
 }
 D.przedmioty["klasyk_zwiadowca_bagno_luk"].segmenty = {}
@@ -3034,7 +3034,7 @@ D.przedmioty["bagno_trzcinowy_luk"] = {
 		zaczep = "LeftGripAttachment",
 		chwyt = "luk",
 		lapa = "lewa",
-		kot = { zaczep = "LeftGripAttachment", pos = { 0, 0.08, 0 }, rot = { 90, 90, 0 } },
+		kot = { zaczep = "LeftGripAttachment", pos = { 0, 0, 0.08 }, rot = { 66.22, 115.09, 33.35 } },
 	},
 }
 D.przedmioty["bagno_trzcinowy_luk"].segmenty = {}
@@ -3066,7 +3066,7 @@ D.przedmioty["bagno_luk_wazki"] = {
 		zaczep = "LeftGripAttachment",
 		chwyt = "luk",
 		lapa = "lewa",
-		kot = { zaczep = "LeftGripAttachment", pos = { 0, 0.08, 0 }, rot = { 90, 90, 0 } },
+		kot = { zaczep = "LeftGripAttachment", pos = { 0, 0, 0.08 }, rot = { 66.22, 115.09, 33.35 } },
 	},
 }
 D.przedmioty["bagno_luk_wazki"].segmenty = {}
@@ -3082,7 +3082,7 @@ D.przedmioty["bagno_luk_rechotka"] = {
 		zaczep = "LeftGripAttachment",
 		chwyt = "luk",
 		lapa = "lewa",
-		kot = { zaczep = "LeftGripAttachment", pos = { 0, 0.08, 0 }, rot = { 90, 90, 0 } },
+		kot = { zaczep = "LeftGripAttachment", pos = { 0, 0, 0.08 }, rot = { 66.22, 115.09, 33.35 } },
 	},
 }
 D.przedmioty["bagno_luk_rechotka"].segmenty = {}
@@ -3098,7 +3098,7 @@ D.przedmioty["legenda_lowca_ognikow"] = {
 		zaczep = "LeftGripAttachment",
 		chwyt = "luk",
 		lapa = "lewa",
-		kot = { zaczep = "LeftGripAttachment", pos = { 0, 0, 0 }, rot = { 90, 90, 0 } },
+		kot = { zaczep = "LeftGripAttachment", pos = { 0, 0, 0.08 }, rot = { 66.22, 115.09, 33.35 } },
 	},
 }
 D.przedmioty["legenda_lowca_ognikow"].segmenty = {}
@@ -3114,7 +3114,7 @@ D.przedmioty["dzungla_luk_z_mapa"] = {
 		zaczep = "LeftGripAttachment",
 		chwyt = "luk",
 		lapa = "lewa",
-		kot = { zaczep = "LeftGripAttachment", pos = { 0, 0.08, 0 }, rot = { 90, 90, 0 } },
+		kot = { zaczep = "LeftGripAttachment", pos = { 0, 0, 0.08 }, rot = { 66.22, 115.09, 33.35 } },
 	},
 }
 D.przedmioty["dzungla_luk_z_mapa"].segmenty = {}
@@ -3130,7 +3130,7 @@ D.przedmioty["klasyk_zwiadowca_dzungla_luk"] = {
 		zaczep = "LeftGripAttachment",
 		chwyt = "luk",
 		lapa = "lewa",
-		kot = { zaczep = "LeftGripAttachment", pos = { 0, 0.08, 0 }, rot = { 67.66, -116.74, 153.26 } },
+		kot = { zaczep = "LeftGripAttachment", pos = { 0, 0, 0.08 }, rot = { 66.22, 115.09, 33.35 } },
 	},
 }
 D.przedmioty["klasyk_zwiadowca_dzungla_luk"].segmenty = {}
@@ -3146,7 +3146,7 @@ D.przedmioty["dzungla_bananowy_luk"] = {
 		zaczep = "LeftGripAttachment",
 		chwyt = "luk",
 		lapa = "lewa",
-		kot = { zaczep = "LeftGripAttachment", pos = { 0, 0.08, 0 }, rot = { 90, 90, 0 } },
+		kot = { zaczep = "LeftGripAttachment", pos = { 0, 0, 0.08 }, rot = { 66.22, 115.09, 33.35 } },
 	},
 }
 D.przedmioty["dzungla_bananowy_luk"].segmenty = {}
@@ -3178,7 +3178,7 @@ D.przedmioty["dzungla_teczowy_luk"] = {
 		zaczep = "LeftGripAttachment",
 		chwyt = "luk",
 		lapa = "lewa",
-		kot = { zaczep = "LeftGripAttachment", pos = { 0, 0.08, 0 }, rot = { 90, 90, 0 } },
+		kot = { zaczep = "LeftGripAttachment", pos = { 0, 0, 0.08 }, rot = { 66.22, 115.09, 33.35 } },
 	},
 }
 D.przedmioty["dzungla_teczowy_luk"].segmenty = {}
@@ -3194,7 +3194,7 @@ D.przedmioty["dzungla_luk_jaguara"] = {
 		zaczep = "LeftGripAttachment",
 		chwyt = "luk",
 		lapa = "lewa",
-		kot = { zaczep = "LeftGripAttachment", pos = { 0, 0.08, 0 }, rot = { 90, 90, 0 } },
+		kot = { zaczep = "LeftGripAttachment", pos = { 0, 0, 0.08 }, rot = { 66.22, 115.09, 33.35 } },
 	},
 }
 D.przedmioty["dzungla_luk_jaguara"].segmenty = {}
@@ -3210,7 +3210,7 @@ D.przedmioty["legenda_jaguar"] = {
 		zaczep = "LeftGripAttachment",
 		chwyt = "luk",
 		lapa = "lewa",
-		kot = { zaczep = "LeftGripAttachment", pos = { 0, 0, 0 }, rot = { 90, 90, 0 } },
+		kot = { zaczep = "LeftGripAttachment", pos = { 0, 0, 0.08 }, rot = { 66.22, 115.09, 33.35 } },
 	},
 }
 D.przedmioty["legenda_jaguar"].segmenty = {}
@@ -3226,7 +3226,7 @@ D.przedmioty["unique_kosmokot"] = {
 		zaczep = "LeftGripAttachment",
 		chwyt = "luk",
 		lapa = "lewa",
-		kot = { zaczep = "LeftGripAttachment", pos = { 0, 0.08, 0 }, rot = { 39.883, -176.65, 95.216 } },
+		kot = { zaczep = "LeftGripAttachment", pos = { 0, 0, 0.08 }, rot = { 66.22, 115.09, 33.35 } },
 	},
 }
 D.przedmioty["unique_kosmokot"].segmenty = {}
@@ -3242,7 +3242,7 @@ D.przedmioty["unique_ninja"] = {
 		zaczep = "LeftGripAttachment",
 		chwyt = "luk",
 		lapa = "lewa",
-		kot = { zaczep = "LeftGripAttachment", pos = { 0, 0, 0 }, rot = { 90, 90, 0 } },
+		kot = { zaczep = "LeftGripAttachment", pos = { 0, 0, 0.08 }, rot = { 66.22, 115.09, 33.35 } },
 	},
 }
 D.przedmioty["unique_ninja"].segmenty = {}
@@ -3258,7 +3258,7 @@ D.przedmioty["pustynia_zwykly_latawiec"] = {
 		zaczep = "LeftGripAttachment",
 		chwyt = "luk",
 		lapa = "lewa",
-		kot = { zaczep = "LeftGripAttachment", pos = { 0, 0.08, 0 }, rot = { 90, 90, 0 } },
+		kot = { zaczep = "LeftGripAttachment", pos = { 0, 0, 0.08 }, rot = { 66.22, 115.09, 33.35 } },
 	},
 }
 D.przedmioty["pustynia_zwykly_latawiec"].segmenty = {}
@@ -3274,7 +3274,7 @@ D.przedmioty["pustynia_zwykly_daktyle"] = {
 		zaczep = "LeftGripAttachment",
 		chwyt = "luk",
 		lapa = "lewa",
-		kot = { zaczep = "LeftGripAttachment", pos = { 0, 0.08, 0 }, rot = { 90, 90, 0 } },
+		kot = { zaczep = "LeftGripAttachment", pos = { 0, 0, 0.08 }, rot = { 66.22, 115.09, 33.35 } },
 	},
 }
 D.przedmioty["pustynia_zwykly_daktyle"].segmenty = {}
@@ -3290,7 +3290,7 @@ D.przedmioty["pustynia_rzadki_wydmy"] = {
 		zaczep = "LeftGripAttachment",
 		chwyt = "luk",
 		lapa = "lewa",
-		kot = { zaczep = "LeftGripAttachment", pos = { 0, 0.08, 0 }, rot = { 90, 90, 0 } },
+		kot = { zaczep = "LeftGripAttachment", pos = { 0, 0, 0.08 }, rot = { 66.22, 115.09, 33.35 } },
 	},
 }
 D.przedmioty["pustynia_rzadki_wydmy"].segmenty = {}
@@ -3306,7 +3306,7 @@ D.przedmioty["pustynia_epik_cierniogon"] = {
 		zaczep = "LeftGripAttachment",
 		chwyt = "luk",
 		lapa = "lewa",
-		kot = { zaczep = "LeftGripAttachment", pos = { 0, 0.08, 0 }, rot = { -75, -90, 90 } },
+		kot = { zaczep = "LeftGripAttachment", pos = { 0, 0, 0.08 }, rot = { 66.22, 115.09, 33.35 } },
 	},
 }
 D.przedmioty["pustynia_epik_cierniogon"].segmenty = {}
@@ -3322,7 +3322,7 @@ D.przedmioty["pustynia_legenda_sfinks"] = {
 		zaczep = "LeftGripAttachment",
 		chwyt = "luk",
 		lapa = "lewa",
-		kot = { zaczep = "LeftGripAttachment", pos = { 0, 0.08, 0 }, rot = { 90, 90, 0 } },
+		kot = { zaczep = "LeftGripAttachment", pos = { 0, 0, 0.08 }, rot = { 66.22, 115.09, 33.35 } },
 	},
 }
 D.przedmioty["pustynia_legenda_sfinks"].segmenty = {}
@@ -3338,7 +3338,7 @@ D.przedmioty["gory_zwykly_deskarz"] = {
 		zaczep = "LeftGripAttachment",
 		chwyt = "luk",
 		lapa = "lewa",
-		kot = { zaczep = "LeftGripAttachment", pos = { 0, 0.08, 0 }, rot = { 63, 180, 90 } },
+		kot = { zaczep = "LeftGripAttachment", pos = { 0, 0, 0.08 }, rot = { 66.22, 115.09, 33.35 } },
 	},
 }
 D.przedmioty["gory_zwykly_deskarz"].segmenty = {}
@@ -3354,7 +3354,7 @@ D.przedmioty["gory_zwykly_jodlujacy"] = {
 		zaczep = "LeftGripAttachment",
 		chwyt = "luk",
 		lapa = "lewa",
-		kot = { zaczep = "LeftGripAttachment", pos = { 0, 0.08, 0 }, rot = { 50, 180, 90 } },
+		kot = { zaczep = "LeftGripAttachment", pos = { 0, 0, 0.08 }, rot = { 66.22, 115.09, 33.35 } },
 	},
 }
 D.przedmioty["gory_zwykly_jodlujacy"].segmenty = {}
@@ -3370,7 +3370,7 @@ D.przedmioty["gory_rzadki_wspinacz"] = {
 		zaczep = "LeftGripAttachment",
 		chwyt = "luk",
 		lapa = "lewa",
-		kot = { zaczep = "LeftGripAttachment", pos = { 0, 0.08, 0 }, rot = { 63, 180, 90 } },
+		kot = { zaczep = "LeftGripAttachment", pos = { 0, 0, 0.08 }, rot = { 66.22, 115.09, 33.35 } },
 	},
 }
 D.przedmioty["gory_rzadki_wspinacz"].segmenty = {}
@@ -3386,7 +3386,7 @@ D.przedmioty["gory_epik_skalnik"] = {
 		zaczep = "LeftGripAttachment",
 		chwyt = "luk",
 		lapa = "lewa",
-		kot = { zaczep = "LeftGripAttachment", pos = { 0, 0.08, 0 }, rot = { 63, 180, 90 } },
+		kot = { zaczep = "LeftGripAttachment", pos = { 0, 0, 0.08 }, rot = { 66.22, 115.09, 33.35 } },
 	},
 }
 D.przedmioty["gory_epik_skalnik"].segmenty = {}
@@ -3402,7 +3402,7 @@ D.przedmioty["gory_legenda_yeti"] = {
 		zaczep = "LeftGripAttachment",
 		chwyt = "luk",
 		lapa = "lewa",
-		kot = { zaczep = "LeftGripAttachment", pos = { 0, 0.08, 0 }, rot = { 60.98, -178.09, 92.05 } },
+		kot = { zaczep = "LeftGripAttachment", pos = { 0, 0, 0.08 }, rot = { 66.22, 115.09, 33.35 } },
 	},
 }
 D.przedmioty["gory_legenda_yeti"].segmenty = {}

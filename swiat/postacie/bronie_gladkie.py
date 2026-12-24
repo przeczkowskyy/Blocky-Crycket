@@ -778,11 +778,13 @@ KLUCZE = {"bagno_miecz_z_huby": "Bron_Bagno2_Wojownik", "bagno_luk_rechotka": "B
 
 
 def korekta(id_):
-    """(zaczep kota, pos, rot) broni: rodzaj chwytu z chwyty.py, obrót z POCHYLENIE, gdy broń ma własny."""
+    """(zaczep kota, pos, rot) broni: chwyt modelu z chwyty.py (łuki: jeden wspólny, LUK_W_LAPIE), obrót z POCHYLENIE,
+    gdy broń ma własny."""
     from swiat.postacie import chwyty as CH
     rodzaj = AKTORZY[id_]["chwyt"]
-    zaczep, pos, ob = CH.KOREKTY_KOTA[rodzaj]
+    zaczep, pos, ob = CH.korekta_modelu(rodzaj)
     if id_ in POCHYLENIE:
+        pos = CH.KOREKTY_KOTA[rodzaj][1]
         ob = CH.obrot_korekty(*POCHYLENIE[id_], lapa=CH.RODZAJE[rodzaj]["lapa"])
     return zaczep, tuple(pos), tuple(ob)
 

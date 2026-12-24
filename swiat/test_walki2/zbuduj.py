@@ -55,6 +55,7 @@ for _s in (REPO, os.path.join(REPO, "tools"), os.path.join(REPO, "swiat", "test_
 from cel_studio import MIEJSCE, wybierz_studio  # noqa: E402  (wybór okna jak w v1 — plik v1 tylko czytamy)
 import aktorzy as A  # noqa: E402
 import scenki as SC  # noqa: E402
+from swiat.postacie import chwyty as CH  # noqa: E402
 
 KONTENER = "TestWalki2"
 STRAZNIK = 'if not game:GetService("RunService"):IsStudio() then'
@@ -410,7 +411,10 @@ def wyglad_roblox(d, w):
 # D-222 (2.12.2026): proca od kowala ma w świecie chwyt rodzaju „proca” (chwyty.py: 30° na zewnątrz), a klipy Zwiadowcy
 # trzymają procę wzdłuż osi łapy jak procę startową — w walce proca od kowala dostaje chwyt procy startowej (pos i rot
 # w układzie biblioteki, jak akcesorium.kot; kontrola przenikania: czysto we wszystkich klipach Zwiadowcy)
-CHWYT_WALKI = {"proca": {"pos": [-0.12, 0.03, 0.0], "rot": [-90.0, 0.0, 0.0]}}
+# D-345 (24.12.2026): każdy łuk trzymany tak samo — wspólny chwyt modelu chwyty.LUK_W_LAPIE (= „kot” łuków w katalogach
+# bronie_*_sklep.json); nowy łuk dostaje go w walce, nawet gdy jego wpis katalogu ma stary chwyt
+CHWYT_WALKI = {"proca": {"pos": [-0.12, 0.03, 0.0], "rot": [-90.0, 0.0, 0.0]},
+               "luk": {"pos": list(CH.LUK_W_LAPIE[1]), "rot": list(CH.LUK_W_LAPIE[2])}}
 
 
 def rodzaje_broni():

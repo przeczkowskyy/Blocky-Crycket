@@ -1,0 +1,106 @@
+{
+ "id": "las_legenda_zoladz",
+ "nazwa": "Berło Złotego Żołędzia",
+ "set": "Złoty Żołądź",
+ "klasa": "mag",
+ "rzadkosc": "legendary",
+ "kolor_efektu": "FFC63A",
+ "kolor_efektu2": "FFF2B8",
+ "efekty": "orbita,puls,aura",
+ "zaczepy": {
+  "Efekt_Orbita": {
+   "pos": [
+    -0.0564,
+    1.42,
+    0.0205
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "opis": "środek żołędzia; oś Y = oś orbity trzech drobinek (promień 0,60)"
+  },
+  "Efekt_Iskry": {
+   "pos": [
+    -0.0564,
+    1.42,
+    0.0205
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "opis": "złoty pyłek wokół żołędzia i liści (aura)"
+  },
+  "Efekt_Smuga0": {
+   "pos": [
+    -0.0188,
+    0.8,
+    0.0068
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "opis": "dół smugi: drzewce pod głowicą (zapas)"
+  },
+  "Efekt_Smuga1": {
+   "pos": [
+    0.0,
+    2.36,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "opis": "góra smugi: nad czapeczką (zapas)"
+  }
+ },
+ "czesci": {
+  "Swiec_Zoladz": {
+   "neon": "FFC63A",
+   "puls": 0.8
+  },
+  "Orbita_1": {
+   "neon": "FFE68A",
+   "orbita": 1.0,
+   "promien": 0.6,
+   "kat": 10.0,
+   "puls": 0.6,
+   "migotanie": true
+  },
+  "Orbita_2": {
+   "neon": "FFE68A",
+   "orbita": 1.0,
+   "promien": 0.6,
+   "kat": 130.0,
+   "puls": 0.6,
+   "migotanie": true
+  },
+  "Orbita_3": {
+   "neon": "FFE68A",
+   "orbita": 1.0,
+   "promien": 0.6,
+   "kat": 250.0,
+   "puls": 0.6,
+   "migotanie": true
+  }
+ },
+ "orbita": {
+  "predkosc": 50,
+  "os": "Efekt_Orbita",
+  "kepler": false
+ },
+ "promien_efektu": 0.6,
+ "budzet_czasteczek": {
+  "wlasna_spoczynek": 20,
+  "wlasna_ruch_max": 36,
+  "inni": "połowa, bez PointLight",
+  "niska_jakosc": "same Swiec_ (bez cząsteczek, smugi, światła, ruchu ogników)"
+ }
+}

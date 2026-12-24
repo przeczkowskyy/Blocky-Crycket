@@ -544,6 +544,52 @@ class KlipyWedlugBroni(unittest.TestCase):
         d = A.wczytaj_wpis(w)
         self.assertIn("PociskLuk", [p[0] for p in d["punkty"]])
 
+    def test_jeden_chwyt_lukow(self):
+        """D-345 (Paweł 24.12.2026: „zwrócić uwagę na trzymanie łuku”): każdy łuk gry ma ten sam chwyt modelu
+        (chwyty.LUK_W_LAPIE) — katalogi, dane łuków puli, generatory i tabela walki; łuk stoi: spoczynek i chód ≤ 18° od
+        pionu, naciąg ≤ 12°, cięciwa od strony kota."""
+        import glob
+        import zbuduj as Z
+        from swiat.postacie import bronie_ikony_v4_luki_kostury as LK
+        from swiat.postacie import chwyty as CH
+        from swiat.postacie import kot_walka as KW
+        from swiat.postacie import kot_zwiadowca as KZ
+        from swiat.postacie import pula_wojownika as PW
+        import numpy as np
+        wzor = (CH.LUK_W_LAPIE[0], tuple(CH.LUK_W_LAPIE[1]), tuple(CH.LUK_W_LAPIE[2]))
+        krotka = lambda k: (k["zaczep"], tuple(k["pos"]), tuple(k["rot"]))  # noqa: E731
+        ile = 0
+        for s in glob.glob(os.path.join(REPO, "swiat", "postacie", "bronie_*_sklep.json")):
+            with open(s, encoding="utf-8") as f:
+                for w in json.load(f)["przedmioty"]:
+                    if w.get("rodzaj") == "luk" and w.get("kot"):
+                        self.assertEqual(krotka(w["kot"]), wzor, "%s: %s" % (os.path.basename(s), w["id"]))
+                        ile += 1
+        with open(os.path.join(REPO, "swiat", "postacie", "wynik", "bronie_klas", "ekwipunek.json"), encoding="utf-8") as f:
+            for w in json.load(f)["przedmioty"]:
+                for c in w["czesci"]:
+                    if c.get("chwyt") == "luk":
+                        self.assertEqual(krotka(c), wzor, w["id"])
+                        ile += 1
+        self.assertGreaterEqual(ile, 29)
+        self.assertEqual(krotka(dict(Z.CHWYT_WALKI["luk"], zaczep=wzor[0])), wzor)
+        self.assertEqual(krotka(LK.CHWYT_LUKU), wzor)
+        self.assertEqual(PW.KOREKTY_CHWYTU["luk"], wzor)
+        odn = KZ.odniesienie()
+        Rs, ts = PW._rama_korekty(odn, *wzor)
+        kl = {k.nazwa: k for k in odn.klipy}
+        for nazwa, klatki, prog in (("idle_luk", range(0, 61, 5), 18), ("chod_luk", range(21), 18),
+                                    ("atak_luk", range(8, 18), 12), ("strzal_luk", range(11, 27), 12)):
+            for f in klatki:
+                W = KW.KM._fk(odn, KW.KM._poza_klatki(odn, kl[nazwa], f))
+                R, t = (np.asarray(v) for v in W["LeftHand"])
+                B, g = R @ np.asarray(Rs), R @ np.asarray(ts) + t
+                self.assertLess(math.degrees(math.acos(min(1.0, B[1, 1]))), prog, "%s kl. %d: łuk nie stoi" % (nazwa, f))
+                if prog == 18:
+                    self.assertGreater(float(B[0, 2] * g[0] + B[2, 2] * g[2]), 0.0, "%s kl. %d: cięciwa nie od strony kota"
+                                       % (nazwa, f))
+
+
 class CieciwaLuku(unittest.TestCase):
     """Cięciwa łuku za łapą (3.12.2026): liczby gry (zrodla/CieciwaLuku.luau) = liczby planszy (cieciwa.py) = klatki
     klipów łuku Kota-Zwiadowcy; każdy łuk gry ma cięciwę poza siatką (końce na łęczysku, środek na wysokości chwytu)."""

@@ -137,7 +137,8 @@ def _kot_mag():
 
 KM = _kot_mag()
 # korekty kota: dawne (nakrycie głowy na HatPivot, broń bez rodzaju na StaffPivot jak kostur) + rodzaje chwytu
-KOREKTY_CHWYTU = dict(KM.KOREKTY_CHWYTU, **CH.KOREKTY_KOTA)
+# (łuk: chwyt modelu LUK_W_LAPIE, wspólny dla wszystkich łuków — D-345)
+KOREKTY_CHWYTU = dict(KM.KOREKTY_CHWYTU, **{r: CH.korekta_modelu(r) for r in CH.KOREKTY_KOTA})
 MIARA = KM._postac(BOHATER + "_miara", "Kot-wojownik (miara)")
 W = MIARA.wymiary
 

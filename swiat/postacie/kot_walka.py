@@ -198,8 +198,8 @@ def os_luku(p, kl, f):
 
 
 def z_lukiem(p, id_luku="zwiad_luk_z_wieszaka"):
-    """Kopia postaci z łukiem od kowala na lewej łapie (korekta kota rodzaju „luk”), bez broni w prawej łapie — do
-    kontroli przenikania klipów łuku."""
+    """Kopia postaci z łukiem od kowala na lewej łapie (chwyt modelu łuku jak w grze: chwyty.LUK_W_LAPIE), bez broni
+    w prawej łapie — do kontroli przenikania klipów łuku."""
     import copy
     from swiat.postacie import bronie_klas as BK
     from swiat.postacie import chwyty as CH
@@ -207,7 +207,7 @@ def z_lukiem(p, id_luku="zwiad_luk_z_wieszaka"):
     q._bryly = None
     q.zalozone = [z for z in q.zalozone if z[1] != ZACZEP_BRONI]     # z łukiem nie ma procy w prawej łapie
     akc = {"zwiad_luk_z_wieszaka": BK.luk_z_wieszaka, "zwiad_luk_tropiciela": BK.luk_tropiciela}[id_luku]()
-    zaczep, pos, ob = CH.KOREKTY_KOTA["luk"]
+    zaczep, pos, ob = CH.LUK_W_LAPIE
     q.zaloz(akc, zaczep=zaczep, pos=pos, obrot=ob)
     return q
 
