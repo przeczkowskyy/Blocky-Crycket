@@ -2,8 +2,22 @@
  "wersja": 1,
  "osoba": "pawel",
  "nazwa": "Paweł",
- "aktualizacja": "2026-12-24T14:58:08+01:00",
+ "aktualizacja": "2026-12-24T14:58:15+01:00",
  "prace": [
+  {
+   "id": "koty-ras-v3-elf",
+   "tytul": "Koty ras v3: elf, makieta do akceptacji",
+   "stan": "w_toku",
+   "start": "2026-12-24T14:58:08+01:00",
+   "koniec_szacowany": "2026-12-24T16:58:08+01:00",
+   "aktualizacja": "2026-12-24T14:58:08+01:00",
+   "obszary": [
+    "model:kot_elf",
+    "swiat/postacie/koty_ras_v3.py"
+   ],
+   "kto": "Claude (przeczkowskyy)",
+   "komputer": "0c03c4ec"
+  },
   {
    "id": "koty-rasy-dopracowanie",
    "tytul": "Koty ras: dopracowanie modeli do referencji",
@@ -61,6 +75,20 @@
     "src/client/OknoKuzniClient.client.luau",
     "src/client/OknoEnchanteraClient.client.luau",
     "src/client/OknoOpcjiClient.client.luau"
+   ],
+   "kto": "Claude (przeczkowskyy)",
+   "komputer": "0c03c4ec"
+  },
+  {
+   "id": "lista-sklep",
+   "tytul": "Sklep: projekt nowych kart i ikony petow",
+   "stan": "w_toku",
+   "start": "2026-12-24T14:58:15+01:00",
+   "koniec_szacowany": "2026-12-24T16:58:15+01:00",
+   "aktualizacja": "2026-12-24T14:58:15+01:00",
+   "obszary": [
+    "src/client/SklepRobuxClient.client.luau",
+    "src/shared/IkonyPetow.luau"
    ],
    "kto": "Claude (przeczkowskyy)",
    "komputer": "0c03c4ec"
