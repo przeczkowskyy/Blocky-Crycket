@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "pawel",
  "nazwa": "Paweł",
- "aktualizacja": "2026-12-24T15:39:13+01:00",
+ "aktualizacja": "2026-12-24T15:51:01+01:00",
  "prace": [
   {
    "id": "koty-ras-v3-pozostale",
@@ -74,9 +74,10 @@
    "id": "lista-mistrz-rasa",
    "tytul": "Mistrz Gier: zapis planszy; rasa Demigod",
    "stan": "w_toku",
+   "etap": "próba Play w Studio",
    "start": "2026-12-24T14:58:22+01:00",
-   "koniec_szacowany": "2026-12-24T16:58:22+01:00",
-   "aktualizacja": "2026-12-24T14:58:22+01:00",
+   "koniec_szacowany": "2026-12-24T16:51:01+01:00",
+   "aktualizacja": "2026-12-24T15:51:01+01:00",
    "obszary": [
     "src/server/MistrzGierZapis.server.luau",
     "src/client/MistrzGier3DClient.client.luau",
