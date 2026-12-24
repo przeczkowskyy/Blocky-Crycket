@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "pawel",
  "nazwa": "Paweł",
- "aktualizacja": "2026-12-24T23:21:05+01:00",
+ "aktualizacja": "2026-12-24T23:21:14+01:00",
  "prace": [
   {
    "id": "bronie-v4-luk",
@@ -74,19 +74,6 @@
     "swiat/pety_proba/*",
     "studio:PetyProba",
     "studio:PetySiatki"
-   ],
-   "kto": "Claude (przeczkowskyy)",
-   "komputer": "0c03c4ec"
-  },
-  {
-   "id": "play-pety-v3",
-   "tytul": "Proba w Play",
-   "stan": "w_toku",
-   "start": "2026-12-24T23:21:05+01:00",
-   "koniec_szacowany": "2026-12-24T23:23:05+01:00",
-   "aktualizacja": "2026-12-24T23:21:05+01:00",
-   "obszary": [
-    "studio:Play"
    ],
    "kto": "Claude (przeczkowskyy)",
    "komputer": "0c03c4ec"
