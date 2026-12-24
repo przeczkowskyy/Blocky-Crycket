@@ -2,7 +2,7 @@
 """Próba „Bagna w grze” w Roblox Studio (tryb Play) — część B. Sama włącza i wyłącza Play, niczego nie zapisuje w
 miejscu i niczego nie publikuje.
 
-    python -B swiat/bagno_pas_gra/testy/proba_play.py <folder wyników POZA repo> [--studio <id>] [--bez-zrzutow]
+    python -B swiat/bagno_pas_gra/testy/proba_play.py <folder wyników POZA repo> [--studio <id>] [--bez-zrzutow] [--bez-wierzchu]
     python -B swiat/bagno_pas_gra/testy/proba_play.py --sprawdz     # bez Studio: parsuje każdy kawałek Luau (luau_mini)
 
 Warunki (tryb Edit): Workspace/BagnoPas (mapa, swiat/bagno_pas) i Workspace/BagnoPasGra (swiat/bagno_pas_gra/zbuduj.py),
@@ -789,7 +789,7 @@ def main():
 
             # ================================================================ B13 koszt przy oknie na wierzchu
             okno = os.path.join(REPO, "tools", "studio_okno.py")
-            if os.path.isfile(okno):
+            if os.path.isfile(okno) and "--bez-wierzchu" not in argv:   # ktoś pracuje przy komputerze: liczby B13 z okna w tle
                 subprocess.run([sys.executable, "-B", okno, "--na-wierzch"], cwd=REPO, capture_output=True, timeout=60)
             bagno("przenies", None, "las")
             time.sleep(2.0)

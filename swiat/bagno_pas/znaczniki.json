@@ -2519,40 +2519,40 @@
   "dlaczego": "kulisy i tło widać z daleka jako uproszczoną bryłę poza promieniem streamingu"
  },
  "statystyka": {
-  "czesci": 9017,
+  "czesci": 9309,
   "na_odcinek": {
-   "Kłapiące Kępy": 1901,
-   "Pomost Przybycia": 406,
-   "Bulgotne Trzęsawisko": 1649,
-   "Leże Ropuchy": 977,
-   "zapowiedź Dżungli (u 1876–1906)": 242,
-   "rów z kładką": 166,
-   "Rechotne Oczka": 1835,
-   "Kładka nad Topielą": 202,
-   "Topiel Strażnika": 768,
-   "Latarnie Topieli": 135,
-   "przedbramie i Brama do Dżungli": 362,
-   "trzcinowa przesieka": 225,
-   "zatopione pnie": 149
+   "Kłapiące Kępy": 1907,
+   "Pomost Przybycia": 450,
+   "Bulgotne Trzęsawisko": 1707,
+   "Leże Ropuchy": 976,
+   "zapowiedź Dżungli (u 1876–1906)": 254,
+   "rów z kładką": 210,
+   "Rechotne Oczka": 1886,
+   "Kładka nad Topielą": 264,
+   "Topiel Strażnika": 767,
+   "Latarnie Topieli": 140,
+   "przedbramie i Brama do Dżungli": 367,
+   "trzcinowa przesieka": 231,
+   "zatopione pnie": 150
   },
   "na_grupe": {
    "Teren": 802,
-   "Przejscia": 350,
+   "Przejscia": 502,
    "Trzesawisko": 29,
    "Wejscie": 14,
    "Punkty": 174,
    "Piny": 10,
    "Arena": 48,
    "BramaDzungli": 82,
-   "Sciezka": 308,
+   "Sciezka": 482,
    "Domy": 124,
    "Przedbramie": 27,
    "ZapowiedzDzungli": 70,
-   "Ozdoby": 460,
+   "Ozdoby": 458,
    "Kulisy": 5164,
    "Tlo": 468,
-   "Detale": 867,
-   "Mgla": 20
+   "Detale": 836,
+   "Mgla": 19
   }
  }
 }

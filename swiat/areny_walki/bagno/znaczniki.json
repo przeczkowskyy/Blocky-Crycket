@@ -36,58 +36,58 @@
    500.0
   ]
  },
- "czesci": 1194,
+ "czesci": 1196,
  "budzet": 1200,
  "budzet_twardy": 1500,
  "grupy": {
-  "Bliskie": 111,
-  "Chaty": 159,
-  "Dal": 402,
-  "Grunt": 16,
-  "Kulisy": 56,
-  "Mgla": 16,
-  "Obrecz": 32,
-  "Plac": 32,
-  "Sciana": 370
+  "Bliskie": 178,
+  "Chaty": 209,
+  "Dal": 333,
+  "Grunt": 14,
+  "Kulisy": 60,
+  "Mgla": 10,
+  "Obrecz": 35,
+  "Plac": 42,
+  "Sciana": 315
  },
  "zakres_swiat": {
   "min": [
-   -3237.9,
+   -3233.5,
    -2.4,
-   1568.0
+   1566.7
   ],
   "max": [
    -2768.0,
-   46.8,
-   2032.0
+   37.0,
+   2033.6
   ]
  },
  "postawione": {
-  "korzeniak": 2,
-  "kepa_trzciny": 14,
+  "drzewo_candy": 27,
+  "kepa_trzciny": 11,
   "latarnia_pal": 4,
-  "chata_na_palach": 4,
-  "wieza_obserwacyjna": 1,
+  "chata_latarnia": 1,
+  "chata_na_palach": 3,
   "lodka": 1,
-  "drzewo_bagna": 34,
-  "kepa": 10,
-  "grzybien": 10,
-  "kepa_z_trzcina": 9,
-  "zatopiony_pien": 3
+  "wieza_obserwacyjna": 1,
+  "kepa": 8,
+  "grzybien": 16,
+  "lotos": 8,
+  "kepa_z_trzcina": 8
  },
  "pominiete": {
-  "pal_obreczy": 5,
-  "drzewo_bagna": 3,
-  "kepa_z_trzcina": 1
+  "pal_obreczy": 4,
+  "lotos": 3,
+  "kepa_z_trzcina": 8
  },
- "dosuniete": 23,
+ "dosuniete": 19,
  "nastroj": {
-  "Density": 0.44,
+  "Density": 0.28,
   "Offset": 0.1,
-  "Haze": 2.2,
+  "Haze": 1.2,
   "Glare": 0.0,
-  "Color": "AAB68F",
-  "Decay": "5B7046"
+  "Color": "D7F1EC",
+  "Decay": "92D4D0"
  },
  "detale": [
   {
@@ -111,16 +111,16 @@
     25,
     70
    ],
-   "kolor": "8FB548"
+   "kolor": "D9FFF6"
   }
  ],
  "kotwice": {
   "Kulisy": [
    {
-    "rodzina": "korzeniak",
-    "x": 39.81,
-    "z": 2.09,
-    "h": 12.0,
+    "rodzina": "drzewo_candy",
+    "x": 40.92,
+    "z": 2.14,
+    "h": 16.8,
     "ry": 30,
     "opcje": {}
    },
@@ -129,15 +129,15 @@
     "x": 26.85,
     "z": -2.82,
     "h": 5.8,
-    "ry": 181.1,
+    "ry": 25.3,
     "opcje": {}
    },
    {
     "rodzina": "kepa_trzciny",
-    "x": 44.23,
-    "z": 7.01,
+    "x": 46.2,
+    "z": 7.32,
     "h": 5.8,
-    "ry": 264.1,
+    "ry": 327.5,
     "opcje": {}
    },
    {
@@ -151,10 +151,10 @@
     }
    },
    {
-    "rodzina": "korzeniak",
-    "x": -44.15,
-    "z": 2.31,
-    "h": 13.3,
+    "rodzina": "drzewo_candy",
+    "x": -46.07,
+    "z": 2.41,
+    "h": 17.85,
     "ry": 200,
     "opcje": {}
    },
@@ -163,7 +163,7 @@
     "x": -26.85,
     "z": -2.82,
     "h": 5.8,
-    "ry": 117.3,
+    "ry": 258.2,
     "opcje": {}
    },
    {
@@ -171,7 +171,7 @@
     "x": -28.64,
     "z": 4.54,
     "h": 5.8,
-    "ry": 8.6,
+    "ry": 9.8,
     "opcje": {}
    },
    {
@@ -187,42 +187,32 @@
   ],
   "Chaty": [
    {
-    "rodzina": "chata_na_palach",
+    "rodzina": "chata_latarnia",
     "x": -0.0,
-    "z": -70.36,
-    "h": 18.4,
-    "ry": 0.0,
+    "z": -82.0,
+    "h": 36.0,
+    "ry": 0,
+    "opcje": {}
+   },
+   {
+    "rodzina": "chata_na_palach",
+    "x": -39.14,
+    "z": -58.03,
+    "h": 14.4,
+    "ry": 70.0,
     "opcje": {
      "h0": 4.6
     }
    },
    {
     "rodzina": "chata_na_palach",
-    "x": -54.99,
-    "z": -49.52,
-    "h": 16.0,
-    "ry": 86.0,
+    "x": 42.32,
+    "z": -58.25,
+    "h": 13.6,
+    "ry": -76.0,
     "opcje": {
-     "h0": 6.0
+     "h0": 5.0
     }
-   },
-   {
-    "rodzina": "chata_na_palach",
-    "x": 59.69,
-    "z": -40.26,
-    "h": 15.2,
-    "ry": -100.0,
-    "opcje": {
-     "h0": 5.4
-    }
-   },
-   {
-    "rodzina": "wieza_obserwacyjna",
-    "x": 46.0,
-    "z": -79.67,
-    "h": 30.0,
-    "ry": 15,
-    "opcje": {}
    },
    {
     "rodzina": "lodka",
@@ -234,8 +224,8 @@
    },
    {
     "rodzina": "latarnia_pal",
-    "x": -7.37,
-    "z": -60.05,
+    "x": -6.48,
+    "z": -61.66,
     "h": 6.0,
     "ry": 0,
     "opcje": {
@@ -244,12 +234,12 @@
    },
    {
     "rodzina": "latarnia_pal",
-    "x": 7.37,
-    "z": -60.05,
+    "x": 6.48,
+    "z": -61.66,
     "h": 6.0,
     "ry": 180,
     "opcje": {
-     "h": 6.0
+     "h": 6.5
     }
    },
    {
@@ -261,6 +251,14 @@
     "opcje": {
      "h0": 5.0
     }
+   },
+   {
+    "rodzina": "wieza_obserwacyjna",
+    "x": 37.46,
+    "z": 92.72,
+    "h": 30.0,
+    "ry": 15,
+    "opcje": {}
    }
   ]
  }

@@ -217,8 +217,14 @@ def utnij_za(d, u_kon, zostaw_grupy=("BramaPustyni", "BramaGor"), plyta=False):
     return wyn
 
 
-def czesci_krotkie(d, P, pomin_grupy, wstegi=()):
-    """Nowa lista części: przesunięte, przycięte albo odrzucone. → (dane, liczniki)."""
+def _sztywna(grupa, sztywne):
+    return any(grupa.split("/", 2)[-1].startswith(sg + "/") for sg in sztywne)
+
+
+def czesci_krotkie(d, P, pomin_grupy, wstegi=(), sztywne=()):
+    """Nowa lista części: przesunięte, przycięte albo odrzucone. → (dane, liczniki).
+    sztywne: grupy (np. „Przejscia/Mosty”), których podgrupy jadą w całości — środek na nowe miejsce, części bez zmian
+    względem siebie (most z desek i poręczy nie rozjeżdża się przy ściskaniu pasa)."""
     wyn = copy.deepcopy(d)
     grupy = d["grupy"]
     pomin = set()
@@ -227,9 +233,21 @@ def czesci_krotkie(d, P, pomin_grupy, wstegi=()):
             if gname.split("/", 2)[-1] == pg or gname.split("/", 2)[-1].startswith(pg + "/"):
                 pomin.add(i)
     nowe, odrzucone, przyciete = [], 0, 0
+    przes = {}                                                  # grupa sztywna → o ile przesunąć wzdłuż pasa
+    for i, gname in enumerate(grupy):
+        if _sztywna(gname, sztywne):
+            bb = [aabb(c) for c in d["czesci"] if c[1] == i]
+            if bb:
+                uc = (min(b[0][0] for b in bb) + max(b[1][0] for b in bb)) / 2.0 - X0
+                przes[i] = (P.T(uc) - uc) if P.zostaje(uc) else None
     for c in d["czesci"]:
-        if c[1] in pomin:
+        if c[1] in pomin or (c[1] in przes and przes[c[1]] is None):
             odrzucone += 1
+            continue
+        if c[1] in przes:
+            n = list(c)
+            n[2] = round(n[2] + przes[c[1]], 3)
+            nowe.append(n)
             continue
         lo, hi = aabb(c)
         u, v = c[2] - X0, c[4] - Z0
@@ -309,7 +327,9 @@ def popraw_rzeczy(cz, plan, P, b):
         grupy, czesci = cz["grupy"], cz["czesci"]
         o = P.biomy[b["id"]]
         u_lo, u_hi = X0 + o.T(o.seg[0][0]) - 40, X0 + o.T(o.seg[-1][1]) + 40
-        zle = [i for i, c in enumerate(czesci) if Z.naruszenia(c, grupy[c[1]], tylko=ZASADY_RZECZY)]
+        stale = b.get("sztywne_grupy", ())                    # mosty: nie są „drobiazgiem” do odsunięcia
+        zle = [i for i, c in enumerate(czesci)
+               if not _sztywna(grupy[c[1]], stale) and Z.naruszenia(c, grupy[c[1]], tylko=ZASADY_RZECZY)]
         # krótszy przelot kamery leci innym torem — rzecz, w którą wchodzi kamera, odpada (nie da się jej odsunąć
         # tak, żeby nie zasłoniła kadru); D-096, Dżungla: liść-parasol nad Dróżką
         kamera = [i for i, c in enumerate(czesci) if Z.naruszenia(c, grupy[c[1]], tylko=("kamera",))]
@@ -381,6 +401,25 @@ def popraw_rzeczy(cz, plan, P, b):
         return odsuniete, usuniete, len(usun)
     finally:
         ZA.PLAC_R = stary_r
+
+
+def oczysc_przy_sztywnych(cz, b):
+    """Przy mostach bez wysokich drobiazgów (grzybki, pałki wchodziły w wejście i udawały filary). Liczone na krótkiej
+    mapie, bo sklejenie odcinków przysuwa pod most rzeczy, które w projekcie leżą daleko. → ile części wypadło."""
+    nazwy = set(b.get("bez_przy_sztywnych", ()))
+    if not nazwy:
+        return 0
+    grupy = cz["grupy"]
+    pudla = []
+    for i, gname in enumerate(grupy):
+        if _sztywna(gname, b.get("sztywne_grupy", ())):
+            bb = [aabb(c) for c in cz["czesci"] if c[1] == i]
+            if bb:
+                pudla.append((min(q[0][0] for q in bb) - 3.0, max(q[1][0] for q in bb) + 3.0))
+    przed = len(cz["czesci"])
+    cz["czesci"] = [c for c in cz["czesci"]
+                    if not (c[14] in nazwy and abs(c[4] - Z0) < 11.0 and any(a <= c[2] <= k for a, k in pudla))]
+    return przed - len(cz["czesci"])
 
 
 # ======================================================================================== plan i znaczniki
@@ -720,7 +759,8 @@ def wszystko(W=None, styl=True):
         if b.get("utnij_od_u"):
             d = utnij_za(d, float(b["utnij_od_u"]), plyta=bool(b.get("utnij_plyte")))
         pl, uw = plan_krotki(plan, P, b, W)
-        cz, licz = czesci_krotkie(d, P, b.get("pomin_grupy", []), tuple(b.get("wstegi", ())))
+        cz, licz = czesci_krotkie(d, P, b.get("pomin_grupy", []), tuple(b.get("wstegi", ())), b.get("sztywne_grupy", ()))
+        oczysc_przy_sztywnych(cz, b)
         licz["odsuniete"], licz["usuniete_rzeczy"], licz["usuniete_bryly"] = popraw_rzeczy(cz, pl, P, b)
         licz["po"] = len(cz["czesci"])
         uw.append("drobiazgi przy placach walki, otwarciach i pętlach: odsunięte %d, usunięte %d (%d brył)"
@@ -745,6 +785,13 @@ def wszystko(W=None, styl=True):
         if b.get("styl_wlasny"):                         # płaszczyzny gruntu co 0,05 — bez migotania
             from swiat.biomy.rozwarstwienie import rozwarstw
             uw.append("płaszczyzny gruntu rozsunięte: %d części, najwięcej o %.2f st" % rozwarstw(cz))
+        if b.get("rozwarstw"):                           # 24.12.2026 (Paweł, Dżungla): mruganie tekstur po stylach
+            from swiat.biomy.rozwarstwienie import odsun_sciany, rozwarstw_warstwami
+            pod = json.loads(pliki[os.path.join(REPO, b["rozwarstw"], "czesci.json")])["czesci"]
+            x0 = min(c[2] - max(c[8:11]) / 2.0 for c in cz["czesci"])
+            pod = [c for c in pod if c[2] + max(c[8:11]) / 2.0 > x0]      # tylko styk z poprzednią krainą
+            uw.append("płaszczyzny gruntu rozsunięte: %d części, najwięcej o %.2f st" % rozwarstw_warstwami(cz, pod=pod))
+            uw.append("ściany w jednej płaszczyźnie odsunięte: %d części" % odsun_sciany(cz))
         wyj = b["wyj"]
         pliki[os.path.join(REPO, wyj, "czesci.json")] = tekst(cz, zwarty=True)
         pliki[os.path.join(REPO, wyj, "znaczniki.json")] = tekst(z)

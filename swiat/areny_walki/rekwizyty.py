@@ -94,11 +94,18 @@ KOLORY_AREN = {
     "arena_mgla_gory": "DDE6F7",
     "arena_wzgorze_gory": "A9D49A",
 }
+# arena Bagna w Candy Sky (24.12.2026): drzewa, kwiaty i Chata-Latarnia
+KOLORY_BAGNA_CANDY = {
+    "korona_c1": "4CC79C", "korona_c2": "63D3AB", "korona_c3": "86DDBE",
+    "kwiat_platek": "F79AC8", "kwiat_platek_jasny": "FFC4DD", "kwiat_srodek": "FFD84A",
+    "chata_krem": "FFF0CF", "chata_dach": "F0699E", "chata_dach_ciemny": "D9528A", "chata_lukier": "FFF8E8",
+}
+
 PALETA = dict(PALETA_LASU)
 # + paleta mapy Dżungli (klucze dz_, swiat/dzungla_pas/kontekst.py) — rośliny areny Dżungli to rośliny mapy
 # + paleta Candy Sky mapy Pustyni (klucze pu_, swiat/pustynia_pas/kontekst.py) — arena Pustyni to kawałek tej samej krainy
 for _k, _v in (list(KOLORY_BAGNA.items()) + list(KOLORY_AREN.items()) + list(KOLORY_DZUNGLI.items())
-               + list(KOLORY_PUSTYNI.items()) + list(PALETA_GOR.items())):
+               + list(KOLORY_PUSTYNI.items()) + list(PALETA_GOR.items()) + list(KOLORY_BAGNA_CANDY.items())):
     assert _k not in PALETA, "klucz zderza się z istniejącym kluczem palety: " + _k
     PALETA[_k] = _v
 
@@ -1101,3 +1108,102 @@ def turnia_daleka(s, rnd, pos, k, kolor, ry=0.0):
                        czubek=(rnd.uniform(-0.6, 0.6), rnd.uniform(-0.3, 0.3)), kolory=(kolor, kolor, cien(s, kolor, 0.96), kolor),
                        snieg=rnd.uniform(0.25, 0.4), ry=ry, snieg_kolor="gory_sylweta_snieg")
     return 38.0 * k, 20.0 * k
+
+
+# =========================================================================== BAGNO Candy Sky (24.12.2026)
+def drzewo_candy(s, rnd, pos, k=1.0, ry=0.0, y_wody=-1.8):
+    """Drzewo jak na mapie Bagna w Candy Sky: lekko przechylony brązowy pień, korona z trzech kul i cztery zwisy
+    mchu. Wys. ok. 21·k. 10 części."""
+    x, _, z = pos
+    zielenie = ["korona_c1", "korona_c2", "korona_c3"]
+    rnd.shuffle(zielenie)
+    with s.uklad(pos=(x, y_wody, z), obrot=(0, ry, _kontra(rnd, 2, 5))), s.uklad(skala=k):
+        s.walec("Pień", (0, 6.5, 0), 0.85, 13.6, "bagno_kora", os="y")
+        s.walec("Korzeń", (0, 0.7, 0), 1.5, 1.8, "bagno_kora", os="y")
+        s.belka("Konar", (0, 9.0, 0), (2.8, 13.2, 0.4), 0.6, "bagno_kora", "SmoothPlastic")
+        s.kula("Korona", (-0.6, 15.6, 0), 9.6, zielenie[0])
+        s.kula("Korona", (3.8, 14.0, 0.8), 6.8, zielenie[1])
+        s.kula("Korona", (-4.2, 13.4, -0.6), 6.0, zielenie[2])
+        for dx, dz, dl in ((-5.6, 1.6, 4.6), (-2.4, 3.6, 3.4), (2.6, 3.4, 4.2), (5.6, 1.2, 3.0)):
+            s.blok("Mech zwis", (dx, 12.6 - dl / 2.0, dz), (0.7, dl, 0.7), "bagno_broda")
+    return 21.0 * k, 8.0 * k
+
+
+def sylweta_candy(s, rnd, pos, k, kolor):
+    """Daleka sylweta: pień i dwie kule korony w jednym odcieniu mgły. 3 części."""
+    x, y, z = pos
+    with s.uklad(pos=(x, y, z), obrot=(0, rnd.uniform(0, 360), 0)), s.cechy(cien=False):
+        s.blok("Sylweta pień", (0, 6.0 * k, 0), (1.6 * k, 12.0 * k, 1.6 * k), cien(s, kolor, 0.86))
+        s.kula("Sylweta korona", (0, 15.0 * k, 0), 12.0 * k, kolor)
+        s.kula("Sylweta korona", (rnd.choice((-1, 1)) * 5.4 * k, 12.0 * k, 0), 8.0 * k, kolor)
+    return 21.0 * k, 9.0 * k
+
+
+def lotos(s, rnd, pos, k=1.0, y_wody=-1.8):
+    """Duży kwiat lotosu na liściu: dwa wieńce płatków i żółty środek; płasko przy wodzie (wys. ok. 2·k). 10 części."""
+    x, _, z = pos
+    kol = rnd.choice((("kwiat_platek", "kwiat_platek_jasny"), ("kwiat_platek_jasny", "biel")))
+    with s.uklad(pos=(x, y_wody, z), obrot=(0, rnd.uniform(0, 72), 0)), s.uklad(skala=k), s.cechy(cien=False):
+        s.walec("Liść lotosu", (0, 0.12, 0), 2.6, 0.16, "bagno_trawa_jasna", os="y")
+        for i in range(5):
+            with s.uklad(obrot=(0, 72 * i, 0)):
+                s.blok("Płatek", (1.35, 0.75, 0), (1.9, 0.24, 1.0), kol[0], rot=(0, 0, 32))
+        for i in range(3):
+            with s.uklad(obrot=(0, 120 * i + 36, 0)):
+                s.blok("Płatek", (0.62, 1.15, 0), (1.3, 0.22, 0.8), kol[1], rot=(0, 0, 58))
+        s.kula("Kwiat środek", (0, 1.05, 0), 0.95, "kwiat_srodek")
+
+
+def chata_latarnia(s, rnd, pos, k=1.0, ry=0.0, y_wody=-1.8):
+    """Landmark areny Bagna — Chata-Latarnia (front +Z ku placowi): wielki liść grzybienia, pale i pomost, piętrowy dom
+    z okrągłymi oknami pod różowym dachem z lukrem, obok wieżyczka z wielką zieloną latarnią. Wys. ok. 36·k."""
+    x, _, z = pos
+    with s.uklad(pos=(x, y_wody, z), obrot=(0, ry, 0)), s.uklad(skala=k):
+        with s.cechy(cien=False):
+            s.walec("Liść olbrzym", (0, 0.2, 0), 15.0, 0.3, "bagno_trawa", os="y")
+            s.walec("Liść olbrzym środek", (0, 0.4, 0), 11.0, 0.12, "bagno_trawa_jasna", os="y")
+        for px in (-8.0, -2.7, 2.7, 8.0):
+            for pz in (-4.6, 4.6):
+                s.walec("Chata pal", (px, 2.6, pz), 0.65, 5.6, "bagno_kora", os="y")
+        s.blok("Chata pomost", (0, 5.6, 0.8), (20.0, 0.8, 13.0), "bagno_deska")
+        s.blok("Chata pomost rant", (0, 5.0, 0.8), (20.6, 0.5, 13.6), "bagno_deska_ciemna")
+        # parter i piętro
+        s.blok("Chata ściana", (-1.6, 10.4, 0), (12.4, 8.8, 9.0), "chata_krem")
+        for sx in (-7.8, 4.6):
+            s.blok("Chata słup", (sx, 10.4, 4.55), (0.7, 8.8, 0.3), "bagno_deska_ciemna")
+        s.blok("Chata gzyms", (-1.6, 15.0, 0), (13.6, 0.7, 10.2), "bagno_deska_ciemna")
+        s.blok("Chata drzwi", (-1.6, 8.6, 4.6), (3.2, 5.2, 0.3), "bagno_deska_ciemna")
+        s.walec("Chata drzwi łuk", (-1.6, 11.2, 4.6), 1.6, 0.3, "bagno_deska_ciemna", os="z")
+        for wx in (-5.4, 2.2):
+            s.walec("Chata rama", (wx, 11.2, 4.6), 1.45, 0.3, "bagno_deska_ciemna", os="z")
+            s.walec("Chata okno", (wx, 11.2, 4.75), 1.05, 0.2, "neon_okno", "Neon", os="z")
+        # różowy dach: dwa piętra ostrosłupów z kremowym lukrem na okapach
+        s.blok("Dach lukier", (-1.6, 15.6, 0), (15.4, 0.7, 12.0), "chata_lukier")
+        s.ostroslup("Dach", (-1.6, 15.9, 0), 7.4, 5.8, 8.2, "chata_dach")
+        s.blok("Facjatka", (-1.6, 18.0, 4.0), (4.4, 3.4, 2.6), "chata_krem")
+        s.walec("Chata rama", (-1.6, 18.2, 5.35), 1.15, 0.2, "bagno_deska_ciemna", os="z")
+        s.walec("Chata okno", (-1.6, 18.2, 5.48), 0.8, 0.14, "neon_okno", "Neon", os="z")
+        s.ostroslup("Dach", (-1.6, 19.7, 4.0), 2.8, 1.8, 2.6, "chata_dach")
+        s.blok("Dach lukier", (-1.6, 23.4, 0), (4.6, 0.6, 3.8), "chata_lukier")
+        s.ostroslup("Dach", (-1.6, 23.7, 0), 2.1, 1.7, 4.6, "chata_dach_ciemny")
+        s.kula("Dach gałka", (-1.6, 28.6, 0), 1.5, "kwiat_srodek")
+        # wieżyczka z latarnią
+        s.blok("Wieżyczka", (7.8, 15.0, -0.6), (4.6, 18.0, 4.6), "chata_krem")
+        for yy in (11.0, 17.0):
+            s.blok("Wieżyczka pas", (7.8, yy, -0.6), (5.0, 0.6, 5.0), "bagno_deska_ciemna")
+        s.blok("Wieżyczka galeria", (7.8, 24.4, -0.6), (7.0, 0.8, 7.0), "bagno_deska")
+        for dx in (-2.6, 2.6):
+            for dz in (-2.6, 2.6):
+                s.blok("Latarnia słupek", (7.8 + dx, 27.4, -0.6 + dz), (0.6, 5.2, 0.6), "bagno_deska_ciemna")
+        with s.cechy(cien=False):
+            s.kula("Latarnia Topieli", (7.8, 27.4, -0.6), 4.2, "neon_ognik", "Neon")
+        s.blok("Dach lukier", (7.8, 30.2, -0.6), (8.0, 0.6, 8.0), "chata_lukier")
+        s.ostroslup("Dach", (7.8, 30.5, -0.6), 3.7, 3.7, 5.6, "chata_dach")
+        s.kula("Dach gałka", (7.8, 36.4, -0.6), 1.2, "kwiat_srodek")
+        # latarenki przy wejściu
+        for lx in (-9.0, 4.0):
+            s.blok("Latarenka słup", (lx, 7.6, 6.6), (0.4, 3.2, 0.4), "bagno_deska_ciemna")
+            with s.cechy(cien=False):
+                s.blok("Latarenka", (lx, 9.8, 6.6), (1.1, 1.3, 1.1), "neon_okno", "Neon", rot=(0, 45, 0))
+    return 37.0 * k + y_wody, 13.0 * k
+

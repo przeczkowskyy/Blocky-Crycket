@@ -20,8 +20,7 @@ from swiat.biom_las.lokacje import wspolne  # noqa: E402
 from swiat.biom_las.paleta import cien  # noqa: E402
 from swiat.biom_las.teren import dysk, wielokat, wstega  # noqa: E402
 from swiat.bagno_pas import rosliny  # noqa: E402
-from swiat.bagno_pas.kontekst import ODCINKI_SCIEZKI, ROWY, U_PLYTY, V_MAX, v_sciezki  # noqa: E402
-from swiat.las_pas.kontekst import SZER_SCIEZKI  # noqa: E402
+from swiat.bagno_pas.kontekst import CIECIA, ODCINKI_SCIEZKI, ROWY, U_PLYTY, V_MAX, ZERA_OSI, ZERA_WYBIEG, v_sciezki  # noqa: E402
 from swiat.las_pas.zasady import postaw  # noqa: E402
 
 Y_PLAMA, Y_POLANKA, Y_KALUZA, Y_WODA, Y_BRZEG, Y_KEPA, Y_OCZKO, Y_TROP = 0.06, 0.10, 0.13, 0.18, 0.24, 0.28, 0.30, 0.32
@@ -139,59 +138,155 @@ def trzesawisko(s, K):
                 K.zajmij(u, zn * 24.0, 2.0)
 
 
+# Mosty nad wodą przejść (24.12.2026, lista poprawek Pawła pkt 2): wypukłe, z poręczami i przyczółkami. Długość = woda
+# z zapasem na brzegi. Krótka mapa przenosi każdy most w całości (przycinarka: „sztywne_grupy”), więc się nie rozjeżdża.
+MOSTY = (
+    {"srodek": (ROWY[0][0] + ROWY[0][1]) / 2.0, "dl": 13.0, "wys": 0.75},    # Rów z kładką
+    {"srodek": (ROWY[1][0] + ROWY[1][1]) / 2.0, "dl": 20.0, "wys": 1.35},    # Kładka nad Topielą
+)
+MOST_SZER = 9.6           # pomost (ścieżka ma ok. 8,4)
+MOST_Y0 = 0.70            # wierzch desek na końcach (dojście dochodzi rampą do 0,69 — bez progu)
+# ścieżka: jedna szerokość na całej długości (gładkie brzegi, bez schodków), prawie jak pomost
+DROGA_SZER = 9.2
+# dojście do mostu (w grupie mostu, więc przy skracaniu mapy jedzie z nim i zawsze się styka): od końca pomostu rampa
+# w dół, potem płasko; odcinki ścieżki kończą się DOJSCIE_POZA od końca pomostu (po ściśnięciu pasa wciąż na dojściu)
+DOJSCIE_RAMPA, DOJSCIE_DL, DOJSCIE_Y, DOJSCIE_POZA = 3.5, 7.0, 0.44, 4.0
+PASY_V = (-1.7, 1.9)      # dwa ciemne pasy desek wzdłuż ścieżki
+
+
+def _most_y(m, t):
+    return MOST_Y0 + m["wys"] * 4.0 * t * (1.0 - t)
+
+
+def _po_luku(s, m, u0, nazwa, t1, t2, dy, v, grub, szer, kolor):
+    """Blok od t1 do t2 wzdłuż łuku: wierzch na wysokości łuku + dy."""
+    a = (u0 + t1 * m["dl"], _most_y(m, t1) + dy)
+    b = (u0 + t2 * m["dl"], _most_y(m, t2) + dy)
+    dl = math.hypot(b[0] - a[0], b[1] - a[1])
+    nx, ny = -(b[1] - a[1]) / dl, (b[0] - a[0]) / dl
+    s.belka(nazwa, (a[0] - nx * grub / 2.0, a[1] - ny * grub / 2.0, v), (b[0] - nx * grub / 2.0, b[1] - ny * grub / 2.0, v),
+            grub, kolor, "SmoothPlastic", szer=szer)
+
+
+def _dojscie(s, koniec, zn):
+    for od, do, y0, y1 in ((0.0, DOJSCIE_RAMPA, MOST_Y0 - 0.01, DOJSCIE_Y), (DOJSCIE_RAMPA, DOJSCIE_DL, DOJSCIE_Y, DOJSCIE_Y)):
+        a, b = (koniec + zn * (od - 0.05), y0, 0.0), (koniec + zn * (do + 0.05), y1, 0.0)
+        with s.cechy(cien=False):
+            wstega(s, "Ścieżka deska", a, b, DROGA_SZER, 0.3, "bagno_deska")
+        with s.cechy(kolizja=False, cien=False):
+            for dv in PASY_V:
+                wstega(s, "Ścieżka deska", (a[0], y0 + 0.03, dv), (b[0], y1 + 0.03, dv), 0.35, 0.05, "bagno_deska_ciemna")
+
+
+def mosty(s, K):
+    for nr, m in enumerate(MOSTY):
+        dl = m["dl"]
+        u0 = m["srodek"] - dl / 2.0
+        with s.grupa("Przejscia/Mosty/%d" % (nr + 1)):
+            n = int(round(dl / 1.2))
+            with s.cechy(cien=False):
+                for i in range(n):                              # deski w poprzek, dwa odcienie na przemian
+                    _po_luku(s, m, u0, "Most deska", i / n, (i + 1) / n, 0.0, 0.0, 0.5, MOST_SZER - 0.1 * (i % 2),
+                             "most_deska" if i % 2 else "most_deska_2")
+            with s.cechy(kolizja=False):
+                for v in (-MOST_SZER / 2.0 - 0.1, MOST_SZER / 2.0 + 0.1):    # dźwigary pod krawędziami
+                    for i in range(6):
+                        _po_luku(s, m, u0, "Most dźwigar", i / 6.0, (i + 1) / 6.0, -0.06, v, 0.65, 0.5, "most_ciemny")
+                for t in (0.3, 0.7):                            # filary w wodzie
+                    for v in (-MOST_SZER / 2.0 + 0.9, MOST_SZER / 2.0 - 0.9):
+                        h = _most_y(m, t) - 0.4
+                        s.walec("Most filar", (u0 + t * dl, h / 2.0, v), 0.45, h, "most_ciemny", "SmoothPlastic", os="y")
+            for k, uu in enumerate((u0 + 0.5, u0 + dl - 0.5)):  # kamienne przyczółki na brzegach
+                s.blok("Most przyczółek", (uu, 0.22, 0.0), (1.3, 0.52, MOST_SZER + 1.6), "most_kamien")
+            slupki = (0.03, 0.27, 0.5, 0.73, 0.97)
+            for v in (-MOST_SZER / 2.0 - 0.15, MOST_SZER / 2.0 + 0.15):
+                for i, t in enumerate(slupki):
+                    koniec = i in (0, len(slupki) - 1)
+                    gr, h = (0.85, 2.7) if koniec else (0.5, 2.0)
+                    y, uu = _most_y(m, t), u0 + t * dl
+                    s.blok("Most słup", (uu, y + h / 2.0 - 0.56, v), (gr, h + 1.12, gr), "most_ciemny")
+                    if koniec:                                  # latarenki na czterech rogach: widać, gdzie wejść
+                        s.blok("Most daszek", (uu, y + h + 0.12, v), (1.3, 0.24, 1.3), "most_ciemny")
+                        with s.cechy(kolizja=False, cien=False):
+                            s.blok("Most latarenka", (uu, y + h + 0.6, v), (0.7, 0.7, 0.7), "most_latarnia", "Neon")
+                        s.blok("Most kapturek", (uu, y + h + 1.12, v), (1.3, 0.34, 1.3), "most_zloto")
+                    else:
+                        s.kula("Most gałka", (uu, y + h + 0.2, v), 0.8, "most_zloto")
+                for t1, t2 in zip(slupki, slupki[1:]):
+                    _po_luku(s, m, u0, "Most poręcz", t1, t2, 1.55, v, 0.34, 0.34, "most_zloto")
+                    with s.cechy(kolizja=False, cien=False):
+                        _po_luku(s, m, u0, "Most żerdź", t1, t2, 0.8, v, 0.22, 0.22, "most_ciemny")
+            for koniec, zn in ((u0, -1.0), (u0 + dl, 1.0)):
+                _dojscie(s, koniec, zn)
+        for i in range(int(dl / 4.0) + 5):                      # nic z ozdób przy moście ani na dojściu (zapas na
+            K.zajmij(u0 - 7.0 + 4.0 * i, 0.0, 7.5)              # ściśnięcie pasa w krótkiej mapie: ozdoby się zbliżają)
+
+
+def _bez_mostow(pa, pb):
+    """Odcinek ścieżki (pa, pb) bez tego, co leży pod mostami i na dojściach (most z dojściami sam jest drogą)."""
+    kawalki = [(pa[0], pb[0])]
+    for m in MOSTY:
+        a, b = m["srodek"] - m["dl"] / 2.0 - DOJSCIE_POZA, m["srodek"] + m["dl"] / 2.0 + DOJSCIE_POZA
+        nowe = []
+        for x, y in kawalki:
+            if x < a:
+                nowe.append((x, min(y, a)))
+            if y > b:
+                nowe.append((max(x, b), y))
+        kawalki = nowe
+
+    def punkt(u):
+        t = (u - pa[0]) / (pb[0] - pa[0])
+        return (u, pa[1] + (pb[1] - pa[1]) * t, pa[2] + (pb[2] - pa[2]) * t)
+    return [(punkt(x), punkt(y)) for x, y in kawalki if y - x > 0.3]
+
+
+def _wezly_sciezki(a, b):
+    """Węzły ścieżki od a do b co ≤ 7 st. Łamie się też na brzegach cięć krótkiej mapy i stref prostej osi, więc żaden
+    odcinek nie leży okrakiem na cięciu (nie wypada i nie zostawia dziury ani uskoku)."""
+    stale = {a, b} | {u for u in CIECIA if a < u < b}
+    stale |= {u for lo, hi in ZERA_OSI for u in (lo - ZERA_WYBIEG, lo, hi, hi + ZERA_WYBIEG) if a < u < b}
+    stale = sorted(stale)
+    pts = [a]
+    for x, y in zip(stale, stale[1:]):
+        ile = max(1, int(math.ceil((y - x) / 7.0)))
+        pts += [x + (y - x) * (i + 1) / ile for i in range(ile)]
+    return pts
+
+
 def kladka(s, K, Z):
-    """Krzywa Kładka: pomost z desek po osi (v_sciezki) odcinkami ok. 10–13 st; każdy odcinek lekko skręcony i na przemian
-    0,40 / 0,42; dwa ciemne pasy desek wzdłuż, pale przy stykach (wycofywane, gdy wchodzą w pętlę potworów); nad rowami
-    przejść kładka 12 szer., nad Topielą z poręczami do 1,4. Zwraca liczbę odcinków."""
+    """Krzywa Kładka: pomost z desek po osi (v_sciezki), stała szerokość DROGA_SZER, odcinki ≤ 7 st zachodzące o 0,35
+    (gładkie brzegi); przy mostach i cięciach prosto i na jednej wysokości; dwa ciemne pasy desek wzdłuż, pale co
+    czwarty styk (wycofywane, gdy wchodzą w pętlę potworów); nad wodą przejść mosty z dojściami. Zwraca liczbę odcinków."""
     rnd = K.rnd_sciezka
     n = 0
     with s.grupa("Sciezka"):
         for a, b in ODCINKI_SCIEZKI:
-            pts = [a]
-            u = a
-            while u < b - 1e-6:
-                u = min(b, u + rnd.uniform(10.0, 13.0))
-                if b - u < 4.0:
-                    u = b
-                pts.append(u)
+            pts = _wezly_sciezki(a, b)
             for u0, u1 in zip(pts, pts[1:]):
-                y = 0.42 if n % 2 == 0 else 0.40
-                szer = SZER_SCIEZKI + rnd.uniform(0.2, 0.6)
-                pa, pb = (u0 - 0.6, y, v_sciezki(u0)), (u1 + 0.6, y, v_sciezki(u1))
-                with s.cechy(cien=False):
-                    wstega(s, "Kładka deska", pa, pb, szer, 0.3, "bagno_deska" if n % 3 else cien(s, "bagno_deska", 0.93),
-                           rot_dod=rnd.uniform(-1.5, 1.5))
-                with s.cechy(kolizja=False, cien=False):
-                    for dv in (-1.7, 1.9):
-                        wstega(s, "Kładka deska", (pa[0] + 0.4, y + 0.03, pa[2] + dv), (pb[0] - 0.4, y + 0.03, pb[2] + dv), 0.35, 0.05,
-                               "bagno_deska_ciemna")
+                prosto = any(u0 < hi + ZERA_WYBIEG and u1 > lo - ZERA_WYBIEG for lo, hi in ZERA_OSI)
+                y = 0.40 if prosto or n % 2 else 0.42          # sąsiednie odcinki w jednym kolorze: nic nie migocze
+                v0, v1 = v_sciezki(u0), v_sciezki(u1)
+                ex = 0.35 / math.hypot(u1 - u0, v1 - v0)
+                du, dv_ = (u1 - u0) * ex, (v1 - v0) * ex
+                pa, pb = (u0 - du, y, v0 - dv_), (u1 + du, y, v1 + dv_)
+                for qa, qb in _bez_mostow(pa, pb):
+                    with s.cechy(cien=False):
+                        wstega(s, "Ścieżka deska", qa, qb, DROGA_SZER, 0.3, "bagno_deska")
+                for dv in PASY_V:
+                    for qa, qb in _bez_mostow((pa[0], y + 0.03, pa[2] + dv), (pb[0], y + 0.03, pb[2] + dv)):
+                        with s.cechy(kolizja=False, cien=False):
+                            wstega(s, "Ścieżka deska", qa, qb, 0.35, 0.05, "bagno_deska_ciemna")
                 n += 1
-                if n % 2 == 0:
+                if n % 4 == 0:
                     for zn in (-1, 1):
-                        vv = v_sciezki(u0) + zn * (szer / 2.0 + 0.3)
+                        vv = v_sciezki(u0) + zn * (DROGA_SZER / 2.0 + 0.3)
 
                         def bud(u0=u0, vv=vv):
                             s.walec("Kładka pal", (u0, 0.4, vv), 0.35, 1.2, "bagno_deska_ciemna", "Wood", os="y",
                                     rot=(rnd.uniform(-6, 6), 0, rnd.uniform(-6, 6)))
                         postaw(s, Z, bud)
-    # nad rowami: szersza kładka (12) z palami w wodzie; nad Topielą poręcze ≤ 1,4
-    with s.grupa("Przejscia/Kladki"):
-        for k, (a, b) in enumerate(ROWY):
-            u0, u1 = a - 2.5, b + 2.5
-            with s.cechy(cien=False):
-                wstega(s, "Kładka deska", (u0, 0.41, 0.0), (u1, 0.41, 0.0), 12.0, 0.28, "bagno_deska")
-            with s.cechy(kolizja=False, cien=False):
-                for vv in (-4.2, -1.4, 1.4, 4.2):
-                    wstega(s, "Kładka deska", (u0 + 0.3, 0.44, vv), (u1 - 0.3, 0.44, vv), 0.3, 0.05, "bagno_deska_ciemna")
-            for uu in (u0 + 0.8, (u0 + u1) / 2.0, u1 - 0.8):
-                for vv in (-6.3, 6.3):
-                    h = 1.4 if k == 1 else 0.9
-                    s.walec("Kładka pal", (uu, h / 2.0 - 0.1, vv), 0.4, h + 0.2, "bagno_deska_ciemna", "Wood", os="y")
-            if k == 1:
-                with s.cechy(kolizja=False):
-                    for vv in (-6.3, 6.3):
-                        s.belka("Kładka poręcz", (u0 + 0.8, 1.25, vv), (u1 - 0.8, 1.2, vv), 0.3, "bagno_deska", "Wood")
-            K.zajmij((a + b) / 2.0, 0.0, 7.0)
+    mosty(s, K)
     return n
 
 
@@ -220,6 +315,8 @@ def mgla(s, K, Z, ile_pole=14, ile_kulisy=12):
             v = rnd.uniform(-20, 20)
 
             def bud(u=u, v=v):
+                if any(abs(u - m["srodek"]) < m["dl"] / 2.0 + 9.0 for m in MOSTY):
+                    return
                 s.walec("Mgła bagna", (u, 1.0, v), rnd.uniform(11, 17), 0.5, "bagno_mgla", os="y", alfa=0.72)
             n += 1 if postaw(s, Z, bud) else 0
         for i in range(ile_kulisy):

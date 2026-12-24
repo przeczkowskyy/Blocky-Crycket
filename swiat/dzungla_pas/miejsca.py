@@ -89,7 +89,7 @@ def kamien_ze_znakiem(s, rnd, pos, k=1.0, ry=0.0):
         s.blok("Stela", (0, 1.1, 0), (1.6, 2.2, 0.9), "dz_kamien", "Slate")
         s.klin("Stela", (0, 2.5, 0), (1.4, 0.6, 0.8), "dz_kamien_jasny", "Slate", rot=(0, 90, 0))
         with s.cechy(kolizja=False, cien=False):
-            s.blok("Znak", (0, 1.4, 0.47), (0.7, 0.7, 0.06), "dz_znak", "Neon", rot=(0, 0, 45))
+            s.blok("Znak", (0, 1.4, 0.47), (0.7, 0.7, 0.07), "dz_znak", "Neon", rot=(0, 0, 45))  # × skala 0,8 ≥ 0,05
             s.blok("Mech", (0.2, 2.25, 0), (1.2, 0.2, 0.9), "dz_mech")
     return 2.8 * k, 1.0 * k
 

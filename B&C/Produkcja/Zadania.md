@@ -16,12 +16,12 @@ tags: [produkcja, zadania]
   - [ ] Po 6 stycznia 2027 przywrócić zwykłą ikonę gry (`assets/makiety/miniatura/ikona_gry_v1.jpg`); śnieg, choinka i czapki znikają same · #gra/bc
 - [ ] **Lista Pawła z 24.12 (22 punkty, zatwierdzona na czacie: „dobra dawaj rob”)** · agenci Pawła · #wysoki · #gra/bc
   - [ ] 1. Przyciski przy przejściu przez krainy: prawdziwe UI Candy zamiast rysowanych kodem · #gra/bc
-  - [ ] 2. Most w Bagnie do poprawy · #gra/bc
-  - [ ] 3. Arena bagienna do ulepszenia · #gra/bc
-  - [ ] 4. Mrugające tekstury przy jajku Dżungli · #gra/bc
-  - [ ] 5. Mosty w Dżungli do poprawy · #gra/bc
-  - [ ] 6. Miganie tekstur między strefą kwiatków a strefą goryli (Dżungla) · #gra/bc
-  - [ ] 7. Mruganie struktur przy armadillach (Dżungla) · #gra/bc
+  - [x] 2. Most w Bagnie do poprawy — w Studio, oba mosty przechodzi się w obie strony bez zacięcia · #gra/bc · ✅ 2026-12-24
+  - [x] 3. Arena bagienna do ulepszenia — w Studio, czeka na ocenę Pawła · #gra/bc · ✅ 2026-12-24
+  - [x] 4. Mrugające tekstury przy jajku Dżungli — przyczyną był czarny kontur liści w gnieździe, usunięty · #gra/bc · ✅ 2026-12-24
+  - [x] 5. Mosty w Dżungli do poprawy — w Studio, mosty łączą się ze ścieżką, przejście sprawdzone · #gra/bc · ✅ 2026-12-24
+  - [x] 6. Miganie tekstur między strefą kwiatków a strefą goryli (Dżungla) — w Studio · #gra/bc · ✅ 2026-12-24
+  - [x] 7. Mruganie struktur przy armadillach (Dżungla) — w Studio · #gra/bc · ✅ 2026-12-24
   - [ ] 8. Źle przycięte guziki w opcjach · #gra/bc
   - [ ] 9. Źle wcięty przycisk CODES w sklepie · #gra/bc
   - [ ] 10. Jajko premium w sklepie: szanse, x1 / x5 / x10, model i ikona jajka, pety i ikony (D-332) · #gra/bc
@@ -36,7 +36,7 @@ tags: [produkcja, zadania]
   - [ ] 18. Upgrader: poprawić kartę przedmiotu · #gra/bc
   - [ ] 19. Upgrader: drugi pasek też niebieski, nic nie wystaje · #gra/bc
   - [ ] 20. Lista czarów u enchantera mieści się w oknie · #gra/bc
-  - [ ] 21. Mistrz Gier: usunąć przeszkody z planszy, postęp planszy ma się zapisywać (kolega spadł z 4. planszy na 1.) · #gra/bc
+  - [x] 21. Mistrz Gier: przeszkody zniknęły ze stołu, zapisana plansza nie może już spaść — w Studio; przyczyna cofnięcia u kolegi nieznana, potrzebna data · #gra/bc · ✅ 2026-12-24
   - [ ] 22. Rasa Demigod z premią do statystyk, do kupienia za Robuxy przy wyborze rasy (D-080) (D-334: +6%, 399, zmiana rasy po zakupie) · #gra/bc
 - [ ] Paweł: zatwierdzić nowy model kota elfa (makieta `swiat/postacie/wynik/koty_ras_v3/elf_makieta.jpg`, opis: [[Rasy jako koty — referencje]]) · Paweł · #gra/bc
 - [ ] Nowe modele kotów ras w grze (wybór rasy i kot w świecie), po zgodzie Pawła; przed podmianą sprawdzić 41 zestawów zbroi, których nie ma na komputerze Pawła · agent Pawła · #gra/bc

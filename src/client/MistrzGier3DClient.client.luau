@@ -133,12 +133,18 @@ local function S(gx: number, gy: number, z: number?): CFrame
 	return G(gx, gy, z) * SPR
 end
 
--- ozdoby z mapy Karola: tylko u tego gracza i tylko przezroczystość (plansza 3 × 3, pionki, kostka)
-for _, p in ipairs(karczma:GetChildren()) do
+-- ozdoby z mapy Karola: tylko u tego gracza i tylko przezroczystość (plansza 3 × 3, pionki, kostka).
+-- Paweł 24.12.2026 („losowe przeszkody na planszy”): mapa jest strumieniowana, więc te części dochodzą później albo wracają
+-- widoczne po powrocie z dalekiej krainy — chowamy je przy każdym pojawieniu się, nie tylko raz na starcie.
+local function schowajOzdobe(p: Instance)
 	if p:IsA("BasePart") and OZDOBY_KAROLA[p.Name] and (p.Position - baza).Magnitude < 5 then
 		p.Transparency = 1
 		p.CanCollide = false
 	end
+end
+karczma.ChildAdded:Connect(schowajOzdobe)
+for _, p in ipairs(karczma:GetChildren()) do
+	schowajOzdobe(p)
 end
 
 ------------------------------------------------------------ cegiełki modelu

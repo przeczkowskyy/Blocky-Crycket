@@ -110,6 +110,12 @@ for _k, _v in KOLORY_DZUNGLI.items():
     PALETA[_k] = _v
 
 
+# 24.12.2026 (Paweł: „most nie łączy się ze ścieżką”): przy mostkach oś leży dokładnie w osi pomostu (v = 0). Przedziały
+# obejmują też brzegi cięć krótkiej mapy tuż przed mostkami (1080 → 1208: oba końce muszą mieć to samo v)
+ZERA_OSI = ((970.0 + D, 1026.5 + D), (1066.0 + D, 1080.0 + D), (1198.0 + D, 1237.5 + D))
+ZERA_WYBIEG = 12.0
+
+
 def v_sciezki(u):
     """Oś Dróżki: fala ±4 (łagodniejsza niż Krzywa Kładka Bagna, inne okresy), wygaszona przy przybyciu, mostkach,
     zwężeniach, wejściu na posadzkę Kręgu i przy bramie — tam Dróżka trafia w środek otwarć. Ta sama funkcja steruje
@@ -118,6 +124,8 @@ def v_sciezki(u):
     a = 1.0
     for u0, w in WYGASZ:
         a = min(a, abs(u - u0) / w)
+    for lo, hi in ZERA_OSI:
+        a = min(a, max(lo - u, 0.0, u - hi) / ZERA_WYBIEG)
     return t * a
 
 
@@ -256,7 +264,7 @@ class ZasadyDzungli(Zasady):
                     break
         if "sciezka" not in chce or c[13] >= 0.98 or mx[1] <= GRUNT_MAX + 1e-6 or 0.0 < c[13] < 0.98:
             return wyn
-        if "/BramaPustyni/" in grupa or c[14].startswith("Most ") or mx[1] < SCIEZKA_Y[0] or mn[1] > SCIEZKA_Y[1]:
+        if "/BramaPustyni/" in grupa or "/Przejscia/Mostki" in grupa or c[14].startswith("Most ") or mx[1] < SCIEZKA_Y[0] or mn[1] > SCIEZKA_Y[1]:
             return wyn
         for a, b in self.odcinki:
             if mx[0] < a or mn[0] > b:

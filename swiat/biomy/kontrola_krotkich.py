@@ -171,6 +171,8 @@ def mapa(b, P_przek, sucho=True):
                     continue
                 if "/Candy/Detale/Most" in g and t.startswith("otwarcie"):
                     continue                             # 11.12.2026: poręcze mostu Candy Sky na brzegach pomostu (Paweł)
+                if "/Przejscia/Mosty/" in g and t.startswith("otwarcie"):
+                    continue                             # 24.12.2026: łuk i poręcze mostów Bagna (lista poprawek Pawła)
                 k = t.split(" (")[0] if not t.startswith("plac") else "plac walki"
                 licz[k] = licz.get(k, 0) + 1
                 if licz[k] <= 4:

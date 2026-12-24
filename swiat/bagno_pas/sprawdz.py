@@ -46,7 +46,7 @@ V_GRANICA = 90.0
 WYMAGANE_GRUPY = [
     "Wejscie/PomostPrzybycia", "Punkty/KamienPowrotu", "Punkty/StanowiskoJajka", "Punkty/ChataNaPalach", "Punkty/StaryCypryś",
     "Punkty/WrakLodzi", "Punkty/RopuszaChata", "Punkty/LatarnieTopieli", "Punkty/WiezaTopieli", "Przejscia/Rowy",
-    "Przejscia/Kladki", "Przejscia/TrzcinowaPrzesieka", "Przejscia/ZatopionePnie", "Przejscia/LatarnieTopieli",
+    "Przejscia/Mosty/1", "Przejscia/Mosty/2", "Przejscia/TrzcinowaPrzesieka", "Przejscia/ZatopionePnie", "Przejscia/LatarnieTopieli",
     "Trzesawisko/Przegrodki", "Arena/Pomost", "Arena/Krag", "BramaDzungli/Palisada", "BramaDzungli/Wrota", "ZapowiedzDzungli",
     "Kulisy/Niewidzialne", "Sciezka", "Teren/Grunt", "Teren/Woda", "Teren/Kepy", "Mgla",
 ]

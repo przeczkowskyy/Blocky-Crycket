@@ -6,6 +6,17 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-24 17:15 · Claude Code u Pawła (lista 22 punktów: mapy Bagna i Dżungli, jajko Dżungli, Mistrz Gier — w Studio)
+- **Mosty (2, 5):** dwa w Bagnie i dwa w Dżungli przebudowane, ścieżka trafia w ich środek. W Play kot przechodzi wszystkie w obie strony bez zacięcia.
+- **Arena bagienna (3):** nowe rekwizyty i układ. Wygląd ocenia Paweł.
+- **Mruganie w Dżungli (6, 7):** powierzchnie leżące w tej samej płaszczyźnie między kwiatkami, gorylami i pancernikami są rozsunięte albo przycięte.
+- **Jajko Dżungli (4):** mrugał czarny kontur liści w gnieździe. Liście mają teraz zwykły kolor z palety.
+- **Mistrz Gier (21):** stare pionki i kostki są schowane, a serwer nie pozwala zapisać niższej planszy niż już zdobyta. Dlaczego koledze Pawła plansza się cofnęła, nadal nie wiadomo.
+- **Próby w Play:** Bagno 21 punktów, Dżungla 25 punktów, bez błędów. W pasie klatka trwa średnio 18 ms (Bagno) i 21 ms (Dżungla) przy oknie Studio w tle.
+- **Znane, bez zmian:** dwie latarnie w Dżungli stoją na ścieżce. Strażnik Topieli jest wyraźnie łatwiejszy dla Zwiadowcy (45% wygranych) niż dla Maga (23,5%).
+- **Paczki Karola zmienione przez agenta Pawła (D-275):** `swiat/bagno_pas`, `swiat/bagno_pas_gra`, `swiat/dzungla_pas`, `swiat/dzungla_pas_gra`, `swiat/areny_walki`, `swiat/biomy`, `swiat/jajka_candy/studio/ustaw.luau`.
+- **Pliki gry:** `src/client/MistrzGier3DClient.client.luau`, `src/server/MistrzGierZapis.server.luau`. Gra nieopublikowana.
+
 ## 2026-12-24 17:00 · Claude Code u Pawła (szkic strzału Inkborn Dragon z kotkiem — nic w grze)
 - **Prośba Pawła (24.12, czat):** nowy strzał jako baza do osobnej gry, niezwiązanej z B&C. Arkusz z GPT Image 2.6 Sunburst. Piłkarzem ma być kotek i ma być scenka z napisami jak w poprzednich szkicach.
 - **Efekt (10,4 s, pętla):** kropla tuszu zmienia świat w papier, plansza z nazwą leci razem z zamachem, a kopnięcie to jedno pociągnięcie pędzla. Pociągnięcie ożywa jako smok, robi pętlę i wpada do bramki. Wracają kolory, nad bramką zostaje czerwona pieczęć.

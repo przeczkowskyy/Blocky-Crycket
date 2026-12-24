@@ -68,7 +68,8 @@ class PlanKrainy:
         for c in self.czesci:
             g = self.grupy[c[1]]
             if "/Sciezka" in g:
-                self.sciezka.append((c[2], c[4], max(c[8], c[10]) / 2))
+                if c[14] != "Koleina":      # koleiny leżą obok osi i myliły wybór miejsca latarni (24.12.2026)
+                    self.sciezka.append((c[2], c[4], max(c[8], c[10]) / 2))
                 continue
             if "/Teren" in g or c[3] - c[9] / 2 > 8 or c[13] >= 0.9:
                 continue

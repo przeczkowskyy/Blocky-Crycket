@@ -68,6 +68,13 @@ for _, d in imp:GetDescendants() do
 			d.Transparency = if d.Name == "Egg" then 0 else 1
 		else
 			d.TextureID = tex
+			-- 24.12.2026 (lista Pawła, pkt 4): wąskie wcięcia liści monstery — wbudowany czarny obrys przebijał przez liść
+			-- i mrugał przy ruchu kamery; bez tekstury powłoka obrysu ma kolor liścia (barwy z palety dzungla_paleta.png)
+			local lisc = BIOM == "dzungla" and ({ Leaves1 = "35A85A", Leaves2 = "1E8A4E", Leaves3 = "1E8A4E", Leaves4 = "35A85A" })[d.Name]
+			if lisc then
+				d.TextureID = ""
+				d.Color = hex(lisc)
+			end
 		end
 		dol = math.min(dol, d.Position.Y - d.Size.Y / 2)
 		n += 1

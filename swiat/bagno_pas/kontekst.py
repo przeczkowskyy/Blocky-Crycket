@@ -9,6 +9,7 @@ i `Zasady` (plac walki, otwarcia przejść, pętle potworów, przelot kamery —
 tylko rzeczy, które las ma wpisane na stałe: zakres siatki i pasa (u 936…1906), oś ścieżki (Krzywa Kładka), rowy z wodą
 w przejściach i zasada ścieżki/granic w `ZasadyBagna` (reszta zasad to `Zasady.naruszenia` lasu).
 """
+import json
 import math
 import os
 import random
@@ -53,6 +54,12 @@ KOLORY_BAGNA = {
     "bagno_rzesa": "8FB548",       # rzęsa na wodzie
     "bagno_deska": "9C7A4A",       # deski Krzywej Kładki (makieta: droga)
     "bagno_deska_ciemna": "6E5434",
+    "most_deska": "D9954A",        # mosty nad wodą przejść: cieplejsze i ciemniejsze niż ścieżka (CE9D59 w Candy)
+    "most_deska_2": "C9833C",
+    "most_ciemny": "8A5326",
+    "most_zloto": "E8A23C",
+    "most_latarnia": "FFB347",
+    "most_kamien": "B5C8DC",
     "bagno_kora": "6B5A44",        # pnie cypryśników
     "bagno_suche": "8C857A",       # martwe drewno
     "bagno_korona": "556B2F",      # korony cypryśników
@@ -76,6 +83,19 @@ for _k, _v in KOLORY_BAGNA.items():
     PALETA[_k] = _v
 
 
+# 24.12.2026 (Paweł: „most nie łączy się ze ścieżką”): przy mostach i na brzegach cięć krótkiej mapy (wymiary_pasa.json
+# → „zostaw”) oś leży dokładnie na v = 0 — droga trafia w środek pomostu, a sklejone odcinki nie mają uskoku
+def _ciecia():
+    with open(os.path.join(REPO, "swiat", "biomy", "wymiary_pasa.json"), encoding="utf-8") as f:
+        b = next(x for x in json.load(f)["biomy"] if x["id"] == "bagno")
+    return tuple(sorted({float(u) for para in b["zostaw"] for u in para}))
+
+
+CIECIA = _ciecia()
+ZERA_OSI = ((962.0, 1035.0), (1058.0, 1080.0), (1190.0, 1246.0)) + tuple((u, u) for u in CIECIA)
+ZERA_WYBIEG = 12.0
+
+
 def v_sciezki(u):
     """Oś Krzywej Kładki: fala ±4,8 (mocniejsza niż w lesie), wygaszona przy przybyciu, kładkach przejść, zwężeniach,
     wejściu na pomost Topieli i przy bramie — tam kładka trafia w środek otwarć. Ta sama funkcja steruje budową i kontrolą."""
@@ -83,6 +103,8 @@ def v_sciezki(u):
     a = 1.0
     for u0, w in WYGASZ:
         a = min(a, abs(u - u0) / w)
+    for lo, hi in ZERA_OSI:
+        a = min(a, max(lo - u, 0.0, u - hi) / ZERA_WYBIEG)
     return t * a
 
 
@@ -184,10 +206,12 @@ class ZasadyBagna(Zasady):
                     or abs(mx[2] - self.Z0) > V_GRANICA:
                 return ["granice pasa"]
         reszta = tuple(t for t in ("plac", "otwarcie", "petla", "kamera") if t in chce)
+        if "/Mosty/" in grupa:                         # poręcze i łuk mostu są wyższe niż otwarcie przejścia (24.12.2026)
+            reszta = tuple(t for t in reszta if t != "otwarcie")
         wyn = Zasady.naruszenia(self, c, grupa, tylko=reszta) if reszta else []
         if "sciezka" not in chce or c[13] >= 0.98 or mx[1] <= GRUNT_MAX + 1e-6 or 0.0 < c[13] < 0.98:
             return wyn
-        if "/BramaDzungli/" in grupa or c[14].startswith("Most ") or mx[1] < SCIEZKA_Y[0] or mn[1] > SCIEZKA_Y[1]:
+        if "/BramaDzungli/" in grupa or "/Mosty/" in grupa or c[14].startswith("Most ") or mx[1] < SCIEZKA_Y[0] or mn[1] > SCIEZKA_Y[1]:
             return wyn
         for a, b in self.odcinki:
             if mx[0] < a or mn[0] > b:

@@ -119,6 +119,10 @@ RODZINY = {
                         lambda k: 16.0 * k, lambda k: 6.4 * k),
     "wieza_obserwacyjna": (lambda b, s, r, p, k, ry, o: R.wieza_obserwacyjna(s, r, p, k, ry, _y(b)), lambda k: 30.0 * k, lambda k: 4.5 * k),
     "lodka": (lambda b, s, r, p, k, ry, o: R.lodka(s, r, p, ry, _y(b)), lambda k: 0.0, lambda k: 3.0),
+    "chata_latarnia": (lambda b, s, r, p, k, ry, o: R.chata_latarnia(s, r, p, k, ry, _y(b)), lambda k: 36.0 * k,
+                       lambda k: 13.0 * k),
+    "lotos": (lambda b, s, r, p, k, ry, o: R.lotos(s, r, p, k, _y(b)), lambda k: 0.0, lambda k: 2.2 * k),
+    "drzewo_candy": (lambda b, s, r, p, k, ry, o: R.drzewo_candy(s, r, p, k, ry, _y(b)), lambda k: 21.0 * k, lambda k: 8.0 * k),
     # próba
     "bela_siana": (lambda b, s, r, p, k, ry, o: R.bela_siana(s, r, p, k, ry), lambda k: 2.2 * k, lambda k: 1.7 * k),
     "bela_siana_dwie": (lambda b, s, r, p, k, ry, o: R.bela_siana(s, r, p, k, ry, dwie=True), lambda k: 4.2 * k, lambda k: 1.8 * k),
@@ -211,7 +215,8 @@ def _choragiew(s, pos, o, ry):
 class Budowa:
     def __init__(self, klucz, A, prof):
         self.klucz, self.A, self.prof = klucz, A, prof
-        self.s = Scena("Workspace/ArenyWalki/" + A["model"], paleta=R.PALETA)
+        # arena może mieć własne kolory tych samych kluczy (Bagno: Candy Sky jak na mapie, rodziny bez zmian)
+        self.s = Scena("Workspace/ArenyWalki/" + A["model"], paleta=dict(R.PALETA, **A.get("paleta", {})))
         self.rnd = random.Random(A["ziarno"])
         self.zajete = []                                    # (x, z, promień, grupa) — postawione obiekty
         self.stat = {"postawione": {}, "pominiete": {}, "dosuniete": 0}
@@ -399,7 +404,7 @@ class Budowa:
                     s.walec("Hala kępka", (rr * math.cos(a), 0.058, rr * math.sin(a)), self.rnd.uniform(0.9, 1.6), 0.04,
                             self.rnd.choice(("go_laka_jasna", "go_murawa")), os="y")
             elif styl == "pomost":
-                s.walec("Pomost", (0, -0.25, 0), Rp, 0.5, k0, "WoodPlanks", os="y")
+                s.walec("Pomost", (0, -0.25, 0), Rp, 0.5, k0, A["plac"].get("material", "WoodPlanks"), os="y")
                 s.walec("Pomost spód", (0, -1.45, 0), Rp - 0.4, 1.9, k1, "Wood", os="y")
                 for i in range(-7, 8):                         # deski (ciemne szczeliny) wzdłuż Z, przycięte do koła
                     d = i * 2.8
@@ -412,7 +417,16 @@ class Budowa:
                     dl = 2 * (Rp - 0.45) * math.sin(math.pi / n) + 0.25
                     s.blok("Pomost belka", ((Rp - 0.45) * math.cos(a), 0.04, (Rp - 0.45) * math.sin(a)), (dl, 0.08, 0.9), k1,
                            "Wood", rot=(0, -math.degrees(a) + 90, 0))
-                s.walec("Pomost środek", (0, 0.02, 0), 5.0, 0.04, R.cien(s, k0, 0.9), "WoodPlanks", os="y")
+                if A["plac"].get("kwiat"):                     # kwiat grzybienia w środku (płasko, wierzchy co 0,02)
+                    s.walec("Pomost krąg", (0, 0.035, 0), 10.2, 0.04, k1, os="y", rot=(0, 13, 0))
+                    s.walec("Pomost krąg środek", (0, 0.055, 0), 9.4, 0.04, "bagno_trawa_jasna", os="y", rot=(0, 29, 0))
+                    for i in range(8):                         # płatki: romby wokół środka, na przemian dwa odcienie
+                        with s.uklad(obrot=(0, 45 * i + 22.5, 0)):
+                            s.walec("Płatek", (4.5, 0.062 + 0.016 * (i % 2), 0.0), 2.15, 0.04,
+                                    "kwiat_platek" if i % 2 else "kwiat_platek_jasny", os="y")
+                    s.walec("Kwiat środek", (0, 0.096, 0), 3.0, 0.04, "kwiat_srodek", os="y")
+                else:
+                    s.walec("Pomost środek", (0, 0.02, 0), 5.0, 0.04, R.cien(s, k0, 0.9), "WoodPlanks", os="y")
         self.stat["plac"] = styl
 
     def obrecz(self):
@@ -542,15 +556,19 @@ class Budowa:
         dl = r1 - r0
         sr = (r0 + r1) / 2.0
         ry = 90.0 - pk["kat"]
+        szer = pk.get("szer", 4.0)
+        mat = self.A["plac"].get("material", "WoodPlanks")
         with s.grupa(pk["grupa"]), s.cechy(cien=False), s.uklad(pos=(sr * math.cos(a), 0, sr * math.sin(a)), obrot=(0, ry, 0)):
-            s.blok("Kładka", (0, -0.2, 0), (4.0, 0.4, dl + 0.6), "bagno_deska", "WoodPlanks")
+            s.blok("Kładka", (0, -0.2, 0), (szer, 0.4, dl + 0.6), "bagno_deska", mat)
             for i in range(int(dl / 1.6)):
                 zz = -dl / 2.0 + 0.8 + i * 1.6
-                s.blok("Kładka szczelina", (0, 0.015, zz), (4.0, 0.04, 0.16), "bagno_deska_ciemna")
+                s.blok("Kładka szczelina", (0, 0.015, zz), (szer, 0.04, 0.16), "bagno_deska_ciemna")
+            for zn in (-1, 1):                                 # ciemne krawędzie — kładka czyta się jako droga do chaty
+                s.blok("Kładka krawędź", (zn * (szer / 2.0 - 0.2), 0.035, 0), (0.4, 0.05, dl + 0.6), "bagno_deska_ciemna")
             for i in range(int(dl / 6.0) + 1):
                 zz = -dl / 2.0 + 1.0 + i * 6.0
                 for zn in (-1, 1):
-                    s.walec("Kładka pal", (zn * 2.1, -1.2, zz), 0.32, 2.2, "bagno_kora", "Wood", os="y")
+                    s.walec("Kładka pal", (zn * (szer / 2.0 + 0.1), -1.2, zz), 0.32, 2.2, "bagno_kora", "Wood", os="y")
         self.zajete.append((sr * math.cos(a), sr * math.sin(a), 2.5, pk["grupa"]))
 
     def trakt(self, pk):
@@ -666,6 +684,8 @@ class Budowa:
                                   90.0 - kat + rnd.uniform(-10, 10))
                     elif rod == "korona_daleka":
                         R.korona_daleka(s, rnd, (x, y0, z), rnd.uniform(*w["k"]), w["kolor"])
+                    elif rod == "sylweta_candy":
+                        R.sylweta_candy(s, rnd, (x, y0, z), rnd.uniform(*w["k"]), w["kolor"])
                     elif rod == "sylweta_cyprysu":
                         R.sylweta_cyprysu(s, rnd, (x, y0, z), rnd.uniform(*w["k"]), w["kolor"])
                     elif rod == "dach_daleki":

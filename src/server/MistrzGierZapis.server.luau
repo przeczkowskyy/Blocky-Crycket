@@ -14,6 +14,12 @@
 	z nieznanym atrybutem za zepsuty (LogikaStanu.czystyProfil → „zle_atrybuty”), a nieznany pakiet przenosi dalej.
 	Zły typ albo wartość spoza zakresu w zapisie → pomijamy (pionek na starcie), zapisu nie psujemy.
 	Pliku Pawła nie zmienia; POL musi być równe POL w MistrzGier.server.luau.
+
+	Paweł 24.12.2026 („koledze zresetował się z 4 planszy na 1”): dwa bezpieczniki. (1) Gdy odczyt pakietu się nie uda,
+	ponawiamy go i do skutku nic nie zapisujemy — dawniej nieudany odczyt wyglądał jak „nowy gracz” i pionek ze startu
+	mógł nadpisać zapis. (2) Plansza w zapisie nigdy nie maleje: gra nie ma ruchu wstecz, więc niższa liczba to błąd —
+	zostawiamy zapis, przywracamy atrybuty i piszemy ostrzeżenie. Pilnujemy samej planszy, nie pola: przy przejściu na
+	nową planszę MistrzGier zmienia najpierw planszę, potem pole (na 1).
 ]]
 local Players = game:GetService("Players")
 
@@ -51,6 +57,31 @@ end
 
 local gotowi: { [Player]: boolean } = {}
 
+-- odczyt pakietu: ok = false → nie wiadomo, co jest w zapisie (nie wolno nadpisywać); ok = true i nil → zapisu nie ma
+local function odczytaj(gracz: Player): (boolean, number?, number?)
+	local f = sygnalDanych()
+	if not f or gracz:GetAttribute("StanGraczaWczytany") == false then
+		return false, nil, nil
+	end
+	local ok, d = pcall(function()
+		return (f :: BindableFunction):Invoke("czytaj", gracz, PAKIET)
+	end)
+	if not ok then
+		warn("[MistrzGierZapis] odczyt pionka: " .. tostring(d))
+		return false, nil, nil
+	end
+	if type(d) ~= "table" then
+		return true, nil, nil
+	end
+	return true, calkowita(d.plansza, 1, PLANSZ_MAKS), calkowita(d.pole, 1, POL)
+end
+
+-- kolejność jak w MistrzGier (najpierw plansza, potem pole)
+local function przywroc(gracz: Player, plansza: number, pole: number)
+	gracz:SetAttribute("MistrzPlansza", plansza)
+	gracz:SetAttribute("MistrzPole", pole)
+end
+
 local function zapisz(gracz: Player)
 	if not gotowi[gracz] then
 		return
@@ -59,6 +90,15 @@ local function zapisz(gracz: Player)
 	local plansza = calkowita(gracz:GetAttribute("MistrzPlansza"), 1, PLANSZ_MAKS)
 	local f = sygnalDanych()
 	if not f or not pole or not plansza then
+		return
+	end
+	local znane, zPlansza, zPole = odczytaj(gracz)
+	if not znane then
+		return
+	end
+	if zPlansza and zPlansza > plansza then
+		warn(string.format("[MistrzGierZapis] plansza %d niższa niż w zapisie (%d) — zostaje zapis", plansza, zPlansza))
+		przywroc(gracz, zPlansza, zPole or 1)
 		return
 	end
 	local ok, w = pcall(function()
@@ -96,20 +136,16 @@ local function obsluz(gracz: Player)
 	if not gracz.Parent then
 		return
 	end
-	local f = sygnalDanych()
-	if f then
-		local ok, d = pcall(function()
-			return (f :: BindableFunction):Invoke("czytaj", gracz, PAKIET)
-		end)
-		if ok and type(d) == "table" then
-			local pole = calkowita(d.pole, 1, POL)
-			local plansza = calkowita(d.plansza, 1, PLANSZ_MAKS)
-			if pole and plansza then
-				-- kolejność jak w MistrzGier (najpierw plansza, potem pole)
-				gracz:SetAttribute("MistrzPlansza", plansza)
-				gracz:SetAttribute("MistrzPole", pole)
-			end
+	local znane, plansza, pole = odczytaj(gracz)
+	while not znane do
+		task.wait(1)
+		if not gracz.Parent then
+			return
 		end
+		znane, plansza, pole = odczytaj(gracz)
+	end
+	if plansza and pole then
+		przywroc(gracz, plansza, pole)
 	end
 	gotowi[gracz] = true
 	gracz:GetAttributeChangedSignal("MistrzPole"):Connect(function()

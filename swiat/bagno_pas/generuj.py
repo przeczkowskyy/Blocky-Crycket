@@ -33,7 +33,10 @@ CEL = 9000
 PRZEZROCZYSTE_MAX = 30
 # nowe nazwy części Bagna (nie ma ich w faktury.py starego lasu ani w lesie-pasie) → rola z faktury.ROLE
 FAKTURY_BAGNA = {
-    "Kładka deska": "deski", "Kładka pal": "drewno", "Kładka poręcz": "drewno", "Pomost okrągły": "deski",
+    "Kładka deska": "deski", "Ścieżka deska": "deski", "Kładka pal": "drewno", "Pomost okrągły": "deski",
+    "Most deska": "deski", "Most dźwigar": "drewno", "Most filar": "drewno", "Most przyczółek": "skala", "Most słup": "drewno",
+    "Most daszek": "drewno", "Most kapturek": "gladkie", "Most gałka": "gladkie", "Most latarenka": "gladkie",
+    "Most żerdź": "drewno",
     "Kępa": "trawa", "Kępa brzeg": "mech", "Plama kępy": "trawa", "Plama błota": "bloto", "Błoto": "bloto",
     "Kopiec błota": "bloto", "Toń": "gladkie", "Rzęsa": "gladkie",
     "Chata pal": "drewno", "Chata ściana": "deski", "Strzecha": "gladkie", "Komin": "skala", "Drabina": "drewno",
