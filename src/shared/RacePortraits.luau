@@ -21,12 +21,12 @@ return {
 	},
 	-- głowa rasy bez ramki (CandyPortrait<Id>) — HUD Candy Sky: PlayerPanel.Portrait
 	Glowa = {
-		Human = "rbxassetid://101327575907847",
-		Demon = "rbxassetid://121002843896513",
-		DarkElf = "rbxassetid://87332995971474",
-		Elf = "rbxassetid://77159917680136",
-		Orc = "rbxassetid://86804292143920",
-		Goblin = "rbxassetid://82439621724887",
-		Demigod = "rbxassetid://81205307610877",
+		Human = "rbxassetid://137800438614845",
+		Demon = "rbxassetid://81543186948864",
+		DarkElf = "rbxassetid://83241242626989",
+		Elf = "rbxassetid://127545901918816",
+		Orc = "rbxassetid://75363790085431",
+		Goblin = "rbxassetid://113277047867848",
+		Demigod = "rbxassetid://110738438736284",
 	},
 }

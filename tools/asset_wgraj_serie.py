@@ -55,8 +55,9 @@ def main():
     try:
         okna = json.loads(out[out.index("["):out.rindex("]") + 1])
         edit = [o for o in okna if o.get("mode") == "Edit"]
-        if edit:
-            studio = edit[0].get("id")
+        gra = [o for o in edit if "129485428021967" in str(o.get("name", ""))]    # obok bywa plik szkiców VFX (24.12.2026)
+        if gra or edit:
+            studio = (gra or edit)[0].get("id")
     except (ValueError, KeyError):
         pass
     if not studio:

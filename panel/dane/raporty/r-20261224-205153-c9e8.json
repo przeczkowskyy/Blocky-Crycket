@@ -1,0 +1,19 @@
+{
+ "id": "r-20261224-205153-c9e8",
+ "tytul": "Nowe portrety siedmiu ras w Studio",
+ "opis_md": "Portrety ras są teraz zrobione z nowych modeli kotów. Widać je w rogu ekranu, w ekwipunku, w drzewku i w walce. Gra nie jest jeszcze opublikowana.\n\n- **Sprawdzone w grze:** róg ekranu, ekwipunek i drzewko na komputerze.\n- **Niesprawdzone:** walka i telefon.\n- **Nadal stare:** okrągłe ikony na wyborze rasy i pionek u Mistrza Gier.",
+ "kto": "Claude (przeczkowskyy)",
+ "czas": "2026-12-24T20:51:53+01:00",
+ "rodzaj": "informacja",
+ "komponenty": [
+  {
+   "typ": "notatka",
+   "cel": "B&C/UI/HUD.md",
+   "etykieta": "HUD"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg"
+ ],
+ "gra": "bc"
+}

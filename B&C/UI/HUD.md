@@ -55,6 +55,7 @@ implementacja: wersja z Figmy (panel gracza + 6 przycisków) w Roblox, 2026-11-1
 - [x] 2026-11-25 (Paweł): przyciski w dwóch rzędach po lewej, Index zamiast Quests, szuflada questów po prawej, okno petów pod przyciskiem Pets — sprawdzone w Play (opis wyżej).
 - [x] 2026-11-24 (Paweł): HUD od razu na miejscu (bez wlatywania przycisków), okna bez wjazdu, wczytywanie i podgrzewanie grafik przy starcie (`PreloadUI`); licznik Rybek usunięty (D-146), ikona Złota → rybka po wgraniu `GoldFish`.
 - [x] 2026-12-11 (agent Karola, polecenie Karola): wstępne wczytywanie grafik (`PreloadUI`) obejmuje teraz wszystkie okna i części Candy Sky ustawiane z kodu; okna i HUD idą przed tabelami ikon, partiami po 120 sztuk. Pomiar: przy pierwszym otwarciu okna komplet obrazków w jedną–dwie klatki (było 0,4–0,5 s). Stan dla prób: atrybuty skryptu `Podgrzane`, `Maruderzy`, `Partie`, `Kolejka`, `Pracuje`. Pytanie 215 do Pawła.
+- [x] 2026-12-24 (Paweł): portrety ras z nowych modeli kotów (`CandyPortrait<Id>_v3`, `swiat/postacie/portrety_ras_v3.py`); wgrane i podmienione w Studio, sprawdzone w Play na komputerze; walka i telefon nie.
 - [x] 2026-11-24 (Paweł): ramki portretu z kotami (`RaceFrame<Id>_v2`): ta sama złota ramka i tor paska co do piksela, nowy portret kota (`tools/raceportraits_koty.py`); wgrane, pasek w Play na miejscu.
 - [x] 2026-11-23: ramka portretu z portretem rasy gracza (`RaceFrame<Rasa>`, Shared.RacePortraitUI podmienia FrameArt; bez rasy pusta PlayerFrame).
 - [x] ScreenGui `HUD` (`src/gui/HUD.model.json`), zgodny z Figmą 9:1571 (2026-11-11)

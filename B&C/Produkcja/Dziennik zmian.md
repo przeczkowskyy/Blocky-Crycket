@@ -6,6 +6,15 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-24 20:51 · Claude Code u Pawła (nowe portrety siedmiu ras w Studio — gra nieopublikowana)
+- **Zgoda Pawła (24.12, czat):** „tak zrob” na zrobienie siedmiu portretów z modeli, wgranie ich i podmianę w Studio.
+- **Zrobione:** portrety z nowych modeli kotów, tła w dawnych motywach narysowane kodem. Bez generowania obrazów, więc bez kosztu.
+- **Gdzie widać:** róg ekranu, ekwipunek, drzewko (zakładka Hero) i walka.
+- **Sprawdzone w Play:** wszystkie siedem się wczytuje i zmienia razem z rasą; ekwipunek i drzewko obejrzane na goblinie. Walki i telefonu nie sprawdzano.
+- **Zostały stare:** okrągłe ikony ras na wyborze rasy i pionek u Mistrza Gier pokazują jeszcze ludziki.
+- **Poprawka narzędzia:** `tools/asset_wgraj_serie.py` wybiera okno z grą, gdy obok otwarty jest plik szkiców.
+- **Pliki:** `swiat/postacie/portrety_ras_v3.py`, `portrety_ras_v3_blender.py`, `src/shared/RacePortraits.luau`, `tools/raceportraits_assets.py`, `wynik/koty_ras_v3/portrety_w_grze.jpg`, [[HUD]], [[Rasy jako koty — referencje]], [[Zadania]].
+
 ## 2026-12-24 20:43 · Claude Code u Pawła (styl gładkich petów przyjęty, D-341 — nic w grze)
 - **Decyzja Pawła (24.12, czat):** „tak” na styl pięciu petów Lasu, trzy poprawki i pozostałe 25 petów.
 - **W toku:** poprawki Lasu i pety Bagna. Następne krainy po sprawdzeniu poprzedniej.

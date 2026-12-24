@@ -40,7 +40,8 @@ tags: [produkcja, zadania]
   - [ ] 22. Rasa Demigod (D-334: +6% do statystyk, 399 Robuxów, zmiana rasy po zakupie) — działa w Studio; do sprzedaży brakuje karnetu w Roblox (zgoda Pawła) · #gra/bc
 - [x] 2026-12-24: Paweł zatwierdził nowy model kota elfa (D-337); elf podmieniony w Studio, opis: [[Rasy jako koty — referencje]] · Paweł · #gra/bc
 - [ ] Nowe koty ras (wszystkie siedem) po publikacji: obejrzeć w prawdziwej walce, na ekranie wyboru rasy i na telefonie · Paweł · #mały #gra/bc
-- [ ] Portrety siedmiu ras w rogu ekranu: stare obrazki nie pasują do nowych modeli, można zrobić nowe ze zrzutów modeli (propozycja) · agent Pawła · #mały #gra/bc
+- [x] Portrety siedmiu ras z nowych modeli w Studio (róg ekranu, ekwipunek, drzewko, walka), gra nieopublikowana · agent Pawła · #mały #gra/bc · ✅ 2026-12-24
+- [ ] Okrągłe ikony ras na wyborze rasy i pionek u Mistrza Gier: nadal stare ludziki, można zrobić z nowych modeli tym samym narzędziem (propozycja) · agent Pawła · #mały #gra/bc
 - [x] 2026-12-24: Paweł zatwierdził sześć pozostałych nowych kotów ras (D-339), opis: [[Rasy jako koty — referencje]] · Paweł · #gra/bc
 - [x] Nowe modele kotów ras w Studio (wybór rasy, świat i walka), gra nieopublikowana · agent Pawła · #gra/bc · ✅ 2026-12-24
 - [x] Przymiarka wszystkich przedmiotów z gry na nowym kocie: 88 zestawów zbroi, 134 bronie i tarcze, 4 kołczany; przerobione klapki Influencera i uchwyty kołczanów, opis: [[Rasy jako koty — referencje]] · agent Pawła · #gra/bc · ✅ 2026-12-24

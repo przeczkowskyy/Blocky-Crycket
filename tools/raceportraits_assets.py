@@ -126,7 +126,9 @@ def zapisz_luau():
     lines.append("\t-- głowa rasy bez ramki (CandyPortrait<Id>) — HUD Candy Sky: PlayerPanel.Portrait")
     lines.append("\tGlowa = {")
     for n in KOLEJNOSC:
-        lines.append(f'\t\t{n} = "rbxassetid://{man.get(f"CandyPortrait{n}", {}).get("roblox_image") or 0}",')
+        # v3 (Paweł 24.12.2026): portrety z nowych modeli, swiat/postacie/portrety_ras_v3.py; bez nich poprzednie
+        rid = man.get(f"CandyPortrait{n}_v3", {}).get("roblox_image") or man.get(f"CandyPortrait{n}", {}).get("roblox_image")
+        lines.append(f'\t\t{n} = "rbxassetid://{rid or 0}",')
     lines.append("\t},")
     lines.append("}")
     (ROOT / "src/shared/RacePortraits.luau").write_text("\n".join(lines) + "\n", encoding="utf-8")
