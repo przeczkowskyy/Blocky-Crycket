@@ -6,7 +6,7 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
-## 2026-12-24 23:55 · Claude Code u Karola (serial: odcinek 2 gotowy; moc komputera dla Sagi)
+## 2026-12-24 23:48 · Claude Code u Karola (serial: odcinek 2 gotowy; moc komputera dla Sagi)
 - **Odcinek 2, „My Dad Knocks Three Times”:** film z dźwiękiem, okładka i opisy gotowe, 69 s. Leży w folderze `Roblox filmy/Serial`, w panelu jest raport z filmem, a klip czeka w zakładce Marketing.
 - **Karol (24.12, czat):** „Świetny odciek. Go też puszcze pod promo, ale to jutro. Powiedz sesji sagi że oddajemy mu całą moc obliczeniowa”.
 - **Zrobione od razu:** wszystkie rendery i testy serialu zatrzymane, sesje Sagi powiadomione. Obraz odcinka 3 czeka na wolny komputer.
