@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "pawel",
  "nazwa": "Paweł",
- "aktualizacja": "2026-12-24T23:30:26+01:00",
+ "aktualizacja": "2026-12-24T23:30:58+01:00",
  "prace": [
   {
    "id": "bronie-v4-gra",
@@ -59,19 +59,6 @@
     "swiat/pety_proba/*",
     "studio:PetyProba",
     "studio:PetySiatki"
-   ],
-   "kto": "Claude (przeczkowskyy)",
-   "komputer": "0c03c4ec"
-  },
-  {
-   "id": "set-kitsune",
-   "tytul": "Set Kitsune: modele 3D",
-   "stan": "w_toku",
-   "start": "2026-12-24T22:57:31+01:00",
-   "koniec_szacowany": "2026-12-25T00:57:31+01:00",
-   "aktualizacja": "2026-12-24T22:57:31+01:00",
-   "obszary": [
-    "model:set_kitsune"
    ],
    "kto": "Claude (przeczkowskyy)",
    "komputer": "0c03c4ec"
