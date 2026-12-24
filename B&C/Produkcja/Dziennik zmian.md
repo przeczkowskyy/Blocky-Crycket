@@ -6,6 +6,16 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-24 23:58 · Claude Code u Pawła (Crycket 11: grywalny prototyp piłkarski w osobnym pliku Studio — nic w BLOCKY & CRYCKET)
+- **Polecenie Pawła (24.12, nagranie):** nowy projekt z boiskiem, bramkarzem i wszystkimi skillami; rudy kotek prowadzi piłkę i ładuje strzał.
+- **Uwaga Pawła po pierwszej próbie:** żadnej osobnej scenki. Skill ma grać na kotku, na tym samym ekranie, ze ściętymi planszami strzelca i bramkarza.
+- **Zrobione:** skill rusza z miejsca, w którym stoi gracz, a piłka leci do prawdziwej bramki. Boisko na ten czas ciemnieje (przy smoku robi się papierowe). Plansze zajmują boki, środek zostaje odkryty. Kamera płynie bez cięć, piłka wraca do nogi.
+- **Działa:** Sonic Fracture, Nine Lives, Inkborn Dragon i Galaxy Yarn; obrony Lucky Fortress, Tidal Claw i Cardboard Titan. Zero Hour jest w budowie.
+- **Sprawdzone w Play:** sześć strzałów (cztery ataki, trzy obrony, gol i obrona), strzał z boku blisko bramki, SKIP; konsola czysta. Ok. 50 klatek na sekundę przy procesorze zajętym w 100% przez inne programy.
+- **Niesprawdzone:** telefon, pad, wszystkie pary w Studio, japońskie napisy.
+- **Dźwięk:** gra to, co było wgrane; Galaxy Yarn i Cardboard Titan nie mają własnego.
+- **Pliki:** `Crycket11/`, [[Crycket 11]], [[Zadania]].
+
 ## 2026-12-24 23:48 · Claude Code u Karola (serial: odcinek 2 gotowy; moc komputera dla Sagi)
 - **Odcinek 2, „My Dad Knocks Three Times”:** film z dźwiękiem, okładka i opisy gotowe, 69 s. Leży w folderze `Roblox filmy/Serial`, w panelu jest raport z filmem, a klip czeka w zakładce Marketing.
 - **Karol (24.12, czat):** „Świetny odciek. Go też puszcze pod promo, ale to jutro. Powiedz sesji sagi że oddajemy mu całą moc obliczeniowa”.
