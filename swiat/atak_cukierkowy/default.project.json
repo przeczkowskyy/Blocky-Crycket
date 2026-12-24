@@ -57,6 +57,9 @@
         },
         "InkbornDragon": {
           "$path": "../atak_tuszu/zrodla/Atak"
+        },
+        "ZeroHour": {
+          "$path": "../atak_czasu/zrodla/Atak"
         }
       }
     },

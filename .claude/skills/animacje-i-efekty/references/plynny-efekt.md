@@ -157,6 +157,20 @@ python -B tools/szkic_vfx.py film <Efekt> <folder poza repo>            # dział
 - **Długa nazwa na planszy:** `Wstawka.luau` zwęża nazwę i czytanie do szerokości planszy. We wcześniejszych szkicach tego nie ma.
 - **Próba bez zatrzymywania Play:** `execute_luau` w `Edit` działa także w trakcie Play. Moduł w `ServerStorage` da się wtedy policzyć (błędy, czas klatki, skoki ruchu), ale zrzut z Edit wymaga zatrzymania Play.
 
+## Zatrzymany czas, echa i cofanie (Zero Hour, `swiat/atak_czasu`)
+- **Cofanie bez osobnej animacji:** piłka, siatka, włócznia, kawałki tarczy i iskry liczą się z czasu świata `tau(t)`, a nie z `t`. Po drugim kliknięciu `tau` maleje i wszystko samo wraca tą samą drogą. Kotek, plansza i kamera liczą się ze zwykłego `t`.
+- **Łagodny koniec cofania:** piłka musi ruszać od zera (droga ~ x^1,25), a `tau` ma zwolnić przed chwilą kopnięcia. Inaczej wracająca piłka staje jak wryta.
+- **Efekty jednorazowe** (drżenie, zgniot, gwiazda promieni) wyłącz przy cofaniu, bo odtworzone wstecz wyglądają jak błąd.
+- **Smugi zmieniają stronę:** ogon piłki i ślady kawałków biorą znak od kierunku `tau`.
+- **Pętla zamyka się sama:** po cofnięciu piłka jest tam, gdzie zaczynała. Liście i ptaki mają własną krzywą czasu, która kończy się w punkcie startu.
+- **Zatrzymany świat:** dwie barwy każdego elementu i fala po posadzce, jak w Inkborn Dragon. Liście i ptaki pytają o barwę w swoim miejscu: `Sceneria:stan(p)`.
+- **Echa postaci:** ten sam kod kotka z siatkami w złocie (Neon, krycie ok. 0,6), pozą z chwili kopnięcia i sztywnym przestawieniem całej pozy (`P:echo`). Rozstaw je z dala od siebie i od planszy, bo za głową kotka znikają.
+- **Pękająca tarcza:** kawałki to gotowe siatki ze środkiem ciężkości w zerze, a ich położenie to wzór od sekund po pęknięciu (`Zegar.miejsce`). Rama rusza się mało, więc nadal czyta się jako zegar. Tył płyt ma inną barwę (mosiądz), dzięki czemu obrót widać.
+- **Długi przedmiot w locie** (włócznia) prowadź bokiem do kamery i obróć płaską stroną do niej. Lot w głąb kadru skraca go do kropki.
+- **Światło na jasnym niebie:** zamiast `Beam` użyj tarczy z siatki Neon z kryciem gasnącym ku brzegowi (`S.luna`). Zwykłe krycie widać też na jasnym tle.
+- **Żywą siatkę dziel według czasu ruchu.** Zmiana jednego wierzchołka wysyła do karty graficznej całą siatkę. Łańcuszek zegarka, który rusza się zawsze, w jednej siatce ze wszystkimi smugami dawał ok. 40 ms na klatkę w szczycie, a po podziale na pięć siatek ok. 23 ms.
+- **Lampa z dużym zasięgiem** odbija się na płaskich ścianach postaci: czarne oczy szarzeją. Skróć `Range`, żeby nie sięgała kotka.
+
 ## Zanim efekt trafi do gry
 - Szkic ma w szczycie ok. 170 włączonych `Beam`. To za dużo na telefon: zetnij do budżetu ze `SKILL.md`, zaczynając od iskier i podwójnych warstw.
 - Sprawdź kolory na jasnej krainie. Ciemne tło szkicu schlebia każdemu efektowi.

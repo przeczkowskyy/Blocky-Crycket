@@ -6,6 +6,15 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-24 17:40 · Claude Code u Pawła (szkic strzału Zero Hour z kotkiem — nic w grze)
+- **Prośba Pawła (24.12, czat):** kolejny strzał zrobiony tak samo jak Inkborn Dragon, do osobnej gry. Arkusz z GPT Image 2.6 Sunburst.
+- **Efekt (11 s, pętla):** kotek zatrzymuje czas zegarkiem, cztery złote echa kopią zamrożoną piłkę, a obok leci plansza z nazwą. O dwunastej wszystkie kopnięcia odpalają naraz: tunel zegarów, wskazówka jako włócznia, gol i pęknięta wielka tarcza. Drugie kliknięcie cofa czas, aż piłka wróci pod łapę.
+- **Gdzie:** ten sam plik szkiców co zawsze (`EpickiAtak_szkic.rbxl`), przycisk „Zero Hour”.
+- **Sprawdzone:** klatki i film z Play, ruch wszystkich części i szew pętli (bez skoków), przełączanie między efektami bez błędów. Klatka w Play na komputerze Pawła: mediana 20–22 ms, przy grze uruchomionej w drugim oknie Studio.
+- **Niesprawdzone:** telefon. Napis 零時逆転 wymyślił agent: przed publikacją musi go sprawdzić osoba znająca japoński.
+- **💡 Pomysł agenta (propozycja, nie decyzja):** cofnięcie czasu po golu jako powtórka akcji w nowej grze.
+- **Pliki:** `swiat/atak_czasu/`, `swiat/atak_cukierkowy/default.project.json`, skill `animacje-i-efekty` (sekcja o czasie, echach i cofaniu).
+
 ## 2026-12-24 17:35 · Claude Code u Pawła (lista 22 punktów: okna, przejścia między krainami, Demigod, ikony petów — w Studio)
 - **Przejścia między krainami (1):** TRAVEL, BACK i SKIP to prawdziwe przyciski w stylu Candy. Teleport przenosi, a SKIP kończy przelot.
 - **Upgrader (15, 17, 18, 19):** paski niebieskie, S pomarańczowe, SS żółte, białe literki. Podpowiedź i karta przedmiotu mieszczą się w oknie.
