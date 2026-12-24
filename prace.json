@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "pawel",
  "nazwa": "Paweł",
- "aktualizacja": "2026-12-25T00:20:39+01:00",
+ "aktualizacja": "2026-12-25T00:22:05+01:00",
  "prace": [
   {
    "id": "bronie-v4-gra",
@@ -72,19 +72,6 @@
    "aktualizacja": "2026-12-25T00:20:39+01:00",
    "obszary": [
     "studio:Play"
-   ],
-   "kto": "Claude (przeczkowskyy)",
-   "komputer": "0c03c4ec"
-  },
-  {
-   "id": "set-kitsune-2",
-   "tytul": "Set Kitsune: poprawki modeli",
-   "stan": "w_toku",
-   "start": "2026-12-24T23:32:59+01:00",
-   "koniec_szacowany": "2026-12-25T00:47:59+01:00",
-   "aktualizacja": "2026-12-24T23:32:59+01:00",
-   "obszary": [
-    "model:set_kitsune"
    ],
    "kto": "Claude (przeczkowskyy)",
    "komputer": "0c03c4ec"
