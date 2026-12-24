@@ -2,8 +2,22 @@
  "wersja": 1,
  "osoba": "pawel",
  "nazwa": "Paweł",
- "aktualizacja": "2026-12-24T22:48:43+01:00",
+ "aktualizacja": "2026-12-24T22:50:12+01:00",
  "prace": [
+  {
+   "id": "bronie-v4-luk",
+   "tytul": "Bronie v4: trzymanie luku i probny kostur",
+   "stan": "w_toku",
+   "start": "2026-12-24T22:48:43+01:00",
+   "koniec_szacowany": "2026-12-24T23:48:43+01:00",
+   "aktualizacja": "2026-12-24T22:48:43+01:00",
+   "obszary": [
+    "swiat/postacie/bronie_ikony_v4_luki_kostury.py",
+    "swiat/postacie/wynik/bronie_v4/*"
+   ],
+   "kto": "Claude (przeczkowskyy)",
+   "komputer": "0c03c4ec"
+  },
   {
    "id": "bronie-v4-wojownik",
    "tytul": "Bronie v4: szesc broni Wojownika",
@@ -66,19 +80,6 @@
     "swiat/postacie/pety_v3_gory.py",
     "swiat/postacie/pety_v3_lodowiec.py",
     "swiat/postacie/wynik/pety_v3/*"
-   ],
-   "kto": "Claude (przeczkowskyy)",
-   "komputer": "0c03c4ec"
-  },
-  {
-   "id": "play-lionheart",
-   "tytul": "Proba w Play",
-   "stan": "w_toku",
-   "start": "2026-12-24T22:48:27+01:00",
-   "koniec_szacowany": "2026-12-24T22:54:27+01:00",
-   "aktualizacja": "2026-12-24T22:48:27+01:00",
-   "obszary": [
-    "studio:Play"
    ],
    "kto": "Claude (przeczkowskyy)",
    "komputer": "0c03c4ec"
