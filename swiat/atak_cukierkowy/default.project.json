@@ -54,6 +54,9 @@
         },
         "NineLives": {
           "$path": "../atak_dziewieciu_zyc/zrodla/Atak"
+        },
+        "InkbornDragon": {
+          "$path": "../atak_tuszu/zrodla/Atak"
         }
       }
     },

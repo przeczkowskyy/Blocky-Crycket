@@ -146,6 +146,17 @@ python -B tools/szkic_vfx.py film <Efekt> <folder poza repo>            # dział
 - **Strój jaśniejszy niż tło:** granat z arkusza ginął na nocnym niebie i kot wyglądał, jakby nie miał tułowia. Pomógł jaśniejszy niebieski.
 - **Film zaczyna się teraz od t = 0** (`szkic_vfx.py film`), więc mierzony szew to prawdziwy szew pętli, a czas największej zmiany jest poprawny.
 
+## Tusz, papierowy świat i smok (Inkborn Dragon, `swiat/atak_tuszu`)
+- **Jasna scena:** czarny tusz widać tylko na jasnym tle. Poświaty dodające światło giną w bieli, więc dostają `LightEmission` ok. 0,25, a bloom ma wysoki próg (1,9).
+- **Zmiana stylu świata:** każdy element scenerii ma dwie barwy, zwykłą i papierową. Dwa promienie (`Sceneria:ustaw(papier, kolor)`) rozlewają papier od piłki i oddają kolory od bramki.
+- **Ciało jako wstęga pędzla:** jedna żywa siatka wzdłuż toru. Włosie i przetarcia robi krycie wierzchołków, a łuski to druga siatka bliżej kamery (`Cielsko.luau`).
+- **Głowa smoka** to trzy stałe siatki z generatora (`smok_dane.py`). Grzywę i wąsy pokazuj dopiero, gdy głowa ma ok. 1/3 wielkości, bo wcześniej wyglądają jak splątane włosy wokół piłki.
+- **Rozbryzg to nie jeż:** równe, proste promienie wyglądają jak kolce. Tusz daje plama z kroplami na końcach promieni, drobne krople wokół i mało długich strug, które skręcają się w haczyk i opadają.
+- **Czerwień tylko jako akcent.** Duża czerwona plama w bramce czyta się jak krew.
+- **Pieczęć z arkusza:** czerwony znak odrysowany z obrazka na trójkąty (`smok_dane.py pieczec`), bez wgrywania grafiki.
+- **Długa nazwa na planszy:** `Wstawka.luau` zwęża nazwę i czytanie do szerokości planszy. We wcześniejszych szkicach tego nie ma.
+- **Próba bez zatrzymywania Play:** `execute_luau` w `Edit` działa także w trakcie Play. Moduł w `ServerStorage` da się wtedy policzyć (błędy, czas klatki, skoki ruchu), ale zrzut z Edit wymaga zatrzymania Play.
+
 ## Zanim efekt trafi do gry
 - Szkic ma w szczycie ok. 170 włączonych `Beam`. To za dużo na telefon: zetnij do budżetu ze `SKILL.md`, zaczynając od iskier i podwójnych warstw.
 - Sprawdź kolory na jasnej krainie. Ciemne tło szkicu schlebia każdemu efektowi.
