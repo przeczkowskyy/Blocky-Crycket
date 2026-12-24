@@ -6,6 +6,15 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-24 22:53 · Claude Code u Karola (twórcy i streamerzy: lista, wiadomości i plan; nikt nic nie dostał)
+- **Zlecenie Karola (24.12):** znaleźć streamerów i twórców, którzy zagrają w grę, ocenią ją i pokażą widzom.
+- **Zrobione:** 38 sprawdzonych kanałów, pierwsza dziesiątka, dziesięć gotowych wiadomości, warianty współpracy z cenami i szkic strony dla twórców. Osoby i kontakty są poza repozytorium.
+- **Zalecenie agenta (`propozycja`):** pisać 7–10 dni przed publiczną premierą, pierwszą falę bez płacenia, o AI mówić wprost.
+- **Niesprawdzone:** wiek większości twórców, liczby z TikToka, prawdziwe ceny, liczba miejsc dla testerów.
+- **Do ludzi:** pytania 286–288 w [[Pytania otwarte]].
+- **Koszt:** 0 kredytów Higgsfield. W grze i w Studio bez zmian.
+- **Pliki:** [[Twórcy i streamerzy — plan (propozycja)]], [[00 Marketing]], [[Pytania otwarte]], [[Zadania]].
+
 ## 2026-12-24 22:30 · Claude Code u Karola (serial: dźwięk odcinka 3 gotowy; osobne okno do szukania twórców)
 - **Odcinek 3, „My First Boss Fight”:** ścieżka dźwiękowa gotowa do odsłuchu, 82 s. Lektor, Strażnik Gaju, Blocky, tata, babcia, efekty i dwa utwory. Obrazu jeszcze nie ma.
 - **Koszt:** 36,6 kredytu, dwa razy więcej niż szacowane 15–20. Licznik tygodnia ma teraz 125,8 kredytu; dźwięk Karol dopuścił bez pytania, ale nowe obrazy i wideo w tym tygodniu tylko po zgodzie.

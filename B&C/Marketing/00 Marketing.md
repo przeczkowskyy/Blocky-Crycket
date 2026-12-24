@@ -25,6 +25,7 @@ tags: [marketing, hub]
 - [[Filmy w Blenderze — jak je robimy]] — know-how serialu: koty z futrem i mimiką, światło i kamera jak w kinie, dźwięk przed obrazem, kontrola klatek, błędy i czas (spisane 24.12.2026 przy odcinku 1).
 - [[Zapowiedź gry — In this town (scenariusz, propozycja)]] — pierwsza zapowiedź CatCraftii: scenariusz, wersje 1–3b i uwagi Karola.
 - [[Serial — Dad Went to Get Milk (scenariusz, propozycja)]] — serial „The Gate Took My Dad” z naszymi kotami: obsada, osiem odcinków, odcinek 1 ujęcie po ujęciu, animacja filmowa w Blenderze (kierunek zatwierdzony 24.12.2026, D-331; odcinki 2–8 to propozycja).
+- [[Twórcy i streamerzy — plan (propozycja)]] — kogo zapraszamy do zagrania w CatCraftię, kiedy, na jakich zasadach i za ile (24.12.2026; lista osób poza repozytorium).
 - [[Konta — zestaw startowy]] — nazwa, uchwyt, bio i zdjęcie profilowe do wklejenia, rozgrzewanie kont.
 - [[Plan treści — pierwsze dwa tygodnie]] — kalendarz klipów, lista nagrań z gry, propozycja dziennika twórców.
 - [[Obsada wirtualnych streamerów]] — pula postaci AI i gotowe reakcje.
