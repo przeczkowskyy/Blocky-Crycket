@@ -2,8 +2,21 @@
  "wersja": 1,
  "osoba": "pawel",
  "nazwa": "Paweł",
- "aktualizacja": "2026-12-24T19:01:40+01:00",
+ "aktualizacja": "2026-12-24T19:04:22+01:00",
  "prace": [
+  {
+   "id": "dzwieki-pojedynku",
+   "tytul": "Dzwieki pojedynku strzelca z bramkarzem",
+   "stan": "w_toku",
+   "start": "2026-12-24T19:04:22+01:00",
+   "koniec_szacowany": "2026-12-24T19:49:22+01:00",
+   "aktualizacja": "2026-12-24T19:04:22+01:00",
+   "obszary": [
+    "swiat/strzaly_dzwiek"
+   ],
+   "kto": "Claude (przeczkowskyy)",
+   "komputer": "0c03c4ec"
+  },
   {
    "id": "koty-rasy-dopracowanie",
    "tytul": "Koty ras: dopracowanie modeli do referencji",
