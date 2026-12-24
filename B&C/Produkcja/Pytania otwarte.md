@@ -3040,3 +3040,12 @@ Szczegóły: plansza `pierwsza_partia_2.jpg`, przy której zapadła D-340, miał
 Gra: bc
 **Odpowiedź:** Paweł (czat z agentem, 2026-12-24): „A”.
 Rozstrzyga: D-342
+
+## 286. Paweł: styl nowych broni — robić tak resztę?
+- Pilot trzech broni gotowy: kij i miecz w ataku są wyraźnie lepsze, łuk tylko trochę.
+- Opcja A: robić resztę z listy D-342 w tym stylu (ciosane bryły jak na ikonach), z poprawką łuku.
+- Opcja B: ten sam rozmiar i kształt, ale miękkie krawędzie jak w dzisiejszych broniach.
+- Opcja C: nie robić dalej, zostają dzisiejsze bronie.
+Szczegóły: plansza `swiat/postacie/wynik/bronie_v4/pilot.jpg`. W ataku broń zajmuje na ekranie więcej miejsca: kij +51%, Ostrze Serca Gaju +84%, Łuk Półksiężyca +71%, a w ciało nie wchodzi zauważalnie mocniej niż dziś. Słabe strony: miecz w spoczynku celuje klingą w kamerę i wygląda jak kryształ, a łuk w ataku przypomina sierp, bo cięciwy prawie nie widać. Agent poleca A: najpierw poprawka łuku i jeden kostur Maga na próbę, potem reszta.
+Gra: bc
+**Odpowiedź:**

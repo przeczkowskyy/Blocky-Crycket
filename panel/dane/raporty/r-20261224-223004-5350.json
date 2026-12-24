@@ -1,0 +1,20 @@
+{
+ "id": "r-20261224-223004-5350",
+ "tytul": "Nowe bronie według ikon: pilot trzech sztuk",
+ "opis_md": "Trzy bronie zbudowane od nowa według ikon: Kij z kamieniem, Ostrze Serca Gaju i Łuk Półksiężyca.\n\n- **Lepsze:** kij i miecz w ataku są dużo wyraźniejsze.\n- **Słabsze:** łuk poprawił się tylko trochę, w ataku przypomina sierp. Miecz w spoczynku celuje klingą w kamerę.\n- **Styl:** bryły są ciosane jak na ikonach, mniej miękkie niż dzisiejsze bronie.\n\nTo plansza z Blendera. Nic nie jest wgrane ani podmienione w grze.",
+ "kto": "Claude (przeczkowskyy)",
+ "czas": "2026-12-24T22:30:04+01:00",
+ "rodzaj": "pytanie",
+ "komponenty": [
+  {
+   "typ": "notatka",
+   "cel": "Pytania otwarte",
+   "etykieta": "Pytanie 286"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg"
+ ],
+ "pytanie": "Czy robić resztę broni w tym stylu (A), z miększymi krawędziami (B), czy zostawić dzisiejsze (C)?",
+ "gra": "bc"
+}

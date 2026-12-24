@@ -1,0 +1,239 @@
+{
+ "kij_z_kamieniem": {
+  "piksele": {
+   "czlowiek": {
+    "dzis": [
+     10263,
+     6131,
+     5447,
+     5702
+    ],
+    "nowa": [
+     16035,
+     9411,
+     8236,
+     8535
+    ]
+   },
+   "ork": {
+    "dzis": [
+     10266,
+     6150,
+     5448,
+     5714
+    ],
+    "nowa": [
+     16049,
+     9432,
+     8237,
+     8543
+    ]
+   },
+   "mroczny_elf": {
+    "dzis": [
+     10364,
+     6149,
+     5593,
+     5851
+    ],
+    "nowa": [
+     16131,
+     9457,
+     8388,
+     8685
+    ]
+   }
+  },
+  "spoczynek": [
+   10298,
+   16072
+  ],
+  "atak": [
+   5798,
+   8769
+  ],
+  "twarz_zaslonieta_proc": [
+   0.1,
+   1.8
+  ],
+  "kontrola": {
+   "dzis": {
+    "glowa": 0.035,
+    "tulow": 0.04,
+    "zbroja": 0.166,
+    "ziemia": 0.264,
+    "luz": 0.002,
+    "trojkaty": 576,
+    "otwarte": 0
+   },
+   "nowa": {
+    "glowa": 0.014,
+    "tulow": 0.025,
+    "zbroja": 0.147,
+    "ziemia": 0.192,
+    "luz": 0.003,
+    "trojkaty": 1782,
+    "otwarte": 0
+   }
+  },
+  "niezdane": []
+ },
+ "las_legenda_straznik": {
+  "piksele": {
+   "czlowiek": {
+    "dzis": [
+     3176,
+     3368,
+     979,
+     2082
+    ],
+    "nowa": [
+     6289,
+     5149,
+     3345,
+     3448
+    ]
+   },
+   "ork": {
+    "dzis": [
+     3196,
+     3353,
+     980,
+     2092
+    ],
+    "nowa": [
+     6328,
+     5142,
+     3347,
+     3457
+    ]
+   },
+   "mroczny_elf": {
+    "dzis": [
+     3293,
+     3389,
+     1128,
+     2234
+    ],
+    "nowa": [
+     6391,
+     5179,
+     3494,
+     3603
+    ]
+   }
+  },
+  "spoczynek": [
+   3222,
+   6336
+  ],
+  "atak": [
+   2178,
+   4018
+  ],
+  "twarz_zaslonieta_proc": [
+   0.0,
+   0.0
+  ],
+  "kontrola": {
+   "dzis": {
+    "glowa": 0.0,
+    "tulow": 0.034,
+    "zbroja": 0.16,
+    "ziemia": 0.509,
+    "luz": 0.002,
+    "trojkaty": 4126,
+    "otwarte": 0
+   },
+   "nowa": {
+    "glowa": 0.018,
+    "tulow": 0.051,
+    "zbroja": 0.172,
+    "ziemia": 0.339,
+    "luz": 0.002,
+    "trojkaty": 1440,
+    "otwarte": 0
+   }
+  },
+  "niezdane": []
+ },
+ "unique_kosmokot": {
+  "piksele": {
+   "czlowiek": {
+    "dzis": [
+     2396,
+     697,
+     697,
+     720
+    ],
+    "nowa": [
+     3819,
+     1248,
+     1254,
+     1266
+    ]
+   },
+   "ork": {
+    "dzis": [
+     2431,
+     706,
+     706,
+     731
+    ],
+    "nowa": [
+     3848,
+     1259,
+     1260,
+     1276
+    ]
+   },
+   "mroczny_elf": {
+    "dzis": [
+     2507,
+     929,
+     911,
+     898
+    ],
+    "nowa": [
+     3935,
+     1484,
+     1466,
+     1461
+    ]
+   }
+  },
+  "spoczynek": [
+   2445,
+   3867
+  ],
+  "atak": [
+   777,
+   1330
+  ],
+  "twarz_zaslonieta_proc": [
+   0.0,
+   0.0
+  ],
+  "kontrola": {
+   "dzis": {
+    "glowa": 0.0,
+    "tulow": 0.038,
+    "zbroja": 0.101,
+    "ziemia": 0.049,
+    "luz": 0.001,
+    "trojkaty": 3524,
+    "otwarte": 132
+   },
+   "nowa": {
+    "glowa": 0.0,
+    "tulow": 0.034,
+    "zbroja": 0.123,
+    "ziemia": 0.005,
+    "luz": 0.001,
+    "trojkaty": 1580,
+    "otwarte": 0
+   }
+  },
+  "niezdane": []
+ }
+}

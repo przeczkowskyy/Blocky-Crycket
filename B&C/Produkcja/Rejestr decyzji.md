@@ -2449,7 +2449,7 @@ Gra: bc
 - **Co:** od nowa według ikon powstają tylko bronie startowe, legendy i Unique. Zastępuje zakres D-340 (wszystkie bronie i tarcze).
 - **Reszta broni:** zostaje dzisiejsza. Obrót ostrza dostaje tylko broń, której to pomaga.
 - **Lista (24 bronie):** 3 startowe, 15 legend z krain i 6 Unique. Setów premium nie rusza, bo mają nowe modele.
-- **Do potwierdzenia, propozycja agenta:** siedem tarcz (legendy i Unique) dopiero po broniach.
+- **Tarcze:** siedem tarcz (legendy i Unique) powstaje po broniach; propozycja agenta, Paweł potwierdził 24.12.2026 („oki to tak zrob”).
 - **Bez zgody:** wgranie do Roblox i podmiana w grze (osobne pytanie po obejrzeniu gotowych broni).
 
 ### D-343 Serial, odcinek 3: scenariusz „My First Boss Fight”
@@ -2459,3 +2459,10 @@ Gra: wspolne
 - **Zgoda obejmuje:** scenariusz i ścieżkę dźwiękową (ok. 15–20 kredytów).
 - **Skutek dla sezonu:** odcinek 4 zaczyna się walką babci; w odcinku 5 zamiast siedmiu rysunków jest ściana rysunków.
 - **Bez zgody:** obraz i render. Agent radzi zacząć je po liczbach z odcinka 1.
+
+### D-344 Modele Unique bez tęczowej obwódki
+✅ zatwierdzona · przedmioty / efekty · 2026-12-24 · źródło: Paweł na czacie z agentem 24.12: „usun tez teczowe obramowki z modeli unique w grze” · zdecydował: Paweł 2026-12-24
+Gra: bc
+- **Co:** bronie, tarcze i zbroje Unique nie mają już tęczowej obwódki wokół modelu.
+- **Zostaje:** poświata, iskry, smugi, światło i ruchome części tych modeli.
+- **Bez zmian:** ramki Unique w oknach (D-195, propozycja) i tęczowy obrys sakwy w scence otwierania.

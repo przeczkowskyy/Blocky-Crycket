@@ -6,6 +6,14 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-24 22:32 · Claude Code u Pawła (pilot broni i pety Pustyni — nic w grze)
+- **Pilot broni według ikon (D-342):** Kij z kamieniem, Ostrze Serca Gaju i Łuk Półksiężyca zbudowane od nowa. Kij i miecz w ataku wyraźnie lepsze, łuk tylko trochę.
+- **Czeka na Pawła:** ocena stylu, pytanie 286 (raport w panelu). Do tego czasu reszta broni nie rusza.
+- **Pety Pustyni (D-341):** Cactuskin, Fennec Pup, Camel Calf, Sun Scarab i Little Sphinx gotowe, kapelusz tukana poprawiony. W toku Góry i Lodowiec oraz tył chusty Sphinxa.
+- **Tarcze:** Paweł potwierdził, że siedem tarcz (legendy i Unique) powstaje po broniach; dopisane w D-342.
+- **Niesprawdzone:** wygląd w Roblox i na telefonie.
+- **Pliki:** `swiat/postacie/bronie_ikony_v4.py`, plansza `swiat/postacie/wynik/bronie_v4/pilot.jpg`, `swiat/postacie/pety_v3_pustynia.py`, plansza `swiat/postacie/wynik/pety_v3/pustynia_makieta.jpg`, [[Pytania otwarte]] #286, [[Zadania]].
+
 ## 2026-12-24 22:30 · Claude Code u Pawła (wybór rasy: kot na środku podestu — gra nieopublikowana)
 - **Polecenie Pawła (24.12, czat):** „to popraw odrazu”.
 - **Poprawione:** gracz z zapisaną klasą, ale bez rasy, widzi kota na środku podestu, a nie z boku.
