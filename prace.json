@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "pawel",
  "nazwa": "Paweł",
- "aktualizacja": "2026-12-24T15:29:13+01:00",
+ "aktualizacja": "2026-12-24T15:30:22+01:00",
  "prace": [
   {
    "id": "koty-ras-v3-elf",
@@ -142,6 +142,19 @@
    "obszary": [
     "swiat/atak_dziewieciu_zyc",
     "swiat/atak_cukierkowy/default.project.json"
+   ],
+   "kto": "Claude (przeczkowskyy)",
+   "komputer": "0c03c4ec"
+  },
+  {
+   "id": "szkic-inkborn",
+   "tytul": "Szkic efektu Inkborn Dragon",
+   "stan": "w_toku",
+   "start": "2026-12-24T15:30:21+01:00",
+   "koniec_szacowany": "2026-12-24T17:30:21+01:00",
+   "aktualizacja": "2026-12-24T15:30:21+01:00",
+   "obszary": [
+    "swiat/atak_tuszu/**"
    ],
    "kto": "Claude (przeczkowskyy)",
    "komputer": "0c03c4ec"
