@@ -2,22 +2,8 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-24T22:54:29+01:00",
+ "aktualizacja": "2026-12-24T23:47:09+01:00",
  "prace": [
-  {
-   "id": "serial-odc2-obraz",
-   "tytul": "Serial, odcinek 2: obraz (Blender, render)",
-   "stan": "w_toku",
-   "etap": "render ujec w tle",
-   "start": "2026-12-24T20:17:23+01:00",
-   "koniec_szacowany": "2026-12-25T01:45:00+01:00",
-   "aktualizacja": "2026-12-24T22:30:17+01:00",
-   "obszary": [
-    "swiat/serial_film/*"
-   ],
-   "kto": "Claude (Karol)",
-   "komputer": "3f925810"
-  },
   {
    "id": "serial-odc3-obraz",
    "tytul": "Serial: obraz odcinka 3",
