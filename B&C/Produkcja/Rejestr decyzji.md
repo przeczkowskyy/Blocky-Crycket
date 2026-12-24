@@ -2338,3 +2338,13 @@ Gra: bc
 - **Rozstrzyga** pytanie 274 wariantem (a); uzupełnia D-292.
 - **Uwaga agenta (D-114):** zgoda. Pierwsze własne wykucie (100 Rybek) wypada po kilku walkach, więc gracz od razu ma po co walczyć. Zmienię zdanie, jeśli testerzy będą odchodzić zaraz po samouczku.
 - **Opublikowane** 23.12.2026 o 11:23 jako wersja 2165 (zgoda: Karol na czacie).
+
+### D-331 Marketing: serial „Dad Went to Get Milk” z naszymi kotami, nagrywany w Roblox Studio
+💡 propozycja · marketing / serial · 2026-12-24 · źródło: Karol na czacie z agentem 24.12 („nie jako triler, nie jako lore, tylko po prostu brainroot, hisotria poszukiwacza przygód… używając naszych modeli postaci”; o wyglądzie: „masz prawo, a nawet przymus aby podkręcać grafiki, dodać cinematik widok i grading itd”) · zaproponował: Karol (kierunek i wygląd), Claude Code (fabuła i obsada)
+Gra: wspolne
+- **Co:** mały rudy kot Crycket szuka taty, który siedem lat temu wyszedł po mleko. Odcinek = jeden wróg, jedna broń z kuźni, jeden ślad po tacie. Osiem odcinków po ok. 45–60 s.
+- **Obsada z naszych modeli:** Crycket, slime Blocky, babcia, bliźniaczka Mini, tata w zestawie Milkman, król, kowal, Strażnicy.
+- **Wygląd:** modele 1:1 z gry, a światło, kamera i kolor filmowe.
+- **Co zmienia, jeśli zostanie przyjęta:** trzeci nurt obok lore i śmiesznych rolek, nagrywany w Studio, a nie generowany (wyjątek od D-273); postacie serialu mają imiona (w lore nie mają, D-274); porwana kotka króla okazuje się mamą Crycketa.
+- **Uwaga agenta (D-114):** zgadzam się z poprawką. Najpierw dwa odcinki i liczby po 48 godzinach, dopiero potem reszta sezonu.
+- Scenariusz: [[Serial — Dad Went to Get Milk (scenariusz, propozycja)]]. Pytanie 280 w [[Pytania otwarte]].

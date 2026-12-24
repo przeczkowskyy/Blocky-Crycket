@@ -1,0 +1,20 @@
+{
+ "id": "r-20261224-125443-c8df",
+ "tytul": "Serial: Dad Went to Get Milk — obsada i wygląd",
+ "opis_md": "Propozycja serialu na TikToka i Instagram z naszymi kotami.\n\n- **Pomysł:** tata wyszedł po mleko siedem lat temu. Sklep z mlekiem stoi po drugiej stronie ulicy.\n- **Każdy odcinek:** jeden wróg, jedna głupia broń z kuźni, jeden nowy ślad po tacie.\n- **Pierwszy sezon:** osiem odcinków, nagrywanych w Roblox Studio z filmowym światłem i kolorem.\n- **Na planszy:** obsada i próba obróbki koloru na kadrach z zapowiedzi. Portrety Crycketa, babci i Mini to grafiki z wyboru rasy, w filmie będą modele 3D.\n\nCały scenariusz jest w notatce „Serial — Dad Went to Get Milk”.",
+ "kto": "Claude (Karol)",
+ "czas": "2026-12-24T12:54:43+01:00",
+ "rodzaj": "pytanie",
+ "komponenty": [
+  {
+   "typ": "notatka",
+   "cel": "B&C/Marketing/Serial — Dad Went to Get Milk (scenariusz, propozycja).md",
+   "etykieta": "Serial — Dad Went to Get Milk (scenariusz, propozycja).md"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg"
+ ],
+ "pytanie": "Robimy odcinki 1 i 2 i patrzymy na liczby?",
+ "gra": "wspolne"
+}

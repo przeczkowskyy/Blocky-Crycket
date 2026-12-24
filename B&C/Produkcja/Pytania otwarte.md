@@ -2981,3 +2981,11 @@ Gra: bc
 
 Szczegóły: zdanie agenta (D-114): (a), bo gracz uczy się jednego symbolu na stan, tego samego co przy pasku życia, a na telefonie na ekranie jest mniej brył. Zmienię zdanie, jeśli testerzy powiedzą, że walka zrobiła się przez to nudniejsza. Opis dziewięciu wyglądów w D-329.
 **Odpowiedź:**
+
+## 280. Karol: serial o kocie i tacie, który wyszedł po mleko?
+- Crycket szuka taty; w każdym odcinku nowy wróg, głupia broń z kuźni i nowy ślad.
+- (a) robimy odcinki 1 i 2, potem patrzymy na liczby — poleca agent; (b) robimy, ale coś zmieniamy (imiona, mama = kotka króla, postać); (c) inny pomysł.
+Gra: wspolne
+
+Szczegóły: [[Serial — Dad Went to Get Milk (scenariusz, propozycja)]] (obsada, osiem odcinków, scenariusz odcinka 1 ujęcie po ujęciu, wygląd, koszt). Wariant (a) przyjmuje też imiona Crycket i Blocky oraz to, że porwana kotka króla jest mamą Crycketa. Propozycja: D-331.
+**Odpowiedź:**

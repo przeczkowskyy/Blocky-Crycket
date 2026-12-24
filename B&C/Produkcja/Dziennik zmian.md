@@ -6,6 +6,14 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-24 12:54 · Claude Code u Karola (marketing: scenariusz serialu „Dad Went to Get Milk”)
+- **Prośba Karola (24.12, czat):** serial w stylu brainrot z naszymi postaciami, z rodziną, mocnym początkiem i poczuciem „co dalej?”; potem: podkręcić grafikę, dać filmowy widok i obróbkę koloru.
+- **Jest (propozycja):** obsada, zasady świata, osiem odcinków, scenariusz odcinka 1 (ok. 48 s, 12 ujęć), wygląd filmowy, koszt i próg po dwóch odcinkach.
+- **Próba wyglądu:** obróbka koloru na trzech gotowych kadrach zapowiedzi. Daje nastrój, ale nie zastąpi światła w scenie. Studio nie było uruchamiane (w tym czasie inna sesja renderowała w Blenderze).
+- **Nic nie nagrano** i nie wydano kredytów.
+- **Do odpowiedzi:** pytanie 280.
+- **Pliki:** [[Serial — Dad Went to Get Milk (scenariusz, propozycja)]], [[00 Marketing]], [[Rejestr decyzji]] (D-331, propozycja), [[Pytania otwarte]] 280, [[Zadania]]; raport z planszą w panelu.
+
 ## 2026-12-23 14:45 · Claude Code u Pawła (Bell Toll Kamiennego Pasterza od nowa — w Studio, nieopublikowane)
 - **Uwaga Pawła (23.12, czat):** „poprawil bym bell toll dla guardiana gor slabo wyglada”.
 - **Było:** wirująca laska wyglądała jak połamane koło, a dzwonu prawie nie było widać.
