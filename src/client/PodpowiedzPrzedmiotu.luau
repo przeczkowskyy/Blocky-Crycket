@@ -16,7 +16,10 @@
 
 	API:
 		P.podepnij(gui, () -> (id?, opcje?))   -- najechanie na gui pokazuje kartę przedmiotu zwróconego przez funkcję
-			opcje = { cena: number?, ulepszenie: number?, zalozony: boolean?, bezPrzypiecia: boolean? }
+			opcje = { cena: number?, ulepszenie: number?, zalozony: boolean?, bezPrzypiecia: boolean?, definicja: any? }
+			definicja = opis przedmiotu, którego gracz nie ma (sety w sklepie za Robuxy, 24.12.2026), w kształcie
+			EkwipunekStan.definicja: { name, slot, rzadkosc, stopien?, oceny = { [stat] = "F" }, staty?, rozrzut? }; bez `staty`
+			liczby bierze się z katalogu. Karta wygląda tak samo jak w ekwipunku
 		P.pokaz(id, opcje?), P.schowaj()
 		P.porownanie: boolean, P.ustawPorownanie(bool), P.Zmiana (BindableEvent: przełączono porównanie)
 		P.staty(id, ulepszenie?) -> { [stat]: number }   -- liczby, jakie przedmiot daje w walce (sprzęt × mnożnik D-272)
@@ -67,10 +70,8 @@ local SLOT_EQ = { Weapon = "Slot_Weapon", OffHand = "Slot_OffHand", Helmet = "Sl
 -- skróty nazw statystyk na kartach (D-252)
 local SKROTY: { [string]: string } = { bron = "DMG", pancerz = "ARM", tarcza = "BLOCK", Strength = "STR", Constitution = "CON",
 	Intelligence = "INT", Dexterity = "DEX", Luck = "LUCK" }
--- kolory plakietek ocen (makieta 03): F szara, D brązowa, C zielona, B niebieska, A fioletowa, S złota
-local KOLOR_OCENY: { [string]: Color3 } = { F = Color3.fromRGB(150, 158, 172), D = Color3.fromRGB(196, 138, 92),
-	C = Color3.fromRGB(98, 208, 110), B = Color3.fromRGB(79, 170, 255), A = Color3.fromRGB(190, 120, 255),
-	S = Color3.fromRGB(255, 198, 60), SS = Color3.fromRGB(255, 150, 60), SSS = Color3.fromRGB(255, 96, 130) }
+-- barwy i plakietki ocen: Shared.Oceny (to samo źródło co koło i strona UPGRADE)
+local Oceny = require(RS:WaitForChild("Shared"):WaitForChild("Oceny")) :: any
 -- karta w pikselach projektu: szerokość 300, reszta z wymiarów obrazu ramy (Kit.Karta)
 local SZER = 300
 local F = SZER / K.Obraz[1]
@@ -425,12 +426,16 @@ local function ustawWiersz(i: number, skrot: string, wartosc: string, wycinek: {
 		-- plakietki F–SSS z arkusza kuźni (litera w obrazku); póki nie są wgrane — barwiona plakietka karty z literą
 		local gotowa = Kit.Kuznia and Kit.Kuznia.Ocena and Kit.Kuznia.Ocena[ocena]
 		if gotowa and gotowa[1] ~= "rbxassetid://0" then
-			w.ocena.Image = gotowa[1]
 			w.ocena.ImageColor3 = Color3.new(1, 1, 1)
+			Oceny.ustaw(w.ocena, ocena)
 			w.litera.Visible = false
 		else
+			local rys = w.ocena:FindFirstChild("Rysunek")
+			if rys then
+				rys:Destroy()
+			end
 			w.ocena.Image = K.Ocena
-			w.ocena.ImageColor3 = KOLOR_OCENY[ocena] or KOLOR_OCENY.F
+			w.ocena.ImageColor3 = Oceny.KOLORY[ocena] or Oceny.KOLORY.F
 			w.litera.Visible = true
 			w.litera.Text = ocena
 		end
@@ -546,10 +551,10 @@ function P.wWalce(stat: string, v: number, m: number?): number
 	return math.floor(v * k + 0.5)
 end
 
-local function surowe(id: string?, ulepszenie: number?): { [string]: number }
+local function surowe(id: string?, ulepszenie: number?, definicja: any?): { [string]: number }
 	local w: { [string]: number } = {}
 	-- egzemplarz z kuźni (EkwipunekStan.zKuzni): statystyki wylosowane przy wykuciu zamiast bazowych z katalogu
-	local def = id and Stan.definicja(id)
+	local def = definicja or (id and Stan.definicja(id))
 	if def and def.staty then
 		return table.clone(def.staty)
 	end
@@ -567,8 +572,8 @@ local function surowe(id: string?, ulepszenie: number?): { [string]: number }
 	return w
 end
 
-function P.staty(id: string?, ulepszenie: number?): { [string]: number }
-	local w = surowe(id, ulepszenie)
+function P.staty(id: string?, ulepszenie: number?, definicja: any?): { [string]: number }
+	local w = surowe(id, ulepszenie, definicja)
 	local m = P.mnoznikSprzetu(id)
 	if m ~= 1 then
 		for k, v in w do
@@ -646,7 +651,10 @@ function P.obrazeniaBroni(premia: number?, mnoznik: number?, rozrzut: number?): 
 end
 
 -- mnożnik ciosu i rozrzut broni egzemplarza z kuźni (nil = zwykła broń)
-local function parametryBroni(id: string?): (number?, number?)
+local function parametryBroni(id: string?, definicja: any?): (number?, number?)
+	if definicja then -- przedmiot ze sklepu: ocena F nie mnoży ciosu, rozrzut stoi w danych setu (gdy jest)
+		return nil, tonumber(definicja.rozrzut)
+	end
 	local d: any = id and Stan.definicja(id)
 	local e = d and d.egz
 	if type(e) ~= "table" then
@@ -757,8 +765,9 @@ function P.pokaz(id: string?, opcje: any?)
 	end
 	opcje = opcje or {}
 	local p = wgId[id]
-	local d = Stan.definicja(id)
-	local ulep = opcje.ulepszenie or ulepszenieZeStanu(id)
+	local obca = if type(opcje.definicja) == "table" then opcje.definicja else nil -- przedmiot ze sklepu za Robuxy
+	local d = obca or Stan.definicja(id)
+	local ulep = opcje.ulepszenie or (if obca then 0 else ulepszenieZeStanu(id))
 	tNazwa.Text = (if p then p.nazwa elseif d then d.name else id) .. (if ulep > 0 then "  +" .. ulep else "")
 	local stopien = p and p.stopien or (d and d.stopien) or nil
 	-- rzadkość egzemplarza z kuźni (D-194): nagłówek w jej kolorze; przedmioty bez rzadkości — COMMON
@@ -777,7 +786,7 @@ function P.pokaz(id: string?, opcje: any?)
 			porownaj = P.staty(zalozonyId, ulepszenieZeStanu(zalozonyId))
 		end
 	end
-	local moje = P.staty(id, ulep)
+	local moje = P.staty(id, ulep, obca)
 	-- oceny statystyk egzemplarza (D-247: F…SSS) — plakietka stoi tylko przy statystyce, która ma ocenę
 	-- egzemplarz z kuźni ma oceny w d.egz.oceny (KuzniaSerwer → Stan.zKuzni), inne źródła mogą je dać wprost w d.oceny
 	local dd: any = d
@@ -787,7 +796,7 @@ function P.pokaz(id: string?, opcje: any?)
 	local n = 0
 	if ((p and p.slot) or (d and d.slot)) == "Weapon" then
 		n = 1
-		local od, do_ = P.obrazeniaBroni(moje.bron, parametryBroni(id))
+		local od, do_ = P.obrazeniaBroni(moje.bron, parametryBroni(id, obca))
 		local sb = statWiersza("bron")
 		-- Paweł 30.11: przy broni JEDEN wiersz obrażeń z przedziałem i mieczykiem; osobnego „Damage +N” nie ma
 		local rt: string?, rk: Color3? = nil, nil

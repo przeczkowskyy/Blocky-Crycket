@@ -11,13 +11,18 @@
 	- Pod każdą płytką pigułka z nazwą krainy: wskazana — żółta, obecna — zielona z YOU ARE HERE, Miasteczko —
 	  pomarańczowa, otwarta — niebieska, zamknięta — szara z granatową plakietką LOCKED i kłódką.
 	- Wskazana zamknięta kraina: biały dymek BEAT THE <poprzednia> BOSS FIRST ze strzałką.
-	- BACK: czerwona pigułka na dole. To obraz, nie przycisk (Active = false), więc kliknięcie przechodzi do klienta
-	  Karola jako „dotknięcie z dala od pasa”, a to u niego jest rezygnacja.
+	- BACK: czerwona pigułka na dole.
+	- 24.12.2026 (Paweł: „przyciski przy przejściu przez krainy są tylko rysowane”): pigułki krain, plakietki pod nimi
+	  i BACK to prawdziwe przyciski (ImageButton: najechanie, wciśnięcie). Dawniej były obrazami i stuknięcie w nazwę
+	  krainy przechodziło do klienta Karola jako „obok pasa” = rezygnacja. Kliknięcie zgłaszamy zdarzeniem „Wybor”
+	  w ekranie podpowiedzi (tworzy je KlientTeleportu); bez niego zostają zwykłe obrazy. Selectable = false: pad
+	  i klawiatura sterują jak dotąd (strzałki, A, B).
 	Stan czytany z makiety Karola: płytki Makieta/Krainy/<id>, kłódki (atrybut Klodka, widoczne = zamknięta),
 	wskazanie (jego Highlight „TeleportChmuryPodswietlenie” na płytce), obecna kraina z Dane.krainy[].obszary_xz.
 ]]
 local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
+local TweenService = game:GetService("TweenService")
 
 local C = require(script.Parent:WaitForChild("CandyMale")) :: any
 local Kit = require(game:GetService("ReplicatedStorage"):WaitForChild("Shared"):WaitForChild("CandyKit")) :: any
@@ -110,6 +115,39 @@ local function zacznij(podpowiedzGui: ScreenGui)
 		c.AspectRatio, c.DominantAxis = ar, Enum.DominantAxis.Width
 		c.Parent = o
 	end
+	-- prawdziwe przyciski tylko, gdy klient teleportu przyjmuje zgłoszenia
+	local zdarzenie = podpowiedzGui:FindFirstChild("Wybor") :: BindableEvent?
+	local KLASA = if zdarzenie then "ImageButton" else "ImageLabel"
+	local function guzik(o: any, co: string, id: string?)
+		if not zdarzenie then
+			return
+		end
+		local skala = Instance.new("UIScale")
+		skala.Parent = o
+		local function do_(v: number)
+			TweenService:Create(skala, TweenInfo.new(0.09), { Scale = v }):Play()
+		end
+		o.MouseEnter:Connect(function()
+			do_(1.05)
+			if id then
+				zdarzenie:Fire("wskaz", id)
+			end
+		end)
+		o.MouseLeave:Connect(function()
+			do_(1)
+		end)
+		o.MouseButton1Down:Connect(function()
+			do_(0.93)
+		end)
+		o.MouseButton1Up:Connect(function()
+			do_(1)
+		end)
+		o.Activated:Connect(function()
+			do_(1)
+			zdarzenie:Fire(co, id)
+		end)
+	end
+
 	local tytul = C.pigulka(gui, "Zolta", { Name = "Tytul", AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.fromScale(0.5, 0.04),
 		Size = UDim2.fromScale(0.27, 1) })
 	wProporcji(tytul, 5.9)
@@ -121,8 +159,16 @@ local function zacznij(podpowiedzGui: ScreenGui)
 	C.napis(pod, "PICK A LAND TO TRAVEL", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.48),
 		Size = UDim2.fromScale(0.84, 0.56) }, 28, 2)
 	local back = C.pigulka(gui, "Czerwona", { Name = "Back", AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.fromScale(0.5, 0.95),
-		Size = UDim2.fromScale(0.155, 1) })
+		Size = UDim2.fromScale(0.155, 1), Selectable = false }, KLASA)
 	wProporcji(back, 3.8)
+	-- na telefonie BACK nie mniejszy niż cel dotyku (44 pkt wysokości)
+	local minimum = Instance.new("UISizeConstraint")
+	minimum.MinSize = Vector2.new(152, 40)
+	minimum.Parent = back
+	if gui.AbsoluteSize.Y > 0 and gui.AbsoluteSize.Y < 500 then
+		back.Position = UDim2.fromScale(0.5, 0.98) -- niski ekran: pod plakietkami LOCKED
+	end
+	guzik(back, "wstecz")
 	C.napis(back, "BACK", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.45),
 		Size = UDim2.fromScale(0.7, 0.6) }, 56, 4)
 
@@ -144,10 +190,14 @@ local function zacznij(podpowiedzGui: ScreenGui)
 				end
 			end
 		end
-		k.pig = C.pigulka(gui, "Szara", { Name = "Kraina_" .. dk.id, AnchorPoint = Vector2.new(0.5, 0), ZIndex = 2 })
+		k.pig = C.pigulka(gui, "Szara", { Name = "Kraina_" .. dk.id, AnchorPoint = Vector2.new(0.5, 0), ZIndex = 2,
+			Selectable = false }, KLASA)
+		guzik(k.pig, "wybierz", dk.id)
 		k.txt = C.napis(k.pig, string.upper(k.napis), { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.46),
 			Size = UDim2.fromScale(0.84, 0.6), ZIndex = 2 }, 40, 3)
-		k.pod = C.pigulka(gui, "Granatowa", { Name = "Stan_" .. dk.id, AnchorPoint = Vector2.new(0.5, 0), ZIndex = 2 })
+		k.pod = C.pigulka(gui, "Granatowa", { Name = "Stan_" .. dk.id, AnchorPoint = Vector2.new(0.5, 0), ZIndex = 2,
+			Selectable = false }, KLASA)
+		guzik(k.pod, "wybierz", dk.id)
 		k.podTxt = C.napis(k.pod, "LOCKED", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.58, 0.48),
 			Size = UDim2.fromScale(0.6, 0.62), ZIndex = 2 }, 26, 2)
 		local kl = Instance.new("ImageLabel")
@@ -199,7 +249,8 @@ local function zacznij(podpowiedzGui: ScreenGui)
 			krok = 200
 		end
 		local szer = krok * 0.94
-		local wys = szer / 3.7
+		-- na telefonie pigułka co najmniej 26 px wysokości (napisy czytelne, łatwiej trafić palcem)
+		local wys = math.max(szer / 3.7, 26)
 		local dymekPokaz: Kraina? = nil
 		local dymekNad = 0
 		local dymekX = 0
@@ -242,7 +293,7 @@ local function zacznij(podpowiedzGui: ScreenGui)
 				k.podTxt.Size = if tu then UDim2.fromScale(0.86, 0.6) else UDim2.fromScale(0.6, 0.62);
 				(k.klodka :: ImageLabel).Visible = not tu
 				k.pod.Position = UDim2.fromOffset(sx, y1 + wys * 1.12)
-				k.pod.Size = UDim2.fromOffset(szer * 0.66, wys * 0.62)
+				k.pod.Size = UDim2.fromOffset(szer * (if tu then 0.92 else 0.72), wys * 0.62)
 			end
 			if wskazana and zamknieta then
 				dymekPokaz, dymekNad, dymekX = k, y0, sx

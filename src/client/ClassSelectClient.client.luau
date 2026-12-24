@@ -801,13 +801,30 @@ local function napisPremii(rodzic: Instance, nazwa: string, tekst: string, kolor
 	t.Parent = rodzic
 end
 
+-- rasa premium (Półbóg, D-080; Paweł 24.12.2026): karnet z SklepRobuxDane.Rasy kupowany na tym ekranie
+local SklepDane = require(RS:WaitForChild("Shared"):WaitForChild("SklepRobuxDane")) :: any
+local function karnetRasy(r: any): any
+	return if r.premium then SklepDane.pozycja(r.przepustka) else nil
+end
+local function maRase(r: any): boolean
+	if not r.premium then
+		return true
+	end
+	local p = karnetRasy(r)
+	return p ~= nil and player:GetAttribute(p.atrybut) == true
+end
+local function naSprzedaz(r: any): boolean -- karnet ma numer w Roblox
+	local p = karnetRasy(r)
+	return p ~= nil and type(p.produkt) == "number" and p.produkt > 0
+end
+
 local function pokazPremie(r: any)
 	local trait = racePanel.RaceTrait :: TextLabel
 	local rzad = racePanel:FindFirstChild("BonusRow")
 	if rzad then
 		rzad:Destroy()
 	end
-	local b = r.bonus
+	local b = if maRase(r) or naSprzedaz(r) then r.bonus else nil -- nie do kupienia: sam opis „COMING SOON”
 	if T.aktywny then
 		-- Karol 19.12 (zadanie: wybór klasy i rasy na telefonie): rasa bez premii (Półbóg) — opis w dwóch liniach na całym
 		-- kaflu, bez nagłówka RACE BONUS (w jednej linii 12 px „PREMIUM RACE — COMING SOON” nie mieści się w kaflu)
@@ -886,7 +903,22 @@ local function showRace(animate: boolean)
 	end
 	racePanel.RaceName.Text = r.name
 	pokazPremie(r) -- prawdziwe premie rasy (liczy je RasyPremie.server)
-	local nag = NAGLOWEK_RASY[r.id]
+	local grajL = gui.PlayButton:FindFirstChild("Label") :: TextLabel?
+	if grajL then
+		grajL.Text = if maRase(r) or not naSprzedaz(r) then "PLAY" else "BUY"
+	end
+	for _, rr in ipairs(RaceData.Races) do -- kłódka rasy premium znika po zakupie także, gdy wybrana jest inna rasa
+		local kafel = rr.premium and racePanel:FindFirstChild("Race" .. rr.id)
+		local klodka = kafel and kafel:FindFirstChild("Lock")
+		if klodka then
+			(klodka :: ImageLabel).Visible = not maRase(rr)
+		end
+		local kolko = kafel and kafel:FindFirstChild("Clip") -- portret jest w układzie przyciemniony, dopóki rasy nie ma
+		if kolko and kolko:IsA("CanvasGroup") and maRase(rr) then
+			kolko.GroupColor3 = Color3.new(1, 1, 1)
+		end
+	end
+	local nag = if r.premium and maRase(r) then nil else NAGLOWEK_RASY[r.id] -- kupiona rasa premium: nagłówek w jej kolorze
 	kawalki(racePanel.Header, Czesci[nag or "WybNaglowekBialy"], (not nag) and r.color or nil)
 	for _, rr in ipairs(RaceData.Races) do
 		local b = racePanel:FindFirstChild("Race" .. rr.id)
@@ -1046,8 +1078,20 @@ end
 
 local function confirmRace()
 	local r = RaceData.Races[raceIndex]
-	if r.premium then
-		-- Półbóg: rasa premium (D-080) — jeszcze nie do kupienia; krótkie potrząśnięcie panelu
+	if not maRase(r) and naSprzedaz(r) then
+		-- okno zakupu otwiera serwer (SklepRobux.server); po zakupie Przepustki nadają atrybut i karta się odświeża
+		local zdalna = RS:FindFirstChild("SklepRobuxZdalna")
+		if zdalna and zdalna:IsA("RemoteFunction") then
+			task.spawn(function()
+				pcall(function()
+					zdalna:InvokeServer("kup", r.przepustka)
+				end)
+			end)
+		end
+		return
+	end
+	if not maRase(r) then
+		-- Półbóg bez karnetu w Roblox: jeszcze nie do kupienia; krótkie potrząśnięcie panelu
 		TS:Create(racePanel, TweenInfo.new(0.05, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut, 3, true), { Rotation = 3 }):Play()
 		return
 	end
@@ -1055,6 +1099,16 @@ local function confirmRace()
 end
 
 if racePanel then
+	for _, r in ipairs(RaceData.Races) do
+		local p = karnetRasy(r)
+		if p then
+			player:GetAttributeChangedSignal(p.atrybut):Connect(function()
+				if mode == "race" and not finished then
+					showRace(false)
+				end
+			end)
+		end
+	end
 	for i, r in ipairs(RaceData.Races) do
 		local b = racePanel:FindFirstChild("Race" .. r.id)
 		if b and b:IsA("GuiButton") then

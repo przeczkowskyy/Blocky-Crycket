@@ -780,6 +780,23 @@ local function wybierzKraine(): any
 	stan.faza = "wybor"
 	stan.wyborOd = os.clock()
 	local podpowiedz = pokazPodpowiedzWyboru()
+	-- 24.12.2026 (Paweł): guziki Candy Sky pod płytkami i BACK są prawdziwymi przyciskami — nakładka
+	-- (TeleportEtykietyClient) zgłasza kliknięcie zdarzeniem „Wybor” w tym ekranie (znika razem z nim)
+	if podpowiedz then
+		local guziki = Instance.new("BindableEvent")
+		guziki.Name = "Wybor"
+		guziki.Event:Connect(function(co: string, id: string?)
+			local k = if id then krainaPoId[id] else nil
+			if co == "wstecz" then
+				rezygnuj("guzik")
+			elseif k and co == "wybierz" then
+				potwierdz(k)
+			elseif k and co == "wskaz" and wPozaWyboru and not wyborWynik and czasOdmowy == 0 then
+				ustawKursor(k.indeks)
+			end
+		end)
+		guziki.Parent = podpowiedz
+	end
 	poSobie(function()
 		if podpowiedz then
 			podpowiedz:Destroy()

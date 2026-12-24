@@ -146,16 +146,16 @@ function M.zbuduj(ctx: any): any
 		Size = rozm(264, 138), ZIndex = 4 }, strona)
 	local slot = new("Frame", { Name = "Slot", BackgroundTransparency = 1, AnchorPoint = SRODEK, Position = Q(896, 340), Size = rozm(150, 150), ZIndex = 5 }, strona)
 	local slotHint = Rama.tresc(strona, "Pick an item", { AnchorPoint = SRODEK, Position = Q(896, 340), Size = rozm(260, 34), TextColor3 = NIEB, ZIndex = 6 }, 28)
-	local nazwaLbl = Rama.napis(strona, "", { AnchorPoint = Vector2.new(0, 0.5), Position = Q(1090, 264), Size = rozm(410, 50),
+	local nazwaLbl = Rama.napis(strona, "", { AnchorPoint = Vector2.new(0, 0.5), Position = Q(1090, 297), Size = rozm(410, 46),
 		TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 4 }, 46, 4)
-	local krok1 = Rama.tresc(strona, "1. Pick a stat", { AnchorPoint = Vector2.new(1, 0.5), Position = Q(1688, 266), Size = rozm(180, 30),
+	local krok1 = Rama.tresc(strona, "1. Pick a stat", { AnchorPoint = Vector2.new(1, 0.5), Position = Q(1686, 297), Size = rozm(180, 30),
 		TextXAlignment = Enum.TextXAlignment.Right, TextColor3 = NIEB, ZIndex = 4 }, 24)
-	local statyBox = new("Frame", { Name = "Staty", BackgroundTransparency = 1, Position = Q(1090, 298), Size = rozm(598, 196), ZIndex = 4 }, strona)
+	local statyBox = new("Frame", { Name = "Staty", BackgroundTransparency = 1, Position = Q(1088, 328), Size = rozm(598, 184), ZIndex = 4 }, strona)
 
 	------------------------------------------------------------ cel: oś ocen F–SSS
-	local krok2 = Rama.tresc(strona, "2. Pick your goal", { AnchorPoint = Vector2.new(0, 0.5), Position = Q(760, 528), Size = rozm(300, 30),
+	local krok2 = Rama.tresc(strona, "2. Pick your goal", { AnchorPoint = Vector2.new(0, 0.5), Position = Q(752, 529), Size = rozm(300, 30),
 		TextXAlignment = Enum.TextXAlignment.Left, TextColor3 = NIEB, ZIndex = 4 }, 24)
-	local skad = Rama.tresc(strona, "", { AnchorPoint = Vector2.new(1, 0.5), Position = Q(1688, 528), Size = rozm(400, 28),
+	local skad = Rama.tresc(strona, "", { AnchorPoint = Vector2.new(1, 0.5), Position = Q(1686, 529), Size = rozm(400, 28),
 		TextXAlignment = Enum.TextXAlignment.Right, TextColor3 = NIEB, ZIndex = 4 }, 22)
 	local OCENY = KoloOcen.KOLEJNOSC
 	local function xOceny(i: number): number
@@ -168,9 +168,9 @@ function M.zbuduj(ctx: any): any
 	local osZlota = new("Frame", { BackgroundTransparency = 1, ClipsDescendants = true, AnchorPoint = Vector2.new(0, 0.5), Position = Q(xOceny(1), 621),
 		Size = rozm(0, 26), ZIndex = 4 }, strona)
 	KoloOcen.pasek(osZlota, true, { Size = rozm(DL_OSI, 26), ZIndex = 4 })
-	-- złoty pierścień z arkusza za wybranym celem, lekko pulsuje
-	local ZP = KZ.ZlotyPierscien
-	local wyroznienie = new("ImageLabel", { BackgroundTransparency = 1, Image = ZP[1], ScaleType = Enum.ScaleType.Fit, AnchorPoint = SRODEK,
+	-- niebieski pierścień z arkusza wokół wybranego celu, lekko pulsuje (Paweł 24.12: dawniej złoty)
+	local ZP = KZ.Pierscien
+	local wyroznienie = new("ImageLabel", { BackgroundTransparency = 1, Image = ZP[1], ImageColor3 = KoloOcen.NIEBIESKI, ScaleType = Enum.ScaleType.Fit, AnchorPoint = SRODEK,
 		Position = Q(xOceny(1), 621), Size = rozm(104, 104), Visible = false, ZIndex = 5 }, strona)
 	TS:Create(new("UIScale", {}, wyroznienie), TweenInfo.new(0.8, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut, -1, true), { Scale = 1.08 }):Play()
 	local stopnie: { any } = {}
@@ -191,7 +191,7 @@ function M.zbuduj(ctx: any): any
 
 	------------------------------------------------------------ podsumowanie, UPGRADE, zasada
 	-- karta wyższa niż na makiecie (108 zamiast 92): opis nie wchodzi na dolną krawędź ramki (glitch z podglądu 9.12)
-	local karta = L.bialaKarta(strona, { Position = Q(760, 730), Size = rozm(468, 108), ZIndex = 4 })
+	local karta = L.bialaKarta(strona, { Position = Q(752, 730), Size = rozm(468, 108), ZIndex = 4 })
 	local RY = 36 -- wiersz statystyki w karcie
 	local sumIkona = new("ImageLabel", { BackgroundTransparency = 1, ScaleType = Enum.ScaleType.Fit, AnchorPoint = SRODEK, Position = UDim2.fromOffset(48, RY),
 		Size = rozm(42, 42), ZIndex = 5 }, karta)
@@ -207,7 +207,7 @@ function M.zbuduj(ctx: any): any
 	local sumElem = { sumIkona, sumNazwa, sumTeraz, sumWart, sumCel, sumPotem }
 
 	-- UPGRADE węższy niż na makiecie (304 zamiast 436), żeby obok zmieścił się AUTO (playtest #16a)
-	local upBtn = L.zielonyGuzik(strona, "", { Name = "Upgrade", AnchorPoint = SRODEK, Position = Q(1396, 778), Size = rozm(304, 96), ZIndex = 4 }, 50)
+	local upBtn = L.zielonyGuzik(strona, "", { Name = "Upgrade", AnchorPoint = SRODEK, Position = Q(1382, 778), Size = rozm(304, 96), ZIndex = 4 }, 50)
 	local upLbl = Rama.napis(upBtn, "UPGRADE", { AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.fromOffset(26, 46), Size = rozm(142, 50),
 		TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 6 }, 42, 4)
 	-- bez wybranego przedmiotu nie ma ceny: sam napis na środku guzika, bez rybki
@@ -218,14 +218,14 @@ function M.zbuduj(ctx: any): any
 	local upRybka = new("ImageLabel", { BackgroundTransparency = 1, Image = Kit.Menu.Rybka, ScaleType = Enum.ScaleType.Fit, AnchorPoint = SRODEK,
 		Position = UDim2.fromOffset(272, 48), Size = rozm(44, 44), ZIndex = 6 }, upBtn)
 	-- AUTO: pigułka małych elementów Candy (CandyMale, Kit.Male.Pigulka) — niebieska AUTO, w trakcie czerwona STOP
-	local autoBtn = Male.pigulka(strona, "Niebieska", { Name = "Auto", AnchorPoint = SRODEK, Position = Q(1627, 778), Size = rozm(142, 84), ZIndex = 4 },
+	local autoBtn = Male.pigulka(strona, "Niebieska", { Name = "Auto", AnchorPoint = SRODEK, Position = Q(1613, 778), Size = rozm(142, 84), ZIndex = 4 },
 		"ImageButton")
 	local autoLbl = Rama.napis(autoBtn, "AUTO", { AnchorPoint = SRODEK, Position = UDim2.fromScale(0.5, 0.46), Size = UDim2.fromScale(0.74, 0.56),
 		ZIndex = 6 }, 38, 3.5)
 	Rama.sprezyna(autoBtn)
 
 	-- miętowa pigułka podpowiedzi z arkusza (KuzInfo)
-	local zasada = Rama.plytka(strona, KZ.Info, { Position = Q(760, 868), Size = rozm(936, 48), ZIndex = 4 }, nil, 48 / KZ.Info[3])
+	local zasada = Rama.plytka(strona, KZ.Info, { Position = Q(752, 846), Size = rozm(934, 48), ZIndex = 4 }, nil, 48 / KZ.Info[3])
 	local zasadaLbl = Rama.tresc(zasada, "", { AnchorPoint = SRODEK, Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.new(1, -48, 0, 26),
 		TextColor3 = Color3.fromRGB(40, 120, 50), ZIndex = 5 }, 22)
 
@@ -316,15 +316,15 @@ function M.zbuduj(ctx: any): any
 		end
 		local lst = plan and plan.statystyki or {}
 		local n = #lst
-		local krok = math.min(64, 196 / math.max(1, n))
+		local krok = math.min(62, 184 / math.max(1, n))
 		local h = krok - 8
 		-- Karol 18.12 (zadanie: Biżuteria na telefonie): na telefonie wiersze 104 px projektu (≥ 32 px ekranu), napisy 40 px
 		local szer, xPl, xIk, xSk = 598, 36, 92, 124 -- Paweł 21.12: 616 → 598, wiersz nie dotyka prawej ramki panelu
 		if telUklad then
-			krok, h, szer, xPl, xIk, xSk = 110, 104, 628, 48, 116, 154
+			krok, h, szer, xPl, xIk, xSk = 106, 102, 628, 50, 130, 170
 			-- Karol 18.12 (zadanie: Kuźnia na telefonie): więcej niż trzy statystyki — wiersze niższe, wszystkie w polu 330 px
 			if n > 3 then
-				krok = math.floor(330 / n)
+				krok = math.floor(318 / n)
 				h = krok - 6
 			end
 		end
@@ -337,12 +337,21 @@ function M.zbuduj(ctx: any): any
 		end
 		for i, s in ipairs(lst) do
 			local wyb = s.id == stat
-			local czesc = if wyb then KZ.WierszZloty else KZ.Wiersz
+			-- wybrany wiersz: niebieska ramka (pigułka paska zabarwiona), w środku biały wiersz (Paweł 24.12)
+			local czesc = if wyb then KZ.PasekPusty else KZ.Wiersz
 			local row = Rama.plytka(statyBox, czesc, { Name = s.id, Position = UDim2.fromOffset(0, (i - 1) * krok), Size = rozm(szer, h), ZIndex = 4 },
 				nil, h / czesc[3], "ImageButton")
-			KoloOcen.plakietka(row, s.ocena, { AnchorPoint = SRODEK, Position = UDim2.fromOffset(xPl, h / 2), Size = rozm(h * 0.78, h * 0.78), ZIndex = 5 }, 2.5)
+			if wyb then
+				row.ImageColor3 = KoloOcen.NIEBIESKI
+				local brzeg = math.max(10, math.floor(h * 0.16))
+				Rama.plytka(row, KZ.Wiersz, { Name = "Srodek", AnchorPoint = SRODEK, Position = UDim2.fromScale(0.5, 0.5), Size = rozm(szer - 2 * brzeg, h - 2 * brzeg),
+					ZIndex = 4 }, nil, (h - 2 * brzeg) / KZ.Wiersz[3])
+			end
+			-- na telefonie plakietka i ikona trochę mniejsze: między nimi zostaje odstęp (Paweł 24.12)
+			local bokPl, bokIk = h * (if telUklad then 0.72 else 0.78), h * (if telUklad then 0.62 else 0.68)
+			KoloOcen.plakietka(row, s.ocena, { AnchorPoint = SRODEK, Position = UDim2.fromOffset(xPl, h / 2), Size = rozm(bokPl, bokPl), ZIndex = 5 }, 2.5)
 			local ik = new("ImageLabel", { BackgroundTransparency = 1, ScaleType = Enum.ScaleType.Fit, AnchorPoint = SRODEK, Position = UDim2.fromOffset(xIk, h / 2),
-				Size = rozm(h * 0.68, h * 0.68), ZIndex = 5 }, row)
+				Size = rozm(bokIk, bokIk), ZIndex = 5 }, row)
 			ustawIkone(ik, s.id)
 			naTel(Rama.napis(row, SKROT[s.id] or string.upper(s.id), { AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.fromOffset(xSk, h / 2), Size = rozm(200, h * 0.62),
 				TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 5 }, 34, 3), 150)
@@ -361,7 +370,7 @@ function M.zbuduj(ctx: any): any
 				tekst ..= "  MAX"
 			end
 			naTel(Rama.napis(row, tekst, { AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.fromOffset(szer - 12, h / 2), Size = rozm(260, h * 0.64),
-				TextXAlignment = Enum.TextXAlignment.Right, TextColor3 = if c then ZIELONY else Color3.new(1, 1, 1), ZIndex = 5 }, 36, 3), 370) -- Karol 18.12 (zadanie: Kuźnia na telefonie): 330 → 370
+				TextXAlignment = Enum.TextXAlignment.Right, TextColor3 = if c then ZIELONY else Color3.new(1, 1, 1), ZIndex = 5 }, 36, 3), 340) -- Karol 18.12 (zadanie: Kuźnia na telefonie): 330 → 370
 			Rama.sprezyna(row)
 			row.Activated:Connect(function()
 				if ctx.zajete() then
@@ -808,7 +817,7 @@ function M.zbuduj(ctx: any): any
 		end
 		telUklad = tel
 		T:przywroc()
-		Y_OS = if tel then 680 else 621
+		Y_OS = if tel then 676 else 621
 		if tel then
 			T.aktywny = true
 			T:ustaw(lista, { ScrollBarThickness = 14 })
@@ -816,34 +825,34 @@ function M.zbuduj(ctx: any): any
 			T:ustaw(siatkaListy, { CellSize = rozm(108, 108), CellPadding = rozm(9, 12) })
 			T:napis(pusto, PX, MIN, { Size = rozm(440, 90), TextWrapped = true })
 			T:napis(slotHint, 40, MIN, { Size = rozm(280, 50) })
-			T:napis(nazwaLbl, 44, MIN, { Position = Q(1060, 268), Size = rozm(628, 54) })
+			T:napis(nazwaLbl, 44, MIN, { Position = Q(1060, 283), Size = rozm(626, 46) })
 			T:ustaw(skad, { Visible = false })
-			T:ustaw(statyBox, { Position = Q(1060, 300), Size = rozm(628, 324) })
+			T:ustaw(statyBox, { Position = Q(1058, 308), Size = rozm(628, 318) })
 			T:ustaw(pasekOsi, { Position = Q(xOceny(1), Y_OS) })
 			T:ustaw(osZlota, { Position = Q(xOceny(1), Y_OS) })
-			T:ustaw(wyroznienie, { Size = rozm(124, 124) })
+			T:ustaw(wyroznienie, { Size = rozm(106, 106) })
 			for i, st in ipairs(stopnie) do
 				T:ustaw(st.b, { Position = Q(xOceny(i), Y_OS), Size = rozm(104, 104) })
-				T:napis(st.pod, PX, MIN, { Position = Q(xOceny(i), 754), Size = rozm(116, 42) })
+				T:napis(st.pod, PX, MIN, { Position = Q(xOceny(i), 747), Size = rozm(116, 38) })
 			end
 			-- karta podsumowania: jeden wiersz statystyki i opis pod nim
-			T:ustaw(karta, { Position = Q(760, 776), Size = rozm(480, 104) })
+			T:ustaw(karta, { Position = Q(752, 767), Size = rozm(464, 100) })
 			T:ustaw(sumIkona, { Position = UDim2.fromOffset(40, 32), Size = rozm(40, 40) })
 			T:napis(sumNazwa, 36, MIN, { Position = UDim2.fromOffset(66, 32), Size = rozm(88, 46) })
 			T:ustaw(sumTeraz, { Position = UDim2.fromOffset(176, 32), Size = rozm(42, 42) })
 			T:napis(sumWart, 36, MIN, { Position = UDim2.fromOffset(202, 32), Size = rozm(106, 46) })
 			T:ustaw(sumCel, { Position = UDim2.fromOffset(326, 32), Size = rozm(42, 42) })
-			T:napis(sumPotem, 36, MIN, { Position = UDim2.fromOffset(352, 32), Size = rozm(118, 46) })
-			T:napis(sumOpis, PX, MIN, { Position = UDim2.fromOffset(240, 78), Size = rozm(460, 42) })
+			T:napis(sumPotem, 36, MIN, { Position = UDim2.fromOffset(352, 32), Size = rozm(104, 46) })
+			T:napis(sumOpis, PX, MIN, { Position = UDim2.fromOffset(232, 74), Size = rozm(440, 40) })
 			-- UPGRADE z ceną i AUTO
-			T:ustaw(upBtn, { Position = Q(1400, 828), Size = rozm(300, 104) })
+			T:ustaw(upBtn, { Position = Q(1376, 816), Size = rozm(300, 105) })
 			T:napis(upLbl, 38, MIN, { Position = UDim2.fromOffset(18, 52), Size = rozm(160, 58) })
 			T:napis(cenaLbl, PX, MIN, { Position = UDim2.fromOffset(252, 52), Size = rozm(82, 50) })
 			T:ustaw(upRybka, { Position = UDim2.fromOffset(276, 52), Size = rozm(40, 40) })
-			T:ustaw(autoBtn, { Position = Q(1636, 828), Size = rozm(152, 104) })
+			T:ustaw(autoBtn, { Position = Q(1610, 816), Size = rozm(152, 105) })
 			T:napis(autoLbl, 40, MIN, { Size = rozm(130, 58) })
-			T:ustaw(zasada, { Position = Q(760, 886), Size = rozm(952, 44), SliceScale = 44 / KZ.Info[3] })
-			T:napis(zasadaLbl, PX, MIN, { Size = rozm(912, 42) })
+			T:ustaw(zasada, { Position = Q(752, 869), Size = rozm(934, 40), SliceScale = 40 / KZ.Info[3] })
+			T:napis(zasadaLbl, PX, MIN, { Size = rozm(894, 40) })
 		end
 		podpisStatow = "" -- wiersze statystyk w rozmiarze układu
 		rysujWybrany()

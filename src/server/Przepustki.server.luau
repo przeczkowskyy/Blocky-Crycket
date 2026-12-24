@@ -34,7 +34,7 @@ local function wczytaj(): { [number]: any }
 		warn(P .. "brak SklepRobuxDane: " .. tostring(Dane))
 		return mapa
 	end
-	local listy = { Dane.Wkrotce or {} }
+	local listy = { Dane.Wkrotce or {}, Dane.Rasy or {}, Dane.Sety or {} } -- Rasy: Demigod (D-080, Paweł 24.12.2026); Sety: D-333
 	for _, s in Dane.Sekcje or {} do
 		table.insert(listy, s.pozycje or {})
 	end
@@ -64,7 +64,8 @@ local function nadaj(gracz: Player, numer: number, zakup: boolean): boolean
 	gracz:SetAttribute(p.atrybut, true)
 	if zakup and not juz then
 		print(string.format("%skarnet %s przyznany po zakupie", P, p.id))
-		local e = zdarzenie()
+		-- set klasy (pole `przedmioty`, D-333): „przyznano” wysyła src/server/SklepRobux dopiero, gdy części są w plecaku
+		local e = if p.przedmioty == nil then zdarzenie() else nil
 		if e then
 			e:FireClient(gracz, "przyznano", p.id)
 		end

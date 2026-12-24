@@ -7,7 +7,7 @@
 	pigułka „UPGRADING <STAT>”, złota obręcz z lampkami i granatowy tor z grafiki (Shared.CandyKit.Kuznia.Kolo; promienie
 	toru w KoloTor), złota wskazówka, biały środek, biała pigułka rolki i pigułki HIT / MISS. Od 9.12.2026 (Paweł: „zamiast
 	rysowanych wygeneruj arkusz”) także pasek szansy (biały pierścień Kit.Kuznia.Pierscien barwiony gradientem), fale,
-	paski osi (PasekPusty / PasekZloty) i plakietki ocen F–SSS (Kit.Kuznia.Ocena, referencja Pawła) są grafikami z arkusza.
+	paski osi (PasekPusty; wypełniony odcinek barwiony na niebiesko) i plakietki ocen (Shared.Oceny) są z arkusza.
 	Jedna rolka: pasek szansy to łuk symetryczny względem dołu koła, o długości szansa × 360°; strzałka kręci się i staje
 	na kącie 180° + kierunek × (los − szansa/2) × 360° — trafienie w pasek to los < szansa. Po trafieniu pasek
 	„przewraca się” na barwę następnej oceny, żeton z literą obraca się i podskakuje, a następna rolka kręci się
@@ -42,16 +42,11 @@ local Male = require(script.Parent:WaitForChild("CandyMale")) :: any
 local M = {}
 
 M.KOLEJNOSC = { "F", "D", "C", "B", "A", "S", "SS", "SSS" }
-M.KOLORY = {
-	F = Color3.fromRGB(150, 158, 172),
-	D = Color3.fromRGB(196, 138, 92),
-	C = Color3.fromRGB(98, 208, 110),
-	B = Color3.fromRGB(79, 170, 255),
-	A = Color3.fromRGB(190, 120, 255),
-	S = Color3.fromRGB(255, 198, 60),
-	SS = Color3.fromRGB(255, 112, 58),
-	SSS = Color3.fromRGB(255, 240, 150), -- barwa poświaty; sama plakietka jest tęczowa
-}
+-- barwy i plakietki ocen: jedno źródło Shared.Oceny (Paweł 24.12: S pomarańczowa, SS żółta)
+local Oceny = require(RS:WaitForChild("Shared"):WaitForChild("Oceny")) :: any
+M.KOLORY = Oceny.KOLORY
+-- Paweł 24.12 (pkt 15): paski postępu i wybór na niebiesko (dawniej żółte)
+M.NIEBIESKI = Color3.fromRGB(64, 162, 255)
 local INK = Color3.fromRGB(20, 14, 18)
 local FONT = Font.new("rbxasset://fonts/families/LuckiestGuy.json")
 local BIALY = Color3.new(1, 1, 1)
@@ -97,18 +92,20 @@ end
 
 function M.ustaw(p: any, ocena: string)
 	local o = obrazOceny(ocena)
-	p.Image = o[1]
+	Oceny.ustaw(p, ocena)
 	p.Proporcje.AspectRatio = o[2] / o[3]
 	p:SetAttribute("Ocena", ocena)
 end
 
 -- pasek osi ocen z arkusza (pusty niebieskawy albo złoty), pigułka rozciągana 9-slice'em; props: Size w pikselach
 function M.pasek(parent: Instance, zloty: boolean, props: { [string]: any }): ImageLabel
-	local P = (if zloty then Kit.Kuznia.PasekZloty else Kit.Kuznia.PasekPusty) or { "", 60, 60 }
+	-- wypełniony odcinek („zloty”) to ta sama pigułka co pusty pasek, zabarwiona na niebiesko
+	local P = Kit.Kuznia.PasekPusty or { "", 60, 60 }
 	local w, h = P[2], P[3]
 	local wys = if props.Size then (props.Size :: UDim2).Y.Offset else 18
 	local p = new("ImageLabel", { BackgroundTransparency = 1, Image = P[1], ScaleType = Enum.ScaleType.Slice,
-		SliceCenter = Rect.new(h // 2, h // 2 - 1, w - h // 2, h // 2 + 1), SliceScale = math.max(0.01, wys / h) }, nil)
+		SliceCenter = Rect.new(h // 2, h // 2 - 1, w - h // 2, h // 2 + 1), SliceScale = math.max(0.01, wys / h),
+		ImageColor3 = if zloty then M.NIEBIESKI else BIALY }, nil)
 	for k, v in pairs(props) do
 		(p :: any)[k] = v
 	end
@@ -372,10 +369,10 @@ function M.pokaz(warstwa: GuiObject, d: any, poKoncu: (() -> ())?)
 		local ob = obrazOceny(o)
 		return ZWYS * ob[2] / ob[3]
 	end
-	local zeton = new("ImageLabel", { Name = "Litera", BackgroundTransparency = 1, Image = obrazOceny(start)[1], ScaleType = Enum.ScaleType.Stretch,
+	local zeton = new("ImageLabel", { Name = "Litera", BackgroundTransparency = 1, ScaleType = Enum.ScaleType.Stretch,
 		AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(C, ZY), Size = UDim2.fromOffset(szerZetonu(start), ZWYS), ZIndex = Z + 4 }, kolo)
 	local function ustawZeton(o: string)
-		zeton.Image = obrazOceny(o)[1]
+		Oceny.ustaw(zeton, o)
 	end
 	ustawZeton(start)
 	zeton.Size = UDim2.fromOffset(0, ZWYS)
@@ -818,7 +815,11 @@ function M.pokaz(warstwa: GuiObject, d: any, poKoncu: (() -> ())?)
 		end)
 		task.spawn(trzes, 7 + st, 10)
 		wynikNapis("GRADE " .. cel .. "!", if cel == "SSS" then ZLOTY else kC)
-		Male.ustawCzesc(pigula, Kit.Kuznia.WierszZloty)
+		-- cel osiągnięty: niebieska ramka wokół wiersza statystyki
+		Male.ustawCzesc(pigula, Kit.Kuznia.PasekPusty)
+		pigula.ImageColor3 = M.NIEBIESKI
+		Male.pigulkaCzesc(pigula, Kit.Kuznia.Wiersz, { Name = "Srodek", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5),
+			Size = UDim2.new(1, -22, 1, -22), ZIndex = Z + 7 })
 		podskok(pigSkala, 1.18, 0.45)
 		if fmt(d.potem) ~= fmt(biezaca) and type(d.potem) == "number" then
 			zmienLiczbe(d.potem, true)

@@ -37,6 +37,10 @@ local pg = player:WaitForChild("PlayerGui")
 local new, napis, tresc, plytka = Rama.new, Rama.napis, Rama.tresc, Rama.plytka
 local SRODEK = Vector2.new(0.5, 0.5)
 local CZERWONY = Color3.fromRGB(232, 56, 64)
+-- Paweł 24.12 (pkt 8, „źle przycięte guziki”): progi, przełącznik i wypełnienie suwaka z czystej białej pigułki Indexu
+-- (Kit.Okna.Indeks.Plakietka, barwiona) — pigułki MalePigulkaBiala / Szara miały dziurki na łukach, a CandyPillGreen
+-- płaski czarny pasek pod spodem
+local ZIELEN, SZARY_PIGULKI = Color3.fromRGB(96, 214, 80), Color3.fromRGB(190, 197, 212)
 local QUICK = TweenInfo.new(0.14, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
 local NAJNOWSZY: string = if Changelog[1] then Changelog[1].id else ""
 
@@ -170,6 +174,8 @@ local X0, X1, Y0, Y1 = W[1] + 16, W[3] - 16, W[2] + 120, W[4] - 10
 local function zakladka(nazwa: string, x: number, w: number, tekst: string): ImageButton
 	local b = plytka(panel, Q.ZakladkaNiebieska, { Name = nazwa, Position = P(x, W[2] + 6), Size = UDim2.fromOffset(w, 104), ZIndex = 4 },
 		50, 104 / Q.ZakladkaNiebieska[3], "ImageButton")
+	-- Paweł 24.12 (pkt 8): dolne 2 px grafiki zakładki to postrzępiony brzeg (kreski pod guzikiem) — poza wycinkiem
+	b.ImageRectSize = Vector2.new(Q.ZakladkaNiebieska[2], Q.ZakladkaNiebieska[3] - 2)
 	bialy(b, tekst, { Name = "Label", AnchorPoint = SRODEK, Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.new(1, -30, 1, -20), ZIndex = 5 }, 46)
 	Rama.sprezyna(b)
 	return b
@@ -206,8 +212,8 @@ local function suwak(klucz: string, y: number, nazwaIkony: string, etykieta: str
 	local TX, TW, TH = 296, 232, 44
 	local tor = Male.pigulka(wiersz, "Granatowa", { Name = "Track", AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.fromOffset(TX, 70),
 		Size = UDim2.fromOffset(TW, TH), ZIndex = 5 })
-	local pelny = Male.pigulka(wiersz, "Zielona", { Name = "Fill", AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.fromOffset(TX, 70),
-		Size = UDim2.fromOffset(TW, TH), ZIndex = 6 })
+	local pelny = Male.pigulkaCzesc(wiersz, O.Plakietka, { Name = "Fill", AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.fromOffset(TX, 70),
+		Size = UDim2.fromOffset(TW, TH), ImageColor3 = ZIELEN, ZIndex = 6 })
 	local galka = ikona(wiersz, "Galka", { Name = "Knob", AnchorPoint = SRODEK, Position = UDim2.fromOffset(TX, 70), Size = UDim2.fromOffset(84, 84), ZIndex = 7 })
 	local liczba = bialy(wiersz, "100%", { Name = "Value", AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.new(1, -2, 0, 70), Size = UDim2.fromOffset(112, 60),
 		TextXAlignment = Enum.TextXAlignment.Right, ZIndex = 5 }, 40)
@@ -264,8 +270,8 @@ local PRAWA_W = SW - PX
 local panelAuto = sekcja(stUstawienia, "AutoSell", PX, PRAWA_W, "AUTO-SELL", S.SekcjaPomaranczowa, 270)
 ciemny(panelAuto, "Auto-sell forged loot", { Name = "ToggleLabel", AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.fromOffset(30, 140),
 	Size = UDim2.fromOffset(PRAWA_W - 270, 60), TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 4 }, 44)
-local przelacznik = Male.pigulka(panelAuto, "Szara", { Name = "Toggle", AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.new(1, -28, 0, 140),
-	Size = UDim2.fromOffset(210, 104), ZIndex = 4 }, "ImageButton")
+local przelacznik = Male.pigulkaCzesc(panelAuto, O.Plakietka, { Name = "Toggle", AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.new(1, -28, 0, 140),
+	Size = UDim2.fromOffset(210, 104), ImageColor3 = SZARY_PIGULKI, ZIndex = 4 }, "ImageButton")
 local napisPrzelacznika = bialy(przelacznik, "OFF", { Name = "State", AnchorPoint = SRODEK, Position = UDim2.fromOffset(136, 50), Size = UDim2.fromOffset(110, 60), ZIndex = 6 }, 42)
 local galkaPrzelacznika = ikona(przelacznik, "Galka", { Name = "Knob", AnchorPoint = SRODEK, Position = UDim2.fromOffset(54, 50), Size = UDim2.fromOffset(84, 84), ZIndex = 6 })
 ciemny(panelAuto, "Sell everything below:", { Name = "BelowLabel", AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.fromOffset(30, 228),
@@ -278,7 +284,7 @@ do
 	for i, p in ipairs(D.Progi) do
 		local c, rz = (i - 1) % 2, (i - 1) // 2
 		local kolor = Color3.fromHex(p.kolor)
-		local b = Male.pigulka(panelAuto, "Biala", { Name = "Below_" .. p.id, Position = UDim2.fromOffset(30 + c * (w + odst), 262 + rz * (104 + 14)),
+		local b = Male.pigulkaCzesc(panelAuto, O.Plakietka, { Name = "Below_" .. p.id, Position = UDim2.fromOffset(30 + c * (w + odst), 262 + rz * (104 + 14)),
 			Size = UDim2.fromOffset(w, 104), ImageColor3 = kolor, ZIndex = 4 }, "ImageButton")
 		local t = bialy(b, p.nazwa, { Name = "Label", AnchorPoint = SRODEK, Position = UDim2.fromScale(0.5, 0.47), Size = UDim2.new(1, -40, 1, -16), ZIndex = 6 }, 42)
 		local znak = new("ImageLabel", { Name = "Check", BackgroundTransparency = 1, Image = Kit.Ikona.Ptaszek, ScaleType = Enum.ScaleType.Fit,
@@ -299,7 +305,7 @@ ciemny(panelAuto, "Equipped, Unique, S-grade and new items are never sold.", { N
 	TextWrapped = true, TextColor3 = Rama.NIEB_TXT, TextXAlignment = Enum.TextXAlignment.Left, TextYAlignment = Enum.TextYAlignment.Top, ZIndex = 4 }, 36)
 
 suwaki.auto = function()
-	Male.ustawKolor(przelacznik, if stan.auto then "Zielona" else "Szara")
+	przelacznik.ImageColor3 = if stan.auto then ZIELEN else SZARY_PIGULKI
 	napisPrzelacznika.Text = if stan.auto then "ON" else "OFF"
 	napisPrzelacznika.Position = UDim2.fromOffset(if stan.auto then 74 else 136, 50)
 	TS:Create(galkaPrzelacznika, QUICK, { Position = UDim2.fromOffset(if stan.auto then 156 else 54, 50) }):Play()

@@ -180,7 +180,7 @@ return {
 			Pomaranczowa = { "rbxassetid://92835515579576", 319, 120 },
 			Szara = { "rbxassetid://131991653459313", 319, 120 },
 			Granatowa = { "rbxassetid://119304880339404", 319, 120 },
-			Biala = { "rbxassetid://138284375160372", 319, 120 },
+			Biala = { "rbxassetid://88139031150173", 319, 120 },
 		},
 		Dymek = { "rbxassetid://111355258247432", 288, 160 },
 		StrzalkaDol = { "rbxassetid://78744195570317", 128, 107 },

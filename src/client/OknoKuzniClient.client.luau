@@ -191,9 +191,10 @@ end
 -- pigułek (Common … Legendary i różowa Unique bez podpisu „UNIQUE”); pod nimi pasek do Legendary i licznik sztuk.
 -- (Serwer dalej liczy podgląd — okno bierze z niego tylko szanse.)
 local podgladLbl = Rama.napis(stronaKuzni, "", { Name = "PodpowiedzWsadu", AnchorPoint = SRODEK, Position = Q(945, 622),
-	Size = rozm(520, 40), TextColor3 = NIEB, ZIndex = 5 }, 34, 3)
+	Size = rozm(490, 40), TextColor3 = NIEB, ZIndex = 5 }, 34, 3)
 local SZANSA_PX = 34
-local SZANSA_W, SZANSA_H, SZANSA_ODST = 102, 46, 6
+-- Paweł 24.12 (pkt 16): rząd 484 px (5 × 92 + 4 × 6) i pasek tej samej szerokości mieszczą się w ramce środkowej karty
+local SZANSA_W, SZANSA_H, SZANSA_ODST = 92, 46, 6
 local szanseLbl: { [string]: TextLabel } = {}
 local pigulkiSzans: { GuiObject } = {} -- Karol 18.12 (zadanie: Kuźnia na telefonie): w kolejności rzadkości
 do
@@ -216,7 +217,7 @@ local ustawPasek: (any) -> ()
 do
 	local PQ = Kit.Questy
 	pasekLitosci = Male.pigulkaCzesc(stronaKuzni, PQ.PasekTor, { Name = "PasekLegendary", AnchorPoint = SRODEK, Position = Q(945, 727),
-		Size = rozm(534, 44), ZIndex = 4, Visible = false })
+		Size = rozm(484, 44), ZIndex = 4, Visible = false })
 	local wyp = Male.pigulkaCzesc(pasekLitosci, PQ.PasekZolty, { Name = "Fill", Size = UDim2.fromScale(0, 1), ZIndex = 5 })
 	pasekNapis = Rama.napis(pasekLitosci, "", { Name = "Napis", AnchorPoint = SRODEK, Position = UDim2.fromScale(0.5, 0.47),
 		Size = UDim2.fromScale(0.92, 0.76), ZIndex = 7 }, 30, 3)
@@ -228,8 +229,8 @@ do
 		end
 		local ile = math.clamp(li.ile, 0, li.prog)
 		wyp.Visible = ile > 0
-		-- nie węższe niż wysokość paska (okrągły koniec): 44 / 534
-		wyp.Size = UDim2.fromScale(math.max(ile / li.prog, 44 / 534), 1)
+		-- nie węższe niż wysokość paska (okrągły koniec): 44 / 484
+		wyp.Size = UDim2.fromScale(math.max(ile / li.prog, 44 / 484), 1)
 		pasekNapis.Text = if ile + 1 >= li.prog then "LEGENDARY NEXT!"
 			elseif telUklad then string.format("LEGENDARY %d/%d", ile, li.prog)
 			else string.format("GUARANTEED LEGENDARY  %d / %d", ile, li.prog)
@@ -312,6 +313,7 @@ local podgladNr = 0
 -- Paweł 23.12.2026: „żeby gracz realnie widział wzrost szansy” — szansa wyższa niż bez wsadu świeci na zielono-żółto, a pigułka
 -- podskakuje przy każdym wzroście. Liczby zawsze z odpowiedzi serwera, tymi samymi losuje wykucie.
 local KOLOR_WZROSTU = Color3.fromRGB(214, 255, 120)
+local KOLOR_SPADKU = Color3.fromRGB(255, 62, 62)
 local pokazane: { [string]: number } = {}
 local function rysujSzanse()
 	local baza = if stan and type(stan.szanse) == "table" then stan.szanse else Dane.szanseStale()
@@ -319,7 +321,14 @@ local function rysujSzanse()
 		local v = (szanseTeraz[rz.id] or 0) * 100
 		local wzrost = i > 1 and v > (baza[rz.id] or 0) * 100 + 0.01
 		szanseLbl[rz.id].Text = procent(v)
-		szanseLbl[rz.id].TextColor3 = if wzrost then KOLOR_WZROSTU else Color3.new(1, 1, 1)
+		-- Paweł 24.12 (pkt 16): szansa niższa niż bez wsadu (np. Common po dołożeniu składników) na czerwono; grubszy
+		-- ciemny obrys, żeby czerwień była czytelna także na kolorowej pigułce
+		local spadek = v < (baza[rz.id] or 0) * 100 - 0.01
+		szanseLbl[rz.id].TextColor3 = if wzrost then KOLOR_WZROSTU elseif spadek then KOLOR_SPADKU else Color3.new(1, 1, 1)
+		local obrys = szanseLbl[rz.id]:FindFirstChildOfClass("UIStroke")
+		if obrys then
+			obrys.Thickness = if spadek then 4 else 3
+		end
 		if wzrost and v > (pokazane[rz.id] or v) + 0.01 then
 			local skok = pigulkiSzans[i]:FindFirstChild("Skok") :: UIScale
 			skok.Scale = 1.16
@@ -806,16 +815,16 @@ local function ukladTelefonu()
 			TelRama:ustaw(ui.b, { Position = Q(945 + (i - (Dane.SLOTY + 1) / 2) * 120, 488), Size = rozm(104, 104) })
 			TelRama:napis(ui.n, PX, MIN, { Position = UDim2.fromScale(0.97, 0.84), Size = rozm(84, 42) })
 		end
-		TelRama:napis(podgladLbl, PX, MIN, { Position = Q(945, 567), Size = rozm(540, 46) })
+		TelRama:napis(podgladLbl, PX, MIN, { Position = Q(945, 567), Size = rozm(500, 46) })
 		local n = #pigulkiSzans
 		for i, p in ipairs(pigulkiSzans) do
-			TelRama:ustaw(p, { Position = Q(945 + (i - (n + 1) / 2) * 109, 622), Size = rozm(104, 54) })
+			TelRama:ustaw(p, { Position = Q(945 + (i - (n + 1) / 2) * 100, 622), Size = rozm(96, 54) })
 		end
 		for _, l in pairs(szanseLbl) do
-			TelRama:napis(l, PX, MIN, { Size = rozm(98, 48) })
+			TelRama:napis(l, PX, MIN, { Size = rozm(90, 48) })
 		end
-		TelRama:ustaw(pasekLitosci, { Position = Q(945, 683), Size = rozm(540, 54) })
-		TelRama:napis(pasekNapis, PX, MIN, { Size = rozm(500, 46) })
+		TelRama:ustaw(pasekLitosci, { Position = Q(945, 683), Size = rozm(496, 54) })
+		TelRama:napis(pasekNapis, PX, MIN, { Size = rozm(456, 46) })
 		TelRama:napis(licznik, PX, MIN, { Position = Q(945, 740), Size = rozm(440, 44) })
 		TelRama:ustaw(forgeBtn, { Position = Q(876, 826), Size = rozm(392, 104) })
 		TelRama:ustaw(pytajnik, { Position = Q(1150, 826), Size = rozm(104, 104) })

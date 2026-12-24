@@ -364,7 +364,7 @@ function M.okienko(warstwa: GuiObject, szer: number, wys: number, opcje: any?): 
 		-- Karol 18.12 (zadanie: okienka na telefonie): na telefonie okienko wypełnia ekran (skala dopasowana do jego
 		-- rozmiaru z zapasem na żółty tytuł nad płytą, przesuniętą o pół tytułu w dół) zamiast ekranu projektu
 		-- 1920 × 1080 — wszystko w nim rośnie (np. tabela szans na Galaxy A06 0,46 zamiast 0,31); komputer bez zmian
-		local tytul = if opcje and opcje.tytul then 42 else 0
+		local tytul = if opcje and opcje.tytul and not opcje.tytulY then 42 else 0
 		cel = math.max(cel, M.skalaTel(dim, szer, wys + tytul))
 		plyta.Position = UDim2.new(0.5, 0, 0.5, math.floor(tytul / 2 * cel))
 	end
@@ -373,11 +373,33 @@ function M.okienko(warstwa: GuiObject, szer: number, wys: number, opcje: any?): 
 	if opcje and opcje.tytul then
 		local zolta = Kit.Drzewko.ZakladkaZolta
 		local naglowek = new("ImageLabel", { BackgroundTransparency = 1, Image = zolta, ScaleType = Enum.ScaleType.Fit, AnchorPoint = Vector2.new(0.5, 0.5),
-			Position = UDim2.new(0.5, 0, 0, 2), Size = UDim2.fromOffset(math.min(szer * 0.62, 420), 84), ZIndex = 53 }, plyta)
+			-- tytulY: tytuł wewnątrz płyty (księga SPELLS, Paweł 24.12) zamiast na jej górnej krawędzi
+			Position = UDim2.new(0.5, 0, 0, opcje.tytulY or 2), Size = UDim2.fromOffset(math.min(szer * 0.62, 420), 84), ZIndex = 53 }, plyta)
 		Rama.napis(naglowek, opcje.tytul, { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.47), Size = UDim2.fromScale(0.78, 0.56),
 			ZIndex = 54 }, 44, 3.5)
 	end
 	return dim, plyta
+end
+
+-- Paweł 24.12: okrągłe końce pigułki przy każdej skali okna. SliceScale liczy się w pikselach projektu (UIScale okna
+-- mnoży go sam), a AbsoluteSize jest już po skali — bez dzielenia na telefonie (skala ok. 0,32) rogi malały drugi raz
+-- i przyciski oraz plakietki wyglądały jak prostokąty.
+local function rogiPigulki(o: any, wysokoscObrazu: number)
+	local function rog()
+		local skala, q = 1, o
+		while q and not q:IsA("LayerCollector") do
+			local u = q:FindFirstChildOfClass("UIScale")
+			if u then
+				skala *= u.Scale
+			end
+			q = q.Parent
+		end
+		if o.AbsoluteSize.Y > 0 and skala > 0 then
+			o.SliceScale = o.AbsoluteSize.Y / skala / wysokoscObrazu
+		end
+	end
+	o:GetPropertyChangedSignal("AbsoluteSize"):Connect(rog)
+	rog()
 end
 
 -- biała karta z cienką obwódką (wnętrze okienek) i niebieska pigułka nagłówka nad nią
@@ -387,13 +409,7 @@ end
 function M.pigulkaNaglowka(parent: Instance, tekst: string, props: { [string]: any }, px: number?): any
 	local P = Kit.Kuznia.Pigulka
 	local p = Rama.plytka(parent, P, props, nil, nil)
-	local function rog()
-		if p.AbsoluteSize.Y > 0 then
-			p.SliceScale = p.AbsoluteSize.Y / P[3]
-		end
-	end
-	p:GetPropertyChangedSignal("AbsoluteSize"):Connect(rog)
-	rog()
+	rogiPigulki(p, P[3])
 	Rama.napis(p, tekst, { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.48), Size = UDim2.fromScale(0.86, 0.6),
 		ZIndex = (props.ZIndex or 1) + 1 }, px or 26, 2.5)
 	return p
@@ -403,13 +419,7 @@ function M.pigulkaKolor(parent: Instance, tekst: string, kolor: Color3, props: {
 	local P = Kit.Okna.Indeks.Plakietka
 	local p = Rama.plytka(parent, P, props, nil, nil)
 	p.ImageColor3 = kolor
-	local function rog()
-		if p.AbsoluteSize.Y > 0 then
-			p.SliceScale = p.AbsoluteSize.Y / P[3]
-		end
-	end
-	p:GetPropertyChangedSignal("AbsoluteSize"):Connect(rog)
-	rog()
+	rogiPigulki(p, P[3])
 	Rama.napis(p, tekst, { Name = "Napis", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.48), Size = UDim2.fromScale(0.86, 0.62),
 		ZIndex = (props.ZIndex or 1) + 1 }, px or 22, 2)
 	return p
@@ -418,13 +428,7 @@ end
 function M.zielonyGuzik(parent: Instance, tekst: string, props: { [string]: any }, px: number?): any
 	local K = Kit.Okna.Sklep.Kup
 	local b = Rama.plytka(parent, K, props, nil, nil, "ImageButton")
-	local function rog()
-		if b.AbsoluteSize.Y > 0 then
-			b.SliceScale = b.AbsoluteSize.Y / K[3]
-		end
-	end
-	b:GetPropertyChangedSignal("AbsoluteSize"):Connect(rog)
-	rog()
+	rogiPigulki(b, K[3])
 	Rama.napis(b, tekst, { Name = "Napis", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.46), Size = UDim2.fromScale(0.8, 0.6),
 		ZIndex = (props.ZIndex or 1) + 1 }, px or 44, 4)
 	Rama.sprezyna(b)

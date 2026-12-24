@@ -267,7 +267,8 @@ def main():
         # 16.12.2026: przycisk AUTO (ScreenGui „AutoWalka”, D-287) AutoWalkaClient włącza sam, gdy gracz jest w krainie;
         # ekrany „przed” liczymy w miasteczku, więc po cutscence w krainie ten jeden ekran dochodzi zgodnie z grą
         # (cutscenka chowa go na czas lotu i oddaje). Porównanie bez niego.
-        EKRANY_KRAINY = {"AutoWalka"}
+        # 24.12.2026: „Komunikaty” (CandyKomunikaty, 23.12) powstaje przy pierwszej wiadomości — też nie zależy od cutscenki.
+        EKRANY_KRAINY = {"AutoWalka", "Komunikaty"}
 
         def ekrany_ok(kl):
             return set(kl["gui"]) - EKRANY_KRAINY == set(przed_gui) - EKRANY_KRAINY
@@ -320,7 +321,7 @@ def main():
 
             # C02: las, pierwsze wejście
             log("wejście do lasu:", wejdz("las"))
-            kl, po = czekaj(lambda k: k["stan"]["trwa"] and k["stan"]["trwa"]["lot"], 12)
+            kl, po = czekaj(lambda k: k["stan"]["trwa"] and k["stan"]["trwa"]["lot"] and k["stan"]["pasy"], 12)  # pasy wjeżdżają od drugiej klatki lotu
             st = serwer()
             g = gracz_serwera(st)
             dane["las_start"] = {"klient": kl, "serwer": g, "po_s": po}

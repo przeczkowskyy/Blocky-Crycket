@@ -1,7 +1,8 @@
 --!strict
 -- Rasy postaci (ReplicatedStorage.Shared.RaceData) — wspólne dla serwera i klienta.
 -- D-079 (zatwierdzona przez Karola i Pawła 16.11): po wyborze klasy gracz wybiera jedną z sześciu ras.
--- Półbóg (D-080) to rasa premium: widoczna, ale zablokowana do czasu zakupów (serwer jej nie przyjmie).
+-- Półbóg (D-080) to rasa premium za Robuxy: pole `przepustka` = id pozycji w SklepRobuxDane.Rasy. Bez karnetu serwer jej
+-- nie przyjmie; dopóki karnet nie ma numeru w Roblox, karta pokazuje „COMING SOON” (D-334).
 -- Ekran wyboru rasy jest w tej samej sali co wybór klasy (ClassSelectClient, Paweł 17.11).
 -- Premie ras (Paweł 10.12: „faktyczne procenty czy liczby […] żeby to miało odzwierciedlenie w grze”): pole `bonus`,
 -- liczy je src/server/RasyPremie.server.luau (źródło "rasa" w stanie gracza). Procent od bazy statystyki zamieniany
@@ -19,7 +20,8 @@ export type Race = {
 	skin: Color3, -- kolor skóry na modelu-zastępcy, dopóki nie ma modeli ras (D-079)
 	trait: string, -- opis na karcie, gdy rasa nie ma premii (Półbóg); inaczej karta pokazuje RaceData.opis(r)
 	bonus: { [string]: number }?, -- premia w procentach: Strength…Armor (statystyki) i Gold (rybki z walk)
-	premium: boolean?, -- rasa za Robuxy (D-080) — na razie zablokowana, zakupów jeszcze nie ma
+	premium: boolean?, -- rasa za Robuxy (D-080)
+	przepustka: string?, -- id karnetu tej rasy (SklepRobuxDane.Rasy)
 	model: string, -- figura rasy z wystawy Karola (Workspace/RasyProba/<model>, D-104) → WyborKlasyModele.Race_<id>
 }
 
@@ -44,7 +46,10 @@ RaceData.Races = {
 		skin = Color3.fromRGB(176, 206, 70), trait = "MORE LUCK & GOLD", model = "goblin",
 		bonus = { Luck = 10, Gold = 10, Strength = -5 } },
 	{ id = "Demigod", name = "DEMIGOD", icon = "RaceDemigod", color = Color3.fromRGB(255, 214, 90),
-		skin = Color3.fromRGB(240, 196, 110), trait = "PREMIUM RACE — COMING SOON", premium = true, model = "polbog" },
+		skin = Color3.fromRGB(240, 196, 110), trait = "PREMIUM RACE — COMING SOON", premium = true, model = "polbog",
+		przepustka = "demigod",
+		-- D-334 (Paweł 24.12.2026): dwa razy tyle co GINGER, bez kary; inne rasy mają +10…15% w swoich statystykach
+		bonus = { Strength = 6, Constitution = 6, Intelligence = 6, Dexterity = 6, Luck = 6, Armor = 6 } },
 } :: { Race }
 
 -- kolejność i skróty jak na kartach przedmiotów (D-252)

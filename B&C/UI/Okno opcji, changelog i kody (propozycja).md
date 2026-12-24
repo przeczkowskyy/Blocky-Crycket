@@ -66,6 +66,7 @@ Okno sklepu jest ostatnio zmieniane przez agenta Karola (D-306). D-275 pozwala P
 - Rozstrzygnięte 20.12.2026: D-312 (pytanie 260), D-313 (makieta). Otwarte: pytanie 261 (biżuteria w auto-sprzedaży) i 262 (gdzie trzymać listę kodów).
 
 ## Stan implementacji
+- [x] 2026-12-24 (Paweł: „źle przycięte guziki w opcjach”): guziki zakładek i AUTO-SELL w całości, sprawdzone na telefonie i komputerze
 - [x] 2026-12-20: makieta (`47_okno_opcji.jpg`, Nano Banana 2.1, jeden wariant)
 - [x] 2026-12-20: akceptacja makiety przez Pawła („akceptuję makiety, możesz budować w studio”, D-313)
 - [x] 2026-12-20: przycisk z zębatką w HUD (prawy górny róg, czerwona kropka przy nowym wpisie)

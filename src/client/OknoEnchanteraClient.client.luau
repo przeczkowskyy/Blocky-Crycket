@@ -555,10 +555,10 @@ local function moneta(parent: Instance, i: number, props: { [string]: any }): Im
 	end
 	return new("ImageLabel", p, parent)
 end
-local function zamknijKlikiem(dim: TextButton, plyta: GuiObject, W: number, H: number)
+local function zamknijKlikiem(dim: TextButton, plyta: GuiObject, W: number, H: number, odDolu: number?)
 	-- Karol 18.12 (zadanie: ODDS i SPELLS na telefonie): na telefonie napis niżej i większy (ok. 14 px ekranu)
 	local tel = L.telefon()
-	Rama.tresc(plyta, "TAP ANYWHERE TO CLOSE", { AnchorPoint = SRODEK, Position = UDim2.fromOffset(W / 2, if tel then H - 34 else H - 58),
+	Rama.tresc(plyta, "TAP ANYWHERE TO CLOSE", { AnchorPoint = SRODEK, Position = UDim2.fromOffset(W / 2, H - (odDolu or (if tel then 34 else 58))),
 		Size = if tel then rozm(560, 38) else rozm(420, 26), TextColor3 = NIEB, ZIndex = 52 }, if tel then 30 else 22)
 	dim.Activated:Connect(function()
 		dim:Destroy()
@@ -659,28 +659,32 @@ pytajnik.Activated:Connect(pokazOdds)
 -- pigułka rzadkości, szansa, monety I/II/III i wartości dla tierów; w wolnym miejscu karta „One spell per weapon.”
 local function pokazKsiege()
 	local W, H = 1620, 930
-	-- Karol 18.12 (zadanie: SPELLS na telefonie): na telefonie okienko 1440 × 640 (skala ok. 0,46 na Galaxy A06 zamiast
+	-- Paweł 24.12 (pkt 20): tytuł i obie kolumny w całości wewnątrz białej linii płyty (równy margines z boków)
+	-- Karol 18.12 (zadanie: SPELLS na telefonie): na telefonie okienko 1440 × 640 (od 24.12: 1440 × 700) (skala ok. 0,46 na Galaxy A06 zamiast
 	-- 0,31): dwie kolumny kart po 680 px, karty niższe, większe pigułki rzadkości, szansa, opis tierów i karta
 	-- informacji; napisy ≥ 11 px ekranu. Komputer bez zmian.
 	local tel = L.telefon()
 	if tel then
-		W, H = 1440, 640
+		W, H = 1440, 700
 	end
-	local KW = if tel then 680 else 764 -- szerokość karty zaklęcia
-	local dim, plyta = L.okienko(scena, W, H, { tytul = "SPELLS", przezroczysta = true })
+	local MARG, ODST = if tel then 50 else 58, if tel then 16 else 24
+	local KW = math.floor((W - 2 * MARG - ODST) / 2) -- szerokość karty zaklęcia
+	local TY = if tel then 86 else 88 -- środek tytułu
+	local GORA = TY + 46 -- od tej wysokości karty
+	local dim, plyta = L.okienko(scena, W, H, { tytul = "SPELLS", przezroczysta = true, tytulY = TY })
 	new("ImageLabel", { BackgroundTransparency = 1, Image = Icons.EnchanterKsiega or "", ScaleType = Enum.ScaleType.Fit, AnchorPoint = SRODEK,
-		Position = UDim2.fromOffset(W / 2 - 118, 0), Size = rozm(62, 62), ZIndex = 55 }, plyta)
+		Position = UDim2.fromOffset(W / 2 - 118, TY - 2), Size = rozm(62, 62), ZIndex = 55 }, plyta)
 	local szanse = Dane.szanseZaklec()
 	local lista = zakleciaWgRzadkosci()
 	local wierszy = math.ceil((#lista + 1) / 2)
-	local krok = math.min(136, (if tel then 520 else 790) / math.max(1, wierszy))
-	local h = krok - (if tel then 10 else 14)
+	local krok = math.min(136, (if tel then 498 else 726) / math.max(1, wierszy))
+	local h = krok - (if tel then 10 else 12)
 	local WR = KZ.Wiersz
 	local PS = KZ.Pasek or { "", 1, 1 }
 	local function polozenie(n: number): (number, number)
 		local kol = if n <= wierszy then 0 else 1
 		local wiersz = if kol == 0 then n - 1 else n - 1 - wierszy
-		return 32 + kol * (if tel then 712 else 796), 68 + wiersz * krok
+		return MARG + kol * (KW + ODST), GORA + wiersz * krok
 	end
 	for n, z in ipairs(lista) do
 		local rz = Dane.RzadkoscPoId[z.rzadkosc]
@@ -692,17 +696,24 @@ local function pokazKsiege()
 		L.ramkaPrzedmiotu(k, z.rzadkosc, Color3.new(), Icons[z.ikona], { AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.new(0, 34, 0.5, 0),
 			Size = rozm(h - 24, h - 24), ZIndex = 53 })
 		local tx = 34 + h - 24 + 16
-		Rama.napis(k, z.nazwa, { AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.fromOffset(tx, h * 0.3), Size = rozm(if tel then 250 else 300, h * 0.34),
+		-- Paweł 24.12: na telefonie wiersz nazwy (nazwa, plakietka, procent) i wiersz tierów mają osobne pasy karty,
+		-- plakietka nie zachodzi na opis ani na nazwę
+		local yGora = if tel then 20 else h * 0.3
+		local yDol = if tel then 54 else h * 0.72
+		Rama.napis(k, z.nazwa, { AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.fromOffset(tx, yGora), Size = rozm(if tel then 228 else 300, h * 0.34),
 			TextXAlignment = Enum.TextXAlignment.Left, TextColor3 = kolorNazwy(rz), ZIndex = 53 }, 36, 3)
-		L.pigulkaKolor(k, string.upper(rz and rz.nazwa or z.rzadkosc), kolor, { AnchorPoint = SRODEK, Position = UDim2.fromOffset(if tel then 440 else 536, h * 0.3),
-			Size = if tel then rozm(170, 40) else rozm(150, 32), ZIndex = 53 }, if tel then 28 else 16)
-		Rama.napis(k, procentTekst(szanse[z.id] or 0), { AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.fromOffset(KW - 18, h * 0.3),
+		local plakietka = L.pigulkaKolor(k, string.upper(rz and rz.nazwa or z.rzadkosc), kolor, { AnchorPoint = SRODEK,
+			Position = UDim2.fromOffset(if tel then 420 else 512, yGora), Size = if tel then rozm(170, 34) else rozm(150, 32), ZIndex = 53 }, if tel then 28 else 16)
+		if tel then
+			(plakietka:FindFirstChild("Napis") :: TextLabel).Size = UDim2.fromScale(0.86, 0.84)
+		end
+		Rama.napis(k, procentTekst(szanse[z.id] or 0), { AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.fromOffset(KW - 18, yGora),
 			Size = rozm(130, if tel then 32 else h * 0.3), TextXAlignment = Enum.TextXAlignment.Right, ZIndex = 53 }, 34, 3)
 		for t = 1, 3 do
-			moneta(k, t, { AnchorPoint = SRODEK, Position = UDim2.fromOffset(tx + 18 + (t - 1) * 44, h * 0.72), Size = rozm(38, 38), ZIndex = 53 })
+			moneta(k, t, { AnchorPoint = SRODEK, Position = UDim2.fromOffset(tx + 18 + (t - 1) * 44, yDol), Size = rozm(38, 38), ZIndex = 53 })
 		end
-		Rama.tresc(k, Dane.opisTierow(z), { AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.fromOffset(tx + 142, h * 0.72),
-			Size = rozm(KW - tx - 160, if tel then 32 else 28), TextXAlignment = Enum.TextXAlignment.Left, TextColor3 = GRANAT, ZIndex = 53 }, if tel then 28 else 24)
+		Rama.tresc(k, Dane.opisTierow(z), { AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.fromOffset(tx + 142, yDol),
+			Size = rozm(KW - tx - 160, if tel then 30 else 28), TextXAlignment = Enum.TextXAlignment.Left, TextColor3 = GRANAT, ZIndex = 53 }, if tel then 28 else 24)
 	end
 	-- karta informacji w wolnym miejscu (po ostatnim zaklęciu)
 	local x, y = polozenie(#lista + 1)
@@ -712,7 +723,7 @@ local function pokazKsiege()
 		Size = rozm(600, if tel then 34 else 32), TextColor3 = GRANAT, ZIndex = 53 }, if tel then 30 else 28)
 	Rama.tresc(info, "A new spell replaces the old one.", { AnchorPoint = SRODEK, Position = UDim2.new(0.5, 0, if tel then 0.72 else 0.68, 0),
 		Size = rozm(600, if tel then 32 else 30), TextColor3 = Color3.fromHex("2C84E2"), ZIndex = 53 }, if tel then 28 else 24)
-	zamknijKlikiem(dim, plyta, W, H)
+	zamknijKlikiem(dim, plyta, W, H, if tel then 58 else nil)
 end
 ksiega.Activated:Connect(pokazKsiege)
 

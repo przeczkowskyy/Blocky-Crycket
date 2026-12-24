@@ -108,10 +108,26 @@ local napisNadtytulu = napis("Nadtytul", KREM, 2, Enum.TextXAlignment.Center, ek
 local napisNazwy = napis("NazwaBiomu", ZOLTY, 3, Enum.TextXAlignment.Center, ekranNapisow)
 local napisPodpisu = napis("PodpisPrzegrody", KREM, 2, Enum.TextXAlignment.Left, ekranNapisow)
 local napisStraznika = napis("NapisStraznika", ZOLTY, 3, Enum.TextXAlignment.Left, ekranNapisow)
-local przycisk = nowy("TextButton", { Name = "Pomin", BackgroundColor3 = KREM, BorderSizePixel = 0, Font = KOMIKS,
-	Text = O.pomijanie.napis, TextColor3 = TUSZ, AutoButtonColor = true, Visible = false, ZIndex = 6 }, ekranNapisow)
-nowy("UICorner", { CornerRadius = UDim.new(0.3, 0) }, przycisk)
-nowy("UIStroke", { Color = TUSZ, Thickness = 3, ApplyStrokeMode = Enum.ApplyStrokeMode.Border }, przycisk)
+-- SKIP (24.12.2026, Paweł: prawdziwe UI Candy): żółta pigułka z CandyMale Pawła (jak SKIP przy bramie) z białym
+-- napisem; bez modułu zostaje dawny kremowy przycisk. przyciskNapis = element, który trzyma tekst przycisku
+local przycisk, przyciskNapis
+do
+	local okC, C = pcall(function()
+		local klient = gracz:WaitForChild("PlayerScripts", 5):WaitForChild("Client", 5)
+		return require(klient:WaitForChild("CandyMale", 5))
+	end)
+	if okC and type(C) == "table" and type(C.pigulka) == "function" then
+		przycisk = C.pigulka(ekranNapisow, "Zolta", { Name = "Pomin", Visible = false, ZIndex = 6 }, "ImageButton")
+		przyciskNapis = C.napis(przycisk, O.pomijanie.napis, { AnchorPoint = Vector2.new(0.5, 0.5),
+			Position = UDim2.fromScale(0.5, 0.46), Size = UDim2.fromScale(0.74, 0.56), ZIndex = 7 }, 48, 3)
+	else
+		przycisk = nowy("TextButton", { Name = "Pomin", BackgroundColor3 = KREM, BorderSizePixel = 0, Font = KOMIKS,
+			Text = O.pomijanie.napis, TextColor3 = TUSZ, AutoButtonColor = true, Visible = false, ZIndex = 6 }, ekranNapisow)
+		nowy("UICorner", { CornerRadius = UDim.new(0.3, 0) }, przycisk)
+		nowy("UIStroke", { Color = TUSZ, Thickness = 3, ApplyStrokeMode = Enum.ApplyStrokeMode.Border }, przycisk)
+		przyciskNapis = przycisk
+	end
+end
 
 local playerGui = gracz:WaitForChild("PlayerGui")
 ekranTla.Parent = playerGui
@@ -121,7 +137,9 @@ local ostatniUklad = nil
 local function ustaw(o, r)
 	o.Position = UDim2.fromOffset(r.x, r.y)
 	o.Size = UDim2.fromOffset(r.w, r.h)
-	o.TextSize = r.tekst
+	if o:IsA("TextLabel") or o:IsA("TextButton") then
+		o.TextSize = r.tekst
+	end
 end
 
 local function uloz()
@@ -694,7 +712,7 @@ local function lot(s)
 	napisNadtytulu.Text = O.plansza.nadtytul
 	napisNazwy.Text = s.b.napis
 	napisStraznika.Text = s.b.straznik.napis
-	przycisk.Text = if UserInputService.KeyboardEnabled and not UserInputService.TouchEnabled
+	przyciskNapis.Text = if UserInputService.KeyboardEnabled and not UserInputService.TouchEnabled
 		then O.pomijanie.napis .. " · " .. O.pomijanie.podpowiedz else O.pomijanie.napis
 	s.plansza = napisNazwy.Text
 	RunService:BindToRenderStep(KROK_KAMERY, Enum.RenderPriority.Camera.Value + 1, function(dt)
@@ -787,6 +805,11 @@ end)
 
 ------------------------------------------------------------------ uchwyt testowy (tylko Studio)
 local function prostokat(o)
+	if o == przycisk and przyciskNapis ~= przycisk then
+		return { x = o.AbsolutePosition.X, y = o.AbsolutePosition.Y, w = o.AbsoluteSize.X, h = o.AbsoluteSize.Y,
+			tekst = przyciskNapis.TextBounds.Y, widoczny = o.Visible, napis = przyciskNapis.Text,
+			przezroczystosc = przyciskNapis.TextTransparency }
+	end
 	return { x = o.AbsolutePosition.X, y = o.AbsolutePosition.Y, w = o.AbsoluteSize.X, h = o.AbsoluteSize.Y,
 		tekst = o.TextSize, widoczny = o.Visible, napis = o.Text, przezroczystosc = o.TextTransparency }
 end

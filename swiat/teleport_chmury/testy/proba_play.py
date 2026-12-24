@@ -4,6 +4,7 @@
     python -B swiat/teleport_chmury/testy/proba_play.py                 # testy 1–6, wyniki do wyniki/
     python -B swiat/teleport_chmury/testy/proba_play.py --zrzuty        # tylko zrzuty (z pauzami w fazach) do klatki/
     python -B swiat/teleport_chmury/testy/proba_play.py --tylko 1,4     # wybrane testy
+    … --studio <id>                                                     # gdy otwartych jest kilka okien Studio
 
 Testy: 1 miasteczko → Las · 2 Las → miasteczko (prawdziwe kliknięcie myszą) · 3 rezygnacja (dotknięcie obok
 i Backspace) · 4 zamknięta kraina (klient i serwer) · 5 dwa szybkie żądania · 6 błąd w połowie przejścia
@@ -66,7 +67,7 @@ class Sesja:
         self.mcp = StudioMCP(timeout=180)
         self.s = self.mcp.__enter__()
         self.s.studios(wait=15)
-        self.sid = wybierz_studio(self.s)
+        self.sid = wybierz_studio(self.s, sys.argv[sys.argv.index("--studio") + 1] if "--studio" in sys.argv else None)
         if not self.tryb_edit():
             self.mcp.__exit__(None, None, None)
             sys.exit("Studio nie jest w trybie Edit — nie zaczynam.")

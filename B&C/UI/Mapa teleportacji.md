@@ -86,6 +86,7 @@ Layout (illustration sheet: four separate small landscape pictures for teleport 
 - Trzecia sesja 14.11 (propozycja D-064): zamiast wygenerowanej grafiki mapy z ramką — **widok z lotu ptaka** z kamery na zbudowane miasteczko (przelot po kliknięciu Teleport, jak w GTA V), piny tylko przy dostępnych lokacjach, klik teleportuje; prompty wyżej wtedy odpadają, piny mogą zostać jako ikony. Do sprawdzenia płynność na telefonie. Zob. [[Sesja główna 2026-11-14 (3) — zapis ustaleń]].
 
 ## Stan implementacji
+- [x] 2026-12-24 (Paweł): w przejściu przez chmury guziki TRAVEL i BACK są prawdziwymi przyciskami Candy (`TeleportEtykietyClient`, `swiat/teleport_chmury`)
 - [x] Specyfikacja i prompty (2026-11-12)
 - [ ] Wygenerowana mapa z ramką
 - [ ] Wygenerowane piny (7)

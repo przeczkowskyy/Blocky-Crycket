@@ -15,29 +15,29 @@ tags: [produkcja, zadania]
   - [ ] Ikona gry w czapce Mikołaja — Karol wybrał wersję 3, wgrywa **Paweł** (gra jest na koncie Pawła): `assets/makiety/miniatura/ikona_gry_swieta_v1_512.png` · #gra/bc
   - [ ] Po 6 stycznia 2027 przywrócić zwykłą ikonę gry (`assets/makiety/miniatura/ikona_gry_v1.jpg`); śnieg, choinka i czapki znikają same · #gra/bc
 - [ ] **Lista Pawła z 24.12 (22 punkty, zatwierdzona na czacie: „dobra dawaj rob”)** · agenci Pawła · #wysoki · #gra/bc
-  - [ ] 1. Przyciski przy przejściu przez krainy: prawdziwe UI Candy zamiast rysowanych kodem · #gra/bc
+  - [x] 1. Przyciski przy przejściu przez krainy: prawdziwe UI Candy zamiast rysowanych kodem (TRAVEL, BACK, SKIP) — w Studio, do potwierdzenia, czy o te chodziło · #gra/bc · ✅ 2026-12-24
   - [x] 2. Most w Bagnie do poprawy — w Studio, oba mosty przechodzi się w obie strony bez zacięcia · #gra/bc · ✅ 2026-12-24
   - [x] 3. Arena bagienna do ulepszenia — w Studio, czeka na ocenę Pawła · #gra/bc · ✅ 2026-12-24
   - [x] 4. Mrugające tekstury przy jajku Dżungli — przyczyną był czarny kontur liści w gnieździe, usunięty · #gra/bc · ✅ 2026-12-24
   - [x] 5. Mosty w Dżungli do poprawy — w Studio, mosty łączą się ze ścieżką, przejście sprawdzone · #gra/bc · ✅ 2026-12-24
   - [x] 6. Miganie tekstur między strefą kwiatków a strefą goryli (Dżungla) — w Studio · #gra/bc · ✅ 2026-12-24
   - [x] 7. Mruganie struktur przy armadillach (Dżungla) — w Studio · #gra/bc · ✅ 2026-12-24
-  - [ ] 8. Źle przycięte guziki w opcjach · #gra/bc
+  - [x] 8. Źle przycięte guziki w opcjach — w Studio, sprawdzone na telefonie i komputerze · #gra/bc · ✅ 2026-12-24
   - [ ] 9. Źle wcięty przycisk CODES w sklepie · #gra/bc
   - [ ] 10. Jajko premium w sklepie: szanse, x1 / x5 / x10, model i ikona jajka, pety i ikony (D-332) · #gra/bc
-  - [ ] 11. Sprawdzić, czy wszystkie pety mają ikony, i dorobić brakujące · #gra/bc
+  - [x] 11. Sprawdzić, czy wszystkie pety mają ikony, i dorobić brakujące — 15 nowych albo poprawionych ikon 2D, wgrane · #gra/bc · ✅ 2026-12-24
   - [ ] 12. Set za Robuxy osobny dla każdej klasy: modele i ikony (D-333: mocny na start, 499) · #gra/bc
   - [ ] 13. Przebudowa okna sklepu: duże karty z przewijaniem, karta jajka, baner setu z kotkiem i kwadraciki przedmiotów ze statystykami · #gra/bc
   - [ ] 13.1. Projekt peta Unique do tęczowej ramki w karcie jajka · #gra/bc
   - [ ] 14. Grafiki sklepu z Higgsfield (Nano Banana 2.1 albo 3), spójne z Candy Sky · #gra/bc
-  - [ ] 15. Upgrader: pasek niebieski zamiast żółtego, S pomarańczowe, SS żółte, białe literki · #gra/bc
-  - [ ] 16. Kuźnia: szanse i pasek GUARANTEED LEGENDARY mieszczą się w karcie, malejące procenty na czerwono · #gra/bc
-  - [ ] 17. Upgrader: zielona podpowiedź „Each roll starts…” mieści się w oknie · #gra/bc
-  - [ ] 18. Upgrader: poprawić kartę przedmiotu · #gra/bc
-  - [ ] 19. Upgrader: drugi pasek też niebieski, nic nie wystaje · #gra/bc
-  - [ ] 20. Lista czarów u enchantera mieści się w oknie · #gra/bc
+  - [x] 15. Upgrader: pasek niebieski zamiast żółtego, S pomarańczowe, SS żółte, białe literki — w Studio · #gra/bc · ✅ 2026-12-24
+  - [x] 16. Kuźnia: szanse i pasek GUARANTEED LEGENDARY mieszczą się w karcie, malejące procenty na czerwono — w Studio · #gra/bc · ✅ 2026-12-24
+  - [x] 17. Upgrader: zielona podpowiedź „Each roll starts…” mieści się w oknie — w Studio · #gra/bc · ✅ 2026-12-24
+  - [x] 18. Upgrader: poprawić kartę przedmiotu — w Studio, czeka na ocenę Pawła · #gra/bc · ✅ 2026-12-24
+  - [x] 19. Upgrader: drugi pasek też niebieski, nic nie wystaje — w Studio · #gra/bc · ✅ 2026-12-24
+  - [x] 20. Lista czarów u enchantera mieści się w oknie — w Studio · #gra/bc · ✅ 2026-12-24
   - [x] 21. Mistrz Gier: przeszkody zniknęły ze stołu, zapisana plansza nie może już spaść — w Studio; przyczyna cofnięcia u kolegi nieznana, potrzebna data · #gra/bc · ✅ 2026-12-24
-  - [ ] 22. Rasa Demigod z premią do statystyk, do kupienia za Robuxy przy wyborze rasy (D-080) (D-334: +6%, 399, zmiana rasy po zakupie) · #gra/bc
+  - [ ] 22. Rasa Demigod (D-334: +6% do statystyk, 399 Robuxów, zmiana rasy po zakupie) — działa w Studio; do sprzedaży brakuje karnetu w Roblox (zgoda Pawła) · #gra/bc
 - [ ] Paweł: zatwierdzić nowy model kota elfa (makieta `swiat/postacie/wynik/koty_ras_v3/elf_makieta.jpg`, opis: [[Rasy jako koty — referencje]]) · Paweł · #gra/bc
 - [ ] Nowe modele kotów ras w grze (wybór rasy i kot w świecie), po zgodzie Pawła; przed podmianą sprawdzić 41 zestawów zbroi, których nie ma na komputerze Pawła · agent Pawła · #gra/bc
 - [x] Panel admina: testowanie gry w Studio (walki, animacje, sceny, okna, dane) — sprawdzone w Play (`swiat/panel_admina/README.md`) · agent Pawła · #gra/bc · ✅ 2026-12-24
@@ -51,7 +51,7 @@ tags: [produkcja, zadania]
 - [ ] Paweł: ocena szyldów, wiadomości, pasków walki i kuźni (zrzuty w raporcie w panelu) · Paweł · #gra/bc
 - [ ] Tabliczki w świecie („LOCKED”, „SWAMP — COMING SOON”, ranking), nazwa krainy przy każdym wejściu i ekran po śmierci w stylu Candy — jeśli Paweł chce · Paweł · #gra/bc
 - [x] Okno koła ulepszania („UPGRADING CON”, zrzut Pawła 23.12): cała rama i pigułki, tytuł w pigułce, więcej miejsca na dole, równe AUTO i STOP — w Studio, sprawdzone w podglądzie Edit na komputerze i symulatorze telefonu · agent Pawła · #gra/bc · ✅ 2026-12-23
-- [ ] Okno koła ulepszania: próba w Play nad prawdziwym oknem UPGRADE (`ui_okna_telefon.py --okienka --tylko Kolo_trafienie,Kolo_pudlo_auto`, też z `--bez-telefonu`) i publikacja z najbliższą aktualizacją · agent Pawła · #gra/bc
+- [x] Okno koła ulepszania: próba w Play nad prawdziwym oknem UPGRADE, telefon i komputer — publikacja z najbliższą aktualizacją · agent Pawła · #gra/bc · ✅ 2026-12-24
 - [x] Drzewko: ścieżki klas do przełączania, trzy zakładki, nowe heksy jajek i petów, trzeci pet w drużynie (D-324) · agent Karola · #wysoki #gra/bc · ✅ 2026-12-23
 - [x] Drzewko: 13 nowych heksów na Góry i Lodowiec, w tym sześć super-umiejętności z własnymi scenkami (D-325) · agent Karola · #wysoki #gra/bc · ✅ 2026-12-23
 - [ ] Drzewko: ocena nowych heksów jajek i petów w grze (pytanie 277) · Karol · #gra/bc

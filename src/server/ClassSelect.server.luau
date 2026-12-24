@@ -29,8 +29,16 @@ ev.OnServerEvent:Connect(function(player: Player, id: unknown)
 	player:SetAttribute("Class", id)
 end)
 
--- wybór rasy (D-079): po klasie; rasa premium (Półbóg, D-080) zablokowana, dopóki nie ma zakupów
+-- wybór rasy (D-079): po klasie; rasa premium (Półbóg, D-080) tylko z karnetem — atrybut nadaje serwer (Przepustki)
 local RaceData = require(RS:WaitForChild("Shared"):WaitForChild("RaceData"))
+local SklepDane = require(RS:WaitForChild("Shared"):WaitForChild("SklepRobuxDane")) :: any
+local function maRase(player: Player, race: any): boolean
+	if not race.premium then
+		return true
+	end
+	local p = SklepDane.pozycja(race.przepustka)
+	return p ~= nil and type(p.atrybut) == "string" and p.atrybut ~= "" and player:GetAttribute(p.atrybut) == true
+end
 local raceEv = RS:FindFirstChild("ChooseRace")
 if not raceEv then
 	raceEv = Instance.new("RemoteEvent")
@@ -43,7 +51,7 @@ raceEv.OnServerEvent:Connect(function(player: Player, id: unknown)
 		return
 	end
 	local race = RaceData.byId(id)
-	if not race or race.premium then
+	if not race or not maRase(player, race) then
 		return
 	end
 	local now = os.clock()

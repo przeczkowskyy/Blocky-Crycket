@@ -6,6 +6,17 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-24 17:35 · Claude Code u Pawła (lista 22 punktów: okna, przejścia między krainami, Demigod, ikony petów — w Studio)
+- **Przejścia między krainami (1):** TRAVEL, BACK i SKIP to prawdziwe przyciski w stylu Candy. Teleport przenosi, a SKIP kończy przelot.
+- **Upgrader (15, 17, 18, 19):** paski niebieskie, S pomarańczowe, SS żółte, białe literki. Podpowiedź i karta przedmiotu mieszczą się w oknie.
+- **Kuźnia (16), czary (20), opcje (8):** wszystko mieści się w kartach. Malejące procenty są czerwone.
+- **Demigod (22, D-334):** bez zakupu serwer odmawia, po zakupie rasa daje +6% do statystyk. Kłódka i przyciemnienie znikają razem z zakupem. Karnetu w Roblox jeszcze nie ma, więc gracz widzi COMING SOON.
+- **Ikony petów (11):** 15 nowych albo poprawionych ikon 2D i 6 petów premium, wgrane za zgodą Pawła (D-336). Wgrane są też grafiki nowego sklepu.
+- **Próby w Play:** przelot 14 punktów OK. Okna na symulatorze telefonu i na komputerze nic nie ucinają. Teleport 4 z 6: w dwóch przejście działa, a próba policzyła o jeden schowany ekran mniej. Na telefonie zostają małe napisy (9,5–10 px) w drzewku i na liście czarów.
+- **Trasa przelotu kamery:** przeliczona po przebudowie Bagna i Dżungli (`swiat/cutscenka_biomu/zrodla/DaneCutscenki.luau`).
+- **Paczki Karola zmienione przez agenta Pawła (D-275):** `swiat/teleport_chmury` i `swiat/cutscenka_biomu` (klient i próby).
+- **Pliki gry:** `src/client` (KoloOcen, OknoUlepszania, OknaLosowania, OknoKuzniClient, OknoEnchanteraClient, OknoOpcjiClient, PodpowiedzPrzedmiotu, TeleportEtykietyClient, ClassSelectClient), `src/server` (ClassSelect, Przepustki), `src/shared` (Oceny, CandyKit, IkonyPetow, RaceData, SklepRobuxDane). Gra nieopublikowana.
+
 ## 2026-12-24 17:15 · Claude Code u Pawła (lista 22 punktów: mapy Bagna i Dżungli, jajko Dżungli, Mistrz Gier — w Studio)
 - **Mosty (2, 5):** dwa w Bagnie i dwa w Dżungli przebudowane, ścieżka trafia w ich środek. W Play kot przechodzi wszystkie w obie strony bez zacięcia.
 - **Arena bagienna (3):** nowe rekwizyty i układ. Wygląd ocenia Paweł.
