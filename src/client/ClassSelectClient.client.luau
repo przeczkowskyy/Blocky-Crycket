@@ -424,6 +424,13 @@ local function showClass(animate: boolean)
 	end
 end
 
+-- klasa z zapisu: podest obraca się tak, żeby jej kot stał z przodu (kąt kota klasy i to -(i - 1) * 2π / N).
+-- Bez tego gracz z zapisaną klasą, ale bez rasy, widział kota z boku podestu (Paweł 24.12)
+local function obrocDoKlasy()
+	local d = -(index - 1) * 2 * math.pi / N - rot
+	rotTarget = rot + math.atan2(math.sin(d), math.cos(d)) -- krótszą drogą
+end
+
 -- dir = +1 (strzałka w prawo): na przód wychodzi postać stojąca po prawej
 local function step(dir: number)
 	index = (index - 1 - dir) % N + 1
@@ -1326,6 +1333,8 @@ if tylkoRasa then
 			index = i
 		end
 	end
+	obrocDoKlasy()
+	rot = rotTarget -- jeszcze pod ekranem ładowania: od razu na miejscu
 end
 cam.CameraType = Enum.CameraType.Scriptable
 cam.CFrame = CFrame.lookAt(SC.camPos, SC.camLook)
@@ -1408,6 +1417,7 @@ local function naRase()
 			index = i
 		end
 	end
+	obrocDoKlasy()
 	showClass(false)
 	enterRace()
 end

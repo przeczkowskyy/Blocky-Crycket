@@ -6,6 +6,13 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-24 22:30 · Claude Code u Pawła (wybór rasy: kot na środku podestu — gra nieopublikowana)
+- **Polecenie Pawła (24.12, czat):** „to popraw odrazu”.
+- **Poprawione:** gracz z zapisaną klasą, ale bez rasy, widzi kota na środku podestu, a nie z boku.
+- **Sprawdzone w Play:** zapisany Mag i Zwiadowca, klasa wczytana z opóźnieniem oraz zwykła droga nowego gracza (Wojownik).
+- **Niesprawdzone:** telefon.
+- **Pliki:** `src/client/ClassSelectClient.client.luau`, `swiat/postacie/wynik/koty_ras_v3/podest_rasy_w_grze.jpg`, [[Selektor bohatera]], [[Zadania]].
+
 ## 2026-12-24 22:35 · Claude Code u Pawła (szkice strzałów z kotkiem: nowy dźwięk w Roblox, nic w grze)
 - **Wgrane za zgodą Pawła (24.12, czat: „wgraj dzwieki”):** jeden plik z czterema strzałami i oboma pojedynkami, zasób `98242704767304`, moderacja w toku. Strzelec ma w nim mocniejszy japoński akcent, a drugi pojedynek (Nine Lives kontra Tidal Claw) gra już w szkicu z dźwiękiem. Zastępuje zasób `100879512869430`.
 - **Limit:** według rejestru to 7. z 10 wgrań dźwięku w grudniu.

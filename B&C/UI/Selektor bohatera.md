@@ -50,6 +50,7 @@ Polecenie Pawła z 8.12 (czat z agentem): ramki wyboru bohatera i ras oraz karta
 - Zapis wyboru w DataStore (dziś stan znika po wyjściu, jak reszta statystyk).
 
 ## Stan implementacji
+- [x] 2026-12-24 (Paweł): kot stoi na środku podestu także u gracza z zapisaną klasą bez rasy (`obrocDoKlasy`).
 - [x] 2026-12-24 (Paweł, „tak”): okrągłe ikony siedmiu ras z nowych modeli kotów (v3), sprawdzone w Play; telefon niesprawdzony.
 - [x] 2026-12-24 (Paweł, D-334): rasa Demigod do kupienia na ekranie rasy: BUY, a po zakupie PLAY. Serwer sprawdza zakup. Bez karnetu w Roblox zostaje COMING SOON. Po zakupie znika kłódka i przyciemnienie portretu.
 - [x] 2026-12-19 noc (agent Karola, na polecenie Karola): osobny układ telefonu — karty klasy i rasy większe (Galaxy A06 ok. 203 × 302 px, do 90% wysokości ekranu, karta klasy kończy się przed lewą strzałką koła) i przy krawędziach, napisy 12–13 px, przyciski ras 46 × 46 px, szersze kolumny ras, większa plakietka PREMIUM, Półbóg z opisem w dwóch liniach (`ClassSelectClient`, sekcja „układ na telefon”). Pomiar `tools/studio/ui_okna_telefon.py --tylko ClassSelect --wybor`: każda klasa i rasa na Galaxy A06 i iPhone 14 bez napisów < 11 px i przycisków < 32 px; komputer bez zmian
