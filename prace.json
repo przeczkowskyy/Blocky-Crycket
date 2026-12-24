@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "pawel",
  "nazwa": "Paweł",
- "aktualizacja": "2026-12-24T15:29:11+01:00",
+ "aktualizacja": "2026-12-24T15:29:13+01:00",
  "prace": [
   {
    "id": "koty-ras-v3-elf",
@@ -120,9 +120,10 @@
    "id": "lista-sklep",
    "tytul": "Sklep: projekt nowych kart i ikony petow",
    "stan": "w_toku",
+   "etap": "projekt gotowy, czeka na zgode Pawla",
    "start": "2026-12-24T14:58:15+01:00",
    "koniec_szacowany": "2026-12-24T16:58:15+01:00",
-   "aktualizacja": "2026-12-24T14:58:15+01:00",
+   "aktualizacja": "2026-12-24T15:29:13+01:00",
    "obszary": [
     "src/client/SklepRobuxClient.client.luau",
     "src/shared/IkonyPetow.luau"
