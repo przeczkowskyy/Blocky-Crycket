@@ -6,6 +6,14 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-24 20:37 · Claude Code u Pawła (pięć gładkich petów Lasu do oceny — nic w grze)
+- **Prośba Pawła (24.12, czat):** przebudować pety przy okazji nowych kotów.
+- **Zrobione:** Acorny, Mossy Snail, Leaf Fox, Glow Owl i Grove Fawn w gładkim, matowym stylu; kości, animacje i rozmiar jak dziś, ok. 4,7–5,4 tys. trójkątów na peta.
+- **Znane braki:** peleryna Acornego jest sztywna i za duża od tyłu, tył głowy jelonka płaski, świetliki sowy to na razie żółte kulki. W rozmiarze z telefonu różnica wobec dzisiejszych jest mała.
+- **Przed wdrożeniem:** `RigPetow` składa dziś pety z części i musi nauczyć się siatek; `EfektyPetow` potrzebuje niewidocznej części `Latarenka swiatlo` u sowy.
+- **Niesprawdzone:** Studio, telefon, efekty w ruchu.
+- **Pliki:** `swiat/postacie/pety_v3*.py`, `swiat/postacie/wynik/pety_v3/`, [[Zadania]]. Status: `propozycja`.
+
 ## 2026-12-24 20:36 · Claude Code u Pawła (nowy styl broni przyjęty, D-340 — nic w grze)
 - **Decyzja Pawła (24.12, czat):** „tak” na styl pierwszych 12 broni i przebudowę reszty.
 - **W toku:** poprawki Tasaka, Miecza ze Sztachety i Różdżki ze Świeczki oraz bronie Lasu. Kolejne krainy po sprawdzeniu Lasu.

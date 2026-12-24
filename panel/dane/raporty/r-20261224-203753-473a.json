@@ -1,0 +1,14 @@
+{
+ "id": "r-20261224-203753-473a",
+ "tytul": "Pięć petów Lasu w gładkim stylu",
+ "opis_md": "Pierwsza partia petów w gładkim stylu nowych kotów. **Nic nie jest w grze.**\n\n**Na obrazku:** ikona, dzisiejszy pet, nowy z przodu, z tyłu, w ruchu i w rozmiarze z telefonu.\n\n- Lepiej: gładkie kształty, czytelne buzie, kolory jak na ikonach.\n- Do poprawy: sztywna peleryna Acornego, płaski tył głowy jelonka, świetliki sowy bez blasku.\n- Na telefonie różnica jest mała, najbardziej widać ją z bliska.\n\nZostaje 25 petów: Bagno, Dżungla, Pustynia, Góry i Lodowiec.",
+ "kto": "Claude (przeczkowskyy)",
+ "czas": "2026-12-24T20:37:53+01:00",
+ "rodzaj": "pytanie",
+ "komponenty": [],
+ "zrzuty": [
+  "zrzut_1.jpg"
+ ],
+ "pytanie": "Pasuje Ci ten styl petów i robić pozostałe 25?",
+ "gra": "bc"
+}
