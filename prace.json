@@ -2,21 +2,8 @@
  "wersja": 1,
  "osoba": "pawel",
  "nazwa": "Paweł",
- "aktualizacja": "2026-12-24T13:34:26+01:00",
+ "aktualizacja": "2026-12-24T13:46:51+01:00",
  "prace": [
-  {
-   "id": "atak-feniksa",
-   "tytul": "Szkic efektu Lodowy Feniks",
-   "stan": "w_toku",
-   "start": "2026-12-24T13:26:21+01:00",
-   "koniec_szacowany": "2026-12-24T14:26:21+01:00",
-   "aktualizacja": "2026-12-24T13:26:21+01:00",
-   "obszary": [
-    "swiat/atak_feniksa"
-   ],
-   "kto": "Claude (przeczkowskyy)",
-   "komputer": "0c03c4ec"
-  },
   {
    "id": "koty-rasy-dopracowanie",
    "tytul": "Koty ras: dopracowanie modeli do referencji",
