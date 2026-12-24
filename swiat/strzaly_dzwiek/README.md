@@ -1,8 +1,7 @@
 # Dźwięki do strzałów z kotkiem (szkic, `propozycja`)
 
 Efekty dźwiękowe do czterech szkiców: Sonic Fracture, Nine Lives, Inkborn Dragon i Zero Hour. Zlecił Paweł 24.12.2026.
-**W Roblox:** pierwsza wersja, jeszcze bez głosu: zasób `134887974120675` (zgoda Pawła 24.12.2026, moderacja w toku). Gra tylko w szkicu, nie w grze.
-**Wersja z głosem** (kotek krzyczy nazwę strzału) jest gotowa w plikach i filmach; do Roblox jeszcze nie wgrana.
+**W Roblox:** jeden plik ze wszystkimi czterema ścieżkami i głosem, który krzyczy nazwę strzału: zasób `136223659477602` (zgoda Pawła 24.12.2026, moderacja w toku). Tylko do szkicu, nie do gry. Wcześniejsza wersja bez głosu: `134887974120675`.
 
 | Plik | Co to jest |
 |---|---|

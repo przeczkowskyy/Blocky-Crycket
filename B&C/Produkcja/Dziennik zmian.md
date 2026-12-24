@@ -6,6 +6,12 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-24 18:50 · Claude Code u Pawła (strzały z kotkiem: wersja z głosem wgrana do Roblox — tylko szkic)
+- **Zgoda Pawła (24.12):** zatwierdził wgranie pliku z głosem, gdy Claude Code o nie zapytał.
+- **Zrobione:** zasób 136223659477602 (moderacja w toku), czwarte wgranie dźwięku w grudniu z 10. Szkic w Studio używa już tego nagrania; wczytuje się w całości (43,6 s).
+- **Niesprawdzone:** ucho człowieka i telefon. W grze nic się nie zmieniło.
+- **Pliki:** `swiat/atak_cukierkowy/zrodla/Pokaz.client.luau`, `swiat/strzaly_dzwiek/README.md`, `assets/audio/wgrane.json`, `assets/audio/zgoda_wgrania.json`, [[Pipeline assetów]].
+
 ## 2026-12-24 18:34 · Claude Code u Pawła (strzały z kotkiem: dźwięk słychać w szkicu, doszedł głos z nazwą)
 - **Prośby Pawła (24.12, czat):** „wgraj dzwiek bo nie slysze”; potem głos mówiący nazwę umiejętności przy odpaleniu animacji.
 - **W szkicu w Studio:** gra pierwsza wersja dźwięku, jeszcze bez głosu (zasób 134887974120675, moderacja w toku). Dźwięk idzie za animacją, także w zwolnieniu i przy pauzie; różnica w Play średnio do 49 ms, najwięcej 71 ms.

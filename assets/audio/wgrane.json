@@ -156,6 +156,19 @@
       "assetId": "134887974120675",
       "moderacja": "Reviewing",
       "blad": null
+    },
+    {
+      "plik": "assets/audio/arkusz/strzaly_kotka_glos.ogg",
+      "sha256": "b8b0ac093434e181fbdd9c469d7f7a7cea716c71d2cc85a491bbb8efe24fdf05",
+      "nazwa": "Strzaly kotka z glosem",
+      "droga": "studio",
+      "kiedy": "2026-12-24 18:47",
+      "etap": "gotowe",
+      "operacja": "3a5f434f-cc1e-4fd1-a9db-029743ddf0b3",
+      "gotowe": true,
+      "assetId": "136223659477602",
+      "moderacja": "Reviewing",
+      "blad": null
     }
   ]
 }

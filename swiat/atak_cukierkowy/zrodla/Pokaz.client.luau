@@ -71,7 +71,7 @@ ekran.Parent = Players.LocalPlayer:WaitForChild("PlayerGui")
 local SCIEZKI = { SonicFracture = 0, NineLives = 9.4, InkbornDragon = 20.2, ZeroHour = 31.6 }
 local SoundService = game:GetService("SoundService")
 local glos, wyjscie, kabel = Instance.new("AudioPlayer"), Instance.new("AudioDeviceOutput"), Instance.new("Wire")
-glos.Name, glos.Asset = "SciezkiStrzalow", "rbxassetid://134887974120675"
+glos.Name, glos.Asset = "SciezkiStrzalow", "rbxassetid://136223659477602"
 kabel.SourceInstance, kabel.TargetInstance = glos, wyjscie
 glos.Parent, wyjscie.Parent, kabel.Parent = SoundService, SoundService, SoundService
 local poprawka = 0
