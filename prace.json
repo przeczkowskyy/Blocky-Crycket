@@ -2,8 +2,22 @@
  "wersja": 1,
  "osoba": "pawel",
  "nazwa": "Paweł",
- "aktualizacja": "2026-12-25T00:40:17+01:00",
+ "aktualizacja": "2026-12-25T00:41:04+01:00",
  "prace": [
+  {
+   "id": "bronie-v4-blok",
+   "tytul": "Blok tarcza Wojownika",
+   "stan": "w_toku",
+   "start": "2026-12-25T00:41:04+01:00",
+   "koniec_szacowany": "2026-12-25T01:56:04+01:00",
+   "aktualizacja": "2026-12-25T00:41:04+01:00",
+   "obszary": [
+    "swiat/postacie/kot_wojownik.py",
+    "swiat/test_walki2/dane/kot_wojownik.json"
+   ],
+   "kto": "Claude (przeczkowskyy)",
+   "komputer": "0c03c4ec"
+  },
   {
    "id": "bronie-v4-gotowosc",
    "tytul": "Poza gotowosci z lukiem",
