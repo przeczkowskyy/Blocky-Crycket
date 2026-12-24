@@ -149,6 +149,7 @@ def u2(N, D):
         p["uchoL"] = p["uchoP"] = (22, 14)
         return p
     G.graj(tata, gra, N, ziarno=1, mrug=(1.18,), po=lambda kl, t, K: banka(kl, t))
+    P.widoczny(tata["B"]["root"], 1, N, ((-9, e - 0.02),))                   # za zamkniętymi wrotami ogon przenikałby deski
     G.pyl(N, (e,), (-2.6, 2.6), (-0.35, 0.1), (5.0, 8.2), 110, 0.03)
     G.pyl(N, (e,), (-2.8, 2.8), (-0.5, 0.0), (0.05, 0.3), 50, 0.02)
     G.kamera(N, lambda t: dict(poz=(KAM2["poz"][0] + 2.3 * (1 - gl(t, 0.5, 3.3)), KAM2["poz"][1] + 2.0 * (1 - gl(t, 0.5, 3.3)) - 0.10 * t, KAM2["poz"][2] + 0.5 * (1 - gl(t, 0.5, 3.3))), cel=(0.0, 0.0, KAM2["cel"][2] + 0.45 * (1 - gl(t, 0.5, 3.3))),
@@ -436,7 +437,7 @@ def u7(N, D):
 # ------------------------------------------------------------------ 8. za beczką
 def brama_noc(N, M, W0=True, deszcz=True, x=8.0, y0=-13.5, ile=5200, srodek=(0, -4.2, 4), rozm=(9, 8.5, 9), krople=120, rx=(-3.5, 3.5), ry=(-9, -0.6), mgla=0.016, swiat=0.30, gora=9.6, gr=0.0055):
     P.mur(M, x0=-8.2, x1=8.2, gora=gora)
-    W = P.wrota(M, dziura=True, lancuchy=True)
+    W = P.wrota(M, dziura=True, lancuchy=True, dol_lan=3.6)
     plac_noc(N, M, y0=y0, y1=1.0, x=x, ile=ile, srodek=srodek, rozm=rozm, krople=krople, rx=rx, ry=ry, mgla=mgla, swiat=swiat, deszcz=deszcz, gr=gr)
     return W
 
@@ -458,7 +459,7 @@ def spodnica_klecz(K, u=1.0):
 def u8(N, D):
     M = P.mat()
     brama_noc(N, M, ile=2800, mgla=0.006, swiat=0.24)
-    P.beczka(M, *BECZKA, 1.10), P.beczka(M, 2.35, -5.85, 1.1), P.skrzynia(M, 2.2, -7.0, 20, 1.0)
+    P.beczka(M, *BECZKA, 1.10), P.beczka(M, 2.35, -5.85, 1.1), P.skrzynia(M, 3.25, -6.7, 20, 1.0)
     R.swiatlo("AREA", (-5, -1.2, 7), (-0.3, -2.6, 1.6), 620, CHLOD, 1.6)
     R.swiatlo("AREA", (5, -3.0, 6), (1, -7, 1.4), 330, UPIOR, 1.6)
     R.swiatlo("AREA", (-2.2, -11.0, 4.5), (1.4, -7.4, 1.4), 330, CHLOD, 1.4)
@@ -466,7 +467,7 @@ def u8(N, D):
     t1 = 1.48
 
     def gra(t):
-        p = G.marsz((2.15, -9.10), 200, 0.50, 1.515, SK["crycket"], t, -0.6, t1, faza=0.2, sila=1.2)
+        p = G.marsz((2.15, -9.72), 200, 0.50, 1.515, SK["crycket"], t, -0.6, t1, faza=0.2, sila=1.2)
         u = gl(t, t1 - 0.05, t1 + 0.40)
         p = C.dodaj(p, dict(tulow=(14 + 4 * u, 0, 0), biodra=(0, 0, -0.30 * u), glowa=(4 * u, 0, 0)))
         p["kier"] = 200 - 18 * u
@@ -485,7 +486,7 @@ def u8(N, D):
     la = lampa((0, 0, 0), 0.92, 210, N, 6)
 
     def grab(t):
-        p = G.marsz((-0.30, -2.75), 180, 0.30, 0.80, SK["babcia"], t, -1.0, 1.9, faza=0.2, sila=0.9)
+        p = G.marsz((-0.30, -3.30), 180, 0.30, 0.80, SK["babcia"], t, -1.0, 1.9, faza=0.2, sila=0.9)
         u = gl(t, 2.0, 2.7)
         p = klecz(p, 0.6 * u) if u > 0 else p
         p["ramieL"], p["lokiecL"] = (48, 26, 0), 30
@@ -536,9 +537,12 @@ def u9(N, D):
 
     def gra(t):
         slucha = gl(t, pk[2] + 0.22, pk[2] + 0.6)
-        p = klecz(dict(poz=(BAB[0], BAB[1], 0), kier=206))
-        p["tulow"] = (klucze(t, (0, 10), (d - 0.3, 17), (d + 0.4, 15), (ta - 0.05, 27), (ta + 0.42, 25), (pk[0] - 0.3, 12), (pk[2] + 0.2, 12), (pk[2] + 0.6, 7)), 0, 0)
+        p = klecz(dict(poz=(BAB[0] + 0.02, BAB[1] + klucze(t, (0, -0.35), (d + 0.36, -0.35), (d + 0.8, -0.52), (ta + 0.45, -0.52), (pk[0] - 0.3, -0.26)), 0), kier=206))   # odstęp od desek; do pukania podsuwa się bliżej
+        p["tulow"] = (klucze(t, (0, 10), (d - 0.3, 17), (d + 0.4, 15), (ta - 0.05, 22), (ta + 0.42, 20), (pk[0] - 0.3, 12), (pk[2] + 0.2, 12), (pk[2] + 0.6, 7)), 0, 0)
         p["glowa"] = klucze(t, (0, (-6, 14, 0)), (d, (-8, 18, 0)), (ta, (-14, 20, 0)), (ta + 0.45, (-10, 18, 0)), (pk[0] - 0.2, (2, 10, 0)), (pk[2] + 0.15, (2, 10, 0)), (pk[2] + 0.6, (0, 22, 13)))
+        # lewy bark idzie do przodu (bez tego łapa nie sięga desek), głowa zostaje przy bramie
+        sk9 = klucze(t, (0, -36), (d + 0.4, -36), (ta - 0.3, -14), (ta + 0.42, -14), (pk[0] - 0.3, -30), (pk[2] + 0.2, -30), (pk[2] + 0.6, -14))
+        p["tulow"], p["glowa"] = (p["tulow"][0], sk9, 0), (p["glowa"][0], p["glowa"][1] - sk9, p["glowa"][2])
         # lewa łapa: deska, potem puknięcia knykciami; prawa niesie i podsuwa talerz
         th = rad(78 * gl(t, d - 0.32, d + 0.34))
         nx, nz = P.DZ[0] - P.DZ[1] / 2 + 0.10, P.DZ[2] + 0.06
@@ -569,7 +573,7 @@ def u9(N, D):
         spodnica_klecz(K)
         F.nagraj(K["B"]["spodnica"], kl, loc=False, sk=True)
     G.graj(bb, gra, N, ziarno=4, mrug=(1.7, 3.35), po=po, zycie=0.6)
-    G.kamera(N, lambda t: dict(poz=(-4.95 + 0.10 * t, -2.15 + 0.05 * t, 1.45 + klucze(t, (0, 0), (2.4, 0.0), (3.2, 0.22))), cel=(klucze(t, (0, -0.10), (3, 0.0)), klucze(t, (0, -0.72), (ta + 0.3, -0.72), (pk[0] - 0.05, -0.50), (pk[2] + 0.2, -0.50), (N / KL, -0.62)), klucze(t, (0, 1.25), (d, 1.18), (ta + 0.2, 1.05), (pk[0], 1.45), (N / KL, 1.62))),
+    G.kamera(N, lambda t: dict(poz=(-4.95 + 0.10 * t, -2.15 + 0.05 * t, 1.45 + klucze(t, (0, 0), (2.4, 0.0), (3.2, 0.22))), cel=(klucze(t, (0, -0.10), (3, 0.0)), klucze(t, (0, -0.90), (ta + 0.3, -0.90), (pk[0] - 0.05, -0.64), (pk[2] + 0.2, -0.64), (N / KL, -0.76)), klucze(t, (0, 1.25), (d, 1.18), (ta + 0.2, 1.05), (pk[0], 1.45), (N / KL, 1.62))),
                                ogn=33 + 1.8 * t, przysl=1.6, ostrosc=klucze(t, (0, (0.0, -0.9, 1.6)), (d, (-0.4, -0.1, 0.9)), (ta, (-0.3, -0.6, 0.4)), (pk[0] - 0.1, (0.05, -0.7, 1.7))), reka=0.35), ((pk[0], 0.012, 0.05), (pk[1], 0.012, 0.05), (pk[2], 0.014, 0.05)))
 
 

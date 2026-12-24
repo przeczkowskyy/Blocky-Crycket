@@ -87,7 +87,7 @@ def mur(M, x0=-11.0, x1=11.0, gora=13.0, tyl=True):
     return kol
 
 
-def wrota(M, dziura=True, lancuchy=True):
+def wrota(M, dziura=True, lancuchy=True, dol_lan=2.05):
     """Dwa skrzydła na zawiasach (puste obiekty). Zwraca dict: L, P (zawiasy), deska (obluzowana), klodka."""
     W = {}
     n = 6
@@ -132,14 +132,15 @@ def wrota(M, dziura=True, lancuchy=True):
                        ((DZ[0], d / 2 + 0.5, h), (w, d, 0.1))):
             obiekt("wneka", siatka("wneka", *klocek(*r, 0.01, 1), M["czern"]), None, poz)
     if lancuchy:
-        W["klodka"] = _lancuchy(M)
+        W["klodka"] = _lancuchy(M, dol_lan)
     return W
 
 
-def _lancuchy(M):
+def _lancuchy(M, dol=2.05):
+    """dol = wysokość niższych końców łańcuchów; wyżej = kłódka nie styka się z głową klęczącej babci."""
     v, f = F.torus(0.13, 0.036, 20, 8, (0.78, 1.25))
     og = siatka("ogniwo", v, f, M["zelazo"])
-    kon = [((-PR + 0.15, -0.02, 4.75), (PR - 0.15, -0.02, 2.05)), ((PR - 0.15, -0.05, 4.75), (-PR + 0.15, -0.05, 2.05))]
+    kon = [((-PR + 0.15, -0.02, 4.75), (PR - 0.15, -0.02, dol)), ((PR - 0.15, -0.05, 4.75), (-PR + 0.15, -0.05, dol))]
     for a, b in kon:
         a, b = Vector(a), Vector(b)
         dl = (b - a).length
@@ -150,7 +151,7 @@ def _lancuchy(M):
             u = i / n
             p = a.lerp(b, u) + Vector((0, -0.10, -0.28 * 4 * u * (1 - u)))
             obiekt("ogniwo", og, None, p, q0 @ Quaternion((0, 0, 1), rad(45 + (90 if i % 2 else 0) + RNG.normal(0, 8))))
-    kl = pusty("klodka", None, (0, -0.24, 3.10))
+    kl = pusty("klodka", None, (0, -0.24, 3.10 + (dol - 2.05) / 2))
     v, f = klocek(0.72, 0.30, 0.74, 0.09, 4)
     obiekt("klodka_c", siatka("klodka", v, f, M["zelazo"]), kl, (0, 0, -0.45))
     fi = np.linspace(0, math.pi, 16)

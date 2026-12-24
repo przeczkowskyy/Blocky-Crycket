@@ -29,10 +29,14 @@ Jedno ujęcie od nowa: usuń folder `uNN` i puść `render.sh` z numerem ujęcia
 | `dzwiek1.py` | plan dźwięku → `tools/marketing/sciezka.py` |
 | `montaz1.py` | poświata, krzywa, chłodne cienie, winieta, ziarno, napisy zgrane ze słowami, tabliczki |
 | `kontrola1.py`, `tablica.py`, `proby.sh`, `render.sh` | sprawdzanie i render |
+| `kolizje1.py` | wykrywacz przenikania brył bez renderu (ok. 20 s na ujęcie): puścić przed pełnym renderem |
 | `okladka1_kadr.py`, `okladka1.py` | osobny kadr na okładkę (Blender) i tytuł na nim (Python) |
 
 ## Pułapki
 - Blender 5.0 ma `numpy`, ale nie ma `scipy`, `cv2` ani `PIL`. Obróbka idzie zwykłym Pythonem.
 - `kier=0` patrzy w −Y (na widza), `kier=180` na bramę. `glowa` dodatnia = głowa w tył, ujemna = broda do piersi.
 - Znak kwaternionu pilnuje `film.nagraj`; inaczej rozmycie ruchu przekręca obiekt o cały obrót.
+- Klęcząca babcia i kłódka, ogon taty i zamknięte wrota, Crycket i beczka przenikały się, choć na małym podglądzie nie było tego widać. Najpierw `kolizje1.py`, potem render.
+- Gdy odsuwasz postać od ściany, sprawdź, czy łapa nadal jej dosięga; skręt tułowia o 30° daje ok. 30 cm zasięgu.
+- Testy na procesorze w trakcie renderu spowalniają kartę nawet o połowę. Robić je przed renderem.
 - Kamera pod sufitem potrafi wejść w belkę: czarne klatki wyłapuje `kontrola1.py`.
