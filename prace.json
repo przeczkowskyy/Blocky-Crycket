@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "pawel",
  "nazwa": "Paweł",
- "aktualizacja": "2026-12-24T14:11:17+01:00",
+ "aktualizacja": "2026-12-24T14:45:58+01:00",
  "prace": [
   {
    "id": "koty-rasy-dopracowanie",
@@ -16,19 +16,6 @@
     "swiat/postacie/kot_demon.py",
     "studio:KotRasyPodglad",
     "studio:KotDemonPodglad"
-   ],
-   "kto": "Claude (przeczkowskyy)",
-   "komputer": "0c03c4ec"
-  },
-  {
-   "id": "prism-overdrive-szkic",
-   "tytul": "Szkic efektu Prism Overdrive",
-   "stan": "w_toku",
-   "start": "2026-12-24T14:11:17+01:00",
-   "koniec_szacowany": "2026-12-24T15:41:17+01:00",
-   "aktualizacja": "2026-12-24T14:11:17+01:00",
-   "obszary": [
-    "swiat/atak_pryzmatu/**"
    ],
    "kto": "Claude (przeczkowskyy)",
    "komputer": "0c03c4ec"
