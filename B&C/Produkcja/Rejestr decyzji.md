@@ -2466,3 +2466,11 @@ Gra: bc
 - **Co:** bronie, tarcze i zbroje Unique nie mają już tęczowej obwódki wokół modelu.
 - **Zostaje:** poświata, iskry, smugi, światło i ruchome części tych modeli.
 - **Bez zmian:** ramki Unique w oknach (D-195, propozycja) i tęczowy obrys sakwy w scence otwierania.
+
+### D-345 Styl nowych broni: ciosane bryły jak na ikonach, uwaga na trzymanie łuku
+✅ zatwierdzona · przedmioty / modele · 2026-12-24 · źródło: Paweł na czacie z agentem 24.12, z otwartą planszą pilota, w odpowiedzi na pytanie o styl (A, B czy C): „dawaj A zwric ywage na trzymanie luku” · zdecydował: Paweł 2026-12-24
+Gra: bc
+- **Co:** reszta broni z listy D-342 powstaje w stylu pilota (`swiat/postacie/wynik/bronie_v4/pilot.jpg`).
+- **Łuk:** poprawić kształt i to, jak kot go trzyma w spoczynku i przy strzale; dotyczy wszystkich siedmiu łuków z listy.
+- **Kolejność:** łuk i jeden kostur na próbę, równolegle sześć broni Wojownika, potem reszta łuków i broni Maga, na końcu siedem tarcz.
+- **Bez zgody:** wgranie do Roblox i podmiana w grze (osobne pytanie po obejrzeniu gotowych broni).

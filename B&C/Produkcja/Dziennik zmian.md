@@ -6,6 +6,11 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-24 22:48 · Claude Code u Pawła (styl nowych broni przyjęty, D-345 — nic w grze)
+- **Decyzja Pawła (24.12, czat):** „dawaj A zwric ywage na trzymanie luku” na pytanie 286.
+- **W toku:** poprawka trzymania łuku z próbnym kosturem Maga oraz sześć broni Wojownika.
+- **Pliki:** [[Rejestr decyzji]], [[Pytania otwarte]] #286, [[Zadania]].
+
 ## 2026-12-24 22:36 · Claude Code u Pawła (modele Unique bez tęczowej obwódki — w Studio, gra nieopublikowana)
 - **Polecenie Pawła (24.12, czat):** „usun tez teczowe obramowki z modeli unique w grze” (D-344).
 - **Zmiana:** 6 broni, 2 tarcze i 30 części zbroi Unique nie ma już tęczowej obwódki. Poświata, iskry, smugi i światło zostały.

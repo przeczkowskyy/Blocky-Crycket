@@ -3048,4 +3048,5 @@ Rozstrzyga: D-342
 - Opcja C: nie robić dalej, zostają dzisiejsze bronie.
 Szczegóły: plansza `swiat/postacie/wynik/bronie_v4/pilot.jpg`. W ataku broń zajmuje na ekranie więcej miejsca: kij +51%, Ostrze Serca Gaju +84%, Łuk Półksiężyca +71%, a w ciało nie wchodzi zauważalnie mocniej niż dziś. Słabe strony: miecz w spoczynku celuje klingą w kamerę i wygląda jak kryształ, a łuk w ataku przypomina sierp, bo cięciwy prawie nie widać. Agent poleca A: najpierw poprawka łuku i jeden kostur Maga na próbę, potem reszta.
 Gra: bc
-**Odpowiedź:**
+**Odpowiedź:** Paweł (czat z agentem, 2026-12-24): „dawaj A zwric ywage na trzymanie luku”.
+Rozstrzyga: D-345

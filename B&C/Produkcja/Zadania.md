@@ -50,8 +50,8 @@ tags: [produkcja, zadania]
 - [ ] Obejrzeć klapki Influencera i kołczany w walce i na telefonie · Paweł · #mały #gra/bc
 - [x] Bronie w mocniejszym stylu: pierwsza partia 12 sztuk, styl przyjęty przez Pawła (D-340) · agent Pawła · #gra/bc · ✅ 2026-12-24
 - [x] Bronie w mocniejszym stylu: trzy poprawki i Las do oceny (25 z 30 broni) · agent Pawła · #gra/bc · ✅ 2026-12-24
-- [ ] Paweł: ocenić styl trzech nowych broni z pilota (pytanie 286) · Paweł · #gra/bc
-- [ ] Bronie od nowa według ikon (D-342): pilot trzech sztuk gotowy (24.12), po ocenie stylu reszta z 24 (startowe, legendy, Unique) i siedem tarcz; wgranie dopiero po osobnej zgodzie Pawła · agent Pawła · #gra/bc
+- [x] Paweł: ocenić styl trzech nowych broni z pilota — przyjęty (D-345) · Paweł · #gra/bc · ✅ 2026-12-24
+- [ ] Bronie od nowa według ikon (D-342): pilot przyjęty (D-345), w toku trzymanie łuku z próbnym kosturem i sześć broni Wojownika, potem reszta łuków, bronie Maga i siedem tarcz; wgranie dopiero po osobnej zgodzie Pawła · agent Pawła · #gra/bc
 - [x] Paweł: ocenić styl pięciu gładkich petów Lasu — przyjęty (D-341) · Paweł · #gra/bc · ✅ 2026-12-24
 - [ ] Pety w gładkim stylu (D-341): Las, Bagno, Dżungla i Pustynia gotowe (24.12), w toku Góry i Lodowiec; wgranie dopiero po osobnej zgodzie Pawła · agent Pawła · #gra/bc
 - [x] Walka: ciosy, uniki, kryty, dymki, powiadomienia o obrażeniach i efektach; bez zmian obrażeń i szans — w Studio, sprawdzone w Play ([[Walka v2 — silnik, klasy i umiejętności]]) · agent Pawła · #gra/bc · ✅ 2026-12-24
