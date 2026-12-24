@@ -1,0 +1,20 @@
+{
+ "id": "r-20261224-154615-787b",
+ "tytul": "Święta w grze: śnieg, choinka, czapki i mniejsze efekty walki",
+ "opis_md": "**Święta w grze (D-335, polecenie Karola)**\n- Pada śnieg w miasteczku i krainach. W arenach jest rzadszy, pod dachem nie pada.\n- Na placu stoi choinka z lampkami i prezentami.\n- Karczmarz, mistrz gier, opiekunka petów i kowal mają czapki Mikołaja. To nowy, gładki model z Blendera.\n- Wszystko znika samo 7 stycznia 2027.\n\n**Mniejsze efekty w walce**\n- Overhead Smash, Shield Bash, Wild Claws, Sky Blade i Bell Slam. W chwili ciosu widać kota.\n\n**Sprawdzone:** próba eventu 7/7 przy 60 klatkach na sekundę, szybki test walk 111/111, 99 testów bez Studio.\n**Niesprawdzone:** śnieg na prawdziwym telefonie.\n\n**Stan:** w Studio, jeszcze nieopublikowane. W Studio trwa praca nad listą 22 punktów (okna, sklep, Bagno, Dżungla) i publikacja wypuściłaby ją w połowie.\n\n**Czeka na zgodę na foldery w Studio:** portrety pięciu potworów Gór i ikona gry w czapce.",
+ "kto": "Claude (Karol)",
+ "czas": "2026-12-24T15:46:15+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [
+  {
+   "typ": "plik",
+   "cel": "src/client/SwietaClient.client.luau",
+   "etykieta": "Event świąteczny"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg",
+  "zrzut_2.jpg"
+ ],
+ "gra": "bc"
+}
