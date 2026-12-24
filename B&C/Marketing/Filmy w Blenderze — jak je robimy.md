@@ -48,6 +48,8 @@ tags: [marketing, film, blender, serial, know-how, pipeline]
 | pukająca łapa zasłonięta pyskiem | gest, który niesie historię, musi mieć czystą sylwetkę: łapa bliżej kamery i poniżej pyska |
 | pierwsze klatki czarne | kamera weszła w belkę pod sufitem; po każdej zmianie kamery sprawdzić pierwszą i ostatnią klatkę |
 | kropla przy obiektywie zasłoniła jedną klatkę | nic nie rysujemy bliżej niż metr od kamery |
+| talerz sam zjeżdżał na bruk (Karol 24.12: „zbugowana i niedopracowana”) | rekwizyt rusza się tylko wtedy, gdy trzyma go łapa widoczna w kadrze; ruch prowadzi całe ciało, a nie sama dłoń |
+| ogon przechodził przez zamknięte wrota, okulary przez deskę, kot siedział w beczce | wykrywacz `kolizje1.py` na każdym ujęciu przed renderem; po odsunięciu postaci sprawdzić, czy łapa nadal sięga celu |
 | białe światło na pyszczku przy świecy | płomień ma być jasny, a światło z niego słabe |
 | deszcz zagłuszał pierwsze zdanie | pod lektorem deszcz i grzmoty cichną; mierzymy odstęp głosu od tła |
 

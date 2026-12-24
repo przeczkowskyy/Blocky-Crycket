@@ -76,7 +76,7 @@ def plan():
     d(E + "kroki.wav", [23.75, 24.40, 25.05, 25.70, 26.35, 27.0], -9, od=2.80, czas=0.42, wyjscie=0.12)
     d(E + "kroki.wav", [27.95, 28.28, 28.61, 28.94, 29.27], -14, od=3.38, czas=0.28, wyjscie=0.1, ton=5)
     d(E + "deska.wav", T["deska"], 1, wyrownaj="szczyt", przed=0.7)
-    d(E + "talerz.wav", T["talerz"], -10, od=0.30, czas=0.9, wyjscie=0.3)
+    d(E + "talerz.wav", T["talerz"] - 0.38, -9, od=0.30, czas=0.9, wyjscie=0.3)
     d(E + "p_puk.wav", list(T["puk"]), -1, wyrownaj="szczyt", przed=0.05)
     d(E + "p_odpuk.wav", list(T["odpuk"]), 4, wyrownaj="szczyt", przed=0.05)
     d(E + "sub.wav", T["odpuk"][0], -6, wyrownaj="szczyt", przed=0.05)

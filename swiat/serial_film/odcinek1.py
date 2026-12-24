@@ -531,36 +531,53 @@ def u9(N, D):
     to.rotation_quaternion = Quaternion((0, 0, 1), rad(-90))
     s = SK["babcia"]
 
+    # talerz od początku stoi na bruku po lewej stronie babci; lewa łapa (ta od kamery) odsuwa deskę, wsuwa talerz w dziurę i puka
+    START = (-0.60, -1.60)
+    tk, tp, tz, tw = ta - 0.47, ta - 0.39, ta + 0.16, ta + 0.32          # łapa na talerzu, początek pchania, koniec, łapa puszcza
+
+    def pchanie(t):                                                      # rusza ciężko, hamuje miękko
+        u = min(1.0, max(0.0, (t - tp) / (tz - tp)))
+        return u * u * (3 - 2 * u) * 0.65 + 0.35 * u ** 1.6
+
     def talerz_poz(t):
-        a = klucze(t, (ta - 0.75, (0.10, -2.05, 1.02)), (ta - 0.05, (-0.34, -1.22, 0.035)), (ta + 0.42, (TALERZ[0], TALERZ[1], 0.035)))
-        return a
+        u = pchanie(t)
+        drga = 0.006 * abs(math.sin(u * 31)) * (0 < u < 1)                   # podskakuje na fugach bruku
+        return (START[0] + (TALERZ[0] - START[0]) * u, START[1] + (TALERZ[1] - START[1]) * u, 0.035 + drga)
 
     def gra(t):
-        slucha = gl(t, pk[2] + 0.22, pk[2] + 0.6)
-        p = klecz(dict(poz=(BAB[0] + 0.02, BAB[1] + klucze(t, (0, -0.35), (d + 0.36, -0.35), (d + 0.8, -0.52), (ta + 0.45, -0.52), (pk[0] - 0.3, -0.26)), 0), kier=206))   # odstęp od desek; do pukania podsuwa się bliżej
-        p["tulow"] = (klucze(t, (0, 10), (d - 0.3, 17), (d + 0.4, 15), (ta - 0.05, 22), (ta + 0.42, 20), (pk[0] - 0.3, 12), (pk[2] + 0.2, 12), (pk[2] + 0.6, 7)), 0, 0)
-        p["glowa"] = klucze(t, (0, (-6, 14, 0)), (d, (-8, 18, 0)), (ta, (-14, 20, 0)), (ta + 0.45, (-10, 18, 0)), (pk[0] - 0.2, (2, 10, 0)), (pk[2] + 0.15, (2, 10, 0)), (pk[2] + 0.6, (0, 22, 13)))
-        # lewy bark idzie do przodu (bez tego łapa nie sięga desek), głowa zostaje przy bramie
-        sk9 = klucze(t, (0, -36), (d + 0.4, -36), (ta - 0.3, -14), (ta + 0.42, -14), (pk[0] - 0.3, -30), (pk[2] + 0.2, -30), (pk[2] + 0.6, -14))
+        w = pchanie(t)
+        p = klecz(dict(poz=(BAB[0] + 0.02, BAB[1] + klucze(t, (0, -0.35), (d + 0.36, -0.35), (tk, -0.62), (tp, -0.62), (tz, -0.52), (tw, -0.52), (pk[0] - 0.3, -0.26)), 0), kier=206))   # odstęp od desek; do pukania podsuwa się bliżej
+        p["tulow"] = (klucze(t, (0, 10), (d - 0.3, 17), (d + 0.4, 15), (tk, 30), (tp, 31), (tz, 25), (tw, 24), (pk[0] - 0.3, 12), (pk[2] + 0.2, 12), (pk[2] + 0.6, 7)), 0, 0)
+        p["glowa"] = klucze(t, (0, (-6, 14, 0)), (d, (-8, 18, 0)), (d + 0.36, (-6, 16, 0)), (tk, (2, 34, -4)), (tp, (0, 34, -4)), (tz, (4, 14, 2)), (tw, (6, 12, 3)), (pk[0] - 0.2, (2, 10, 0)), (pk[2] + 0.15, (2, 10, 0)), (pk[2] + 0.6, (0, 22, 13)))
+        # lewy bark prowadzi łapę: cofa się za talerz i idzie do przodu z pchnięciem; głowa zostaje przy bramie
+        sk9 = klucze(t, (0, -36), (d + 0.4, -36), (tk, 14), (tp, 14), (tz, -30), (tw, -30), (pk[2] + 0.2, -30), (pk[2] + 0.6, -14))
         p["tulow"], p["glowa"] = (p["tulow"][0], sk9, 0), (p["glowa"][0], p["glowa"][1] - sk9, p["glowa"][2])
-        # lewa łapa: deska, potem puknięcia knykciami; prawa niesie i podsuwa talerz
         th = rad(78 * gl(t, d - 0.32, d + 0.34))
         nx, nz = P.DZ[0] - P.DZ[1] / 2 + 0.10, P.DZ[2] + 0.06
         rog = (nx + 0.62 * math.cos(th) - 0.30 * math.sin(th), 0.0, nz - 0.62 * math.sin(th) - 0.30 * math.cos(th))
         puk = (-0.30, -0.05, 1.30)
         cof = (-0.26, -0.50, 1.37)
-        kon = klucze(t, (0, (-0.1, -0.75, 0.7)), (d - 0.34, (rog[0], -0.02, rog[2])), (d + 0.36, (rog[0], -0.02, rog[2])), (d + 0.7, (-0.35, -0.7, 0.8)), (pk[0] - 0.28, cof))
-        if t > pk[0] - 0.28:
-            z = max(1 - gl(abs(t - q), 0.0, 0.15 if t < q else 0.24) for q in pk)
-            z = max(z, 0.0)
+        q = talerz_poz(t)
+        za = (q[0] + 0.02, q[1] - 0.38, 0.27)                              # dłoń za tylnym brzegiem talerza
+        if t < d + 0.36:
+            kon = klucze(t, (0, (rog[0] + 0.05, -0.38, rog[2] + 0.05)), (d - 0.34, (rog[0], -0.02, rog[2])), (d + 0.36, (rog[0], -0.02, rog[2])))
+        elif t < tk:                                                       # łukiem nad tortem za talerz
+            u = gl(t, d + 0.36, tk)
+            a0, a1, a2 = (rog[0], -0.02, rog[2]), (-0.72, -1.15, 1.25), za
+            kon = tuple((1 - u) ** 2 * x + 2 * u * (1 - u) * y + u * u * z for x, y, z in zip(a0, a1, a2))
+        elif t < tw:
+            kon = za
+        elif t < pk[0] - 0.28:
+            u = gl(t, tw, pk[0] - 0.28)
+            kon = tuple((1 - u) ** 2 * x + 2 * u * (1 - u) * y + u * u * z for x, y, z in zip(za, (-0.45, -1.15, 0.85), cof))
+        else:
+            z = max(0.0, max(1 - gl(abs(t - q), 0.0, 0.15 if t < q else 0.24) for q in pk))
             kon = tuple(a + (b - a) * z for a, b in zip(cof, puk))
             if t > pk[2]:
                 kon = tuple(a + (b - a) * gl(t, pk[2] + 0.25, pk[2] + 0.6) for a, b in zip(kon, (0.05, -0.20, 1.30)))
         G.dlon_do(p, s, "L", kon)
-        q = talerz_poz(t)
-        w = gl(t, ta + 0.42, ta + 0.8)
-        G.dlon_do(p, s, "P", (q[0] + 0.36 + 0.25 * w, q[1] - 0.12 - 0.35 * w, q[2] + 0.16 + 0.45 * w))
-        p["dlonL"], p["dlonP"] = (klucze(t, (0, 40), (d + 0.5, 40), (pk[0] - 0.3, 5)), 0, 0), (35, 0, 0)
+        G.dlon_do(p, s, "P", (p["poz"][0] + 0.86, p["poz"][1] - 0.05, 0.50))   # druga łapa podparta z boku, poza kadrem: wystająca spod szala wygląda jak oderwana
+        p["dlonL"] = (klucze(t, (0, 40), (d + 0.4, 40), (tk, -28), (tz, -20), (tw, -10), (pk[0] - 0.3, 5)), 0, 0)
         p["oczy"] = dict(zamk=klucze(t, (0, 0.30), (pk[2] + 0.2, 0.30), (pk[2] + 0.5, 0.12)), x=klucze(t, (0, 0.03), (pk[0], 0.0), (pk[2] + 0.3, 0.02), (pk[2] + 0.6, 0.06)), z=klucze(t, (0, -0.05), (ta + 0.4, -0.06), (pk[0], 0.0)), zrenica=0.14)
         p["brwi"] = (0.01, 0.01, -9)
         p["uchoL"] = p["uchoP"] = klucze(t, (0, (22, 12)), (pk[2] + 0.1, (22, 12)), (pk[2] + 0.3, (-8, -4)))
