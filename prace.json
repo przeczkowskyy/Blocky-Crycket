@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "pawel",
  "nazwa": "Paweł",
- "aktualizacja": "2026-12-25T00:40:05+01:00",
+ "aktualizacja": "2026-12-25T00:40:17+01:00",
  "prace": [
   {
    "id": "bronie-v4-gotowosc",
@@ -23,10 +23,10 @@
    "id": "bronie-v4-gra",
    "tytul": "Nowe modele broni Wojownika do gry",
    "stan": "w_toku",
-   "etap": "Luki i nowe trzymanie do Studio",
+   "etap": "Tarcze do Studio",
    "start": "2026-12-24T23:26:01+01:00",
-   "koniec_szacowany": "2026-12-25T01:17:42+01:00",
-   "aktualizacja": "2026-12-25T00:17:42+01:00",
+   "koniec_szacowany": "2026-12-25T01:40:17+01:00",
+   "aktualizacja": "2026-12-25T00:40:17+01:00",
    "obszary": [
     "studio:BronieKlas",
     "swiat/postacie/bronie_klas_zasoby.json"
