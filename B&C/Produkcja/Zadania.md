@@ -38,7 +38,8 @@ tags: [produkcja, zadania]
   - [x] 20. Lista czarów u enchantera mieści się w oknie — w Studio · #gra/bc · ✅ 2026-12-24
   - [x] 21. Mistrz Gier: przeszkody zniknęły ze stołu, zapisana plansza nie może już spaść — w Studio; przyczyna cofnięcia u kolegi nieznana, potrzebna data · #gra/bc · ✅ 2026-12-24
   - [ ] 22. Rasa Demigod (D-334: +6% do statystyk, 399 Robuxów, zmiana rasy po zakupie) — działa w Studio; do sprzedaży brakuje karnetu w Roblox (zgoda Pawła) · #gra/bc
-- [ ] Paweł: zatwierdzić nowy model kota elfa (makieta `swiat/postacie/wynik/koty_ras_v3/elf_makieta.jpg`, opis: [[Rasy jako koty — referencje]]) · Paweł · #gra/bc
+- [x] 2026-12-24: Paweł zatwierdził nowy model kota elfa (D-337); elf podmieniony w Studio, opis: [[Rasy jako koty — referencje]] · Paweł · #gra/bc
+- [ ] Elf v3 po publikacji: obejrzeć w prawdziwej walce, na ekranie wyboru rasy i na telefonie · Paweł · #mały #gra/bc
 - [ ] Paweł: zatwierdzić sześć pozostałych nowych kotów ras (makieta `swiat/postacie/wynik/koty_ras_v3/rasy_makieta.jpg`, opis: [[Rasy jako koty — referencje]]) · Paweł · #gra/bc
 - [ ] Nowe modele kotów ras w grze (wybór rasy i kot w świecie), po zgodzie Pawła; przed podmianą sprawdzić 41 zestawów zbroi, których nie ma na komputerze Pawła · agent Pawła · #gra/bc
 - [x] Panel admina: testowanie gry w Studio (walki, animacje, sceny, okna, dane) — sprawdzone w Play (`swiat/panel_admina/README.md`) · agent Pawła · #gra/bc · ✅ 2026-12-24

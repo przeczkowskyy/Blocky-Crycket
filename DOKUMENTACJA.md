@@ -318,6 +318,7 @@ Blocky&Crycket/
 | `src/client/HUDClient.client.luau` | logika HUD: pokazanie po ekranie ładowania, animacje, dane z atrybutów, kliknięcia |
 | `src/server/PlayerStatsDefaults.server.luau` | domyślne staty gracza jako atrybuty (tymczasowo, do czasu DataStore) |
 | `src/shared/Config.luau` | wspólna konfiguracja serwera i klienta (na razie nazwa gry) |
+| `swiat/postacie/koty_ras_v3*.py` | gładkie koty ras: elf w Studio (D-337), reszta ras czeka na zgodę; wgranie, podmiana i cofnięcie: `koty_ras_v3_roblox.py` |
 | `src/shared/StrojeKota.luau` | 💡 stroje na kocie gracza: bryły przedmiotów przypinane do kości kota, osłony uszu z uszu rasy (D-183); podgląd `tools/studio/koty_zestawy_podglad.py` |
 | `src/shared/KlipyKota/` | 💡 14 klipów ruchu kota jako dane i odtwarzacz (tory jak `AnimationTrack`) — ruch kota w świecie działa także w opublikowanej grze; konwerter `tools/studio/klipy_kota_z_animsaves.py`, próba `tools/studio/klipy_kota_proba_play.py` |
 | `src/server/KotyKlatkiPorzadki.server.luau` | 💡 poza Studio usuwa na starcie foldery `AnimSaves` z `KotyRasSwiat` i `WyborKlasyModele` (91 tys. obiektów mniej dla gracza) |

@@ -1,0 +1,20 @@
+{
+ "id": "r-20261224-180105-c97e",
+ "tytul": "Nowy elf w Studio",
+ "opis_md": "Nowy elf zastąpił starego w Studio: na wyborze rasy oraz jako kot w świecie i walce. Gra nie jest jeszcze opublikowana.\n\n- **Zbroje:** 41 zestawów, których wcześniej nie dało się sprawdzić, leży na nowym elfie tak jak na starym (sprawdzone na stojąco).\n- **Test w grze:** chodzenie w zbroi, bieg, skok, cios i kula ognia działają.\n- **Niesprawdzone:** prawdziwa walka, ekran wyboru rasy na żywo i płynność na telefonie.\n- **Portret** elfa w rogu ekranu to nadal stary obrazek.\n- Stary elf jest zachowany i można do niego wrócić.",
+ "kto": "Claude (Paweł)",
+ "czas": "2026-12-24T18:01:05+01:00",
+ "rodzaj": "informacja",
+ "komponenty": [
+  {
+   "typ": "notatka",
+   "cel": "B&C/Postacie/Rasy jako koty — referencje.md",
+   "etykieta": "Koty ras"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg",
+  "zrzut_2.jpg"
+ ],
+ "gra": "bc"
+}

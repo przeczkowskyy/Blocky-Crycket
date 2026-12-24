@@ -6,6 +6,15 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-24 18:00 · Claude Code u Pawła (nowy elf podmieniony w Studio, gra nieopublikowana)
+- **Zgoda Pawła (24.12, czat):** „tak wgraj elfa” → D-337.
+- **Zrobione:** model wgrany do Roblox i podmieniony na wyborze rasy oraz jako kot w świecie i walce. Kości, klipy i zaczepy bez zmian. Kopia starego elfa jest w ServerStorage/KotyRasKopiaPrzedV3.
+- **Hełmy:** osłony uszu biorą kolor hełmu także na nowych uszach z teksturą (`StrojeKota`, `StrojeKotaSiatki`, wdrożone w Studio).
+- **Sprawdzone:** 41 zestawów, których nie było na komputerze, obejrzanych na stojąco na nowym i starym elfie. W Play: chodzenie w zbroi i siedem klipów, w tym cios i kula ognia.
+- **Niesprawdzone:** prawdziwa walka, ekran wyboru rasy na żywo, telefon. Portret elfa na HUD to nadal stary obrazek.
+- **Otwarte:** publikacja gry; pozostałe sześć ras czeka na zgodę.
+- **Pliki:** `swiat/postacie/koty_ras_v3_roblox.py`, `koty_ras_v3_zasoby.json`, `wynik/koty_ras_v3/elf_studio.jpg`, `elf_w_grze.jpg`; notatki [[Rasy jako koty — referencje]], [[Zadania]], [[Rejestr decyzji]].
+
 ## 2026-12-24 17:52 · Claude Code u Pawła (sześć pozostałych kotów ras w stylu nowego elfa — makieta do zatwierdzenia, nic w grze)
 - **Prośba Pawła (24.12, czat):** przebudować wszystkie koty pod styl nowego elfa. Aktualne zbroje mają pasować, a w razie potrzeby przerobić zbroje pod nowe modele.
 - **Zrobione:** gładkie modele człowieka, półboga, goblina, mrocznego elfa, orka i demona. Głowa zostaje kanciasta. Kości, klipy i chwyty bez zmian.

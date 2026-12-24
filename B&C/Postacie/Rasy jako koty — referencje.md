@@ -14,14 +14,17 @@ tags: [postacie, rasy, kot-mag, modele]
 - Wymiary, kości i klipy zawsze z `swiat/postacie/kot_mag.py` (wariant = nowy plik, który wczytuje Kota-Maga i zmienia paletę oraz dodaje cechy; pliku Karola nie zmieniamy).
 - Dwie wersje każdej rasy (Paweł 23.11): w pełnym stroju jak na referencji i w stroju podstawowym (koszulka i spodenki, bez przedmiotów).
 
-## Gładkie modele v3, na razie elf (24.12, czeka na zgodę Pawła)
+## Gładki elf v3 — w Studio od 24.12 (D-337)
 Paweł 24.12: ulepszyć modele kotów ras; najpierw sam elf i makieta, reszta ras i gra dopiero po „zatwierdzam”.
-- **Makieta:** `swiat/postacie/wynik/koty_ras_v3/elf_makieta.jpg` (dziś i nowy w tych samych ujęciach, wzór, trzy zbroje, wynik kontroli). Nic nie jest wgrane do gry.
+- **Makieta:** `swiat/postacie/wynik/koty_ras_v3/elf_makieta.jpg` (dziś i nowy w tych samych ujęciach, wzór, trzy zbroje, wynik kontroli).
 - **Uwagi Pawła do elfa:** oczy mają być kreskówkowe, nie realistyczne; włosy nie mogą leżeć na czole i mają mieć jeden odcień, bez jaśniejszych miejsc. Propozycja agenta: trzymać się tego także przy następnych rasach.
 - **Budowa:** 29 gładkich siatek zamiast 112 klocków, ok. 20,9 tys. trójkątów, jedna tekstura z kolorami. Kości, klipy, chwyty i wymiary bez zmian. Pliki: `swiat/postacie/koty_ras_v3.py`, `koty_ras_v3_blender.py`, `koty_ras_v3_plansza.py`.
 - **Zasada pasowania zbroi:** nowe ciało nie wystaje poza dzisiejsze i nie jest od niego wyraźnie mniejsze tam, gdzie widać wnętrze zbroi. Nazwy części włosów i uszu zostają, bo po nich hełmy chowają włosy.
 - **Kontrola:** 47 z 88 zestawów ma pliki na komputerze Pawła. W 45 nic nie przebija; pod opaskami `bagno_lowca_wazek` i `dzungla_banan` włosy wystają najwyżej o 0,03 studa. W ruchu i klipach walki klasy 27 zestawów wypada nie gorzej niż dziś, a w 20 kot wchodzi w zbroję najwyżej o 0,07 studa głębiej: w 16 to ogon w rękawie w chwili oberwania (w dwóch zmierzonych dokładniej dzisiejszy wchodzi tam na 0,30, nowy na 0,34). Film z animacjami robi komenda `koty_ras_v3.py film elf` (plik `elf_animacje.mp4` tylko u Pawła). Broń i tarcze: 20 sprawdzonych, żadna gorzej niż dziś.
-- **Niesprawdzone:** 41 zestawów bez plików (Pustynia, Góry, epickie i legendarne z Lasu, dwa z Dżungli, trzy Unique) oraz wygląd w Studio i na telefonie. Zrobić przed podmianą w grze.
+- **Wdrożenie (24.12, D-337):** elf podmieniony w `KotyRasSwiat` (świat i walka) i `WyborKlasyModele` (wybór rasy). Zrzuty: `wynik/koty_ras_v3/elf_w_grze.jpg` i `elf_studio.jpg`. Gra nie jest jeszcze opublikowana.
+- **Jak wgrać kolejną rasę albo cofnąć:** `swiat/postacie/koty_ras_v3_roblox.py` (`wgraj`, `wstaw`, `podmien`, `cofnij`). Stare klocki elfa są w ServerStorage/KotyRasKopiaPrzedV3.
+- **41 zestawów bez plików:** założone w Studio na nowego i starego elfa, na zrzutach z przodu i z tyłu nic nie przebija. W ruchu ich nie sprawdzano.
+- **Niesprawdzone:** prawdziwa walka, ekran wyboru rasy na żywo i płynność na telefonie.
 
 ## Gładkie modele v3: pozostałe sześć ras (24.12, czeka na zgodę Pawła)
 Paweł 24.12 (czat): przebudować wszystkie koty w stylu nowego elfa, z nowymi referencjami w tym stylu. O zbrojach: „musimy tak dostosowac modele zeby aktualne zbroje itp pasowaly do nich ew przerobic zbroje pod nowe modele”.

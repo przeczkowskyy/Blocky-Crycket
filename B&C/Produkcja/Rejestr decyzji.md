@@ -2398,3 +2398,11 @@ Gra: bc
 - **Grafiki:** zgoda na wgranie grafik sklepu, 15 ikon petów i poprawionej białej pigułki do Roblox.
 - **Siła setu:** limit z D-333 (ok. 2,4 godziny oszczędzonej gry) dalej obowiązuje, więc przez ulepszanie set startuje trochę słabszy.
 - **Jeszcze bez zgody:** wgranie modeli 3D, założenie produktów w Roblox i włączenie sprzedaży.
+
+### D-337 Nowy gładki model elfa zastępuje elfa z klocków w grze
+✅ zatwierdzona · postacie / modele · 2026-12-24 · źródło: Paweł na czacie z agentem 24.12, po obejrzeniu makiety i filmu z animacjami: „tak wgraj elfa” · zdecydował: Paweł 2026-12-24
+Gra: bc
+- **Co:** elf z makiety `swiat/postacie/wynik/koty_ras_v3/elf_makieta.jpg` zastępuje dzisiejszego na wyborze rasy i jako kot w świecie i walce.
+- **Bez zmian:** kości, animacje, chwyt broni i wymiary, żeby pasowały wszystkie obecne zbroje.
+- **Zgoda obejmuje:** wgranie modelu do Roblox i podmianę w Studio.
+- **Bez zgody:** publikacja gry i pozostałe sześć ras (osobna makieta).

@@ -326,6 +326,9 @@ local function oslonyUszu(model: Instance, kolor: string, srodekKolor: string, r
 						end
 					end
 					local rel = kosc.CFrame:ToObjectSpace(p.CFrame)
+					if k:IsA("MeshPart") then
+						k.TextureID = "" -- koty v3 mają uszy z teksturą futra: osłona bierze kolor hełmu
+					end
 					k.Name = string.format("oslona_%s_%02d", nazwa, i)
 					k.Size = p.Size * SKALA_OSLONY
 					k.CFrame = kosc.CFrame * (CFrame.new(srodek + (rel.Position - srodek) * SKALA_OSLONY) * rel.Rotation)
