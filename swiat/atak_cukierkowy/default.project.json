@@ -45,6 +45,9 @@
         },
         "AbyssalReaper": {
           "$path": "../atak_otchlani/zrodla/Atak"
+        },
+        "PrismOverdrive": {
+          "$path": "../atak_pryzmatu/zrodla/Atak"
         }
       }
     },

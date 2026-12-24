@@ -108,6 +108,24 @@ python -B tools/szkic_vfx.py film <Efekt> <folder poza repo>            # dział
 - **Czerń widać dopiero na jaśniejszym tle** i z fioletowym brzegiem.
 - **Czas największej zmiany** w `szkic_vfx.py film` jest przy pętli ok. 10 s podany błędnie. Sprawdź chwilę na klatkach filmu.
 
+## Postać, piłka i film z przezroczystością (Prism Overdrive, `swiat/atak_pryzmatu`)
+- **Przezroczysty film:** `szkic_vfx.py alfa <efekt> <wyniki> 0 <koniec> 60` robi każdą klatkę na czarnym i szarym tle, a krycie liczy z różnicy. Światło i szkło wychodzą półprzezroczyste, bez zielonych brzegów. Z klatek PNG ffmpeg składa ProRes 4444 i czystą wersję na `#00FF00`.
+- **Warunek:** efekt bez `ParticleEmitter` (sama funkcja czasu), a tło w `Studio.luau` czyta atrybut `TloKolor`. Emiter dałby na obu tłach inne cząstki.
+- **Zginanie kolana:** kierunek kolana to ćwierć obrotu od osi nogi w płaszczyźnie kroku. Stały kierunek „do przodu” przeskakuje, gdy noga idzie w górę.
+- **Obiekt z dwoma czubkami** (kryształ) wybiera czubek raz, w chwili dokowania. Wybór w każdej klatce daje nagły obrót o 180°.
+- **Kopnięcie ma być czytelne:** ręce z dala od nogi, błysk mniejszy od pryzmatu, a obręcze pękają w miejscu i nie lecą za piłką.
+- **Jedna prawdziwa piłka:** pełna i nieprzezroczysta. Złudzenia są półprzezroczyste, mniejsze i mają własne tory.
+- **Odłamki w kadrze:** lecące ku kamerze wypadają dołem. Miękki limit w układzie kamery (`wKadrze`) zatrzymuje je przed brzegiem.
+
+## Wstawka z nazwą ataku (jak w anime, `Wstawka.luau` w `swiat/atak_pryzmatu`)
+- **Nie wydłuża ataku** (Paweł, 24.12): leci równolegle z zamachem na skośnej planszy, tam gdzie akurat nic się nie dzieje. Zawodnik i pryzmat są cały czas widoczne.
+- **Kończy ją kopnięcie:** plansza pęka w tej samej chwili co pryzmat i odsłania bramkę na lot piłki.
+- **Znaki to siatki, nie `TextLabel`:** `napis.py` zamienia font (Reggae One, licencja OFL) na trójkąty. Trzy warstwy: lico, jasna i ciemna obwódka.
+- **Układ kamery:** x i y w połowach wysokości kadru, każda warstwa na swojej odległości. Napisy dopasowują się do proporcji ekranu.
+- **Bez maski:** linie pędu lecą wzdłuż brzegu planszy, więc nigdy go nie przecinają. Zbliżenie to druga kopia postaci, bez nóg i dłoni.
+- **Biel liter przygaś** do ok. 0,78 i osłab bloom na czas napisów. W Edit wyglądały dobrze, a w Play poświata zjadała obwódkę.
+- **Nagrywanie miesza w podglądzie:** `play`, `film` i `alfa` przejmują okno. Uprzedź człowieka, a po przerwaniu przywróć `Tempo` = 1 i skasuj `TloKolor`.
+
 ## Zanim efekt trafi do gry
 - Szkic ma w szczycie ok. 170 włączonych `Beam`. To za dużo na telefon: zetnij do budżetu ze `SKILL.md`, zaczynając od iskier i podwójnych warstw.
 - Sprawdź kolory na jasnej krainie. Ciemne tło szkicu schlebia każdemu efektowi.

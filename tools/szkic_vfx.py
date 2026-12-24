@@ -11,6 +11,7 @@ python -B tools/szkic_vfx.py wgraj                                # Edit: wszyst
 python -B tools/szkic_vfx.py klatki <efekt> <wyniki> 0.2 0.4 …    # Edit: arkusz klatek
 python -B tools/szkic_vfx.py play <efekt> <wyniki> 0.2 0.4 …      # działające Play: wierny obraz
 python -B tools/szkic_vfx.py film <efekt> <wyniki>                # działające Play: film 60 kl./s i pomiar szwu
+python -B tools/szkic_vfx.py alfa <efekt> <wyniki> [od] [do] [kl/s] # działające Play: klatki PNG z przezroczystością (efekt bez emiterów)
 """
 import glob, json, os, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -140,6 +141,47 @@ def film(o, efekt, out):
         k, d[k - 1], np.round(np.r_[d[k - 4:k - 1], d[k:k + 3]], 2).tolist(), d[:k].max(), (d[:k].argmax() / 60 + dl * 0.8 + 0.92) % dl))
 
 
+def alfa(o, efekt, out, od=0.0, do=None, fps=60):
+    """Każda klatka na czarnym i na szarym tle (atrybut TloKolor w Studio.luau efektu). Z różnicy wychodzi krycie."""
+    import io
+    import numpy as np
+    from concurrent.futures import ThreadPoolExecutor
+    from PIL import Image
+    wybierz(o, efekt)
+    if do is None:
+        do = float(o.luau("local m=require(game.ReplicatedStorage.Efekty.%s) return m.FILM or m.DLUGOSC" % efekt, "Client"))
+    n0, n1 = round(od * fps), round(do * fps)
+    zdj = lambda: o.s.call("screen_capture", dict(capture_id="k", datamodel_type="Client", studio_id=o.id))["images"][0]
+
+    def licz(nr, cz, sz):
+        c, s = (np.asarray(Image.open(io.BytesIO(x)).convert("RGB"), np.float32) / 255 for x in (cz, sz))
+        # samo tło: mediana pasa u góry kadru
+        tc, ts = np.median(c[:6], axis=(0, 1)), np.median(s[:6], axis=(0, 1))
+        a = 1 - ((s - c) / (ts - tc)).mean(2)
+        a = np.clip((a - 0.03) / 0.94, 0, 1)
+        c = np.clip(c - tc, 0, 1)
+        a = np.maximum(a, np.where(c.max(2) > 0.035, c.max(2), 0))  # światło dodawane: krycie co najmniej równe jasności
+        rgb = np.where(a[..., None] > 0, c / np.maximum(a, 1e-3)[..., None], 0)
+        Image.fromarray((np.dstack([np.clip(rgb, 0, 1), a]) * 255 + 0.5).astype(np.uint8), "RGBA").save(
+            os.path.join(out, "a%04d.png" % nr), compress_level=1)
+
+    ust = "local w=workspace w:SetAttribute('TloKolor',Color3.fromRGB(%d,%d,%d)) %s for _=1,2 do game:GetService('RunService').PreRender:Wait() end"
+    o.luau("local w=workspace w:SetAttribute('BezPrzyciskow',true) w:SetAttribute('Tempo',0)", "Client")
+    with ThreadPoolExecutor(4) as pula:
+        zad = []
+        try:
+            for nr in range(n0, n1):
+                o.luau(ust % (0, 0, 0, "w:SetAttribute('UstawCzas',%f)" % (nr / fps)), "Client")
+                cz = zdj()
+                o.luau(ust % (110, 110, 110, ""), "Client")
+                zad.append(pula.submit(licz, nr, cz, zdj()))
+        finally:
+            o.luau("local w=workspace w:SetAttribute('TloKolor',nil) w:SetAttribute('Tempo',1) w:SetAttribute('BezPrzyciskow',nil)", "Client")
+        for z in zad:
+            z.result()
+    print("klatek:", len(zad))
+
+
 def arkusz(out, czasy, kol=3, W=640):
     from PIL import Image, ImageDraw
     ims = [Image.open(os.path.join(out, "k%03d.jpg" % round(t * 100))).convert("RGB") for t in czasy]
@@ -154,7 +196,7 @@ def arkusz(out, czasy, kol=3, W=640):
 
 def main():
     a = sys.argv[1:]
-    if not a or a[0] not in ("wgraj", "klatki", "play", "film") or (a[0] != "wgraj" and len(a) < 3):
+    if not a or a[0] not in ("wgraj", "klatki", "play", "film", "alfa") or (a[0] != "wgraj" and len(a) < 3):
         sys.exit(__doc__)
     with SM.StudioMCP(timeout=90) as s:
         o = Okno(s)
@@ -164,6 +206,8 @@ def main():
         if efekt not in zrodla()[0]:
             sys.exit("Nie ma efektu %s. Są: %s" % (efekt, ", ".join(zrodla()[0])))
         os.makedirs(out, exist_ok=True)
+        if a[0] == "alfa":
+            return alfa(o, efekt, out, *czasy)
         if a[0] == "film":
             return film(o, efekt, out)
         (klatki if a[0] == "klatki" else play)(o, efekt, out, czasy)

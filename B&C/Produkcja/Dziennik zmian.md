@@ -6,6 +6,17 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-24 14:45 · Claude Code u Pawła (szkic „Prism Overdrive” ze wstawką — nic w grze)
+- **Prośba Pawła (24.12, czat):** atak piłkarski według arkusza „Prism Overdrive” (osiem kadrów) i promptu: tylko zawodnik, piłka, bramka i efekt, bez tła.
+- **Szkic:** kryształy budują pryzmat wokół piłki, kopnięcie rozbija go na setki odłamków, jedna prawdziwa piłka leci wśród złudzeń, wybuch w bramce; pętla 10,4 s.
+- **Wstawka (Paweł, 24.12):** jak w anime: zbliżenie na twarz, znaki 虹晶突破, czytanie i nazwa. Leci równolegle z zamachem, nie wydłuża ataku i pęka w chwili kopnięcia.
+- **Znaki:** nazwę 虹晶突破 („przełamanie tęczowego kryształu”) wymyślił agent. Przed publikacją ma ją sprawdzić ktoś, kto zna japoński.
+- **Narzędzie:** `szkic_vfx.py alfa` składa film z przezroczystością z klatek na dwóch tłach.
+- **Sprawdzone:** Play na komputerze Pawła, 59 kl./s; skoki ruchu i szew pętli zmierzone; pięć efektów przełącza się bez błędów pamięci.
+- **Niesprawdzone:** telefon, jasna kraina i inne proporcje ekranu. Efekt ma ok. 480 części i 680 wstęg w puli, a buduje się ok. 4 s.
+- **Otwarte:** do czego ma służyć (gra nie ma dziś piłki nożnej) i czy wchodzi do gry (decyzja Pawła albo Karola).
+- **Pliki:** `swiat/atak_pryzmatu/`, wpis w `swiat/atak_cukierkowy/default.project.json`, `tools/szkic_vfx.py`, skill `animacje-i-efekty` (`references/plynny-efekt.md`); plik `.rbxl` i filmy tylko u Pawła.
+
 ## 2026-12-24 14:07 · Karol i Claude Code (serial: zgoda na odcinek 1 i nowa oś historii)
 - **Decyzja Karola (24.12, czat):** serial robimy. Oś to szukanie taty, nie mleko; po siedmiu latach przychodzi poszlaka od babci; więcej mroku i haków; dźwięk bardzo ważny.
 - **Wygląd (Karol):** filmowy i inny niż w grze, z profesjonalną animacją. Odcinek powstaje w Blenderze.
