@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "pawel",
  "nazwa": "Paweł",
- "aktualizacja": "2026-12-24T20:44:30+01:00",
+ "aktualizacja": "2026-12-24T20:47:12+01:00",
  "prace": [
   {
    "id": "bronie-v3-las",
@@ -34,12 +34,32 @@
    "komputer": "0c03c4ec"
   },
   {
+   "id": "lionheart-gra",
+   "tytul": "Set LIONHEART do gry, produkty sklepu",
+   "stan": "w_toku",
+   "start": "2026-12-24T20:47:12+01:00",
+   "koniec_szacowany": "2026-12-24T21:47:12+01:00",
+   "aktualizacja": "2026-12-24T20:47:12+01:00",
+   "obszary": [
+    "model:set_lionheart",
+    "swiat/postacie/tarcze_gra.py",
+    "swiat/postacie/zbroje_gladkie.py",
+    "swiat/postacie/bronie_klas.py",
+    "src/shared/SklepRobuxDane.luau",
+    "studio:ZbrojeKota",
+    "studio:BronieKlas"
+   ],
+   "kto": "Claude (przeczkowskyy)",
+   "komputer": "0c03c4ec"
+  },
+  {
    "id": "pety-v3-bagno",
    "tytul": "Pety v3: poprawki Lasu i Bagno",
    "stan": "w_toku",
+   "etap": "poprawki Lasu",
    "start": "2026-12-24T20:43:39+01:00",
    "koniec_szacowany": "2026-12-24T22:13:39+01:00",
-   "aktualizacja": "2026-12-24T20:43:39+01:00",
+   "aktualizacja": "2026-12-24T20:45:48+01:00",
    "obszary": [
     "swiat/postacie/pety_v3*.py",
     "swiat/postacie/wynik/pety_v3/**"
