@@ -6,6 +6,13 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-24 22:05 · Claude Code u Pawła (pety Dżungli w gładkim stylu — nic w grze)
+- **Zrobione według D-341:** pięć petów Dżungli: Pineapplet, Lazy Sloth, Toucanet, Ruin Idol, Jaguar Cub. Do tego perła wydry, płomyk Wispa i liście Cattaila.
+- **Słabiej:** kapelusz tukana unosi się w skoku, a czubek płomyka Wispa zasłania dach klatki.
+- **W toku:** Pustynia i poprawka kapelusza.
+- **Niesprawdzone:** wygląd w Roblox, telefon i efekty petów (świecące części).
+- **Pliki:** `swiat/postacie/pety_v3_dzungla.py`, `pety_v3_bagno.py`, plansza `swiat/postacie/wynik/pety_v3/dzungla_makieta.jpg`.
+
 ## 2026-12-24 22:05 · Claude Code u Karola (serial: scenariusz odcinka 3 — propozycja)
 - **Polecenie Karola (24.12, czat):** „Zaplanuj w międzyczasie scenariusz trzeciego odcinka”.
 - **Odcinek 3, „My First Boss Fight”:** Crycket i Blocky przechodzą na drugą stronę bramy, znajdują siedem świeczek taty i przegrywają ze Strażnikiem Gaju w jedną sekundę. Kończy babcia z drutami jak z mieczami.

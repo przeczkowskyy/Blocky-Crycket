@@ -69,7 +69,7 @@ def palkus(m):
         noga = m.kapsula((zn * 0.34, 1.35, 0.0), (zn * 0.66, 0.35, 0.08), 0.33, 0.3)
         stopa = m.kostka((zn * 0.7, 0.27, 0.32), (0.95, 0.52, 1.35), 0.24)
         m.b("Noga" + st, "Noga" + st, [(noga, ZI), Cz(stopa, ZI_C, 0.06)], tri=220, cien="2E5A2A")
-        lisc = _platek(m, [(zn * 0.4, 2.55, 0.25), (zn * 1.35, 3.0, 0.35), (zn * 2.28, 3.33, 0.35), (zn * 2.95, 3.05, 0.25), (zn * 3.3, 2.35, 0.15)],
+        lisc = _platek(m, [(zn * 0.4, 2.7, 0.25), (zn * 1.3, 2.78, 0.35), (zn * 2.12, 2.42, 0.35), (zn * 2.7, 1.82, 0.25), (zn * 3.02, 1.05, 0.15)],
                        (0.26, 0.55, 0.62, 0.42, 0.02), (0.2, 0.17, 0.15, 0.12, 0.05), ZI, LIM, n=(0, 0, 1))
         m.b("Reka" + st, "Reka" + st, [lisc], tri=360, h=0.022, cien="2E5A2A", moc=0.3)
     szpic = m.wstega([(0, 8.7, 0), (0, 9.5, 0), (0.14, 10.35, 0)], (0.3, 0.27, 0.02), (0.28, 0.24, 0.03))
@@ -282,13 +282,14 @@ def ognik(m):
     m.b("Kolko", "Kolko", [(m.torus((0, 10.28, 0), 0.56, 0.19, (90, 0, 0)), "E8AC3C")], tri=170, h=0.018, cien="6A3A10")
 
     # płomyk z twarzą
-    fl = B.suma(m.kula((0, 5.15, 0.25), (3.9, 3.3, 3.8)), m.kapsula((-1.0, 5.6, 0.1), (-1.5, 6.85, 0.1), 0.62, 0.1),
-                m.kapsula((1.0, 5.6, 0.1), (1.5, 6.85, 0.1), 0.62, 0.1), k=0.3 * s)
+    fl = B.suma(m.kula((0, 5.15, 0.25), (4.05, 3.4, 3.85)), m.kapsula((-1.0, 5.6, 0.1), (-1.55, 6.7, 0.1), 0.6, 0.1),
+                m.kapsula((1.0, 5.6, 0.1), (1.55, 6.7, 0.1), 0.6, 0.1), k=0.3 * s)
 
     def ogien(P, N):
         x, y, z = (P / s).T
         K = np.tile(B.hexc(OG), (len(P), 1))
         K = B.mies(K, B.hexc(OG_J), B.gl(1.15, 0.55, np.hypot(x / 1.55, (y - 4.55) / 1.25)) * (z > 0.3))
+        K = B.mies(K, B.hexc("F0FFF0"), B.gl(1.15, 0.35, np.hypot(x / 1.35, (y - 4.75) / 1.25)) * (z > 0.3))
         return B.mies(K, B.hexc(OG_C), B.gl(6.0, 6.9, y))
     m.b("Plomien", "Plomien", [(fl, malowane(ogien, *_rumience(m, fl, 1.4, 4.42, 0.34, 0.22), m.luk(fl, 4.34, 0.95, 0.3, 0.13, "07452A")))],
         tri=1000, h=0.028, uv=1.45, cien="0E6A48", moc=0.3)
@@ -300,8 +301,8 @@ def ognik(m):
         zn = 1 if br.nazwa.endswith("L") else -1
         c, n = m.punkt(fl, zn * 0.86, 5.2)
         br.cz[0].kol = malowane(br.cz[0].kol, B.gwiazdka_malowana(c, n, 0.4 * s, "FFE04A", ramion=4, wciecie=0.3))
-    czub = B.suma(m.kula((0, 6.45, 0.05), (2.2, 1.5, 2.1)), m.kapsula((0, 6.5, 0.05), (-0.22, 7.1, 0.05), 0.68, 0.34),
-                  m.kapsula((-0.22, 7.1, 0.05), (0.2, 7.5, 0.05), 0.34, 0.07), k=0.25 * s)
+    czub = B.suma(m.kula((0, 6.35, 0.45), (2.2, 1.6, 2.1)), m.kapsula((0, 6.45, 0.7), (-0.32, 6.9, 1.15), 0.7, 0.36),
+                  m.kapsula((-0.32, 6.9, 1.15), (0.3, 7.35, 1.45), 0.36, 0.08), k=0.25 * s)
     m.b("Plomyk", "Plomyk", [(czub, B.przejscie((OG, OG, OG_J), od=6.2 * s, do=7.5 * s))], tri=380, h=0.02, cien="0E6A48", moc=0.25)
 
     gora = _lancuch(m, [(0.0, 2.62, 0), (0.05, 2.25, 0), (0.48, 1.72, 0), (0.55, 1.2, 0)], [0.9, 1.22, 0.98, 0.72], k=0.2)
@@ -372,9 +373,9 @@ def perlowa_wydra(m):
     def perla(P, N):
         q = P / s - (0, 2.9, 2.7)
         x, y = q[:, 0], q[:, 1]
-        K = np.tile(B.hexc("C6BCEC"), (len(P), 1))
-        K = B.mies(K, B.hexc("9A86DC"), B.gl(0.0, -1.3, y - x * 0.35))
-        K = B.mies(K, B.hexc("FFC4E2"), B.gl(1.0, 0.5, np.hypot((x - 0.85) / 0.55, (y - 0.05) / 0.85)))
+        K = np.tile(B.hexc("B8D8F4"), (len(P), 1))
+        K = B.mies(K, B.hexc("6F9AD8"), B.gl(0.0, -1.3, y - x * 0.35))
+        K = B.mies(K, B.hexc("FFC4E2"), B.gl(1.0, 0.5, np.hypot((x - 0.82) / 0.24, (y + 0.05) / 0.44)))
         K = B.mies(K, np.ones(3), B.gl(1.0, 0.78, np.hypot((x + 0.55) / 0.46, (y - 0.68) / 0.33)))
         return B.mies(K, np.ones(3), B.gl(1.0, 0.75, np.hypot((x + 0.98) / 0.16, (y - 0.12) / 0.2)))
     m.b("Perla", "Perla", [(el, perla)], tri=420, h=0.03, uv=1.3, bez_cienia=True, polysk=0.2)
