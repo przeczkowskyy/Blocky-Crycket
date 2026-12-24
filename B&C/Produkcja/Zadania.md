@@ -9,9 +9,10 @@ tags: [produkcja, zadania]
 ## 🔥 Teraz (Sprint 1 — fundament Fazy 1)
 - [ ] **Crycket 11 — prototyp piłkarski** ([[Crycket 11]]) · agent Pawła · #średni · #gra/wytwornia
   - [x] Boisko, prowadzenie piłki, ładowanie i skille grające na boisku — w Studio · #gra/wytwornia · ✅ 2026-12-24
-  - [ ] Zero Hour na boisku · #gra/wytwornia
+  - [x] Zero Hour na boisku · #gra/wytwornia · ✅ 2026-12-25
+  - [x] Baza gry: szatnia, trzy założone skille pod jednym przyciskiem, licznik mocy, aura z cyfrą, dwa arkusze UI — w Studio · #gra/wytwornia · ✅ 2026-12-25
   - [ ] Dźwięki dla wszystkich par (wgranie po „tak” Pawła) · #gra/wytwornia
-  - [ ] Próba na telefonie i na padzie · #gra/wytwornia
+  - [ ] Próba na prawdziwym telefonie i na padzie (układ na małym telefonie sprawdzony w symulatorze 25.12) · #gra/wytwornia
 - [ ] **Event świąteczny (D-335)** · agent: Karol · #wysoki · #gra/bc
   - [x] Śnieg, choinka na placu, czapki u mieszkańców — w Studio, próba w Play 7/7 · #gra/bc · ✅ 2026-12-24
   - [x] Czapki od nowa: gładki model z Blendera zamiast klocków (uwaga Karola) — w Studio · #gra/bc · ✅ 2026-12-24

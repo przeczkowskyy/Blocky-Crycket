@@ -1,7 +1,7 @@
 -- Zero Hour: wygląd planszy strzelca (ciemna morska zieleń i mosiądz) i dane skilla.
 local RGB = Color3.fromRGB
 return {
-	NAZWA = "Zero Hour", moc = 99000, godlo = 1, -- który z czterech znaków stoi na pasie z nazwą
+	NAZWA = "Zero Hour", moc = 84000, godlo = 1, -- który z czterech znaków stoi na pasie z nazwą
 	pasy = { { 0, RGB(255, 226, 150) }, { 0.08, RGB(24, 126, 124) }, { 0.9, RGB(14, 82, 88) }, { 2.0, RGB(8, 44, 54) }, { 4.3, RGB(20, 86, 90) } },
 	linie = { RGB(64, 176, 168), RGB(255, 214, 124), RGB(30, 128, 128), RGB(4, 30, 38) },
 	slonce = { RGB(255, 236, 178), RGB(238, 172, 70) }, krag = { RGB(255, 232, 160), RGB(110, 206, 196) },

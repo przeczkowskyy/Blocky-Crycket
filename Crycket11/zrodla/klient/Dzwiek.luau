@@ -66,6 +66,12 @@ end
 function D.cisza()
 	for _, g in glosy do if g.IsPlaying then g:Stop() end end
 end
+local skok = glos("Poziom", "rbxasset://sounds/volume_slider.ogg", 0.8)
+function D.poziom(i) -- nowy poziom mocy: ten sam dźwięk coraz wyżej
+	if not skok.IsReady then return end
+	skok.PlaybackSpeed, skok.TimePosition = 0.8 + 0.3 * i, 0
+	skok:Play()
+end
 local nr = 0
 function D.dotyk(sila) -- łapa trąca piłkę
 	nr = nr % #tup + 1

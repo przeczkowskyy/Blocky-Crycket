@@ -6,6 +6,15 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-25 00:26 · Claude Code u Pawła (Crycket 11: szatnia, moc z aurą i trzy założone skille — osobny plik Studio, nic w BLOCKY & CRYCKET)
+- **Polecenie Pawła (25.12, nagranie):** dwa arkusze UI, skille pod jednym przyciskiem, pasek mocy jak w Overwatchu, aura z cyfrą wokół kotka, do trzech założonych skilli zależnie od siły i poczekalnia, z której kotek wychodzi. Zgoda na wgrywanie: „wszystko wgrywaj, co tam potrzebujesz”.
+- **Zrobione:** wszystkie sześć punktów, w Studio. Doszedł też Zero Hour, więc na boisku gra pięć strzałów i trzy obrony.
+- **Wgrane do Roblox:** 28 grafik interfejsu z dwóch arkuszy (6 kredytów Higgsfield).
+- **Liczby dobrane przez agenta (`propozycja`):** pełna moc po ok. 14 s biegu z piłką, progi 33/67/100%, szansa na gola 45/60/80%.
+- **Sprawdzone w Play:** szatnia i powrót do niej, zmiana skilli myszką, odmowa za silnego skilla, wszystkie pięć strzałów, SKIP, układ na małym telefonie (symulator). Ok. 59 klatek na sekundę po strzale, konsola czysta.
+- **Niesprawdzone:** prawdziwy telefon, pad, każda para strzału z obroną, japońskie napisy. Galaxy Yarn i Cardboard Titan nadal bez własnych dźwięków.
+- **Pliki:** `Crycket11/`, `assets/processed/Crycket11/`, `assets/manifest.json`, [[Crycket 11]], [[Zadania]].
+
 ## 2026-12-25 00:02 · Claude Code u Karola (twórcy: plan pod premierę za ok. 3 dni; nikt nic nie dostał)
 - **Karol (24.12, czat):** „Gra wejdzie do publikacji ogólnej za około 3 dni”, czyli ok. 27.12.
 - **Zalecenie agenta (`propozycja`, zmienione):** pisać od dnia premiery w dwóch falach, najpierw 3 twórców, dwa dni później 7. Dawne „7–10 dni przed premierą” już się nie zmieści.

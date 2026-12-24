@@ -1,7 +1,7 @@
 -- Nine Lives: wygląd planszy strzelca (karmin i ogień) i dane skilla.
 local RGB = Color3.fromRGB
 return {
-	NAZWA = "Nine Lives", moc = 97600, godlo = 1, -- na pasie z nazwą stoi pierwszy znak: 九 „dziewięć”
+	NAZWA = "Nine Lives", moc = 81600, godlo = 1, -- na pasie z nazwą stoi pierwszy znak: 九 „dziewięć”
 	pasy = { { 0, RGB(255, 150, 60) }, { 0.08, RGB(214, 38, 52) }, { 0.9, RGB(150, 16, 58) }, { 2.0, RGB(92, 10, 62) }, { 4.3, RGB(150, 24, 84) } },
 	linie = { RGB(255, 110, 50), RGB(255, 190, 80), RGB(230, 50, 80), RGB(70, 6, 44) },
 	slonce = { RGB(255, 176, 56), RGB(250, 104, 34) }, krag = { RGB(255, 224, 130), RGB(255, 130, 50) },

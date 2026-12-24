@@ -43,28 +43,48 @@ local function gwiazda(kol, wn) -- zaokrąglona gwiazdka z poświatą (kształt 
 	return m
 end
 
-function B.nowe(rodzic)
-	local dom = Instance.new("Folder")
-	dom.Name = "Boisko"
-	local s = setmetatable({ dom = dom, kibice = {}, chmury = {}, gwiazdy = {}, radosc = 0, barwy = {} }, B)
-	local cel = dom
-	local function b(rozm, kolor, cf, ksz, mat, przezr)
+-- Klocki, z których stoi boisko i poczekalnia. barwy: lista { część, kolor }, z której korzysta noc (nil: część nie zmienia barwy).
+function B.klocki(dom, barwy)
+	local k = {}
+	function k.b(rozm, kolor, cf, ksz, mat, przezr)
 		local p = Instance.new("Part")
 		p.Shape = ksz or BLOK
 		p.Size, p.Color, p.Material, p.Transparency = rozm, kolor, mat or GLAD, przezr or 0
 		p.CFrame = C * cf
 		p.Anchored, p.CanCollide, p.CanTouch, p.CanQuery, p.CastShadow = true, false, false, false, false
 		p.TopSurface, p.BottomSurface = Enum.SurfaceType.Smooth, Enum.SurfaceType.Smooth
-		p.Parent = cel
-		table.insert(s.barwy, { p = p, k = kolor, x = 0 })
+		p.Parent = dom
+		if barwy then table.insert(barwy, { p = p, k = kolor, x = 0 }) end
 		return p
 	end
-	local function elipsa(rozm, kolor, cf)
-		local p = b(V3(1, 1, 1), kolor, cf)
+	function k.elipsa(rozm, kolor, cf)
+		local p = k.b(V3(1, 1, 1), kolor, cf)
 		local m = Instance.new("SpecialMesh")
 		m.MeshType, m.Scale, m.Parent = Enum.MeshType.Sphere, rozm, p
 		return p
 	end
+	local b = k.b
+	function k.lizak(p, r, k1, k2)
+		b(V3(r * 2.8, r * 0.18, r * 0.18), KREM, CF(p + V3(0, r * 1.4, 0)) * KAT(0, 0, pi / 2), WALEC)
+		for j = 0, 3 do b(V3(r * (0.36 + 0.04 * j), r * (2 - 0.5 * j), r * (2 - 0.5 * j)), if j % 2 == 0 then k1 else k2, CF(p + V3(0, r * 3.2, 0)) * KAT(0, pi / 2, 0), WALEC) end
+	end
+	function k.wata(p, r, kol)
+		b(V3(2.6 * r, 0.42 * r, 0.42 * r), RGB(214, 160, 206), CF(p + V3(0, 1.2 * r, 0)) * KAT(0, 0, pi / 2), WALEC)
+		for j = 1, 6 do
+			local f = j / 6 * 2 * pi
+			b(V3(1.75, 1.75, 1.75) * r, kol:Lerp(KREM, 0.35 * los(j, 7)), CF(p + V3(cos(f) * 0.8, 2.8 + 0.6 * sin(f * 2), sin(f) * 0.8) * r), KULA)
+		end
+		b(V3(1.7, 1.7, 1.7) * r, kol:Lerp(KREM, 0.4), CF(p + V3(0, 3.7 * r, 0)), KULA)
+	end
+	return k
+end
+
+function B.nowe(rodzic)
+	local dom = Instance.new("Folder")
+	dom.Name = "Boisko"
+	local s = setmetatable({ dom = dom, kibice = {}, chmury = {}, gwiazdy = {}, radosc = 0, barwy = {} }, B)
+	local kl = B.klocki(dom, s.barwy)
+	local b, elipsa, lizak, wata = kl.b, kl.elipsa, kl.lizak, kl.wata
 	local G, SR = RGB(58, 74, 190), RGB(122, 104, 226)
 	local niebo = S.niebo(230, -230, 230, { { 0, RGB(120, 92, 214) }, { 0.36, RGB(186, 104, 214) }, { 0.5, RGB(236, 128, 206) }, { 0.60, RGB(150, 104, 222) }, { 0.74, RGB(84, 88, 212) }, { 1, G } }, true)
 	-- środek nieba leży daleko za bramką, bo przezroczyste siatki rysują się od najdalszego środka: efekty zostają przed nim
@@ -90,7 +110,7 @@ function B.nowe(rodzic)
 		local dz = 2 * DL / 10
 		b(V3(2 * SZ, 0.08, dz), if i % 2 == 0 then JASNA else CIEMNA, CF(0, -0.04, -DL + dz * (i + 0.5)))
 	end
-	for _, q in { { V3(2 * W + 2.4, 1.5, 2.4), CF(0, -0.55, H) }, { V3(2 * W + 2.4, 1.5, 2.4), CF(0, -0.55, -H) }, { V3(2.4, 1.5, 2 * H), CF(W, -0.55, 0) }, { V3(2.4, 1.5, 2 * H), CF(-W, -0.55, 0) } } do b(q[1], KREM, q[2]) end
+	for _, q in { { V3(2 * W + 2.4, 1.5, 2.4), CF(0, -0.95, H) }, { V3(2 * W + 2.4, 1.5, 2.4), CF(0, -0.55, -H) }, { V3(2.4, 1.5, 2 * H), CF(W, -0.55, 0) }, { V3(2.4, 1.5, 2 * H), CF(-W, -0.55, 0) } } do b(q[1], KREM, q[2]) end
 	for i = 0, 43 do -- krople lukru spływające z brzegu
 		local f = i / 44 * 4
 		local bok, u = math.floor(f), f % 1 * 2 - 1
@@ -134,23 +154,11 @@ function B.nowe(rodzic)
 	local PX, PZ = SZ + 1.6, DL + 1.2
 	plotek(V3(-PX, 0, PZ), V3(-PX, 0, -PZ), 11)
 	plotek(V3(PX, 0, PZ), V3(PX, 0, -PZ), 11)
-	plotek(V3(-PX, 0, PZ), V3(PX, 0, PZ), 9)
+	for _, z in { -1, 1 } do plotek(V3(z * PX, 0, PZ), V3(z * 6.4, 0, PZ), 4) end -- przerwa na bramę z poczekalni
 	plotek(V3(-PX, 0, -PZ - 1.4), V3(-9.5, 0, -PZ - 1.4), 3)
 	plotek(V3(PX, 0, -PZ - 1.4), V3(9.5, 0, -PZ - 1.4), 3)
 
 	-- lizaki, drzewka z waty, żelki
-	local function lizak(p, r, k1, k2)
-		b(V3(r * 2.8, r * 0.18, r * 0.18), KREM, CF(p + V3(0, r * 1.4, 0)) * KAT(0, 0, pi / 2), WALEC)
-		for j = 0, 3 do b(V3(r * (0.36 + 0.04 * j), r * (2 - 0.5 * j), r * (2 - 0.5 * j)), if j % 2 == 0 then k1 else k2, CF(p + V3(0, r * 3.2, 0)) * KAT(0, pi / 2, 0), WALEC) end
-	end
-	local function wata(p, r, k)
-		b(V3(2.6 * r, 0.42 * r, 0.42 * r), RGB(214, 160, 206), CF(p + V3(0, 1.2 * r, 0)) * KAT(0, 0, pi / 2), WALEC)
-		for j = 1, 6 do
-			local f = j / 6 * 2 * pi
-			b(V3(1.75, 1.75, 1.75) * r, k:Lerp(KREM, 0.35 * los(j, 7)), CF(p + V3(cos(f) * 0.8, 2.8 + 0.6 * sin(f * 2), sin(f) * 0.8) * r), KULA)
-		end
-		b(V3(1.7, 1.7, 1.7) * r, k:Lerp(KREM, 0.4), CF(p + V3(0, 3.7 * r, 0)), KULA)
-	end
 	for _, z in { -1, 1 } do
 		lizak(V3(z * 14, 0, -H + 5), 2.6, ROZ, KREM)
 		lizak(V3(z * 24, 0, -H + 3.4), 3.4, BLEKIT, KREM)

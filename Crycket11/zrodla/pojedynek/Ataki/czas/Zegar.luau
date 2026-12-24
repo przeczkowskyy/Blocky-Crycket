@@ -5,10 +5,9 @@
 local L = require(script.Parent.Klocki)
 local S = require(script.Parent.SiatkiCzasu)
 local U = require(script.Parent.Uklad)
-local gladko, mix, los, wyjscie, udzial = L.gladko, L.mix, L.los, L.wyjscie, L.udzial
+local gladko, mix, los = L.gladko, L.mix, L.los
 local V3, CF = Vector3.new, CFrame.new
 local sin, cos, exp, pi, max, min, rad = math.sin, math.cos, math.exp, math.pi, math.max, math.min, math.rad
-local TAU = 2 * pi
 local Z = {}
 Z.__index = Z
 Z.R = 8.2

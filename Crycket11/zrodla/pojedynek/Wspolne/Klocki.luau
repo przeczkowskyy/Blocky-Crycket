@@ -376,7 +376,8 @@ function Klocki.gdzieKamera() return kameraPoz end
 -- Przejście między dwiema postaciami o tych samych częściach (kotek z boiska ↔ kotek ze skilla): zapis póz i płynne przeniknięcie.
 function Klocki.pozy(kot)
 	local w = {}
-	for i, c in kot.cz do w[i] = c.m.CFrame end
+	w.n, w.kosci = #kot.cz, {}
+	for i, c in kot.cz do w[i], w.kosci[c.k] = c.m.CFrame, c.m.CFrame end
 	for q, k in kot.konce or {} do
 		w["k" .. q] = {}
 		for i, p in k.cz do w["k" .. q][i] = p.CFrame end
@@ -384,7 +385,11 @@ function Klocki.pozy(kot)
 	return w
 end
 function Klocki.przenikaj(kot, od, x) -- x: 0 poza zapisana, 1 obecna
-	for i, c in kot.cz do if od[i] then c.m.CFrame = od[i]:Lerp(c.m.CFrame, x) end end
+	local tenSam = od.n == #kot.cz -- inny strój ma inne siatki, ale te same kości
+	for i, c in kot.cz do
+		local z = if tenSam then od[i] else od.kosci[c.k]
+		if z then c.m.CFrame = z:Lerp(c.m.CFrame, x) end
+	end
 	for q, k in kot.konce or {} do
 		local z = od["k" .. q]
 		if z then for i, p in k.cz do if z[i] then p.CFrame = z[i]:Lerp(p.CFrame, x) end end end

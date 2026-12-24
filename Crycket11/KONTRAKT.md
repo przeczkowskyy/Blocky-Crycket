@@ -13,9 +13,11 @@ Każdy strzał ma działać z każdą obroną i z obydwoma wynikami. `Skladanka.
 ## Folder strzału
 - `Strzal.luau` — `nowy(dom, sc)`, `ustaw(t, r)`, `schowaj()`, `plansza(t, uk, kcf)`, `sila(t)`; funkcje modułu `pilka(t)`, `obrot(t)`, tabela `WSTRZASY`.
 - `Kot.luau`, `DaneKota.luau` — strzelec: pozy, strój. Metody budowy i portretu muszą zostać takie jak w `klebek/Kot.luau`, bo korzysta z nich `Bramkarz.luau` i `Starcie.luau`. Po golu kot się cieszy, po obronie jest zawiedziony.
-- `StylAtaku.luau` — barwy planszy, `moc` (liczba startowa), `godlo`, krople, błysk. Opcjonalnie `obrecz(nr)`, `drobina(ziarno)`.
+- `StylAtaku.luau` — barwy planszy, `moc` (siła na planszy i na karcie skilla; im więcej gwiazdek, tym większa), `godlo`, krople, błysk. Opcjonalnie `obrecz(nr)`, `drobina(ziarno)`.
+- Wpis w `zrodla/wspolne/Skille.luau`: `poziom` (gwiazdki 1–3, decyduje o gnieździe i szansie na gola), `ikona`, `nastroj`. Krzywe siły w starciu same skalują się do `moc`.
 - `NapisyAtaku.luau` — gotowe, nie ruszać.
 - Własne siatki w plikach o niepowtarzalnych nazwach (np. `SiatkiStrzalu.luau`, `DaneSmoka.luau`).
+- Duża rzecz przy bramce staje po stronie, którą zostawia obrona: pyta o `StylObrony.odjazd` (zegar Zero Hour: poniżej 0,5 po prawej, inaczej po lewej).
 - Skill nie ma własnego świata: gra na boisku. Nastrój boiska na czas skilla (`noc` albo `papier`) wybiera pole `nastroj` w `Skille.luau`.
 - Opcjonalnie `Strzal.NITKI = true`: Cardboard Titan zostawia wtedy resztki włóczki.
 

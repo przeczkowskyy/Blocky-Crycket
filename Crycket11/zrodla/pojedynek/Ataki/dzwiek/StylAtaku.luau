@@ -1,7 +1,7 @@
 -- Sonic Fracture: wygląd planszy strzelca i dane skilla.
 local RGB = Color3.fromRGB
 return {
-	NAZWA = "Sonic Fracture", moc = 97800, godlo = 1, -- który z czterech znaków stoi na pasie z nazwą
+	NAZWA = "Sonic Fracture", moc = 64200, godlo = 1, -- który z czterech znaków stoi na pasie z nazwą
 	pasy = { { 0, RGB(255, 150, 230) }, { 0.10, RGB(140, 70, 220) }, { 0.55, RGB(62, 34, 140) }, { 1.3, RGB(44, 24, 104) }, { 2.6, RGB(84, 44, 170) }, { 4.3, RGB(110, 170, 250) } },
 	linie = { RGB(120, 226, 255), RGB(255, 160, 232), RGB(150, 120, 255), RGB(26, 12, 70) },
 	slonce = { RGB(120, 220, 255), RGB(150, 110, 255) }, krag = { RGB(255, 214, 248), RGB(120, 226, 255) },

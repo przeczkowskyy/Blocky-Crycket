@@ -10,6 +10,7 @@ end
 function S.dane(rodzaj, id) -- siatki kotka w stroju danego skilla
 	return require(Pojedynek[rodzaj][id][if rodzaj == "Ataki" then "DaneKota" else "DaneBramkarza"])
 end
+function S.moc(id) return require(Pojedynek.Ataki[id].StylAtaku).moc end -- siła strzału, ta sama co na planszy
 function S.zloz(atak, obrona, gol)
 	local m = Pojedynek.Wspolne:Clone()
 	m.Name = string.format("Para_%s_%s_%s", atak, obrona, if gol then "Gol" else "Obrona")

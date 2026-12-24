@@ -31,8 +31,12 @@ local STYL = { [-1] = require(script.Parent.StylAtaku), [1] = require(script.Par
 
 ---------------------------------------------------------------- siły: czas od BOJ → wartość; spadają zrywami, ostatni zryw kończy
 local MA, MB = STYL[-1].moc, STYL[1].moc
-local function przegrywa(m) return { { 0, m }, { 0.35, m - 1200 }, { 0.85, 93000 }, { 1.30, 90200 }, { 1.72, 62500 }, { 2.08, 43800 }, { 2.26, 41000 }, { 2.46, 19500 }, { 2.62, 0 } } end
-local function wygrywa(m) return { { 0, m }, { 0.35, m - 8900 }, { 0.85, 59800 }, { 1.30, 52300 }, { 1.72, 49300 }, { 2.08, 47200 }, { 2.38, 38700 }, { 2.71, 35000 }, { 3.0, 33200 } } end
+local function skaluj(m, tab) -- udziały siły początkowej, więc słabszy skill spada tak samo jak mocny
+	for _, k in tab do k[2] *= m end
+	return tab
+end
+local function przegrywa(m) return skaluj(m, { { 0, 1 }, { 0.35, 0.988 }, { 0.85, 0.949 }, { 1.30, 0.92 }, { 1.72, 0.638 }, { 2.08, 0.447 }, { 2.26, 0.418 }, { 2.46, 0.199 }, { 2.62, 0 } }) end
+local function wygrywa(m) return skaluj(m, { { 0, 1 }, { 0.35, 0.909 }, { 0.85, 0.61 }, { 1.30, 0.534 }, { 1.72, 0.503 }, { 2.08, 0.482 }, { 2.38, 0.395 }, { 2.71, 0.357 }, { 3.0, 0.339 } }) end
 local SILA = if GOL then { [1] = przegrywa(MB), [-1] = wygrywa(MA) } else { [-1] = przegrywa(MA), [1] = wygrywa(MB) }
 W.ZRYWY = { BOJ + 0.55, BOJ + 1.52, BOJ + 2.45 } -- chwile, w których ktoś pcha najmocniej
 local function sila(s, t) return max(0, klucze(SILA[s], t - BOJ, 2)) end

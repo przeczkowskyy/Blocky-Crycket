@@ -1,6 +1,6 @@
 --!optimize 2
--- CRYCKET 11 (prototyp): kotek biega po cukierkowym boisku, prowadzi piłkę i ładuje skill, a przycisk odpala pojedynek z bramkarzem.
--- Boisko i ruch liczy ten plik; scenę pojedynku składa Skladanka.luau i odtwarza ją jako funkcję czasu.
+-- CRYCKET 11 (prototyp): z poczekalni kotek wychodzi na boisko, prowadzi piłkę i ładuje moc. Każda jedna trzecia mocy otwiera silniejszy skill,
+-- a skill gra na tym samym boisku: strzał, obrona bramkarza, wynik. Ruch liczy ten plik; skille składa Skladanka.luau.
 local RunService = game:GetService("RunService")
 local Players = game:GetService("Players")
 local Lighting = game:GetService("Lighting")
@@ -15,6 +15,8 @@ local Skille = require(Crycket:WaitForChild("Skille"))
 local Skladanka = require(Crycket:WaitForChild("Skladanka"))
 local Postac = require(Crycket:WaitForChild("Postac"))
 local Boisko = require(Crycket:WaitForChild("Boisko"))
+local Poczekalnia = require(Crycket:WaitForChild("Poczekalnia"))
+local Aura = require(script:WaitForChild("Aura"))
 local Dzwiek = require(script:WaitForChild("Dzwiek"))
 local Interfejs = require(script:WaitForChild("Interfejs"))
 local gladko, mix = L.gladko, L.mix
@@ -30,16 +32,20 @@ for _, x in { "Backpack", "PlayerList", "EmotesMenu", "Health" } do pcall(Starte
 
 ---------------------------------------------------------------- ustawienia
 local PREDKOSC = 17 -- studów na sekundę
-local DROGA = 95 -- tyle studów prowadzenia piłki ładuje skill
+local DROGA = 230 -- tyle studów prowadzenia piłki ładuje całą moc (ok. 14 s biegu)
+local WMIEJSCU = 0.035 -- a tyle mocy na sekundę daje podbijanie piłki w miejscu
 local KROK = 5.6 -- długość pełnego kroku
 local KONIEC = 15.72 -- piłka leży już u nóg kotka, a po obronie nic nie zostało: skill oddaje boisko bez cięcia
 local OGON, SZYBCIEJ = 13.3, 1.45 -- po wyniku czas biegnie szybciej, żeby gracz prędzej wrócił do gry
 local DYSTANS, KAT_MAX = 21, rad(52) -- najbliższe miejsce strzału i największy kąt do bramki; kotek najpierw tam odskakuje
 local PAS = 0.42 -- jak długo pasy zakrywają ekran przy pomijaniu skilla
 
-local ataki, obrony = {}, {}
-for _, s in Skille.ATAKI do if not s.wBudowie and Skladanka.jest("Ataki", s.id) then table.insert(ataki, s) end end
+local ataki, obrony = {}, {} -- ataki: według id
+for _, s in Skille.ATAKI do if Skladanka.jest("Ataki", s.id) then ataki[s.id] = s end end
 for _, s in Skille.OBRONY do if Skladanka.jest("Obrony", s.id) then table.insert(obrony, s) end end
+local zal = {} -- skille w gniazdach 1, 2, 3
+for i, id in Skille.ZALOZONE do zal[i] = assert(ataki[id], "brak skilla " .. id) end
+Interfejs.pas(1, zal[1]) -- pasy zasłaniają ekran, aż szatnia i kotek będą gotowe
 
 ---------------------------------------------------------------- świat
 local SWIATLO = {
@@ -56,29 +62,58 @@ local boisko = Boisko.nowe(workspace)
 local koty = {} -- kotek w stroju każdego skilla i bramkarz w stroju każdej obrony, budowane raz
 local function kot(rodzaj, s)
 	local klucz = rodzaj .. s.id
-	if not koty[klucz] then koty[klucz] = Postac.nowa(Skladanka.dane(rodzaj, s.id), nil, s.szalik) end
+	while koty[klucz] == "budowa" do task.wait() end
+	if not koty[klucz] then
+		koty[klucz] = "budowa"
+		koty[klucz] = Postac.nowa(Skladanka.dane(rodzaj, s.id), nil, s.szalik)
+	end
 	return koty[klucz]
 end
--- krąg ładowania pod kotkiem
-local kregi = {}
-for i = 1, 2 do
-	local m = S.obrecz(Color3.new(1, 1, 1), if i == 1 then 0.16 else 0.09, if i == 1 then 0.45 else 0.75)
-	m.Name, m.Transparency, m.Parent = "KragLadowania", 1, workspace
-	kregi[i] = { m = m, b = m.Size }
-end
+local poczekalnia = Poczekalnia.nowa(workspace)
+local aura = Aura.nowa(workspace)
 
 ---------------------------------------------------------------- stan gry
 local g = {
-	tryb = "boisko", t = 0,
-	p = Dane.START, v = ZERO, kat = 0, faza = 0, skret = 0, bieg = 0, stopa = 0, -- kotek (kat 0 = twarzą do bramki)
+	tryb = "poczekalnia", t = 0, -- poczekalnia → wyjscie → boisko → zamach → scena → boisko
+	p = Poczekalnia.START, v = ZERO, kat = pi, faza = 0, skret = 0, bieg = 0, stopa = 0, -- kotek (kat 0 = twarzą do bramki)
 	pp = Dane.PILKA, pv = ZERO, obr = CF(), ma = false, chwyt = 0, wolnaOd = 0, trafy = 0, -- piłka
-	bx = 0, bv = 0, ladunek = 0, gole = 0, obrony = 0, wybor = 1, radosc = 0, smutek = 0, tlum = 0,
+	bx = 0, bv = 0, moc = 0, poziom = 0, gole = 0, obrony = 0, wyj = 0, zjazd = 0, radosc = 0, smutek = 0, tlum = 0,
 	siatka = nil, rzut = nil, fokus = Dane.START,
 }
-local kotek, bramkarz, para
+local kotek, bramkarz, para -- para: skill, który właśnie gra
 
----------------------------------------------------------------- przygotowanie sceny w tle: następna obrona i wynik są losowane od razu, bo budowa trwa kilka sekund
-local nrBudowy, budowa = 0, false
+---------------------------------------------------------------- przebieranie
+local function ubierz(nowy)
+	if kotek == nowy then return end
+	if kotek then kotek:pokaz(false) end
+	kotek = nowy
+	if g.tryb ~= "scena" then kotek:pokaz(true, workspace) end
+end
+local function ubierzBramkarza(nowy)
+	if bramkarz == nowy then return end
+	if bramkarz then bramkarz:pokaz(false) end
+	bramkarz = nowy
+	if g.tryb ~= "scena" then bramkarz:pokaz(true, workspace) end
+end
+
+local function przebierz(s) -- w stroju skilla s; pierwsza budowa stroju oddaje klatki, więc nie może stać w pętli gry
+	local gotowy = koty["Ataki" .. s.id]
+	if gotowy and gotowy ~= "budowa" then return ubierz(gotowy) end
+	task.spawn(function()
+		local k = kot("Ataki", s)
+		if g.tryb ~= "scena" and g.tryb ~= "zamach" then ubierz(k) end
+	end)
+end
+
+---------------------------------------------------------------- trzy skille w pogotowiu: budują się w tle (każdy kilka sekund), z wylosowaną obroną i wynikiem
+local pary, zbedne = {}, {} -- pary[i]: gotowy skill z gniazda i
+local czeka = nil -- skill wybrany, zanim się przygotował: odpali sam, gdy będzie gotowy
+local function nastepny() -- najpierw ten, na który gracz czeka, potem najmocniejszy odblokowany, na końcu reszta po kolei
+	for _, i in { czeka or 0, g.poziom, 1, 2, 3 } do
+		if i > 0 and not pary[i] then return i end
+	end
+	return nil
+end
 local worek = {} -- losowanie bez powtórek: każda z trzech obron pada raz, zanim worek napełni się od nowa
 local function losujObrone()
 	local w = workspace:GetAttribute("WymusObrone") -- do prób
@@ -86,68 +121,84 @@ local function losujObrone()
 	if #worek == 0 then worek = table.clone(obrony) end
 	return table.remove(worek, math.random(#worek))
 end
-local function przygotuj(zostawObrone)
-	nrBudowy += 1
-	local moj = nrBudowy
-	local atak = ataki[g.wybor]
-	local ob = if zostawObrone and g.obrona and not workspace:GetAttribute("WymusObrone") then g.obrona else losujObrone()
+local function zbuduj(atak)
+	local ob = losujObrone()
+	kot("Ataki", atak)
+	kot("Obrony", ob)
 	local w = workspace:GetAttribute("WymusWynik")
-	local gol = if w == "Gol" then true elseif w == "Obrona" then false else math.random() < Skille.SZANSA_GOLA
-	g.obrona = ob
-	local stara = para
-	para = nil
-	task.spawn(function()
-		while budowa do task.wait() end
-		if stara then Skladanka.zwolnij(stara) end
-		if moj ~= nrBudowy then return end
-		budowa = true
-		local nowaPara
-		for proba = 1, 4 do -- brak pamięci na siatki mija po sprzątaniu
-			local ok, x = pcall(Skladanka.zbuduj, atak.id, ob.id, gol)
-			if ok then
-				nowaPara = x
-				break
+	local gol = if w == "Gol" then true elseif w == "Obrona" then false else math.random() < Skille.SZANSA_GOLA[atak.poziom]
+	for proba = 1, 4 do -- brak pamięci na siatki mija po sprzątaniu
+		local ok, x = pcall(Skladanka.zbuduj, atak.id, ob.id, gol)
+		if ok then
+			x.stan.bloom.Enabled = false
+			x.skill, x.ob = atak, ob
+			x.stan:naBoisku({ G = C * Dane.START })
+			x.stan:ustaw(0, kamera.CFrame)
+			x.stan:wejdzPoKawalku(workspace)
+			return x
+		end
+		warn("Skill " .. atak.id .. " / " .. ob.id .. " nie zbudował się, próba " .. proba .. ": " .. tostring(x))
+		task.wait(proba)
+	end
+	return nil
+end
+local function opisz() -- do prób: co jest gotowe
+	local w = {}
+	for i = 1, 3 do
+		local p = pary[i]
+		w[i] = if p then p.atak .. "/" .. p.obrona .. "/" .. (if p.gol then "Gol" else "Obrona") else "-"
+	end
+	workspace:SetAttribute("Gotowa", table.concat(w, " "))
+end
+local function robotnik()
+	while true do
+		task.wait()
+		if g.tryb == "scena" or g.tryb == "zamach" then continue end -- w czasie skilla nic nie buduje się w tle
+		local z = table.remove(zbedne)
+		if z then
+			Skladanka.zwolnij(z)
+			continue
+		end
+		local i = nastepny()
+		if not i then continue end
+		local s = zal[i]
+		local p = zbuduj(s)
+		local gdzie = table.find(zal, s) -- w czasie budowy gracz mógł przełożyć skille
+		if p then
+			if gdzie and not pary[gdzie] then pary[gdzie] = p else table.insert(zbedne, p) end
+		end
+		opisz()
+	end
+end
+for _, a in { "WymusObrone", "WymusWynik" } do
+	workspace:GetAttributeChangedSignal(a):Connect(function()
+		for i = 1, 3 do
+			if pary[i] then
+				table.insert(zbedne, pary[i])
+				pary[i] = nil
 			end
-			warn("Scena " .. atak.id .. " / " .. ob.id .. " nie zbudowała się, próba " .. proba .. ": " .. tostring(x))
-			task.wait(proba)
 		end
-		if nowaPara then
-			nowaPara.stan.bloom.Enabled = false
-			nowaPara.skill = atak
-			nowaPara.stan:naBoisku({ G = C * Dane.START })
-			nowaPara.stan:ustaw(0, kamera.CFrame)
-			nowaPara.stan:wejdzPoKawalku(workspace)
-		end
-		budowa = false
-		if moj ~= nrBudowy then
-			if nowaPara then Skladanka.zwolnij(nowaPara) end
-			return
-		end
-		para = nowaPara
-		workspace:SetAttribute("Gotowa", if nowaPara then atak.id .. "/" .. ob.id .. "/" .. (if gol then "Gol" else "Obrona") else "")
+		opisz()
 	end)
-	local nowyKot, nowyBr = kot("Ataki", atak), kot("Obrony", ob)
-	if nrBudowy ~= moj then return end
-	if kotek ~= nowyKot then
-		if kotek then kotek:pokaz(false) end
-		kotek = nowyKot
-		if g.tryb == "boisko" then kotek:pokaz(true, workspace) end
+end
+-- wkłada skill do gniazda; jeśli był w innym, tamto dostaje skill z tego gniazda
+local function zmien(i, s)
+	local j = table.find(zal, s)
+	if j == i then return end
+	if j then
+		zal[i], zal[j] = s, zal[i]
+		pary[i], pary[j] = pary[j], pary[i]
+	else
+		if pary[i] then table.insert(zbedne, pary[i]) end
+		zal[i], pary[i] = s, nil
 	end
-	if bramkarz ~= nowyBr then
-		if bramkarz then bramkarz:pokaz(false) end
-		bramkarz = nowyBr
-		if g.tryb == "boisko" then bramkarz:pokaz(true, workspace) end
+	opisz()
+	Interfejs.zalozone(zal)
+	if g.tryb == "poczekalnia" or g.poziom == i then -- kotek od razu przymierza strój
+		przebierz(s)
+		aura:wybuch(g.t)
 	end
 end
-local function wybierz(i)
-	if g.tryb ~= "boisko" then return end
-	if i == -1 then i = (g.wybor - 2) % #ataki + 1 elseif i == 0 then i = g.wybor % #ataki + 1 end
-	if i == g.wybor and para then return end
-	g.wybor = i
-	Interfejs.wybrany(i)
-	przygotuj(true)
-end
-Interfejs.skille(ataki, wybierz)
 
 ---------------------------------------------------------------- skill na boisku: nic nie zmienia ekranu, efekt gra przy kotku i w bramce
 local pas = 0 -- pasy przy pomijaniu: 0 pusto → 1 zakryte → 2 pusto
@@ -155,6 +206,8 @@ local naZakryciu
 local czasSceny, policzone, zanik = 0, false, nil
 local function kamBoiska() return C * CFrame.lookAt(g.fokus + V3(0, 13.5, 21), g.fokus + V3(0, 3.4, -8)) end
 local function wejdz()
+	para = pary[g.skill]
+	pary[g.skill] = nil
 	g.tryb, czasSceny, policzone = "scena", 0, false
 	local G = C * g.p
 	para.stan:naBoisku({ G = G, pilka = C * g.pp, kot = L.pozy(kotek), bramkarz = L.pozy(bramkarz) })
@@ -165,9 +218,10 @@ local function wejdz()
 	boisko:oddaj(true)
 	kotek:pokaz(false)
 	bramkarz:pokaz(false)
-	for _, k in kregi do k.m.Transparency = 1 end
+	aura:schowaj()
+	Interfejs.cyfra(g.t, nil, 0)
 	Dzwiek.przygotuj(para.atak, para.obrona, para.gol)
-	Interfejs.tryb(true)
+	Interfejs.ekran("scena")
 end
 local function wynik() -- w chwili napisu GOAL! albo SAVED!
 	policzone = true
@@ -189,32 +243,61 @@ local function wyjdz()
 	boisko:fala(0, 0)
 	boisko:oddaj(false)
 	swiatlo(SWIATLO)
-	Interfejs.tryb(false)
+	Interfejs.ekran("mecz")
 	-- kotek i piłka zostają dokładnie tam, gdzie skończył je skill
 	local kier = CI:VectorToWorldSpace(gra.kier)
-	g.tryb, g.ladunek, g.ma, g.v, g.pv = "boisko", 0, false, ZERO, ZERO
+	g.tryb, g.moc, g.poziom, g.ma, g.v, g.pv = "boisko", 0, 0, false, ZERO, ZERO
 	g.kat, g.pp, g.wolnaOd = math.atan2(-kier.X, -kier.Z), CI * (gra.A * gra.B), 0
 	g.pp = V3(g.pp.X, RP, g.pp.Z)
 	g.bieg, g.stopa, g.bx, g.bv = 0, 0, 0.5, 0
 	kotek:pokaz(true, workspace)
 	bramkarz:pokaz(true, workspace)
-	local ten = bramkarz
-	przygotuj(false)
-	zanik = { t = 0, kot = ko, bramkarz = if bramkarz == ten then br else nil } -- nowy strój bramkarza: następna obrona
+	zanik = { t = 0, kot = ko, bramkarz = br }
+	table.insert(zbedne, para)
+	para = nil
+	opisz()
 end
 -- za blisko bramki albo z boku kotek najpierw odskakuje na dobre miejsce
-local function miejsceStrzalu()
-	local pk = CI * para.modul.PK
+local function miejsceStrzalu(p)
+	local pk = CI * p.modul.PK
 	local d = g.p - V3(pk.X, 0, pk.Z)
 	local kat = math.clamp(math.atan2(d.X, d.Z), -KAT_MAX, KAT_MAX)
 	local r = max(DYSTANS, (d * V3(1, 0, 1)).Magnitude)
 	return V3(math.clamp(pk.X + sin(kat) * r, -Dane.SZER + 1.4, Dane.SZER - 1.4), 0, min(pk.Z + cos(kat) * r, Dane.DL - 2))
 end
-Interfejs.odpal:Connect(function()
-	if g.tryb == "boisko" and g.ma and g.ladunek >= 1 and para and not budowa then
-		g.tryb, g.zamach, g.skad, g.dokad, g.v = "zamach", 0, g.p, miejsceStrzalu(), ZERO
-		g.trwa = 0.24 + 0.022 * (g.dokad - g.p).Magnitude
+local function strzel(i)
+	if g.tryb ~= "boisko" or g.poziom < i or not g.ma then return end
+	local p = pary[i]
+	if not p then
+		czeka = i
+		return
 	end
+	czeka = nil
+	g.skill = i
+	g.tryb, g.zamach, g.skad, g.dokad, g.v = "zamach", 0, g.p, miejsceStrzalu(p), ZERO
+	g.trwa = 0.30 + 0.022 * (g.dokad - g.p).Magnitude
+	ubierz(kot("Ataki", p.skill)) -- strój skilla i obrony wskakuje w błysku aury
+	ubierzBramkarza(kot("Obrony", p.ob))
+	aura:wybuch(g.t)
+	Interfejs.wachlarz(false)
+	Dzwiek.poziom(i)
+end
+-- z poczekalni przez bramę na boisko i z powrotem
+local function wyjdzNaBoisko()
+	if g.tryb ~= "poczekalnia" then return end
+	g.tryb, g.wyj, g.zjazd, g.wyjT = "wyjscie", 0, 0, 0
+	Interfejs.ekran("")
+end
+local function doPoczekalni()
+	g.tryb, g.p, g.v, g.kat = "poczekalnia", Poczekalnia.START, ZERO, pi
+	g.ma, g.moc, g.poziom, g.wyj, g.zjazd, czeka = false, 0, 0, 0, 0, nil
+	g.pp, g.pv = Dane.PILKA, ZERO
+	poczekalnia:pokaz(true)
+	Interfejs.ekran("poczekalnia")
+end
+Interfejs.graj:Connect(wyjdzNaBoisko)
+Interfejs.dom:Connect(function()
+	if g.tryb == "boisko" and pas <= 0 then pas, naZakryciu = 0.001, doPoczekalni end
 end)
 Interfejs.pomin:Connect(function()
 	if g.tryb == "scena" and czasSceny > 0.6 and pas <= 0 then pas, naZakryciu = 0.001, wyjdz end
@@ -225,16 +308,37 @@ local function kierunek() -- z klawiatury, gałki albo dotyku; już względem ka
 	local h = gracz.Character and gracz.Character:FindFirstChildOfClass("Humanoid")
 	local proba = workspace:GetAttribute("Idz") -- do prób
 	if proba then return proba end
+	if Interfejs.wOknie() then return ZERO end
 	return if h then CI:VectorToWorldSpace(h.MoveDirection) else ZERO -- kierunek świata → układ boiska
 end
 local function przodKata(k) return V3(-sin(k), 0, -cos(k)) end
 local function krok(dt)
 	local t = g.t
-	local ch = if g.tryb == "boisko" then kierunek() * V3(1, 0, 1) else ZERO
+	local wPocz, wychodzi = g.tryb == "poczekalnia", g.tryb == "wyjscie"
+	local ch = if g.tryb == "boisko" or wPocz then kierunek() * V3(1, 0, 1) else ZERO
+	if wychodzi then -- sam biegnie przez środek bramy, a potem na swoje miejsce
+		g.wyjT += dt
+		local cel = if g.p.Z > Poczekalnia.Z0 + 3 and abs(g.p.X) > 1.5 then V3(0, 0, Poczekalnia.Z0 + 2) elseif g.p.Z > Dane.DL - 3 then V3(0, 0, Dane.DL - 6) else Dane.START
+		ch = ((cel - g.p) * V3(1, 0, 1)).Unit
+		if (g.p - Dane.START).Magnitude < 1.6 or g.wyjT > 7 then
+			g.tryb = "boisko"
+			Interfejs.ekran("mecz")
+			Interfejs.krzycz("KICK OFF!", Skille.BARWY[3])
+		end
+	end
 	if ch.Magnitude > 1 then ch = ch.Unit end
 	g.v += (ch * PREDKOSC - g.v) * (1 - exp(-dt * (if ch.Magnitude > 0.1 then 9 else 13)))
 	local n = g.p + g.v * dt
-	local gr = V3(math.clamp(n.X, -Dane.SZER + 1.4, Dane.SZER - 1.4), 0, math.clamp(n.Z, -Dane.DL + 8, Dane.DL - 2))
+	local gr
+	if wPocz then
+		local wBramie = abs(n.X) < Poczekalnia.BRAMA
+		gr = V3(math.clamp(n.X, -Poczekalnia.X, Poczekalnia.X), 0, math.clamp(n.Z, if wBramie then Poczekalnia.Z0 - 1 else Poczekalnia.ZMIN, Poczekalnia.ZMAX))
+		if gr.Z < Poczekalnia.Z0 + 0.5 then task.defer(wyjdzNaBoisko) end -- sam wszedł w bramę
+	elseif wychodzi then
+		gr = n * V3(1, 0, 1)
+	else
+		gr = V3(math.clamp(n.X, -Dane.SZER + 1.4, Dane.SZER - 1.4), 0, math.clamp(n.Z, -Dane.DL + 8, Dane.DL - 2))
+	end
 	if gr.X ~= n.X then g.v *= V3(0, 1, 1) end
 	if gr.Z ~= n.Z then g.v *= V3(1, 1, 0) end
 	g.p = gr
@@ -285,7 +389,7 @@ local function krok(dt)
 		local k = mix(7, 24, g.chwyt)
 		g.pp += (cel2 - g.pp) * (1 - exp(-dt * k))
 		g.pv = (g.pp - stara) / max(dt, 1e-3)
-		g.ladunek = min(1, g.ladunek + pred * dt / DROGA)
+		g.moc = min(1, g.moc + pred * dt / DROGA + WMIEJSCU * g.stopa * dt)
 	elseif g.rzut then -- u bramkarza
 		local rece = bramkarz and bramkarz.R and CI * ((bramkarz.R.RightHand.Position + bramkarz.R.LeftHand.Position) / 2)
 		if rece then g.pp = rece + V3(0, 0.3, 0.7) end
@@ -342,7 +446,7 @@ local function krok(dt)
 	local zam = 0
 	local patrzy = (g.pp - g.p)
 	local wz = 0
-	if not g.ma and patrzy.Magnitude > 1 then wz = -((math.atan2(-patrzy.X, -patrzy.Z) - g.kat + pi) % (2 * pi) - pi) end
+	if not g.ma and patrzy.Magnitude > 1 and not wPocz and not wychodzi then wz = -((math.atan2(-patrzy.X, -patrzy.Z) - g.kat + pi) % (2 * pi) - pi) end
 	g.wz = (g.wz or 0) + (math.clamp(-wz, -0.8, 0.8) - (g.wz or 0)) * (1 - exp(-dt * 6))
 	if kotek then
 		kotek:ustaw(C * CF(g.p) * KAT(0, g.kat, 0), {
@@ -367,25 +471,46 @@ local function krok(dt)
 		if bramkarz and zanik.bramkarz then L.przenikaj(bramkarz, zanik.bramkarz, x) end
 		if x >= 1 then zanik = nil end
 	end
-	-- krąg pod kotkiem rośnie z ładunkiem
-	local s = ataki[g.wybor]
-	local gotowy = g.ladunek >= 1
-	local wid = if g.ma then gladko(0, 0.12, g.ladunek) * (if gotowy then 0.9 else 0.35 + 0.35 * g.ladunek) else 0
-	for i, k in kregi do
-		local r = (if i == 1 then 2.4 + 1.3 * g.ladunek else 1.8 + 1.0 * g.ladunek) + (if gotowy then 0.25 * sin(t * 6 + i) else 0)
-		k.m.Transparency = 1 - wid
-		k.m.Color = if i == 1 then s.a else s.swiatlo
-		k.m.Size = V3(k.b.X * r, k.b.Y, k.b.Z * r)
-		k.m.CFrame = C * CF(g.p.X, 0.09 + 0.02 * i, g.p.Z) * KAT(0, t * (if i == 1 then 1.6 else -2.4) * (1 + g.ladunek), 0)
+	-- poziom mocy: każda jedna trzecia otwiera kolejne gniazdo, a kotek przebiera się w strój tego skilla
+	local poz = 0
+	for i, p in Skille.PROGI do if g.moc >= p - 1e-4 then poz = i end end
+	if poz > g.poziom then
+		g.poziom = poz
+		przebierz(zal[poz])
+		aura:wybuch(t)
+		Dzwiek.poziom(poz)
 	end
+	if czeka then
+		if not g.ma then czeka = nil elseif pary[czeka] then strzel(czeka) end
+	end
+	local naBoisku = g.tryb == "boisko" or g.tryb == "zamach"
+	g.widac = (g.widac or 0) + ((if not naBoisku then 0 elseif g.ma or g.tryb == "zamach" then 1 else 0.45) - (g.widac or 0)) * (1 - exp(-dt * 7))
+	aura:ustaw(t, C * g.p + V3(0, odskok, 0), g.moc, g.poziom, if g.poziom > 0 then Skille.BARWY[g.poziom] else Color3.fromRGB(214, 206, 255), g.widac, kamera.CFrame)
+	Interfejs.cyfra(t, if naBoisku then C * g.p + V3(0, 5.6 + odskok + 1.7 * g.ra * abs(sin(t * 6.5)), 0) else nil, g.poziom)
+	poczekalnia:ustaw(t)
 	boisko:ustaw(t, min(1, g.tlum))
 end
-local function kameraBoiska(dt)
+local function kameraGry(dt)
 	local cel = V3(g.p.X * 0.86, 0, g.p.Z)
-	g.fokus += (cel - g.fokus) * (1 - exp(-dt * 6))
+	g.fokus += (cel - g.fokus) * (1 - exp(-dt * (if g.tryb == "wyjscie" then 30 else 6)))
 	kamera.CameraType = Enum.CameraType.Scriptable
 	kamera.FieldOfView = 50
-	kamera.CFrame = kamBoiska()
+	if g.tryb == "poczekalnia" then
+		g.kamP = (g.kamP or g.p):Lerp(g.p, 1 - exp(-dt * 3))
+		kamera.CFrame = C * Poczekalnia.kamera(g.kamP)
+		return
+	end
+	if g.zjazd >= 1 then
+		kamera.CFrame = kamBoiska()
+		return
+	end
+	-- wyjście: kamera rusza za kotkiem przez bramę, a za nią wznosi się do zwykłego widoku
+	g.wyj = min(1, g.wyj + dt / 0.9)
+	if g.p.Z < 25 then g.zjazd = min(1, g.zjazd + dt / 1.1) end
+	local za = CFrame.lookAt(V3(g.p.X * 0.8, 6.0, g.p.Z + 12), V3(g.p.X * 0.9, 3.6, g.p.Z - 9))
+	local cf = Poczekalnia.kamera(g.kamP or g.p):Lerp(za, gladko(0, 1, g.wyj))
+	kamera.CFrame = (C * cf):Lerp(kamBoiska(), gladko(0, 1, g.zjazd))
+	if (CI * kamera.CFrame.Position).Z < Poczekalnia.Z0 - 0.5 or g.zjazd > 0.5 then poczekalnia:pokaz(false) end
 end
 -- jedna chwila skilla: kamera płynnie odchodzi od zwykłego widoku i na koniec do niego wraca
 local NOC, DZIEN = Color3.fromRGB(140, 120, 158), SWIATLO.Ambient
@@ -415,12 +540,17 @@ local function skill(dt)
 end
 
 ---------------------------------------------------------------- start i pętla
-Interfejs.start()
-Interfejs.wybrany(1)
+Interfejs.moce(function(id) return string.format("%.1fK", Skladanka.moc(id) / 1000) end)
+Interfejs.zalozone(zal)
 Interfejs.wynik(0, 0)
-Interfejs.tryb(false)
+Interfejs.start({ strzel = strzel, zmien = zmien })
+Interfejs.ekran("poczekalnia")
 Dzwiek.cisza()
-task.spawn(przygotuj, false)
+ubierz(kot("Ataki", zal[1]))
+ubierzBramkarza(kot("Obrony", obrony[math.random(#obrony)]))
+opisz()
+pas = 1.001
+task.spawn(robotnik)
 RunService:BindToRenderStep("Crycket11", Enum.RenderPriority.Camera.Value + 1, function(dt)
 	dt = min(dt, if g.tryb == "scena" and Dzwiek.slychac(czasSceny) then 1 else 0.05)
 	g.t += dt
@@ -431,11 +561,11 @@ RunService:BindToRenderStep("Crycket11", Enum.RenderPriority.Camera.Value + 1, f
 			pas = 1.001
 			local f = naZakryciu
 			naZakryciu = nil
-			Interfejs.pas(1, ataki[g.wybor])
+			Interfejs.pas(1, zal[1])
 			if f then f() end
 		end
 		if pas >= 2 then pas = 0 end
-		Interfejs.pas(pas, ataki[g.wybor])
+		Interfejs.pas(pas, zal[1])
 	end
 	if g.tryb == "scena" then
 		skill(dt)
@@ -445,13 +575,13 @@ RunService:BindToRenderStep("Crycket11", Enum.RenderPriority.Camera.Value + 1, f
 		end
 		local lad = workspace:GetAttribute("Ladunek") -- do prób
 		if lad then
-			g.ladunek = lad
+			g.moc = lad
 			workspace:SetAttribute("Ladunek", nil)
 		end
 		krok(dt)
-		kameraBoiska(dt)
+		kameraGry(dt)
 		if g.tryb == "zamach" and g.zamach >= g.trwa then wejdz() end
 	end
-	Interfejs.odswiez(g.t, g.ladunek, g.ma, g.ma and g.ladunek >= 1 and para ~= nil, para == nil)
+	Interfejs.odswiez({ t = g.t, dt = dt, moc = g.moc, poziom = g.poziom, pilka = g.ma, czeka = czeka })
 	workspace:SetAttribute("Tryb", g.tryb)
 end)
