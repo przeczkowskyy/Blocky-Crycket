@@ -6,6 +6,14 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-24 14:07 · Karol i Claude Code (serial: zgoda na odcinek 1 i nowa oś historii)
+- **Decyzja Karola (24.12, czat):** serial robimy. Oś to szukanie taty, nie mleko; po siedmiu latach przychodzi poszlaka od babci; więcej mroku i haków; dźwięk bardzo ważny.
+- **Wygląd (Karol):** filmowy i inny niż w grze, z profesjonalną animacją. Odcinek powstaje w Blenderze.
+- **Zapisane:** D-331 ✅ i odpowiedź na pytanie 280; nowy scenariusz odcinka 1; szkic ośmiu odcinków, po jednej odpowiedzi na odcinek (odcinki 2–8 to propozycja agenta).
+- **W toku:** pełny render odcinka 1.
+- **Koszt dźwięku:** ok. 66 kredytów Higgsfield, z tego 48 na efekty z drogiego modelu. W następnych odcinkach tańszy model i gotowa biblioteka.
+- **Notatki:** [[Serial — Dad Went to Get Milk (scenariusz, propozycja)]], [[Rejestr decyzji]], [[Pytania otwarte]], [[Zadania]], [[00 Marketing]].
+
 ## 2026-12-24 14:02 · Claude Code u Pawła (szkic „Abyssal Reaper” — nic w grze)
 - **Prośba Pawła (24.12, czat):** atak według arkusza „Abyssal Reaper” (sześć kadrów) i promptu, bez tła: tylko efekt i niezbędne elementy.
 - **Szkic:** pieczęć i macki, portal, kosa wychodzi z otchłani, obrotowe cięcie, rozdarcie, blizna i rozpad kosy; pętla 10 s.

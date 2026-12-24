@@ -2988,4 +2988,5 @@ Szczegóły: zdanie agenta (D-114): (a), bo gracz uczy się jednego symbolu na s
 Gra: wspolne
 
 Szczegóły: [[Serial — Dad Went to Get Milk (scenariusz, propozycja)]] (obsada, osiem odcinków, scenariusz odcinka 1 ujęcie po ujęciu, wygląd, koszt). Wariant (a) przyjmuje też imiona Crycket i Blocky oraz to, że porwana kotka króla jest mamą Crycketa. Propozycja: D-331.
-**Odpowiedź:**
+**Odpowiedź:** Karol (czat z agentem, 2026-12-24): (b), robimy ze zmianami — „W porządku. Sporządź pierwszy odcienk. Dodajmy morku i hooki. Dźwięk będzie bardzo ważny”; oś historii to szukanie taty, nie mleko; poszlaka od babci; tata jest za bramą; wygląd filmowy, inny niż w grze.
+Rozstrzyga: D-331

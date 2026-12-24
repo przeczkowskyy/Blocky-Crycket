@@ -2339,12 +2339,15 @@ Gra: bc
 - **Uwaga agenta (D-114):** zgoda. Pierwsze własne wykucie (100 Rybek) wypada po kilku walkach, więc gracz od razu ma po co walczyć. Zmienię zdanie, jeśli testerzy będą odchodzić zaraz po samouczku.
 - **Opublikowane** 23.12.2026 o 11:23 jako wersja 2165 (zgoda: Karol na czacie).
 
-### D-331 Marketing: serial „Dad Went to Get Milk” z naszymi kotami, nagrywany w Roblox Studio
-💡 propozycja · marketing / serial · 2026-12-24 · źródło: Karol na czacie z agentem 24.12 („nie jako triler, nie jako lore, tylko po prostu brainroot, hisotria poszukiwacza przygód… używając naszych modeli postaci”; o wyglądzie: „masz prawo, a nawet przymus aby podkręcać grafiki, dodać cinematik widok i grading itd”) · zaproponował: Karol (kierunek i wygląd), Claude Code (fabuła i obsada)
+### D-331 Marketing: serial „The Gate Took My Dad” z naszymi kotami, animacja filmowa w Blenderze
+✅ zatwierdzona · marketing / serial · 2026-12-24 · źródło: Karol na czacie z agentem 24.12: „W porządku. Sporządź pierwszy odcienk. Dodajmy morku i hooki. Dźwięk będzie bardzo ważny. Dodałbym też do historii logikę odszukania taty, za bardzo się trochę na mleku zastanawaimy…” oraz „Wolne jednak żeby szara graficzna nie była taka sama jak w grze. Musi być bardziej filowa, a animacje filowe i profesjonalne” · zaproponował: Karol (kierunek, oś, wygląd), Claude Code (fabuła i obsada) · zdecydował: Karol 2026-12-24
 Gra: wspolne
-- **Co:** mały rudy kot Crycket szuka taty, który siedem lat temu wyszedł po mleko. Odcinek = jeden wróg, jedna broń z kuźni, jeden ślad po tacie. Osiem odcinków po ok. 45–60 s.
-- **Obsada z naszych modeli:** Crycket, slime Blocky, babcia, bliźniaczka Mini, tata w zestawie Milkman, król, kowal, Strażnicy.
-- **Wygląd:** modele 1:1 z gry, a światło, kamera i kolor filmowe.
-- **Co zmienia, jeśli zostanie przyjęta:** trzeci nurt obok lore i śmiesznych rolek, nagrywany w Studio, a nie generowany (wyjątek od D-273); postacie serialu mają imiona (w lore nie mają, D-274); porwana kotka króla okazuje się mamą Crycketa.
-- **Uwaga agenta (D-114):** zgadzam się z poprawką. Najpierw dwa odcinki i liczby po 48 godzinach, dopiero potem reszta sezonu.
-- Scenariusz: [[Serial — Dad Went to Get Milk (scenariusz, propozycja)]]. Pytanie 280 w [[Pytania otwarte]].
+- **Co:** serial o rudym kocie Crycket, który szuka taty. Oś to szukanie taty i powolne odpowiedzi, dlaczego zniknął; mleko to jedno zdanie na początku.
+- **Punkt wyjścia:** po siedmiu latach Crycket prawie się pogodził ze stratą i wtedy dostaje poszlakę od babci. Tata jest za bramą.
+- **Ton:** mrok, haki, bardzo dopracowany dźwięk.
+- **Wygląd:** filmowy i inny niż w grze (futro, światło, praca kamery), profesjonalna animacja. Robimy go w Blenderze, nie w Roblox Studio.
+- **Co zmienia:** trzeci nurt obok lore i śmiesznych rolek. Obraz nie jest z generatora, więc to wyjątek od D-273. Postacie serialu mają imiona Crycket i Blocky (w lore dalej ich nie mają, D-274).
+- **Nie rozstrzyga:** odcinki 2–8 i odpowiedzi na koniec sezonu (propozycja agenta), w tym czy porwana kotka króla to mama Crycketa.
+- **Uwaga agenta (D-114):** zgoda. „Kto odpukał?” to mocniejszy hak niż żart o mleku. Najpierw dwa odcinki i liczby po 48 godzinach, dopiero potem reszta sezonu.
+- **Rozstrzyga** pytanie 280 wariantem (b). Scenariusz: [[Serial — Dad Went to Get Milk (scenariusz, propozycja)]].
+
