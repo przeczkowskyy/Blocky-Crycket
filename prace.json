@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-24T22:42:43+01:00",
+ "aktualizacja": "2026-12-24T22:54:29+01:00",
  "prace": [
   {
    "id": "serial-odc2-obraz",
@@ -27,20 +27,6 @@
    "aktualizacja": "2026-12-24T22:38:11+01:00",
    "obszary": [
     "swiat/serial_film/*3.py"
-   ],
-   "kto": "Claude (Karol)",
-   "komputer": "3f925810"
-  },
-  {
-   "id": "tworcy-streamerzy",
-   "tytul": "Tworcy i streamerzy: lista i plan kontaktu",
-   "stan": "w_toku",
-   "etap": "Pierwsza dziesiatka oddana, pelna lista i wiadomosci w toku",
-   "start": "2026-12-24T22:29:38+01:00",
-   "koniec_szacowany": "2026-12-25T00:15:00+01:00",
-   "aktualizacja": "2026-12-24T22:42:42+01:00",
-   "obszary": [
-    "B&C/Marketing/Tworcy i streamerzy*"
    ],
    "kto": "Claude (Karol)",
    "komputer": "3f925810"
