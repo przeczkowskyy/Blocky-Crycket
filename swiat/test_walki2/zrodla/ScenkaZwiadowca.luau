@@ -115,13 +115,14 @@ local function uderzenieZGory(K, Scenki)
 
 	-- kometa wbija się w ziemię: korona klinów, odłamki, parasolka i wgłębienie
 	local function uderzenie(fx, k, z: Vector3, R: number)
-		local s = math.max(k.s, 1)
+		-- Karol 24.12.2026 (zadanie: za duże efekty): korona, odłamki i ślad rosną z wrogiem wolniej
+		local s = math.clamp(k.s, 1, 1.35)
 		local widz = K.przodKamery(z)
-		K.krag(fx, z, { PLATEK, PLATEK_M }, { ile = if k.krytyk then 7 else 9, R = R, czas = 0.66, w = 1.12 * s, pochyl = 38, kolejno = 0.05, rosnie = 0.12, znika = 0.26, losowo = 0.08, przed = 0.6, od = 18, do_ = 378, ruch = function(wiek)
+		K.krag(fx, z, { PLATEK, PLATEK_M }, { ile = 7, R = R, czas = 0.6, w = 0.78 * s, pochyl = 38, kolejno = 0.05, rosnie = 0.12, znika = 0.26, losowo = 0.08, przed = 0.6, od = 18, do_ = 378, ruch = function(wiek)
 			return 0.8 + 0.3 * K.wybicie(wiek / 0.3), 0
 		end })
 		K.po(fx, 0.05, function()
-			K.rozrzut(fx, { KLIN, LISTEK, KAMYK, ZAWIJAS_M, LISTEK, KLIN }, { p = z + V(0, 1.2 * s, 0), ile = if k.krytyk then 1 else 8, sila = 12, gora = 15, czas = 1, podloga = z.Y, w = s })
+			K.rozrzut(fx, { KLIN, LISTEK, KAMYK, ZAWIJAS_M, LISTEK, KLIN }, { p = z + V(0, 1.2 * s, 0), ile = if k.krytyk then 1 else 6, sila = 12, gora = 15, czas = 1, podloga = z.Y, w = 0.85 * s })
 		end)
 		K.po(fx, 0.2, function()
 			K.pokaz(fx, WGLEBIENIE, { czas = 1.2, w = 0.86 * s, cf = K.kuKamerze(z + widz * 0.5 * s) * CFrame.new(0, 0.08, 0), rosnie = 0.14, znika = 0.3 })
@@ -212,8 +213,9 @@ local function uderzenieZGory(K, Scenki)
 						poprz = p
 					end
 					local u = wiek / LOT
-					local x = c * CFrame.new(0, h * 0.24, -0.9) * CFrame.Angles(0, 0, kat or -1.2)
-					return x * CFrame.new(0.75, 0, 0), (0.8 + 0.4 * math.min(u, 1)) * (1 + 0.03 * math.sin(wiek * 50))
+					-- Karol 24.12.2026 (zadanie: za duże efekty): kometa mniejsza i ZA kotem — kota ma być widać cały czas
+					local x = c * CFrame.new(0, 1.15, -1.3) * CFrame.Angles(0, 0, kat or -1.2)
+					return x * CFrame.new(0.3, 0, 0), (0.58 + 0.2 * math.min(u, 1)) * (1 + 0.03 * math.sin(wiek * 50))
 				end })
 			end)
 			if k.unik then
@@ -228,7 +230,7 @@ local function uderzenieZGory(K, Scenki)
 			K.blysk(fx, k.D, K.hex(NIEB_J), 0.08)
 			uderzenie(fx, k, z, K.promienPostaci(k.D) * 0.8 + 1.5 * math.max(k.s, 1))
 			if not k.krytyk then
-				K.wachlarz(fx, { KLIN, KLIN, ZAWIJAS_M }, { p = k.punkt, ile = 6, R0 = 1.2 * k.s, R1 = 4.4 * k.s, czas = 0.4, w = 1.15 * k.s, blizej = 1.8, od = 12, do_ = 372, losowo = 0.1 })
+				K.wachlarz(fx, { KLIN, KLIN, ZAWIJAS_M }, { p = k.punkt, ile = 5, R0 = 1.4 * k.s, R1 = 4 * k.s, czas = 0.4, w = 0.85 * k.s, blizej = 1.2, od = 12, do_ = 372, losowo = 0.1 })
 			end
 		end,
 	}

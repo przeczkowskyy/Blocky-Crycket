@@ -6,6 +6,15 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-24 16:00 · Claude Code u Karola (event świąteczny i mniejsze efekty walki — D-335)
+- **Polecenie Karola (24.12, czat):** mały event na święta (śnieg, ikona gry w czapce) i poprawa za dużych animacji walki, na przykład Overhead Smash.
+- **Event:** śnieg w miasteczku i krainach, rzadszy w arenach, bez śniegu pod dachem; choinka z lampkami i prezentami na placu; czapki Mikołaja u czterech mieszkańców (mag zostaje w swoim kapeluszu). Wszystko tylko u klienta, bez zmian w ekonomii i świetle mapy. Znika samo 7 stycznia 2027.
+- **Efekty walki:** Overhead Smash (kometa za kotem i mniejsza), Shield Bash, Wild Claws, Sky Blade i Bell Slam. W Overhead Smash efekt zakrywa kota najwyżej w 28% (było 38%) i zajmuje 8% ekranu (było 15%).
+- **Sprawdzone:** próba eventu w Play 7/7, 60 kl./s ze śniegiem i bez; 99 testów walki bez Studio; film trzech ciosów w Play bez błędów w konsoli.
+- **Niesprawdzone:** śnieg na prawdziwym telefonie.
+- **Czeka na zgodę w Studio:** portrety pięciu potworów Gór (Karol: „Ostatni boss nie ma ikony”) i ikona gry. Obrazy są gotowe, ale Studio nie ma jeszcze zgody na te foldery.
+- **Pliki:** `src/shared/Swieta.luau`, `src/client/SwietaModele.luau`, `src/client/SwietaClient.client.luau`, `src/shared/Changelog.luau`, `tools/proba_swieta.py`, `swiat/test_walki2/zrodla/Scenka{Zwiadowca,Wojownik,Baran}.luau`, `swiat/test_walki2/README.md`; notatki [[Rejestr decyzji]], [[Zadania]], [[Podział pracy — efekty umiejętności 2026-12-23]].
+
 ## 2026-12-24 15:04 · Claude Code u Pawła (szkic „Sonic Fracture” z kotkiem — nic w grze)
 - **Prośba Pawła (24.12, czat):** atak piłkarski według arkusza „Sonic Fracture” (sześć kadrów): napisy jak poprzednio na pół ekranu, piłka ma wpaść do bramki, a piłkarzem ma być kotek z BLOCKY & CRYCKET.
 - **Szkic:** kopnięcie rozbija powietrze na świecące tafle, piłka leci przez fale dźwięku i wpada do siatki, na bramce rośnie kopuła z gwiazdkami; pętla 8,4 s.

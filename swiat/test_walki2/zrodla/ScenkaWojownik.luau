@@ -459,11 +459,13 @@ local function dzikiePazury(K, Scenki, Efekty)
 				local bok = if i == 1 then -1 else 1
 				local opoz = (i - 1) * 0.12
 				K.po(fx, math.max(0, k.czas - ZAM + opoz), function()
-					K.pokaz(fx, przedmiot, { czas = ZAM + PO, w = 1.05 * s, rosnie = 0.1, znika = 0.1, ruch = function(wiek)
+					-- Karol 24.12.2026 (zadanie: za duże efekty): łapy mniejsze; ta od strony kota bije z góry, nad jego głową
+					local nadKotem = if bok * (if zn > 0 then 1 else -1) < 0 then 1.7 * s else 0
+					K.pokaz(fx, przedmiot, { czas = ZAM + PO, w = 0.74 * s, rosnie = 0.1, znika = 0.1, ruch = function(wiek)
 						local cofa = K.gladko(wiek / (ZAM * 0.6))
 						local x = K.gladko((wiek - ZAM * 0.62) / (ZAM * 0.38 + 0.12))
-						local X = bok * R * (1 + 0.28 * cofa * (1 - x)) * (1 - 1.5 * x)
-						local Y = (0.9 + 0.7 * cofa * (1 - x) - 2.6 * x) * s
+						local X = bok * R * (1 + 0.28 * cofa * (1 - x)) * (1 - 1.15 * x)
+						local Y = (0.9 + 0.7 * cofa * (1 - x) - 1.9 * x) * s + nadKotem * (1 - 0.55 * x)
 						return c * CFrame.new(X, Y, 0.3 * i) * CFrame.Angles(0, 0, rad(bok * (24 * cofa * (1 - x) + 42 * x))), 1
 					end })
 				end)
@@ -476,12 +478,14 @@ local function dzikiePazury(K, Scenki, Efekty)
 		end,
 		trafienie = function(fx, k)
 			local s, p = k.s, k.punkt
-			local c = K.kuKamerze(p) * CFrame.new(0, 0.3 * s, K.promienPostaci(k.D) * 0.4 + 1.5)
+			local _, zn = K.ukladCiosu(p, k.kier)
+			-- Karol 24.12.2026 (zadanie: za duże efekty): szramy na wrogu, nie na kocie
+			local c = K.kuKamerze(p) * CFrame.new(1 * s * zn, 0.5 * s, K.promienPostaci(k.D) * 0.4 + 1.5)
 			K.blysk(fx, k.D, K.hex(CZERWIEN), 0.08)
 			-- drugi ślad na krzyż: siatka szram
 			for i, kat in { -40, 40 } do
 				K.po(fx, (i - 1) * (if k.krytyk then 0.2 else 0.12), function()
-					K.pokaz(fx, DRAP, { czas = 0.62 - i * 0.06, w = 0.95 * s, rosnie = 0.06, znika = 0.24, cf = c * CFrame.new(0, 0, 0.35 * i) * CFrame.Angles(0, 0, rad(kat)) })
+					K.pokaz(fx, DRAP, { czas = 0.62 - i * 0.06, w = 0.74 * s, rosnie = 0.06, znika = 0.24, cf = c * CFrame.new(0, 0, 0.35 * i) * CFrame.Angles(0, 0, rad(kat)) })
 				end)
 			end
 			if not k.krytyk then
@@ -594,14 +598,16 @@ local function ciosTarcza(K, Scenki, Efekty)
 				return p + V(0, hA, 0) + k.kier * (K.promienPostaci(A) + 0.7) + K.przodKamery(p) * 0.6
 			end
 			local cel = D:cfZiemi().Position
-			cel += V(0, hD, 0) - k.kier * (K.promienPostaci(D) * 0.35 + 0.3) + K.przodKamery(cel) * (K.promienPostaci(D) * 0.5 + 1)
+			cel += V(0, hD, 0) - k.kier * (K.promienPostaci(D) * 0.15) + K.przodKamery(cel) * (K.promienPostaci(D) * 0.5 + 0.6)
+			-- Karol 24.12.2026 (zadanie: za duże efekty): tarcza najwyżej trochę większa od kota i dobita do wroga, nie na kocie
+			local DUZA = 0.62 * math.clamp(s, 1, 1.35)
 			-- tarcza wyrasta przed kotem, cofa się i wpada na wroga; po uderzeniu pęka
 			K.pokaz(fx, TARCZA, { czas = k.czas + 0.16, w = 1, rosnie = 0.22, znika = 0.07, ruch = function(wiek)
 				local u = math.clamp((wiek - (k.czas - LOT)) / LOT, 0, 1)
 				local cofa = math.sin(math.pi * math.clamp(wiek / T, 0, 1) * 0.86) * (1 - u)
 				local p = przed():Lerp(cel, u * u) - k.kier * 0.8 * cofa
 				local po = math.max(0, wiek - k.czas)
-				return K.kuKamerze(p) * skret * CFrame.Angles(0, 0, rad(-7 * zn) * cofa), (0.72 + (1.08 * s - 0.72) * u) * (1 + 0.12 * math.sin(math.min(po / 0.08, 1) * math.pi)), 1
+				return K.kuKamerze(p) * skret * CFrame.Angles(0, 0, rad(-7 * zn) * cofa), (0.56 + (DUZA - 0.56) * u) * (1 + 0.12 * math.sin(math.min(po / 0.08, 1) * math.pi)), 1
 			end })
 			-- za tarczą zbiera się złote światło
 			K.pokaz(fx, PASMO, { czas = T - LOT, w = 0.8, rosnie = 0.2, znika = 0.12, ruch = function(wiek)
@@ -637,7 +643,7 @@ local function ciosTarcza(K, Scenki, Efekty)
 			end
 			-- mur pięciu tarcz wyrasta za wrogiem i nie daje mu uciec
 			K.po(fx, 0.09, function()
-				K.krag(fx, z, MALA, { ile = 5, R = Rd * 0.7 + 1.7 * s, od = if zn > 0 then -16 else 48, do_ = if zn > 0 then 132 else 196, czas = 0.72, w = 1.5 * s, wys = 1.6 * s, kolejno = 0.1, rosnie = 0.12, znika = 0.2, losowo = 0.04, doWidza = true, ruch = function(wiek, _, _, kat)
+				K.krag(fx, z, MALA, { ile = 5, R = Rd * 0.7 + 1.5 * s, od = if zn > 0 then -16 else 48, do_ = if zn > 0 then 132 else 196, czas = 0.72, w = 1.2 * s, wys = 1.3 * s, kolejno = 0.1, rosnie = 0.12, znika = 0.2, losowo = 0.04, doWidza = true, ruch = function(wiek, _, _, kat)
 					return 1 + 0.12 * math.exp(wiek * -9) * math.sin(wiek * 40), 0, CFrame.Angles(0, -0.75 * math.cos(kat), 0)
 				end })
 			end)
@@ -922,7 +928,7 @@ local function ostrzeNiebios(K, Scenki, Efekty)
 				cel += k.kier * 2.6
 			end
 			local cf = K.kuKamerze(cel) * CFrame.Angles(0, 0, rad(-6 * zn))
-			local w = 0.86 * s
+			local w = 0.66 * s -- Karol 24.12.2026 (zadanie: za duże efekty): było 0.86, miecz zasłaniał całego wroga
 			K.ruch(fx, T + 0.95, function(b)
 				local rys = K.bryly(b, MIECZ)
 				local pasy: any = nil
@@ -966,11 +972,11 @@ local function ostrzeNiebios(K, Scenki, Efekty)
 			local widz = K.przodKamery(z)
 			local przed = z + widz * (K.promienPostaci(k.D) * 0.75 + 0.9)
 			K.blysk(fx, k.D, K.hex(LOD_JASNY), 0.1)
-			K.pokaz(fx, SLAD, { czas = 1.6, w = s, cf = K.kuKamerze(przed) * CFrame.new(0, 0.1, 0), rosnie = 0.1, znika = 0.3 })
+			K.pokaz(fx, SLAD, { czas = 1.6, w = 0.78 * s, cf = K.kuKamerze(przed) * CFrame.new(0, 0.1, 0), rosnie = 0.1, znika = 0.3 })
 			K.kurz(fx, z, k.kier, 6, 1.3 * s, 12)
 			if not k.krytyk then
 				-- słupy światła wyskakują w kręgu, między nimi lecą złote pióra
-				K.krag(fx, z, SLUP, { ile = 8, R = 3.1 * s, czas = 0.56, w = s, pochyl = 14, rosnie = 0.09, znika = 0.24, losowo = 0.25, przed = 0.35, ruch = function(wiek)
+				K.krag(fx, z, SLUP, { ile = 8, R = 3.1 * s, czas = 0.56, w = 0.8 * s, pochyl = 14, rosnie = 0.09, znika = 0.24, losowo = 0.25, przed = 0.35, ruch = function(wiek)
 					return 0.8 + 0.35 * K.wybicie(wiek / 0.4), 0
 				end })
 			end

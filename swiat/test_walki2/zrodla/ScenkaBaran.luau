@@ -265,7 +265,8 @@ local function dzwon(K, Scenki, Efekty, R)
 				drg(c * CFrame.new(0, y + 1.5 * w, 0.4), 1.24 * w * sprezyscie(wiek / 0.07) * (1 - gladko((v - 0.2) / 0.5)) * (1 + 0.16 * math.sin(wiek * 46)))
 			end
 		end)
-		for i = 1, 3 do
+		-- Karol 24.12.2026 (zadanie: za duże efekty): dwie obręcze zamiast trzech — górna zasłaniała kotu tułów i pyszczek
+		for i = 2, 3 do
 			local czas = (if krotko then 0.34 else 0.8) - 0.04 * i
 			po(fx, BIJE + 0.02 + 0.06 * i, function()
 				ruch(fx, czas, function(b)

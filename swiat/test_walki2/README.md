@@ -938,6 +938,9 @@ Umiejętność klasy zależna od broni (dziś tylko `zatruta_strzala`) potrzebuj
   bez poświaty oliwkowe (bierz `#FF9F26`), niebieski o ton jaśniejszy, a brązy ciemniejsze i chłodniejsze.
 - Dwie kropki obok siebie wyglądają jak oczy. Cętki dawaj na skos i różnej wielkości.
 - **Wróg wyższy niż ok. 5,6 studa** ma głowę pod paskami życia i znakiem VS. Stan noś na piersi, a wielki przedmiot opuść na pierś albo przed nogi.
+- **Rozmiar (D-335):** w chwili ciosu ma być widać kota. W układzie `K.kuKamerze(p)` **+Z jest ku widzowi, a −Z od widza**, więc
+  wielką kometę, miecz albo łapę dawaj na −Z albo na przeciwnika. Skalę ogranicz z góry, np. `math.clamp(k.s, 1, 1.35)`:
+  bez tego przy wysokim potworze efekt zasłania cały ring.
 - **Cios specjalny** (nazwa WIELKIMI literami) licz z `s = math.max(k.s, 1)`. Bez tego przy małym wrogu wygląda jak zwykły.
 - **Przedmiot na ciele kota** mierz do jego tułowia: 1,3 × 0,85 × 0,95 studa, głowa 1,65 × 1,3 × 1,4. Większy zasłania całą postać.
 - **Kamera dojeżdża w fazie `start`.** Rzecz stojącą „za kotem” ustawiaj co klatkę (`K.kuKamerze`, `K.przodKamery`), nie raz na początku.

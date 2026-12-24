@@ -9,6 +9,17 @@
 ]]
 return {
 	{
+		id = "2026-12-24-holidays",
+		tytul = "HAPPY HOLIDAYS!",
+		data = "Dec 24",
+		punkty = {
+			"Snow is falling all over the world",
+			"A Christmas tree with gifts in the town square",
+			"The town folk put on their Santa hats",
+			"Fight effects no longer cover your cat",
+		},
+	},
+	{
 		id = "2026-12-23-peaks",
 		tytul = "THE PEAKS",
 		data = "Dec 23",

@@ -36,6 +36,12 @@ Polecenie Pawła (22.12.2026, D-326): efekt każdej umiejętności potworów i g
 
 **Czego nie zmieniać:** obrażeń, czasów tur, kolejności zdarzeń, nazw na ekranie i ikon.
 
+## Rozmiar efektów (D-335, Karol 24.12.2026)
+Karol: Overhead Smash „jest za duży”. Od teraz przy każdym nowym efekcie:
+- W chwili ciosu **widać kota**. Wielkie rzeczy (kometa, miecz, łapa, tarcza) stoją za kotem albo na przeciwniku, nie przed kotem.
+- Efekt nie rośnie bez końca z rozmiarem potwora: skalę ograniczamy z góry (np. najwyżej 1,35).
+- Zmniejszone 24.12: Overhead Smash, Shield Bash, Wild Claws, Sky Blade i Bell Slam.
+
 ## Lista umiejętności
 Wpis podaje się narzędziom podglądu i filmu, np. `wojownik:rechotek:15:1:uderzenie_z_gory:wrog`. Znak ✅ = gotowe.
 

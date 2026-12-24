@@ -2376,3 +2376,13 @@ Gra: bc
 - **Cena:** 399 Robuxów, na zawsze, na konto.
 - **Zmiana rasy:** gracz, który ma już rasę, po zakupie może przejść na Demigoda.
 - Uzupełnia D-080 (rasa premium z lepszymi statystykami).
+
+### D-335 Mały event świąteczny i mniejsze efekty w walce
+✅ zatwierdzona · event / wygląd / walka · 2026-12-24 · źródło: Karol na czacie z agentem 24.12: „Mamy święta, więc zróbmy mały świąteczny Event - pada śniego. Ikona naszej gry będzie z świąteczną czapką itd. Przy okazji popraw pare animacji Pawła, bo na przykład overhead smash jest za duży.” · zdecydował: Karol 2026-12-24
+Gra: bc
+- **Event:** w grze pada śnieg, a ikona gry na czas świąt ma czapkę Mikołaja.
+- **Efekty walki:** za duże animacje umiejętności zmniejszamy, zaczynając od Overhead Smash.
+- **Wybór agenta (można zmienić):** choinka z prezentami na placu, czapki u mieszkańców, koniec eventu sam z siebie 7 stycznia 2027 o 1:00 polskiego czasu; w arenach walki śnieg jest rzadszy.
+- **Czego event nie zmienia:** walut, nagród, szans i światła mapy.
+- **Miara dla efektów (agent):** w chwili ciosu ma być widać kota. Zmienione: Overhead Smash, Shield Bash, Wild Claws, Sky Blade i Bell Slam.
+- **Dla Pawła:** kolory, przedmioty i czasy z arkuszy (D-326) zostały; zmieniły się rozmiar, miejsce i liczba klocków.
