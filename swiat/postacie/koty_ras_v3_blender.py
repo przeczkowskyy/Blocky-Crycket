@@ -149,7 +149,7 @@ def kot(k, dane, png):
         m["render"] = nowe_cialo(m, k, dane, png)
     sc = bpy.context.scene
     BP.przygotuj_render(sc, int(k.get("probki", 48)))
-    sc.view_settings.exposure = 0.32                        # jasno jak w grze — tak samo stary i nowy kot
+    sc.view_settings.exposure = 0.0                       # jasno jak w grze — tak samo stary i nowy kot
     BP.ustaw_akcje(m["arm"], m["akcje"][k["klip"]])
     sc.frame_set(int(k["klatka"]))
     bpy.context.view_layer.update()
@@ -159,6 +159,9 @@ def kot(k, dane, png):
     else:
         pts = [Vector(C3 @ Vector((x, y, z))) for x in (-1.45, 1.45) for y in (0.0, 4.45) for z in (-1.1, 0.8)]
     BP.dodaj_obrys(m["render"], 0.026 if not k.get("blisko") else 0.018)
+    for mt in bpy.data.materials:                           # otoczka konturu nie zasłania słońca (w grze kontur to Highlight)
+        if mt.name.startswith("_Obrys"):
+            mt.use_backface_culling_shadow = True
     for ob in m["render"] + zbroja:
         for mod in ob.modifiers:
             if mod.type == "SOLIDIFY" and (k["nowy"] or ob in zbroja):

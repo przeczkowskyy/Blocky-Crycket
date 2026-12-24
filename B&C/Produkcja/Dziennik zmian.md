@@ -6,6 +6,15 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-24 17:00 · Claude Code u Pawła (szkic strzału Inkborn Dragon z kotkiem — nic w grze)
+- **Prośba Pawła (24.12, czat):** nowy strzał jako baza do osobnej gry, niezwiązanej z B&C. Arkusz z GPT Image 2.6 Sunburst. Piłkarzem ma być kotek i ma być scenka z napisami jak w poprzednich szkicach.
+- **Efekt (10,4 s, pętla):** kropla tuszu zmienia świat w papier, plansza z nazwą leci razem z zamachem, a kopnięcie to jedno pociągnięcie pędzla. Pociągnięcie ożywa jako smok, robi pętlę i wpada do bramki. Wracają kolory, nad bramką zostaje czerwona pieczęć.
+- **Gdzie:** ten sam plik szkiców co zawsze (`EpickiAtak_szkic.rbxl`), przycisk „Inkborn Dragon”.
+- **Sprawdzone:** klatki i film z Play, ruch wszystkich części klatka po klatce i na szwie pętli (bez skoków), przełączanie między efektami bez błędów. W Play na komputerze Pawła 52 kl./s przy innej grze włączonej obok.
+- **Niesprawdzone:** telefon. Napis 墨龍一閃 wymyślił agent: przed publikacją musi go sprawdzić osoba znająca japoński.
+- **💡 Pomysł agenta (propozycja, nie decyzja):** w nowej grze każdy strzał zmienia świat w inną technikę plastyczną.
+- **Pliki:** `swiat/atak_tuszu/`, `swiat/atak_cukierkowy/default.project.json`, skill `animacje-i-efekty` (sekcja o tuszu).
+
 ## 2026-12-24 16:49 · Karol i Claude Code (serial: odcinek 1 „The Gate Took My Dad” gotowy do oceny)
 - **Zrobione:** cały film (59,5 s, 16 ujęć, pion 1080 × 1920) z lektorem, muzyką, efektami i napisami, do tego okładka i opisy na TikToka i Instagram. Obraz w Blenderze, nic w grze.
 - **Uwagi Karola z podglądu:** babcia podająca ciasto była niedopracowana i ogon taty przechodził przez zamkniętą bramę. Scena babci zrobiona od nowa (łapa trzyma talerz, wsuwa go w dziurę, puka trzy razy), ogon znika razem z tatą. O reszcie Karol: „Reszta genialna”.
@@ -22,7 +31,7 @@ Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i n
 ## 2026-12-24 15:38 · Claude Code u Pawła (nowy model kota elfa — makieta do zatwierdzenia, nic w grze)
 - **Prośba Pawła (24.12, czat):** ulepszyć modele kotów ras tak, żeby pasowały wszystkie zbroje, hełmy, tarcze i bronie. Najpierw sam elf i jedna makieta.
 - **Zrobione:** gładki elf według wzoru: kreskówkowe oczy, włosy w pasmach z warkoczami, uszy z pędzelkami, puszysty ogon. Kości, klipy, chwyty i wymiary bez zmian.
-- **Poprawki Pawła:** oczy mniej realistyczne, włosy zdjęte z czoła.
+- **Poprawki Pawła:** oczy mniej realistyczne, włosy zdjęte z czoła, włosy w jednym odcieniu (bez połysku i jaśniejszych pasm).
 - **Sprawdzone:** 47 zestawów zbroi na modelu i w klipach oraz 20 broni i tarcz. W dwóch opaskach włosy wystają najwyżej o 0,03 studa, a rękawica w skoku wchodzi w głowę o 0,034 głębiej niż dziś.
 - **Poprawka po zgłoszeniu drugiej sesji Pawła:** środki oczu, liścia i dekoltu miały ściany w złą stronę (w Roblox byłyby dziury). Naprawione, makieta wyrenderowana ponownie, zbroje i broń bez zmian.
 - **Niesprawdzone:** 41 zestawów, których plików nie ma na tym komputerze, Studio i telefon.

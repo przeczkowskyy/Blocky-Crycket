@@ -49,7 +49,7 @@ RASY = {
         "nazwa": "Kot-Elf",
         "kolory": {
             "futro": ("E09A5C", "FFC98C", "FFDCAC", "FFEFD2"),
-            "wlosy": ("C27512", "F2A826", "FFCC40", "FFF0A0"),
+            "wlosy": ("F5C044",) * 4,                          # jeden odcień (Paweł 24.12): bez połysku i cieniowania
             "ucho": ("CF6672", "EE9098", "F8B2B0", "FFD6CE"),
             "koszulka": ("CDB07A", "F3E0B4", "FFF1D2", "FFFDF4"),
             "lamowka": ("9C7A45", "C9A565", "DDBE82", "F0DCAE"),
@@ -579,7 +579,7 @@ def _czupryna(pasm=22, kol=4, ziarno=5):
     los = np.array([polowa[min(i, pasm - 1 - i)] for i in range(pasm)])     # pasma symetryczne L/P
     gora, rog, pion, wew = 4, 4, 9, 2
     wiersze = gora + rog + pion + wew
-    V, T = np.zeros((wiersze, N, 3)), np.zeros((wiersze, N))
+    V = np.zeros((wiersze, N, 3))
     for j in range(N):
         pas, fr = j // kol, (j % kol) / kol
         gr = abs(math.sin(math.pi * fr)) ** 0.75                            # 0 w rowku, 1 na grzbiecie
@@ -621,14 +621,11 @@ def _czupryna(pasm=22, kol=4, ziarno=5):
             if a_ > 0.052:                                                  # boki pod rondem kapelusza: niższe grzbiety
                 a_ -= (a_ - 0.052) * float(gl(p[1], 2.45, 2.70))
             V[i, j] = p + nor * a_
-            blask = 0.34 * math.exp(-((p[1] - 3.17) / 0.085) ** 2) * gr * gl(i, gora, gora + 2)
-            T[i, j] = 0.20 + 0.42 * gr + 0.09 * los[pas] + blask - 0.10 * gl(p[1], 2.3, 1.2) + 0.12 * w * gr
         for k in range(wew):                                                # spód: pasmo ma grubość
             i = gora + rog + pion + k
             p = V[gora + rog + pion - 1 - 2 * k, j].copy()
             nor = np.array([nn[0], 0, nn[1]])
             V[i, j] = p - nor * (0.04 + 0.02 * k)
-            T[i, j] = 0.12
     grz = np.array([abs(math.sin(math.pi * (j % kol) / kol)) for j in range(N)])
     kontur = np.repeat(np.array([0.25] * gora + [0.55] * rog + [0.8] * pion + [0.0] * wew)[:, None], N, 1) * grz
     kontur = kontur * np.where((B[:, 1] > 0.55) & (np.abs(B[:, 0]) < 0.85), 0.0, 1.0)      # nad czołem leżą kosmyki
@@ -639,7 +636,7 @@ def _czupryna(pasm=22, kol=4, ziarno=5):
         sr = pas * kol + kol // 2
         k = 0.45 * float(gl(B[j][1], 0.74, 0.55))
         V[i, j, [0, 2]] += (V[i, sr % N, [0, 2]] - V[i, j, [0, 2]]) * k
-    c = Czesc(V.reshape(-1, 3), krata(wiersze, N, True), "wlosy", T.reshape(-1), obrys=kontur.reshape(-1))
+    c = Czesc(V.reshape(-1, 3), krata(wiersze, N, True), "wlosy", 0.5, obrys=kontur.reshape(-1))
     F = np.asarray(c.F)
     A = V.reshape(-1, 3)                                                    # kierunek ścian po wierzchu głowy
     f = np.cross(A[F[:, 1]] - A[F[:, 0]], A[F[:, 2]] - A[F[:, 0]])
@@ -648,13 +645,7 @@ def _czupryna(pasm=22, kol=4, ziarno=5):
     return c
 
 
-def _blask_wlosow(V, N):
-    return (0.46 + 0.15 * N[:, 1] + 0.10 * gl(np.abs(V[:, 0]), 0.6, 0.95)
-            + 0.36 * np.exp(-((V[:, 1] - 3.17) / 0.085) ** 2) * gl(np.hypot(N[:, 0], N[:, 2]), 0.35, 0.9)
-            - 0.12 * gl(V[:, 1], 2.6, 2.0))
-
-
-def _warkocz(P, r, sx, sz, okres, norm, seg=5, na_okres=7, T0=0.55, zwez=0.75):
+def _warkocz(P, r, sx, sz, okres, norm, seg=5, na_okres=7, zwez=0.75):
     """Prawdziwy splot z trzech pasm wzdłuż krzywej P; norm = kierunek „do patrzącego”."""
     dl = np.linalg.norm(np.diff(np.asarray(P, float), axis=0), axis=1).sum()
     ile = max(8, int(round(dl / okres * na_okres)))
@@ -671,14 +662,7 @@ def _warkocz(P, r, sx, sz, okres, norm, seg=5, na_okres=7, T0=0.55, zwez=0.75):
     for k in range(3):
         f = 2 * np.pi * (t * dl / okres + k / 3.0)
         S = Q + A * (sx * sk * np.sin(f))[:, None] + B * (sz * sk * np.sin(2 * f))[:, None]
-        wys = np.sin(2 * f)
-        c = rura(S, r * sk, r * sk * 0.86, "wlosy", seg=seg, norm=B, kap=(0, 0))
-        m = seg
-        T = np.full(len(c.V), T0)
-        for i in range(ile):
-            T[i * m:(i + 1) * m] = T0 + 0.17 * wys[i]
-        c.T = np.clip(T + 0.16 * normalne(c.V, c.F)[:, 1], 0, 1)
-        cz.append(c)
+        cz.append(rura(S, r * sk, r * sk * 0.86, "wlosy", seg=seg, norm=B, kap=(0, 0), T=0.5))
     return cz
 
 
@@ -696,7 +680,7 @@ def _wlosy_elfa(c):
          [(0, 1, .4), (.1, .95, .5), (.25, .9, .45), (.65, .7, .35), (.97, .2, .25), (1, 0, .15), (1, 0, .1), (1, 0, .1)],
          [0.075, 0.105, 0.125, 0.130, 0.122, 0.105, 0.080, 0.012], [0.034, 0.042, 0.046, 0.046, 0.040, 0.038, 0.034, 0.010]),
     ):
-        lok.append(rura(P, a, b, "wlosy", seg=8, ile=13, norm=N, kap=(0.4, 0.3), T=_blask_wlosow))
+        lok.append(rura(P, a, b, "wlosy", seg=8, ile=13, norm=N, kap=(0.4, 0.3), T=0.5))
         lok[-1].obrys = 0.75 * gl(np.abs(lok[-1].V[:, 0]), 0.10, 0.30)
     for k in lok:
         cz += [k, k.lustro()]
@@ -704,21 +688,21 @@ def _wlosy_elfa(c):
     P = [(0.915, 2.900, -0.42), (0.925, 2.825, -0.72), (0.875, 2.740, -0.935), (0.700, 2.660, -1.020), (0.500, 2.570, -1.028),
          (0.330, 2.470, -1.020)]
     Nn = [(1, 0, 0), (1, 0, -.2), (.7, 0, -.7), (.2, 0, -1), (0, 0, -1), (0, 0, -1)]
-    male = _warkocz(P, 0.040, 0.040, 0.020, 0.235, Nn, seg=4, na_okres=4, T0=0.66)
+    male = _warkocz(P, 0.040, 0.040, 0.020, 0.235, Nn, seg=4, na_okres=4)
     male.append(rura([(0.335, 2.475, -1.012), (0.27, 2.405, -1.018), (0.225, 2.310, -1.000)], [0.030, 0.042, 0.004],
-                     [0.026, 0.030, 0.004], "wlosy", seg=6, ile=5, norm=(0, 0, -1), kap=(0.4, 0), T=0.62))
+                     [0.026, 0.030, 0.004], "wlosy", seg=6, ile=5, norm=(0, 0, -1), kap=(0.4, 0), T=0.5))
     male.append(bryla((0.330, 2.470, -1.014), (0.042, 0.042, 0.036), "spodenki", seg=8, pier=6, T=0.7))
     cz += male + [k.lustro() for k in male]
     c.dodaj("Wlosy", "Head", *cz)
     # warkocze na ramionach (tam, gdzie dziś): splot, zielona gumka, pędzelek
     P = [(0.772, 2.010, 0.690), (0.758, 1.800, 0.690), (0.742, 1.500, 0.680), (0.738, 1.200, 0.672), (0.738, 0.915, 0.668)]
-    w = _warkocz(P, 0.060, 0.052, 0.026, 0.36, (0.25, 0, 1), seg=5, na_okres=6, T0=0.58, zwez=0.72)
+    w = _warkocz(P, 0.060, 0.052, 0.026, 0.36, (0.25, 0, 1), seg=5, na_okres=6, zwez=0.72)
     w.append(rura([(0.738, 0.925, 0.668), (0.738, 0.868, 0.668)], [0.068, 0.068], None, "zielen", seg=10, kap=(0.35, 0.35),
                   T=0.5))
     for dx, dz, dl, r in ((0, 0.012, 0.225, 0.060), (0.05, -0.01, 0.17, 0.036), (-0.05, -0.01, 0.17, 0.036)):
         w.append(rura([(0.738 + dx * 0.3, 0.870, 0.668), (0.738 + dx, 0.870 - dl * 0.5, 0.670 + dz),
                        (0.738 + dx * 1.1, 0.870 - dl, 0.668 + dz)], [r * 0.7, r, 0.004], None, "wlosy", seg=7, ile=6,
-                      kap=(0.3, 0), T=lambda V, N: 0.45 + 0.35 * gl(V[:, 1], 0.86, 0.66)))
+                      kap=(0.3, 0), T=0.5))
     c.para("Warkocz {}", "Head", *w)
 
 
