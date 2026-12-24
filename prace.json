@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "pawel",
  "nazwa": "Paweł",
- "aktualizacja": "2026-12-24T17:26:18+01:00",
+ "aktualizacja": "2026-12-24T17:26:25+01:00",
  "prace": [
   {
    "id": "koty-ras-v3-pozostale",
@@ -36,22 +36,6 @@
     "swiat/postacie/kot_demon.py",
     "studio:KotRasyPodglad",
     "studio:KotDemonPodglad"
-   ],
-   "kto": "Claude (przeczkowskyy)",
-   "komputer": "0c03c4ec"
-  },
-  {
-   "id": "lista-mistrz-rasa",
-   "tytul": "Mistrz Gier: zapis planszy; rasa Demigod",
-   "stan": "w_toku",
-   "etap": "Próby w Play",
-   "start": "2026-12-24T14:58:22+01:00",
-   "koniec_szacowany": "2026-12-24T18:30:49+01:00",
-   "aktualizacja": "2026-12-24T17:00:49+01:00",
-   "obszary": [
-    "src/server/MistrzGierZapis.server.luau",
-    "src/client/MistrzGier3DClient.client.luau",
-    "src/shared/RaceData.luau"
    ],
    "kto": "Claude (przeczkowskyy)",
    "komputer": "0c03c4ec"
