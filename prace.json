@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-24T22:30:17+01:00",
+ "aktualizacja": "2026-12-24T22:38:11+01:00",
  "prace": [
   {
    "id": "serial-odc2-obraz",
@@ -14,6 +14,19 @@
    "aktualizacja": "2026-12-24T22:30:17+01:00",
    "obszary": [
     "swiat/serial_film/*"
+   ],
+   "kto": "Claude (Karol)",
+   "komputer": "3f925810"
+  },
+  {
+   "id": "serial-odc3-obraz",
+   "tytul": "Serial: obraz odcinka 3",
+   "stan": "w_toku",
+   "start": "2026-12-24T22:38:11+01:00",
+   "koniec_szacowany": "2026-12-25T08:38:11+01:00",
+   "aktualizacja": "2026-12-24T22:38:11+01:00",
+   "obszary": [
+    "swiat/serial_film/*3.py"
    ],
    "kto": "Claude (Karol)",
    "komputer": "3f925810"
