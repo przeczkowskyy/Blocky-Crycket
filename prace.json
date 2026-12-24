@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "pawel",
  "nazwa": "Paweł",
- "aktualizacja": "2026-12-24T15:15:49+01:00",
+ "aktualizacja": "2026-12-24T15:27:47+01:00",
  "prace": [
   {
    "id": "koty-ras-v3-elf",
@@ -53,10 +53,10 @@
    "id": "lista-dzungla",
    "tytul": "Dzungla: mosty i mrugajace tekstury",
    "stan": "w_toku",
-   "etap": "Dzungla: gotowe w Studio (Edit), czeka na probe Play",
+   "etap": "gotowe w Studio, czeka na Play",
    "start": "2026-12-24T14:57:53+01:00",
    "koniec_szacowany": "2026-12-24T16:57:53+01:00",
-   "aktualizacja": "2026-12-24T15:15:48+01:00",
+   "aktualizacja": "2026-12-24T15:27:44+01:00",
    "obszary": [
     "swiat/dzungla_pas/**",
     "mapa:dzungla_pas"
@@ -83,9 +83,10 @@
    "id": "lista-okna",
    "tytul": "Okna: opcje, upgrader, kuznia, czary, bramy",
    "stan": "w_toku",
+   "etap": "gotowe w Studio, czeka na Play",
    "start": "2026-12-24T14:58:08+01:00",
    "koniec_szacowany": "2026-12-24T16:58:08+01:00",
-   "aktualizacja": "2026-12-24T14:58:08+01:00",
+   "aktualizacja": "2026-12-24T15:22:18+01:00",
    "obszary": [
     "src/client/OknoUlepszania.luau",
     "src/client/OknoKuzniClient.client.luau",
