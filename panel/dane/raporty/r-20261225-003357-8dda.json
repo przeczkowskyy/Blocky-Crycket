@@ -1,0 +1,23 @@
+{
+ "id": "r-20261225-003357-8dda",
+ "tytul": "Nowe bronie startowe, Maga i łuki w Studio",
+ "opis_md": "W Studio są nowe modele: trzy bronie startowe, siedem broni Maga i siedem łuków. Wszystkie łuki w grze mają też nowe trzymanie.\n\n- **Łuk:** przy strzale stoi prosto (10° od pionu, było 32–51°), a pokonany kot ma go przed sobą, nie w brzuchu.\n- **Bronie Maga:** w ataku zajmują na ekranie ponad dwa razy więcej miejsca niż stare, największe cztery razy.\n- **Startowe:** widać je na ekranie wyboru klasy i w pierwszych walkach.\n- **Bez zmian:** statystyki, ceny, szanse.\n- **Słabe miejsce:** gdy Zwiadowca czeka na turę, ciało zasłania łuk. Poprawiamy.\n- **Gra nie jest opublikowana**, gracze jeszcze tego nie widzą. Na telefonie nikt tego nie sprawdzał.",
+ "kto": "Claude (Paweł)",
+ "czas": "2026-12-25T00:33:57+01:00",
+ "rodzaj": "informacja",
+ "komponenty": [
+  {
+   "typ": "studio",
+   "cel": "ReplicatedStorage/BronieKlas",
+   "etykieta": "Bronie"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg",
+  "zrzut_2.jpg",
+  "zrzut_3.jpg",
+  "zrzut_4.jpg",
+  "zrzut_5.jpg"
+ ],
+ "gra": "bc"
+}
