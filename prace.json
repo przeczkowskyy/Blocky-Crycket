@@ -2,16 +2,16 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-24T21:30:27+01:00",
+ "aktualizacja": "2026-12-24T21:55:49+01:00",
  "prace": [
   {
    "id": "serial-odc2-obraz",
    "tytul": "Serial, odcinek 2: obraz (Blender, render)",
    "stan": "w_toku",
-   "etap": "nowa buzia kota i babci, pełny render",
+   "etap": "pełny render, potem montaż",
    "start": "2026-12-24T20:17:23+01:00",
-   "koniec_szacowany": "2026-12-24T23:50:00+01:00",
-   "aktualizacja": "2026-12-24T21:30:27+01:00",
+   "koniec_szacowany": "2026-12-25T00:45:00+01:00",
+   "aktualizacja": "2026-12-24T21:55:48+01:00",
    "obszary": [
     "swiat/serial_film/*"
    ],
