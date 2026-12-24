@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "pawel",
  "nazwa": "Paweł",
- "aktualizacja": "2026-12-24T18:22:00+01:00",
+ "aktualizacja": "2026-12-24T18:23:02+01:00",
  "prace": [
   {
    "id": "kotek-bramkarz",
@@ -29,6 +29,35 @@
     "swiat/postacie/kot_demon.py",
     "studio:KotRasyPodglad",
     "studio:KotDemonPodglad"
+   ],
+   "kto": "Claude (przeczkowskyy)",
+   "komputer": "0c03c4ec"
+  },
+  {
+   "id": "przymiarka-wszystkiego",
+   "tytul": "Przymiarka wszystkich przedmiotow na nowym kocie",
+   "stan": "w_toku",
+   "etap": "Spis",
+   "start": "2026-12-24T18:22:01+01:00",
+   "koniec_szacowany": "2026-12-24T21:22:01+01:00",
+   "aktualizacja": "2026-12-24T18:22:01+01:00",
+   "obszary": [
+    "swiat/postacie/przymiarka_v3*.py",
+    "swiat/postacie/zbroje_gladkie_dzungla.py"
+   ],
+   "kto": "Claude (przeczkowskyy)",
+   "komputer": "0c03c4ec"
+  },
+  {
+   "id": "set-lionheart",
+   "tytul": "Set Lionheart: modele 3D",
+   "stan": "w_toku",
+   "start": "2026-12-24T18:23:02+01:00",
+   "koniec_szacowany": "2026-12-24T20:23:02+01:00",
+   "aktualizacja": "2026-12-24T18:23:02+01:00",
+   "obszary": [
+    "model:set_lionheart",
+    "swiat/postacie/set_lionheart*"
    ],
    "kto": "Claude (przeczkowskyy)",
    "komputer": "0c03c4ec"
