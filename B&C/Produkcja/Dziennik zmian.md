@@ -6,6 +6,15 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-24 22:23 · Claude Code u Pawła (okrągłe ikony siedmiu ras w Studio — gra nieopublikowana)
+- **Zgoda Pawła (24.12, czat):** „tak” na siedem okrągłych ikon z nowych modeli, wgranie i podmianę w Studio.
+- **Zrobione:** ikony na ekranie wyboru rasy pokazują nowe koty. Bez generowania obrazów, więc bez kosztu.
+- **Sprawdzone w Play:** ekran wyboru rasy, siedem ikon się wczytuje; goblin i półbóg po kliknięciu zgadzają się z kotem na podeście. Moderacja Roblox: 7 z 7.
+- **Niesprawdzone:** telefon.
+- **Sprostowanie:** stare ikony pokazywały koty sprzed v3, nie ludziki, jak wcześniej zapisał agent.
+- **Znaleziony starszy błąd (niepoprawiony):** gracz z zapisaną klasą, ale bez rasy, widzi kota z boku podestu, nie na środku ([[Zadania]]).
+- **Pliki:** `swiat/postacie/portrety_ras_v3.py` (polecenie `ikony`), `tools/raceselect_assets.py`, `tools/wybor_candy_gui.py`, `src/shared/RaceIcons.luau`, `src/gui/ClassSelect.model.json`, `swiat/postacie/wynik/koty_ras_v3/ikony_w_grze.jpg`, [[Selektor bohatera]], [[Rasy jako koty — referencje]].
+
 ## 2026-12-24 22:15 · Claude Code u Karola (serial: scenariusz odcinka 3 przyjęty, D-343)
 - **Decyzja Karola (24.12, czat):** „Akceptuję scenariusz trzeciego odcinka, rób ścieżkę dźwiękową”.
 - **W toku:** ścieżka dźwiękowa odcinka 3 i render odcinka 2.

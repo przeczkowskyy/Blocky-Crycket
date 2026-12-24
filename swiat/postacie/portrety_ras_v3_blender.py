@@ -22,7 +22,8 @@ def main():
         for ob in list(bpy.data.objects):
             if ob.name.startswith("_Podloze"):
                 bpy.data.objects.remove(ob)
-        pts = [Vector(C3 @ Vector((x, y, z))) for x in (-1.5, 1.5) for y in (1.4, 4.4) for z in (-0.2, 0.2)]
+        q = r["zasieg"]
+        pts = [Vector(C3 @ Vector((x, y, z))) for x in (-q, q) for y in (2.9 - q, 2.9 + q) for z in (-0.2, 0.2)]
         BP.kamera(sc, r["kot"]["kierunek"], pts, False, margines=1.02, ogniskowa=BP.OGNISKOWA)
         BP.renderuj(sc, r["kot"]["wyj"], r["kot"]["rozmiar"], przezroczyste=True, fmt="PNG")
         W.log("PORTRET", r["kot"]["wyj"])

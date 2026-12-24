@@ -31,6 +31,7 @@ Paweł 24.12 (czat): przebudować wszystkie koty w stylu nowego elfa, z nowymi r
 - **Makieta:** `swiat/postacie/wynik/koty_ras_v3/rasy_makieta.jpg` (człowiek, półbóg, goblin, mroczny elf, ork, demon: dzisiejszy i nowy, twarz, tył, w zbroi, w ciosie).
 - **Wdrożenie (24.12, D-339):** sześć ras podmienionych w `KotyRasSwiat` i `WyborKlasyModele`. Zrzuty: `wynik/koty_ras_v3/rasy_studio.jpg` i `rasy_w_grze.jpg`. Gra nie jest jeszcze opublikowana. Stare koty są w ServerStorage/KotyRasKopiaPrzedV3, a powrót (`cofnij`) sprawdzono na demonie.
 - **Portrety (24.12, zgoda Pawła „tak zrob”):** `swiat/postacie/portrety_ras_v3.py` (`glowy`, `zloz`) robi siedem portretów z modeli; w grze `Shared.RacePortraits.Glowa`. Zrzut: `wynik/koty_ras_v3/portrety_w_grze.jpg`.
+- **Okrągłe ikony (24.12, zgoda Pawła „tak”):** `swiat/postacie/portrety_ras_v3.py ikony` robi siedem ikon z tych samych renderów; w grze `Shared.RaceIcons` i ekran wyboru rasy. Zrzut: `wynik/koty_ras_v3/ikony_w_grze.jpg`.
 - **Materiał siatek:** Plastic, nie SmoothPlastic (wszystkie siedem ras). Przy SmoothPlastic płaska twarz w odblasku słońca bielała i gubiła oczy.
 - **Budowa:** od 16 do 25 tys. trójkątów na kota, jedna tekstura z kolorami na rasę. Głowa zostaje kanciasta jak w grze. Kości, klipy i chwyty bez zmian.
 - **Cechy ras:** człowiek ma pręgi i rumieńce, półbóg aureolę i znak słońca, goblin irokez, wielkie uszy i złoty ząb, mroczny elf kitę, półksiężyc i płomień na ogonie, ork kok, kły i naderwane ucho, demon rogi i kieł. Każdy ma jedną parę uszu.

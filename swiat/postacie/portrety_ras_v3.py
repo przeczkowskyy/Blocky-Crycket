@@ -4,7 +4,9 @@
 
     python -B swiat/postacie/portrety_ras_v3.py glowy    # Blender: głowy na przezroczystym tle (CACHE/portret_<rasa>.png)
     python -B swiat/postacie/portrety_ras_v3.py zloz     # tło z kodu + głowa → assets/processed/RacePortraits/Portrait<Id>_v3.png
+    python -B swiat/postacie/portrety_ras_v3.py ikony    # okrągłe ikony → assets/processed/RaceSelect/Race<Id>_v3.png
 
+Ikony (Paweł 24.12.2026: „tak”): Shared.RaceIcons — wybór rasy i pionek Mistrza Gier, `tools/raceselect_assets.py --tylko-luau`.
 W grze: Shared.RacePortraits.Glowa (HUD, ekwipunek, drzewko, walka). Potem manifest, wgranie i
 `tools/raceportraits_assets.py --tylko-luau`.
 """
@@ -26,20 +28,23 @@ B = 1024                                                     # praca w 1024, zap
 ZAPAS, DOL = 0.035, 0.915
 
 
-def glowy():
+def glowy(*tylko):
     from swiat.postacie import bronie_gladkie as BG
     from swiat.postacie import koty_ras_v3 as K
     from swiat.postacie import koty_ras_v3_rasy as R
     os.makedirs(K.CACHE, exist_ok=True)
     rasy, tmp = [], None
-    for rasa in ID:
+    # goblin drugi raz szerzej: w kadrze portretu końce uszu wychodzą poza obraz, a ikona potrzebuje całych
+    for plik, rasa, zasieg in [(r, r, 1.5) for r in ID] + [("goblin_szeroki", "goblin", 1.85)]:
+        if tylko and plik not in tylko:
+            continue
         if rasa != "elf":
             R.zaladuj(rasa)
         tmp, png, cialo = K._dane_ciala(rasa)
         p, pak = K._pakiet(rasa, tmp, nowy=True)
-        rasy.append({"cialo": cialo, "tekstura": png, "kot": {
+        rasy.append({"zasieg": zasieg, "cialo": cialo, "tekstura": png, "kot": {
             "nowy": True, "tmp": tmp, "klip": "idle", "klatka": 0, "kierunek": KIERUNEK, "rozmiar": 1400, "zbroje": [],
-            "wyj": os.path.join(K.CACHE, "portret_%s.png" % rasa), "plik_pakietu": pak, "id_modelu": p.id}})
+            "wyj": os.path.join(K.CACHE, "portret_%s.png" % plik), "plik_pakietu": pak, "id_modelu": p.id}})
     stary, BG.SKRYPT_BLENDERA = BG.SKRYPT_BLENDERA, os.path.join(TU, "portrety_ras_v3_blender.py")
     try:
         BG.blender({"wyj": K.CACHE, "tmp": tmp, "rasy": rasy}, tmp)
@@ -204,5 +209,69 @@ def zloz():
     pl.save(os.path.join(K.WYNIK, "portrety_v3.jpg"), quality=88)
 
 
+# ------------------------------------------------------------------------------------------------ okrągłe ikony ras
+IKONY = os.path.join(REPO, "assets", "processed", "RaceSelect")
+KOLO = {"czlowiek": ("5FB2F2", "1F5FB5"), "polbog": ("FFF3C9", "D9A441"), "elf": ("7CCB6A", "24733A"), "goblin": ("FFA23C", "C9470F"),
+        "mroczny_elf": ("B777E8", "4E1F87"), "ork": ("C9B98A", "6F5A34"), "demon": ("F2603F", "8E1220")}
+R_OBRYSU = 0.400                                             # odtąd na zewnątrz bierzemy pierścień z ciemnym obrysem z obecnych ikon
+R_OKNA = 0.41                                                # promień wnętrza pierścienia; tyle widać na wyborze rasy (1 / 1,22 / 2)
+
+
+def _okrag(pkt):
+    """Najmniejszy okrąg na punktach (Badoiu–Clarkson)."""
+    import numpy as np
+    c = (pkt.min(0) + pkt.max(0)) / 2
+    for i in range(1, 4000):
+        c = c + (pkt[np.argmax(((pkt - c) ** 2).sum(1))] - c) / (i + 1)
+    return c, float(np.sqrt(((pkt - c) ** 2).sum(1).max()))
+
+
+def ikony():
+    import numpy as np
+    from PIL import Image
+    from swiat.postacie import koty_ras_v3 as K
+    yy, xx = np.mgrid[0:B, 0:B] / B + 0.5 / B - 0.5
+    rr = np.hypot(xx, yy)
+
+    def maska(r):                                            # koło o promieniu r z miękką krawędzią
+        return Image.fromarray((np.clip((r - rr) * B / 2 + 0.5, 0, 1) * 255).astype("uint8"))
+    wzor = Image.open(os.path.join(IKONY, "RaceHuman_v2.png")).convert("RGBA").resize((B, B), Image.LANCZOS)
+    pierscien = Image.fromarray(np.dstack([np.asarray(wzor)[..., :3], np.minimum(np.asarray(wzor)[..., 3], 255 - np.asarray(maska(R_OBRYSU)))]))
+    gotowe = []
+    for rasa, i in ID.items():
+        g = Image.open(os.path.join(K.CACHE, "portret_%s.png" % ("goblin_szeroki" if rasa == "goblin" else rasa))).convert("RGBA")
+        # wąsy nie decydują o wielkości: liczą się rzędy i kolumny z grubszą bryłą
+        gr = np.asarray(g.getchannel("A").resize((140, 140), Image.BOX))[:112] > 190
+        y, x = np.nonzero(gr)
+        c, r = _okrag(np.stack([(x + 0.5) / 140, (y + 0.5) / 140], 1))
+        r += 0.004
+        sk = (R_OKNA - 0.018) / r                            # ułamek ikony na ułamek rendera
+        bok = round(sk * B)
+        gl = Image.new("RGBA", (B, B), (0, 0, 0, 0))
+        gl.alpha_composite(g.resize((bok, bok), Image.LANCZOS).crop((max(0, round(c[0] * bok - B / 2)), max(0, round(c[1] * bok - B / 2)), bok, bok)).crop((0, 0, B, B)),
+                           (max(0, round(B / 2 - c[0] * bok)), max(0, round(B / 2 - c[1] * bok))))
+        jas, cie = (np.array(_hex(h), float) for h in KOLO[rasa])
+        t = np.clip(np.hypot(xx, yy + 0.10) / 0.52, 0, 1)[..., None] ** 1.3
+        tl = Image.fromarray((jas * (1 - t) + cie * t).astype("uint8")).convert("RGBA")
+        tl.alpha_composite(gl)
+        im = Image.new("RGBA", (B, B), (0, 0, 0, 0))
+        im.paste(tl, (0, 0), maska(R_OKNA + 0.012))
+        im.alpha_composite(pierscien)
+        im = im.resize((512, 512), Image.LANCZOS)
+        im.save(os.path.join(IKONY, "Race%s_v3.png" % i), optimize=True)
+        gotowe.append((i, im))
+    # podgląd: pełne nowe, pełne stare, przycięte jak na wyborze rasy
+    pl = Image.new("RGB", (7 * 260, 260 * 2 + 150), (120, 160, 200))
+    m = maska(0.5).resize((120, 120), Image.LANCZOS)
+    for n, (i, im) in enumerate(gotowe):
+        s = Image.open(os.path.join(IKONY, "Race%s_v2.png" % i)).convert("RGBA").resize((512, 512), Image.LANCZOS)
+        for w, q in enumerate((im, s)):
+            z = q.resize((250, 250), Image.LANCZOS)
+            pl.paste(z, (n * 260 + 5, w * 260 + 5), z)
+            k = q.crop((46, 46, 466, 466)).resize((120, 120), Image.LANCZOS)
+            pl.paste(k.convert("RGB"), (n * 260 + 6 + w * 126, 535), m)
+    pl.save(os.path.join(K.WYNIK, "ikony_v3.jpg"), quality=88)
+
+
 if __name__ == "__main__":
-    {"glowy": glowy, "zloz": zloz}[sys.argv[1]]()
+    {"glowy": glowy, "zloz": zloz, "ikony": ikony}[sys.argv[1]](*sys.argv[2:])

@@ -1,0 +1,19 @@
+{
+ "id": "r-20261224-222331-2981",
+ "tytul": "Okrągłe ikony siedmiu ras z nowych kotów (Studio)",
+ "opis_md": "- Ekran wyboru rasy pokazuje siedem nowych kotów; sprawdzone w Play.\n- Moderacja Roblox: 7 z 7. Gra nieopublikowana.\n- Niesprawdzone: telefon.\n- Sprostowanie do raportu o portretach: stare ikony to były koty sprzed v3, nie ludziki.",
+ "kto": "Claude (przeczkowskyy)",
+ "czas": "2026-12-24T22:23:31+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [
+  {
+   "typ": "studio",
+   "cel": "StarterGui.ClassSelect",
+   "etykieta": "Ekran wyboru rasy"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg"
+ ],
+ "gra": "bc"
+}

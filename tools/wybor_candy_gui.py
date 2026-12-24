@@ -34,8 +34,8 @@ STATS = ["STRENGTH", "CONSTITUTION", "INTELLIGENCE", "DEXTERITY", "LUCK", "ARMOR
 # 16.12.2026 (D-287): rudy kot (id Human) podpisany GINGER
 RASY = [("Human", "GINGER"), ("Demon", "DEMON"), ("DarkElf", "DARK ELF"), ("Elf", "ELF"), ("Orc", "ORC"),
         ("Goblin", "GOBLIN"), ("Demigod", "DEMIGOD")]
-IKONY_RAS = {"Human": "RaceHuman_v2", "Demon": "RaceDemon_v2", "DarkElf": "RaceDarkElf_v2", "Elf": "RaceElf_v2",
-             "Orc": "RaceOrc_v2", "Goblin": "RaceGoblin_v2", "Demigod": "RaceDemigod_v2"}
+IKONY_RAS = {"Human": "RaceHuman_v3", "Demon": "RaceDemon_v3", "DarkElf": "RaceDarkElf_v3", "Elf": "RaceElf_v3",
+             "Orc": "RaceOrc_v3", "Goblin": "RaceGoblin_v3", "Demigod": "RaceDemigod_v3"}
 # końce kawałków w pikselach obrazów (lewy, prawy); None = pół wysokości (pigułka)
 KONCE = {"WybKafel": (90, 90), "WybPasekTor": (None, None), "WybPasekFill": (None, None),
          "WybPasekFillBialy": (None, None)}

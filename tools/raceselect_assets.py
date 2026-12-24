@@ -10,8 +10,9 @@
 4. Wersja 2 — koty (Paweł 24.11, D-145): jeden arkusz 4 + 3 assets/raw/RaceSelect/ikony_koty_v2.png (Higgsfield,
    job e5412fd0 — poprawka uszu joba 973181b6) -> assets/processed/RaceSelect/Race<Id>_v2.png. W RaceIcons.luau
    wygrywa ID wersji 2 (Race<Id>_v2 w manifeście), dopóki go nie ma — stara ikona.
+5. Wersja 3 — z nowych modeli kotów (Paweł 24.12.2026): swiat/postacie/portrety_ras_v3.py ikony -> Race<Id>_v3.png; wygrywa z v2.
 
-Użycie: python tools/raceselect_assets.py
+Użycie: python tools/raceselect_assets.py [--tylko-luau]
 """
 import json
 from collections import deque
@@ -128,10 +129,14 @@ def main():
         im = im.resize((2400, round(2400 * im.height / im.width)), Image.LANCZOS)
         im.save(TOUT / (f.stem.replace("_v1", "") + ".jpg"), quality=90)
         print("rzut", f.stem.replace("_v1", ""))
+    zapisz_luau()
+
+
+def zapisz_luau():
     man = json.loads((ROOT / "assets/manifest.json").read_text(encoding="utf-8"))["assets"]
     lines = ["-- WYGENEROWANE przez tools/raceselect_assets.py z assets/manifest.json — nie edytuj ręcznie.", "return {"]
     for n in ALL:
-        i = man.get(f"Race{n}_v2", {}).get("roblox_image") or man.get(f"Race{n}", {}).get("roblox_image")
+        i = next((man[k]["roblox_image"] for k in (f"Race{n}_v3", f"Race{n}_v2", f"Race{n}") if man.get(k, {}).get("roblox_image")), 0)
         lines.append(f'\tRace{n} = "rbxassetid://{i or 0}",')
     lines.append("}")
     (ROOT / "src/shared/RaceIcons.luau").write_text("\n".join(lines) + "\n", encoding="utf-8")
@@ -139,4 +144,5 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    import sys
+    zapisz_luau() if "--tylko-luau" in sys.argv else main()
