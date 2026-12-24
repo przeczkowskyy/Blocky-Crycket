@@ -7,7 +7,7 @@ tags: [marketing, serial, scenariusz, tiktok, instagram, blender]
 
 > [!info] W skrócie
 > Coś w ciemności dowiedziało się, że tata ma syna. Crycket musi znaleźć tatę pierwszy. Blocky wygryza dziurę i razem wychodzą na drugą stronę bramy. Jest tam pięknie, a pod wrotami stoi siedem wypalonych świeczek: tata też zapalał jedną na każde urodziny. Wtedy drzewo obok otwiera oczy. Pierwsza walka z bossem trwa jedną sekundę.
-> **Tytuł na ekranie:** MY FIRST BOSS FIGHT. **Długość:** ok. 74 s, 20 ujęć. **Stan (24.12.2026):** scenariusz przyjęty przez Karola, ścieżka dźwiękowa w toku.
+> **Tytuł na ekranie:** MY FIRST BOSS FIGHT. **Długość:** 82 s, 20 ujęć. **Stan (24.12.2026):** scenariusz przyjęty przez Karola, ścieżka dźwiękowa odsłuchana przez Karola („Super odcinek 3”). Obraz dopiero po odcinku 2 i osobnej zgodzie.
 
 ## Po co ten odcinek
 | | |
@@ -20,37 +20,46 @@ tags: [marketing, serial, scenariusz, tiktok, instagram, blender]
 | **Co zyskuje bohater** | imię dla przyjaciela, pierwszy krok za bramę, pierwszą przegraną |
 
 ## Ujęcie po ujęciu
-Czasy są szacunkowe. Dokładne wyjdą ze ścieżki dźwiękowej, która jak zawsze powstaje pierwsza.
+Czasy pochodzą z gotowej ścieżki dźwiękowej (`swiat/serial_film/czasy3.py`). Szkic zakładał ok. 74 s, wyszły 82 s: głos Strażnika potrzebuje czasu, a cisza po „bonk” musi wybrzmieć.
 
 | Nr | Czas | Obraz | Głos | Dźwięk i hak |
 |---|---|---|---|---|
 | 1 | 0–3 | zwolnione tempo: Crycket leci prosto w kamerę z rozwianym szalikiem, za nim Blocky trzyma się szalika zębami, w tle wielki kamienny palec | „My first boss fight lasted one second.” | świst w pierwszej klatce; na ekranie: MY FIRST BOSS FIGHT |
-| 2 | 3–7,8 | czerń; w niej zapala się turkusem Blocky i oświetla dwie twarze | „Something in the dark just learned my dad's secret. Me.” | Blocky powtarza cieniutko: „…A son?” |
-| 3 | 7,8–10,2 | Crycket zaciska węzeł szalika i patrzy na dziurę | „I had to find him first.” | serce |
-| 4 | 10,2–15 | Crycket nadgryza deskę, żeby pokazać; Blocky patrzy, powtarza i odgryza pół deski | „The hole was too small. But slimes copy everything.” | skub… **CHOMP. CHOMP.** Wypluwa gwoździe: brzęk, brzęk, brzęk… i czwarty |
-| 5 | 15–18 | zbliżenie: kwadratowy slime z drzazgą w uśmiechu | „I named him Blocky. Because… look at him.” | cichutkie beknięcie |
-| 6 | 18–20 | z drugiej strony: w dziurze pojawiają się uszy, głowa się klinuje i wyskakuje | cisza | korek z butelki |
-| 7 | 20–25 | **ujęcie „wow”:** olbrzymie pnie, świecące muchomory, pyłki w turkusowym świetle, mały kot na dole kadru | „Nobody comes back from here. Nobody said it was beautiful.” | muzyka otwiera się szeroko |
-| 8 | 25–29 | jazda kamery wzdłuż tylnej ściany bramy: siedem wypalonych świeczek w równym rzędzie | „Then I saw the candles. Seven. One for every birthday.” | kołysanka na pozytywce |
-| 9 | 29–33,5 | twarz Crycketa, łapa dotyka ostatniej świeczki | „I'd been lighting them for him. He'd been lighting them for me.” | tylko pozytywka |
-| 10 | 33,5–35,5 | wosk drży, na świeczki spada cień; „drzewo” za plecami Crycketa przestawia korzeń | cisza | dudnienie, pozytywka urywa się w pół nuty |
-| 11 | 35,5–40 | kamera jedzie od korzeni w górę: kamień, mech, kryształ zapala się na zielono, otwierają się oczy | cisza | niski pomruk; tabliczka GROVE GUARDIAN · BOSS · LV. 10 |
-| 12 | 40–42,5 | Crycket wyciąga broń, łapy mu drżą | „I had a rock. On a stick.” | tabliczka CRYCKET · LV. 1 |
-| 13 | 42,5–45 | biegnie z okrzykiem i wali kamieniem w korzeń | bojowe miauknięcie | bonk; nad korzeniem wyskakuje **-1** |
-| 14 | 45–47,5 | nic. Strażnik powoli patrzy w dół | Blocky: „Bonk.” | cisza i jeden świerszcz (*cricket*) |
-| 15 | 47,5–49,7 | jeden palec, delikatne puknięcie w czoło; Crycket wylatuje przez dziurę | — | cichutkie „pik”, a potem **BUM**; napis ONE HIT |
-| 16 | 49,7–51,7 | plac: Crycket ląduje w stercie prania babci, wystaje jedno ucho; obok Blocky robi plask | — | plask, spada klamerka |
-| 17 | 51,7–59 | w dziurze jedno wielkie zielone oko | Strażnik: „Your father… asked me to keep you out.” Blocky **głosem taty**: „Be gentle.” Strażnik: „…That **was** gentle.” | głos jak kamień o kamień; najśmieszniejsze miejsce odcinka |
-| 18 | 59–65,5 | zbliżenia na przemian: mokre oczy kota, oko Strażnika | „Why is he hiding from me?” Strażnik: „He is not hiding from you. He is hiding **you**.” | muzyka prawie znika |
-| 19 | 65,5–69 | za Strażnikiem muchomory gasną jeden po drugim, coraz bliżej; oko robi się wielkie ze strachu | Strażnik: „…He heard. Run.” Zasłania dziurę plecami | gaśnięcie jak kroki, potem czerń |
-| 20 | 69–73 | Crycket cofa się i wpada na czyjeś kapcie. Kamera w górę: babcia, dwa druty skrzyżowane jak miecze, na drucie wciąż wisi włóczka | babcia: „Get behind me.” | metaliczne „szing”; tabliczka GRANDMA · LV. 99, pierwszy raz bez usterki |
-| — | 73–74,5 | czerń | — | WHO IS GRANDMA? · EP. 4 SOON |
+| 2 | 3–7,2 | czerń; w niej zapala się turkusem Blocky i oświetla dwie twarze | „Something in the dark just learned my dad's secret. Me.” | Blocky powtarza cieniutko: „…A son?” |
+| 3 | 7,2–9 | Crycket zaciska węzeł szalika i patrzy na dziurę | „I had to find him first.” | serce |
+| 4 | 9–15,8 | Crycket nadgryza deskę, żeby pokazać; Blocky patrzy, powtarza i odgryza pół deski | „The hole was way too small for my head. Luckily, slimes copy everything you do.” | skub… **CHOMP. CHOMP.** Wypluwa gwoździe: brzęk, brzęk, brzęk… i czwarty |
+| 5 | 15,8–20,6 | zbliżenie: kwadratowy slime z drzazgą w uśmiechu | „I named him Blocky. Because… look at him.” | cichutkie beknięcie |
+| 6 | 20,6–22,4 | z drugiej strony: w dziurze pojawiają się uszy, głowa się klinuje i wyskakuje | cisza | korek z butelki |
+| 7 | 22,4–27,2 | **ujęcie „wow”:** olbrzymie pnie, świecące muchomory, pyłki w turkusowym świetle, mały kot na dole kadru | „Nobody comes back from here. Nobody said it was beautiful.” | muzyka otwiera się szeroko |
+| 8 | 27,2–31,9 | jazda kamery wzdłuż tylnej ściany bramy: siedem wypalonych świeczek w równym rzędzie | „Then I saw the candles. Seven. One for every birthday.” | kołysanka na pozytywce |
+| 9 | 31,9–36,6 | twarz Crycketa, łapa dotyka ostatniej świeczki | „I'd been lighting them for him. He'd been lighting them for me.” | tylko pozytywka |
+| 10 | 36,6–38,6 | wosk drży, na świeczki spada cień; „drzewo” za plecami Crycketa przestawia korzeń | cisza | dudnienie, pozytywka urywa się w pół nuty |
+| 11 | 38,6–43 | kamera jedzie od korzeni w górę: kamień, mech, kryształ zapala się na zielono, otwierają się oczy | cisza | niski pomruk; tabliczka GROVE GUARDIAN · BOSS · LV. 10 |
+| 12 | 43–45,3 | Crycket wyciąga broń, łapy mu drżą | „I had a rock. On a stick.” | tabliczka CRYCKET · LV. 1 |
+| 13 | 45,3–47,6 | biegnie z okrzykiem i wali kamieniem w korzeń | bojowe miauknięcie | bonk; nad korzeniem wyskakuje **-1** |
+| 14 | 47,6–50,4 | nic. Strażnik powoli patrzy w dół | Blocky: „Bonk.” | cisza i jeden świerszcz (*cricket*) |
+| 15 | 50,4–52,7 | jeden palec, delikatne puknięcie w czoło; Crycket wylatuje przez dziurę | — | cichutkie „pik”, a potem **BUM**; napis ONE HIT |
+| 16 | 52,7–55,2 | plac: Crycket ląduje w stercie prania babci, wystaje jedno ucho; obok Blocky robi plask | — | plask, spada klamerka |
+| 17 | 55,2–63,4 | w dziurze jedno wielkie zielone oko | Strażnik: „Your father… asked me to keep you out.” Blocky **głosem taty**: „Be gentle.” Strażnik: „…That **was** gentle.” | głos jak kamień o kamień; najśmieszniejsze miejsce odcinka |
+| 18 | 63,4–71 | zbliżenia na przemian: mokre oczy kota, oko Strażnika | „Then why is he hiding from me?” Strażnik: „He is not hiding from you. He is hiding **you**.” | muzyka prawie znika |
+| 19 | 71–76,3 | za Strażnikiem muchomory gasną jeden po drugim, coraz bliżej; oko robi się wielkie ze strachu | Strażnik: „He knows. Run, little one.” Zasłania dziurę plecami | gaśnięcie jak kroki, potem czerń |
+| 20 | 76,3–80,5 | Crycket cofa się i wpada na czyjeś kapcie. Kamera w górę: babcia, dwa druty skrzyżowane jak miecze, na drucie wciąż wisi włóczka | babcia: „Get behind me.” | metaliczne „szing”; tabliczka GRANDMA · LV. 99, pierwszy raz bez usterki |
+| — | 80,5–82 | czerń | — | WHO IS GRANDMA? · EP. 4 SOON |
 
 - **Krzywa emocji:** śmiech (1–6) → zachwyt (7) → wzruszenie (8–9) → strach (10–11) → śmiech (12–17) → wzruszenie (18) → ciarki (19) → „tak!” (20).
 - **Pętla:** „szing” drutów przechodzi w świst lotu z pierwszego ujęcia.
 - **Do wycięcia jako dźwięk dla innych:** „Be gentle.” — „That was gentle.”
 - **Pierwszy komentarz do przypięcia:** „Grandma or the Guardian: who wins?”
 - **Ukryte ślady:** na gałęzi za świeczkami wisi łatka z kołdry; przy siódmej świeczce leżą okruchy tortu z odcinka 1; babcia ma na sobie szal, który w odcinku 2 suszył się przy kominku.
+
+## Dźwięk — jak jest zrobiony
+- **Odsłuch dla Karola:** „Odcinek 3 - odsluch dzwieku.mp4” w folderze „Roblox filmy”, podfolder „Serial”.
+- **Strażnik:** bardzo niski głos z kamiennym pogłosem, wolny i spokojny. Boi się tylko raz, w ujęciu 19.
+- **Blocky:** mówi głosikiem z odcinka 2. „Be gentle.” to nagranie taty, zwolnione i obniżone tak samo jak w odcinku 2.
+- **Cisza jako żart:** muzyka ginie równo z „bonk”, a potem przez niecałe trzy sekundy słychać tylko świerszcza i „Bonk?” Blocky'ego.
+- **Pozytywka** z kołysanką gra pod świeczkami i urywa się w pół nuty, gdy rusza się korzeń.
+- **Sprawdzone pomiarem:** wszystkie kwestie rozpoznaje automatyczna transkrypcja, głośność −14,3 LUFS, szczyt −1,3 dBFS. Agent nie słyszy, więc o barwie głosów i nastroju decyduje Karol.
+- **Skrypty:** `swiat/serial_film/dzwiek3.py` (miks) i `odsluch3.py` (podgląd).
 
 ## Logika — sprawdzone pytania widza
 | Pytanie | Odpowiedź |
@@ -91,7 +100,7 @@ Czasy są szacunkowe. Dokładne wyjdą ze ścieżki dźwiękowej, która jak zaw
 - **Odcinek 5:** zamiast siedmiu rysunków ściana pełna rysunków, po jednym na każdy dzień. Siedem świeczek mówi „był tu co roku”, a rysunki powiedzą „był tu codziennie”.
 
 ## Szacunki
-- **Dźwięk:** ok. 15–20 kredytów (odcinek 2 kosztował 17,8). Obraz bez kredytów.
+- **Dźwięk:** 36,6 kredytu, dwa razy więcej niż szacowane 15–20 (kilka wersji każdej kwestii i 18 osobnych efektów). Następnym razem liczyć ok. 1 kredyt na efekt i 0,5 na kwestię. Obraz bez kredytów.
 - **Praca agenta:** ok. 4–5 godzin, z czego najwięcej Strażnik i las. **Render:** ok. 3–4 godzin na karcie graficznej Karola.
 
 ## Opisy do publikacji (szkic, po angielsku)

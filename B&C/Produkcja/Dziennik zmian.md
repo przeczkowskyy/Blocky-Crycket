@@ -16,10 +16,19 @@ Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i n
 - **Niesprawdzone:** telefon i prawdziwy zakup.
 - **Pliki:** `swiat/postacie/set_lionheart*.py`, `tools/produkty_roblox.py`, `src/shared/SklepRobuxDane.luau`, `src/client/ClassSelectClient.client.luau`, plansza `swiat/postacie/wynik/set_lionheart/lionheart_w_grze.jpg`, [[Rejestr decyzji]], [[Zadania]], [[Okno sklepu Robux (propozycja)]], [[Sklep za Robuxy — lista i ceny (propozycja)]].
 
+## 2026-12-24 22:53 · Claude Code u Karola (twórcy i streamerzy: lista, wiadomości i plan; nikt nic nie dostał)
+- **Zlecenie Karola (24.12):** znaleźć streamerów i twórców, którzy zagrają w grę, ocenią ją i pokażą widzom.
+- **Zrobione:** 38 sprawdzonych kanałów, pierwsza dziesiątka, dziesięć gotowych wiadomości, warianty współpracy z cenami i szkic strony dla twórców. Osoby i kontakty są poza repozytorium.
+- **Zalecenie agenta (`propozycja`):** pisać 7–10 dni przed publiczną premierą, pierwszą falę bez płacenia, o AI mówić wprost.
+- **Niesprawdzone:** wiek większości twórców, liczby z TikToka, prawdziwe ceny, liczba miejsc dla testerów.
+- **Do ludzi:** pytania 286–288 w [[Pytania otwarte]].
+- **Koszt:** 0 kredytów Higgsfield. W grze i w Studio bez zmian.
+- **Pliki:** [[Twórcy i streamerzy — plan (propozycja)]], [[00 Marketing]], [[Pytania otwarte]], [[Zadania]].
+
 ## 2026-12-24 22:48 · Claude Code u Pawła (styl nowych broni przyjęty, D-345 — nic w grze)
-- **Decyzja Pawła (24.12, czat):** „dawaj A zwric ywage na trzymanie luku” na pytanie 286.
+- **Decyzja Pawła (24.12, czat):** „dawaj A zwric ywage na trzymanie luku” na pytanie 289 (pierwotnie 286; numer zajął Karol).
 - **W toku:** poprawka trzymania łuku z próbnym kosturem Maga oraz sześć broni Wojownika.
-- **Pliki:** [[Rejestr decyzji]], [[Pytania otwarte]] #286, [[Zadania]].
+- **Pliki:** [[Rejestr decyzji]], [[Pytania otwarte]] #289, [[Zadania]].
 
 ## 2026-12-24 22:36 · Claude Code u Pawła (modele Unique bez tęczowej obwódki — w Studio, gra nieopublikowana)
 - **Polecenie Pawła (24.12, czat):** „usun tez teczowe obramowki z modeli unique w grze” (D-344).
@@ -31,11 +40,11 @@ Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i n
 
 ## 2026-12-24 22:32 · Claude Code u Pawła (pilot broni i pety Pustyni — nic w grze)
 - **Pilot broni według ikon (D-342):** Kij z kamieniem, Ostrze Serca Gaju i Łuk Półksiężyca zbudowane od nowa. Kij i miecz w ataku wyraźnie lepsze, łuk tylko trochę.
-- **Czeka na Pawła:** ocena stylu, pytanie 286 (raport w panelu). Do tego czasu reszta broni nie rusza.
+- **Czeka na Pawła:** ocena stylu, pytanie 289 (raport w panelu). Do tego czasu reszta broni nie rusza.
 - **Pety Pustyni (D-341):** Cactuskin, Fennec Pup, Camel Calf, Sun Scarab i Little Sphinx gotowe, kapelusz tukana poprawiony. W toku Góry i Lodowiec oraz tył chusty Sphinxa.
 - **Tarcze:** Paweł potwierdził, że siedem tarcz (legendy i Unique) powstaje po broniach; dopisane w D-342.
 - **Niesprawdzone:** wygląd w Roblox i na telefonie.
-- **Pliki:** `swiat/postacie/bronie_ikony_v4.py`, plansza `swiat/postacie/wynik/bronie_v4/pilot.jpg`, `swiat/postacie/pety_v3_pustynia.py`, plansza `swiat/postacie/wynik/pety_v3/pustynia_makieta.jpg`, [[Pytania otwarte]] #286, [[Zadania]].
+- **Pliki:** `swiat/postacie/bronie_ikony_v4.py`, plansza `swiat/postacie/wynik/bronie_v4/pilot.jpg`, `swiat/postacie/pety_v3_pustynia.py`, plansza `swiat/postacie/wynik/pety_v3/pustynia_makieta.jpg`, [[Pytania otwarte]] #289, [[Zadania]].
 
 ## 2026-12-24 22:30 · Claude Code u Pawła (wybór rasy: kot na środku podestu — gra nieopublikowana)
 - **Polecenie Pawła (24.12, czat):** „to popraw odrazu”.
@@ -43,6 +52,13 @@ Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i n
 - **Sprawdzone w Play:** zapisany Mag i Zwiadowca, klasa wczytana z opóźnieniem oraz zwykła droga nowego gracza (Wojownik).
 - **Niesprawdzone:** telefon.
 - **Pliki:** `src/client/ClassSelectClient.client.luau`, `swiat/postacie/wynik/koty_ras_v3/podest_rasy_w_grze.jpg`, [[Selektor bohatera]], [[Zadania]].
+
+## 2026-12-24 22:30 · Claude Code u Karola (serial: dźwięk odcinka 3 gotowy; osobne okno do szukania twórców)
+- **Odcinek 3, „My First Boss Fight”:** ścieżka dźwiękowa gotowa do odsłuchu, 82 s. Lektor, Strażnik Gaju, Blocky, tata, babcia, efekty i dwa utwory. Obrazu jeszcze nie ma.
+- **Koszt:** 36,6 kredytu, dwa razy więcej niż szacowane 15–20. Licznik tygodnia ma teraz 125,8 kredytu; dźwięk Karol dopuścił bez pytania, ale nowe obrazy i wideo w tym tygodniu tylko po zgodzie.
+- **Niesprawdzone:** brzmienie. Agent mierzy głośność i rozpoznawalność słów, głosy ocenia Karol.
+- **Polecenie Karola (24.12, czat):** „rozpocznijmy poszukiwania streamerów lub kogoś podobego, kto by zagrał na jego streamie w gre. lub ocenił i wypromowal”. Pracuje nad tym osobne okno „Twórcy i streamerzy”. Do nikogo nie pisze, wiadomości wysyła Karol.
+- **Pliki:** [[Serial — odcinek 3, My First Boss Fight (scenariusz, propozycja)]], [[Zadania]], `swiat/serial_film/czasy3.py`, `dzwiek3.py`, `odsluch.py`, `odsluch2.py`, `odsluch3.py`.
 
 ## 2026-12-24 22:35 · Claude Code u Pawła (szkice strzałów z kotkiem: nowy dźwięk w Roblox, nic w grze)
 - **Wgrane za zgodą Pawła (24.12, czat: „wgraj dzwieki”):** jeden plik z czterema strzałami i oboma pojedynkami, zasób `98242704767304`, moderacja w toku. Strzelec ma w nim mocniejszy japoński akcent, a drugi pojedynek (Nine Lives kontra Tidal Claw) gra już w szkicu z dźwiękiem. Zastępuje zasób `100879512869430`.
