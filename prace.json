@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "pawel",
  "nazwa": "Paweł",
- "aktualizacja": "2026-12-24T21:17:51+01:00",
+ "aktualizacja": "2026-12-24T21:19:21+01:00",
  "prace": [
   {
    "id": "bronie-v3-las",
@@ -49,6 +49,20 @@
     "src/shared/SklepRobuxDane.luau",
     "studio:ZbrojeKota",
     "studio:BronieKlas"
+   ],
+   "kto": "Claude (przeczkowskyy)",
+   "komputer": "0c03c4ec"
+  },
+  {
+   "id": "pety-v3-dzungla",
+   "tytul": "Pety v3: Dzungla i poprawki Bagna",
+   "stan": "w_toku",
+   "start": "2026-12-24T21:19:21+01:00",
+   "koniec_szacowany": "2026-12-24T22:34:21+01:00",
+   "aktualizacja": "2026-12-24T21:19:21+01:00",
+   "obszary": [
+    "swiat/postacie/pety_v3*.py",
+    "swiat/postacie/wynik/pety_v3/**"
    ],
    "kto": "Claude (przeczkowskyy)",
    "komputer": "0c03c4ec"
