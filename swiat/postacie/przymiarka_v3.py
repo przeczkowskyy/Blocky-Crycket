@@ -10,6 +10,7 @@ przedmioty jakie mamy w grze na modelu jednym przykładowym, jak coś nie pasuje
     python -B swiat/postacie/przymiarka_v3.py zbroje <rasa> [zestaw …]  # przebicia, prześwity, ruch: wszystkie zestawy z plikami
     python -B swiat/postacie/przymiarka_v3.py bronie <rasa>             # klipy walki + luz w łapie: wszystkie bronie i tarcze z gry
     python -B swiat/postacie/przymiarka_v3.py arkusz zbroje|bronie <rasa> [id …]   # Blender: %TEMP%/koty_ras_v3/arkusz_*.jpg
+    python -B swiat/postacie/przymiarka_v3.py kolczany plan|wgraj|wstaw <studio_id>  # same kołczany do Roblox, łuki bez zmian (tylko po „tak”)
 Zbroje buduje zbroje_gladkie.py buduj <zestaw> --bez-kota (bez klat: 44 klaty w grze są z klaty_nowe_*.py, a stare klaty
 z zbroje_gladkie_*.py nie są już w grze). GLB nie wchodzą do repozytorium (.gitignore); przymiarka czyta je z katalogu GRA.
 """
@@ -320,6 +321,18 @@ def arkusz(co, rasa, wybor=(), S=300, kol=10, partia=40, nowy=True):
         print(wyj, flush=True)
 
 
+def kolczany(co, studio):
+    """Nowe GLB czterech kołczanów → nowe zasoby i podmiana części Kolczan w łukach BronieKlas; łuku nie rusza."""
+    from swiat.postacie import bronie_klas_roblox as K, bronie_stare_zestawy_sklep as SK
+    lista = [x for x in SK.lista_roblox() if x.get("kolczan_luku")]
+    K.bronie = lambda _tylko=None: lista
+    sys.argv = ["bronie_klas_roblox.py", co, "--studio", studio, "--tylko", ",".join(x["id"] for x in lista)]
+    sys.argv += ["--nowa-wersja"] if co == "wgraj" else []
+    K.main()
+    if co == "wstaw":
+        SK.scal_kolczany(lista, studio)
+
+
 def main(argv):
     if argv[:1] == ["grupy"]:
         print(" ".join(GRUPY))
@@ -335,6 +348,8 @@ def main(argv):
         zbroje(argv[1], argv[2:])
     elif argv[:1] == ["bronie"] and len(argv) > 1:
         bronie(argv[1], argv[2:])
+    elif argv[:1] == ["kolczany"] and len(argv) == 3 and argv[1] in ("plan", "wgraj", "wstaw"):
+        kolczany(argv[1], argv[2])
     elif argv[:1] == ["arkusz"] and len(argv) > 2:
         arkusz(argv[1], argv[2], argv[3:])
     else:

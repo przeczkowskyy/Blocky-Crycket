@@ -1589,8 +1589,8 @@
   "dzungla_influencer_buty": {
     "etap": "zasob",
     "plik": "swiat/postacie/wynik/zbroje_gladkie/dzungla_influencer_buty.glb",
-    "sha256": "3f55270fe4359ea251c4ad42e5da501fb2d16a0c210896e11b2c8b3d84ec3599",
-    "czas": "2026-12-05 13:24",
+    "sha256": "0fdaab77b7982de1c19fb8f7d2aef2788ad7d8a6f7b8718ee60cd155e26cfe00",
+    "czas": "2026-12-24 20:23",
     "poprzednie": [
       {
         "etap": "zasob",
@@ -1600,11 +1600,21 @@
         "operacja": "8fd0800c-0660-44de-8bdd-4e00980a3c3f",
         "asset": "84459435735599",
         "moderacja": "Approved"
+      },
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/zbroje_gladkie/dzungla_influencer_buty.glb",
+        "sha256": "3f55270fe4359ea251c4ad42e5da501fb2d16a0c210896e11b2c8b3d84ec3599",
+        "czas": "2026-12-05 13:24",
+        "operacja": "44b811d9-aa6d-4b70-b211-90dc1218d525",
+        "asset": "107698190530380",
+        "moderacja": "Approved"
       }
     ],
-    "operacja": "44b811d9-aa6d-4b70-b211-90dc1218d525",
-    "asset": "107698190530380",
-    "moderacja": "Approved"
+    "operacja": "8bde986d-8a6f-4ce7-9006-103ec624755e",
+    "asset": "100139699043268",
+    "moderacja": "Approved",
+    "use": true
   },
   "dzungla_kokos_helm": {
     "etap": "zasob",

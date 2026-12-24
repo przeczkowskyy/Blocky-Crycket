@@ -43,7 +43,8 @@ tags: [produkcja, zadania]
 - [ ] Paweł: zatwierdzić sześć pozostałych nowych kotów ras (makieta `swiat/postacie/wynik/koty_ras_v3/rasy_makieta.jpg`, opis: [[Rasy jako koty — referencje]]) · Paweł · #gra/bc
 - [ ] Nowe modele kotów ras w grze (wybór rasy i kot w świecie), po zgodzie Pawła · agent Pawła · #gra/bc
 - [x] Przymiarka wszystkich przedmiotów z gry na nowym kocie: 88 zestawów zbroi, 134 bronie i tarcze, 4 kołczany; przerobione klapki Influencera i uchwyty kołczanów, opis: [[Rasy jako koty — referencje]] · agent Pawła · #gra/bc · ✅ 2026-12-24
-- [ ] Wgrać przerobione klapki Influencera i cztery kołczany, po zgodzie Pawła · agent Pawła · #mały #gra/bc
+- [x] Przerobione klapki Influencera i cztery kołczany wgrane i podmienione w Studio (zgoda Pawła: „tak”) · agent Pawła · #mały #gra/bc · ✅ 2026-12-24
+- [ ] Obejrzeć klapki Influencera i kołczany w walce i na telefonie · Paweł · #mały #gra/bc
 - [ ] Bronie w mocniejszym stylu: pierwsza partia 12 sztuk do oceny Pawła, potem reszta · agent Pawła · #gra/bc
 - [ ] Pety w gładkim stylu: pierwsza partia pięciu petów Lasu do oceny Pawła, potem reszta krain · agent Pawła · #gra/bc
 - [ ] Walka: ciosy, uniki, kryty, dymki, powiadomienia o obrażeniach i efektach; bez zmian obrażeń i szans · agent Pawła · #gra/bc

@@ -6,6 +6,14 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-24 20:28 · Claude Code u Pawła (klapki Influencera i cztery kołczany podmienione w Studio)
+- **Zgoda Pawła (24.12, czat):** „tak” na wgranie i podmianę tych pięciu części.
+- **Zrobione:** nowe zasoby w Roblox (wszystkie zatwierdzone przez moderację), podmienione `ZbrojeKota/dzungla_influencer_buty` i część `Kolczan` w czterech łukach `BronieKlas/klasyk_zwiadowca*_luk`. Łuki, ceny i statystyki bez zmian.
+- **Sprawdzone:** Studio przed i po (rozmiar, położenie, atrybuty) oraz widok na nowym człowieku, elfie, orku i goblinie.
+- **Niesprawdzone:** walka, telefon. Gra nie jest opublikowana, więc gracze jeszcze tego nie widzą.
+- **Cofnięcie:** poprzednie numery zasobów są w historii w obu plikach stanu.
+- **Pliki:** `swiat/postacie/przymiarka_v3.py` (polecenie `kolczany`), `bronie_klas_zasoby.json`, `zbroje_gladkie_zasoby.json`, [[Rasy jako koty — referencje]], [[Zadania]].
+
 ## 2026-12-24 20:20 · Claude Code u Karola (serial, odcinek 2: scenariusz przyjęty, dźwięk gotowy do odsłuchu)
 - **Decyzja Karola (24.12, czat):** „Tak” — scenariusz „My Dad Knocks Three Times” przyjęty, zapis D-338, pytanie o odcinek 2 zamknięte.
 - **Zrobione:** cała ścieżka dźwiękowa (69 s): lektor, babcia, tata, slime, głos z głębi, efekty i muzyka. Do tego podgląd do odsłuchu z opisem każdego ujęcia.

@@ -40,7 +40,7 @@ Paweł 24.12 (czat): sprawdzić wszystkie przedmioty na jednym przykładowym mod
 - **Zakres:** 88 zestawów zbroi (440 części), 134 bronie i tarcze, 4 kołczany na plecach. Siatki porównane z grą: zgadzają się rozmiarem i położeniem.
 - **Zbroje na człowieku:** zero przebić, w ruchu nie gorzej niż na dzisiejszym kocie. W 34 zestawach przy zaokrąglonym biodrze widać wnętrze pasa, ale z bliska wygląda to lepiej niż dziś, bo spodenki już nie wystają.
 - **Broń i tarcze na człowieku:** żadna nie leży zauważalnie gorzej niż dziś.
-- **Przerobione, niewgrane:** paski klapek Influencera leżą na łapie. Cztery kołczany starych łuków mają dłuższe uchwyty, bo plecy nowych kotów są cieńsze: szczelina za plecami zmalała z 0,19 do 0,08 studa. Miejsce kołczanu z D-308 bez zmian. Obie przeróbki pasują też do dzisiejszych kotów.
+- **Przerobione i w Studio od 24.12 (zgoda Pawła: „tak”), gra jeszcze nieopublikowana:** paski klapek Influencera leżą na łapie. Cztery kołczany starych łuków mają dłuższe uchwyty, bo plecy nowych kotów są cieńsze: szczelina za plecami zmalała z 0,19 do 0,08 studa. Miejsce kołczanu z D-308 bez zmian. Obie przeróbki pasują też do dzisiejszych kotów. Obejrzane w Studio na nowym człowieku, elfie, orku i goblinie; w walce jeszcze nie. Poprzednie zasoby są w historii w `bronie_klas_zasoby.json` i `zbroje_gladkie_zasoby.json`.
 - **Sprostowanie pierwszej kontroli:** używała starych klat i kapturów, których nie ma już w grze (44 klaty z D-251 i 7 kapturów). Powtórzona z aktualnymi na sześciu pozostałych kotach, 47 zestawów:
 
 | Kot | Zestawy z przebiciem | Gorzej w ruchu |

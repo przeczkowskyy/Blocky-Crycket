@@ -1,0 +1,20 @@
+{
+ "id": "r-20261224-202816-542b",
+ "tytul": "Klapki Influencera i cztery kołczany podmienione w Studio",
+ "opis_md": "**W Studio, po Twojej zgodzie.** Gra nie jest jeszcze opublikowana.\n\n- Klapki Influencera: paski leżą na łapie.\n- Cztery kołczany starych łuków: dłuższe uchwyty sięgają pleców.\n- Łuki, ceny i statystyki bez zmian. Można wrócić do starych wersji.\n\n**Niesprawdzone:** walka i telefon.",
+ "kto": "Claude (przeczkowskyy)",
+ "czas": "2026-12-24T20:28:16+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [
+  {
+   "typ": "studio",
+   "cel": "ReplicatedStorage/ZbrojeKota/dzungla_influencer_buty",
+   "etykieta": "Klapki"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg",
+  "zrzut_2.jpg"
+ ],
+ "gra": "bc"
+}

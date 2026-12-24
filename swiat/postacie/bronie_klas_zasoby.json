@@ -587,9 +587,9 @@
   "_import": {
     "obrot": "Y180",
     "glosy": {
-      "Y180": 1
+      "Y180": 4
     },
-    "sprawdzono": "2026-12-22 03:26"
+    "sprawdzono": "2026-12-24 20:26"
   },
   "kot_rycerz_podworkowy_miecz": {
     "etap": "zasob",
@@ -3920,10 +3920,36 @@
   "klasyk_zwiadowca_luk_kolczan": {
     "etap": "zasob",
     "plik": "swiat/postacie/wynik/bronie_gladkie/zwiadowca_luk_kolczan.glb",
-    "sha256": "1ab7c176e7ef6adab6fc246b05cc20b8639394f37c8d4b2bd5754badf867e7d6",
-    "czas": "2026-12-18 14:08",
-    "operacja": "04d1c3ba-51e8-4f1d-b20b-9f04bbb3f30b",
-    "asset": "111069551825334",
+    "sha256": "a7022727aeb9bbdb4a6a04a475fdf972a54ed6e543439ddc1ebbcc11a60b13c3",
+    "czas": "2026-12-24 20:20",
+    "poprzednie": [
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/bronie_gladkie/zwiadowca_luk_kolczan.glb",
+        "sha256": "1ab7c176e7ef6adab6fc246b05cc20b8639394f37c8d4b2bd5754badf867e7d6",
+        "czas": "2026-12-18 14:08",
+        "operacja": "04d1c3ba-51e8-4f1d-b20b-9f04bbb3f30b",
+        "asset": "111069551825334",
+        "moderacja": "Approved",
+        "use": true,
+        "kontener": "ReplicatedStorage/BronieKlas/klasyk_zwiadowca_luk_kolczan",
+        "zaczep": {
+          "nazwa": "BodyBackAttachment",
+          "pos": [
+            0.0025,
+            -0.1385,
+            0.0905
+          ],
+          "rot": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    ],
+    "operacja": "a4b75298-b4f0-4fe3-ace4-c350614cad44",
+    "asset": "124052938361360",
     "moderacja": "Approved",
     "use": true,
     "kontener": "ReplicatedStorage/BronieKlas/klasyk_zwiadowca_luk_kolczan",
@@ -3932,7 +3958,7 @@
       "pos": [
         0.0025,
         -0.1385,
-        0.0905
+        0.1535
       ],
       "rot": [
         0,
@@ -3968,10 +3994,36 @@
   "klasyk_zwiadowca_las_luk_kolczan": {
     "etap": "zasob",
     "plik": "swiat/postacie/wynik/bronie_gladkie/zwiadowca_las_luk_kolczan.glb",
-    "sha256": "6cefcc8befa305e0220ae26436ed384fc885e0b34fb8b8ecfe5d408b1f287400",
-    "czas": "2026-12-18 14:08",
-    "operacja": "504c0d34-1231-4d24-adfe-0a35ac02c7aa",
-    "asset": "93862403959296",
+    "sha256": "c8feadbd5fd55e0a559a1817c8decbdd6de76cbb8cbddaa3f8043a6e7445899f",
+    "czas": "2026-12-24 20:22",
+    "poprzednie": [
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/bronie_gladkie/zwiadowca_las_luk_kolczan.glb",
+        "sha256": "6cefcc8befa305e0220ae26436ed384fc885e0b34fb8b8ecfe5d408b1f287400",
+        "czas": "2026-12-18 14:08",
+        "operacja": "504c0d34-1231-4d24-adfe-0a35ac02c7aa",
+        "asset": "93862403959296",
+        "moderacja": "Approved",
+        "use": true,
+        "kontener": "ReplicatedStorage/BronieKlas/klasyk_zwiadowca_las_luk_kolczan",
+        "zaczep": {
+          "nazwa": "BodyBackAttachment",
+          "pos": [
+            0.0025,
+            -0.1385,
+            0.0905
+          ],
+          "rot": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    ],
+    "operacja": "a998194e-9532-4e84-85ce-5e7b22ddf596",
+    "asset": "91170609186811",
     "moderacja": "Approved",
     "use": true,
     "kontener": "ReplicatedStorage/BronieKlas/klasyk_zwiadowca_las_luk_kolczan",
@@ -3980,7 +4032,7 @@
       "pos": [
         0.0025,
         -0.1385,
-        0.0905
+        0.1535
       ],
       "rot": [
         0,
@@ -4040,10 +4092,36 @@
   "klasyk_zwiadowca_bagno_luk_kolczan": {
     "etap": "zasob",
     "plik": "swiat/postacie/wynik/bronie_gladkie/zwiadowca_bagno_luk_kolczan.glb",
-    "sha256": "63e6ba7374a3f5eb8724ff00722cbf8b4e5d8af87adfed321bae2aa30c517ecd",
-    "czas": "2026-12-18 14:09",
-    "operacja": "0350f9ca-1be8-4025-a863-f814b0ec633d",
-    "asset": "131061309484148",
+    "sha256": "f191f6c89ce72f868e81a9d548443c09b5abf12fd848ce87c0b2f6c16583ee97",
+    "czas": "2026-12-24 20:22",
+    "poprzednie": [
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/bronie_gladkie/zwiadowca_bagno_luk_kolczan.glb",
+        "sha256": "63e6ba7374a3f5eb8724ff00722cbf8b4e5d8af87adfed321bae2aa30c517ecd",
+        "czas": "2026-12-18 14:09",
+        "operacja": "0350f9ca-1be8-4025-a863-f814b0ec633d",
+        "asset": "131061309484148",
+        "moderacja": "Approved",
+        "use": true,
+        "kontener": "ReplicatedStorage/BronieKlas/klasyk_zwiadowca_bagno_luk_kolczan",
+        "zaczep": {
+          "nazwa": "BodyBackAttachment",
+          "pos": [
+            0.0,
+            -0.1395,
+            0.0775
+          ],
+          "rot": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    ],
+    "operacja": "c03c3b0e-76d9-4765-bee3-fb282ad373c2",
+    "asset": "101592920637212",
     "moderacja": "Approved",
     "use": true,
     "kontener": "ReplicatedStorage/BronieKlas/klasyk_zwiadowca_bagno_luk_kolczan",
@@ -4052,7 +4130,7 @@
       "pos": [
         0.0,
         -0.1395,
-        0.0775
+        0.1405
       ],
       "rot": [
         0,
@@ -4112,10 +4190,36 @@
   "klasyk_zwiadowca_dzungla_luk_kolczan": {
     "etap": "zasob",
     "plik": "swiat/postacie/wynik/bronie_gladkie/zwiadowca_dzungla_luk_kolczan.glb",
-    "sha256": "e9fba27e6b35e6af6009b9c54a2bfbd3a9ab32f5f93884ec88ece0be7d4c48fc",
-    "czas": "2026-12-18 14:09",
-    "operacja": "3420b41a-6885-4824-bf17-56eda7acd5f5",
-    "asset": "105992467786355",
+    "sha256": "54bec9ac5929373215050c84467add517fc3eff8dc520a54913ba5e46b87981b",
+    "czas": "2026-12-24 20:22",
+    "poprzednie": [
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/bronie_gladkie/zwiadowca_dzungla_luk_kolczan.glb",
+        "sha256": "e9fba27e6b35e6af6009b9c54a2bfbd3a9ab32f5f93884ec88ece0be7d4c48fc",
+        "czas": "2026-12-18 14:09",
+        "operacja": "3420b41a-6885-4824-bf17-56eda7acd5f5",
+        "asset": "105992467786355",
+        "moderacja": "Approved",
+        "use": true,
+        "kontener": "ReplicatedStorage/BronieKlas/klasyk_zwiadowca_dzungla_luk_kolczan",
+        "zaczep": {
+          "nazwa": "BodyBackAttachment",
+          "pos": [
+            0.0025,
+            -0.1385,
+            0.0905
+          ],
+          "rot": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    ],
+    "operacja": "93e083f1-aed3-4328-8335-61092087e4ad",
+    "asset": "89461027907093",
     "moderacja": "Approved",
     "use": true,
     "kontener": "ReplicatedStorage/BronieKlas/klasyk_zwiadowca_dzungla_luk_kolczan",
@@ -4124,7 +4228,7 @@
       "pos": [
         0.0025,
         -0.1385,
-        0.0905
+        0.1535
       ],
       "rot": [
         0,
