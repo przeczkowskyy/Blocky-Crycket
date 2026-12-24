@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "pawel",
  "nazwa": "Paweł",
- "aktualizacja": "2026-12-24T23:09:15+01:00",
+ "aktualizacja": "2026-12-24T23:10:08+01:00",
  "prace": [
   {
    "id": "bronie-v4-luk",
@@ -76,22 +76,6 @@
     "swiat/postacie/pety_v3_gory.py",
     "swiat/postacie/pety_v3_lodowiec.py",
     "swiat/postacie/wynik/pety_v3/*"
-   ],
-   "kto": "Claude (przeczkowskyy)",
-   "komputer": "0c03c4ec"
-  },
-  {
-   "id": "pojedynek-klebek",
-   "tytul": "Szkic: trzeci pojedynek, wloczka kontra karton",
-   "stan": "w_toku",
-   "start": "2026-12-24T22:04:28+01:00",
-   "koniec_szacowany": "2026-12-25T01:04:28+01:00",
-   "aktualizacja": "2026-12-24T22:04:28+01:00",
-   "obszary": [
-    "swiat/pojedynek_klebek",
-    "swiat/strzaly_dzwiek",
-    "swiat/atak_cukierkowy",
-    "tools/szkic_vfx.py"
    ],
    "kto": "Claude (przeczkowskyy)",
    "komputer": "0c03c4ec"
