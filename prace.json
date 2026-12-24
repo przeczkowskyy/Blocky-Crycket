@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "pawel",
  "nazwa": "Paweł",
- "aktualizacja": "2026-12-24T17:00:49+01:00",
+ "aktualizacja": "2026-12-24T17:01:20+01:00",
  "prace": [
   {
    "id": "koty-ras-v3-pozostale",
@@ -137,6 +137,19 @@
     "model:cosmic_axolotl",
     "swiat/jajka_candy/*premium*",
     "swiat/postacie/pety_premium*"
+   ],
+   "kto": "Claude (przeczkowskyy)",
+   "komputer": "0c03c4ec"
+  },
+  {
+   "id": "szkic-zero-hour",
+   "tytul": "Szkic strzalu Zero Hour",
+   "stan": "w_toku",
+   "start": "2026-12-24T17:01:20+01:00",
+   "koniec_szacowany": "2026-12-24T19:01:20+01:00",
+   "aktualizacja": "2026-12-24T17:01:20+01:00",
+   "obszary": [
+    "swiat/atak_czasu/**"
    ],
    "kto": "Claude (przeczkowskyy)",
    "komputer": "0c03c4ec"
