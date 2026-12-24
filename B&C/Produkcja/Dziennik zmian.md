@@ -6,6 +6,11 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-24 22:15 · Claude Code u Pawła (bronie: opcja A, D-342 — nic w grze)
+- **Decyzja Pawła (24.12, czat):** „A” na pytanie 285. Od nowa według ikon tylko bronie startowe, legendy i Unique, razem 24.
+- **W toku:** pilot na trzech broniach (Kij z kamieniem, Ostrze Serca Gaju, Łuk Półksiężyca). Seria ruszy, gdy pilot będzie wyraźnie lepszy od dzisiejszych.
+- **Pliki:** [[Rejestr decyzji]], [[Pytania otwarte]] #285, [[Zadania]].
+
 ## 2026-12-24 22:05 · Claude Code u Pawła (pety Dżungli w gładkim stylu — nic w grze)
 - **Zrobione według D-341:** pięć petów Dżungli: Pineapplet, Lazy Sloth, Toucanet, Ruin Idol, Jaguar Cub. Do tego perła wydry, płomyk Wispa i liście Cattaila.
 - **Słabiej:** kapelusz tukana unosi się w skoku, a czubek płomyka Wispa zasłania dach klatki.
