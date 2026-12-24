@@ -22,6 +22,7 @@ tags: [marketing, hub]
 - [[Formaty klipów]] — trzy filary treści, poprzeczka jakości, haki, kadencja.
 - [[Seria z historią — Zamknięte bramy (propozycja)]] — seria filmowa, odcinek pilotażowy, sposób produkcji i koszt.
 - [[Filmy z Roblox Studio — jak je robimy]] — know-how zapowiedzi i zwiastunów nagrywanych w Roblox Studio: od scenariusza po plik na telefonie, kontrola przed pokazaniem, pułapki, koszt (spisane 21.12.2026 na prośbę Karola).
+- [[Filmy w Blenderze — jak je robimy]] — know-how serialu: koty z futrem i mimiką, światło i kamera jak w kinie, dźwięk przed obrazem, kontrola klatek, błędy i czas (spisane 24.12.2026 przy odcinku 1).
 - [[Zapowiedź gry — In this town (scenariusz, propozycja)]] — pierwsza zapowiedź CatCraftii: scenariusz, wersje 1–3b i uwagi Karola.
 - [[Serial — Dad Went to Get Milk (scenariusz, propozycja)]] — serial „The Gate Took My Dad” z naszymi kotami: obsada, osiem odcinków, odcinek 1 ujęcie po ujęciu, animacja filmowa w Blenderze (kierunek zatwierdzony 24.12.2026, D-331; odcinki 2–8 to propozycja).
 - [[Konta — zestaw startowy]] — nazwa, uchwyt, bio i zdjęcie profilowe do wklejenia, rozgrzewanie kont.

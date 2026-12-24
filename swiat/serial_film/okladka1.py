@@ -1,0 +1,34 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""Okładka odcinka 1: osobny kadr (okladka1_kadr.py) albo klatka filmu, korekcja barw i tytuł w środku bezpiecznym (Instagram przycina siatkę do 3:4).
+
+    python -B swiat/serial_film/okladka1.py <kadr.png> <wyjscie.jpg> [--uj 14] [--y 420] [--szer 1080]
+--uj = numer ujęcia, z którego brać nastawy koloru (KOREKTA w montaz1.py).
+"""
+import sys
+
+import cv2
+import numpy as np
+from PIL import Image
+
+import montaz1 as m
+
+
+def main():
+    kadr, wyj = sys.argv[1], sys.argv[2]
+    uj, y = int(m.opcja("--uj", "14")), float(m.opcja("--y", "420"))
+    im = cv2.cvtColor(cv2.imread(kadr), cv2.COLOR_BGR2RGB)
+    if im.shape[1] != m.SZ:
+        im = cv2.resize(im, (m.SZ, m.WY), interpolation=cv2.INTER_LANCZOS4)
+        im = cv2.addWeighted(im, 1.35, cv2.GaussianBlur(im, (0, 0), 1.3), -0.35, 0)
+    im = m.gradacja(im, uj, 1)
+    cien = np.exp(-(((np.arange(m.WY) / m.S - y - 60) / 260.0) ** 2))[:, None, None] * 0.38    # lekki cień pod tytułem
+    k = Image.fromarray((im * (1 - cien)).astype(np.uint8)).convert("RGBA")
+    m.wklej(k, m.napis("THE GATE TOOK", m.BIALY, 138, 1040), 540, y - 68)
+    m.wklej(k, m.napis("MY DAD", m.BIALY, 138, 1040), 540, y + 68)
+    m.wklej(k, m.napis("EP. 1", m.ZOLTY, 78), 540, y + 190)
+    k.convert("RGB").save(wyj, quality=94)
+
+
+if __name__ == "__main__":
+    main()

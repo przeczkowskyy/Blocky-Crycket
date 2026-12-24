@@ -1,0 +1,59 @@
+---
+status: propozycja
+tags: [marketing, film, blender, serial, know-how, pipeline]
+źródło: "Praca nad odcinkiem 1 serialu „The Gate Took My Dad” (24.12.2026); wygląd: Karol 24.12 — „Wolne jednak żeby szara graficzna nie była taka sama jak w grze. Musi być bardziej filowa, a animacje filowe i profesjonalne”; zapisywanie metody po każdym filmie: Karol 21.12"
+---
+# Filmy w Blenderze — jak je robimy
+
+> [!info] W skrócie
+> Zapis metody, którą powstał odcinek 1 serialu: te same koty co w grze, ale z futrem, ruchomą twarzą i światłem jak w kinie. Wszystko jest kodem w `swiat/serial_film/`, więc następny odcinek korzysta z gotowych aktorów, planów i narzędzi. Dla filmów, które mają pokazać prawdziwą grę, zostaje [[Filmy z Roblox Studio — jak je robimy]].
+
+## Którą drogą robić film
+| | Blender | Roblox Studio | Generator (Higgsfield) |
+|---|---|---|---|
+| Kiedy | serial, historia, emocje, twarz z bliska | zapowiedź gry, walka, ekwipunek, strona gry | szybka rolka, której nie zrobimy sami |
+| Wygląd | filmowy, inny niż w grze | dokładnie nasza gra | ładny, ale losowy |
+| Poprawka | dowolny szczegół, te same klatki | dowolny szczegół | nowe losowanie za kredyty |
+| Koszt obrazu | 0 kredytów, 2–3 godziny karty | 0 kredytów | ok. 4 kredyty za sekundę |
+
+## Kolejność, która się sprawdziła
+1. **Dźwięk pierwszy.** Lektor, efekty i muzyka powstają przed obrazem. Chwile zdarzeń (`czasy1.py`) czyta dźwięk, obraz i napisy, więc pukanie, trzask i „Daddy?” trafiają co do klatki.
+2. **Plansze postaci** w docelowym świetle, zanim ruszy pierwsze ujęcie.
+3. **Klatki próbne** wszystkich ujęć (kilka sekund na ujęcie). Tu wychodzą złe kierunki patrzenia, zasłonięte twarze i za ciasne kadry.
+4. **Podgląd ruchu całego filmu** w malutkiej rozdzielczości (ok. 6 minut), złożony z dźwiękiem i napisami. Tu wychodzi to, czego nie widać na pojedynczych klatkach.
+5. **Pełny render**, a po nim `kontrola1.py`: brakujące i czarne klatki, skoki jasności, plansza każdego ujęcia do obejrzenia.
+6. **Montaż:** kolor, poświata, napisy, tabliczki.
+
+## Co robi wygląd „jak z kina”
+- **Jedno ciepłe źródło na chłodnym tle.** Świeca, latarnia albo kominek kontra niebieska noc; za bramą turkus.
+- **Światło z tyłu** rysuje futro i odcina postać od tła. Bez niego kot jest płaski i czerwony.
+- **Małe światło okrągłe** daje w oku jeden żywy odblask.
+- **Ruch z opóźnieniem:** szalik, ogon i uszy na sprężynach doganiają ciało; do tego mruganie i drobne ruchy gałek.
+- **Płytka ostrość i powolny najazd.** Ostrość przechodzi tam, gdzie ma patrzeć widz (tort → oczy w ciemności).
+- **Obróbka na końcu:** poświata, chłodne cienie, ciepłe światła, winieta, ziarno. Napisy kładziemy po obróbce.
+
+## Haki, które warto powtarzać
+- Tytuł-pytanie na ekranie od pierwszej klatki.
+- Upływ lat w jednym ujęciu: licznik, rosnąca postać, zapałka na każdy rok.
+- Rytm powtórzony przez coś niewidocznego: babcia puka trzy razy, a potem odpukuje „ktoś”.
+- Cisza przed najważniejszym słowem.
+- Znak rozpoznawczy na łapie zamiast twarzy: widz sam składa zagadkę.
+- Usterka z gry (tabliczka LV. 99), po której piszą komentarze.
+
+## Błędy tego odcinka i co z nich wynika
+| Co się stało | Zasada |
+|---|---|
+| efekty dźwiękowe z drogiego modelu kosztowały 48 kredytów | nowe efekty tańszym modelem (0,1 kredytu), najpierw szukać w bibliotece `efekty/s1e1` |
+| kot w łóżku bez uszu, a łapki jak kikuty | przy leżącej postaci osobno sprawdzić uszy, dłonie i zagłówek |
+| pukająca łapa zasłonięta pyskiem | gest, który niesie historię, musi mieć czystą sylwetkę: łapa bliżej kamery i poniżej pyska |
+| pierwsze klatki czarne | kamera weszła w belkę pod sufitem; po każdej zmianie kamery sprawdzić pierwszą i ostatnią klatkę |
+| kropla przy obiektywie zasłoniła jedną klatkę | nic nie rysujemy bliżej niż metr od kamery |
+| białe światło na pyszczku przy świecy | płomień ma być jasny, a światło z niego słabe |
+| deszcz zagłuszał pierwsze zdanie | pod lektorem deszcz i grzmoty cichną; mierzymy odstęp głosu od tła |
+
+## Czas
+- Pierwszy odcinek powstał w jeden dzień razem z aktorami, dwoma planami i narzędziami.
+- Szacunek agenta na następny: ok. 3–4 godziny pracy i 2–3 godziny renderu, jeśli dojdzie jeden nowy plan i jedna nowa postać.
+
+## Powiązane
+- [[Serial — Dad Went to Get Milk (scenariusz, propozycja)]] · [[Filmy z Roblox Studio — jak je robimy]] · [[Formaty klipów]] · [[00 Marketing]]

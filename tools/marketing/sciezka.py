@@ -333,7 +333,9 @@ def main():
             teraz, _ = lufs(surowy)
             wzm = 0.0 if teraz is None else cel_lufs - teraz
             r = subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", surowy, "-af",
-                                "volume=%.2fdB,alimiter=limit=0.89:level=false:attack=3:release=60,atrim=0:%.4f" % (wzm, n / float(SR)),
+                                # ogranicznik na czterokrotnym próbkowaniu: szczyt między próbkami też mieści się pod -1 dB
+                                "volume=%.2fdB,aresample=%d,alimiter=limit=0.86:level=false:attack=3:release=60,aresample=%d,atrim=0:%.4f"
+                                % (wzm, 4 * SR, SR, n / float(SR)),
                                 "-ar", str(SR), "-c:a", "pcm_s16le", wyj], capture_output=True, creationflags=CREATE_NO_WINDOW)
             if r.returncode != 0:
                 raise BladSciezki("ffmpeg (całość): %s" % r.stderr.decode("utf-8", "replace")[:300])
