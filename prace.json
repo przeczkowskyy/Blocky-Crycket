@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "pawel",
  "nazwa": "Paweł",
- "aktualizacja": "2026-12-24T18:09:43+01:00",
+ "aktualizacja": "2026-12-24T18:17:54+01:00",
  "prace": [
   {
    "id": "kotek-bramkarz",
@@ -44,28 +44,6 @@
    "obszary": [
     "src/client/SklepRobuxClient.client.luau",
     "src/shared/IkonyPetow.luau"
-   ],
-   "kto": "Claude (przeczkowskyy)",
-   "komputer": "0c03c4ec"
-  },
-  {
-   "id": "modele-premium",
-   "tytul": "Modele 3D: Starcandy Egg i pety premium",
-   "stan": "w_toku",
-   "etap": "Bryly",
-   "start": "2026-12-24T15:53:08+01:00",
-   "koniec_szacowany": "2026-12-24T19:53:08+01:00",
-   "aktualizacja": "2026-12-24T15:53:08+01:00",
-   "obszary": [
-    "model:jajko_premium",
-    "model:prism_pegasus",
-    "model:gummy_cub",
-    "model:sprinkle_hedgehog",
-    "model:lolli_chameleon",
-    "model:cupcake_crab",
-    "model:cosmic_axolotl",
-    "swiat/jajka_candy/*premium*",
-    "swiat/postacie/pety_premium*"
    ],
    "kto": "Claude (przeczkowskyy)",
    "komputer": "0c03c4ec"
