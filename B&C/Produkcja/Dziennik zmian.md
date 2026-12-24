@@ -6,6 +6,13 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-24 18:16 · Claude Code u Karola (scenariusz odcinka 2 serialu — propozycja, nic nie renderowane)
+- **Prośba Karola (24.12, czat):** „Zaplanuj następny odcinek, ale rendery zostaw na razie sesji Saga”.
+- **Zrobione:** scenariusz „My Dad Knocks Three Times”: ok. 65 s, 18 ujęć, dźwięk, logika, lista rzeczy do zbudowania i kolejność pracy.
+- **Zmiana w sezonie (propozycja):** król, kowal i klucz przechodzą z odcinka 2 do 4 i 5; Blocky powtarza w każdym odcinku jedno zdanie taty.
+- **Nie zrobione celowo:** dźwięk (czeka na zgodę na scenariusz) i wszystko, co używa karty graficznej.
+- **Notatki:** [[Serial — odcinek 2, My Dad Knocks Three Times (scenariusz, propozycja)]], [[Serial — Dad Went to Get Milk (scenariusz, propozycja)]], [[Pytania otwarte]], [[Zadania]].
+
 ## 2026-12-24 18:09 · Claude Code u Pawła (dźwięki do czterech strzałów z kotkiem — szkic, nic w grze)
 - **Prośba Pawła (24.12, czat):** dorobić w Higgsfield odpowiednie dźwięki do wszystkich piłkarskich umiejętności z kotkiem.
 - **Zrobione:** 59 dźwięków i cztery gotowe ścieżki w pętli (Sonic Fracture, Nine Lives, Inkborn Dragon, Zero Hour). Chwile dźwięków pochodzą z kodu animacji.

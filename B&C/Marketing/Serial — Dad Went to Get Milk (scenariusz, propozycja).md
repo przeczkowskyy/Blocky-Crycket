@@ -25,10 +25,10 @@ tags: [marketing, serial, scenariusz, tiktok, instagram, brainrot, blender]
 | **Crycket** | rudy kot, 7 lat; opowiada w pierwszej osobie | za duży czerwony szalik, w którym chodził tata |
 | **Grandma** | babcia; robi na drutach i zna prawdę | gdy pada słowo o tacie, druty milkną; tabliczka „GRANDMA LV. 99” miga jak usterka gry |
 | **Dad** | wyszedł w noc narodzin dzieci | pręgi, mankiet z tych samych łatek co kołdra Crycketa, gwizd kołysanki |
-| **Blocky** | leśny slime, pierwszy przyjaciel (od odcinka 2) | zjada dowody i wypluwa je w złym momencie |
+| **Blocky** | leśny slime, pierwszy przyjaciel (od odcinka 2) | powtarza wszystko, co usłyszy, także głosem taty; nie umie liczyć |
 | **King, Smith, Guardians** | jak w grze | mówią o tacie jak o starym znajomym |
 | **Sorcerer** | czarny kocur z odcinka lore | pojawia się dopiero pod koniec sezonu |
-| **Mini** | bliźniaczka Crycketa; w odcinku 1 jej nie ma | do wprowadzenia w odcinku 2 albo do wycięcia (decyzja przy scenariuszu) |
+| **Mini** | bliźniaczka Crycketa; w odcinkach 1 i 2 jej nie ma | agent proponuje wyciąć: tata mówi „a son”; wątek siostry może wrócić jako zwrot w drugim sezonie |
 
 ## Zasady świata (żeby logika się trzymała)
 1. Tata zniknął **w noc narodzin dzieci**, bo tej samej nocy czarnoksiężnik zabrał mamę. „Po mleko” powiedział babci, żeby nie pytała przy dzieciach.
@@ -42,13 +42,17 @@ tags: [marketing, serial, scenariusz, tiktok, instagram, brainrot, blender]
 | Odc. | Co się dzieje | Czego się dowiadujemy | Nowe pytanie na końcu |
 |---|---|---|---|
 | **1. The gate took my dad** | świeczki, babcia w burzy, łapa z pręgami | tata żyje, a babcia o tym wie | „Why is he hiding?” |
-| **2. Rock on a Stick** | babcia wszystkiemu zaprzecza; w dziurze pod deską wisi kartka „DON'T LOOK FOR ME”. Król daje klucz, kowal broń za grosze, pierwszy slime idzie za Crycketem | taki sam klucz dostał kiedyś tata i nie oddał | Blocky wypluwa klamrę z jego paska |
-| **3. One hit** | Strażnik kończy walkę jednym ciosem | „Your father asked me to keep you out.” Tata sam kazał pilnować przejścia | przed czym go chroni? |
-| **4. Grandma is level 99** | babcia odbija wilka drutem; pod jej łóżkiem stoi skrzynia | zdjęcie: tata w smoczej zbroi obok białej kotki | „Who is SHE?” |
-| **5. He was watching** | rewanż ze Strażnikiem, brama otwiera się na bagno | obozowisko i siedem rysunków, po jednym na urodziny: tata co roku patrzył przez szparę | ognisko jest jeszcze ciepłe |
+| **2. My dad knocks three times** | babcia zabija dziurę gwoździami; na oddanym talerzu wydrapane DON'T LOOK FOR ME; w nocy coś puka cztery razy. To Blocky, slime, który powtarza wszystko, co usłyszy | głosem taty: „He can never know I have a son.” | ktoś to usłyszał: „…A son?” |
+| **3. One hit** | Blocky nadgryza deski i razem przechodzą na drugą stronę; Strażnik kończy walkę jednym ciosem | „Your father asked me to keep you out.” Tata sam kazał pilnować przejścia | „And now he knows.” Kto? |
+| **4. Grandma is level 99** | kowal kuje Crycketowi prawdziwą broń; w nocy przez dziurę wchodzi wilk, a babcia odbija go drutem; pod jej łóżkiem stoi skrzynia | zdjęcie: tata w smoczej zbroi obok białej kotki | „Who is SHE?” |
+| **5. He was watching** | król daje klucz („Your dad had one too”); rewanż ze Strażnikiem, brama otwiera się na bagno | obozowisko i siedem rysunków, po jednym na urodziny: tata co roku patrzył przez szparę | ognisko jest jeszcze ciepłe |
 | **6. It called me Dad** | pisklę bierze Crycketa za tatę. „Stay here. I'll be right back.” | Crycket rozumie, jak można odejść i kochać | „…Oh no.” |
 | **7. Same time tomorrow, boss** | noc w dżungli; ktoś w hełmie z bańki niesie mleko do zamku | tata służy czarnoksiężnikowi | „DAD?!” |
 | **8. I went to get your mom** | tata mówi prawdę; w klatce siedzi biała kotka | po co odszedł i czemu się ukrywał | jeden cios, obaj wracają na poziom 1; babcia odkłada druty: „Fine. **I'll** go.” |
+
+> Odcinki 2–5 przestawione 24.12.2026 przy planowaniu odcinka 2: [[Serial — odcinek 2, My Dad Knocks Three Times (scenariusz, propozycja)]]. Król, kowal i klucz przeszli do odcinków 4 i 5.
+
+Druga nitka: w każdym odcinku od drugiego Blocky powtarza jedno zdanie taty, zawsze w złym momencie.
 
 Nitka na cały sezon: w każdym odcinku w tle jest łatka z kołdry. Nie mówimy o niej, dopóki ktoś nie zapyta w komentarzu.
 
@@ -102,7 +106,7 @@ Nitka na cały sezon: w każdym odcinku w tle jest łatka z kołdry. Nie mówimy
 
 ## Otwarte
 - Czy porwana kotka króla z odcinka lore to mama Crycketa (przyjęte jako założenie sezonu; w odcinku 1 nie pada).
-- Czy Mini zostaje w serialu.
+- Czy Mini zostaje w serialu (agent: wyciąć, scenariusz odcinka 2 jej nie zakłada).
 - Imiona Crycket i Blocky w serialu zostają (Karol, 24.12: „W porządku”). W odcinkach lore postacie dalej nie mają imion.
 
 ## Skąd wiemy, że format działa (24.12.2026)
@@ -113,4 +117,5 @@ Nitka na cały sezon: w każdym odcinku w tle jest łatka z kołdry. Nie mówimy
 - Spadek gier „brainrot”: [[Trendy TikTok i Instagram — grudzień 2026 (propozycja)]]
 
 ## Powiązane
+- [[Serial — odcinek 2, My Dad Knocks Three Times (scenariusz, propozycja)]]
 - [[00 Marketing]] · [[Seria z historią — Zamknięte bramy (propozycja)]] · [[Zapowiedź gry — In this town (scenariusz, propozycja)]] · [[Filmy z Roblox Studio — jak je robimy]] · [[Formaty klipów]]

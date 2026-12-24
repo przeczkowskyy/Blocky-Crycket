@@ -3021,3 +3021,11 @@ Gra: bc
 Szczegóły: dziś GINGER ma +3% do wszystkiego, a pozostałe rasy +10–15% w swoich statystykach i −5% w jednej. Przy (a) Demigod jest najlepszy ogółem, ale Elf dalej ma więcej inteligencji, a Ork więcej siły, więc wybór rasy zachowuje sens (D-069). Zdanie agenta (D-114): bez zmiany rasy kupią go prawie wyłącznie nowi gracze, bo ekran wyboru widać raz. Kod jest gotowy z premią (a), zakup wyłączony (numer karnetu 0 w `src/shared/SklepRobuxDane.luau`).
 **Odpowiedź:** Paweł (czat z agentem, 2026-12-24): (a), 399 Robuxów, zmiana rasy po zakupie: tak — „3 tak”.
 Rozstrzyga: D-334
+
+## 284. Karol: odcinek 2 serialu — budujemy?
+- Babcia zabija dziurę gwoździami, w nocy coś puka cztery razy. To slime, który powtarza zdanie taty.
+- (a) robimy według scenariusza — poleca agent; (b) robimy, ale coś zmieniamy; (c) Crycket już w tym odcinku przechodzi przez bramę (nowe miejsce, ok. 10 s dłużej).
+Gra: wspolne
+
+Szczegóły: [[Serial — odcinek 2, My Dad Knocks Three Times (scenariusz, propozycja)]] (18 ujęć, logika, dźwięk, koszt ok. 15 kredytów). Rendery czekają, aż Karol zwolni kartę graficzną po sesji Saga; dźwięk można zrobić wcześniej. Scenariusz zakłada, że siostry (Mini) w serialu nie ma.
+**Odpowiedź:**
