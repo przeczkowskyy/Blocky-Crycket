@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "pawel",
  "nazwa": "Paweł",
- "aktualizacja": "2026-12-24T18:23:02+01:00",
+ "aktualizacja": "2026-12-24T18:25:50+01:00",
  "prace": [
   {
    "id": "kotek-bramkarz",
@@ -52,9 +52,10 @@
    "id": "set-lionheart",
    "tytul": "Set Lionheart: modele 3D",
    "stan": "w_toku",
+   "etap": "kod modeli",
    "start": "2026-12-24T18:23:02+01:00",
-   "koniec_szacowany": "2026-12-24T20:23:02+01:00",
-   "aktualizacja": "2026-12-24T18:23:02+01:00",
+   "koniec_szacowany": "2026-12-24T19:55:50+01:00",
+   "aktualizacja": "2026-12-24T18:25:50+01:00",
    "obszary": [
     "model:set_lionheart",
     "swiat/postacie/set_lionheart*"
