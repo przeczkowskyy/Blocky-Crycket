@@ -48,8 +48,8 @@ tags: [produkcja, zadania]
 - [ ] Obejrzeć klapki Influencera i kołczany w walce i na telefonie · Paweł · #mały #gra/bc
 - [x] Bronie w mocniejszym stylu: pierwsza partia 12 sztuk, styl przyjęty przez Pawła (D-340) · agent Pawła · #gra/bc · ✅ 2026-12-24
 - [ ] Bronie w mocniejszym stylu (D-340): trzy poprawki i Las, potem Bagno, Dżungla, Pustynia, Góry, Unique i tarcze; wgranie dopiero po osobnej zgodzie Pawła · agent Pawła · #gra/bc
-- [ ] Paweł: ocenić styl pięciu gładkich petów Lasu (plansza `swiat/postacie/wynik/pety_v3/las_makieta_2.jpg`) · Paweł · #gra/bc
-- [ ] Pety w gładkim stylu, reszta: Bagno, Dżungla, Pustynia, Góry i Lodowiec (25 petów), po zgodzie Pawła · agent Pawła · #gra/bc
+- [x] Paweł: ocenić styl pięciu gładkich petów Lasu — przyjęty (D-341) · Paweł · #gra/bc · ✅ 2026-12-24
+- [ ] Pety w gładkim stylu (D-341): poprawki trzech petów Lasu, potem Bagno, Dżungla, Pustynia, Góry i Lodowiec (25 petów); wgranie dopiero po osobnej zgodzie Pawła · agent Pawła · #gra/bc
 - [ ] Walka: ciosy, uniki, kryty, dymki, powiadomienia o obrażeniach i efektach; bez zmian obrażeń i szans · agent Pawła · #gra/bc
 - [x] Panel admina: testowanie gry w Studio (walki, animacje, sceny, okna, dane) — sprawdzone w Play (`swiat/panel_admina/README.md`) · agent Pawła · #gra/bc · ✅ 2026-12-24
 - [x] Po samouczku start od zera: 0 Rybek, 0 Diamentów, questy bez postępu (D-330) — w Studio, próba całego samouczka 22/22 · agent Karola · #gra/bc · ✅ 2026-12-23

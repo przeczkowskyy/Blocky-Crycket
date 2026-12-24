@@ -2432,3 +2432,12 @@ Gra: bc
 - **Bez zmian:** statystyki, ceny, animacje i chwyt.
 - **Propozycja agenta, nie decyzja:** zwykłe i rzadkie bronie nie świecą, żeby świecenie zostało znakiem epickich, legend i Unique.
 - **Bez zgody:** wgranie do Roblox i podmiana w grze (osobne pytanie po obejrzeniu gotowych broni).
+
+### D-341 Pety w gładkim stylu nowych kotów
+✅ zatwierdzona · pety / modele · 2026-12-24 · źródło: Paweł na czacie z agentem 24.12, z otwartą planszą, w odpowiedzi na pytanie, czy styl petów mu pasuje i czy zlecić trzy poprawki, a potem pozostałe 25 petów: „tak” · zdecydował: Paweł 2026-12-24
+Gra: bc
+- **Co:** wszystkie pety z jajek dostają styl z planszy `swiat/postacie/wynik/pety_v3/las_makieta_2.jpg`: gładkie, matowe, z twarzą jak na ikonie.
+- **Najpierw poprawki:** peleryna Acornego, tył głowy Grove Fawn i świetliki Glow Owl.
+- **Potem 25 petów:** Bagno, Dżungla, Pustynia, Góry i Lodowiec.
+- **Bez zmian:** animacje, szkielet, rozmiar, statystyki i szanse.
+- **Bez zgody:** wgranie do Roblox i podmiana w grze (osobne pytanie po obejrzeniu gotowych petów).

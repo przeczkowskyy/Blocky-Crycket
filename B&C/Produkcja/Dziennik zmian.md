@@ -6,6 +6,11 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-24 20:43 · Claude Code u Pawła (styl gładkich petów przyjęty, D-341 — nic w grze)
+- **Decyzja Pawła (24.12, czat):** „tak” na styl pięciu petów Lasu, trzy poprawki i pozostałe 25 petów.
+- **W toku:** poprawki Lasu i pety Bagna. Następne krainy po sprawdzeniu poprzedniej.
+- **Pliki:** [[Rejestr decyzji]], [[Zadania]].
+
 ## 2026-12-24 20:40 · Claude Code u Pawła (set LIONHEART: poprawione modele 3D — do oceny, nic w grze)
 - **Zrobione:** druga wersja modeli: pełna grzywa hełmu, lew z sercem na klacie, rękawice jak łapy, pas z medalionem i ryczący lew na tarczy. Miecz i buty bez zmian.
 - **Sprawdzone:** pomiary na siedmiu nowych kotach ras. Zbroja nie przebija ciała, pas dotyka nasady ogona najwyżej 0,05 studa od spodu.
