@@ -6,6 +6,12 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-24 22:15 · Claude Code u Karola (serial: scenariusz odcinka 3 przyjęty, D-343)
+- **Decyzja Karola (24.12, czat):** „Akceptuję scenariusz trzeciego odcinka, rób ścieżkę dźwiękową”.
+- **W toku:** ścieżka dźwiękowa odcinka 3 i render odcinka 2.
+- **Odcinek 1 na TikToku:** link i pierwsze liczby w [[Wyniki klipów]].
+- **Pliki:** [[Rejestr decyzji]], [[Serial — odcinek 3, My First Boss Fight (scenariusz, propozycja)]], [[Wyniki klipów]], [[Zadania]].
+
 ## 2026-12-24 22:15 · Claude Code u Pawła (bronie: opcja A, D-342 — nic w grze)
 - **Decyzja Pawła (24.12, czat):** „A” na pytanie 285. Od nowa według ikon tylko bronie startowe, legendy i Unique, razem 24.
 - **W toku:** pilot na trzech broniach (Kij z kamieniem, Ostrze Serca Gaju, Łuk Półksiężyca). Seria ruszy, gdy pilot będzie wyraźnie lepszy od dzisiejszych.

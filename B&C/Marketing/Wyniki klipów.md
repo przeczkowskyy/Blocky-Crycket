@@ -17,7 +17,7 @@ tags: [marketing, wyniki, metryki]
 ## Klipy
 | Data | Klip | Format | Postać | TikTok (wyśw.) | Instagram (wyśw.) | Uwagi |
 |---|---|---|---|---|---|---|
-| 2026-12-24 | Serial, odcinek 1: The Gate Took My Dad | historia w odcinkach | — | brak liczb | brak liczb | Karol dokupił promocję TikToka za 6 €; link i liczby po 48 godzinach czekają |
+| 2026-12-24 | Serial, odcinek 1: The Gate Took My Dad | historia w odcinkach | — | 4329 po 40 minutach (24.12, 22:07); 3 polubienia, 0 komentarzy, 0 udostępnień | — | [film](https://www.tiktok.com/@blocky.crycket.st/video/7722969644004429089), wgrany przez Karola 24.12 o 21:26; promocja TikToka za 6 €, więc nie wiadomo, ile wyświetleń jest kupionych; etykieta AI nie była włączona; liczby po 48 godzinach: 26.12 wieczorem |
 
 > **Promocja a progi:** wyświetlenia kupione nie liczą się do progów próby. Porównujemy tylko ruch zwykły (w statystykach filmu: źródła ruchu, „Dla Ciebie”) oraz to, ile osób ogląda do końca i zaczyna obserwować.
 

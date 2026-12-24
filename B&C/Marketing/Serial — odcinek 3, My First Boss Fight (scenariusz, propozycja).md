@@ -1,13 +1,13 @@
 ---
-status: propozycja
+status: kanon
 tags: [marketing, serial, scenariusz, tiktok, instagram, blender]
-źródło: "Karol na czacie 24.12.2026: „Zaplanuj w międzyczasie scenariusz trzeciego odcinka”; kierunek serialu: D-331; fabuła odcinka: agent"
+źródło: "Karol na czacie 24.12.2026: „Zaplanuj w międzyczasie scenariusz trzeciego odcinka”; kierunek serialu: D-331; fabuła odcinka: agent; przyjęcie scenariusza: Karol 24.12.2026 na czacie, D-343"
 ---
 # Serial — odcinek 3: My First Boss Fight (scenariusz)
 
 > [!info] W skrócie
 > Coś w ciemności dowiedziało się, że tata ma syna. Crycket musi znaleźć tatę pierwszy. Blocky wygryza dziurę i razem wychodzą na drugą stronę bramy. Jest tam pięknie, a pod wrotami stoi siedem wypalonych świeczek: tata też zapalał jedną na każde urodziny. Wtedy drzewo obok otwiera oczy. Pierwsza walka z bossem trwa jedną sekundę.
-> **Tytuł na ekranie:** MY FIRST BOSS FIGHT. **Długość:** ok. 74 s, 20 ujęć. **Stan (24.12.2026):** propozycja, czeka na Karola.
+> **Tytuł na ekranie:** MY FIRST BOSS FIGHT. **Długość:** ok. 74 s, 20 ujęć. **Stan (24.12.2026):** scenariusz przyjęty przez Karola, ścieżka dźwiękowa w toku.
 
 ## Po co ten odcinek
 | | |

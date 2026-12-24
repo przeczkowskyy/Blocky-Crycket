@@ -2451,3 +2451,11 @@ Gra: bc
 - **Lista (24 bronie):** 3 startowe, 15 legend z krain i 6 Unique. Setów premium nie rusza, bo mają nowe modele.
 - **Do potwierdzenia, propozycja agenta:** siedem tarcz (legendy i Unique) dopiero po broniach.
 - **Bez zgody:** wgranie do Roblox i podmiana w grze (osobne pytanie po obejrzeniu gotowych broni).
+
+### D-343 Serial, odcinek 3: scenariusz „My First Boss Fight”
+✅ zatwierdzona · marketing / serial · 2026-12-24 · źródło: Karol na czacie z agentem 24.12: „Akceptuję scenariusz trzeciego odcinka, rób ścieżkę dźwiękową” · zaproponował: Claude Code · zdecydował: Karol 2026-12-24
+Gra: wspolne
+- **Co:** odcinek 3 według [[Serial — odcinek 3, My First Boss Fight (scenariusz, propozycja)]]: druga strona bramy, siedem świeczek taty, walka ze Strażnikiem Gaju przegrana w jedną sekundę i babcia z drutami jak z mieczami.
+- **Zgoda obejmuje:** scenariusz i ścieżkę dźwiękową (ok. 15–20 kredytów).
+- **Skutek dla sezonu:** odcinek 4 zaczyna się walką babci; w odcinku 5 zamiast siedmiu rysunków jest ściana rysunków.
+- **Bez zgody:** obraz i render. Agent radzi zacząć je po liczbach z odcinka 1.
