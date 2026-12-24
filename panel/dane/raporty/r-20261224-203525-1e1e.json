@@ -1,0 +1,20 @@
+{
+ "id": "r-20261224-203525-1e1e",
+ "tytul": "Sześć nowych kotów ras w Studio",
+ "opis_md": "Sześć nowych kotów ras zastąpiło stare w Studio: człowiek, półbóg, goblin, mroczny elf, ork i demon. Razem z elfem to wszystkie siedem ras. Gra nie jest jeszcze opublikowana.\n\n- **Zbroje:** 41 zestawów, których wcześniej nie dało się sprawdzić, leży dobrze (sprawdzone na stojąco).\n- **Test w grze:** każda rasa chodzi, a bieg, skok, cios, kula ognia i radość działają.\n- **Poprawka:** w mocnym słońcu twarz bielała i znikały oczy. Już nie, także u elfa. Zrzut z animacjami powstał przed tą poprawką (człowiek w prawym górnym rogu).\n- **Niesprawdzone:** prawdziwa walka, ekran wyboru rasy na żywo i telefon.\n- **Portrety** w rogu ekranu to nadal stare obrazki.\n- Do starych kotów można wrócić.",
+ "kto": "Claude (przeczkowskyy)",
+ "czas": "2026-12-24T20:35:25+01:00",
+ "rodzaj": "informacja",
+ "komponenty": [
+  {
+   "typ": "notatka",
+   "cel": "B&C/Postacie/Rasy jako koty — referencje.md",
+   "etykieta": "Koty ras"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg",
+  "zrzut_2.jpg"
+ ],
+ "gra": "bc"
+}

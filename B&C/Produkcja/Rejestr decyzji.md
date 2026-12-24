@@ -2415,3 +2415,11 @@ Gra: wspolne
 - **Skutek dla sezonu:** król, kowal i klucz wchodzą w odcinkach 4 i 5.
 - **Kolejność:** najpierw dźwięk do odsłuchu Karola, potem obraz.
 - **Bez zgody:** render — karta graficzna jest na razie dla sesji Saga (Karol, 24.12).
+
+### D-339 Sześć pozostałych gładkich kotów ras zastępuje koty z klocków w grze
+✅ zatwierdzona · postacie / modele · 2026-12-24 · źródło: Paweł na czacie z agentem 24.12, z otwartą makietą, w odpowiedzi na pytanie, czy zatwierdza sześć modeli do wgrania i podmiany w Studio: „wgraj je” · zdecydował: Paweł 2026-12-24
+Gra: bc
+- **Co:** człowiek, półbóg, goblin, mroczny elf, ork i demon z makiety `swiat/postacie/wynik/koty_ras_v3/rasy_makieta.jpg` zastępują dzisiejsze koty na wyborze rasy oraz w świecie i walce. Razem z elfem (D-337) to komplet siedmiu ras.
+- **Bez zmian:** kości, animacje, chwyt broni i wymiary.
+- **Zgoda obejmuje:** wgranie modeli do Roblox i podmianę w Studio.
+- **Bez zgody:** publikacja gry.

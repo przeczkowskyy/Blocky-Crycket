@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Gładkie koty ras v3 → Roblox (zgoda Pawła na elfa: 24.12.2026, „tak wgraj elfa”).
+"""Gładkie koty ras v3 → Roblox (zgoda Pawła 24.12.2026: „tak wgraj elfa”, potem „wgraj je” o sześciu rasach).
 
     python -B swiat/postacie/koty_ras_v3_roblox.py wgraj   <rasa>   # GLB (po `rendery <rasa>`) → jeden zasób Model
     python -B swiat/postacie/koty_ras_v3_roblox.py wstaw   <rasa>   # ReplicatedStorage/KotyRasV3Import/<Id>: siatki w układzie kota
@@ -106,7 +106,8 @@ for n, p in czesci do
 	q.Name = c.nazwa
 	q:SetAttribute("Kosc", c.kosc)
 	q.Anchored, q.CanCollide, q.CanQuery, q.CanTouch, q.CastShadow, q.Massless = true, false, false, false, false, true
-	q.Material, q.Color, q.Transparency = Enum.Material.SmoothPlastic, Color3.new(1, 1, 1), 0
+	-- Plastic, nie SmoothPlastic: płaska twarz w odblasku słońca bielała i gubiła oczy (24.12.2026)
+	q.Material, q.Color, q.Transparency = Enum.Material.Plastic, Color3.new(1, 1, 1), 0
 	q.Parent = m
 end
 if not tekstura then m:Destroy() return "STOP: import nie ma tekstury" end

@@ -8,5 +8,65 @@
   "asset": "137350586585240",
   "moderacja": "Approved",
   "use": true
+ },
+ "czlowiek": {
+  "etap": "zasob",
+  "plik": "swiat/postacie/wynik/koty_ras_v3/czlowiek.glb",
+  "sha256": "f6f99c49eae6f089a8ff3bc0db638da2af84bf3918adde125945af82701b7532",
+  "czas": "2026-12-24 20:20",
+  "operacja": "0435785f-8ace-4820-a6df-7abb5bc5175b",
+  "asset": "110950968151913",
+  "moderacja": "Approved",
+  "use": true
+ },
+ "polbog": {
+  "etap": "zasob",
+  "plik": "swiat/postacie/wynik/koty_ras_v3/polbog.glb",
+  "sha256": "4d132288c6abc9b008c75ef8ac6ee4db1b4bd2e4d046df960be93f9317c03506",
+  "czas": "2026-12-24 20:22",
+  "operacja": "f0e6ace4-67f8-4477-ac74-26f11ada7c51",
+  "asset": "83225989303642",
+  "moderacja": "Approved",
+  "use": true
+ },
+ "goblin": {
+  "etap": "zasob",
+  "plik": "swiat/postacie/wynik/koty_ras_v3/goblin.glb",
+  "sha256": "a84c0312fcb274b2ecd6a549f409f29d8208dfff2a9bb880622ad1e5a9d89de7",
+  "czas": "2026-12-24 20:23",
+  "operacja": "6e7ea93f-75c8-4c20-8cb9-8a2933cdd1db",
+  "asset": "123098976676349",
+  "moderacja": "Approved",
+  "use": true
+ },
+ "mroczny_elf": {
+  "etap": "zasob",
+  "plik": "swiat/postacie/wynik/koty_ras_v3/mroczny_elf.glb",
+  "sha256": "f4a239c73f2f8369d18649ceecfcd7ec778f6c53ae740358926eda10f723e9b8",
+  "czas": "2026-12-24 20:26",
+  "operacja": "41d4d6b4-7b06-476d-b343-1fd71fa516cd",
+  "asset": "81389127241772",
+  "moderacja": "Approved",
+  "use": true
+ },
+ "ork": {
+  "etap": "zasob",
+  "plik": "swiat/postacie/wynik/koty_ras_v3/ork.glb",
+  "sha256": "22f3c489ca03455fc9150f9a8e3a6250ed24d58db3edc59b4db487caa848e65f",
+  "czas": "2026-12-24 20:26",
+  "operacja": "0fc2842c-bab4-4fd7-9d2c-f39ace0ccee4",
+  "asset": "80225586838892",
+  "moderacja": "Approved",
+  "use": true
+ },
+ "demon": {
+  "etap": "zasob",
+  "plik": "swiat/postacie/wynik/koty_ras_v3/demon.glb",
+  "sha256": "5637bad72859982ccebfde31d7d08657b91ea556ee4e1be54cb3011b268fb18f",
+  "czas": "2026-12-24 20:27",
+  "operacja": "c690d1ca-d5aa-4c5e-9f19-f1af6a52f117",
+  "asset": "101966738005534",
+  "moderacja": "Approved",
+  "use": true
  }
 }

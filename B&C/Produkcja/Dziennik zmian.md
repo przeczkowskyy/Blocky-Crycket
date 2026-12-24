@@ -6,6 +6,15 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-24 20:35 · Claude Code u Pawła (sześć nowych kotów ras w Studio — gra nieopublikowana)
+- **Decyzja Pawła (24.12, czat):** „wgraj je” — zapis D-339. Człowiek, półbóg, goblin, mroczny elf, ork i demon podmienione na wyborze rasy oraz w świecie i walce. Razem z elfem to wszystkie siedem ras.
+- **Sprawdzone w Studio:** 41 zestawów zbroi na półbogu, goblinie, mrocznym elfie, orku i demonie, na stojąco z przodu i z tyłu: nic nie przebija. Człowiek miał komplet zestawów wcześniej.
+- **Sprawdzone w Play:** każda rasa chodzi po miasteczku, siedem animacji na każdej rasie wygląda poprawnie.
+- **Poprawka u wszystkich siedmiu ras, także u elfa:** w odblasku słońca twarz bielała i znikały oczy. Zmieniony materiał, w zwykłym świetle wygląda tak samo.
+- **Powrót do starych kotów:** sprawdzony na demonie, działa.
+- **Niesprawdzone:** prawdziwa walka, ekran wyboru rasy na żywo, telefon, 41 zestawów w ruchu. Portrety ras w rogu ekranu to nadal stare obrazki.
+- **Pliki:** `swiat/postacie/koty_ras_v3_roblox.py`, `koty_ras_v3_zasoby.json`, `wynik/koty_ras_v3/rasy_studio.jpg`, `rasy_w_grze.jpg`, [[Rasy jako koty — referencje]], [[Zadania]], [[Rejestr decyzji]].
+
 ## 2026-12-24 20:30 · Claude Code u Pawła (jajko STARCANDY EGG i sześć petów 3D w grze)
 - **Zgoda Pawła (24.12, czat):** „tak” na wgranie modeli 3D jajka i sześciu petów. Dopisek przy D-336.
 - **Wgrane do Roblox:** siedem modeli i maska blasku jajka, wszystkie zatwierdzone przez moderację.

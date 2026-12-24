@@ -26,14 +26,17 @@ Paweł 24.12: ulepszyć modele kotów ras; najpierw sam elf i makieta, reszta ra
 - **41 zestawów bez plików:** założone w Studio na nowego i starego elfa, na zrzutach z przodu i z tyłu nic nie przebija. W ruchu ich nie sprawdzano.
 - **Niesprawdzone:** prawdziwa walka, ekran wyboru rasy na żywo i płynność na telefonie.
 
-## Gładkie modele v3: pozostałe sześć ras (24.12, czeka na zgodę Pawła)
+## Gładkie modele v3: pozostałe sześć ras — w Studio od 24.12 (D-339)
 Paweł 24.12 (czat): przebudować wszystkie koty w stylu nowego elfa, z nowymi referencjami w tym stylu. O zbrojach: „musimy tak dostosowac modele zeby aktualne zbroje itp pasowaly do nich ew przerobic zbroje pod nowe modele”.
-- **Makieta:** `swiat/postacie/wynik/koty_ras_v3/rasy_makieta.jpg` (człowiek, półbóg, goblin, mroczny elf, ork, demon: dzisiejszy i nowy, twarz, tył, w zbroi, w ciosie). Nic nie jest wgrane do gry.
+- **Makieta:** `swiat/postacie/wynik/koty_ras_v3/rasy_makieta.jpg` (człowiek, półbóg, goblin, mroczny elf, ork, demon: dzisiejszy i nowy, twarz, tył, w zbroi, w ciosie).
+- **Wdrożenie (24.12, D-339):** sześć ras podmienionych w `KotyRasSwiat` i `WyborKlasyModele`. Zrzuty: `wynik/koty_ras_v3/rasy_studio.jpg` i `rasy_w_grze.jpg`. Gra nie jest jeszcze opublikowana. Stare koty są w ServerStorage/KotyRasKopiaPrzedV3, a powrót (`cofnij`) sprawdzono na demonie.
+- **Materiał siatek:** Plastic, nie SmoothPlastic (wszystkie siedem ras). Przy SmoothPlastic płaska twarz w odblasku słońca bielała i gubiła oczy.
 - **Budowa:** od 16 do 25 tys. trójkątów na kota, jedna tekstura z kolorami na rasę. Głowa zostaje kanciasta jak w grze. Kości, klipy i chwyty bez zmian.
 - **Cechy ras:** człowiek ma pręgi i rumieńce, półbóg aureolę i znak słońca, goblin irokez, wielkie uszy i złoty ząb, mroczny elf kitę, półksiężyc i płomień na ogonie, ork kok, kły i naderwane ucho, demon rogi i kieł. Każdy ma jedną parę uszu.
 - **Zbroje, pierwsza kontrola (47 z 88 zestawów; część klat w starej wersji, aktualny wynik niżej):** człowiek, półbóg, ork i demon bez przebić i bez pogorszeń w ruchu, także w klipach walki. Goblin: bez przebić, ale gdy obrywa cios, kita ogona wchodzi w rękaw 13 zestawów o 0,03 studa głębiej niż dziś. Mroczny elf: pod opaskami `bagno_lowca_wazek` i `dzungla_banan` kita wychodzi o 0,06 studa (na dzisiejszym kocie włosy przecinają rondo mocniej), a rękawica tych zestawów w skoku wchodzi w głowę o ok. 0,035 głębiej niż dziś.
 - **Broń i tarcze:** 20 sprawdzonych na każdej rasie, żadna nie leży gorzej niż dziś.
-- **Niesprawdzone:** wygląd w Studio i na telefonie. Zrobić przed podmianą w grze.
+- **Sprawdzone po podmianie:** chodzenie każdej rasy w Play i siedem klipów (idle, bieg, skok, atak, kula ognia, trafienie, wiwat).
+- **Niesprawdzone:** prawdziwa walka, ekran wyboru rasy na żywo i telefon.
 
 ### Przymiarka wszystkich przedmiotów z gry (24.12)
 Paweł 24.12 (czat): sprawdzić wszystkie przedmioty na jednym przykładowym modelu, a niepasujące przerobić. Przykładowy kot: nowy człowiek.
@@ -52,7 +55,8 @@ Paweł 24.12 (czat): sprawdzić wszystkie przedmioty na jednym przykładowym mod
 | Półbóg, ork | 0 | 0 |
 
 - **Wniosek:** żadnego z tych zestawów nie trzeba przerabiać. Elf jest już w Studio, więc jego dwa przypadki obejrzeć przy próbie w walce.
-- **Niesprawdzone:** 41 pozostałych zestawów na sześciu kotach (człowiek ma komplet), sety premium Lionheart, Kitsune i Prism (jeszcze bez modeli w grze).
+- **41 pozostałych zestawów:** obejrzane w Studio na stojąco, z przodu i z tyłu, na sześciu kotach (człowiek ma komplet z przymiarki); nic nie przebija. W ruchu ich nie sprawdzano.
+- **Niesprawdzone:** sety premium Lionheart, Kitsune i Prism (jeszcze bez modeli w grze).
 - **Narzędzie:** `python swiat/postacie/przymiarka_v3.py` (bez argumentów pokazuje polecenia). Wyniki: `wynik/koty_ras_v3/przymiarka_czlowiek_zbroje.json` i `przymiarka_czlowiek_bronie.json` (broń liczona przed przedłużeniem uchwytów kołczanów).
 
 - **Pliki:** `swiat/postacie/koty_ras_v3_rasy.py` (uruchamianie), `koty_ras_v3_wspolne.py` (wspólne części), `koty_ras_v3_<rasa>.py`. Referencje: `assets/raw/RasyKoty/styl_v3/`, poza repozytorium; ork według arkusza Pawła z listopada.
