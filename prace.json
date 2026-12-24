@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "pawel",
  "nazwa": "Paweł",
- "aktualizacja": "2026-12-24T17:00:36+01:00",
+ "aktualizacja": "2026-12-24T17:00:40+01:00",
  "prace": [
   {
    "id": "koty-ras-v3-pozostale",
@@ -91,10 +91,10 @@
    "id": "lista-okna",
    "tytul": "Okna: opcje, upgrader, kuznia, czary, bramy",
    "stan": "w_toku",
-   "etap": "gotowe w Studio, czeka na Play",
+   "etap": "Próby w Play",
    "start": "2026-12-24T14:58:08+01:00",
-   "koniec_szacowany": "2026-12-24T16:58:08+01:00",
-   "aktualizacja": "2026-12-24T15:22:18+01:00",
+   "koniec_szacowany": "2026-12-24T18:30:40+01:00",
+   "aktualizacja": "2026-12-24T17:00:40+01:00",
    "obszary": [
     "src/client/OknoUlepszania.luau",
     "src/client/OknoKuzniClient.client.luau",
