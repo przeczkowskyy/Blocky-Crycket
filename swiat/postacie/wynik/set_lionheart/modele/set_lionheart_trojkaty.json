@@ -1,0 +1,22 @@
+{
+ "lionheart_helm": {
+  "Helm": 8282
+ },
+ "lionheart_zbroja": {
+  "Klata": 5188,
+  "Swiec_Serce": 300,
+  "Naramiennik": 1530,
+  "Peleryna": 518,
+  "Peleryna_Dol": 700
+ },
+ "lionheart_rekawice": {
+  "Rekawica": 2248
+ },
+ "lionheart_pas": {
+  "Pas": 3360
+ },
+ "lionheart_buty": {
+  "But_Golen": 1424,
+  "But_Stopa": 1300
+ }
+}

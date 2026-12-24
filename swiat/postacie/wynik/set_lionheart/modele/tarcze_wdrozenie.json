@@ -1,0 +1,194 @@
+{
+ "lionheart_tarcza": {
+  "id": "lionheart_tarcza",
+  "nazwa": "Rycząca Tarcza / Roaring Shield",
+  "zestaw": "Lwie Serce",
+  "kraina": "bagno",
+  "rzadkosc": "legendarna",
+  "klasa": "wojownik",
+  "slot": "OffHand",
+  "rodzaj": "tarcza",
+  "miecz_zestawu": "lionheart_bron",
+  "glb": "swiat/postacie/wynik/bronie_gladkie/lionheart_tarcza.glb",
+  "ikona": "swiat/postacie/wynik/bronie_gladkie/tarcza_lionheart_tarcza_ikona.png",
+  "plansza": "swiat/postacie/wynik/bronie_gladkie/tarcza_lionheart_tarcza_plansza.jpg",
+  "efekty_json": "swiat/postacie/wynik/bronie_gladkie/lionheart_tarcza_efekty.json",
+  "siatki": {
+   "lionheart_tarcza": 5888
+  },
+  "trojkaty": 5888,
+  "zaczep": "LeftGripAttachment",
+  "chwyt": {
+   "rodzaj": "tarcza",
+   "aktor": "kot_wojownik",
+   "zaczep": "LeftGripAttachment",
+   "pos": [
+    0.0,
+    0.0,
+    0.08
+   ],
+   "rot": [
+    58.39,
+    49.26,
+    -126.26
+   ],
+   "pochylenie": [
+    20.0,
+    0.0,
+    155.0,
+    0.0
+   ],
+   "uwaga": "GLB: lico +Z, punkt (0, 0, 0) = środek łapy na przedramieniu, przedramię wzdłuż +Y; tarcza leży po zewnętrznej stronie lewego przedramienia (środek tarczy ok. (0, 0.30, 0.42))"
+  },
+  "kontrola": {
+   "idle": {
+    "odstep": 0.339,
+    "bryla": "Ogon pasek 2 (TailTip)",
+    "klatka": 34,
+    "miecz": 1.994,
+    "miecz_klatka": 30,
+    "ziemia": 0.496,
+    "klatka_ziemi": 14,
+    "czysto": true
+   },
+   "chod": {
+    "odstep": 0.093,
+    "bryla": "Ogon pasek 1 (TailTip)",
+    "klatka": 14,
+    "miecz": 2.053,
+    "miecz_klatka": 0,
+    "ziemia": 0.441,
+    "klatka_ziemi": 18,
+    "czysto": true
+   },
+   "wiwat": {
+    "odstep": -0.223,
+    "bryla": "Glowa (Head)",
+    "klatka": 14,
+    "miecz": 1.76,
+    "miecz_klatka": 0,
+    "ziemia": 0.609,
+    "klatka_ziemi": 28,
+    "czysto": false
+   },
+   "unik": {
+    "odstep": -0.104,
+    "bryla": "Glowa (Head)",
+    "klatka": 7,
+    "miecz": 1.85,
+    "miecz_klatka": 7,
+    "ziemia": 0.497,
+    "klatka_ziemi": 0,
+    "czysto": false
+   },
+   "trafienie": {
+    "odstep": 0.268,
+    "bryla": "Kepka mala (Head)",
+    "klatka": 5,
+    "miecz": 2.112,
+    "miecz_klatka": 0,
+    "ziemia": 0.497,
+    "klatka_ziemi": 0,
+    "czysto": true
+   },
+   "idle_miecz": {
+    "odstep": 0.379,
+    "bryla": "Ogon zawijas (TailTip)",
+    "klatka": 32,
+    "miecz": 1.937,
+    "miecz_klatka": 0,
+    "ziemia": 0.345,
+    "klatka_ziemi": 30,
+    "czysto": true
+   },
+   "atak": {
+    "odstep": 0.234,
+    "bryla": "Was L1 (Head)",
+    "klatka": 16,
+    "miecz": 1.92,
+    "miecz_klatka": 15,
+    "ziemia": 0.497,
+    "klatka_ziemi": 24,
+    "czysto": true
+   },
+   "atak_mlot": {
+    "odstep": -0.153,
+    "bryla": "Glowa (Head)",
+    "klatka": 8,
+    "miecz": 1.913,
+    "miecz_klatka": 8,
+    "ziemia": 0.459,
+    "klatka_ziemi": 15,
+    "czysto": false
+   },
+   "atak_topor": {
+    "odstep": 0.024,
+    "bryla": "Glowa (Head)",
+    "klatka": 13,
+    "miecz": 1.803,
+    "miecz_klatka": 19,
+    "ziemia": 0.452,
+    "klatka_ziemi": 18,
+    "czysto": false
+   },
+   "atak_pchniecie": {
+    "odstep": 0.28,
+    "bryla": "Ogon pasek 1 (TailTip)",
+    "klatka": 7,
+    "miecz": 1.68,
+    "miecz_klatka": 15,
+    "ziemia": 0.497,
+    "klatka_ziemi": 0,
+    "czysto": true
+   },
+   "ciecie": {
+    "odstep": 0.181,
+    "bryla": "Ogon pasek 2 (TailTip)",
+    "klatka": 8,
+    "miecz": 1.264,
+    "miecz_klatka": 19,
+    "ziemia": 0.497,
+    "klatka_ziemi": 0,
+    "czysto": true
+   },
+   "miazdzacy_cios": {
+    "odstep": -0.108,
+    "bryla": "Glowa (Head)",
+    "klatka": 18,
+    "miecz": 1.965,
+    "miecz_klatka": 16,
+    "ziemia": 0.388,
+    "klatka_ziemi": 30,
+    "czysto": false
+   },
+   "kamienna_skora": {
+    "odstep": -0.186,
+    "bryla": "Glowa (Head)",
+    "klatka": 8,
+    "miecz": 1.906,
+    "miecz_klatka": 23,
+    "ziemia": 0.497,
+    "klatka_ziemi": 0,
+    "czysto": false
+   },
+   "blok": {
+    "odstep": 0.452,
+    "bryla": "Ogon koncowka (TailTip)",
+    "klatka": 9,
+    "miecz": 1.759,
+    "miecz_klatka": 2,
+    "ziemia": 0.486,
+    "klatka_ziemi": 15,
+    "czysto": true
+   }
+  },
+  "kontrola_wymagana": {
+   "odstep_ciala": 0.093,
+   "odstep_miecza": 1.92,
+   "ziemia": 0.345,
+   "zapas": 0.05,
+   "czysto": true
+  },
+  "odbiega_od_ikony": "grzywa z osobnych, zachodzących na siebie kępek"
+ }
+}

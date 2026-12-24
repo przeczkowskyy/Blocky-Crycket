@@ -1,0 +1,12 @@
+{
+ "id": "lionheart_pas",
+ "nazwa": "Pas Lwiego Stada",
+ "set": "Lwie Serce",
+ "klasa": "wojownik",
+ "rzadkosc": "legendary",
+ "kolor_efektu": "FFB036",
+ "kolor_efektu2": "FF2E63",
+ "efekty": "aura",
+ "zaczepy": {},
+ "czesci": {}
+}

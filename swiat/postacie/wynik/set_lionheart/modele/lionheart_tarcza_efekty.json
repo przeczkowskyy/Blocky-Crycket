@@ -1,0 +1,50 @@
+{
+ "id": "lionheart_tarcza",
+ "nazwa": "Rycząca Tarcza",
+ "set": "Lwie Serce",
+ "klasa": "wojownik",
+ "rzadkosc": "legendary",
+ "kolor_efektu": "FFB036",
+ "kolor_efektu2": "F8621C",
+ "efekty": "aura",
+ "zaczepy": {
+  "Efekt_Iskry": {
+   "pos": [
+    0.0,
+    0.3,
+    0.67
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "opis": ""
+  },
+  "Efekt_Orbita": {
+   "pos": [
+    0.0,
+    0.3,
+    0.52
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "opis": ""
+  }
+ },
+ "czesci": {},
+ "orbita": {
+  "predkosc": 0,
+  "os": "Efekt_Orbita"
+ },
+ "promien_efektu": 0.6,
+ "budzet_czasteczek": {
+  "wlasna_spoczynek": 20,
+  "wlasna_ruch_max": 36,
+  "inni": "połowa, bez PointLight",
+  "niska_jakosc": "same Swiec_ (bez cząsteczek, smugi, światła, ruchu ogników)"
+ }
+}

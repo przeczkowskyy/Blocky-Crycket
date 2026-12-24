@@ -1,0 +1,20 @@
+{
+ "id": "lionheart_helm",
+ "nazwa": "Hełm z Lwią Grzywą",
+ "set": "Lwie Serce",
+ "klasa": "wojownik",
+ "rzadkosc": "legendary",
+ "kolor_efektu": "FFB036",
+ "kolor_efektu2": "FF2E63",
+ "efekty": "aura",
+ "zaczepy": {
+  "Efekt_Iskry": {
+   "pos": [
+    0.0,
+    3.9,
+    0.0
+   ]
+  }
+ },
+ "czesci": {}
+}

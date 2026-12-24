@@ -1,0 +1,79 @@
+{
+ "lionheart_bron": {
+  "nazwa": "Ostrze Lwiego Serca / Lionheart Blade (Lwie Serce, legenda, Wojownik)",
+  "klasa": "wojownik",
+  "rzadkosc": "legendary",
+  "rodzaj": "miecz",
+  "glb": "swiat/postacie/wynik/bronie_gladkie/lionheart_bron.glb",
+  "efekty_json": "swiat/postacie/wynik/bronie_gladkie/lionheart_bron_efekty.json",
+  "siatki": {
+   "lionheart_bron": 3336,
+   "Swiec_Serce": 600
+  },
+  "trojkaty": {
+   "czesc_stala": 3936,
+   "krazace": 0,
+   "razem": 3936
+  },
+  "chwyt": {
+   "rodzaj": "miecz",
+   "aktor": "kot_wojownik",
+   "zaczep": "KosturAttachment",
+   "pos": [
+    -0.08,
+    0.08,
+    0.03
+   ],
+   "obrot": [
+    -90.0,
+    10.0,
+    0.0
+   ],
+   "pochylenie": [
+    0.0,
+    10.0,
+    0.0,
+    0.0
+   ]
+  },
+  "cieciwa": null,
+  "kontrola": {
+   "chod": {
+    "odstep": 0.208,
+    "bryla": "Kepka mala (Head)",
+    "klatka": 16,
+    "ziemia": 0.685,
+    "klatka_ziemi": 7,
+    "czysto": true,
+    "orbita_odstep": 0.208,
+    "orbita_bryla": "Kepka mala (Head)",
+    "orbita_klatka": 16
+   },
+   "idle_miecz": {
+    "odstep": 0.093,
+    "bryla": "Prega bok P1 (UpperTorso)",
+    "klatka": 0,
+    "ziemia": 0.287,
+    "klatka_ziemi": 0,
+    "czysto": true,
+    "orbita_odstep": 0.093,
+    "orbita_bryla": "Prega bok P1 (UpperTorso)",
+    "orbita_klatka": 0
+   },
+   "atak": {
+    "odstep": 0.077,
+    "bryla": "Kepka mala (Head)",
+    "klatka": 7,
+    "ziemia": 0.701,
+    "klatka_ziemi": 0,
+    "czysto": true,
+    "orbita_odstep": 0.077,
+    "orbita_bryla": "Kepka mala (Head)",
+    "orbita_klatka": 7
+   }
+  },
+  "efekty": "smuga,iskry",
+  "kolor_efektu": "FFB036",
+  "plansza": "swiat/postacie/wynik/bronie_gladkie/lionheart_bron_plansza.jpg"
+ }
+}

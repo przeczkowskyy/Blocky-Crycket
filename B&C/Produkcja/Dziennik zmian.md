@@ -6,6 +6,14 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-24 20:40 · Claude Code u Pawła (set LIONHEART: poprawione modele 3D — do oceny, nic w grze)
+- **Zrobione:** druga wersja modeli: pełna grzywa hełmu, lew z sercem na klacie, rękawice jak łapy, pas z medalionem i ryczący lew na tarczy. Miecz i buty bez zmian.
+- **Sprawdzone:** pomiary na siedmiu nowych kotach ras. Zbroja nie przebija ciała, pas dotyka nasady ogona najwyżej 0,05 studa od spodu.
+- **Gorzej niż w pierwszej wersji:** miecz przy bloku wchodzi w hełm na 0,16 studa (było 0,12).
+- **Niesprawdzone:** wygląd i ruch w Roblox, telefon.
+- **Czeka na Pawła:** ocena i zgoda na wgranie. Zgoda na jajko i pety tego nie obejmuje.
+- **Pliki:** `swiat/postacie/set_lionheart*.py`, plansze w `swiat/postacie/wynik/set_lionheart/` (`lionheart_nowe_koty.jpg`, `lionheart_plansza.jpg`), [[Zadania]]. Status: `propozycja`.
+
 ## 2026-12-24 20:37 · Claude Code u Pawła (pięć gładkich petów Lasu do oceny — nic w grze)
 - **Prośba Pawła (24.12, czat):** przebudować pety przy okazji nowych kotów.
 - **Zrobione:** Acorny, Mossy Snail, Leaf Fox, Glow Owl i Grove Fawn w gładkim, matowym stylu; kości, animacje i rozmiar jak dziś, ok. 4,7–5,4 tys. trójkątów na peta.

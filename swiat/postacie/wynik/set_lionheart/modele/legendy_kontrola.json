@@ -1,0 +1,37 @@
+{
+ "lionheart_bron": {
+  "chod": {
+   "odstep": 0.208,
+   "bryla": "Kepka mala (Head)",
+   "klatka": 16,
+   "ziemia": 0.685,
+   "klatka_ziemi": 7,
+   "czysto": true,
+   "orbita_odstep": 0.208,
+   "orbita_bryla": "Kepka mala (Head)",
+   "orbita_klatka": 16
+  },
+  "idle_miecz": {
+   "odstep": 0.093,
+   "bryla": "Prega bok P1 (UpperTorso)",
+   "klatka": 0,
+   "ziemia": 0.287,
+   "klatka_ziemi": 0,
+   "czysto": true,
+   "orbita_odstep": 0.093,
+   "orbita_bryla": "Prega bok P1 (UpperTorso)",
+   "orbita_klatka": 0
+  },
+  "atak": {
+   "odstep": 0.077,
+   "bryla": "Kepka mala (Head)",
+   "klatka": 7,
+   "ziemia": 0.701,
+   "klatka_ziemi": 0,
+   "czysto": true,
+   "orbita_odstep": 0.077,
+   "orbita_bryla": "Kepka mala (Head)",
+   "orbita_klatka": 7
+  }
+ }
+}
