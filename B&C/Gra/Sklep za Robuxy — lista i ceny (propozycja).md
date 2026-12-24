@@ -220,7 +220,17 @@ Wielkość zależy od najwyższej odblokowanej krainy. Paczka to tyle, ile typow
   - jeśli darmowe trzy krainy wyjdą krótsze niż ok. 5 h, zdjąć 2X EXP i ULTIMATE ze sprzedaży (w Creator Hub, bez kodu).
 
 ### Sklep premium od 24.12 (D-332 – D-336, w Studio)
-Decyzje Pawła: jajko 99 / 449 / 799 R$, set 499 R$ za klasę z możliwością ulepszania, Demigod 399 R$ (+6% do statystyk). Sprzedaż jest wyłączona, dopóki nie ma produktów w Roblox.
+Decyzje Pawła: jajko 99 / 449 / 799 R$, set 499 R$ za klasę z możliwością ulepszania, Demigod 399 R$ (+6% do statystyk).
+
+| Produkt w Roblox | Cena | Numer | Stan |
+|---|---|---|---|
+| 1 STARCANDY EGG | 99 | 3751572501 | wyłączony ze sprzedaży |
+| 5 STARCANDY EGGS | 449 | 3751572505 | wyłączony ze sprzedaży |
+| 10 STARCANDY EGGS | 799 | 3751572513 | wyłączony ze sprzedaży |
+| DEMIGOD (karnet) | 399 | 2130163890 | wyłączony ze sprzedaży |
+| LIONHEART, KITSUNE, PRISM ARCHMAGE (karnety) | 499 | brak | jeszcze nie założone |
+
+Sprzedaż włącza się po publikacji gry, za zgodą Pawła: `python tools/produkty_roblox.py sprzedaz-wlacz`. Do tego czasu przyciski pokazują COMING SOON.
 
 > [!question] Dobrane przez agenta, nikt tego jeszcze nie zatwierdził
 > Liczby poniżej to propozycja.

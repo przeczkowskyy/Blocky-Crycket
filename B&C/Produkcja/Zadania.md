@@ -24,9 +24,9 @@ tags: [produkcja, zadania]
   - [x] 7. Mruganie struktur przy armadillach (Dżungla) — w Studio · #gra/bc · ✅ 2026-12-24
   - [x] 8. Źle przycięte guziki w opcjach — w Studio, sprawdzone na telefonie i komputerze · #gra/bc · ✅ 2026-12-24
   - [x] 9. Źle wcięty przycisk CODES w sklepie — w Studio, okienko kodów otwiera się po kliknięciu · #gra/bc · ✅ 2026-12-24
-  - [ ] 10. Jajko premium w sklepie: szanse, x1 / x5 / x10, model i ikona jajka, pety i ikony (D-332) — karta, losowanie, ikony, modele 3D jajka i petów oraz scenka wyklucia x1 działają w Studio (24.12); do sprzedaży brakuje produktów w Roblox · #gra/bc
+  - [ ] 10. Jajko premium w sklepie: szanse, x1 / x5 / x10, model i ikona jajka, pety i ikony (D-332) — karta, losowanie, ikony, modele 3D i scenka wyklucia x1 działają w Studio; trzy produkty są w Roblox, wyłączone ze sprzedaży; zostało: ikony produktów i włączenie sprzedaży po publikacji (zgoda Pawła) · #gra/bc
   - [x] 11. Sprawdzić, czy wszystkie pety mają ikony, i dorobić brakujące — 15 nowych albo poprawionych ikon 2D, wgrane · #gra/bc · ✅ 2026-12-24
-  - [ ] 12. Set za Robuxy osobny dla każdej klasy: modele i ikony (D-333: mocny na start, 499) — karta, ikony, statystyki, zakładanie i ulepszanie działają w Studio; modele 3D LIONHEART gotowe w Blenderze i czekają na ocenę Pawła; brakuje modeli KITSUNE i PRISM oraz karnetów w Roblox · #gra/bc
+  - [ ] 12. Set za Robuxy osobny dla każdej klasy: modele i ikony (D-333: mocny na start, 499) — karta, ikony, statystyki, zakładanie i ulepszanie działają w Studio; modele 3D LIONHEART są w Studio na wszystkich rasach; brakuje modeli KITSUNE i PRISM oraz karnetów w Roblox · #gra/bc
   - [x] 13. Przebudowa okna sklepu: duże karty z przewijaniem, karta jajka, baner setu z kotkiem i kwadraciki przedmiotów ze statystykami — w Studio, sprawdzone na komputerze i telefonie · #gra/bc · ✅ 2026-12-24
   - [x] 13.1. Projekt peta Unique do tęczowej ramki w karcie jajka — Prism Pegasus, ikona w grze, model 3D gotowy w Blenderze · #gra/bc · ✅ 2026-12-24
   - [x] 14. Grafiki sklepu z Higgsfield (Nano Banana 2.1 albo 3), spójne z Candy Sky — wgrane za zgodą Pawła (D-336) · #gra/bc · ✅ 2026-12-24
@@ -37,7 +37,7 @@ tags: [produkcja, zadania]
   - [x] 19. Upgrader: drugi pasek też niebieski, nic nie wystaje — w Studio · #gra/bc · ✅ 2026-12-24
   - [x] 20. Lista czarów u enchantera mieści się w oknie — w Studio · #gra/bc · ✅ 2026-12-24
   - [x] 21. Mistrz Gier: przeszkody zniknęły ze stołu, zapisana plansza nie może już spaść — w Studio; przyczyna cofnięcia u kolegi nieznana, potrzebna data · #gra/bc · ✅ 2026-12-24
-  - [ ] 22. Rasa Demigod (D-334: +6% do statystyk, 399 Robuxów, zmiana rasy po zakupie) — działa w Studio; do sprzedaży brakuje karnetu w Roblox (zgoda Pawła) · #gra/bc
+  - [ ] 22. Rasa Demigod (D-334: +6% do statystyk, 399 Robuxów, zmiana rasy po zakupie) — działa w Studio; karnet jest w Roblox, wyłączony ze sprzedaży; zostało: ikona i włączenie sprzedaży po publikacji (zgoda Pawła) · #gra/bc
 - [x] 2026-12-24: Paweł zatwierdził nowy model kota elfa (D-337); elf podmieniony w Studio, opis: [[Rasy jako koty — referencje]] · Paweł · #gra/bc
 - [ ] Nowe koty ras (wszystkie siedem) po publikacji: obejrzeć w prawdziwej walce, na ekranie wyboru rasy i na telefonie · Paweł · #mały #gra/bc
 - [x] Portrety siedmiu ras z nowych modeli w Studio (róg ekranu, ekwipunek, drzewko, walka), gra nieopublikowana · agent Pawła · #mały #gra/bc · ✅ 2026-12-24

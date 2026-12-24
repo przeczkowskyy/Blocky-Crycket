@@ -31,6 +31,8 @@ import sys
 sys.dont_write_bytecode = True
 TU = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(TU))
+if REPO not in sys.path:
+    sys.path.insert(0, REPO)
 KATALOG_ZBROI = os.path.join(TU, "zbroje_gladkie_premium_sklep.json")
 KATALOG_BRONI = os.path.join(TU, "bronie_premium_sklep.json")
 MANIFEST = os.path.join(REPO, "assets", "manifest.json")
@@ -85,9 +87,45 @@ def _ikony():
     return w
 
 
+def modele():
+    """id przedmiotu → pola modelu 3D części, które mają już model w Roblox (numer w bronie_klas_zasoby.json albo
+    zbroje_gladkie_zasoby.json). Chwyt broni i tarczy: <set>/modele/*_wdrozenie.json zapisane przy budowie."""
+    from swiat.postacie import tarcze_gra as TG
+
+    def czytaj(*sciezka):
+        with open(os.path.join(TU, *sciezka), encoding="utf-8") as f:
+            return json.load(f)
+    wgrane = {k for plik in ("bronie_klas_zasoby.json", "zbroje_gladkie_zasoby.json")
+              for k, v in czytaj(plik).items() if isinstance(v, dict) and v.get("asset")}
+    w = {}
+    for zid, (_kl, przed, _ik, _pl, _en, czesci) in SETY.items():
+        folder = os.path.join(TU, "wynik", zid, "modele")
+        for slot in czesci:
+            pid = "%s_%s" % (przed, KONCOWKI[slot])
+            if not os.path.isdir(folder):
+                continue
+            if slot not in ("Weapon", "OffHand"):
+                w[pid] = collections.OrderedDict([("stroj_kota", pid)])
+                continue
+            tarcza = slot == "OffHand"
+            c = czytaj("wynik", zid, "modele", "tarcze_wdrozenie.json" if tarcza else "legendy_wdrozenie.json")[pid]["chwyt"]
+            if tarcza:
+                pos, rot = TG.kot_tarczy(c["pos"], c["rot"], pid)
+            else:
+                pos, rot = c["pos"], c["obrot"]
+            lewa = tarcza or c["rodzaj"] == "luk"
+            w[pid] = collections.OrderedDict([
+                ("akcesorium", pid), ("chwyt", c["rodzaj"]), ("lapa", "lewa" if lewa else "prawa"),
+                ("zaczep", "LeftGripAttachment" if lewa else "RightGripAttachment"), ("rodzaj", c["rodzaj"]),
+                ("kot", {"zaczep": c["zaczep"], "pos": list(pos), "rot": list(rot)}),
+                ("efekty", czytaj("wynik", zid, "modele", pid + "_efekty.json")["efekty"])])
+    return w, wgrane
+
+
 def wpisy():
     """(części zbroi, bronie i tarcze) — wpisy katalogów w kolejności slotów."""
     ikony = _ikony()
+    pola_modelu, wgrane = modele()
     zbroja, bron = [], []
     for zid, (klasa, przed, _ik, set_pl, set_en, czesci) in SETY.items():
         for slot, (nazwa, nazwa_en, punkty) in czesci.items():
@@ -102,6 +140,8 @@ def wpisy():
                 ("klasy", [klasa]), ("czesc_od", None), ("ukrywa", []), ("zestaw", None if w_rece else zid),
                 ("czesci", []), ("pula", ""), ("ikona_roblox", ikony[pid]), ("rzadkosc", "legendary"),
                 ("set", set_pl), ("set_en", set_en), ("kraina", KRAINA), ("sklep", zid)])
+            e.update(pola_modelu.get(pid) or {})
+            e["model"] = pid in wgrane      # false: karta i liczby działają, ale na kocie nic nie widać
             (bron if w_rece else zbroja).append(e)
     return zbroja, bron
 

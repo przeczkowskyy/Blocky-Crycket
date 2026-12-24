@@ -587,9 +587,9 @@
   "_import": {
     "obrot": "Y180",
     "glosy": {
-      "Y180": 4
+      "Y180": 1
     },
-    "sprawdzono": "2026-12-24 20:26"
+    "sprawdzono": "2026-12-24 22:41"
   },
   "kot_rycerz_podworkowy_miecz": {
     "etap": "zasob",
@@ -4951,6 +4951,54 @@
         0.0005,
         -0.3,
         0.132
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "lionheart_bron": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/set_lionheart/modele/lionheart_bron_cien.glb",
+    "sha256": "765a52905cc6439b356e9669002135e8749231ccfc3df12785aeeae4340e7d95",
+    "czas": "2026-12-24 20:55",
+    "operacja": "fc09a6d6-7a21-4a3d-91a7-2b4eac3245aa",
+    "asset": "102598653243637",
+    "moderacja": "Approved",
+    "use": true,
+    "kontener": "ReplicatedStorage/BronieKlas/lionheart_bron",
+    "zaczep": {
+      "nazwa": "RightGripAttachment",
+      "pos": [
+        0.0,
+        -0.946,
+        0.0
+      ],
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "lionheart_tarcza": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/set_lionheart/modele/lionheart_tarcza_cien.glb",
+    "sha256": "331b1c8491b87929862132221a82db68d9c9000f3aa5f12434df5e2e25f7d587",
+    "czas": "2026-12-24 20:55",
+    "operacja": "0f542d36-ed06-4215-9a21-9649d605b0a5",
+    "asset": "129581705785328",
+    "moderacja": "Approved",
+    "use": true,
+    "kontener": "ReplicatedStorage/BronieKlas/lionheart_tarcza",
+    "zaczep": {
+      "nazwa": "LeftGripAttachment",
+      "pos": [
+        0.0,
+        -0.2815,
+        0.2035
       ],
       "rot": [
         0,

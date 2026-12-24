@@ -354,6 +354,7 @@ def bez(lista_, *napisy):
 
 @unittest.skipIf(LM is None, "brak tools/walka/luau_mini.py")
 class TestJajkaZaRobuxy(unittest.TestCase):
+    BEZ_PRODUKTU = {("jajko", 1): 0, ("jajko", 2): 0, ("jajko", 3): 0}   # od 24.12.2026 jajko ma numery w Roblox
     PRODUKTY = {("jajko", 1): 9001, ("jajko", 2): 9005, ("jajko", 3): 9010}
 
     def test_s1_stan_i_odmowy(self):
@@ -366,7 +367,7 @@ class TestJajkaZaRobuxy(unittest.TestCase):
                 self.assertEqual(s.zdalna(g, "kup", i), {"ok": True} if wolno else {"ok": False, "powod": "region"}, (polityka, i))
             self.assertEqual(s.okna, [("produkt", 9001), ("produkt", 9005), ("produkt", 9010)] if wolno else [])
         # usługa odpowiada dopiero za trzecim razem — "stan" sam ponawia
-        s = Serwer(AR.Magazyn(), polityka=["blad", "blad", True], pety=False, kuznia=False)
+        s = Serwer(AR.Magazyn(), polityka=["blad", "blad", True], pety=False, kuznia=False, produkty=self.BEZ_PRODUKTU)
         g = s.dolacz()
         self.assertEqual(s.zdalna(g, "stan"), {"ok": True, "jajkoDozwolone": True})
         # dopóki produkt = 0, zakupu nie ma (okno: COMING SOON); zbyt częste pytanie
@@ -514,14 +515,14 @@ class TestJajkaZaRobuxy(unittest.TestCase):
 
     def test_s7_proba_w_studio_bez_produktu(self):
         """Dopóki produkt = 0: haczyk ProbaParagonu (tylko Studio) z ProductId = −(liczba jajek)."""
-        s = Serwer(AR.Magazyn(), kuznia=False)
+        s = Serwer(AR.Magazyn(), kuznia=False, produkty=self.BEZ_PRODUKTU)
         g = s.dolacz()
         f = s.sw.instancje[id(s.sw.uslugi["ServerStorage"].dziecko("SklepRobux"))].dziecko("ProbaParagonu")
         info = LM.do_luau({"PlayerId": 101, "ProductId": -5, "PurchaseId": "proba", "CurrencySpent": 0})
         self.assertEqual(s.sw.wolaj(f.get("OnInvoke"), info)[0], "PurchaseGranted")
         self.assertEqual(sum(s.kopie(g).values()), 5)
         # w wydaniu (IsStudio = false) takiego numeru nie ma
-        s = Serwer(AR.Magazyn(), kuznia=False, studio=False)
+        s = Serwer(AR.Magazyn(), kuznia=False, studio=False, produkty=self.BEZ_PRODUKTU)
         g = s.dolacz()
         self.assertEqual(s.paragon(g, -5), "NotProcessedYet")
         self.assertIsNone(s.sw.uslugi["ServerStorage"].dziecko("SklepRobux"))

@@ -14,6 +14,9 @@ wgrywane ani wstawiane. Wyniki: swiat/postacie/wynik/set_lionheart/ (modele/ —
     python -B swiat/postacie/set_lionheart.py chwyt bron|tarcza [--siatka …]   # broń i tarcza względem zbroi
     python -B swiat/postacie/set_lionheart.py v3 <rasa>         # zbroja, miecz i tarcza na nowym kocie rasy (tylko odczyt)
     python -B swiat/postacie/set_lionheart.py przenies [--zapisz]       # kopia do folderów potoku wdrożenia
+    python -B swiat/postacie/set_lionheart.py roblox zbroja|bron plan|wgraj|wstaw [--studio <id>] [--nowa-wersja]
+        # modele do gry prosto z wynik/set_lionheart/modele; zwykłe katalogi (kowal, kuźnia) o secie nie wiedzą —
+        # dane przedmiotów daje sety_premium_sklep.py
 
 Dla Kitsune i Prism: skopiuj ten plik i set_lionheart_zbroja / _bron, zmień id, nazwy ikon i bryły.
 """
@@ -43,7 +46,7 @@ WYNIK = os.path.join(TU, "wynik", "set_lionheart")
 MODELE = os.path.join(WYNIK, "modele")
 CACHE = os.path.join(tempfile.gettempdir(), "set_lionheart_rendery")
 SID, BRON, TARCZA = Z.ZESTAW_ID, B.BRON, B.TARCZA
-# chwyt z przeszukania (komendy `chwyt bron` / `chwyt tarcza`); do tarcze_gra.py przy wdrożeniu
+# chwyt z przeszukania (komendy `chwyt bron` / `chwyt tarcza`) — te same liczby ma tarcze_gra.py (katalog gry)
 # lew zwrócony do przodu (−18°, −50°), a płyta odsunięta tak, by futrzany mankiet rękawicy jej nie przebijał
 TARCZA_POCHYLENIE, TARCZA_PRZESUNIECIE = (-18.0, -50.0), (0.0, -0.33, 0.30)
 
@@ -322,6 +325,51 @@ def przenies(zapisz):
             (shutil.copytree(sc, cel, dirs_exist_ok=True) if os.path.isdir(sc) else shutil.copyfile(sc, cel))
 
 
+def roblox(argv):
+    """Wgranie i wstawienie setu tymi samymi narzędziami co reszta przedmiotów (zbroje_gladkie_roblox, bronie_klas_roblox).
+    Broń i tarczę podajemy narzędziu tylko w tym procesie, dlatego nie trafiają do puli kowala, kuźni ani łupu."""
+    grupa, co, reszta = argv[0], argv[1], argv[2:]
+    if grupa == "zbroja":
+        from swiat.postacie import zbroje_gladkie_roblox as ZR
+        sys.argv = ["zbroje_gladkie_roblox.py", co, SID] + reszta
+        ZR.main()
+        return
+    from swiat.postacie import bronie_gladkie_unique as U
+    from swiat.postacie import bronie_klas_roblox as BKR
+    from swiat.postacie import sety_premium_sklep as SP
+    kat = {b["id"]: b for b in SP.wpisy()[1]}
+
+    def dane(plik):
+        with open(os.path.join(MODELE, plik), encoding="utf-8") as f:
+            return json.load(f)
+
+    def numer(i):
+        return kat[i]["ikona_roblox"].replace("rbxassetid://", "")
+
+    def bronie_do_gry(tylko=None):
+        d, b = dane(BRON + "_efekty.json"), kat[BRON]
+        d["gra"] = {"w_grze": True, "klasa": b["klasa"], "chwyt": b["chwyt"], "rodzaj": b["rodzaj"], "glowna": BRON,
+                    "kot": b["kot"], "kraina": b["kraina"], "ikona_roblox": numer(BRON)}
+        return [{"id": BRON, "nazwa": b["nazwa"], "glb": os.path.join(MODELE, BRON + ".glb"), "efekty": None, "dane": d}]
+
+    def tarcze_do_gry(tylko=None):
+        b = kat[TARCZA]
+        return [{"id": TARCZA, "nazwa": b["nazwa"], "klasa": b["klasa"], "glb": os.path.join(MODELE, TARCZA + ".glb"),
+                 "rzadkosc": b["rzadkosc"], "kraina": b["kraina"], "zestaw": b["set"], "kot": b["kot"],
+                 "efekty": dane(TARCZA + "_efekty.json")}]
+
+    stare = BKR.bronie
+
+    def bronie(tylko=None):
+        w = [x for x in stare(tylko) if x["id"] in (BRON, TARCZA)]
+        for x in w:
+            x["ikona"], x["zrodlo"] = numer(x["id"]), "swiat/postacie/set_lionheart.py (set za Robuxy, D-333)"
+        return w
+    U.bronie_do_gry, TG.tarcze_do_gry, BKR.bronie = bronie_do_gry, tarcze_do_gry, bronie
+    sys.argv = ["bronie_klas_roblox.py", co, "--tylko", BRON + "," + TARCZA] + reszta
+    BKR.main()
+
+
 def main(argv):
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
@@ -347,6 +395,8 @@ def main(argv):
         obraz_v3(*([argv[1].split(",")] if len(argv) > 1 else []))
     elif co == "chwyt":
         chwyt(argv[1:])
+    elif co == "roblox":
+        roblox(argv[1:])
     elif co == "przenies":
         przenies("--zapisz" in argv)
     else:

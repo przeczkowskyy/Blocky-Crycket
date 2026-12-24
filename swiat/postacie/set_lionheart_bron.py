@@ -76,7 +76,7 @@ def miecz():
             "Efekt_Smuga0": L.zaczep((0, 0.7, 0), opis="początek smugi"),
             "Efekt_Smuga1": L.zaczep((0.05, 2.45, 0), opis="koniec smugi")}
     ef = L.efekty_wzor(BRON, "Ostrze Lwiego Serca", "Lwie Serce", "wojownik", "FFB036", "FF2E63", "smuga,iskry",
-                       zacz, {"Swiec_Serce": {"puls": True}}, 0.6)
+                       zacz, {"Swiec_Serce": {"neon": W.P["sr"], "puls": 0.7}}, 0.6)
     return {"id": BRON, "klucz": BRON, "paleta": W.P, "budzet": 4400, "czesci": cz, "efekty": ef,
             "zaczep": "RightGripAttachment", "skala_px": 1.0,
             "siatki": {BRON: {"budzet": 4200}, "Swiec_Serce": {"budzet": 400, "neon": W.P["sr"]}},

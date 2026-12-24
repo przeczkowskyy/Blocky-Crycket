@@ -69,7 +69,8 @@ Polecenie Pawła z 8.12 (czat z agentem): ostatnie okno z lewych przycisków HUD
   - Karta setu: zakładki WARRIOR / SCOUT / MAGE (pierwsza klasa gracza), baner z kotkiem i kwadraciki części. Najechanie albo stuknięcie pokazuje kartę przedmiotu z ocenami F.
   - Obrys: ciemna linia wokół całego pola okna (`CandyRama.obrysPola`) i całej karty setu. Ikona części zajmuje 62% kwadratu.
   - Pozycja bez produktu w Roblox ma szary przycisk COMING SOON.
-- [ ] Produkty w Roblox: jajko x1 / x5 / x10, trzy sety, Demigod — po zgodzie Pawła. Numery wpisuje się w `src/shared/SklepRobuxDane.luau`.
+- [x] Produkty w Roblox: jajko x1 / x5 / x10 i karnet Demigod (24.12, zgoda Pawła), wyłączone ze sprzedaży. Zakłada je i przełącza sprzedaż `tools/produkty_roblox.py`, numery są w `src/shared/SklepRobuxDane.luau`.
+- [ ] Karnety trzech setów, ikony produktów i włączenie sprzedaży — po zgodzie Pawła.
 
 ## Powiązane
 - [[Okno drzewka umiejętności]] · [[HUD]] · [[Retencja i monetyzacja — co wolno i co działa]] · [[Rejestr decyzji]] · [[Pipeline assetów]] · [[00 Start]]

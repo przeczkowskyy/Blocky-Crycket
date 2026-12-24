@@ -22,7 +22,8 @@ import numpy as np
 
 # przedmioty wgrywane z cieniem (początki id); dawne modele zostają bez zmian, dopóki ktoś nie zleci ponownego wgrania
 Z_CIENIEM = ("gory_", "unique_kapitan", "unique_kosmokot", "unique_szef", "tarcza_sanki_talerz", "tarcza_krazek_sera",
-             "tarcza_lopata_lawinowa", "tarcza_zwiniety_rog", "tarcza_mur_kopczykow", "tarcza_ster_okretu")
+             "tarcza_lopata_lawinowa", "tarcza_zwiniety_rog", "tarcza_mur_kopczykow", "tarcza_ster_okretu",
+             "lionheart_")   # Paweł 24.12: set za Robuxy (D-333)
 
 # Roblox czyta kolory wierzchołków jak sRGB, więc 0,5 przyciemnia tam prawie pięciokrotnie (pomiar 22.12.2026: granatowa
 # chmura Burzy wyszła czarna, złota korona oliwkowa). Potęga 0,6 oddaje zamierzony, łagodny cień.

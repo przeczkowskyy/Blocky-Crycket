@@ -1,0 +1,19 @@
+{
+ "id": "r-20261224-225512-f8b3",
+ "tytul": "Set LIONHEART w grze, produkty jajka i Demigoda w Roblox",
+ "opis_md": "Set LIONHEART jest w grze (na razie tylko w Studio). Miecz, tarcza, hełm, zbroja, rękawice, pas i buty pasują do wszystkich siedmiu kotów i działają w walce.\n\n**Produkty w Roblox są założone, ale wyłączone ze sprzedaży:**\n- STARCANDY EGG: 99, 449 i 799 Robuxów\n- Demigod: 399 Robuxów\n\nW sklepie i na ekranie wyboru rasy widać przy nich COMING SOON.\n\n**Jeszcze nie ma:**\n- modeli setów KITSUNE i PRISM ARCHMAGE\n- karnetów trzech setów\n- ikon produktów w Roblox\n\nNie sprawdziłem telefonu ani prawdziwego zakupu.",
+ "kto": "Claude (Paweł)",
+ "czas": "2026-12-24T22:55:12+01:00",
+ "rodzaj": "informacja",
+ "komponenty": [
+  {
+   "typ": "notatka",
+   "cel": "B&C/UI/Okno sklepu Robux (propozycja).md",
+   "etykieta": "Okno sklepu"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg"
+ ],
+ "gra": "bc"
+}

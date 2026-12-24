@@ -1,0 +1,38 @@
+{
+ "jajko1": {
+  "etap": "jest",
+  "nazwa": "1 STARCANDY EGG",
+  "rodzaj": "produkt",
+  "czas": "2026-12-24 22:25",
+  "numer": 3751572501,
+  "sprzedaz": false,
+  "cena": 99
+ },
+ "jajko5": {
+  "etap": "jest",
+  "nazwa": "5 STARCANDY EGGS",
+  "rodzaj": "produkt",
+  "czas": "2026-12-24 22:25",
+  "numer": 3751572505,
+  "sprzedaz": false,
+  "cena": 449
+ },
+ "jajko10": {
+  "etap": "jest",
+  "nazwa": "10 STARCANDY EGGS",
+  "rodzaj": "produkt",
+  "czas": "2026-12-24 22:25",
+  "numer": 3751572513,
+  "sprzedaz": false,
+  "cena": 799
+ },
+ "demigod": {
+  "etap": "jest",
+  "nazwa": "DEMIGOD",
+  "rodzaj": "pass",
+  "czas": "2026-12-24 22:25",
+  "numer": 2130163890,
+  "sprzedaz": false,
+  "cena": 399
+ }
+}

@@ -5563,5 +5563,55 @@
     "asset": "89848304843913",
     "moderacja": "Approved",
     "use": true
+  },
+  "lionheart_helm": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/set_lionheart/modele/lionheart_helm_cien.glb",
+    "sha256": "a652281259f3f087ec7d67bdc83462ceeb6fc926f7a38e89087fcd2afd062ea3",
+    "czas": "2026-12-24 20:53",
+    "operacja": "29033a30-1a14-41f4-9e5d-0b190c602b15",
+    "asset": "132254928967746",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "lionheart_zbroja": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/set_lionheart/modele/lionheart_zbroja_cien.glb",
+    "sha256": "a8dd48cc7bb91534fc195f75016b27f2ef1e17ce3e0681e78847ea1babab2405",
+    "czas": "2026-12-24 20:53",
+    "operacja": "7710a7f4-20a6-4436-9c68-27e9bc7a4524",
+    "asset": "113603714415581",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "lionheart_rekawice": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/set_lionheart/modele/lionheart_rekawice_cien.glb",
+    "sha256": "6223425605aebe74d5602113f482299cbc49a9e09e103164369c4190810f5746",
+    "czas": "2026-12-24 20:54",
+    "operacja": "9d187f6f-a311-4ecf-a39e-e1d29bc1fa6f",
+    "asset": "122946484690971",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "lionheart_pas": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/set_lionheart/modele/lionheart_pas_cien.glb",
+    "sha256": "055aa04e029b6e4d32bd95d978850ef7faa26e5e20e613a84168b39cb3978ffe",
+    "czas": "2026-12-24 20:54",
+    "operacja": "783b37e4-3c32-4801-8b2a-6b79bbe9591a",
+    "asset": "101057643567273",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "lionheart_buty": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/set_lionheart/modele/lionheart_buty_cien.glb",
+    "sha256": "ae47f21d6f5dcc39e31db648780b44ebbb508fee244d8225a895115cf2df1ce0",
+    "czas": "2026-12-24 20:54",
+    "operacja": "47b7bb0f-6025-47e9-a322-04c3ee079c85",
+    "asset": "117573851867807",
+    "moderacja": "Approved",
+    "use": true
   }
 }

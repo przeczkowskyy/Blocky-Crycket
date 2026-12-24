@@ -6,6 +6,16 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-24 22:55 · Claude Code u Pawła (set LIONHEART w grze, cztery produkty w Roblox — w Studio, gra nieopublikowana)
+- **Zgoda Pawła (24.12, czat):** „1 tak 2 tak” — wgranie setu LIONHEART oraz trzy produkty jajka i przepustka Demigod (D-336).
+- **Set LIONHEART:** miecz, tarcza, hełm, zbroja, rękawice, pas i buty wgrane i założone w Studio.
+- **Produkty w Roblox:** jajko za 99, 449 i 799 Robuxów oraz Demigod za 399. Wszystkie wyłączone ze sprzedaży, w sklepie widać COMING SOON.
+- **Do wiadomości:** nowe produkty Roblox założył od razu jako włączone; wyłączone po kilku minutach. Gra jest prywatna. Narzędzie zakłada je teraz wyłączone.
+- **Wybór rasy:** Demigod pokazuje BUY dopiero wtedy, gdy przepustka jest w sprzedaży.
+- **Sprawdzone w Play:** siedem ras, bieg, zakładanie w EQ, walka ze slimem, sklep; konsola bez błędów. Poprawione po drodze: pulsujące serce setu sypało błędami.
+- **Niesprawdzone:** telefon i prawdziwy zakup.
+- **Pliki:** `swiat/postacie/set_lionheart*.py`, `tools/produkty_roblox.py`, `src/shared/SklepRobuxDane.luau`, `src/client/ClassSelectClient.client.luau`, plansza `swiat/postacie/wynik/set_lionheart/lionheart_w_grze.jpg`, [[Rejestr decyzji]], [[Zadania]], [[Okno sklepu Robux (propozycja)]], [[Sklep za Robuxy — lista i ceny (propozycja)]].
+
 ## 2026-12-24 22:48 · Claude Code u Pawła (styl nowych broni przyjęty, D-345 — nic w grze)
 - **Decyzja Pawła (24.12, czat):** „dawaj A zwric ywage na trzymanie luku” na pytanie 286.
 - **W toku:** poprawka trzymania łuku z próbnym kosturem Maga oraz sześć broni Wojownika.

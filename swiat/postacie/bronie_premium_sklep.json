@@ -40,7 +40,27 @@
    "set": "Lwie Serce",
    "set_en": "Lionheart",
    "kraina": "bagno",
-   "sklep": "set_lionheart"
+   "sklep": "set_lionheart",
+   "akcesorium": "lionheart_bron",
+   "chwyt": "miecz",
+   "lapa": "prawa",
+   "zaczep": "RightGripAttachment",
+   "rodzaj": "miecz",
+   "kot": {
+    "zaczep": "KosturAttachment",
+    "pos": [
+     -0.08,
+     0.08,
+     0.03
+    ],
+    "rot": [
+     -90.0,
+     10.0,
+     0.0
+    ]
+   },
+   "efekty": "smuga,iskry",
+   "model": true
   },
   {
    "id": "lionheart_tarcza",
@@ -77,7 +97,27 @@
    "set": "Lwie Serce",
    "set_en": "Lionheart",
    "kraina": "bagno",
-   "sklep": "set_lionheart"
+   "sklep": "set_lionheart",
+   "akcesorium": "lionheart_tarcza",
+   "chwyt": "tarcza",
+   "lapa": "lewa",
+   "zaczep": "LeftGripAttachment",
+   "rodzaj": "tarcza",
+   "kot": {
+    "zaczep": "LeftGripAttachment",
+    "pos": [
+     0.0714,
+     -0.1532,
+     0.4927
+    ],
+    "rot": [
+     17.97,
+     94.9,
+     -103.73
+    ]
+   },
+   "efekty": "aura",
+   "model": true
   },
   {
    "id": "kitsune_bron",
@@ -114,7 +154,8 @@
    "set": "Kitsune",
    "set_en": "Kitsune",
    "kraina": "bagno",
-   "sklep": "set_kitsune"
+   "sklep": "set_kitsune",
+   "model": false
   },
   {
    "id": "prism_bron",
@@ -151,7 +192,8 @@
    "set": "Pryzmatyczny Arcymag",
    "set_en": "Prism Archmage",
    "kraina": "bagno",
-   "sklep": "set_prism"
+   "sklep": "set_prism",
+   "model": false
   }
  ]
 }

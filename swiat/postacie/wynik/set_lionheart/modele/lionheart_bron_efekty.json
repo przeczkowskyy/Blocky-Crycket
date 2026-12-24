@@ -63,7 +63,8 @@
  },
  "czesci": {
   "Swiec_Serce": {
-   "puls": true
+   "neon": "FF2E63",
+   "puls": 0.7
   }
  },
  "orbita": {

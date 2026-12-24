@@ -820,9 +820,12 @@ local function maRase(r: any): boolean
 	local p = karnetRasy(r)
 	return p ~= nil and player:GetAttribute(p.atrybut) == true
 end
-local function naSprzedaz(r: any): boolean -- karnet ma numer w Roblox
+-- karnet ma numer w Roblox i jest tam w sprzedaży (Paweł 24.12.2026: numery są, sprzedaż włącza się dopiero z publikacją);
+-- odpowiedź Roblox przychodzi po chwili, do tego czasu „COMING SOON”
+local wSprzedazy: { [string]: boolean } = {}
+local function naSprzedaz(r: any): boolean
 	local p = karnetRasy(r)
-	return p ~= nil and type(p.produkt) == "number" and p.produkt > 0
+	return p ~= nil and type(p.produkt) == "number" and p.produkt > 0 and wSprzedazy[p.id] == true
 end
 
 local function pokazPremie(r: any)
@@ -1108,6 +1111,22 @@ end
 if racePanel then
 	for _, r in ipairs(RaceData.Races) do
 		local p = karnetRasy(r)
+		if p and type(p.produkt) == "number" and p.produkt > 0 then
+			task.spawn(function()
+				local MS = game:GetService("MarketplaceService") :: any
+				for _ = 1, 3 do
+					local ok, info = pcall(MS.GetProductInfoAsync, MS, p.produkt, Enum.InfoType.GamePass)
+					if ok and type(info) == "table" then
+						wSprzedazy[p.id] = info.IsForSale == true
+						if mode == "race" and not finished then
+							showRace(false)
+						end
+						return
+					end
+					task.wait(3)
+				end
+			end)
+		end
 		if p then
 			player:GetAttributeChangedSignal(p.atrybut):Connect(function()
 				if mode == "race" and not finished then

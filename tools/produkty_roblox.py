@@ -1,0 +1,164 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""Produkty sklepu Robux w Roblox (Developer Products i Game Passes) — zakładanie przez Studio (Open Cloud, bez kluczy).
+
+    python -B tools/produkty_roblox.py plan  --studio <id>                      # co jest w Roblox, czego brakuje
+    python -B tools/produkty_roblox.py zaloz --studio <id> --tylko jajko1,…     # TYLKO po zgodzie człowieka na te pozycje
+
+Produktu ani przepustki NIE da się w Roblox usunąć, dlatego:
+- pozycja musi być na liście PRODUKTY i wymieniona w --tylko;
+- przed wysłaniem sprawdzamy listę w Roblox po nazwie i zapisujemy etap „wysylanie” w tools/produkty_roblox.json; gdy
+  poprzednia próba skończyła się niejasno, a nazwy nie ma na liście, skrypt staje i nie wysyła drugi raz;
+- numer trafia do pliku stanu; do src/shared/SklepRobuxDane.luau (pole produkt) wpisuje go komenda `wpisz`.
+
+    python -B tools/produkty_roblox.py wpisz                                    # numery ze stanu → SklepRobuxDane.luau
+    python -B tools/produkty_roblox.py sprzedaz-wlacz|sprzedaz-wylacz --studio <id> --tylko …
+
+Nowa pozycja powstaje ZDJĘTA ze sprzedaży („nie sprzedajemy czegoś, co jeszcze nie działa”, 19.12.2026). Sprzedaż włącza
+się osobno, za zgodą człowieka, gdy opublikowana gra ma już kod tej pozycji.
+
+Uprawnienia w Studio: developer-product:write i game-pass:write (skill rbx-permissions). Gry nie publikuje.
+"""
+import argparse
+import json
+import os
+import re
+import sys
+import time
+
+sys.dont_write_bytecode = True
+TU = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.dirname(TU)
+STAN = os.path.join(TU, "produkty_roblox.json")
+DANE = os.path.join(REPO, "src", "shared", "SklepRobuxDane.luau")
+UNIWERSUM = 10776202722
+JAJKO = ("Each egg holds one random pet that only comes from this egg. The chance for every pet is shown in the shop "
+         "before you buy. Not available in every region.")
+# id z SklepRobuxDane → (rodzaj, nazwa w Roblox, cena, opis)
+PRODUKTY = {
+    "jajko1": ("produkt", "1 STARCANDY EGG", 99, "One STARCANDY EGG. " + JAJKO),
+    "jajko5": ("produkt", "5 STARCANDY EGGS", 449, "Five STARCANDY EGGS. " + JAJKO),
+    "jajko10": ("produkt", "10 STARCANDY EGGS", 799, "Ten STARCANDY EGGS. " + JAJKO),
+    "demigod": ("pass", "DEMIGOD", 399, "Unlocks the Demigod race for your cat, forever: +6% to all six stats. "
+                                        "You can switch to it even if you already picked a race."),
+}
+KONCOWKI = {
+    "produkt": ("/developer-products/v2/universes/%d/developer-products" % UNIWERSUM, "developerProducts", "productId",
+                "developer-product"),
+    "pass": ("/game-passes/v1/universes/%d/game-passes" % UNIWERSUM, "gamePasses", "gamePassId", "game-pass"),
+}
+
+
+def stan():
+    if not os.path.isfile(STAN):
+        return {}
+    with open(STAN, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def zapisz(st):
+    with open(STAN, "w", encoding="utf-8", newline="\n") as f:
+        json.dump(st, f, ensure_ascii=False, indent=1)
+        f.write("\n")
+
+
+def wpisz():
+    with open(DANE, encoding="utf-8", newline="") as f:
+        t = f.read()
+    for i, z in stan().items():
+        if not z.get("numer"):
+            continue
+        wzor = re.compile(r'(\{ id = "%s",[^\n]*?produkt = )(\d+)' % re.escape(i))
+        m = wzor.search(t)
+        if not m or int(m.group(2)) not in (0, z["numer"]):
+            sys.exit("%s: w SklepRobuxDane.luau nie ma pozycji z produkt = 0 (jest %s)" % (i, m and m.group(2)))
+        t = wzor.sub(lambda x, n=z["numer"]: x.group(1) + str(n), t, count=1)
+        print("  %-8s produkt = %d" % (i, z["numer"]))
+    with open(DANE, "w", encoding="utf-8", newline="") as f:
+        f.write(t)
+
+
+def main():
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
+    ap = argparse.ArgumentParser()
+    ap.add_argument("co", choices=["plan", "zaloz", "wpisz", "sprzedaz-wlacz", "sprzedaz-wylacz"])
+    ap.add_argument("--studio")
+    ap.add_argument("--tylko", default="")
+    a = ap.parse_args()
+    if a.co == "wpisz":
+        return wpisz()
+    if not a.studio:
+        sys.exit("podaj --studio <id okna gry>")
+    chce = [x for x in a.tylko.split(",") if x]
+    if [x for x in chce if x not in PRODUKTY] or (a.co != "plan" and not chce):
+        sys.exit("--tylko: podaj id z listy %s" % ", ".join(PRODUKTY))
+    sys.path[:0] = [TU, os.path.join(REPO, "swiat", "postacie")]
+    from roblox_import import rozbierz_odpowiedz
+    from studio_mcp import StudioMCP
+    with StudioMCP(timeout=120) as s:
+        def chmura(metoda, adres, zakres, cialo=None):
+            arg = {"method": metoda, "endpoint": adres, "scopes": [zakres], "studio_id": a.studio}
+            if cialo is not None:
+                arg["body"], arg["bodyEncoding"] = json.dumps(cialo), "multipart"
+            r = s.call("open_cloud_invoke", arg, timeout=120)
+            kod, dane = rozbierz_odpowiedz(r["text"] or "")
+            return kod, dane, (r["text"] or "")[:600]
+
+        def lista(rodzaj):
+            adres, pole, nr, zakres = KONCOWKI[rodzaj]
+            w, znak = {}, ""
+            while True:
+                kod, dane, tekst = chmura("GET", adres + "/creator?pageSize=50" + ("&pageToken=" + znak if znak else ""),
+                                          zakres + ":read")
+                if kod != 200 or not isinstance(dane, dict) or pole not in dane:
+                    sys.exit("lista (%s) nie działa: %s" % (rodzaj, tekst))
+                for p in dane[pole]:
+                    w[p["name"]] = (p[nr], p["isForSale"], (p.get("priceInformation") or {}).get("defaultPriceInRobux"))
+                znak = dane.get("nextPageToken") or ""
+                if not znak:
+                    return w
+        jest = {r: lista(r) for r in KONCOWKI}
+        if a.co.startswith("sprzedaz"):
+            cel = a.co == "sprzedaz-wlacz"
+            for i in chce:
+                rodzaj, nazwa, _cena, _opis = PRODUKTY[i]
+                w = jest[rodzaj].get(nazwa) or sys.exit("%s: nie ma w Roblox" % i)
+                if w[1] != cel:
+                    kod, _d, tekst = chmura("PATCH", "%s/%d" % (KONCOWKI[rodzaj][0], w[0]), KONCOWKI[rodzaj][3] + ":write",
+                                            {"isForSale": "true" if cel else "false"})
+                    if kod not in (200, 204):
+                        sys.exit("%s: %s" % (i, tekst))
+            jest = {r: lista(r) for r in KONCOWKI}
+        st = stan()
+        for i, (rodzaj, nazwa, cena, opis) in PRODUKTY.items():
+            w = jest[rodzaj].get(nazwa)
+            if w:
+                st[i] = dict(st.get(i) or {}, etap="jest", numer=w[0], cena=w[2], sprzedaz=w[1], nazwa=nazwa, rodzaj=rodzaj)
+                zapisz(st)
+            elif a.co == "zaloz" and i in chce:
+                if st.get(i):
+                    sys.exit("%s: poprzednia próba (%s) nie ma wyniku na liście Roblox — sprawdź Creator Hub, nie wysyłam "
+                             "drugi raz" % (i, st[i].get("etap")))
+                st[i] = {"etap": "wysylanie", "nazwa": nazwa, "rodzaj": rodzaj, "czas": time.strftime("%Y-%m-%d %H:%M")}
+                zapisz(st)
+                adres, _pole, nr, zakres = KONCOWKI[rodzaj]
+                kod, dane, tekst = chmura("POST", adres, zakres + ":write", {
+                    "name": nazwa, "description": opis, "isForSale": "false", "price": str(cena),
+                    "isManagedPricingEnabled": "false"})
+                if kod is not None and 400 <= kod < 500:
+                    del st[i]                      # Roblox odrzucił żądanie, nic nie powstało
+                    zapisz(st)
+                    sys.exit("%s: odrzucone: %s" % (i, tekst))
+                if kod != 200 or not isinstance(dane, dict) or not dane.get(nr):
+                    sys.exit("%s: niejasny wynik: %s" % (i, tekst))
+                st[i].update(etap="jest", numer=dane[nr], sprzedaz=dane.get("isForSale"),
+                             cena=(dane.get("priceInformation") or {}).get("defaultPriceInRobux"))
+                zapisz(st)
+            z = st.get(i) or {}
+            print("  %-8s %-18s %4d R$  %s" % (i, nazwa, cena, "numer %s, cena %s, sprzedaż %s" % (
+                z.get("numer"), z.get("cena"), z.get("sprzedaz")) if z.get("numer") else "BRAK w Roblox"))
+
+
+if __name__ == "__main__":
+    main()

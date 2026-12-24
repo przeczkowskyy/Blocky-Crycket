@@ -151,7 +151,7 @@ return {
 			{ id = "legenda_arcydruid_pas", nazwa = "Ancient Toad Archdruid Belt", slot = "Belt" },
 			{ id = "legenda_arcydruid_buty", nazwa = "Ancient Toad Archdruid Boots", slot = "Boots" },
 		} },
-		{ id = "set_lionheart", nazwa = "Lionheart", klasa = "Warrior", kraina = "bagno", rzadkosc = "legendary", poziom = 17, sklep = true, bezModelu = true, przedmioty = {
+		{ id = "set_lionheart", nazwa = "Lionheart", klasa = "Warrior", kraina = "bagno", rzadkosc = "legendary", poziom = 17, sklep = true, przedmioty = {
 			{ id = "lionheart_helm", nazwa = "Lion Mane Helm", slot = "Helmet" },
 			{ id = "lionheart_zbroja", nazwa = "Royal Lion Plate", slot = "Chest" },
 			{ id = "lionheart_rekawice", nazwa = "Golden Claw Gauntlets", slot = "Gloves" },

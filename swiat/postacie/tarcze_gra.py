@@ -69,6 +69,7 @@ PRZESUNIECIE = {
     "pancerz_klodoklapa": (0.0, -0.45, 0.05), "kolo_sterowe": (0.0, -0.45, 0.03),
     "parasol_plazowy": (0.0, -0.19, 0.08), "muszla_przyplywu": (0.0, -0.10, 0.10),
     "lopata_lawinowa": (0.0, -0.38, 0.02),
+    "lionheart_tarcza": (0.0, -0.33, 0.30),   # Paweł 24.12 (set za Robuxy, D-333): futrzany mankiet rękawicy jej nie przebija
     "ster_okretu": (0.0, -0.50, 0.0),   # Karol 22.12 (zadanie: drobne poprawki Gór): mewa na barku Kapitana 0,12 → 0,065
 }
 # pochylenie tarczy w łapie w układzie MODELU tarczy, stopnie: (t wokół osi X — ujemne = góra tarczy bliżej
@@ -81,6 +82,7 @@ POCHYLENIE_W_LAPIE = {
     "mur_kopczykow": (-3.0, 16.0),   # Karol 21.12 (zadanie: Góry): każdy klip walki ≥ +0,056 na gołym kocie i 7 rasach
     "lopata_lawinowa": (0.0, 0.0),
     "ster_okretu": (-9.0, 0.0),
+    "lionheart_tarcza": (-18.0, -50.0),   # lew zwrócony do przodu (przeszukanie: set_lionheart.py chwyt tarcza)
 }
 
 

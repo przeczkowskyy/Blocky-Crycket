@@ -99,14 +99,15 @@ Dane.Sekcje = {
 -- Jajko premium (D-332, D-336; Paweł 24.12.2026): losowanie za Robuxy z jawnymi szansami. Serwer losuje po zakupie
 -- i sprzedaje tylko graczom, którym PolicyService na to pozwala; innym okno całej karty nie pokazuje. `szansa` (procent)
 -- musi być równa wagom jajka w danych petów (swiat/pety_proba/ustawienia.json) — pilnuje tego test. produkt = 0 →
--- produktu jeszcze nie ma w Roblox i zakup jest „COMING SOON”.
+-- produktu nie ma w Roblox i zakup jest „COMING SOON”; tak samo, gdy produkt jest wyłączony ze sprzedaży (stan od
+-- 24.12.2026, przełącza go tools/produkty_roblox.py po publikacji, za zgodą Pawła).
 Dane.Jajko = {
 	id = "jajko_premium", nazwa = "STARCANDY EGG", opis = "6 new pets that live only in this egg",
 	ikona = "rbxassetid://137738028432429", tlo = "rbxassetid://103114199983877", tloPrawa = "rbxassetid://83660725745759",
 	zakupy = {
-		{ id = "jajko1", nazwa = "1 EGG", rodzaj = "produkt", produkt = 0, cena = 99, jajek = 1, ikona = "", opis = "" },
-		{ id = "jajko5", nazwa = "5 EGGS", rodzaj = "produkt", produkt = 0, cena = 449, jajek = 5, naklejka = "-9%", ikona = "", opis = "" },
-		{ id = "jajko10", nazwa = "10 EGGS", rodzaj = "produkt", produkt = 0, cena = 799, jajek = 10, naklejka = "-19%", ikona = "", opis = "" },
+		{ id = "jajko1", nazwa = "1 EGG", rodzaj = "produkt", produkt = 3751572501, cena = 99, jajek = 1, ikona = "", opis = "" },
+		{ id = "jajko5", nazwa = "5 EGGS", rodzaj = "produkt", produkt = 3751572505, cena = 449, jajek = 5, naklejka = "-9%", ikona = "", opis = "" },
+		{ id = "jajko10", nazwa = "10 EGGS", rodzaj = "produkt", produkt = 3751572513, cena = 799, jajek = 10, naklejka = "-19%", ikona = "", opis = "" },
 	} :: { Pozycja },
 	-- od najczęstszego; ikony: Shared.IkonyPetow[pet]
 	pety = {
@@ -149,7 +150,7 @@ Dane.Sety = {
 -- przyjmuje rasę tylko z atrybutem. produkt = 0 → karnetu jeszcze nie ma w Roblox i rasa jest „COMING SOON”
 -- (cena 399 i premia +6%: D-334).
 Dane.Rasy = {
-	{ id = "demigod", nazwa = "DEMIGOD", rodzaj = "pass", produkt = 0, cena = 399, atrybut = "RasaDemigod",
+	{ id = "demigod", nazwa = "DEMIGOD", rodzaj = "pass", produkt = 2130163890, cena = 399, atrybut = "RasaDemigod",
 		ikona = "", opis = "Premium race, yours forever.",
 		baner = "rbxassetid://122294525706248", banerLewa = "rbxassetid://135627720146667" },
 } :: { any }

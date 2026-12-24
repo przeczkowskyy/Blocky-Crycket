@@ -274,7 +274,7 @@ def klata():
                   zakrywa=["UpperTorso"], okrywa=SZ.NARAMIENNIK_OKRYWA,
                   przechodzi=list(SZ.RAMIE_PRZECHODZI) + ["^Ogon"],
                   efekty=_ef("lionheart_zbroja", "Królewska Lwia Zbroja", {"Efekt_Iskry": (0.0, 1.18, 1.0)},
-                             {"Swiec_Serce": {"puls": True}}, "aura,puls"))
+                             {"Swiec_Serce": {"neon": PAL["sr"], "puls": 0.7}}, "aura,puls"))
 
 
 # =========================================================================== RĘKAWICE

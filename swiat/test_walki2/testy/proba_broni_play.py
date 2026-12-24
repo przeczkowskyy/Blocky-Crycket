@@ -158,6 +158,10 @@ PARTIE = {
     ),
     # 3.12.2026: poprawki 7 najsłabszych sztuk (nowe modele: kryształowa klinga, zwinięta mapa, telefon z ekranem,
     # kremowa tarcza w obręczy, gruba proca, pancernik z okrągłą głową, większe Skrzydło Smoka Burzy)
+    # Paweł 24.12.2026 (D-333): sety za Robuxy — broń i tarcza LIONHEART
+    "premium": (
+        ("L1", "wojownik", "lionheart_bron+lionheart_tarcza", "miecz", "atak", False),
+    ),
     "poprawki7": (
         ("P1", "wojownik", "dzungla_ostrze_slonca", "miecz", "atak", False),
         ("P2", "zwiadowca", "dzungla_luk_z_mapa", "luk", "atak_luk", True),

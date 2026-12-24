@@ -27,6 +27,7 @@ def main():
     ap.add_argument("okna", nargs="*")
     ap.add_argument("--skrypty", nargs="*", default=[])
     ap.add_argument("--moduly", nargs="*", default=[])
+    ap.add_argument("--studio", default=None, help="studio_id okna gry (podaj, gdy otwartych jest kilka okien Studio)")
     a = ap.parse_args()
     out = ['local CHS = game:GetService("ChangeHistoryService")',
            'local rec = CHS:TryBeginRecording("Wdrożenie GUI")',
@@ -59,7 +60,8 @@ def main():
     dst = ROOT / "build/deploy_gui.luau"
     dst.parent.mkdir(exist_ok=True)
     dst.write_text("\n".join(out), encoding="utf-8")
-    r = subprocess.run([sys.executable, str(ROOT / "tools/studio_mcp.py"), "luau", str(dst)], capture_output=True, text=True,
+    r = subprocess.run([sys.executable, str(ROOT / "tools/studio_mcp.py"), "luau", str(dst)]
+                       + (["--studio", a.studio] if a.studio else []), capture_output=True, text=True,
                        encoding="utf-8")
     print(r.stdout.strip() or r.stderr.strip())
     sys.exit(r.returncode)

@@ -1,5 +1,5 @@
 --[[
-	DaneStrojow — WYGENEROWANE przez swiat/stroje_proba/dane.py (nie edytuj ręcznie), skrót ca98be4cacec.
+	DaneStrojow — WYGENEROWANE przez swiat/stroje_proba/dane.py (nie edytuj ręcznie), skrót d183ac9e4aca.
 	Źródła: swiat/postacie/przedmioty.json, moduły bohaterów (cialo(), przedmioty()), ustawienia.json;
 	przedmioty stopni (swiat/postacie/stopnie.py, sklep_przedmioty.json) w modułach DaneStrojowLas, DaneStrojowBagno, DaneStrojowDzungla — scalane na końcu.
 	Bryła = { kształt (0 klocek, 1 kula, 2 walec, 3 klin, 4 narożnik), nazwa, x, y, z, rx, ry, rz, sx, sy, sz,
@@ -13,7 +13,7 @@ end
 
 local D = {}
 D.wersja = 1
-D.skrot = "ca98be4cacec"
+D.skrot = "d183ac9e4aca"
 D.kontener = "StrojeProba"
 D.atrybut = "StrojProba_"
 D.dobor = "klasa"
@@ -260,6 +260,8 @@ D.klasy["wojownik"] = {
 				"tarcza_kapelusz_muchomora",
 				"bagno_komarza_szpada",
 				"tarcza_packa_na_muchy",
+				"lionheart_bron",
+				"lionheart_tarcza",
 				"bagno_zebata_szabla",
 				"tarcza_pancerz_klodoklapa",
 				"legenda_krol_topieli",
@@ -2155,6 +2157,38 @@ D.przedmioty["tarcza_packa_na_muchy"] = {
 	},
 }
 D.przedmioty["tarcza_packa_na_muchy"].segmenty = {}
+D.przedmioty["lionheart_bron"] = {
+	nazwa = "Lionheart Blade",
+	slot = "Weapon",
+	kategoria = "Weapons",
+	cialo = "dowolne",
+	klasy = { "wojownik" },
+	ukrywa = {},
+	akcesorium = {
+		nazwa = "lionheart_bron",
+		zaczep = "RightGripAttachment",
+		chwyt = "miecz",
+		lapa = "prawa",
+		kot = { zaczep = "KosturAttachment", pos = { -0.08, 0.08, 0.03 }, rot = { -90, 10, 0 } },
+	},
+}
+D.przedmioty["lionheart_bron"].segmenty = {}
+D.przedmioty["lionheart_tarcza"] = {
+	nazwa = "Roaring Shield",
+	slot = "OffHand",
+	kategoria = "Weapons",
+	cialo = "dowolne",
+	klasy = { "wojownik" },
+	ukrywa = {},
+	akcesorium = {
+		nazwa = "lionheart_tarcza",
+		zaczep = "LeftGripAttachment",
+		chwyt = "tarcza",
+		lapa = "lewa",
+		kot = { zaczep = "LeftGripAttachment", pos = { 0.0714, -0.1532, 0.4927 }, rot = { 17.97, 94.9, -103.73 } },
+	},
+}
+D.przedmioty["lionheart_tarcza"].segmenty = {}
 D.przedmioty["bagno_zebata_szabla"] = {
 	nazwa = "Logjaw's Toothy Saber",
 	slot = "Weapon",

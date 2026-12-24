@@ -57,6 +57,8 @@ KATALOG_PUSTYNI = os.path.join(REPO, "swiat", "postacie", "bronie_pustynia_sklep
 KATALOG_KLASYKOW = os.path.join(REPO, "swiat", "postacie", "bronie_stare_zestawy_sklep.json")
 # Karol 21.12 (zadanie: Góry — D-319): bronie i tarcze setów Gór (swiat/postacie/sety_gory_sklep.py)
 KATALOG_GOR = os.path.join(REPO, "swiat", "postacie", "bronie_gory_sklep.json")
+# Paweł 24.12.2026 (D-333): broń i tarcza setów za Robuxy, które mają już model w Roblox (pole model)
+KATALOG_PREMIUM = os.path.join(REPO, "swiat", "postacie", "bronie_premium_sklep.json")
 EKWIPUNEK_BRONI = os.path.join(REPO, "swiat", "postacie", "wynik", "bronie_klas", "ekwipunek.json")  # korekty kota
 # 29.11.2026 (Paweł: „wgrajmy te nowe itemki do gry”, D-182; agent Pawła): zbroje zestawów Lasu z puli Lv 1–10 — bez brył
 # przymierzalni i bez akcesorium; bryły na kota rysuje klient (src/shared/StrojeKota.luau) z atrybutu stroju
@@ -333,6 +335,8 @@ def _bronie_puli(klucz, K):
     for katalog_efektow in (KATALOG_UNIQUE, KATALOG_LAS, KATALOG_PUSTYNI, KATALOG_KLASYKOW, KATALOG_GOR):   # Karol 18.12: + klasyk_*
         if os.path.isfile(katalog_efektow):
             wszystkie += list(_czytaj_json(katalog_efektow)["przedmioty"])
+    if os.path.isfile(KATALOG_PREMIUM):
+        wszystkie += [p for p in _czytaj_json(KATALOG_PREMIUM)["przedmioty"] if p.get("model")]
     wpisy = sorted((p for p in wszystkie if p["klasa"] == klucz), key=lambda p: (p["poziom"], p["id"]))
     kot = {}
     if os.path.isfile(EKWIPUNEK_BRONI):
