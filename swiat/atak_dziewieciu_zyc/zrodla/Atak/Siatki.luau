@@ -1,0 +1,403 @@
+--!native
+--!optimize 2
+-- Siatki efektu Nine Lives: piłka, żar, duszki-głowy kota, wielka łapa z poduszkami, pieczęć, płomienne łuki i kręgi.
+-- Barwy są w wierzchołkach. Wzory płaskie leżą w XZ i mają promień 1; łapa i duszki leżą w XY, przodem do +Z.
+local AssetService = game:GetService("AssetService")
+local L = require(script.Parent.Klocki)
+local gladko, mix, los = L.gladko, L.mix, L.los
+local V3, RGB = Vector3.new, Color3.fromRGB
+local sin, cos, pi, min, max = math.sin, math.cos, math.pi, math.min, math.max
+local TAU = 2 * pi
+local S = {}
+
+-- Neon z bloomem rozjaśnia barwy (pomiar w references/walka.md): podajemy kolor z ekranu, tu liczymy ten do wpisania.
+local EKRAN = { { 0, 0 }, { 17, 20 }, { 38, 42 }, { 68, 62 }, { 165, 98 }, { 205, 112 }, { 226, 140 }, { 242, 154 }, { 255, 184 } }
+local function skladowa(x)
+	x *= 255
+	for i = 2, #EKRAN do
+		local a, b = EKRAN[i - 1], EKRAN[i]
+		if x <= b[1] then return mix(mix(a[2], b[2], (x - a[1]) / (b[1] - a[1])), x, 0.40) / 255 end
+	end
+	return 0.8
+end
+local function E(c) return Color3.new(skladowa(c.R), skladowa(c.G), skladowa(c.B)) end
+S.E = E
+local function nowa(r)
+	local em = AssetService:CreateEditableMesh()
+	L.naroza(em, r)
+	return em
+end
+local function gotowa(em, przezr, dwie)
+	local m = L.czesc(em, Enum.Material.Neon, przezr or 0.02)
+	if dwie then m.DoubleSided = true end
+	return m
+end
+local function ton(c, x) return Color3.new(math.clamp(c.R * x, 0, 1), math.clamp(c.G * x, 0, 1), math.clamp(c.B * x, 0, 1)) end
+-- ściana zwrócona w stronę wektora `ku`
+local function sciana(em, ku, a, b, c, ka, kb, kc)
+	if (b - a):Cross(c - a):Dot(ku) < 0 then b, c, kb, kc = c, b, kc, kb end
+	em:SetFaceColors(em:AddTriangle(em:AddVertex(a), em:AddVertex(b), em:AddVertex(c)), { ka, kb, kc })
+end
+local function czworo(em, ku, a, b, c, d, ka, kb, kc, kd)
+	sciana(em, ku, a, b, c, ka, kb, kc)
+	sciana(em, ku, a, c, d, ka, kc, kd)
+end
+
+
+local BIEL = RGB(255, 250, 232)
+local ROZ = BIEL -- domyślny rdzeń linii
+
+---------------------------------------------------------------- piłka: 12 pięciokątów i 20 sześciokątów na kuli o średnicy 1
+local PHI = (1 + math.sqrt(5)) / 2
+local IKO = {}
+for _, a in { -1, 1 } do
+	for _, b in { -PHI, PHI } do
+		table.insert(IKO, V3(0, a, b).Unit)
+		table.insert(IKO, V3(a, b, 0).Unit)
+		table.insert(IKO, V3(b, 0, a).Unit)
+	end
+end
+S.IKO = IKO
+local IKO_KR, IKO_SC = {}, {}
+for i = 1, 12 do
+	for j = i + 1, 12 do
+		if IKO[i]:Dot(IKO[j]) > 0.4 then
+			table.insert(IKO_KR, { i, j })
+			for k = j + 1, 12 do
+				if IKO[i]:Dot(IKO[k]) > 0.4 and IKO[j]:Dot(IKO[k]) > 0.4 then table.insert(IKO_SC, { i, j, k }) end
+			end
+		end
+	end
+end
+S.IKO_KRAWEDZIE = IKO_KR
+function S.pilka()
+	local em = AssetService:CreateEditableMesh()
+	local srodki = {}
+	for _, p in IKO do table.insert(srodki, { p, 2.327, true }) end
+	for _, f in IKO_SC do table.insert(srodki, { (IKO[f[1]] + IKO[f[2]] + IKO[f[3]]).Unit, 2.267, false }) end
+	local bialy, szary, granat = RGB(255, 246, 226), RGB(150, 96, 70), RGB(74, 36, 40)
+	local N, pam = 18, {}
+	local function punkt(p)
+		p = p.Unit
+		local id = string.format("%.4f,%.4f,%.4f", p.X, p.Y, p.Z)
+		if not pam[id] then
+			local b1, b2, pi5 = -9, -9, false
+			for _, s in srodki do
+				local w = p:Dot(s[1]) / s[2]
+				if w > b1 then b1, b2, pi5 = w, b1, s[3] elseif w > b2 then b2 = w end
+			end
+			local szew = 1 - gladko(0.0008, 0.0060, b1 - b2)
+			local c = (if pi5 then granat else bialy):Lerp(if pi5 then RGB(255, 170, 80) else szary, szew)
+			pam[id] = { em:AddVertex(p * (0.5 - 0.006 * szew)), em:AddColor(c, 1) }
+		end
+		return pam[id]
+	end
+	for _, f in IKO_SC do
+		local A, B, C = IKO[f[1]], IKO[f[2]], IKO[f[3]]
+		if (B - A):Cross(C - A):Dot(A) < 0 then B, C = C, B end
+		local function q(i, j) return punkt(A + (B - A) * (i / N) + (C - A) * (j / N)) end
+		for i = 0, N - 1 do
+			for j = 0, N - 1 - i do
+				local a, b, c = q(i, j), q(i + 1, j), q(i, j + 1)
+				em:SetFaceColors(em:AddTriangle(a[1], b[1], c[1]), { a[2], b[2], c[2] })
+				if i + j < N - 1 then
+					local d = q(i + 1, j + 1)
+					em:SetFaceColors(em:AddTriangle(b[1], d[1], c[1]), { b[2], d[2], c[2] })
+				end
+			end
+		end
+	end
+	return L.czesc(em, Enum.Material.SmoothPlastic, 0)
+end
+
+
+---------------------------------------------------------------- żar: szlifowany okruch o dwóch czubkach, jasne krawędzie
+local PAL = {
+	{ RGB(255, 214, 110), RGB(255, 150, 50), RGB(255, 240, 180), RGB(236, 70, 36), RGB(255, 180, 80), RGB(255, 226, 150) },
+	{ RGB(255, 150, 60), RGB(226, 50, 50), RGB(255, 206, 120), RGB(200, 26, 70), RGB(255, 120, 40), RGB(255, 190, 90) },
+	{ RGB(255, 180, 70), RGB(240, 84, 40), RGB(255, 232, 160), RGB(206, 40, 110), RGB(255, 140, 60), RGB(255, 214, 120) },
+}
+function S.krysztal(nr)
+	local em, p = nowa(0.62), PAL[nr]
+	local dol, gora = -0.10 - 0.04 * nr, 0.16
+	local function na(j, y) local f = (j + 0.3 * nr) / 6 * TAU return V3(cos(f) * 0.5, y, sin(f) * 0.5) end
+	local kj = em:AddColor(E(BIEL), 1)
+	local function lico(pkt, kol, t1)
+		local c = Vector3.zero
+		for _, q in pkt do c += q / #pkt end
+		local k0, k1 = em:AddColor(E(kol), 0.80), em:AddColor(E(kol:Lerp(BIEL, t1)), 0.66)
+		local w = {}
+		for i, q in pkt do w[i] = q:Lerp(c, 0.10) end
+		for i = 1, #pkt do
+			local j = i % #pkt + 1
+			czworo(em, c, pkt[i], pkt[j], w[j], w[i], kj, kj, kj, kj)
+			sciana(em, c, w[i], w[j], c, k0, k0, k1)
+		end
+	end
+	for j = 0, 5 do
+		local a, b = p[j + 1], p[(j + 2) % 6 + 1]
+		lico({ na(j, dol), na(j + 1, dol), V3(0, -0.5, 0) }, ton(a, 0.86), 0.2)
+		lico({ na(j, dol), na(j + 1, dol), na(j + 1, gora), na(j, gora) }, b, 0.5)
+		lico({ na(j, gora), na(j + 1, gora), V3(0, 0.5, 0) }, a, 0.35)
+	end
+	return gotowa(em, 0.02)
+end
+
+-- Chmura żaru: jedna siatka z setkami drobnych okruchów; w ruchu tylko obrót i skala.
+function S.chmura(n, ziarno)
+	local em = nowa(1.05)
+	for i = 1, n do
+		local a, b, c, d = los(i, ziarno + 0.1), los(i, ziarno + 0.2), los(i, ziarno + 0.3), los(i, ziarno + 0.4)
+		local z = b * 2 - 1
+		local r = 0.40 + 0.60 * c ^ 0.6
+		local s = math.sqrt(1 - z * z)
+		local o = V3(cos(a * TAU) * s, z, sin(a * TAU) * s) * r
+		local dl, w = 0.018 + 0.050 * d * d, 0.007 + 0.012 * d
+		local cf = CFrame.lookAlong(o, o.Unit + V3(a - 0.5, c - 0.5, b - 0.5) * 0.9) * CFrame.Angles(pi / 2, 0, 0) -- lecą czubkiem na zewnątrz
+		local P = PAL[i % 3 + 1]
+		local g, h = cf * V3(0, dl, 0), cf * V3(0, -dl * 0.7, 0)
+		for j = 0, 2 do
+			local f1, f2 = j / 3 * TAU, (j + 1) / 3 * TAU
+			local x, y = cf * V3(cos(f1) * w, 0, sin(f1) * w), cf * V3(cos(f2) * w, 0, sin(f2) * w)
+			local k1, k2 = em:AddColor(E(P[(j * 2 + i) % 6 + 1]), 0.95), em:AddColor(E(P[(j * 2 + i + 3) % 6 + 1]), 0.95)
+			local ku = (x + y) / 2 - o
+			sciana(em, ku, x, y, g, k1, k1, k1)
+			sciana(em, ku, x, y, h, k2, k2, k2)
+		end
+	end
+	return gotowa(em, 0.02)
+end
+
+---------------------------------------------------------------- wzory płaskie
+local function naKole(f, r) return V3(cos(f) * r, 0, sin(f) * r) end
+local GORA = Vector3.yAxis
+local function linia(em, a, b, w, kolor, kr, rdzen)
+	local d = b - a
+	if d.Magnitude < 1e-5 then return end
+	local bok = d:Cross(GORA).Unit
+	local z, p, r = em:AddColor(E(kolor), 0), em:AddColor(E(kolor), kr * 0.42), em:AddColor(E(rdzen or ROZ), kr)
+	for _, s in { -1, 1 } do
+		czworo(em, GORA, a, b, b + bok * (s * w * 3.4), a + bok * (s * w * 3.4), p, p, z, z)
+	end
+	local u = V3(0, 0.0012, 0)
+	czworo(em, GORA, a - bok * w + u, b - bok * w + u, b + bok * w + u, a + bok * w + u, r, r, r, r)
+end
+local function okrag(em, r, w, kolor, kr, n, rdzen)
+	for i = 0, n - 1 do linia(em, naKole(i / n * TAU, r), naKole((i + 1) / n * TAU, r), w, kolor, kr, rdzen) end
+end
+-- krąg z dowolnym rozkładem barwy i krycia: {promień, kolor, krycie}
+function S.krag(pasy, n)
+	local em = nowa(1.35)
+	local v, k = {}, {}
+	for i, p in pasy do
+		v[i], k[i] = {}, {}
+		for j = 0, n - 1 do
+			local f = j / n * TAU
+			v[i][j] = em:AddVertex(naKole(f, p[1]))
+			k[i][j] = em:AddColor(E(p[2]), p[3] * (if p[4] then 1 - p[4] * (0.5 + 0.5 * sin(f * 7 + 2 * sin(3 * f))) else 1))
+		end
+	end
+	for i = 1, #pasy - 1 do
+		for j = 0, n - 1 do
+			local q = (j + 1) % n
+			em:SetFaceColors(em:AddTriangle(v[i][j], v[i][q], v[i + 1][j]), { k[i][j], k[i][q], k[i + 1][j] })
+			em:SetFaceColors(em:AddTriangle(v[i + 1][j], v[i][q], v[i + 1][q]), { k[i + 1][j], k[i][q], k[i + 1][q] })
+		end
+	end
+	return gotowa(em, 0.02, true)
+end
+
+---------------------------------------------------------------- barwy ognia i kształty z gładkiej sumy kół
+local ZOLTY, ZLOTO, POMAR, CZERW, KARMIN, MAGENTA = RGB(255, 232, 150), RGB(255, 196, 78), RGB(255, 128, 36), RGB(240, 64, 34), RGB(214, 26, 66), RGB(190, 34, 150)
+-- kontur: odległość brzegu od środka w N kierunkach; koła = {x, y, promień}, `m` wygładza ich łączenie
+local function kontur(kola, m, N)
+	local R = {}
+	for i = 0, N - 1 do
+		local f = i / N * TAU
+		local kx, ky = cos(f), sin(f)
+		local r = 0
+		for q = 0, 140 do -- najdalszy punkt nadal w środku kształtu
+			local x = q / 140 * 1.6
+			local d = 9
+			for _, k in kola do
+				local e = math.sqrt((kx * x - k[1]) ^ 2 + (ky * x - k[2]) ^ 2) - k[3]
+				local h = max(m - math.abs(d - e), 0) / m
+				d = min(d, e) - h * h * m / 4
+			end
+			if d < 0 then r = x end
+		end
+		R[i] = r
+	end
+	for _ = 1, 3 do -- schodki próbkowania
+		local G = {}
+		for i = 0, N - 1 do G[i] = (R[(i - 1) % N] + 2 * R[i] + R[(i + 1) % N]) / 4 end
+		R = G
+	end
+	return R
+end
+-- wypukły kształt z pierścieni {udział promienia, barwa, krycie, druga barwa, siła wzoru}; leży w XY przodem do +Z
+local function wypukly(kola, m, wys, pasy, ziarno, plasko)
+	local em = nowa(2)
+	local N = 72
+	local R = kontur(kola, m, N)
+	local v, k = {}, {}
+	for j, p in pasy do
+		v[j], k[j] = {}, {}
+		for i = 0, N - 1 do
+			local f = i / N * TAU
+			local r = R[i] * min(p[1], 1) + max(0, p[1] - 1)
+			local z = wys * math.sqrt(max(0, 1 - min(1, p[1]) ^ 2.4))
+			local q = V3(cos(f) * r, sin(f) * r, z)
+			v[j][i] = em:AddVertex(if plasko then V3(q.X, 0, -q.Y) else q)
+			local w = 0
+			if p[4] then -- wzór stopionego złota: kilka fal o różnych kierunkach
+				w = 0.5 + 0.5 * sin(q.X * 9 + ziarno + 2.2 * sin(q.Y * 7 + ziarno * 2)) * cos(q.Y * 10 - ziarno + 1.8 * sin(q.X * 6))
+			end
+			local c = if p[4] then p[2]:Lerp(p[4], w ^ 1.5 * p[5]) else p[2]
+			k[j][i] = em:AddColor(E(c), p[3])
+		end
+	end
+	for j = 1, #pasy - 1 do
+		for i = 0, N - 1 do
+			local q = (i + 1) % N
+			em:SetFaceColors(em:AddTriangle(v[j][i], v[j + 1][i], v[j][q]), { k[j][i], k[j + 1][i], k[j][q] })
+			em:SetFaceColors(em:AddTriangle(v[j][q], v[j + 1][i], v[j + 1][q]), { k[j][q], k[j + 1][i], k[j + 1][q] })
+		end
+	end
+	return gotowa(em, 0.02, true)
+end
+
+---------------------------------------------------------------- łapa: poduszki i ciało (jednostka = pół wysokości dłoni)
+local PODUSZKA = { { 0, 0.16, 0.30 }, { -0.33, -0.17, 0.23 }, { 0.33, -0.17, 0.23 }, { 0, -0.10, 0.27 } }
+local OPUSZEK = { { 0, 0.05, 0.19 }, { 0, -0.05, 0.20 } }
+S.PALCE = { { -0.70, 0.36, 30, 0.96 }, { -0.27, 0.78, 9, 1.08 }, { 0.27, 0.78, -9, 1.08 }, { 0.70, 0.36, -30, 0.96 } } -- x, y, obrót, wielkość
+local function zloto(sila) return { { 0, ZLOTO, 0.96, POMAR, sila }, { 0.3, ZLOTO, 0.96, POMAR, sila }, { 0.55, ZLOTO, 0.96, CZERW, sila * 0.8 }, { 0.78, ZLOTO, 0.95, POMAR, sila }, { 0.90, ZOLTY, 1 }, { 0.97, ZOLTY, 1 }, { 1, POMAR, 0.9 }, { 1.05, CZERW, 0.45 }, { 1.13, KARMIN, 0 } } end
+function S.poduszka() return wypukly(PODUSZKA, 0.22, 0.20, zloto(0.9), 1.7) end
+function S.opuszek(nr) return wypukly(OPUSZEK, 0.10, 0.14, zloto(0.9), nr * 2.3) end
+local CIALO = { { 0, RGB(250, 92, 30), 0.86, POMAR, 0.8 }, { 0.45, RGB(250, 92, 30), 0.86, POMAR, 0.8 }, { 0.72, POMAR, 0.86, CZERW, 0.7 }, { 0.90, POMAR, 0.90, ZLOTO, 0.8 }, { 0.965, ZLOTO, 0.95 }, { 1, POMAR, 0.80 }, { 1.05, KARMIN, 0.45 }, { 1.17, MAGENTA, 0 } }
+function S.dlon() return wypukly({ { 0, 0.08, 0.70 }, { -0.40, -0.12, 0.44 }, { 0.40, -0.12, 0.44 }, { 0, -0.55, 0.46 }, { 0, -0.92, 0.36 } }, 0.35, 0.26, CIALO, 0.6) end
+function S.palec() return wypukly({ { 0, 0.04, 0.335 }, { 0, -0.14, 0.31 } }, 0.15, 0.22, CIALO, 3.1) end
+
+---------------------------------------------------------------- duszek: głowa kota z ognia (szerokość ok. 1, przodem do +Z)
+function S.duch()
+	local em = nowa(0.95)
+	local K = { { -0.50, -0.26 }, { -0.55, -0.04 }, { -0.55, 0.16 }, { -0.53, 0.36 }, { -0.47, 0.70 }, { -0.33, 0.57 }, { -0.17, 0.43 }, { 0, 0.42 }, { 0.17, 0.43 }, { 0.33, 0.57 }, { 0.47, 0.70 }, { 0.53, 0.36 }, { 0.55, 0.16 }, { 0.55, -0.04 }, { 0.50, -0.26 }, { 0.34, -0.39 }, { 0, -0.42 }, { -0.34, -0.39 } }
+	local n, sr = #K, V3(0, -0.04, 0)
+	local pasy = { { 0, RGB(226, 92, 26), 0.95, 0.16 }, { 0.62, RGB(232, 100, 28), 0.95, 0.13 }, { 0.84, RGB(255, 140, 40), 0.95, 0.07 }, { 0.93, ZOLTY, 1, 0.03 }, { 1.0, ZLOTO, 0.95, 0 }, { 1.10, POMAR, 0.40, 0 }, { 1.36, KARMIN, 0, 0 } }
+	local v, k = {}, {}
+	for j, p in pasy do
+		v[j], k[j] = {}, em:AddColor(E(p[2]), p[3])
+		for i = 1, n do v[j][i] = em:AddVertex(sr + (V3(K[i][1], K[i][2], 0) - sr) * p[1] + V3(0, 0, p[4])) end
+	end
+	for j = 1, #pasy - 1 do
+		for i = 1, n do
+			local q = i % n + 1
+			-- przodem do +Z: twarz nawinięta odwrotnie rysowała się po oczach i je zakrywała
+			em:SetFaceColors(em:AddTriangle(v[j][i], v[j][q], v[j + 1][i]), { k[j], k[j], k[j + 1] })
+			em:SetFaceColors(em:AddTriangle(v[j][q], v[j + 1][q], v[j + 1][i]), { k[j], k[j + 1], k[j + 1] })
+		end
+	end
+	local jasny, zar = em:AddColor(E(RGB(255, 250, 214)), 1), em:AddColor(E(ZOLTY), 1)
+	for _, x in { -0.23, 0.23 } do -- świecące oczy
+		for i = 0, 11 do
+			local f, g = i / 12 * TAU, (i + 1) / 12 * TAU
+			sciana(em, Vector3.zAxis, V3(x, 0.05, 0.20), V3(x + cos(f) * 0.10, 0.05 + sin(f) * 0.14, 0.19), V3(x + cos(g) * 0.10, 0.05 + sin(g) * 0.14, 0.19), jasny, zar, zar)
+		end
+	end
+	for _, z in { -1, 1 } do -- pyszczek
+		czworo(em, Vector3.zAxis, V3(0, -0.215, 0.19), V3(z * 0.11, -0.145, 0.19), V3(z * 0.11, -0.18, 0.19), V3(0, -0.255, 0.19), zar, zar, zar, zar)
+	end
+	return gotowa(em, 0.02, true)
+end
+
+---------------------------------------------------------------- pieczęć na posadzce, płomienne łuki i kręgi
+function S.odcisk(nr) -- płaskie części odcisku łapy: 0 poduszka, 1–4 palce; leżą w XZ, palcami od widza
+	return wypukly(if nr == 0 then PODUSZKA else OPUSZEK, 0.2, 0, { { 0, ZLOTO, 0.75 }, { 0.8, ZLOTO, 0.85 }, { 0.93, ZOLTY, 1 }, { 1, ZOLTY, 0.9 }, { 1.05, POMAR, 0.35 }, { 1.16, CZERW, 0 } }, 1, true)
+end
+function S.kragPieczeci()
+	return S.krag({ { 0.70, CZERW, 0 }, { 0.795, POMAR, 0.28 }, { 0.81, ZOLTY, 0.85 }, { 0.826, POMAR, 0.30 }, { 0.93, POMAR, 0.18 }, { 0.955, ZLOTO, 0.7 }, { 0.975, ZOLTY, 1 }, { 0.995, ZLOTO, 0.6 }, { 1.03, POMAR, 0.22 }, { 1.16, CZERW, 0 } }, 96)
+end
+function S.falaOgnia(n) return S.krag({ { 0.66, KARMIN, 0 }, { 0.80, CZERW, 0.20, 0.6 }, { 0.90, POMAR, 0.50, 0.4 }, { 0.945, ZLOTO, 0.9 }, { 0.962, ZOLTY, 1 }, { 0.978, ZLOTO, 0.7 }, { 1, KARMIN, 0 } }, n or 96) end
+function S.plama() return S.krag({ { 0, RGB(255, 150, 60), 0.62 }, { 0.12, RGB(255, 140, 54), 0.52 }, { 0.3, RGB(244, 104, 44), 0.30 }, { 0.6, RGB(220, 60, 50), 0.10 }, { 1, RGB(200, 40, 60), 0 } }, 48) end
+-- Niepełny krąg (łuk od nogi): najszerszy w środku, oba końce ostre. Leży w XZ, promień 1.
+function S.luk(nr)
+	local em = nowa(1.35)
+	local N, KAT = 72, TAU * (0.62 + 0.06 * nr)
+	local pasy = { { -1, KARMIN, 0 }, { -0.62, CZERW, 0.30 }, { -0.20, POMAR, 0.72 }, { 0.06, ZLOTO, 0.95 }, { 0.20, ZOLTY, 1 }, { 0.34, ZLOTO, 0.7 }, { 0.62, MAGENTA, 0 } }
+	local v, k = {}, {}
+	for i = 0, N do
+		local s = i / N
+		local sz = 0.31 * sin(pi * s) ^ 0.8 * (0.86 + 0.14 * sin(s * 17 + nr))
+		local kr = sin(pi * s) ^ 0.7
+		v[i], k[i] = {}, {}
+		for j, p in pasy do
+			v[i][j] = em:AddVertex(naKole((s - 0.5) * KAT, 0.94 + p[1] * sz))
+			k[i][j] = em:AddColor(E(p[2]), p[3] * kr)
+		end
+	end
+	for i = 0, N - 1 do
+		for j = 1, #pasy - 1 do
+			em:SetFaceColors(em:AddTriangle(v[i][j], v[i + 1][j], v[i][j + 1]), { k[i][j], k[i + 1][j], k[i][j + 1] })
+			em:SetFaceColors(em:AddTriangle(v[i + 1][j], v[i + 1][j + 1], v[i][j + 1]), { k[i + 1][j], k[i + 1][j + 1], k[i][j + 1] })
+		end
+	end
+	return gotowa(em, 0.02, true)
+end
+
+-- Księżyc: ciepła tarcza z kraterami i miękka łuna; leży w XY, promień 1.
+function S.ksiezyc()
+	local em = nowa(2.3)
+	local KR = { { -0.35, 0.30, 0.24 }, { 0.28, 0.42, 0.16 }, { 0.10, -0.05, 0.30 }, { -0.48, -0.30, 0.18 }, { 0.50, -0.20, 0.20 }, { 0.05, -0.58, 0.17 }, { -0.10, 0.66, 0.12 }, { 0.64, 0.22, 0.10 } }
+	local J, C = RGB(255, 226, 170), RGB(226, 178, 128)
+	local PR = { 0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 0.97, 1.0, 1.02, 1.25, 1.6, 2.2 }
+	local LUNA = { [13] = 0.34, [14] = 0.17, [15] = 0.07, [16] = 0 }
+	local v, k = {}, {}
+	for j, r in PR do
+		v[j], k[j] = {}, {}
+		for i = 0, 63 do
+			local p = V3(cos(i / 64 * TAU) * r, sin(i / 64 * TAU) * r, 0)
+			v[j][i] = em:AddVertex(p)
+			if LUNA[j] then
+				k[j][i] = em:AddColor(E(RGB(255, 190, 130)), LUNA[j])
+			else
+				local m = 0
+				for _, q in KR do m = max(m, 1 - gladko(q[3] * 0.65, q[3] * 1.1, (p - V3(q[1], q[2], 0)).Magnitude)) end
+				k[j][i] = em:AddColor(E(J:Lerp(C, min(1, 0.75 * m + 0.35 * r ^ 4))), 1)
+			end
+		end
+	end
+	for j = 1, #PR - 1 do
+		for i = 0, 63 do
+			local q = (i + 1) % 64
+			em:SetFaceColors(em:AddTriangle(v[j][i], v[j + 1][i], v[j][q]), { k[j][i], k[j + 1][i], k[j][q] })
+			em:SetFaceColors(em:AddTriangle(v[j][q], v[j + 1][i], v[j + 1][q]), { k[j][q], k[j + 1][i], k[j + 1][q] })
+		end
+	end
+	local m = gotowa(em, 0.02, true)
+	m.Name = "Ksiezyc"
+	return m
+end
+function S.niebo(r, dol, gora, pasy)
+	local em, A, R = nowa(r), 40, 28
+	local v, k = {}, {}
+	for j = 0, A do
+		v[j], k[j] = {}, {}
+		local f = pi + pi * (j / A)
+		for i = 0, R do
+			local x = i / R
+			v[j][i] = em:AddVertex(V3(cos(f) * r, mix(dol, gora, x), sin(f) * r))
+			local c = pasy[1][2]
+			for q = 2, #pasy do c = c:Lerp(pasy[q][2], gladko(pasy[q - 1][1], pasy[q][1], x)) end
+			k[j][i] = em:AddColor(c, 1)
+		end
+	end
+	for j = 0, A - 1 do
+		for i = 0, R - 1 do
+			em:SetFaceColors(em:AddTriangle(v[j][i], v[j + 1][i], v[j][i + 1]), { k[j][i], k[j + 1][i], k[j][i + 1] })
+			em:SetFaceColors(em:AddTriangle(v[j + 1][i], v[j + 1][i + 1], v[j][i + 1]), { k[j + 1][i], k[j + 1][i + 1], k[j][i + 1] })
+		end
+	end
+	return gotowa(em, 0, true)
+end
+
+return S

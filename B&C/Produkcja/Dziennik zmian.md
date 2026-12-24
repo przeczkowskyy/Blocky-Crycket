@@ -6,7 +6,7 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
-## 2026-12-24 16:00 · Claude Code u Karola (event świąteczny i mniejsze efekty walki — D-335)
+## 2026-12-24 15:35 · Claude Code u Karola (event świąteczny i mniejsze efekty walki — D-335)
 - **Polecenie Karola (24.12, czat):** mały event na święta (śnieg, ikona gry w czapce) i poprawa za dużych animacji walki, na przykład Overhead Smash.
 - **Event:** śnieg w miasteczku i krainach, rzadszy w arenach, bez śniegu pod dachem; choinka z lampkami i prezentami na placu; czapki Mikołaja u czterech mieszkańców (mag zostaje w swoim kapeluszu). Wszystko tylko u klienta, bez zmian w ekonomii i świetle mapy. Znika samo 7 stycznia 2027.
 - **Efekty walki:** Overhead Smash (kometa za kotem i mniejsza), Shield Bash, Wild Claws, Sky Blade i Bell Slam. W Overhead Smash efekt zakrywa kota najwyżej w 28% (było 38%) i zajmuje 8% ekranu (było 15%).
@@ -14,6 +14,18 @@ Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i n
 - **Niesprawdzone:** śnieg na prawdziwym telefonie.
 - **Czeka na zgodę w Studio:** portrety pięciu potworów Gór (Karol: „Ostatni boss nie ma ikony”) i ikona gry. Obrazy są gotowe, ale Studio nie ma jeszcze zgody na te foldery.
 - **Pliki:** `src/shared/Swieta.luau`, `src/client/SwietaModele.luau`, `src/client/SwietaClient.client.luau`, `src/shared/Changelog.luau`, `tools/proba_swieta.py`, `swiat/test_walki2/zrodla/Scenka{Zwiadowca,Wojownik,Baran}.luau`, `swiat/test_walki2/README.md`; notatki [[Rejestr decyzji]], [[Zadania]], [[Podział pracy — efekty umiejętności 2026-12-23]].
+
+## 2026-12-24 15:31 · Claude Code u Pawła (szkic „Nine Lives” z Crycketem — nic w grze)
+- **Prośba Pawła (24.12, czat):** wymyślić kolejny strzał z Crycketem jako piłkarzem, z piłką w bramce i napisami jak poprzednio. Najpierw referencja w Higgsfield, potem animacja według niej.
+- **Referencja:** arkusz sześciu kadrów z GPT Image 2.6 Sunburst (`swiat/atak_dziewieciu_zyc/arkusz.jpg`). Pierwszy arkusz, z Nano Banana 2.1, Paweł kazał zastąpić.
+- **Szkic:** dziewięć ognistych duchów kota wpada do piłki, po kopnięciu ciągną się za nią jak ogony, ognista łapa wbija ją do bramki, a nad bramką płonie odcisk. Potem duchy wracają do Crycketa; pętla 9,8 s.
+- **Crycket:** ten sam rudy model co u gracza, w niebiesko-złotym stroju z dziewiątką i czerwonym szaliku. Strój istnieje tylko w szkicu.
+- **Znaki:** nazwę 九生烈火 („dziewięć żyć, gwałtowny ogień”) wymyślił agent. Przed publikacją ma ją sprawdzić ktoś, kto zna japoński.
+- **Narzędzie:** `szkic_vfx.py film` nagrywa teraz od początku pętli i szybciej składa film.
+- **Sprawdzone:** Play na komputerze Pawła, 57 kl./s; skoki ruchu i szew pętli zmierzone; siedem efektów przełącza się bez błędów pamięci.
+- **Niesprawdzone:** telefon, jasna kraina i inne proporcje ekranu. Efekt ma ok. 230 części i 470 wstęg w puli, a buduje się ok. 5 s.
+- **Otwarte:** do czego ma służyć (gra nie ma dziś piłki nożnej) i czy wchodzi do gry (decyzja Pawła albo Karola).
+- **Pliki:** `swiat/atak_dziewieciu_zyc/`, wpis w `swiat/atak_cukierkowy/default.project.json`, `tools/szkic_vfx.py`, skill `animacje-i-efekty` (`references/plynny-efekt.md`); plik `.rbxl` i film tylko u Pawła.
 
 ## 2026-12-24 15:04 · Claude Code u Pawła (szkic „Sonic Fracture” z kotkiem — nic w grze)
 - **Prośba Pawła (24.12, czat):** atak piłkarski według arkusza „Sonic Fracture” (sześć kadrów): napisy jak poprzednio na pół ekranu, piłka ma wpaść do bramki, a piłkarzem ma być kotek z BLOCKY & CRYCKET.
