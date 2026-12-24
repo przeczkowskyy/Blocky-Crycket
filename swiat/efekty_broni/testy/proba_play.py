@@ -8,12 +8,14 @@ gracza nietknięty, jak proba_broni_play.py z swiat/test_walki2/testy, z któreg
 E1.n akcesorium w ReplicatedStorage/BronieKlas: tag EfektyBroni, atrybuty, części Swiec_ (Neon), części ruchu ze spawem
     RuchEfektu, zaczepy Efekt_*
 E2.n świat (każda broń z --bronie): gracz z bronią od kowala (atrybut StrojProba_<klasa>, broń wyjęta) — kot w świecie trzyma broń, klient
-    efektów ją widzi (własna), planety i galaktyka się obracają (kąt rośnie, część zmienia położenie), obwódka włączona,
-    po schowaniu broni efekty gasną
+    efektów ją widzi (własna), planety i galaktyka się obracają (kąt rośnie, część zmienia położenie), bez
+    tęczowej obwódki (D-344), po schowaniu broni efekty gasną
 E3.n walka w Lesie (każda z --walki) (Leśny Slime): ta sama broń w łapie aktora gracza (grupa Bron_<id>), klient efektów widzi drugą
     broń (własną — WlascicielId), smuga zamachu włączyła się co najmniej raz, walka doszła do końca
 E4  broń schowana — efekty gasną
 E5  konsola bez błędów klienta efektów i pakietów walki
+E6  wszystkie modele Unique naraz (bronie, tarcze, zbroje; kopie tylko u klienta): klient je widzi, żaden nie ma Highlight
+    (D-344), a poświata i iskry są
 Wynik: <wyj>/wynik.json (domyślnie swiat/efekty_broni/testy/wynik_play). Kod 0 = OK, 1 = błąd, 2 = brak warunków.
 """
 import argparse
@@ -88,10 +90,11 @@ local p2 = planeta and uchwyt.CFrame:PointToObjectSpace(planeta.Position)
 local s2 = E.Sygnaly.SterowanieKlienta:Invoke("stan")
 local widoczna = uchwyt.Transparency
 uchwyt.Transparency = bylo
-local em, sm, bm = 0, 0, 0
+local em, sm, bm, obw = 0, 0, 0, 0
 for _, d in uchwyt:GetDescendants() do
 	if d:IsA("ParticleEmitter") then em += 1 end
 	if d:IsA("Trail") then sm += 1 end
+	if d:IsA("Highlight") then obw += 1 end
 	if d:IsA("Beam") and string.sub(d.Name, 1, 7) == "Cieciwa" then bm += 1 end
 end
 local kot, wl = uchwyt.Parent, nil
@@ -101,8 +104,53 @@ while kot and kot ~= workspace do
 	kot = kot.Parent
 end
 return H:JSONEncode({ sciezka = uchwyt:GetFullName(), kot = kot and kot.Name, wlasciciel = wl,
-	ja = gracz.UserId, ruchPlanety = (p1 and p2) and (p2 - p1).Magnitude or -1, emitery = em, smugi = sm, cieciwa = bm,
+	ja = gracz.UserId, ruchPlanety = (p1 and p2) and (p2 - p1).Magnitude or -1, emitery = em, smugi = sm, cieciwa = bm, obwodki = obw,
 	stan1 = s1, stan2 = s2, przezroczystosc = widoczna })
+'''
+
+
+UNIQUE = r'''
+local H = game:GetService("HttpService")
+local RS = game:GetService("ReplicatedStorage")
+local CS = game:GetService("CollectionService")
+local E = workspace.EfektyBroni
+local kam = workspace.CurrentCamera
+local teczka = Instance.new("Folder")
+teczka.Name = "ProbaUnique"
+teczka.Parent = workspace
+local w = { modele = 0, uchwyty = 0, widziane = 0, obwodki = 0, emitery = 0, bezEfektu = {} }
+local uchwyty = {}
+for _, m in RS:GetDescendants() do
+	-- bronie mają znacznik w modelu, zbrojom i tarczom dodaje go StrojeKotaSiatki przy zakładaniu — tu tak samo
+	if m:IsA("MeshPart") and m:GetAttribute("Efekty") and m:GetAttribute("Rzadkosc") == "unique" then
+		local k = m:Clone()
+		CS:AddTag(k, "EfektyBroni")
+		k.Anchored = true
+		k.CanCollide = false
+		local n = #uchwyty
+		k.CFrame = kam.CFrame * CFrame.new((n % 10 - 4.5) * 3, (n // 10 - 1.5) * 3, -30)
+		k:SetAttribute("SkadProba", m:GetFullName())
+		k.Parent = teczka
+		table.insert(uchwyty, k)
+	end
+end
+task.wait(3)
+for _, u in uchwyty do
+	w.uchwyty += 1
+	local em = 0
+	for _, d in u:GetDescendants() do
+		if d:IsA("Highlight") then w.obwodki += 1 end
+		if d:IsA("ParticleEmitter") then em += 1 end
+	end
+	w.emitery += em
+	if em == 0 then table.insert(w.bezEfektu, u:GetAttribute("SkadProba")) end
+end
+for _, d in workspace:GetDescendants() do
+	if d:IsA("Highlight") and d.Name == "EfektPryzmat" then w.modele += 1 end
+end
+w.widziane = #E.Sygnaly.SterowanieKlienta:Invoke("stan").bronie
+teczka:Destroy()
+return H:JSONEncode(w)
 '''
 
 
@@ -213,12 +261,11 @@ def main():
                       and (not orbita or w["ruchPlanety"] > 0.02)
                       and (w["smugi"] == 1 or "smuga" not in tok)
                       and (w["emitery"] >= 1 or not (tok & {"aura", "wciaganie", "pyl", "krytyk"}))
-                      and (ef["rzadkosc"] != "unique" or moja[0]["pryzmat"])
-                      and (not luk or w["cieciwa"] == 2))
+                      and w["obwodki"] == 0 and (not luk or w["cieciwa"] == 2))
                 punkt("E2.%d" % n, bool(ok), "%s w świecie: własna %s; orbita %s (%.3f studa w 1,5 s); emiterów %d, smug %d, "
-                      "cięciwa Beam %d; obwódka %s" % (
+                      "cięciwa Beam %d, obwódek %d" % (
                           bid, bool(moja) and w.get("wlasciciel") == w["ja"], orbita, w["ruchPlanety"], w["emitery"],
-                          w["smugi"], w["cieciwa"], moja[0]["pryzmat"] if moja else None), w)
+                          w["smugi"], w["cieciwa"], w["obwodki"]), w)
                 if n == 1:
                     sp.luau(GRACZ + 'g:SetAttribute("BronWyjeta", false) return "ok"', "Server")
                     time.sleep(1.5)
@@ -295,6 +342,15 @@ def main():
             except Exception:  # noqa: BLE001
                 pass
             time.sleep(3)
+
+        try:
+            u = js(UNIQUE, "Client", 60)
+            punkt("E6", u["uchwyty"] >= 30 and u["obwodki"] == 0 and u["modele"] == 0 and u["emitery"] > 0
+                  and u["widziane"] >= u["uchwyty"],
+                  "wszystkie Unique naraz: modeli %d, klient widzi %d, obwódek %d, emiterów %d, bez iskier %d" % (
+                      u["uchwyty"], u["widziane"], u["obwodki"], u["emitery"], len(u["bezEfektu"])), u)
+        except Exception as e:  # noqa: BLE001
+            punkt("E6", False, "wszystkie Unique naraz: wyjątek %s" % str(e)[:300])
 
         def lua(v):
             return '"%s"' % v if isinstance(v, str) else ("true" if v is True else ("false" if v is False else "nil"))

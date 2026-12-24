@@ -14,10 +14,10 @@
 	                  (Part0 = Handle) — klient obraca C0 wokół osi Y zaczepu Efekt_Orbita
 	  Attachment: Efekt_Iskry, Efekt_Orbita, Efekt_Smuga0, Efekt_Smuga1
 	Klient tworzy efekty lokalnie (nic nie idzie przez sieć): aura i wciąganie (ParticleEmitter), smuga (Trail) przy
-	zamachu, gwiezdny pył przy ruchu i zamachu, wybuch przy krytyku, PointLight (tylko własna broń), tęczowa obwódka
-	Unique (Highlight, D-195). Budżet na telefon: własna broń ok. 24 cząsteczek/s w spoczynku, najwyżej ok. 40 w ruchu;
-	broń innych graczy — połowa cząsteczek, bez PointLight; obwódka tylko na własnej i kilku najbliższych; niska jakość
-	grafiki (1–3) — zostają same Swiec_ (bez cząsteczek, smugi, światła, obwódki i ruchu planet).
+	zamachu, gwiezdny pył przy ruchu i zamachu, wybuch przy krytyku, PointLight (tylko własna broń). Tęczowej obwódki
+	Unique już nie ma (Paweł 24.12.2026; słowo „pryzmat” w Efekty zostało w modelach i nic nie robi). Budżet na telefon: własna broń ok. 24 cząsteczek/s w spoczynku, najwyżej ok. 40 w ruchu;
+	broń innych graczy — połowa cząsteczek, bez PointLight; niska jakość
+	grafiki (1–3) — zostają same Swiec_ (bez cząsteczek, smugi, światła i ruchu planet).
 	Sygnały z gry (atrybuty uchwytu, liczniki — każda zmiana = zdarzenie): EfektAtak (smuga na 0,35 s), EfektKrytyk
 	(wybuch). Bez nich smugę włącza szybki ruch czubka broni względem postaci (zamach wykryty sam).
 	Haczyk testowy: Sygnaly/SterowanieKlienta ("stan" | "atak" | "krytyk", nazwa uchwytu).
@@ -38,7 +38,6 @@ local sterowanie = kontener:WaitForChild("Sygnaly"):WaitForChild("SterowanieKlie
 local TAG = kontener:GetAttribute("Tag") or "EfektyBroni"
 local ZASIEG = kontener:GetAttribute("Zasieg") or 120 -- dalej od kamery: cząsteczki i ruch wyłączone
 local PROG_ZAMACHU = kontener:GetAttribute("ProgZamachu") or 6 -- studa/s czubka względem postaci
-local MAKS_OBWODEK = kontener:GetAttribute("MaksObwodekInnych") or 4 -- Highlight u innych (limit Robloxa 31)
 local ISKRA = "rbxasset://textures/particles/sparkles_main.dds"
 local gracz = Players.LocalPlayer
 
@@ -79,10 +78,6 @@ local function wlasna(uchwyt: Instance): boolean
 		x = x.Parent
 	end
 	return false
-end
-
-local function jestWidok(uchwyt: Instance): boolean
-	return uchwyt:FindFirstAncestorWhichIsA("ViewportFrame") ~= nil -- Highlight nie rysuje się w ViewportFrame
 end
 
 local function wSwiecie(uchwyt: Instance): boolean
@@ -241,18 +236,6 @@ local function zbuduj(st)
 		st.swiatlo = l
 		table.insert(st.utworzone, l)
 	end
-	if maEfekt(st, "pryzmat") and not jestWidok(u) then
-		local h = Instance.new("Highlight")
-		h.Name = "EfektPryzmat"
-		h.Adornee = u
-		h.FillTransparency = 0.92
-		h.OutlineTransparency = 0.15
-		h.DepthMode = Enum.HighlightDepthMode.Occluded
-		h.Enabled = st.wlasna
-		h.Parent = u
-		st.pryzmat = h
-		table.insert(st.utworzone, h)
-	end
 end
 
 local function dodaj(uchwyt: Instance)
@@ -344,50 +327,20 @@ pcall(function()
 	end)
 end)
 
--- obwódki Unique: własna broń zawsze, u innych najbliższe kamerze (co 0,5 s)
-local function obwodki()
-	local kamera = workspace.CurrentCamera
-	if not kamera then
-		return
-	end
-	local inne = {}
-	for u, st in bronie do
-		if st.pryzmat then
-			if st.ukryta or niska then
-				st.pryzmat.Enabled = false
-			elseif st.wlasna then
-				st.pryzmat.Enabled = true
-			else
-				table.insert(inne, { st = st, d = (u.Position - kamera.CFrame.Position).Magnitude })
-				st.pryzmat.Enabled = false
-			end
-		end
-	end
-	table.sort(inne, function(a, b)
-		return a.d < b.d
-	end)
-	for i = 1, math.min(MAKS_OBWODEK, #inne) do
-		if inne[i].d < ZASIEG * 0.5 then
-			inne[i].st.pryzmat.Enabled = true
-		end
-	end
-end
-
-local czasObwodek = 0
+local czasWlasciciela = 0
 RunService.RenderStepped:Connect(function(dt)
 	local teraz = os.clock()
 	local kamera = workspace.CurrentCamera
 	local oko = kamera and kamera.CFrame.Position or Vector3.zero
-	czasObwodek += dt
-	if czasObwodek > 0.5 then
-		czasObwodek = 0
+	czasWlasciciela += dt
+	if czasWlasciciela > 0.5 then
+		czasWlasciciela = 0
 		-- czyja broń: WlascicielId bywa ustawiany po wstawieniu modelu (walka) — sprawdzane co 0,5 s
 		for u, st in bronie do
 			if wlasna(u) ~= st.wlasna then
 				zbuduj(st)
 			end
 		end
-		obwodki()
 	end
 	for u, st in bronie do
 		local daleko = (u.Position - oko).Magnitude > ZASIEG
@@ -439,11 +392,6 @@ RunService.RenderStepped:Connect(function(dt)
 				b.CurveSize1 = (math.random() - 0.5) * 1.2
 			end
 		end
-		if st.pryzmat then
-			local h = (teraz * 0.33) % 1
-			st.pryzmat.OutlineColor = Color3.fromHSV(h, 0.55, 1)
-			st.pryzmat.FillColor = Color3.fromHSV((h + 0.5) % 1, 0.4, 1)
-		end
 		-- zamach: czubek szybko porusza się względem postaci → smuga i gwiezdny pył
 		local czubek = u:FindFirstChild("Efekt_Smuga1")
 		local korzen = u.AssemblyRootPart
@@ -487,7 +435,7 @@ sterowanie.OnInvoke = function(co, nazwa)
 			table.insert(lista, { nazwa = u.Name, model = st.model, wlasna = st.wlasna, ruch = #st.ruch,
 				swiec = #st.swiec, utworzone = #st.utworzone, niska = niska, ukryta = st.ukryta == true,
 				zamachy = st.zamachy or 0, krytyki = st.krytyki or 0,
-				pryzmat = st.pryzmat ~= nil and st.pryzmat.Enabled, kat = st.kat })
+				kat = st.kat })
 		end
 		return { bronie = lista, licz = licz }
 	end

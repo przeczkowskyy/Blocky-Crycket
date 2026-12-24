@@ -61,7 +61,7 @@ Wzór jest w `swiat/efekty_broni/README.md`. Klient to `KlientEfektowBroni.clien
 - Części krążące to `Orbita_*`; kręci nimi klient, nie szkielet.
 - Zaczepy: `Efekt_Iskry`, `Efekt_Orbita`, `Efekt_Smuga0/1`, `Efekt_Luk*`.
 - Atrybuty: `Rzadkosc`, `KolorEfektu`, `Efekty`. Do tego plik `<id>_efekty.json`.
-- Unique ma tęczową obwódkę (D-195).
+- Unique nie ma tęczowej obwódki (D-344, Paweł 24.12.2026): wyróżniają go poświata, iskry i ruchome części.
 - Budżet na telefon:
   - własna postać: do 40 cząsteczek/s;
   - inni gracze: połowa i bez światła;

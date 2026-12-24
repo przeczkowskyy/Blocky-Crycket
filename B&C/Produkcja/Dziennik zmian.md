@@ -6,6 +6,14 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-24 22:36 · Claude Code u Pawła (modele Unique bez tęczowej obwódki — w Studio, gra nieopublikowana)
+- **Polecenie Pawła (24.12, czat):** „usun tez teczowe obramowki z modeli unique w grze” (D-344).
+- **Zmiana:** 6 broni, 2 tarcze i 30 części zbroi Unique nie ma już tęczowej obwódki. Poświata, iskry, smugi i światło zostały.
+- **Sprawdzone w Play:** żaden z 38 modeli nie ma obwódki. Kostur Czarnej Dziury działa w świecie i w walce, konsola bez błędów z tego pakietu.
+- **Skutek uboczny:** 6 części zbroi Unique miało tylko obwódkę, więc teraz nie mają żadnego efektu.
+- **Bez zmian:** ramki Unique w oknach i tęczowy obrys sakwy w scence otwierania.
+- **Pliki:** `swiat/efekty_broni/` (klient, `zbuduj.py`, próba, README), skill `modele-z-ikon`, [[Rejestr decyzji]].
+
 ## 2026-12-24 22:32 · Claude Code u Pawła (pilot broni i pety Pustyni — nic w grze)
 - **Pilot broni według ikon (D-342):** Kij z kamieniem, Ostrze Serca Gaju i Łuk Półksiężyca zbudowane od nowa. Kij i miecz w ataku wyraźnie lepsze, łuk tylko trochę.
 - **Czeka na Pawła:** ocena stylu, pytanie 286 (raport w panelu). Do tego czasu reszta broni nie rusza.

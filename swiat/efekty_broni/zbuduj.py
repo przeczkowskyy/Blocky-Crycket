@@ -17,7 +17,7 @@ w przymierzalni i w walce. Wzór i budżet: swiat/efekty_broni/README.md. Pierws
 Co powstaje (tylko w Workspace/EfektyBroni z atrybutem Wygenerowane = true; cudzych instancji budowa NIE zmienia):
   KlientEfektowBroni (Script, RunContext = Client)
   Sygnaly/SterowanieKlienta                      BindableFunction — haczyk testowy klienta (w wydaniu usunięty)
-Atrybuty kontenera: Wygenerowane, Zrodlo, Zbudowano, Skrot, Tag, Zasieg, ProgZamachu, MaksObwodekInnych; klient
+Atrybuty kontenera: Wygenerowane, Zrodlo, Zbudowano, Skrot, Tag, Zasieg, ProgZamachu; klient
 ustawia KlientEfektowGotowy (tylko u siebie). Efekty tworzy klient lokalnie, pod uchwytami broni z tagiem EfektyBroni.
 
 Zasady (wspólne miejsce Team Create): okno wybiera swiat/test_walki_roblox/cel_studio.py (jedno okno albo --studio,
@@ -59,9 +59,8 @@ ZRODLA = os.path.join(TU, "zrodla")
 STRAZNIK = 'if not game:GetService("RunService"):IsStudio() then'
 LIMIT_ZRODLA = 199000
 # Tag: znacznik CollectionService na uchwytach broni z efektami; Zasieg: dalej od kamery (studa) cząsteczki i ruch
-# planet stoją; ProgZamachu: prędkość czubka względem postaci (studa/s), od której jest smuga; MaksObwodekInnych:
-# tęczowe obwódki Unique (Highlight) u innych graczy — najbliższe kamerze (limit Robloxa: 31 naraz)
-ATRYBUTY = {"Tag": "EfektyBroni", "Zasieg": 120, "ProgZamachu": 6, "MaksObwodekInnych": 4}
+# planet stoją; ProgZamachu: prędkość czubka względem postaci (studa/s), od której jest smuga
+ATRYBUTY = {"Tag": "EfektyBroni", "Zasieg": 120, "ProgZamachu": 6}
 
 SKRYPTY = [
     ("KlientEfektowBroni.client.luau", "Script", "KlientEfektowBroni", "Client"),

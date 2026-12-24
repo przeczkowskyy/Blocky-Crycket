@@ -106,7 +106,7 @@ przez sieć.
 | `smuga` | atak | `Trail` między `Efekt_Smuga0` a `Efekt_Smuga1`, włączany przy zamachu |
 | `krytyk` | krytyk | wybuch 24 cząsteczek z `Efekt_Orbita` |
 | `swiatlo` | zawsze | `PointLight` bez cienia, tylko na własnej broni |
-| `pryzmat` | zawsze (Unique) | tęczowa obwódka `Highlight` (D-195) o barwie krążącej po tęczy |
+| `pryzmat` | nieużywany | dawniej tęczowa obwódka Unique; usunięta 24.12.2026 na polecenie Pawła, słowo zostało w danych modeli i nic nie robi |
 | `luki` | zawsze | migające łuki elektryczne (`Beam`) między parami zaczepów `Efekt_Luk0–1`, `Efekt_Luk2–3`… (Miecz Gromu) |
 | `opad` | spoczynek | aura opada w dół (srebrny pył księżyca — Łuk Nowiu) |
 
@@ -126,8 +126,7 @@ w modelu z atrybutem `WlascicielId` równym `UserId` gracza. Każda inna broń d
 - Własna broń w spoczynku: aura 10 i wciąganie 14, razem **24 cząsteczki/s**. Gdy postać idzie, dochodzi pył 6/s
   (razem 30). Przy zamachu pył rośnie do 16/s, a smuga to `Trail` bez cząsteczek (razem **do 40/s**). Wybuch
   krytyka to jednorazowe 24 cząsteczki.
-- Broń innych graczy: **połowa cząsteczek, bez `PointLight`**. Obwódka `Highlight` świeci tylko na własnej broni
-  i na najwyżej 4 najbliższych kamerze (`MaksObwodekInnych`). Roblox pozwala na 31 obiektów `Highlight` naraz.
+- Broń innych graczy: **połowa cząsteczek, bez `PointLight`**.
 - Bez dynamicznego cienia (`PointLight.Shadows = false`, dysk efektu `CastShadow = false`).
 - **Niska jakość grafiki (poziom 1–3):** zostają same części `Swiec_` (Neon i puls koloru). Klient wyłącza
   cząsteczki, smugę, światło, obwódkę i ruch planet; planety stoją na swoich miejscach.
