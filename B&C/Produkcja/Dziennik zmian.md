@@ -6,6 +6,14 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-24 18:09 · Claude Code u Pawła (dźwięki do czterech strzałów z kotkiem — szkic, nic w grze)
+- **Prośba Pawła (24.12, czat):** dorobić w Higgsfield odpowiednie dźwięki do wszystkich piłkarskich umiejętności z kotkiem.
+- **Zrobione:** 59 dźwięków i cztery gotowe ścieżki w pętli (Sonic Fracture, Nine Lives, Inkborn Dragon, Zero Hour). Chwile dźwięków pochodzą z kodu animacji.
+- **Sprawdzone:** kopnięcia i gole trafiają w obraz, głośność czterech ścieżek jest równa, pętle bez szwu. Film odsłuchała analiza wideo w Higgsfield; po niej wymienione miauknięcie, mruczenie i oba ryki. Ostatnich poprawek (łagodniejszy ryk smoka i chlust) nikt już nie odsłuchał.
+- **Niesprawdzone:** ucho człowieka i głośnik telefonu.
+- **Do Roblox nic nie wgrane** — w szkicu w Studio dźwięku jeszcze nie słychać, potrzebna zgoda na wgranie. Status: `propozycja`.
+- **Pliki:** `swiat/strzaly_dzwiek/` (opis w `README.md`), skill `animacje-i-efekty` (rozdział o dźwięku w `plynny-efekt.md`). Filmy tylko lokalnie.
+
 ## 2026-12-24 18:00 · Claude Code u Pawła (nowy elf podmieniony w Studio, gra nieopublikowana)
 - **Zgoda Pawła (24.12, czat):** „tak wgraj elfa” → D-337.
 - **Zrobione:** model wgrany do Roblox i podmieniony na wyborze rasy oraz jako kot w świecie i walce. Kości, klipy i zaczepy bez zmian. Kopia starego elfa jest w ServerStorage/KotyRasKopiaPrzedV3.

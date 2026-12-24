@@ -1,0 +1,600 @@
+{
+ "opis": "Dźwięki do strzałów z kotkiem (szkic). Prompty i numery zleceń Higgsfield; adresy pobrania są tylko lokalnie w oryginaly/adresy.json.",
+ "modele": {
+  "mirelo_text_to_sfx_2": "Mirelo SFX 2.0",
+  "seed_audio": "Seed Audio 1.0"
+ },
+ "data": "2026-12-24",
+ "dzwieki": [
+  {
+   "id": "wstawka_wjazd",
+   "strzal": "wspolny",
+   "opis": "tablica z oczami wjeżdża",
+   "model": "mirelo_text_to_sfx_2",
+   "dlugosc_zamowiona_s": 0.9,
+   "prompt": "Fast cinematic anime cut-in whoosh: a heavy panel slides in and slams to a stop with a short metallic ring. Punchy stylized video game sound effect, single event.",
+   "bez": "speech, voice, music, melody, background noise, hiss",
+   "zlecenie_higgsfield": "71bf7c06-b6c0-4f0d-8a3f-926de294d8f2"
+  },
+  {
+   "id": "wstawka_oczy",
+   "strzal": "wspolny",
+   "opis": "błysk w oczach kotka",
+   "model": "mirelo_text_to_sfx_2",
+   "dlugosc_zamowiona_s": 0.8,
+   "prompt": "Sharp anime eye glint: one bright metallic shing with a short shimmering tail. Clean stylized video game sound effect, single event.",
+   "bez": "speech, voice, music, melody, background noise, hiss",
+   "zlecenie_higgsfield": "3c09d5e6-672a-48a5-814e-07e56b0e3996"
+  },
+  {
+   "id": "wstawka_znak",
+   "strzal": "wspolny",
+   "opis": "znak nazwy wbija się w tablicę",
+   "model": "mirelo_text_to_sfx_2",
+   "dlugosc_zamowiona_s": 0.7,
+   "prompt": "One heavy stamp impact: a deep taiko drum hit layered with a thick wooden slam, very punchy, immediate attack, short tail. Video game sound effect.",
+   "bez": "speech, voice, music, rhythm, multiple hits, background noise",
+   "zlecenie_higgsfield": "ae723fb0-76d4-45ef-9d0c-6599a8cd169f"
+  },
+  {
+   "id": "wstawka_nazwa",
+   "strzal": "wspolny",
+   "opis": "nazwa strzału wjeżdża",
+   "model": "mirelo_text_to_sfx_2",
+   "dlugosc_zamowiona_s": 0.9,
+   "prompt": "Quick sword-like swoosh that ends in one bright metallic title hit. Stylized video game sound effect, single event.",
+   "bez": "speech, voice, music, melody, background noise, hiss",
+   "zlecenie_higgsfield": "e1e5ff52-33d9-4aa6-bb24-9caa19427969"
+  },
+  {
+   "id": "wstawka_kurtyna",
+   "strzal": "wspolny",
+   "opis": "kurtyna światła narasta przed kopnięciem",
+   "model": "mirelo_text_to_sfx_2",
+   "dlugosc_zamowiona_s": 0.6,
+   "prompt": "Very short rising energy riser, a wall of light sweeps in, gets louder and stops abruptly at the peak. Video game sound effect.",
+   "bez": "speech, voice, music, melody, background noise",
+   "zlecenie_higgsfield": "242ed1b2-8750-4d26-a60c-fd049c917a37"
+  },
+  {
+   "id": "kopniecie",
+   "strzal": "wspolny",
+   "opis": "kopnięcie piłki",
+   "model": "mirelo_text_to_sfx_2",
+   "dlugosc_zamowiona_s": 0.7,
+   "prompt": "One extremely powerful football kick: deep leather thump with a sharp snap and a sub bass punch, immediate attack, dry and close. Video game sound effect.",
+   "bez": "speech, voice, crowd, music, multiple hits, background noise",
+   "zlecenie_higgsfield": "b0dc04a6-52b5-441d-b2ce-c876ad39c3ec"
+  },
+  {
+   "id": "siatka",
+   "strzal": "wspolny",
+   "opis": "piłka w siatce",
+   "model": "mirelo_text_to_sfx_2",
+   "dlugosc_zamowiona_s": 1.2,
+   "prompt": "A football hits the goal net at very high speed: hard thud, sharp net swish, the ropes stretch and rattle. Close, clean, immediate attack.",
+   "bez": "speech, voice, crowd, whistle, music, background noise",
+   "zlecenie_higgsfield": "b7dfc9e6-6e37-4261-aa05-873a0873488c"
+  },
+  {
+   "id": "odbicie",
+   "strzal": "wspolny",
+   "opis": "piłka odbija się od posadzki",
+   "model": "mirelo_text_to_sfx_2",
+   "dlugosc_zamowiona_s": 0.5,
+   "prompt": "One soft football bounce on a stone floor, round and hollow, immediate attack, dry.",
+   "bez": "speech, voice, music, multiple bounces, background noise",
+   "zlecenie_higgsfield": "4780d2f3-3483-419c-90f2-6171929f3a15"
+  },
+  {
+   "id": "krok",
+   "strzal": "wspolny",
+   "opis": "krok kotka",
+   "model": "mirelo_text_to_sfx_2",
+   "dlugosc_zamowiona_s": 0.4,
+   "prompt": "One quick light cartoon paw footstep on a stone floor, soft tap, immediate attack, dry.",
+   "bez": "speech, voice, music, multiple steps, background noise",
+   "zlecenie_higgsfield": "fcfb864a-1222-486d-bce4-f8fdf8c83a62"
+  },
+  {
+   "id": "miau",
+   "strzal": "wspolny",
+   "opis": "kotek miauczy",
+   "model": "mirelo_text_to_sfx_2",
+   "dlugosc_zamowiona_s": 0.7,
+   "prompt": "A small cute cat gives one short confident meow, close microphone, clean and dry.",
+   "bez": "human voice, speech, music, dog, background noise",
+   "zlecenie_higgsfield": "4ed84c5a-6628-431f-a081-edb357960073"
+  },
+  {
+   "id": "mruk",
+   "strzal": "wspolny",
+   "opis": "kotek zadowolony po golu",
+   "model": "mirelo_text_to_sfx_2",
+   "dlugosc_zamowiona_s": 0.8,
+   "prompt": "A small cute cat gives one short happy trill, a soft purring mrrp, close microphone, clean and dry.",
+   "bez": "human voice, speech, music, dog, background noise",
+   "zlecenie_higgsfield": "8f3d16d6-cf16-4998-b0b2-b57dcca23b7d"
+  },
+  {
+   "id": "pop",
+   "strzal": "wspolny",
+   "opis": "piłka wraca na swoje miejsce",
+   "model": "mirelo_text_to_sfx_2",
+   "dlugosc_zamowiona_s": 0.6,
+   "prompt": "Soft magical pop with a tiny sparkle, a small object appears out of light. Clean cartoon video game sound effect.",
+   "bez": "speech, voice, music, melody, background noise",
+   "zlecenie_higgsfield": "a0e463a6-b8ae-462d-baf1-d3f9fdf44ffe"
+  },
+  {
+   "id": "sonic_ladowanie",
+   "strzal": "sonic",
+   "opis": "dźwięk zbiera się w piłce",
+   "model": "mirelo_text_to_sfx_2",
+   "dlugosc_zamowiona_s": 2.6,
+   "prompt": "Sonic energy charging up: a deep humming bass tone that rises in pitch with pulsing resonance, faster and faster, and ends at its loudest peak. Sci-fi video game sound effect.",
+   "bez": "speech, voice, music, melody, background noise",
+   "zlecenie_higgsfield": "fc4a82b7-01a6-4116-813e-b6051b1a50a0"
+  },
+  {
+   "id": "sonic_pekniecie",
+   "strzal": "sonic",
+   "opis": "powietrze pęka jak szkło",
+   "model": "mirelo_text_to_sfx_2",
+   "dlugosc_zamowiona_s": 2,
+   "prompt": "The air shatters like a gigantic sheet of glass together with a supersonic boom: sharp crack, deep bass shockwave, glass shards flying apart. Immediate attack, epic video game sound effect.",
+   "bez": "speech, voice, music, melody, background noise",
+   "zlecenie_higgsfield": "4df025a9-c64d-4746-a73d-e9dc9a88e20b"
+  },
+  {
+   "id": "sonic_przelot",
+   "strzal": "sonic",
+   "opis": "przelot przez fale dźwięku",
+   "model": "mirelo_text_to_sfx_2",
+   "dlugosc_zamowiona_s": 1.6,
+   "prompt": "A supersonic projectile flies past: powerful doppler whoosh with rhythmic pulsing bass rings of sound. Video game sound effect.",
+   "bez": "speech, voice, music, melody, engine, background noise",
+   "zlecenie_higgsfield": "b62e46f6-7f78-40d8-8eb5-490ccc68b5f5"
+  },
+  {
+   "id": "sonic_odlamki",
+   "strzal": "sonic",
+   "opis": "odłamki sypią się na posadzkę",
+   "model": "mirelo_text_to_sfx_2",
+   "dlugosc_zamowiona_s": 1.6,
+   "prompt": "Many small crystal shards scatter and tinkle on a stone floor, bright and delicate, fading out.",
+   "bez": "speech, voice, music, melody, background noise",
+   "zlecenie_higgsfield": "26f970c4-a4b5-44d5-a9c8-65cd71849fe9"
+  },
+  {
+   "id": "sonic_kopula",
+   "strzal": "sonic",
+   "opis": "kopuła ciśnienia po golu",
+   "model": "mirelo_text_to_sfx_2",
+   "dlugosc_zamowiona_s": 2.8,
+   "prompt": "Massive bass drop explosion: a dome of pressure expands outward, deep sub boom with a wide resonating tail. Immediate attack, epic video game sound effect.",
+   "bez": "speech, voice, music, melody, background noise",
+   "zlecenie_higgsfield": "36f03b7b-908b-47b6-b54c-8d4ba69eec18"
+  },
+  {
+   "id": "sonic_wyciszenie",
+   "strzal": "sonic",
+   "opis": "fale harmoniczne gasną",
+   "model": "mirelo_text_to_sfx_2",
+   "dlugosc_zamowiona_s": 2.6,
+   "prompt": "Glowing resonance fading away: a crystal singing bowl with shimmering harmonic overtones, gentle and slowly decaying.",
+   "bez": "speech, voice, drums, background noise",
+   "zlecenie_higgsfield": "6ef31470-8aad-484d-98e6-20b424ad0469"
+  },
+  {
+   "id": "lapa_ogniki",
+   "strzal": "nine",
+   "opis": "ogniki krążą wokół kotka",
+   "model": "mirelo_text_to_sfx_2",
+   "dlugosc_zamowiona_s": 4,
+   "prompt": "Small fire spirits circle in the air: soft whispering flames, gentle magical fiery whooshes passing by, warm quiet crackle. Even, calm ambience.",
+   "bez": "speech, words, music, melody, explosion",
+   "zlecenie_higgsfield": "59bd17a7-5308-48dd-a6a3-339b51a301ab"
+  },
+  {
+   "id": "lapa_wpada",
+   "strzal": "nine",
+   "opis": "jedno życie wpada w piłkę",
+   "model": "mirelo_text_to_sfx_2",
+   "dlugosc_zamowiona_s": 0.6,
+   "prompt": "One small fireball is absorbed: a short fiery whoosh that ends in a soft ignition puff. Video game sound effect, single event.",
+   "bez": "speech, voice, music, background noise",
+   "zlecenie_higgsfield": "bc70a4f7-3a6f-4bd5-98ad-6038349fa769"
+  },
+  {
+   "id": "lapa_wybuch",
+   "strzal": "nine",
+   "opis": "ogień przy kopnięciu",
+   "model": "mirelo_text_to_sfx_2",
+   "dlugosc_zamowiona_s": 1.6,
+   "prompt": "A blast of fire: flames burst outward with a deep whoomp and crackling embers. Immediate attack, epic video game sound effect.",
+   "bez": "speech, voice, music, melody, background noise",
+   "zlecenie_higgsfield": "2a04959e-a39e-4771-909a-bcca632e8052"
+  },
+  {
+   "id": "lapa_kometa",
+   "strzal": "nine",
+   "opis": "lot komety",
+   "model": "mirelo_text_to_sfx_2",
+   "dlugosc_zamowiona_s": 1.6,
+   "prompt": "A flaming comet roars through the air, intense burning whoosh that accelerates and gets louder. Video game sound effect.",
+   "bez": "speech, voice, music, engine, background noise",
+   "zlecenie_higgsfield": "3fe34ed2-3008-4501-a20b-d65d5428103b"
+  },
+  {
+   "id": "lapa_ryk",
+   "strzal": "nine",
+   "opis": "ryk, gdy z komety wyrasta łapa",
+   "model": "mirelo_text_to_sfx_2",
+   "dlugosc_zamowiona_s": 1.3,
+   "prompt": "One short giant tiger roar, deep, fierce and heroic, with a fiery texture. Epic fantasy video game sound effect.",
+   "bez": "human voice, speech, music, background noise",
+   "zlecenie_higgsfield": "9b9b0b8c-ef39-47d5-8928-5aee86cf11b1"
+  },
+  {
+   "id": "lapa_uderzenie",
+   "strzal": "nine",
+   "opis": "ognista łapa uderza w bramkę",
+   "model": "mirelo_text_to_sfx_2",
+   "dlugosc_zamowiona_s": 2.6,
+   "prompt": "A gigantic flaming paw slams into the ground: colossal impact with a deep boom, a fire explosion and debris, then a crackling tail. Immediate attack.",
+   "bez": "speech, voice, music, melody, background noise",
+   "zlecenie_higgsfield": "981727a2-0ef1-45f3-a4a9-e64d378adb1b"
+  },
+  {
+   "id": "lapa_odcisk",
+   "strzal": "nine",
+   "opis": "odcisk łapy zapala się nad bramką",
+   "model": "mirelo_text_to_sfx_2",
+   "dlugosc_zamowiona_s": 1.6,
+   "prompt": "A glowing magic emblem ignites in the air: a soft fiery whoosh that blooms into a warm golden shimmer. Fantasy video game sound effect.",
+   "bez": "speech, voice, music, melody, explosion, background noise",
+   "zlecenie_higgsfield": "831dc613-4207-42ee-a9a9-eb7aa495a542"
+  },
+  {
+   "id": "lapa_powrot",
+   "strzal": "nine",
+   "opis": "życia wracają do kotka",
+   "model": "mirelo_text_to_sfx_2",
+   "dlugosc_zamowiona_s": 2.2,
+   "prompt": "Small spirits of fire fly back home: several quick gentle fiery whooshes one after another with tiny warm sparkles, fading out softly.",
+   "bez": "speech, voice, music, explosion, background noise",
+   "zlecenie_higgsfield": "114a20ca-f9b7-4f15-ac62-f5a76eff0897"
+  },
+  {
+   "id": "tusz_kropla",
+   "strzal": "tusz",
+   "opis": "kropla tuszu spada",
+   "model": "mirelo_text_to_sfx_2",
+   "dlugosc_zamowiona_s": 1.2,
+   "prompt": "One single heavy drop falls into still water in a silent hall: a clear deep plop with a soft resonant echo. Immediate attack.",
+   "bez": "speech, voice, music, rain, multiple drops, background noise",
+   "zlecenie_higgsfield": "45900f5b-9f6d-4ee3-b782-05417518d5d2"
+  },
+  {
+   "id": "tusz_papier",
+   "strzal": "tusz",
+   "opis": "papier i tusz rozchodzą się po scenie",
+   "model": "mirelo_text_to_sfx_2",
+   "dlugosc_zamowiona_s": 2,
+   "prompt": "Ink bleeds across a huge sheet of rice paper: soft wet spreading rustle, quiet paper crackle, calm and close.",
+   "bez": "speech, voice, music, rain, background noise",
+   "zlecenie_higgsfield": "978d6834-4718-4391-8971-19ab63c9f0d9"
+  },
+  {
+   "id": "tusz_wstegi",
+   "strzal": "tusz",
+   "opis": "wstęgi tuszu zbierają się przy piłce",
+   "model": "mirelo_text_to_sfx_2",
+   "dlugosc_zamowiona_s": 2,
+   "prompt": "Thick liquid ribbons swirl through the air and gather together, wet flowing whoosh that slowly builds up in power. Fantasy video game sound effect.",
+   "bez": "speech, voice, music, melody, background noise",
+   "zlecenie_higgsfield": "c4924ba7-40d2-49e8-be58-2175b95cfaba"
+  },
+  {
+   "id": "tusz_pedzel",
+   "strzal": "tusz",
+   "opis": "pociągnięcie pędzla przy kopnięciu",
+   "model": "mirelo_text_to_sfx_2",
+   "dlugosc_zamowiona_s": 0.9,
+   "prompt": "One giant calligraphy brush stroke: a fast powerful wet swish of thick bristles across paper with a splash at the start. Immediate attack.",
+   "bez": "speech, voice, music, background noise",
+   "zlecenie_higgsfield": "352ae6ef-2fdb-4024-84f1-7f37ea7af41a"
+  },
+  {
+   "id": "tusz_ryk",
+   "strzal": "tusz",
+   "opis": "ryk smoka",
+   "model": "mirelo_text_to_sfx_2",
+   "dlugosc_zamowiona_s": 1.8,
+   "prompt": "A mighty eastern dragon roars once, deep and majestic with a wet liquid growl and a long echo. Epic fantasy video game sound effect.",
+   "bez": "human voice, speech, music, background noise",
+   "zlecenie_higgsfield": "81ba2b86-c490-4f4d-8bd5-01381a404116"
+  },
+  {
+   "id": "tusz_lot",
+   "strzal": "tusz",
+   "opis": "pętla smoka",
+   "model": "mirelo_text_to_sfx_2",
+   "dlugosc_zamowiona_s": 1.5,
+   "prompt": "A huge serpent made of liquid flies in a loop: heavy swirling wet whoosh, fast and powerful. Fantasy video game sound effect.",
+   "bez": "speech, voice, music, engine, background noise",
+   "zlecenie_higgsfield": "f5270f1c-ea2d-45fc-849b-2d42b37925b0"
+  },
+  {
+   "id": "tusz_chlust",
+   "strzal": "tusz",
+   "opis": "chlust tuszu przy golu",
+   "model": "mirelo_text_to_sfx_2",
+   "dlugosc_zamowiona_s": 2.2,
+   "prompt": "A huge wave of ink explodes against a wall: a deep impact with a massive wet splash, then heavy drops falling. Immediate attack, epic video game sound effect.",
+   "bez": "speech, voice, music, melody, background noise",
+   "zlecenie_higgsfield": "0cd14f16-2872-4966-bd1f-1cc016131bcd"
+  },
+  {
+   "id": "tusz_kolory",
+   "strzal": "tusz",
+   "opis": "kolory wracają",
+   "model": "mirelo_text_to_sfx_2",
+   "dlugosc_zamowiona_s": 2,
+   "prompt": "Colors wash back into a gray world: a gentle airy sweep with soft shimmering sparkles that opens up brightly. Fantasy video game sound effect.",
+   "bez": "speech, voice, music, melody, drums, background noise",
+   "zlecenie_higgsfield": "32e8e52f-dfd0-44f1-af6d-879637149ace"
+  },
+  {
+   "id": "tusz_pieczec",
+   "strzal": "tusz",
+   "opis": "pieczęć nad bramką",
+   "model": "mirelo_text_to_sfx_2",
+   "dlugosc_zamowiona_s": 0.7,
+   "prompt": "A big wooden seal stamps onto paper once: one heavy dull wooden thud with a small paper slap. Immediate attack, dry.",
+   "bez": "speech, voice, music, multiple hits, background noise",
+   "zlecenie_higgsfield": "3451b40f-82c0-46ce-a277-ccf88260cb55"
+  },
+  {
+   "id": "tusz_strzepniecie",
+   "strzal": "tusz",
+   "opis": "kotek strzepuje tusz z łapy",
+   "model": "mirelo_text_to_sfx_2",
+   "dlugosc_zamowiona_s": 0.6,
+   "prompt": "A quick flick throws a few drops of ink onto the floor: short wet swish and tiny splats. Cartoon video game sound effect.",
+   "bez": "speech, voice, music, background noise",
+   "zlecenie_higgsfield": "5882bd51-c397-4724-b110-c1df6534caf2"
+  },
+  {
+   "id": "tusz_wysycha",
+   "strzal": "tusz",
+   "opis": "pieczęć wysycha i znika",
+   "model": "mirelo_text_to_sfx_2",
+   "dlugosc_zamowiona_s": 1.2,
+   "prompt": "Dry ink crumbles into fine dust and blows away: a soft papery sizzle fading out.",
+   "bez": "speech, voice, music, background noise",
+   "zlecenie_higgsfield": "7f5acb3f-a603-4e76-9a54-158861252202"
+  },
+  {
+   "id": "czas_wieczko",
+   "strzal": "czas",
+   "opis": "wieczko zegarka się otwiera",
+   "model": "mirelo_text_to_sfx_2",
+   "dlugosc_zamowiona_s": 0.5,
+   "prompt": "An old brass pocket watch lid springs open: one crisp small metallic click with a tiny spring ring. Close and dry.",
+   "bez": "speech, voice, music, ticking, background noise",
+   "zlecenie_higgsfield": "2f3af46a-5efb-4f8c-8e67-f3dc67dd55a9"
+  },
+  {
+   "id": "czas_stop",
+   "strzal": "czas",
+   "opis": "klik i czas staje",
+   "model": "mirelo_text_to_sfx_2",
+   "dlugosc_zamowiona_s": 1.8,
+   "prompt": "Time stops: one loud mechanical watch click, then a deep slowed down whoosh falls in pitch and freezes into silence. Epic video game sound effect.",
+   "bez": "speech, voice, music, melody, background noise",
+   "zlecenie_higgsfield": "3fcfc9e2-ca36-489f-a3e6-0ed102acd202"
+  },
+  {
+   "id": "czas_tik",
+   "strzal": "czas",
+   "opis": "tyknięcie zegara",
+   "model": "mirelo_text_to_sfx_2",
+   "dlugosc_zamowiona_s": 0.5,
+   "prompt": "One single loud tick of a giant tower clock, wooden and metallic, with a short hall echo. Immediate attack.",
+   "bez": "speech, voice, music, multiple ticks, background noise",
+   "zlecenie_higgsfield": "607a6edf-a1ee-4149-b44f-a2b0275bf88b"
+  },
+  {
+   "id": "czas_echo",
+   "strzal": "czas",
+   "opis": "kopnięcie złotego echa",
+   "model": "mirelo_text_to_sfx_2",
+   "dlugosc_zamowiona_s": 0.7,
+   "prompt": "One ghostly echo of a football kick: a muffled deep thump with a glassy shimmering tail. Immediate attack. Video game sound effect.",
+   "bez": "speech, voice, music, multiple hits, background noise",
+   "zlecenie_higgsfield": "21aaa03c-9db0-40e3-85b7-3a7c2192b7f2"
+  },
+  {
+   "id": "czas_zlanie",
+   "strzal": "czas",
+   "opis": "echa zlewają się w jedno",
+   "model": "mirelo_text_to_sfx_2",
+   "dlugosc_zamowiona_s": 0.6,
+   "prompt": "Several ghost images merge into one: quick converging whooshes that end in one short bright shimmer. Video game sound effect.",
+   "bez": "speech, voice, music, melody, background noise",
+   "zlecenie_higgsfield": "d4c624d8-1367-4361-84a1-27e204b12a39"
+  },
+  {
+   "id": "czas_napiecie",
+   "strzal": "czas",
+   "opis": "łapa na piłce, napięcie",
+   "model": "mirelo_text_to_sfx_2",
+   "dlugosc_zamowiona_s": 0.6,
+   "prompt": "Short extreme tension: a tight metallic strain rising fast and cut off abruptly at the peak. Video game sound effect.",
+   "bez": "speech, voice, music, melody, background noise",
+   "zlecenie_higgsfield": "b2589308-f120-4ef8-b7f3-2b62247c14f7"
+  },
+  {
+   "id": "czas_dzwon",
+   "strzal": "czas",
+   "opis": "zegar bije dwunastą",
+   "model": "mirelo_text_to_sfx_2",
+   "dlugosc_zamowiona_s": 3,
+   "prompt": "One single strike of an enormous tower bell, deep bronze, with a powerful bass hit and a long ringing tail. Immediate attack.",
+   "bez": "speech, voice, music, multiple strikes, background noise",
+   "zlecenie_higgsfield": "1fa8bf67-8b7e-46fb-9fed-a463d9aec84a"
+  },
+  {
+   "id": "czas_pierscienie",
+   "strzal": "czas",
+   "opis": "przelot przez tunel zegarów",
+   "model": "mirelo_text_to_sfx_2",
+   "dlugosc_zamowiona_s": 1.3,
+   "prompt": "A very fast projectile flies through a row of metal rings: accelerating whoosh with quick ringing passes one after another. Video game sound effect.",
+   "bez": "speech, voice, music, melody, engine, background noise",
+   "zlecenie_higgsfield": "ac816993-e16c-4aac-9bbc-3c4129dcd630"
+  },
+  {
+   "id": "czas_rozbicie",
+   "strzal": "czas",
+   "opis": "wielka tarcza pęka",
+   "model": "mirelo_text_to_sfx_2",
+   "dlugosc_zamowiona_s": 2.6,
+   "prompt": "A giant tower clock shatters: a huge impact, stone slabs and glass break apart, brass gears and springs scatter with metallic clatter. Immediate attack, epic video game sound effect.",
+   "bez": "speech, voice, music, melody, background noise",
+   "zlecenie_higgsfield": "9fd243c2-1fee-4ddb-a28c-f28aa3b305d2"
+  },
+  {
+   "id": "czas_klik2",
+   "strzal": "czas",
+   "opis": "drugi klik, wszystko zamiera",
+   "model": "mirelo_text_to_sfx_2",
+   "dlugosc_zamowiona_s": 1,
+   "prompt": "One crisp metallic watch click with an icy glassy freeze shimmer that hangs in the air. Immediate attack. Video game sound effect.",
+   "bez": "speech, voice, music, melody, ticking, background noise",
+   "zlecenie_higgsfield": "6838a10f-6b99-4ba4-848f-f46867e83ff3"
+  },
+  {
+   "id": "czas_cofanie",
+   "strzal": "czas",
+   "opis": "czas się cofa",
+   "model": "mirelo_text_to_sfx_2",
+   "dlugosc_zamowiona_s": 2,
+   "prompt": "Time rewinds: a reversed whoosh with reversed debris and fast backwards clock ticking that speeds up and grows louder to the end. Video game sound effect.",
+   "bez": "speech, voice, music, melody, background noise",
+   "zlecenie_higgsfield": "f2193723-ba21-4a1e-80c5-b653102b5a31"
+  },
+  {
+   "id": "czas_zlozenie",
+   "strzal": "czas",
+   "opis": "tarcza składa się z powrotem",
+   "model": "mirelo_text_to_sfx_2",
+   "dlugosc_zamowiona_s": 0.8,
+   "prompt": "Heavy stone and brass clock parts lock back into place: one solid mechanical clunk with a short metallic ring. Immediate attack.",
+   "bez": "speech, voice, music, background noise",
+   "zlecenie_higgsfield": "11dbd99c-36a3-40f7-adc4-e47553911cfb"
+  },
+  {
+   "id": "czas_zatrzask",
+   "strzal": "czas",
+   "opis": "zegarek się zamyka",
+   "model": "mirelo_text_to_sfx_2",
+   "dlugosc_zamowiona_s": 0.4,
+   "prompt": "An old brass pocket watch lid snaps shut: one crisp small metallic snap. Close, dry, immediate attack.",
+   "bez": "speech, voice, music, ticking, background noise",
+   "zlecenie_higgsfield": "27d31882-473d-4928-b6f5-c9779cbfdb4b"
+  },
+  {
+   "id": "wstawka_szklo",
+   "strzal": "wspolny",
+   "opis": "tablica rozsypuje się przy kopnięciu",
+   "model": "mirelo_text_to_sfx_2",
+   "dlugosc_zamowiona_s": 0.9,
+   "prompt": "A pane of light bursts into glittering glass pieces: a short bright shatter with a crisp attack and a quick sparkling tail. Video game sound effect.",
+   "bez": "speech, voice, music, melody, background noise",
+   "zlecenie_higgsfield": "f1195127-d756-42ca-b529-855747591a46"
+  },
+  {
+   "id": "sonic_ladowanie_b",
+   "strzal": "sonic",
+   "opis": "narastanie przed kopnięciem (druga próba)",
+   "model": "mirelo_text_to_sfx_2",
+   "dlugosc_zamowiona_s": 2.4,
+   "prompt": "Synth power up riser: a bright pulsing electronic tone sweeps from low to very high pitch, the pulses get faster and faster, louder and louder until the very end. Clear mid and high frequencies.",
+   "bez": "speech, voice, rumble, wind, fade out, background noise",
+   "zlecenie_higgsfield": "9890260d-a111-4b2d-964e-6b63f6341a7d"
+  },
+  {
+   "id": "lapa_ryk_b",
+   "strzal": "nine",
+   "opis": "ryk tygrysa (druga próba)",
+   "model": "mirelo_text_to_sfx_2",
+   "dlugosc_zamowiona_s": 1.4,
+   "prompt": "A real tiger roars loudly once, close to the microphone, clear throaty animal roar with rasp, aggressive.",
+   "bez": "wind, rumble, explosion, human voice, music, background noise",
+   "zlecenie_higgsfield": "e0b3b598-d161-41c0-896a-1550ad4fc427"
+  },
+  {
+   "id": "tusz_ryk_b",
+   "strzal": "tusz",
+   "opis": "ryk smoka (druga próba)",
+   "model": "mirelo_text_to_sfx_2",
+   "dlugosc_zamowiona_s": 1.8,
+   "prompt": "A dragon creature screams one long majestic roar: clear throaty monster voice that rises and then falls in pitch, raspy, close, with a cave echo.",
+   "bez": "wind, rumble, explosion, human voice, music, background noise",
+   "zlecenie_higgsfield": "e7c1bf79-56d7-46e6-931f-d50db37ce944"
+  },
+  {
+   "id": "czas_echo_b",
+   "strzal": "czas",
+   "opis": "kopnięcie złotego echa (druga próba)",
+   "model": "mirelo_text_to_sfx_2",
+   "dlugosc_zamowiona_s": 0.7,
+   "prompt": "A crisp football kick with a glassy chime on top: short leather snap and a bright shimmering echo tail. Clear mid and high frequencies, immediate attack.",
+   "bez": "rumble, explosion, speech, voice, music, multiple hits, background noise",
+   "zlecenie_higgsfield": "cace572a-6748-4b2b-89a6-804aeb496a0d"
+  },
+  {
+   "id": "miau_b",
+   "strzal": "wspolny",
+   "opis": "kotek miauczy (druga próba, drugi model)",
+   "model": "seed_audio",
+   "dlugosc_zamowiona_s": null,
+   "prompt": "A real young cat says one short friendly meow, natural and warm, medium pitch, close microphone. Clean sound effect, about 0.7 seconds long, a single event, no speech, no human voice, no words, no background music, no background noise.",
+   "bez": "",
+   "zlecenie_higgsfield": "e3569c3e-ad91-4071-83e4-b97765ce4902"
+  },
+  {
+   "id": "mruk_b",
+   "strzal": "wspolny",
+   "opis": "kotek mruczy zadowolony (druga próba, drugi model)",
+   "model": "seed_audio",
+   "dlugosc_zamowiona_s": null,
+   "prompt": "A real happy cat purrs contentedly, soft warm rhythmic purring, close microphone. Clean sound effect, about 1.5 seconds long, no speech, no human voice, no words, no background music, no background noise.",
+   "bez": "",
+   "zlecenie_higgsfield": "81e340d1-a49e-4048-a47f-6aaacd3cfee2"
+  },
+  {
+   "id": "lapa_ryk_c",
+   "strzal": "nine",
+   "opis": "ryk tygrysa (trzecia próba, drugi model)",
+   "model": "seed_audio",
+   "dlugosc_zamowiona_s": null,
+   "prompt": "One mighty tiger roar, deep chest and raspy throat, clearly a big cat, heroic and powerful. Clean video game sound effect, about 1.2 seconds long, a single event, no speech, no human voice, no words, no background music, no background noise.",
+   "bez": "",
+   "zlecenie_higgsfield": "93878258-78e0-463e-bf70-49da54ebdde0"
+  },
+  {
+   "id": "tusz_ryk_c",
+   "strzal": "tusz",
+   "opis": "ryk smoka (trzecia próba, drugi model)",
+   "model": "seed_audio",
+   "dlugosc_zamowiona_s": null,
+   "prompt": "One majestic ancient dragon roar, very deep and huge with a rolling throaty growl, powerful but not screechy, short cave echo. Clean video game sound effect, about 1.6 seconds long, a single event, no speech, no human voice, no words, no background music, no background noise.",
+   "bez": "",
+   "zlecenie_higgsfield": "7eea5e5c-9cee-4abd-bd65-fd4fa2fa8914"
+  }
+ ]
+}

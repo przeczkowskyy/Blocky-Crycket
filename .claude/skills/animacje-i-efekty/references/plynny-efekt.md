@@ -184,3 +184,9 @@ python -B tools/szkic_vfx.py film <Efekt> <folder poza repo>            # dział
 - [ ] Światło i bloom mają szczyt w tej samej chwili co trafienie.
 - [ ] Obejrzane w Play klatka po klatce i w normalnym tempie.
 - [ ] Szew pętli zmierzony.
+
+## Dźwięk do efektu (`swiat/strzaly_dzwiek`)
+- Chwile dźwięków bierz z kodu animacji (U1, U2, tabela `MAPA` kotka, wzór odbić piłki), nie z filmu. Nagranie wyprzedza czas animacji o 50–70 ms i trzeba to zmierzyć.
+- Uderzeniom z generatora dorób składowe 100–1400 Hz, bo telefon nie gra basu. Tuż przed kopnięciem i golem ścisz wszystko, co gra.
+- Cofanie czasu i narastanie to najprościej ten sam dźwięk puszczony wspak.
+- Głosy zwierząt: Seed Audio 1.0. Uderzenia, szkło, ogień, tykanie: Mirelo SFX 2.0. Zasady i kolejność poleceń: `swiat/strzaly_dzwiek/README.md`.
