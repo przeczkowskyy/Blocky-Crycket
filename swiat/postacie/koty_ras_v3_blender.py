@@ -87,6 +87,7 @@ def material(png):
     tx.image, tx.interpolation = img, "Linear"
     nt.links.new(tx.outputs["Color"], bsdf.inputs["Base Color"])
     bsdf.inputs["Roughness"].default_value = 0.8
+    mat.use_backface_culling = True                         # jak w Roblox: tył ściany niewidoczny, więc dziurę widać w renderze
     if "Specular IOR Level" in bsdf.inputs:
         bsdf.inputs["Specular IOR Level"].default_value = 0.12
     return mat
@@ -112,6 +113,7 @@ def siatka(nazwa, s, mat):
 
 def _mat_koloru(hexk):
     m = BP.material_prosty("Oslona_" + hexk, hexk, 0.78)
+    m.use_backface_culling = True
     return m
 
 

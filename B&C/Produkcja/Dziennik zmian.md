@@ -16,6 +16,7 @@ Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i n
 - **Zrobione:** gładki elf według wzoru: kreskówkowe oczy, włosy w pasmach z warkoczami, uszy z pędzelkami, puszysty ogon. Kości, klipy, chwyty i wymiary bez zmian.
 - **Poprawki Pawła:** oczy mniej realistyczne, włosy zdjęte z czoła.
 - **Sprawdzone:** 47 zestawów zbroi na modelu i w klipach oraz 20 broni i tarcz. W dwóch opaskach włosy wystają najwyżej o 0,03 studa, a rękawica w skoku wchodzi w głowę o 0,034 głębiej niż dziś.
+- **Poprawka po zgłoszeniu drugiej sesji Pawła:** środki oczu, liścia i dekoltu miały ściany w złą stronę (w Roblox byłyby dziury). Naprawione, makieta wyrenderowana ponownie, zbroje i broń bez zmian.
 - **Niesprawdzone:** 41 zestawów, których plików nie ma na tym komputerze, Studio i telefon.
 - **Otwarte:** zgoda Pawła na elfa. Potem pozostałe rasy, wgranie i podmiana w grze.
 - **Pliki:** `swiat/postacie/koty_ras_v3.py`, `koty_ras_v3_blender.py`, `koty_ras_v3_plansza.py`, `wynik/koty_ras_v3/elf_*`; notatki [[Rasy jako koty — referencje]], [[Zadania]].
