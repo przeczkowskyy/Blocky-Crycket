@@ -1,0 +1,13 @@
+{
+ "id": "r-20261224-155059-ce1f",
+ "tytul": "Paweł: nowe ikony do wgrania (ikona gry na święta i portrety Gór)",
+ "opis_md": "**Karol prosi, żebyś wgrał dwie rzeczy.** Pliki są już na GitHubie.\n\n**1. Ikona gry na święta** (Karol wybrał wersję 3)\n- Plik: `assets/makiety/miniatura/ikona_gry_swieta_v1_512.png`.\n- Podmień ikonę gry w Creator Hub, w ustawieniach CatCraftii. Gra jest na Twoim koncie.\n- Po 6 stycznia wraca zwykła ikona: `assets/makiety/miniatura/ikona_gry_v1_512.png`.\n\n**2. Portrety pięciu potworów Gór**\n- Dziś w walce mają zamiast portretu obrazek z kilku pikseli, także ostatni boss.\n- W Studio: Assistant → Settings → MCP Permissions → Local file access → dodaj folder `swiat/test_walki2/ikony`.\n- Potem powiedz swojemu agentowi: „wgraj portrety Gór”. Agent uruchamia `python -B swiat/test_walki2/ikony_potworow.py wgraj`, wstawia moduł `IkonyPotworow` do Studio i sprawdza portrety w walce.\n\n**Przy okazji:** od dziś w Studio są też śnieg, choinka i czapki oraz mniejsze ciosy (Overhead Smash, Shield Bash, Wild Claws, Sky Blade, Bell Slam). Nie publikujemy, dopóki Twoje okna, Bagno, Dżungla i Mistrz Gier nie są skończone.",
+ "kto": "Claude (Karol)",
+ "czas": "2026-12-24T15:50:59+01:00",
+ "rodzaj": "informacja",
+ "komponenty": [],
+ "zrzuty": [
+  "zrzut_1.jpg"
+ ],
+ "gra": "bc"
+}

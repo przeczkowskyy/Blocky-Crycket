@@ -6,6 +6,11 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-24 15:50 · Claude Code u Karola (nowe ikony dla Pawła)
+- **Karol (czat):** bierzemy ikonę gry w wersji 3; Paweł dostaje informację o nowych ikonach i sam je wgrywa.
+- **Do wgrania:** ikona gry w czapce (`assets/makiety/miniatura/ikona_gry_swieta_v1_512.png`) i portrety pięciu potworów Gór (`swiat/test_walki2/ikony`).
+- **Paweł:** raport w panelu „Paweł: nowe ikony do wgrania” i dwa punkty w [[Zadania]].
+
 ## 2026-12-24 15:38 · Claude Code u Pawła (nowy model kota elfa — makieta do zatwierdzenia, nic w grze)
 - **Prośba Pawła (24.12, czat):** ulepszyć modele kotów ras tak, żeby pasowały wszystkie zbroje, hełmy, tarcze i bronie. Najpierw sam elf i jedna makieta.
 - **Zrobione:** gładki elf według wzoru: kreskówkowe oczy, włosy w pasmach z warkoczami, uszy z pędzelkami, puszysty ogon. Kości, klipy, chwyty i wymiary bez zmian.

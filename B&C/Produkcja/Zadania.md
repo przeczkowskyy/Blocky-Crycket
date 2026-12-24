@@ -11,8 +11,8 @@ tags: [produkcja, zadania]
   - [x] Śnieg, choinka na placu, czapki u mieszkańców — w Studio, próba w Play 7/7 · #gra/bc · ✅ 2026-12-24
   - [x] Czapki od nowa: gładki model z Blendera zamiast klocków (uwaga Karola) — w Studio · #gra/bc · ✅ 2026-12-24
   - [x] Mniejsze efekty: Overhead Smash, Shield Bash, Wild Claws, Sky Blade, Bell Slam — w Studio · #gra/bc · ✅ 2026-12-24
-  - [ ] Portrety pięciu potworów Gór w walce (Karol: „Ostatni boss nie ma ikony”) — obrazy gotowe w `swiat/test_walki2/ikony`, czekają na zgodę na folder w Studio · #gra/bc
-  - [ ] Ikona gry w czapce Mikołaja — trzy wersje gotowe, wybór Karola, potem podmiana · #gra/bc
+  - [ ] Portrety pięciu potworów Gór w walce (Karol: „Ostatni boss nie ma ikony”) — obrazy gotowe w `swiat/test_walki2/ikony`, wgrywa **Paweł** (Karol 24.12: „on wrzuci”): zgoda na ten folder w Studio, potem agent: `ikony_potworow.py wgraj` i moduł `IkonyPotworow` do Studio · #gra/bc
+  - [ ] Ikona gry w czapce Mikołaja — Karol wybrał wersję 3, wgrywa **Paweł** (gra jest na koncie Pawła): `assets/makiety/miniatura/ikona_gry_swieta_v1_512.png` · #gra/bc
   - [ ] Po 6 stycznia 2027 przywrócić zwykłą ikonę gry (`assets/makiety/miniatura/ikona_gry_v1.jpg`); śnieg, choinka i czapki znikają same · #gra/bc
 - [ ] **Lista Pawła z 24.12 (22 punkty, zatwierdzona na czacie: „dobra dawaj rob”)** · agenci Pawła · #wysoki · #gra/bc
   - [ ] 1. Przyciski przy przejściu przez krainy: prawdziwe UI Candy zamiast rysowanych kodem · #gra/bc

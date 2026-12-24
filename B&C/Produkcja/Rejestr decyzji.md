@@ -2385,4 +2385,5 @@ Gra: bc
 - **Wybór agenta (można zmienić):** choinka z prezentami na placu, czapki u mieszkańców, koniec eventu sam z siebie 7 stycznia 2027 o 1:00 polskiego czasu; w arenach walki śnieg jest rzadszy.
 - **Czego event nie zmienia:** walut, nagród, szans i światła mapy.
 - **Miara dla efektów (agent):** w chwili ciosu ma być widać kota. Zmienione: Overhead Smash, Shield Bash, Wild Claws, Sky Blade i Bell Slam.
+- **Ikona gry:** wersja 3, kot w samej czapce Mikołaja z uszami na wierzchu (Karol 2026-12-24, czat: „Wzieliśmy wersję 3”). Wgrywa ją Paweł. Plik: `assets/makiety/miniatura/ikona_gry_swieta_v1_512.png`.
 - **Dla Pawła:** kolory, przedmioty i czasy z arkuszy (D-326) zostały; zmieniły się rozmiar, miejsce i liczba klocków.
