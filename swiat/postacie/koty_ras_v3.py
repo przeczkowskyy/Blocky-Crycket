@@ -236,7 +236,7 @@ def platek(kontur, srodek, zf, off, kopula=0.0, kolor="biel", T=0.6, pier=3):
     z = zf(XY[:, 0], XY[:, 1]) + off + kopula * (1 - rr ** 2)
     z[-len(K):] -= off + 0.02                                    # rąbek schodzi pod powierzchnię
     m = len(K)
-    F = [(0, 1 + j, 1 + (j + 1) % m) for j in range(m)]
+    F = [(0, 1 + (j + 1) % m, 1 + j) for j in range(m)]          # kolejność jak w krata(): Roblox nie rysuje tyłu ścian
     F += [tuple(1 + v for v in f) for f in krata(pier + 1, m, True)]
     t = T(XY[:, 0], XY[:, 1], rr) if callable(T) else T
     return Czesc(np.column_stack([XY, z]), F, kolor, t, zewn=(0, 0, 1))
@@ -855,6 +855,17 @@ def _glowa(k):
     return "Head" if k in ("LeftEar", "RightEar") else k
 
 
+def niezgodne(V, F):
+    """Ile krawędzi ma po obu stronach ściany o przeciwnym kierunku (w Roblox jedna z nich byłaby dziurą)."""
+    inv = np.unique(np.round(V, 5), axis=0, return_inverse=True)[1].ravel()
+    G = inv[np.asarray(F, int)]
+    G = G[(G[:, 0] != G[:, 1]) & (G[:, 1] != G[:, 2]) & (G[:, 0] != G[:, 2])]
+    kr = {}
+    for a, b in np.concatenate([G[:, [0, 1]], G[:, [1, 2]], G[:, [2, 0]]]).tolist():
+        kr.setdefault((min(a, b), max(a, b)), []).append(a < b)
+    return sum(1 for v in kr.values() if len(v) == 2 and v[0] == v[1])
+
+
 def obwiednia(rasa, wypisz=True):
     """Najdalsze wysunięcie każdej nowej siatki poza dzisiejsze bryły tej samej kości (stud)."""
     S, p, bryly, W0 = stary(rasa)
@@ -869,6 +880,8 @@ def obwiednia(rasa, wypisz=True):
     if wypisz:
         for k, (x, u, gdzie, tr) in wyn.items():
             print("%-18s poza obwiednią najdalej %.3f (powierzchni > 0,02: %4.1f%%) w %s | %d trójkątów" % (k, x, 100 * u, gdzie, tr))
+        zle = {kl: n for kl, s in siatki(rasa).items() if (n := niezgodne(s["V"], s["F"]))}
+        print("ściany w złą stronę:", zle or "0 krawędzi")
         print("razem trójkątów:", sum(v[3] for v in wyn.values()), "| siatek:", len(wyn), "| dzisiejszy kot: brył", len(bryly))
     return wyn
 
