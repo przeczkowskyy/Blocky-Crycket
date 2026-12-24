@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "pawel",
  "nazwa": "Paweł",
- "aktualizacja": "2026-12-24T20:59:21+01:00",
+ "aktualizacja": "2026-12-24T21:00:54+01:00",
  "prace": [
   {
    "id": "bronie-v3-las",
@@ -57,10 +57,10 @@
    "id": "pety-v3-bagno",
    "tytul": "Pety v3: poprawki Lasu i Bagno",
    "stan": "w_toku",
-   "etap": "budowa Bagna",
+   "etap": "poprawki po kontroli, pełna budowa",
    "start": "2026-12-24T20:43:39+01:00",
    "koniec_szacowany": "2026-12-24T22:13:39+01:00",
-   "aktualizacja": "2026-12-24T20:52:47+01:00",
+   "aktualizacja": "2026-12-24T21:00:34+01:00",
    "obszary": [
     "swiat/postacie/pety_v3*.py",
     "swiat/postacie/wynik/pety_v3/**"
@@ -94,6 +94,20 @@
    "obszary": [
     "src/client/OknoUlepszania.luau",
     "src/client/OknoKuzniClient.client.luau"
+   ],
+   "kto": "Claude (przeczkowskyy)",
+   "komputer": "0c03c4ec"
+  },
+  {
+   "id": "walka-wdrozenie",
+   "tytul": "Walka: sprawdzenie i wstawienie ciosow, unikow i dymkow do Studio",
+   "stan": "w_toku",
+   "start": "2026-12-24T21:00:54+01:00",
+   "koniec_szacowany": "2026-12-24T22:00:54+01:00",
+   "aktualizacja": "2026-12-24T21:00:54+01:00",
+   "obszary": [
+    "swiat/test_walki2/zrodla/*",
+    "studio:TestWalki2"
    ],
    "kto": "Claude (przeczkowskyy)",
    "komputer": "0c03c4ec"
