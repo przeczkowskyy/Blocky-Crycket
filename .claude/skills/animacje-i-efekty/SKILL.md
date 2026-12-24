@@ -1,6 +1,6 @@
 ---
 name: animacje-i-efekty
-description: Animacje i efekty w Roblox w stylu Candy Sky (BLOCKY & CRYCKET) — klipy petów i postaci (zamach, zgniecenie, zawis, mruganie), efekty rzadkości (cząstki, smugi, fale, słup światła, wyrastające kryształy), rytm „zbieranie → szczyt → gaśnięcie”, drabina rzadkości, efekty walki (zamach, pocisk, trafienie, zatrzymanie klatki, drgnięcie kamery), budżet na telefony i podgląd klatka po klatce w Studio bez Play. Użyj ZAWSZE, gdy robisz albo poprawiasz animację, klip, popis, efekt, VFX, ParticleEmitter, Beam, Trail, poświatę, falę, wybuch, aurę, efekt epicki lub legendarny, wyklucie, ulepszenie, nagrodę, umiejętność, cios, pocisk, trafienie albo walkę — także gdy ktoś mówi „ożyw to”, „dodaj efekty”, „ma wyglądać mega”, „nudne”, „sztywne”, „pety”, „juice”.
+description: Animacje i efekty w Roblox w stylu Candy Sky (BLOCKY & CRYCKET) — klipy petów i postaci (zamach, zgniecenie, zawis, mruganie), efekty rzadkości (cząstki, smugi, fale, słup światła, wyrastające kryształy), rytm „zbieranie → szczyt → gaśnięcie”, drabina rzadkości, efekty walki (zamach, pocisk, trafienie, zatrzymanie klatki, drgnięcie kamery), budżet na telefony i podgląd klatka po klatce w Studio bez Play. Użyj ZAWSZE, gdy robisz albo poprawiasz animację, klip, popis, efekt, VFX, szkic efektu, efekt z promptu lub arkusza klatek, ParticleEmitter, Beam, Trail, smugę, bloom, poświatę, falę, wybuch, aurę, efekt epicki lub legendarny, wyklucie, ulepszenie, nagrodę, umiejętność, cios, pocisk, trafienie albo walkę — także gdy ktoś mówi „ożyw to”, „dodaj efekty”, „ma wyglądać mega”, „nudne”, „sztywne”, „pety”, „juice”.
 ---
 
 # Animacje i efekty (BLOCKY & CRYCKET)
@@ -11,10 +11,12 @@ Wypracowane 15.12.2026 na piętnastu petach (polecenia Pawła). Wzorcowe pliki:
 - `swiat/pety_proba/podglad_candy.py`, `plansza_klipow.py` — podgląd w Edit; `testy/proba_efektow.py` — próba w Play; `testy/film_petow.py` — filmy petów z Play.
 
 **Walka i umiejętności** (zamach, pocisk, trafienie, zatrzymanie klatki, kamera): [references/walka.md](references/walka.md) — przeczytaj przed każdym efektem walki.
+**Płynność, warstwy, smugi, światło i pętla** (założenia Pawła z 24.12.2026): [references/plynny-efekt.md](references/plynny-efekt.md) — przeczytaj przed każdym nowym efektem i przed efektem z promptu albo arkusza klatek.
 Przepisy z liczbami: [references/przepisy-roblox.md](references/przepisy-roblox.md). Źródła: [references/zrodla.md](references/zrodla.md).
 
 ## Czego chcą ludzie
 - **Bez kolczastych gwiazdek i rozbłysków** (Paweł: „zrezygnujmy z tego rozbłysku śmiesznego gwiazdki”). Zamiast nich: miękkie światło, fale, iskry, słup światła, konfetti albo liście od Epic wzwyż.
+  Na arkuszu Pawła z 24.12 są za to obrysowane gwiazdki o zaokrąglonych rogach i miękkie światełka. Rób je, gdy pokazuje je arkusz; kolczasty rozbłysk zamiast szczytu dalej odpada.
 - **Drabina rzadkości** (Paweł 29.11: „legendarne lepsze, epickie mniejsze, pozostałe tylko niezbędne animacje ruchu”):
 
 | Rzadkość | Ruch | Efekt stały | Popis |
@@ -24,6 +26,18 @@ Przepisy z liczbami: [references/przepisy-roblox.md](references/przepisy-roblox.
 | Legendary | + „popis” | łuna z pierścieniem, orbity ze wstęgami, ślad w marszu | 2 fale, słup, rzeczy wyrastające z ziemi, konfetti |
 
 - **Efekt opowiada, kim jest pet.** Najpierw jedno zdanie („sowa woła świetliki”, „jelonek budzi las”), potem cząstki. Krąg i kulki w kolorze rzadkości to za mało.
+
+## Jak efekt ma się zachowywać (prompt Pawła, 24.12.2026)
+1. **Żyje w każdej klatce.** Każdy element ma własny tor, tempo i chwilę startu. Nic nie stoi i nic nie powtarza się identycznie.
+2. **Ruch jest ciągły.** Miękkie przyspieszanie i hamowanie, bez drżenia, migotania i teleportów.
+3. **Warstwy mają głębię.** Poświata, kształt główny, linie ruchu, obiekty 3D, iskry, ziemia, światło — każda w innym tempie.
+4. **Szybkie rzeczy ciągną miękkie smugi**, które zwężają się i gasną.
+5. **Elementy reagują na siebie.** Łuk porywa gwiazdki, wybuch je rozrzuca. Ten sam obiekt przechodzi przez wszystkie fazy.
+6. **Światło i bloom idą za energią** i mają szczyt razem z trafieniem.
+7. **Pętla nie ma szwu**, a kamera nie udaje ruchu.
+8. **Jakość ruchu jest ważniejsza niż liczba cząstek.**
+
+Sposób: cały efekt to funkcja czasu `ustaw(t)`, a nie zmiany dodawane co klatkę. Szczegóły i wzór kodu: [references/plynny-efekt.md](references/plynny-efekt.md).
 
 ## Kolejność pracy
 1. Zdanie o postaci i jeden kadr szczytu. Wzorem wyglądu jest ikona 2D, którą widzi gracz.
@@ -64,6 +78,7 @@ Przepisy z liczbami: [references/przepisy-roblox.md](references/przepisy-roblox.
 - **Tło efektu w barwach mapy znika.** Zielone drzewo w Lesie i piaskowa piramida na Pustyni były w Play niewidoczne, choć na podglądzie wyglądały dobrze. Weź barwę, której w tej krainie nie ma (różowe drzewo, niebieska piramida).
 - **Przygaszanie świata filtrem** (`ColorCorrectionEffect`) do 70% robi szarą mgłę także na efekcie. Zostaw ok. 80% i podnieś `Saturation` i `Contrast` do 0,1–0,2. Złota łuna przed tłem też działa jak mgła — daj ją za tło.
 - **Kolor rzadkości mieszany z barwą dopełniającą** (złoto na błękicie, złoto na fiolecie) daje szarość albo brąz. Zmieniaj wybrane bryły w całości, nie wszystkie po trochu.
+- **`Beam` widać w Edit, a w Play znika.** `SetTextureOffset` ginie po ponownym włączeniu `Enabled`: ustawiaj go przy każdym włączeniu. Bloom w Play też jest mocniejszy (szkic ataku, 24.12).
 - **Efekt zasłania postać.** Na szczycie sylwetka ma być czytelna. Liście i błysk trzeba było zmniejszyć o połowę.
 
 ## Budżet (telefony)
@@ -94,5 +109,6 @@ Luau musi przejść nasz parser: bez `...` na poziomie pliku i bez rzutowania `:
 - [ ] Na szczycie widać twarz postaci.
 - [ ] Kolory są widoczne na trawie **i** na jasnym bruku.
 - [ ] Legendarny jest wyraźnie mocniejszy od epickiego.
+- [ ] Żaden element nie stoi, nie skacze i nie pojawia się nagle; szew pętli sprawdzony.
 - [ ] Obejrzane w Play: stanie, popis, marsz. Konsola bez błędów.
 - [ ] Wiadomo, jak to cofnąć.

@@ -1,0 +1,31 @@
+{
+  "name": "Szkic - Epicki Atak Candy Sky",
+  "tree": {
+    "$className": "DataModel",
+    "Workspace": {
+      "$className": "Workspace",
+      "$properties": { "FallenPartsDestroyHeight": -500, "StreamingEnabled": false }
+    },
+    "Lighting": {
+      "$className": "Lighting",
+      "$properties": {
+        "ClockTime": 0, "Brightness": 0.9, "GlobalShadows": false,
+        "Ambient": [0.36, 0.27, 0.56], "OutdoorAmbient": [0.36, 0.27, 0.56],
+        "EnvironmentDiffuseScale": 0.2, "EnvironmentSpecularScale": 0.4,
+        "Technology": "Future"
+      }
+    },
+    "ReplicatedStorage": {
+      "$className": "ReplicatedStorage",
+      "Atak": { "$path": "zrodla/Atak" }
+    },
+    "Players": { "$className": "Players", "$properties": { "CharacterAutoLoads": false } },
+    "StarterPlayer": {
+      "$className": "StarterPlayer",
+      "StarterPlayerScripts": {
+        "$className": "StarterPlayerScripts",
+        "Pokaz": { "$path": "zrodla/Pokaz.client.luau" }
+      }
+    }
+  }
+}

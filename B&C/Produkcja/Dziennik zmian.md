@@ -6,6 +6,15 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-24 13:13 · Claude Code u Pawła (szkic „Epicki Atak” i nowe zasady w skillu efektów — nic w grze)
+- **Prośba Pawła (24.12, czat):** szkic ataku w stylu Candy Sky według promptu i arkusza 12 klatek, „nie dodawaj do gry”; potem ulepszyć skill efektów o założenia z tego promptu.
+- **Szkic:** osobny plik, poza wspólnym miejscem w Studio. Ładowanie, wielki łuk z cukierkiem, fala, wybuch i obłok; atak 1,2 s, pętla 2,3 s.
+- **Skill:** jak efekt ma się zachowywać (ciągły ruch, warstwy, smugi, reakcje, światło i bloom, pętla bez szwu), sposób budowy, pułapki i lista kontrolna.
+- **Sprawdzone:** Play na komputerze Pawła, 60 kl./s, szew pętli zmierzony.
+- **Niesprawdzone:** telefon i jasna kraina. Szkic ma ok. 170 wstęg w szczycie, więc do gry trzeba go odchudzić.
+- **Otwarte:** czyj to ma być atak i czy w ogóle wchodzi do gry (decyzja Pawła albo Karola).
+- **Pliki:** skill `animacje-i-efekty` (`SKILL.md`, `references/plynny-efekt.md`, `references/zrodla.md`), `swiat/atak_cukierkowy/` (kod szkicu; plik `.rbxl` i film tylko u Pawła).
+
 ## 2026-12-24 12:54 · Claude Code u Karola (marketing: scenariusz serialu „Dad Went to Get Milk”)
 - **Prośba Karola (24.12, czat):** serial w stylu brainrot z naszymi postaciami, z rodziną, mocnym początkiem i poczuciem „co dalej?”; potem: podkręcić grafikę, dać filmowy widok i obróbkę koloru.
 - **Jest (propozycja):** obsada, zasady świata, osiem odcinków, scenariusz odcinka 1 (ok. 48 s, 12 ujęć), wygląd filmowy, koszt i próg po dwóch odcinkach.

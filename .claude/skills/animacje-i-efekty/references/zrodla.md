@@ -28,3 +28,5 @@ Poradniki dotyczą Unity i Unreal; wątki DevForum o walce (1113871, 1342154, 15
 wartości startowe autorów, nie zmierzone normy.
 
 Zasady streszczone własnymi słowami, bez kopiowania kodu. Przepisy i pułapki z `SKILL.md` pochodzą z naszych prób w Studio.
+
+**Płynny efekt (`plynny-efekt.md`, 24.12.2026):** założenia pochodzą z promptu i arkusza 12 klatek Pawła (czat), a przepisy i pułapki z naszego szkicu `swiat/atak_cukierkowy`.
