@@ -2387,3 +2387,14 @@ Gra: bc
 - **Miara dla efektów (agent):** w chwili ciosu ma być widać kota. Zmienione: Overhead Smash, Shield Bash, Wild Claws, Sky Blade i Bell Slam.
 - **Ikona gry:** wersja 3, kot w samej czapce Mikołaja z uszami na wierzchu (Karol 2026-12-24, czat: „Wzieliśmy wersję 3”). Wgrywa ją Paweł. Plik: `assets/makiety/miniatura/ikona_gry_swieta_v1_512.png`.
 - **Dla Pawła:** kolory, przedmioty i czasy z arkuszy (D-326) zostały; zmieniły się rozmiar, miejsce i liczba klocków.
+
+### D-336 Sklep premium: wygląd z makiety 48, ceny jajka i sety do ulepszania
+✅ zatwierdzona · monetyzacja / sklep / UI · 2026-12-24 · źródło: Paweł na czacie z agentem 24.12: „1 tak 2 tak 3 poprawa karty podpowiedzi jak w eq oraz literki przed statystykamio zeby set tez mozna bylo uleszpyc 4 tak” · zdecydował: Paweł 2026-12-24
+Gra: bc
+- **Wygląd:** okno sklepu, jajko STARCANDY EGG z sześcioma petami i szansami oraz sety LIONHEART, KITSUNE i PRISM ARCHMAGE zostają jak na makiecie `assets/makiety/candy-sky/48*.jpg`.
+- **Ceny jajka:** 99 / 449 / 799 Robuxów za 1 / 5 / 10 sztuk. Uzupełnia D-332.
+- **Sety:** części można ulepszać jak zwykłe przedmioty. Uzupełnia D-333. Agent proponował sety bez ulepszania.
+- **Podpowiedź przedmiotu w sklepie:** ta sama karta co w ekwipunku, z literką oceny przed każdą statystyką.
+- **Grafiki:** zgoda na wgranie grafik sklepu, 15 ikon petów i poprawionej białej pigułki do Roblox.
+- **Siła setu:** limit z D-333 (ok. 2,4 godziny oszczędzonej gry) dalej obowiązuje, więc przez ulepszanie set startuje trochę słabszy.
+- **Jeszcze bez zgody:** wgranie modeli 3D, założenie produktów w Roblox i włączenie sprzedaży.
