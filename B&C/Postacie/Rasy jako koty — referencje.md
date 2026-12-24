@@ -14,6 +14,15 @@ tags: [postacie, rasy, kot-mag, modele]
 - Wymiary, kości i klipy zawsze z `swiat/postacie/kot_mag.py` (wariant = nowy plik, który wczytuje Kota-Maga i zmienia paletę oraz dodaje cechy; pliku Karola nie zmieniamy).
 - Dwie wersje każdej rasy (Paweł 23.11): w pełnym stroju jak na referencji i w stroju podstawowym (koszulka i spodenki, bez przedmiotów).
 
+## Gładkie modele v3, na razie elf (24.12, czeka na zgodę Pawła)
+Paweł 24.12: ulepszyć modele kotów ras; najpierw sam elf i makieta, reszta ras i gra dopiero po „zatwierdzam”.
+- **Makieta:** `swiat/postacie/wynik/koty_ras_v3/elf_makieta.jpg` (dziś i nowy w tych samych ujęciach, wzór, trzy zbroje, wynik kontroli). Nic nie jest wgrane do gry.
+- **Uwagi Pawła do pierwszej wersji (dotyczą też następnych ras):** oczy mają być kreskówkowe, nie realistyczne; włosy nie mogą leżeć na czole.
+- **Budowa:** 29 gładkich siatek zamiast 112 klocków, ok. 20,9 tys. trójkątów, jedna tekstura z kolorami. Kości, klipy, chwyty i wymiary bez zmian. Pliki: `swiat/postacie/koty_ras_v3.py`, `koty_ras_v3_blender.py`, `koty_ras_v3_plansza.py`.
+- **Zasada pasowania zbroi:** nowe ciało nie wystaje poza dzisiejsze i nie jest od niego wyraźnie mniejsze tam, gdzie widać wnętrze zbroi. Nazwy części włosów i uszu zostają, bo po nich hełmy chowają włosy.
+- **Kontrola:** 47 z 88 zestawów ma pliki na komputerze Pawła. W 45 nic nie przebija; pod opaskami `bagno_lowca_wazek` i `dzungla_banan` włosy wystają najwyżej o 0,03 studa, a rękawica w skoku wchodzi w głowę o 0,034 głębiej niż dziś. Broń i tarcze: 20 sprawdzonych, żadna gorzej niż dziś.
+- **Niesprawdzone:** 41 zestawów bez plików (Pustynia, Góry, epickie i legendarne z Lasu, dwa z Dżungli, trzy Unique) oraz wygląd w Studio i na telefonie. Zrobić przed podmianą w grze.
+
 ## Baza bliżej referencji (25.11)
 Paweł 25.11: „żeby modele kotów bardziej przypominały te z Higgsfielda” i „popraw bazowe modele, a nie tylko dodatki”. Zrobione w naszych plikach (`swiat/postacie/kot_demon.py`, `koty_ras.py`), plik Karola `kot_mag.py` bez zmian — kości i klipy te same:
 - **Baza (wszystkie rasy, także demon i człowiek):** większe uszy mocniej odchylone na boki (wystają poza rondo, jak na referencjach), szersze rondo kapelusza, większa kolorowa tęczówka ze źrenicą, jasna lamówka pod peleryną. Funkcje `ulepsz_baze`, `szersze_rondo`, `obszycie_peleryny` w `kot_demon.py`.
