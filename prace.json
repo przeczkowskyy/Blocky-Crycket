@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "pawel",
  "nazwa": "Paweł",
- "aktualizacja": "2026-12-24T22:50:28+01:00",
+ "aktualizacja": "2026-12-24T22:51:25+01:00",
  "prace": [
   {
    "id": "bronie-v4-luk",
@@ -72,10 +72,10 @@
    "id": "pety-v3-gory",
    "tytul": "Pety v3: Gory i Lodowiec",
    "stan": "w_toku",
-   "etap": "Gory: poprawki 1, Lodowiec: poprawki 1",
+   "etap": "ostatnia runda poprawek",
    "start": "2026-12-24T22:22:20+01:00",
-   "koniec_szacowany": "2026-12-24T23:52:20+01:00",
-   "aktualizacja": "2026-12-24T22:42:39+01:00",
+   "koniec_szacowany": "2026-12-24T23:20:00+01:00",
+   "aktualizacja": "2026-12-24T22:51:25+01:00",
    "obszary": [
     "swiat/postacie/pety_v3_gory.py",
     "swiat/postacie/pety_v3_lodowiec.py",
