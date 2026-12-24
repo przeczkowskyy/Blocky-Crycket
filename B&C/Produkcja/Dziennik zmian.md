@@ -23,7 +23,7 @@ Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i n
 - **Zrobione według D-340:** trzy poprawki i wszystkie bronie Lasu. 25 z 30 ma nową wersję, 5 zostaje dzisiejszych.
 - **Sprzeciw agenta:** wyraźnie lepszych jest około ośmiu, reszta wygląda prawie jak dziś. Dalsze krainy czekają na decyzję Pawła: [[Pytania otwarte]] #285.
 - **Błąd do wiadomości Pawła:** plansza, przy której zapadła D-340, miała niepełny pomiar. Po poprawce część broni trzeba było zmniejszyć.
-- **W toku:** test obrotu chwytu na pięciu broniach (tylko plansza i pomiar).
+- **Test obrotu ostrza na pięciu broniach** (plansza i pomiar, bez zmian w grze): wyraźnie pomaga dwóm, nie ma jednego kąta dla wszystkich.
 - **Niesprawdzone:** Studio, telefon, broń w ruchu, inne zbroje.
 - **Pliki:** `swiat/postacie/bronie_v3*.py`, plansze `swiat/postacie/wynik/bronie_v3/las_1.jpg` do `las_3.jpg`, `poprawki_3.jpg`.
 

@@ -3033,9 +3033,9 @@ Rozstrzyga: D-338
 
 ## 285. Paweł: przebudowa broni — wszystkie czy tylko najważniejsze?
 - Las jest gotowy: 25 z 30 broni ma nową wersję, ale na oko wyraźnie lepszych jest około ośmiu.
-- Opcja A: przebudować od nowa według ikon tylko bronie startowe, legendy i Unique, a reszcie najwyżej poprawić chwyt.
+- Opcja A: przebudować od nowa według ikon tylko bronie startowe, legendy i Unique; reszta zostaje, a obrót ostrza dostaje tylko broń, której pomaga.
 - Opcja B: robić dalej wszystkie (ok. 75 broni i 30 tarcz) dotychczasową metodą.
 - Opcja C: zostawić dzisiejsze bronie i dodać tylko te kilka wyraźnie lepszych.
-Szczegóły: plansza `pierwsza_partia_2.jpg`, przy której zapadła D-340, miała błąd pomiaru. Po poprawce część broni trzeba było zmniejszyć, najmocniej Wałek Czarodziejski, bo wchodziły w tułów lub zbroję. Miecze w ataku widać głównie od krawędzi, więc samo pogrubienie mało zmienia. Trwa test obrotu chwytu na pięciu broniach; D-340 mówi „chwyt bez zmian”, więc jego zmiana też wymaga decyzji. Agent poleca A. Plansze: `swiat/postacie/wynik/bronie_v3/las_1.jpg`, `las_2.jpg`, `las_3.jpg`.
+Szczegóły: plansza `pierwsza_partia_2.jpg`, przy której zapadła D-340, miała błąd pomiaru. Po poprawce część broni trzeba było zmniejszyć, najmocniej Wałek Czarodziejski, bo wchodziły w tułów lub zbroję. Miecze w ataku widać głównie od krawędzi, więc samo pogrubienie mało zmienia. Test obrotu ostrza na pięciu broniach (`proba_chwytu.jpg`): wyraźnie pomaga dwóm (Nóż do Masła, Ostrze Serca Gaju), trochę Mieczowi Giermka, a Wielkiemu mieczowi i Tasakowi nie. Nie ma jednego kąta dla wszystkich. D-340 mówi „chwyt bez zmian”, więc taka zmiana też wymaga decyzji. Agent poleca A. Plansze: `swiat/postacie/wynik/bronie_v3/las_1.jpg`, `las_2.jpg`, `las_3.jpg`.
 Gra: bc
 **Odpowiedź:**
