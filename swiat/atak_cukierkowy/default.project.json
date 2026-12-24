@@ -66,6 +66,12 @@
         },
         "PojedynekGol": {
           "$path": "../pojedynek_bramkarz/zrodla/Atak"
+        },
+        "FalaObrona": {
+          "$path": "../pojedynek_fala/zrodla/Atak"
+        },
+        "FalaGol": {
+          "$path": "../pojedynek_fala/zrodla/Atak"
         }
       }
     },

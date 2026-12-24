@@ -184,6 +184,18 @@ python -B tools/szkic_vfx.py film <Efekt> <folder poza repo>            # dział
 - **Szew sprawdzaj liczbowo:** porównaj położenia części w 15,98 i 0,01 s z różnicą sąsiednich klatek. Ogon i uszy kotka mają własny okres (9,4 s) i w innej długości pętli skaczą, dopóki nie przeskalujesz im czasu.
 - **Obrona potrzebuje zbliżenia.** Bramkarz jest mały, więc kamera dojeżdża do niego na czas chwytu, a piłka zostaje przed rękawicami, nie za głową.
 
+## Woda jak zabawka i druga para umiejętności (Tidal Claw, `swiat/pojedynek_fala`)
+- **Nowy pojedynek z gotowych klocków:** plansze, bramka, kot i kamera zostały z pierwszego. Nowe były strój, moduł wody i oba zakończenia. Chwile w `Czas.luau` trzymaj te same, wtedy pasuje też układ dźwięku.
+- **Gruba, błyszcząca woda** to nieprzezroczyste bryły z rysowanym światłem w wierzchołkach (ciemny spód, jasny brzeg, ostry biały odblask), a nie przezroczyste siatki. Nie migocze i nie zależy od kolejności rysowania.
+- **Rozbryzg:** płaskie strugi wyglądały jak pióra, a cienkie rurki jak macki. Zadziałały kule i grube łzy z okrągłym końcem, które opadają łukiem.
+- **Luźne krople muszą być jaśniejsze od fali,** inaczej giną na nocnym niebie.
+- **Duży kształt znika w jednej klatce?** Para i krople muszą już być na miejscu ok. 0,2 s wcześniej, bo inaczej zostaje puste niebo.
+- **Żart potrzebuje miejsca.** Dziewięć duchów na ogonach komety zlewało się w plamę. Na 0,4 s kometa zwalnia, a duchy rozchodzą się w wachlarz i rosną o połowę. Dopiero wtedy widać położone uszy.
+- **Napis wyniku zasłania lewy górny róg,** więc to, co ma być widać po obronie, prowadź pod nim.
+- **Bramkarz tyłem do kamery:** przy ruchu w bok wystarczy obrót ciała ok. 40° i głowa skręcona ku widzowi. Przy 65° widać tylko tył głowy.
+- **Krótka łapa kota nie sięga nad głowę.** Uniesioną pięść odchyl w bok, od strony środka kadru, i lekko wydłuż.
+- **Kopia siatki po zmianie rozmiaru** skaluje się drugi raz. Najpierw zrób kopie, potem ustaw `Size`.
+
 ## Zanim efekt trafi do gry
 - Szkic ma w szczycie ok. 170 włączonych `Beam`. To za dużo na telefon: zetnij do budżetu ze `SKILL.md`, zaczynając od iskier i podwójnych warstw.
 - Sprawdź kolory na jasnej krainie. Ciemne tło szkicu schlebia każdemu efektowi.
