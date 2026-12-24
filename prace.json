@@ -2,15 +2,16 @@
  "wersja": 1,
  "osoba": "pawel",
  "nazwa": "Paweł",
- "aktualizacja": "2026-12-24T23:59:09+01:00",
+ "aktualizacja": "2026-12-25T00:00:41+01:00",
  "prace": [
   {
    "id": "bronie-v4-gra",
    "tytul": "Nowe modele broni Wojownika do gry",
    "stan": "w_toku",
+   "etap": "Bronie Maga do Studio",
    "start": "2026-12-24T23:26:01+01:00",
-   "koniec_szacowany": "2026-12-25T00:11:01+01:00",
-   "aktualizacja": "2026-12-24T23:26:01+01:00",
+   "koniec_szacowany": "2026-12-25T01:00:41+01:00",
+   "aktualizacja": "2026-12-25T00:00:41+01:00",
    "obszary": [
     "studio:BronieKlas",
     "swiat/postacie/bronie_klas_zasoby.json"
