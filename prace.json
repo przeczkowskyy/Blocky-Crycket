@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-25T14:13:15+01:00",
+ "aktualizacja": "2026-12-25T14:13:19+01:00",
  "prace": [
   {
    "id": "serial-odc3-obraz",
@@ -41,9 +41,10 @@
    "id": "wspolny-potwor",
    "tytul": "Potwor dla kilku graczy naraz (przed premiera)",
    "stan": "w_toku",
+   "etap": "wdrożenie do pięciu krain i próba w Play",
    "start": "2026-12-25T13:34:18+01:00",
-   "koniec_szacowany": "2026-12-25T17:30:00+01:00",
-   "aktualizacja": "2026-12-25T13:34:18+01:00",
+   "koniec_szacowany": "2026-12-25T15:30:00+01:00",
+   "aktualizacja": "2026-12-25T14:13:18+01:00",
    "obszary": [
     "swiat/las_potwory/zrodla/**",
     "studio:LasPasGra",
