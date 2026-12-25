@@ -2,26 +2,6 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-25T20:30:42+01:00",
- "prace": [
-  {
-   "id": "wielki-przeglad",
-   "tytul": "Przegląd przed premierą: szybsze wczytywanie gry",
-   "stan": "w_toku",
-   "etap": "Wgrywanie wersji na premierę, gra zostaje prywatna",
-   "start": "2026-12-25T12:05:47+01:00",
-   "koniec_szacowany": "2026-12-25T19:30:00+01:00",
-   "aktualizacja": "2026-12-25T19:08:49+01:00",
-   "obszary": [
-    "src/client/PreloadUI.client.luau",
-    "src/client/DoczytywanieZasobow.client.luau",
-    "src/shared/ZasobyGracza.luau",
-    "src/client/KinoLosowania.luau",
-    "tools/studio/ekran_ladowania_klient.luau",
-    "tools/studio/build_loading_screen.luau"
-   ],
-   "kto": "Claude (Karol)",
-   "komputer": "3f925810"
-  }
- ]
+ "aktualizacja": "2026-12-25T20:39:14+01:00",
+ "prace": []
 }
