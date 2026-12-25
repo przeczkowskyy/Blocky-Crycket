@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-25T12:30:07+01:00",
+ "aktualizacja": "2026-12-25T12:45:29+01:00",
  "prace": [
   {
    "id": "muzyka-swieta",
@@ -49,20 +49,6 @@
     "src/client/KinoLosowania.luau",
     "tools/studio/ekran_ladowania_klient.luau",
     "tools/studio/build_loading_screen.luau"
-   ],
-   "kto": "Claude (Karol)",
-   "komputer": "3f925810"
-  },
-  {
-   "id": "wydanie-testerzy",
-   "tytul": "Wydanie nowej wersji gry dla testerow (plan ok. 12:45)",
-   "stan": "w_toku",
-   "etap": "publikacja wersji dla testerow",
-   "start": "2026-12-25T11:21:41+01:00",
-   "koniec_szacowany": "2026-12-25T12:50:06+01:00",
-   "aktualizacja": "2026-12-25T12:30:06+01:00",
-   "obszary": [
-    "studio:Wydanie"
    ],
    "kto": "Claude (Karol)",
    "komputer": "3f925810"
