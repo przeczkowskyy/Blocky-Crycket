@@ -1,5 +1,6 @@
 -- namiastka API Roblox do podglądu szkicu poza Studio
 local mfloor, msqrt = math.floor, math.sqrt
+local shared = {}
 local _typeof = typeof
 local V = {}
 local Vector3 = {}
@@ -192,6 +193,21 @@ function EM:SetFaceColors(f, k) assert(self.k[k[1]] and self.k[k[2]] and self.k[
 function EM:SetPosition(i, p) self.w[i] = p end
 function EM:SetColor(i, c) self.k[i][1] = c end
 function EM:SetColorAlpha(i, a) self.k[i][2] = a end
+-- wersje hurtowe; normalnych podgląd nie używa, więc dostają numery ujemne i są pomijane
+function EM:BatchAdd(co, x, y)
+	local w = table.create(#x)
+	for i, v in x do
+		w[i] = if co == "MeshAttribute.Vertex" then self:AddVertex(v)
+			elseif co == "MeshAttribute.Color" then self:AddColor(v, if type(y) == "table" then y[i] else y or 1)
+			elseif co == "MeshAttribute.Face" then self:AddTriangle(v[1], v[2], v[3])
+			else -i
+	end
+	return w
+end
+function EM:BatchSetFaceAttributes(f, k)
+	if #k == 0 or k[1][1] < 0 then return end
+	for i, nr in f do self:SetFaceColors(nr, k[i]) end
+end
 function EM:Destroy() end
 local LICZ = { siatki = 0, trojkaty = 0 }
 ---------------------------------------------------------------- instancje
@@ -241,6 +257,7 @@ function Obiekt.GetDescendants(s)
 end
 function Obiekt.IsA(s, k) return s._klasa == k or (k == "BasePart" and (s._klasa == "Part" or s._klasa == "MeshPart")) end
 function Obiekt.Destroy(s) s.Parent = nil end
+function Obiekt.BulkMoveTo(_, cz, cfy) for i, c in cz do c.CFrame = cfy[i] end end
 function Obiekt.SetAttribute(s, k, v) s._at[k] = v end
 function Obiekt.GetAttribute(s, k) return s._at[k] end
 function Obiekt.SetTextureOffset() end
@@ -339,8 +356,8 @@ local function zrzut(korzenie, t, kam, fov)
 						id = siatkaId(rawget(d, "_em"))
 					else
 						local sm = d._dz[1]
-						id = if sm and sm._klasa == "SpecialMesh" then "kula" elseif d.Shape == "PartType.Cylinder" then "walec" else "blok"
-						if id == "kula" then roz = roz * (sm.Scale or v3(1, 1, 1)) end
+						id = if (sm and sm._klasa == "SpecialMesh") or d.Shape == "PartType.Ball" then "kula" elseif d.Shape == "PartType.Cylinder" then "walec" else "blok"
+						if id == "kula" and sm and sm._klasa == "SpecialMesh" then roz = roz * (sm.Scale or v3(1, 1, 1)) end
 					end
 					table.insert(wiersze, ("P|%s|%.4f %.4f %.4f|%s|%.4f %.4f %.4f %.3f|%s|%s"):format(tostring(id), roz.X, roz.Y, roz.Z, cfs(d.CFrame), d.Color.R, d.Color.G, d.Color.B, d.Transparency, if d.Material == "Material.Neon" then "1" else "0", if d.DoubleSided then "1" else "0"))
 				end

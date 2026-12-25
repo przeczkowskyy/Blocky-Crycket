@@ -98,6 +98,10 @@ function H.nowy(gui, swiat)
 	s.brSk = B.nowy("UIScale", {}, br)
 	s.brO = br
 	s.cel = B.napis(swiat, { Name = "Cel", Text = "▼", Size = UO(54, 54), AnchorPoint = V2(0.5, 1), Obrys = 4, TextColor3 = B.ZLOTO, Visible = false })
+	-- trzon: sam trójkąt po obrocie nie mówi, w którą stronę pokazuje (jest równoboczny)
+	s.celT = B.nowy("Frame", { Name = "Trzon", AnchorPoint = V2(0.5, 1), Position = US(0.5, 0.36), Size = US(0.26, 0.42), BackgroundColor3 = B.ZLOTO, BorderSizePixel = 0, ZIndex = -1, Visible = false }, s.cel)
+	B.nowy("UICorner", { CornerRadius = UDim.new(0.3, 0) }, s.celT)
+	B.nowy("UIStroke", { Thickness = 4, Color = B.ATRAMENT }, s.celT)
 	s.cyfry, s.nrCyfry = {}, 0
 	for i = 1, 12 do
 		s.cyfry[i] = { n = B.napis(swiat, { Name = "Plus" .. i, Text = "", Size = UO(150, 44), Obrys = 3.5, Visible = false }), od = -9 }
@@ -192,7 +196,11 @@ function H:bramkarz(p, nazwa, wymagana, ma) -- nil chowa
 	o.Visible = widac
 	if not widac then return end
 	local sk = math.clamp(kam.ViewportSize.Y / 580 * 34 / max(20, q.Z), 0.5, 1.6)
-	o.Position = UO(q.X, max(q.Y, kam.ViewportSize.Y / 580 * 132 + o.Size.Y.Offset * o.AnchorPoint.Y * sk)) -- nie wchodzi pod miernik szczęścia
+	local f, gora = self.fartO, 0 -- nie wchodzi pod miernik szczęścia ani pod dopisek skilla
+	if f.Visible then
+		gora = f.AbsolutePosition.Y - o.Parent.AbsolutePosition.Y + f.AbsoluteSize.Y * (if self.fartS.Text == "" then 1 else 1.14)
+	end
+	o.Position = UO(q.X, max(q.Y, gora + o.Size.Y.Offset * o.AnchorPoint.Y * sk))
 	self.brSk.Scale = sk
 	if self.brW ~= wymagana or self.brMa ~= ma then
 		self.brW, self.brMa = wymagana, ma
@@ -200,18 +208,26 @@ function H:bramkarz(p, nazwa, wymagana, ma) -- nil chowa
 		self.brT.TextColor3 = if ma then B.ZIELEN else B.CZERWIEN
 	end
 end
-function H:strzalka(p, t)
+function H:strzalka(p, t, skad) -- p: cel, skad: gdzie stoi kotek (świat); nil chowa
 	local o = self.cel
 	if not p then
 		o.Visible = false
 		return
 	end
-	local q, widac = naEkran(p + Vector3.yAxis * (0.7 * sin(t * 5)))
-	o.Visible = widac
+	local q, widac, kam = naEkran(p + Vector3.yAxis * (0.7 * sin(t * 5)))
+	o.Visible, self.celT.Visible = true, not widac
 	if widac then
 		local r = math.clamp(1500 / max(12, q.Z), 26, 70)
-		o.Size, o.Position = UO(r, r), UO(q.X, q.Y)
+		o.Size, o.Position, o.Rotation = UO(r, r), UO(q.X, q.Y), 0
+		return
 	end
+	-- cel poza kadrem (piłka za plecami): strzałka na owalu wokół środka ekranu pokazuje, w którą stronę biec
+	local e, prawo, w = kam.ViewportSize, kam.CFrame.RightVector, p - (skad or kam.CFrame.Position)
+	local k = V2(w:Dot(prawo), w:Dot(prawo:Cross(Vector3.yAxis))) -- za plecami kamery = w dół ekranu
+	k = if k.Magnitude > 0.01 then k.Unit else V2(0, 1)
+	local r, d = e.Y / 580 * 52, 1 + 0.05 * sin(t * 8)
+	o.Size, o.Position = UO(r, r), UO(e.X * (0.5 + 0.34 * d * k.X), e.Y * (0.5 + 0.24 * d * k.Y) + r / 2)
+	o.Rotation = math.deg(math.atan2(k.Y, k.X)) - 90
 end
 function H:plus(tekst, p, kolor, t) -- cyferka wyskakuje ze świata i odlatuje
 	self.nrCyfry = self.nrCyfry % #self.cyfry + 1

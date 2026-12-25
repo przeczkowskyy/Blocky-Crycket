@@ -89,7 +89,7 @@ function st.buduj(c)
 	c.rusza(k.daj("smigla", os, 1.08), function(t) return os * KAT(0, 0, t * 0.55) end)
 	daj("drzewo", 24.5, W.z0 + 5.2, 2.35, 0.6, nil, 1.9)
 	daj("jablka", 24.5, W.z0 + 5.2, 2.35, 0.6)
-	for i, q in { { 16.4, -42.2, 1.35 }, { 32.5, -42.4, 1.5 }, { -15.6, -42.6, 1.2 }, { -32.6, -43, 1.6 }, { 35.6, -27, 1.35 }, { -35.4, -26.4, 1.5 }, { 35.2, 50, 1.6 }, { -35.4, 51.5, 1.7 }, { 26, 66, 1.7 }, { -24, 66.4, 1.5 } } do
+	for i, q in { { 16.4, -42.2, 1.35 }, { 32.5, -42.4, 1.5 }, { -15.6, -42.6, 1.2 }, { -32.6, -43, 1.6 }, { 35.6, -27, 1.35 }, { -35.4, -26.4, 1.5 } } do
 		daj("drzewo", q[1], q[2], q[3], i * 1.3, if i % 3 == 0 then { korona = RGB(130, 206, 78) } else nil, 2.0)
 		if i % 2 == 0 then daj("jablka", q[1], q[2], q[3], i * 1.3) end
 	end
@@ -98,8 +98,10 @@ function st.buduj(c)
 		daj("siano", x * 34.6, -34.4, 1.35, x * 1.4, nil, 1.3)
 		daj("krzak", x * 20.2, -41.6, 1.25, x, nil, 1.6)
 		daj("krzak", x * 37, -39, 1.4, x * 2, { lisc = RGB(126, 204, 84) }, 1.6)
-		daj("krzak", x * 32, 56.5, 1.5, x * 3, nil, 1.6)
-		daj("siano", x * 15, 65, 1.5, 0.3 * x, nil, 1.3)
+		-- z tyłu tylko niskie: stoi tam kamera
+		for i, q in { { 34.6, 50, 1.4 }, { 31.6, 57.5, 1.3 }, { 35.4, 63.6, 1.45 }, { 21, 66.4, 1.35 } } do daj("krzak", x * q[1], q[2], q[3], x * 3 + i, if i % 2 == 0 then { lisc = RGB(126, 204, 84) } else nil, 1.6) end
+		daj("siano", x * 27, 65.4, 1.25, 0.3 * x, nil, 1.3)
+		for i, q in { { 32, 53 }, { 36, 57 }, { 30.4, 62 }, { 17, 65 } } do daj("kwiaty", x * q[1], q[2], 1.4, i * 2, { platki = KWIATY[i] }) end
 		for i = 0, 8 do -- kwiaty i trawa między płotem a trybuną
 			local z = -21 + i * 8.2 + 2 * los(i, 41)
 			if i % 2 == 0 then daj("kwiaty", x * 29.0, z, 0.95, i, { platki = KWIATY[(i // 2) % 4 + 1] }) else daj("trawka", x * 29.0, z, 1.1, i) end
@@ -108,7 +110,7 @@ function st.buduj(c)
 	end
 	daj("owca", 34.4, -38.2, 1.15, 2.4, nil, 1.3)
 	daj("owca", -36.6, -34.8, 1.05, -2.2, nil, 1.3)
-	daj("owca", 36.4, 58.6, 1.2, 1.0, nil, 1.3)
+	daj("owca", 36.6, 59.6, 0.95, 1.0, nil, 1.3)
 
 	-- dookoła: łąka, trzy plany wzgórz, góry, chmury
 	k.b(V3(2, 1084, 1084), RGB(134, 210, 98), CF(0, ROWNINA - 1, -260) * KAT(0, 0, pi / 2), B.WALEC)

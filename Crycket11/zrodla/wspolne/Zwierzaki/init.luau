@@ -123,7 +123,7 @@ function Z:ustaw(cf, s)
 		local o = (s.oko or workspace.CurrentCamera.CFrame.Position) - p
 		local pl = V3(o.X, 0, o.Z)
 		pl = if pl.Magnitude > 0.1 then pl.Unit else b.LookVector
-		self.znak.CFrame = CFrame.lookAlong(p + pl * (self.d.r * 1.15 * k), pl) * KAT(0, 0, 0.10 * sin(t * 2.1))
+		self.znak.CFrame = CFrame.lookAlong(p + pl * (self.d.r * 1.4 * k), pl) * KAT(0, 0, 0.10 * sin(t * 2.1))
 		return
 	end
 	local bieg, skok, styl = s.bieg or 0, (s.skok or 0) / k, self.styl

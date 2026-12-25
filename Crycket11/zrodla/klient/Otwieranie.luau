@@ -26,6 +26,7 @@ O.__index = O
 -- barwa światła według szansy (te same progi co napis w Pokaz.luau)
 local BARWY = { RGB(196, 222, 255), RGB(84, 230, 104), RGB(62, 162, 255), RGB(255, 84, 206), RGB(255, 178, 30) }
 local BARWA_WAR = { gold = RGB(255, 190, 44), rainbow = RGB(255, 96, 190), diamond = RGB(120, 214, 255) }
+local CIEPLE = RGB(255, 196, 64) -- orb przy pospolitym świetle: biały ginie na tle nieba
 local CUKIERKI = { RGB(255, 96, 170), RGB(72, 190, 255), RGB(255, 204, 52), RGB(110, 226, 120), RGB(176, 120, 255) }
 local function stopien(n) return if n >= 500 then 5 elseif n >= 80 then 4 elseif n >= 12 then 3 elseif n >= 4 then 2 else 1 end
 
@@ -114,24 +115,30 @@ local function ulozenie(s, a, kam)
 	local dal = clamp(wys / (1.04 * math.tan(math.rad(s.fovK / 2))), 9.0, 19)
 	s.wysL = 0 -- najwyższa sylwetka w losowaniu
 	for _, id in s.losowe do s.wysL = max(s.wysL, Zwierzaki.dane(id).wys) end
+	-- o ile kotek nachodzi na coś szerokiego na w, widziane z punktu P (0: wcale)
+	local function zaslania(P, F, R, X, w)
+		local a, b = K - P, X - P
+		local da, db = -a:Dot(F), -b:Dot(F)
+		if da > db or da < 0.5 then return if da > db then 0 else 1 end
+		return max(0, 1.9 / da + w / db - abs(a:Dot(R) / da - b:Dot(R) / db))
+	end
 	local naj, wyn = 1e9, nil
-	for _, kat in { 0, 20, -20, 40, -40, 60, -60, 85, -85, 110, -110, 140, -140, 180 } do
+	for kat = -180, 160, 20 do
 		local F = KAT(0, math.rad(kat), 0) * f0
 		local R = Y:Cross(F)
 		for _, st in { 1, -1 } do
-			local C = B + R * (st * 1.2) + F * 0.4
-			local Q = C + R * (st * 3.5) + F * 1.1
-			local Q2 = Q + R * (st * (rk - r1) * 0.95) - F * ((rk - r1) * 0.45)
-			local kaPos = Q2 + F * dal
-			local kara = abs(kat) * 0.03 + 1.2 * poza(kaPos, 1.5) + 3 * poza(Q2, rk + 1) + 2 * poza(C, 3)
-			-- kotek: z boku w tle, po drugiej stronie kapsuły niż zwierzak, nigdy między kamerą a tym, na co patrzymy
-			kara += max(0, 2.6 + (K - C):Dot(R) * st) * 0.9 + max(0, (K - C):Dot(F) + 1.0) * 1.2
-			for _, u in { { C, 8.8 }, { Q, 8.2 }, { Q2, dal } } do
-				local v = K - (u[1] + F * u[2])
-				local gleb, bok = -v:Dot(F), abs(v:Dot(R))
-				if gleb < u[2] - 0.6 and bok < max(0, gleb) * 0.85 + 2.2 then kara += 1.6 + 0.5 * (u[2] - gleb) + 1.2 * max(0, 2.6 - bok) end
+			for _, dod in { 0, 1.6 } do -- dod: kapsuła odskakuje dalej w bok, gdy przy linii boiska nie da się inaczej
+				local C = B + R * (st * (1.7 + dod)) + F * 1.5
+				local Q = C + R * (st * 3.4) + F * 1.2
+				local Q2 = Q + R * (st * (rk - r1) * 0.95) - F * ((rk - r1) * 0.45)
+				local P1, P2, P3 = C + F * 9, Q + F * 8.2, Q2 + F * dal
+				local kara = abs(kat) * 0.018 + dod * 0.5 + 1.5 * (poza(P3, 1.5) + poza(P1, 1.0) + poza(P2, 1.0)) + 3 * poza(Q2, rk + 1) + 2 * poza(C, 3)
+				-- kotek: z boku w tle, twarzą do kapsuły, po drugiej stronie niż zwierzak, nigdy przed tym, na co patrzymy
+				kara += max(0, 2.6 + (K - C):Dot(R) * st) * 0.9 + max(0, (K - C):Dot(F) + 3.0) * 1.2
+				local zas = zaslania(P1, F, R, C, 1.6) + zaslania(P2, F, R, Q, 1.4) + 0.6 * zaslania(P2, F, R, C, 1.6) + zaslania(P3, F, R, Q2, rk)
+				if zas > 0 then kara += 2 + 14 * zas end
+				if kara < naj then naj, wyn = kara, { F = F, R = R, st = st, C = C, Q = Q, Q2 = Q2 } end
 			end
-			if kara < naj then naj, wyn = kara, { F = F, R = R, st = st, C = C, Q = Q, Q2 = Q2 } end
 		end
 	end
 	for k, v in wyn do s[k] = v end
@@ -186,13 +193,14 @@ local function zbuduj(s, a)
 	for i = 1, PROM do s.prom[i] = smuga(s, BIEL, -3) end
 	for i = 1, ISKRY do s.isk[i] = smuga(s, BIEL, 0.5, nil, 0.6) end
 	for i = 1, KONF do s.konf[i] = kula(dom, CUKIERKI[i % #CUKIERKI + 1]) end
-	s.orb, s.orbL, s.orbB = kula(dom, RGB(255, 250, 226), Enum.Material.Neon), smuga(s, BIEL, 0.3, true), smuga(s, BIEL, 0.8, true, 0.9)
-	s.ogon = L.Wstega.nowa(o, 6, { { k0 = BIEL, w = 1, a = 0.55, le = 0.4, z = -0.1 }, { k0 = BIEL, w = 0.42, a = 0.95, le = 0.8 } })
+	s.orb, s.orbL, s.orbB = kula(dom, RGB(255, 250, 226), Enum.Material.Neon), smuga(s, BIEL, -0.3, true, 0.08), smuga(s, BIEL, 0.8, true, 0.5)
+	s.ogon = L.Wstega.nowa(o, 6, { { k0 = BIEL, w = 1, a = 0.75, le = 0.08, z = -0.1 }, { k0 = BIEL, w = 0.42, a = 0.95, le = 0.4 } })
 	s.latarnia = kula(dom, BIEL)
 	s.lampa = Instance.new("PointLight")
 	s.lampa.Range, s.lampa.Brightness, s.lampa.Shadows, s.lampa.Parent = 16, 0, false, s.latarnia
 	s.syl = {}
 	for _, id in s.losowe do s.syl[id] = Zwierzaki.sama(id) end
+	if s.po then return end -- usunięte w trakcie budowy: nic nie może zostać w Lighting ani w Workspace
 	s.cc = Instance.new("ColorCorrectionEffect")
 	s.cc.Name, s.cc.Enabled, s.cc.Parent = "SwiatloOtwierania", false, Lighting
 	dom.Parent = workspace
@@ -375,16 +383,17 @@ function O:_rysuj(t)
 		local p = f(t)
 		local wl = if lot then gladko(ORB, ORB + 0.10, t) else gladko(KY + 0.14, KY + 0.28, t) * (1 - gladko(s.KON - 0.07, s.KON, t))
 		local r = (0.40 + 0.05 * sin(t * 24)) * wl
-		local kb = if lot then kolK else (cw or wynB)
+		local kb = if lot then (if kolK == BARWY[1] then CIEPLE else kolK) else (cw or (if s.rz == 1 then CIEPLE else wynB))
 		s.orb.Transparency, s.orb.Size, s.orb.CFrame = 0, V3(1, 1, 1) * max(0.05, 2 * r), CF(p)
 		barwa(s.orbL, kb)
-		s.orbL:dysk(p, bok, 1.9 * wl, 0.85 * wl)
-		s.orbB:dysk(p, bok, 0.9 * wl, 0.9 * wl)
+		s.orbL:dysk(p, bok, 2.6 * wl, wl)
+		s.orbB:dysk(p, bok, 0.85 * wl, 0.8 * wl)
+		s.orb.Color = kb:Lerp(BIEL, 0.35)
 		if s.ogonK ~= kb then
 			s.ogonK = kb
 			for q, d in s.ogon.warstwy do for _, b in d.seg do b.Color = ColorSequence.new(if q == 1 then kb else kb:Lerp(BIEL, 0.6)) end end
 		end
-		s.ogon:pokaz(function(u) return f(t - 0.20 * u) end, function(u) return (1 - u) * 0.95 + 0.03, wl * (1 - u) ^ 1.3 end)
+		s.ogon:pokaz(function(u) return f(t - 0.26 * u) end, function(u) return (1 - u) * 1.25 + 0.05, wl * (1 - u) end)
 	else
 		s.orb.Transparency = 1
 		s.orbL:schowaj()
@@ -497,7 +506,7 @@ function O:_rysuj(t)
 	local ilePr = if s.rz <= 1 then 0 elseif s.rz == 2 then 6 elseif s.rz == 3 then 8 else PROM
 	local gora = kam.UpVector
 	for i, x in s.prom do
-		local a = if eo > 0 and i <= ilePr then gladko(0, 0.12, eo) * widK * (if s.rz >= 4 then 0.30 + 0.35 * exp(-1.2 * eo) else 0.55 * exp(-2.6 * eo)) else 0
+		local a = if eo > 0 and i <= ilePr then gladko(0, 0.12, eo) * widK * (if s.rz >= 4 then 0.42 + 0.35 * exp(-1.2 * eo) else 0.55 * exp(-2.6 * eo)) else 0
 		if a < 0.01 then
 			x:schowaj()
 		else
@@ -524,10 +533,10 @@ function O:_rysuj(t)
 			local cz = ODS - 0.10 - s.LK
 			local q = ((t - s.LK) / cz * 1.6 + a1) % 1
 			local wid = sin(pi * q) * gladko(s.LK, s.LK + 0.2, t) * (1 - gladko(ODS - 0.16, ODS - 0.06, t))
-			local d = V3(cos(f + q * 1.6), 0.15 + 1.0 * a2, sin(f + q * 1.6))
-			local r = 0.5 + (3.0 + 1.2 * a3) * (1 - q) ^ 1.4
+			local d = V3(cos(f + q * 1.6), 0.10 + 0.6 * a2, sin(f + q * 1.6))
+			local r = 0.6 + (2.0 + 0.8 * a3) * (1 - q) ^ 1.4
 			barwa(x, kolW:Lerp(BIEL, 0.3 * a2))
-			x:pokaz(srP + d * r, srP + d * (r + 0.55 * (1.2 - q)), 0.10, 0.20, wid * (0.5 + 0.1 * s.rz), 0)
+			x:pokaz(srP + d * r, srP + d * (r + 0.45 * (1.2 - q)), 0.16, 0.30, wid * (0.5 + 0.1 * s.rz), 0)
 		elseif eo > 0 and eo < 1.0 and i <= 6 + 4 * s.rz then
 			local d = V3(cos(f), 0.25 + 1.1 * a2, sin(f)).Unit
 			local v = (4.0 + 0.8 * s.rz) * (0.6 + 0.6 * a3)
@@ -549,7 +558,7 @@ function O:_rysuj(t)
 			local f = TAU * (i / ileK + 0.06 * los(i, 4))
 			local v, vy = 2.0 + 3.4 * los(i, 5), 8 + 5 * los(i, 6)
 			local g, h, tt = 24, 0, q
-			local y0 = 1.4
+			local y0 = 0.5
 			-- pierwszy lot, potem dwa niższe odbicia
 			local t1 = (vy + sqrt(vy * vy + 2 * g * y0)) / g
 			if tt < t1 then
@@ -566,12 +575,12 @@ function O:_rysuj(t)
 			local r = (0.16 + 0.12 * los(i, 7)) * min(1, q / 0.08) * (1 - gladko(zycie - 0.35, zycie, q))
 			p.Transparency = 0
 			p.Size = V3(1, 1, 1) * max(0.05, 2 * r)
-			p.CFrame = CF(s.Q + V3(cos(f), 0, sin(f)) * (0.5 + v * (1 - exp(-1.1 * q))) + Y * (h + r))
+			p.CFrame = CF(s.Q + V3(cos(f), 0, sin(f)) * (1.2 + v * (1 - exp(-1.1 * q))) + Y * (h + r))
 		end
 	end
 
 	-- lampa idzie za światłem
-	local lm, lp, lk = moc * 1.6, s.C + Y * 1.8, kolK
+	local lm, lp, lk = moc * 0.8, s.C + Y * 1.8, kolK
 	if t > SPAD then lm, lp, lk = lun * 2.4 + (if eo > 0 then 2.5 * exp(-5 * eo) else 0), Qt + Y * 2.2 + s.F * 1.6, kolW end
 	s.latarnia.CFrame = CF(lp)
 	s.lampa.Brightness, s.lampa.Color = lm, lk

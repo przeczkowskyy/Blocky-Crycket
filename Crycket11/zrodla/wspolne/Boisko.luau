@@ -4,6 +4,7 @@
 --   local s = Boisko.nowe(workspace, "trawa")   -- oddaje klatki w czasie budowy
 --   s:ustaw(t, radosc), s:ustawPilke(p, obr), s:oddaj(tak), s:nastroj(rodzaj, skad, dokad), s:fala(r1, r2)
 --   s:pokaz(tak): chowa całe boisko razem z niebem, s:usun(): zwalnia wszystko
+-- UWAGA dla stref: kamera stoi 21 za kotkiem i 13.5 nad ziemią, więc za z = 47 (|x| < 48) nic nie może być wyższe niż płot (2.5).
 --   s.SWIATLO: światło strefy (te same klucze co SWIATLO w init.client.luau) albo nil
 local Wspolne = game:GetService("ReplicatedStorage"):WaitForChild("Pojedynek"):WaitForChild("Wspolne")
 local L = require(Wspolne:WaitForChild("Klocki"))
@@ -27,7 +28,7 @@ W.sr, W.gl = (W.z0 + W.z1) / 2, (W.z1 - W.z0) / 2
 B.WYSPA = W
 local PX, PZ0, PZ1 = SZ + 1.6, -DL - 1.2, TYL + 1.2 -- płot
 
--- Klocki boiska: Bryly.klocki w układzie boiska oraz lizak i wata z samych części (stawia je Poczekalnia).
+-- Klocki boiska: Bryly.klocki w układzie boiska oraz lizak i wata z samych części (prosty zestaw dla innych plików).
 function B.klocki(dom, barwy)
 	local k = Bryly.klocki(dom, barwy, C)
 	local KREM = RGB(255, 240, 250)
@@ -78,7 +79,7 @@ local function rogi(k, kol) -- chorągiewki w rogach murawy
 		w("kij", RGB(255, 250, 244)):cien(0.8, 1):walec(CF(0, 1.5, 0), 0.09, 3.2, 0.04, 7):kula(CF(0, 3.15, 0), V3(0.3, 0.3, 0.3), 7, 5)
 		w("flaga", kol):cien(0.86, 1):plachta(CF(0, 2.5, 0), { { V3(0, -0.5, 0), V3(0.6, -0.3, 0.12), V3(1.25, -0.06, 0) }, { V3(0, 0.5, 0), V3(0.6, 0.34, 0.12), V3(1.25, 0.06, 0) } })
 	end)
-	for _, x in { -1, 1 } do for _, z in { -DL + 1, TYL - 1 } do k.daj("rogP", CF(x * (SZ - 0.2), 0, z) * KAT(0, if x > 0 then pi - 0.4 else 0.4, 0)) end end
+	for _, x in { -1, 1 } do for _, z in { -DL + 1, TYL - 1 } do k.daj("rogP", CF(x * (SZ - 0.2), 0, z) * KAT(0, if x > 0 then pi - 0.4 else 0.4, 0), if z > 0 then 0.72 else nil) end end
 end
 -- płot dookoła murawy: slupek(p, nr) i przeslo(a, b, nr); za bramką zostaje przerwa na obrony
 local function plot(co, slupek, przeslo)

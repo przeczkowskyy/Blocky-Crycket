@@ -93,16 +93,10 @@ function st.buduj(c)
 		wata(x * (W.x - 9.5), W.z0 + 3.2, 1.5, RGB(200, 160, 250))
 		-- boki przed trybunami i za nimi
 		lizak(x * (W.x - 4.6), -26.5, 1.7, CYTRYNA, -x * 0.7)
-		wata(x * (W.x - 4.2), 52, 2.1, RGB(250, 160, 226))
-		lizak(x * (W.x - 6), 59, 2.0, LILA, x * 2.4)
-		for i, q in { { 33, -22.5 }, { 36.5, 48 }, { 31.5, 63 }, { 21.5, -40.2 } } do
-			k.daj("pianka", CF(x * q[1], 0, q[2]) * KAT(0, i * 2.1 + x, 0), 1.3, { a = CUKIERKI[i], c = CUKIERKI[i % 5 + 2] or ROZ })
+		for i, q in { { 33, -22.5 }, { 36, 49.5 }, { 34, 57 }, { 21.5, -40.2 }, { 31, 65 }, { 22.5, 67 }, { 14, 65.8 } } do -- z tyłu tylko niskie: stoi tam kamera
+			k.daj("pianka", CF(x * q[1], 0, q[2]) * KAT(0, i * 2.1 + x, 0), if q[2] > 0 then 1.7 else 1.3, { a = CUKIERKI[i % 5 + 1], c = CUKIERKI[(i + 2) % 5 + 1] })
 			k.cien(CF(x * q[1], 0, q[2]), 1.4, 1.2, 0.26)
 		end
-		-- tył: widać go, gdy kamera skilla patrzy na kotka od bramki
-		wata(x * 26, W.z1 - 4.5, 2.2, RGB(150, 200, 250))
-		lizak(x * 18, W.z1 - 5, 2.0, ROZ, pi)
-		wata(x * 9.5, W.z1 - 4, 1.8, RGB(250, 150, 220))
 	end
 
 	-- tło: chmury pod wyspą i dookoła, latające wyspy, gwiazdki

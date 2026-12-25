@@ -890,10 +890,10 @@ RunService:BindToRenderStep("Crycket11Napisy", Enum.RenderPriority.Camera.Value 
 	if g.strefa and (g.tryb == "boisko" or g.tryb == "zamach") then
 		hud:szczescie(g.szcz, g.strefa.maks, Katalog.wg.SKILLE[skillId()].szczescie)
 		hud:bramkarz(BC * V3(g.bx, 7.4, -Dane.DL + 2.4), g.strefa.bramkarz, g.strefa.sila, Wzory.czyGol(st, g.strefa))
-		hud:strzalka(if not g.ma and t > g.wolnaOd then BC * (g.pp + Y * 2.4) else nil, t)
+		hud:strzalka(if not g.ma and t > g.wolnaOd then BC * (g.pp + Y * 2.4) else nil, t, BC * g.p)
 		if g.tryb == "boisko" then hud:rada(if czeka then "GET READY..." else Podpowiedzi.boisko(st, g.strefa, g.u or 0, g.ma, hud.dotyk)) end
 	elseif not g.strefa and (g.tryb == "lobby" or g.tryb == "trening") and not Interfejs.wOknie() then
-		hud:strzalka(if celStrzalki then LobbyDane.CF * (celStrzalki + Y * 7) else nil, t)
+		hud:strzalka(if celStrzalki then LobbyDane.CF * (celStrzalki + Y * 7) else nil, t, LobbyDane.CF * g.p)
 	else
 		hud:strzalka(nil)
 		hud:bramkarz(nil)

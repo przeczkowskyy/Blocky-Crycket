@@ -40,6 +40,7 @@ Cudzego pliku nie zmieniasz. Potrzebna zmiana → napisz w raporcie końcowym. N
 - `Katalog.luau` — wszystkie przedmioty, skille, strefy, zwierzaki. **`id` są stałe**; liczby stroi LOGIKA.
 - `Modele/init.luau` — siatki z tabel: `Modele.nowy(dane, skala) → { dom = Folder, cz = { { m = MeshPart, kosc = "..." } }, st = { [kosc] = Vector3 } }`. Format danych jest ten sam co w `DaneKota.luau` (tysięczne części studa, trójkąty z numerem barwy). Kształty wczytują się raz, potem są kopiowane.
 - `Liczby.luau` — `skrot(n)`: duże liczby z literą (12.3K).
+- `L.siatka()` (w `pojedynek/Wspolne/Klocki.luau`) — **jedyny sposób na nową siatkę.** U gracza w Play działa naraz tylko 8 edytowalnych siatek; dziewiąta kończy się błędem „memory budget limits” i lobby się nie wczytuje. Kolejka daje najwyżej 5 i zwalnia miejsce po upieczeniu. Nie wołaj wprost `AssetService:CreateEditableMesh()`. W Edit tego limitu nie widać.
 - `Grafiki.luau` — numery wgranych obrazów (sesja główna).
 - Arkusze wzorów (Higgsfield, 25.12): `assets/raw/Crycket11/gra1_buty.png` (12 butów), `gra2_bramki.png` (9 bramek), `gra3_zwierzaki.png` (12 zwierzaków), `gra4_ikony.png`, `gra5_okna.png`. Kolejność na arkuszu = kolejność w `Katalog.luau`, rzędami od lewej.
 

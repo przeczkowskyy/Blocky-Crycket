@@ -9,6 +9,7 @@ Każdy strzał ma działać z każdą obroną i z obydwoma wynikami. `Skladanka.
 | Nine Lives | `zycia` | | Tidal Claw | `fala` |
 | Sonic Fracture | `dzwiek` | | | |
 | Zero Hour | `czas` | | | |
+| Plain Kick (bez skilla) | `zwykly` | | Rookie Keeper (bez skilla) | `zwykla` |
 
 ## Folder strzału
 - `Strzal.luau` — `nowy(dom, sc)`, `ustaw(t, r)`, `schowaj()`, `plansza(t, uk, kcf)`, `sila(t)`; funkcje modułu `pilka(t)`, `obrot(t)`, tabela `WSTRZASY`.
@@ -47,9 +48,9 @@ Każdy strzał ma działać z każdą obroną i z obydwoma wynikami. `Skladanka.
 ```
 LUAU=<ścieżka do luau.exe> PYTHONUTF8=1 python -B Crycket11/narzedzia/podglad/podglad_gry.py klebek tytan Gol <folder poza repo> -7,13 1.8 2.9 3.4 4.2 5.0 7.6 11.6 12.6 --roz 640x296 --kol 3
 ```
-`-7,13` to miejsce gracza na boisku. Sprawdź kilka: `16,4`, `0,28`, `20,-6`.
+`-7,13` to miejsce gracza na boisku. Sprawdź kilka: `16,4`, `0,28`, `20,-6`. Wystrój: `--strefa trawa|pustynia|candy`.
 
 ## Tempo w grze
-Scena trwa 15,7 s, a w grze ok. 8,7 s: `Wspolne/Tempo.luau` przelicza czas gry na czas sceny. Zwykły strzał kontra zwykły bramkarz ma własną krótką oś (`Czas.SZYBKO`). Ten sam zbudowany skill gra wiele razy, więc `ustaw(t)` musi zależeć tylko od `t`, bez pamięci poprzednich klatek.
+Scena trwa 15,7 s, a w grze ok. 8,7 s: `Wspolne/Tempo.luau` przelicza czas gry na czas sceny. Zwykły strzał kontra zwykły bramkarz ma własną krótką oś (`Czas.SZYBKO`, 4,4 s gol, 4,9 s obrona), bo oba pliki stylu mają `PROSTY = true`. Ten sam zbudowany skill gra wiele razy, więc `ustaw(t)` musi zależeć tylko od `t`, bez pamięci poprzednich klatek.
 
 Siatki bierz z `L.siatka()`: u gracza mieści się naraz tylko 8 edytowalnych.

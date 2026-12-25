@@ -14,9 +14,9 @@ local ROWNINA = -14
 
 local st = {
 	jasne = true, niebo = { { 0, RGB(238, 176, 104) }, { 0.45, RGB(250, 200, 136) }, { 0.5, RGB(255, 222, 160) }, { 0.535, RGB(255, 206, 140) }, { 0.59, RGB(166, 212, 204) }, { 0.70, RGB(74, 180, 220) }, { 1, RGB(34, 116, 204) } },
-	obrzeze = RGB(246, 200, 126), brzeg = RGB(255, 222, 156), krople = 2.4,
+	obrzeze = RGB(252, 200, 134), brzeg = RGB(255, 222, 156), krople = 2.4,
 	warstwy = { RGB(232, 146, 90), RGB(250, 190, 122), RGB(214, 112, 76), RGB(180, 88, 70) },
-	linie = RGB(255, 254, 246), pasy = { RGB(250, 206, 130), RGB(240, 184, 106) }, punkt = { TURKUS, BIEL, TURKUS },
+	linie = RGB(255, 254, 246), pasy = { RGB(255, 206, 142), RGB(248, 180, 112) }, punkt = { TURKUS, BIEL, TURKUS },
 	trybuny = { RGB(236, 166, 104), RGB(208, 128, 84) },
 	futra = { RGB(244, 150, 66), RGB(250, 240, 230), RGB(120, 100, 116), RGB(196, 140, 92), RGB(250, 214, 150), RGB(92, 74, 92) },
 	koszulki = { TURKUS, KORAL, BIEL, ZLOTO, RGB(96, 120, 230) }, flaga = TURKUS, cien = RGB(120, 62, 52),
@@ -125,11 +125,9 @@ function st.buduj(c)
 		local pl = CF(x * 14.4, 3.7, -39.2)
 		c.rusza(k.daj("ogien", pl, 1.1), function(t) return pl * KAT(0.10 * sin(t * 7 + x), t * 2.2, 0.12 * sin(t * 9.3 + x * 2)) end)
 		for i = 0, 3 do daj("parasol", x * 36.6, -14 + i * 17.4, 1.0, i, { a = ({ TURKUS, KORAL })[(i + (if x > 0 then 1 else 0)) % 2 + 1] }) end
-		-- tył
-		daj("palma", x * 27, 65, 1.3, x * 2, nil, 1.4)
-		daj("skala", x * 17, 65.5, 1.1, x, nil, 2)
-		daj("kaktus", x * 34.6, 54, 1.05, x * 1.4, nil, 1.5)
-		daj("skala", x * 36.4, 60, 0.9, x * 2.2, nil, 2)
+		-- z tyłu tylko niskie: stoi tam kamera
+		for i, q in { { 17, 65.5, 1.0 }, { 35.6, 60, 0.95 }, { 34.8, 49.6, 0.8 }, { 29, 66, 0.7 } } do daj("skala", x * q[1], q[2], q[3], x * 1.1 * i, nil, 2) end
+		for i, q in { { 33.4, 54, 0.44 }, { 24, 66, 0.4 } } do daj("kaktus", x * q[1], q[2], q[3], x * i, nil, 1.5) end
 		for i = 0, 4 do daj("trawka", x * 29.1, -17 + i * 14.5 + 2 * los(i, 41), 1.0, i, { lisc = RGB(176, 190, 84) }) end
 	end
 	-- lewy róg: oaza z palmami; prawy róg: skały i kaktusy
@@ -146,7 +144,7 @@ function st.buduj(c)
 	daj("skala", -25.8, -44.2, 0.9, 1, nil, 2)
 
 	-- dookoła: piaski, wydmy, piramidy, ostańce, słońce
-	k.b(V3(2, 1084, 1084), RGB(250, 202, 128), CF(0, ROWNINA - 1, -260) * KAT(0, 0, pi / 2), B.WALEC)
+	k.b(V3(2, 1084, 1084), RGB(255, 200, 132), CF(0, ROWNINA - 1, -260) * KAT(0, 0, pi / 2), B.WALEC)
 	local J1, J2, S1, S2, D1, D2 = RGB(252, 208, 134), RGB(244, 188, 112), RGB(238, 172, 102), RGB(250, 198, 124), RGB(244, 180, 130), RGB(250, 200, 150)
 	for _, q in { -- x, z, promień, wysokość, barwa
 		{ -84, -96, 66, 13, J2 }, { 86, -100, 70, 15, J1 }, { -6, -118, 60, 7, J1 }, { -132, -40, 74, 18, J1 }, { 134, -36, 76, 17, J2 },

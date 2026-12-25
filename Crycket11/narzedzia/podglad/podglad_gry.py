@@ -1,7 +1,7 @@
 """Podgląd skilla NA BOISKU poza Studio: boisko, gracz w dowolnym miejscu, wąskie plansze i kamera gry. Bez poświaty i świateł.
-python -B Crycket11/narzedzia/podglad/podglad_gry.py <atak> <obrona> <Gol|Obrona> <folder poza repo> <x,z gracza> czasy... [--roz SZERxWYS] [--kol n] [--nastroj noc|papier]
+python -B Crycket11/narzedzia/podglad/podglad_gry.py <atak> <obrona> <Gol|Obrona> <folder poza repo> <x,z gracza> czasy... [--roz SZERxWYS] [--kol n] [--nastroj noc|papier] [--strefa trawa|pustynia|candy]
 x,z: miejsce gracza w układzie boiska (0,-33 to bramka, 0,34 to przeciwny koniec)."""
-import os, subprocess, sys, time
+import os, re, subprocess, sys, time
 from PIL import Image, ImageDraw
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import podglad as P
@@ -12,7 +12,7 @@ local Boisko, Dane = require({ _mod = "Boisko" }), require({ _mod = "BoiskoDane"
 workspace.CurrentCamera.FieldOfView = 43
 workspace.CurrentCamera.ViewportSize = { X = %(szer)d, Y = %(wys)d }
 local swiat, tlo = nowy("Folder"), nowy("Folder")
-local b = Boisko.nowe(tlo)
+local b = Boisko.nowe(tlo, "%(strefa)s")
 b:oddaj(true)
 local G = Dane.CF * Vector3.new(%(x)s, 0, %(z)s)
 b:nastroj("%(nastroj)s", G, (Dane.CF * Dane.BRAMKA).Position)
@@ -31,7 +31,7 @@ end
 
 def main():
     a = sys.argv[1:]
-    op = {"--roz": "960x444", "--kol": "2", "--nastroj": "noc"}
+    op = {"--roz": "960x444", "--kol": "2", "--nastroj": "noc", "--strefa": "trawa"}
     for k in list(op):
         if k in a:
             i = a.index(k); op[k] = a[i + 1]; del a[i:i + 2]
@@ -39,13 +39,14 @@ def main():
     atak, obrona, kon, out, xz, czasy = a[0], a[1], a[2], a[3], a[4].split(","), a[5:]
     os.makedirs(out, exist_ok=True)
     s = P.sklej(atak, obrona, kon, "")
-    for n in ("BoiskoDane", "Boisko"):
+    for n in ("BoiskoDane", "Strefy/Bryly", "Strefy/Ozdoby", "Strefy/" + op["--strefa"], "Boisko"):
         m = open(os.path.join(WSP, n + ".luau"), encoding="utf-8").read()
-        m = "\n".join(l for l in m.split("\n") if not l.startswith("local Wspolne ="))
-        for w in ("Klocki", "Siatki", "Bramka"):
-            m = m.replace('Wspolne:WaitForChild("%s")' % w, '{ _mod = "%s" }' % w)
+        m = "\n".join(l for l in m.split("\n") if not l.startswith(("local Wspolne =", "local Strefy =")))
+        m = re.sub(r'(?:Wspolne|Strefy):(?:WaitForChild|FindFirstChild)\(("?\w+"?)(?:, \d+)?\)', r"{ _mod = \1 }", m)
+        n = n.split("/")[-1]
+        assert 'MOD["%s"]' % n not in s, "dwa moduły o nazwie " + n
         s += '\nMOD["%s"] = function(script)\n%s\nend' % (n, m)
-    s += KOD % dict(szer=roz[0], wys=roz[1], x=xz[0], z=xz[1], czasy=", ".join(czasy), nastroj=op["--nastroj"])
+    s += KOD % dict(szer=roz[0], wys=roz[1], x=xz[0], z=xz[1], czasy=", ".join(czasy), nastroj=op["--nastroj"], strefa=op["--strefa"])
     p, d = os.path.join(out, "_g.luau"), os.path.join(out, "_g.txt")
     open(p, "w", encoding="utf-8", newline="\n").write(s)
     t0 = time.time()

@@ -581,14 +581,14 @@ function M.nowe(rodzic)
 	for _, x in { -1, 1 } do
 		local zz = { -31, -7, 17, 41 }
 		for i, z in zz do
-			daj("lampa", CF(x * 35.4, 0, z), 1.12, { czapka = CUKIERKI[(i + (if x > 0 then 3 else 0)) % 6 + 1] })
+			daj("lampa", CF(x * 35.4, 0, z), 1.25, { czapka = CUKIERKI[(i + (if x > 0 then 3 else 0)) % 6 + 1] })
 			if i > 1 then
-				local a, c = V3(x * 35.4, 6.7, zz[i - 1]), V3(x * 35.4, 6.7, z)
-				local function lina(u) return a:Lerp(c, u) - V3(0, 1.5 * 4 * u * (1 - u), 0) end
+				local a, c = V3(x * 35.4, 8.85, zz[i - 1]), V3(x * 35.4, 8.85, z) -- wysoko, żeby chorągiewki nie zasłaniały tabliczek z imionami
+				local function lina(u) return a:Lerp(c, u) - V3(0, 0.7 * 4 * u * (1 - u), 0) end
 				for j = 0, 7 do
 					local p, q = lina(j / 8), lina((j + 1) / 8)
 					k.b(V3(0.09, 0.09, (q - p).Magnitude + 0.04), KREM, CFrame.lookAt((p + q) / 2, q))
-					daj("choragiewka", CF((p + q) / 2) * KAT(0, x * pi / 2, 0), 1.15, { ch = CUKIERKI[(j + i) % 6 + 1] })
+					daj("choragiewka", CF((p + q) / 2) * KAT(0, x * pi / 2, 0), 0.95, { ch = CUKIERKI[(j + i) % 6 + 1] })
 				end
 			end
 		end
