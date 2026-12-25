@@ -2485,3 +2485,11 @@ Gra: bc
 Gra: bc
 - **Co:** gotowe i sprawdzone modele z serii D-341 (pety) i D-342 / D-345 (bronie) agent od razu wgrywa do Roblox i podmienia w Studio.
 - **Odczytanie agenta:** zgoda dotyczy tylko tych serii. Publikacja gry dalej wymaga osobnej zgody.
+
+### D-347 Nowe potwory Dżungli oraz Logsnap, Hut Toad i Croaklet w stylu Candy Sky (zmienia D-296)
+✅ zatwierdzona · styl / potwory · 2026-12-25 · źródło: Paweł na czacie z agentem 25.12 po zdjęciach w świetle gry: „dżungla git, możesz zmieniać, w Bagnie podmień Logsnapa, Hut Toada i Croakleta, resztę zostaw” · zdecydował: Paweł 2026-12-25
+Gra: bc
+- **Dżungla:** wszystkie pięć potworów dostaje nowy wygląd (makieta v4).
+- **Bagno:** nowy wygląd dostają Logsnap, Hut Toad i Croaklet. Bubbler i Mire Guardian zostają starzy.
+- **Zmienia D-296** (Karol, 16.12: „stare moby były lepsze”) tylko dla tych ośmiu potworów. Las bez zmian.
+- **Statystyki, umiejętności i animacje** bez zmian. Powrót do starych modeli jest prosty: usunięcie wpisu z `SiatkiPotworow` i przebudowa szablonu.

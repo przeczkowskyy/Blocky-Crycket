@@ -1,6 +1,6 @@
 # Potwory Bagna w naszym stylu — runda 2 (25.12.2026)
 
-Status: **propozycja**, czeka na akceptację Pawła. W grze i w Studio nic się nie zmieniło. Runda 1 (16.12, D-294) została odrzucona (D-296); ta runda powstała na zlecenie Pawła z 25.12 na bazie tamtych szkiców.
+Status: w Studio podmienione Logsnap, Hut Toad i Croaklet (D-347, Paweł 25.12.2026). Bubbler i Mire Guardian zostają starzy, ich makiety są tylko propozycją. Podmiana: `swiat/las_potwory_candy/wdroz_neon.py wstaw`, potem `swiat/test_walki2/zbuduj.py --tylko-aktorzy`. Runda 1 (16.12, D-294) została odrzucona (D-296); ta runda powstała na zlecenie Pawła z 25.12 na bazie tamtych szkiców.
 
 Plansza: `podglad/porownanie_v2.jpg` („TERAZ” obok „NOWY”, ta sama kamera, skala i światło; pod spodem atak). `podglad/przed_po.jpg` to stara plansza rundy 1.
 

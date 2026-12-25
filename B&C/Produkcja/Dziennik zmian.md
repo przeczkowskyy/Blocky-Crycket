@@ -6,6 +6,15 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-25 13:30 · Claude Code u Pawła (osiem nowych potworów w Studio, D-347; u testerów jeszcze stare)
+- **Paweł:** „dżungla git, możesz zmieniać, w Bagnie podmień Logsnapa, Hut Toada i Croakleta, resztę zostaw”.
+- **Podmienione w Studio ok. 13:12:** pięć potworów Dżungli, Logsnap, Hut Toad i Croaklet. Bubbler i Mire Guardian bez zmian.
+- **Wersja 2292** (13:11:17, Karol) wyszła przed podmianą, więc testerzy zobaczą nowe potwory dopiero w następnym wydaniu.
+- **Sprawdzone w walce:** Ruin Armadillo i Vine Serpent (ciosy, umiejętności, upadek), konsola bez błędów. Pozostałe walki w trakcie prób.
+- **Portrety na tabliczkę walki:** osiem nowych gotowych, niewgranych; w walce są jeszcze stare portrety.
+- **Nowe zlecenie Pawła:** areny walki, które nie są w stylu Candy Sky (Las, Bagno, Dżungla), do przerobienia. Makieta w toku.
+- **Pliki:** `swiat/las_potwory_candy/wdroz_neon.py`, [[Rejestr decyzji]], [[Zadania]].
+
 ## 2026-12-25 13:15 · Claude Code u Karola (wersja 2292 dla testerów: gra czeka na zapis gracza)
 - **Opublikowane 25.12 o 13:11, wersja 2292.** Zastępuje 2284. Kto jest w grze, musi wejść ponownie. Gra dalej prywatna.
 - **Zgoda:** Karol na czacie 25.12: „tak” na pytanie o publikację poprawki.
