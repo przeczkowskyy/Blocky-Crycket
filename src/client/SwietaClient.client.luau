@@ -90,6 +90,7 @@ local function podDachem(p: Vector3): boolean
 end
 
 local mnoznik, dach, nastepnySprawdz = -1, false, 0
+local podDachemRazy = 0 -- ile sprawdzeń z rzędu (co 0,5 s) gracz jest pod dachem
 local function snieg(teraz: number)
 	local kam = workspace.CurrentCamera
 	if not kam then
@@ -110,6 +111,15 @@ local function snieg(teraz: number)
 	dach = ile > 0 and podDachem(srodek)
 	if dach then
 		ile = 0
+		podDachemRazy += 1
+		-- płatki wypuszczone przed wejściem żyją jeszcze parę sekund i spadałyby do środka budynku; samo przejście pod
+		-- bramą albo daszkiem (jedno sprawdzenie) niczego nie gasi
+		if podDachemRazy == 2 then
+			duze:Clear()
+			male:Clear()
+		end
+	else
+		podDachemRazy = 0
 	end
 	if UserInputService.PreferredInput == Enum.PreferredInput.Touch then
 		ile *= Swieta.SNIEG.telefon

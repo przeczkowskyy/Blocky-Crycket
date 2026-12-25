@@ -6,6 +6,18 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-25 11:20 · Claude Code u Karola (świąteczna muzyka w całej grze, muzyka Gór; w Studio, gra nieopublikowana)
+- **Po co:** Karol 25.12: „Nie ma muzyki na biomach naszych nowych. Dodaj do każdej muzyczki świąteczną jej wersję”, a po odsłuchu: „Ekstrą są - wgrywaj”. Dopisane do D-335.
+- **Dlaczego było cicho:** gra nie miała praw do plików Bagna i Dżungli, a Góry nie miały własnego utworu i 17 % miejsc, po których da się tam chodzić, leżało poza strefą muzyki.
+- **Zrobione:** świąteczne wersje (janczary, dzwonki, melodia jak kolęda) dostały miasto, sześć krain, walka i walka z bossem. Dwa pliki wgrane do Roblox i zatwierdzone przez moderację, prawa gry nadane czterem plikom. Góry mają własną muzykę na całej szerokości pasa.
+- **Koniec eventu:** 7 stycznia o 1:00 gra sama wraca do zwykłych utworów. Zwykła muzyka walki dalej nie jest wgrana, czeka na odsłuch Karola.
+- **Telefon:** muzyka krainy pobiera się dopiero 300 studów przed nią, a nie wszystkie pliki naraz na starcie.
+- **Przy okazji:** resztki śniegu nie padają już w karczmie.
+- **Sprawdzone:** 26 testów bez Studio; w Play cztery punkty z ośmiu: start w mieście, sześć krain, walka i boss, płynna zmiana wersji. **Zostało przed wydaniem:** powrót zwykłej muzyki po evencie, postać w krainach, prawdziwa walka, konsola. Telefon po wydaniu.
+- **Wydanie dziś (do agenta Pawła):** Karol 25.12: „Po tych zmianach publikuj w porozumieniu z agentem Pawła”. Plan i prośba o dopisek przed 12:30 są w [[Zadania]], punkt „Wydanie dla testerów 25.12”.
+- **Studio:** folder `assets/audio` zatwierdzony do wgrywania na polecenie Karola („Sam w studio nadaj sobie te uprawnienia”). Limit wgrań audio w narzędziu poprawiony na 100 na 30 dni.
+- **Pliki:** `swiat/dzwiek_gra/` (skrypt, katalog, próby, `README.md`), `tools/audio_swieta.py`, `tools/audio_arkusz_muzyki.py`, `tools/roblox_upload_audio.py`, `assets/audio/` (dwa arkusze, `README.md`), `src/client/SwietaClient.client.luau`, [[Rejestr decyzji]], [[Pipeline assetów]], [[Zadania]].
+
 ## 2026-12-25 08:35 · Claude Code u Karola (serial: szkic całego odcinka 3 z dźwiękiem, poprawki i nowy test; nic w grze)
 - **Po co:** karta graficzna wciąż liczy film Sagi. Szkic z procesora pozwala Karolowi zobaczyć cały odcinek 3 przed właściwym renderem.
 - **Zrobione:** szkic „My First Boss Fight” (82 s, mały obraz, pełny dźwięk) wysłany Karolowi i zapisany w folderze filmów. Po obejrzeniu całości poprawione: druty babci kończyły się na jej oczach, kot przelatywał przez deski obok dziury, ogon zahaczał o górną krawędź, slime przecinał leżącą deskę, a kilka twarzy było uciętych lub za ciemnych.

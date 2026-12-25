@@ -153,7 +153,8 @@ def sprawdz(nazwa_arkusza: str) -> int:
             if len(kawalek) and float(np.max(np.abs(kawalek))) > 10 ** (-60 / 20):
                 bledy.append("%s: w ciszy %s utworem jest dźwięk (szczyt %.1f dBFS)" % (
                     nazwa, gdzie, 20 * np.log10(float(np.max(np.abs(kawalek))))))
-        # odcinek = ten sam dźwięk co plik pętli (korelacja pierwszych i ostatnich 2 s, bez przesunięcia)
+        # odcinek = ten sam dźwięk co plik pętli (korelacja pierwszych i ostatnich 2 s; dopuszczalne 3 próbki,
+        # bo granice w mapie są zaokrąglone do 0,1 ms, a wysokie dzwonki czują już przesunięcie o 2 próbki)
         ogg = MUZYKA / (nazwa + ".ogg")
         if not ogg.is_file():
             uwagi.append("%s: nie ma pliku pętli do porównania" % nazwa)
@@ -167,7 +168,8 @@ def sprawdz(nazwa_arkusza: str) -> int:
                 if len(s) != len(t):
                     bledy.append("%s: odcinek krótszy niż pętla" % nazwa)
                     continue
-                kor = float(s @ t / (np.linalg.norm(s) * np.linalg.norm(t) + 1e-12))
+                kor = max(float(s[max(0, -o):len(s) - max(0, o)] @ t[max(0, o):len(t) - max(0, -o)])
+                          / (np.linalg.norm(s) * np.linalg.norm(t) + 1e-12) for o in range(-3, 4))
                 if kor < 0.98:
                     bledy.append("%s: %s odcinka nie zgadza się z plikiem pętli (korelacja %.3f)" % (nazwa, gdzie, kor))
         poprzedni = u["koniec"]

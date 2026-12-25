@@ -76,3 +76,6 @@ swiat/postacie/wynik/klaty_nowe/mag_*_tekstury/
 !swiat/postacie/wynik/klaty_nowe/mag_peleryna_z_obrusa_tekstury/
 !swiat/postacie/wynik/klaty_nowe/mag_szata_z_zaslony_tekstury/
 !swiat/postacie/wynik/klaty_nowe/mag_kamizelka_alchemika_tekstury/
+
+# swiateczne wersje petli: odtwarza je tools/audio_swieta.py, do gry ida w arkuszach muzyka_arkusz_d/e
+assets/audio/muzyka/*_petla_swieta.ogg

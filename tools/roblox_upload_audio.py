@@ -11,7 +11,7 @@
 BEZPIECZNIK: `wgraj` odmawia, jeśli w assets/audio/zgoda_wgrania.json nie ma wpisu dla DOKŁADNIE tego pliku (sha256).
 Wpis powstaje poleceniem `zgoda` dopiero po wyraźnym „tak” Karola albo Pawła na wgranie tych plików — zgoda na
 wgrywanie modeli i materiałów nie obejmuje dźwięku. Wgranie jest nieodwracalne (plik trafia na konto i do moderacji),
-a Roblox liczy wgrania: 10 na miesiąc bez weryfikacji tożsamości konta, 100 z weryfikacją.
+a Roblox liczy wgrania: 100 na 30 dni bez weryfikacji tożsamości konta, 2000 z weryfikacją.
 
 Dwie drogi: `wgraj` używa klucza Open Cloud z .env, `wgraj-studio` idzie przez Roblox Studio na konto osoby w nim
 zalogowanej (tak wgrywane są modele; Studio przyjmuje pliki tylko z folderów zatwierdzonych przez człowieka).
@@ -40,7 +40,7 @@ WGRANE = AUDIO / "wgrane.json"
 TYPY = {".mp3": "audio/mpeg", ".ogg": "audio/ogg", ".wav": "audio/wav", ".flac": "audio/flac"}
 LIMIT_S = 7 * 60
 LIMIT_BAJTOW = 20 * 1024 * 1024
-LIMIT_MIESIAC_BEZ_WERYFIKACJI = 10
+LIMIT_MIESIAC_BEZ_WERYFIKACJI = 100  # 30 dni; z weryfikacją 2000 (create.roblox.com/docs/audio/assets, 25.12.2026)
 
 
 def sha256(p: Path) -> str:
@@ -102,7 +102,7 @@ def wgrane_w_tym_miesiacu() -> int:
 def cmd_plan(_: argparse.Namespace) -> int:
     zg = wczytaj(ZGODA, {"zgody": []})["zgody"]
     wg = {(w["plik"], w.get("sha256")): w for w in wczytaj(WGRANE, {"wgrane": []})["wgrane"]}
-    print("Wgrane w tym miesiącu (według rejestru): %d; limit bez weryfikacji tożsamości: %d, z weryfikacją: 100"
+    print("Wgrane w tym miesiącu (według rejestru): %d; limit na 30 dni bez weryfikacji tożsamości: %d, z weryfikacją: 2000"
           % (wgrane_w_tym_miesiacu(), LIMIT_MIESIAC_BEZ_WERYFIKACJI))
     if not zg:
         print("Brak zapisanych zgód — nic nie zostanie wgrane.")
@@ -150,7 +150,8 @@ def cmd_wgraj(a: argparse.Namespace) -> int:
     ile = wgrane_w_tym_miesiacu()
     if ile >= LIMIT_MIESIAC_BEZ_WERYFIKACJI and not a.mimo_limitu:
         print(json.dumps({"blad": "NIE WGRANO", "powod": "w tym miesiącu wgrano już %d plików — limit konta bez "
-                          "weryfikacji tożsamości to 10; jeśli konto jest zweryfikowane, dodaj --mimo-limitu" % ile},
+                          "weryfikacji tożsamości to %d; jeśli konto jest zweryfikowane, dodaj --mimo-limitu"
+                          % (ile, LIMIT_MIESIAC_BEZ_WERYFIKACJI)},
                          ensure_ascii=False, indent=2))
         return 3
     zadanie = {
@@ -239,7 +240,8 @@ def cmd_wgraj_studio(a: argparse.Namespace) -> int:
     ile = wgrane_w_tym_miesiacu()
     if ile >= LIMIT_MIESIAC_BEZ_WERYFIKACJI and not a.mimo_limitu:
         print(json.dumps({"blad": "NIE WGRANO", "powod": "w tym miesiącu wgrano już %d plików (limit bez weryfikacji "
-                          "tożsamości: 10); jeśli konto jest zweryfikowane, dodaj --mimo-limitu" % ile},
+                          "tożsamości: %d); jeśli konto jest zweryfikowane, dodaj --mimo-limitu"
+                          % (ile, LIMIT_MIESIAC_BEZ_WERYFIKACJI)},
                          ensure_ascii=False, indent=2))
         return 3
 

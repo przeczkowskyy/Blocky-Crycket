@@ -113,6 +113,20 @@
       "kiedy": "2026-12-25 04:45",
       "dlugosc_s": 153.15,
       "podstawa": "stała zgoda Pawła na dźwięki Crycket 11 z 25.12.2026 (Crycket11/CLAUDE.md); wpis zrobił agent"
+    },
+    {
+      "plik": "assets/audio/arkusz/muzyka_arkusz_d.ogg",
+      "sha256": "cc33f793e15828099a1e8acfe3f925f2f2549cd714999dd79c94a1e7a54807e3",
+      "kto": "Karol",
+      "kiedy": "2026-12-25 10:46",
+      "dlugosc_s": 416.02
+    },
+    {
+      "plik": "assets/audio/arkusz/muzyka_arkusz_e.ogg",
+      "sha256": "1bbd528075b04a3e85e532c5d959f5a537ebbdf1e400dcff52e64b8570fb5705",
+      "kto": "Karol",
+      "kiedy": "2026-12-25 10:46",
+      "dlugosc_s": 409.97
     }
   ]
 }

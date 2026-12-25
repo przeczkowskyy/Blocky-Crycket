@@ -80,8 +80,11 @@
   "arkusze_opis": "arkusz muzyki = kilka pętli w jednym pliku (tools/audio_arkusz_muzyki.py); utwór z arkusza gra jako odcinek pliku (Sound.PlaybackRegion). Identyfikator arkusza: identyfikatory.json → arkusze_muzyki",
   "arkusze": {
    "muzyka_arkusz_b": {"mapa": "assets/audio/arkusz/muzyka_arkusz_b.json"},
-   "muzyka_arkusz_c": {"mapa": "assets/audio/arkusz/muzyka_arkusz_c.json"}
+   "muzyka_arkusz_c": {"mapa": "assets/audio/arkusz/muzyka_arkusz_c.json"},
+   "muzyka_arkusz_d": {"mapa": "assets/audio/arkusz/muzyka_arkusz_d.json"},
+   "muzyka_arkusz_e": {"mapa": "assets/audio/arkusz/muzyka_arkusz_e.json"}
   },
+  "swieta_opis": "25.12.2026 (Karol): świąteczna wersja utworu <utwór> to odcinek <utwór>_swieta w dowolnym arkuszu muzyki (robi ją tools/audio_swieta.py). Budowniczy dopisuje ją do utworu sam, a gra używa jej, dopóki trwa wydarzenie ze Shared/Swieta (do 6.01.2027) i plik jest wczytany; potem wraca zwykła wersja. Niczego nie trzeba tu wpisywać",
   "konteksty_opis": "muzyka kontekstu zastępuje muzykę strefy (przenikanie przejscie_s) i oddaje jej miejsce po kontekście. Gra tylko wtedy, gdy utwór ma identyfikator i plik się wczytał; inaczej zostaje muzyka strefy (w walce przyciszona jak dotąd). walka_straznik bez utworu gra utwór zwykłej walki. gatunki = gatunki Strażników krain (walka z tablicy prototypu podaje gatunek; walka w krainie — potwora z atrybutem Straznik). atrybut_gracza = atrybut, który serwer mini-gier ustawia graczowi na czas pobytu na stanowisku",
   "konteksty": {
    "walka": {
@@ -134,11 +137,13 @@
     "zastepcze": {"glosnosc": 0.7, "utwory": ["muzyka_05_las_a_petla", "muzyka_05_las_b_petla"]}
    },
    "gory": {
-    "glosnosc": 0.7,
-    "uwaga": "Góry (swiat/gory_pas, kontener GoryPas; 23.12.2026): własnego utworu jeszcze nie ma — gra spokojny utwór Pustyni (muzyka_08) na zmianę z lasem, ciszej. Własny utwór: dopisać nazwę na początku listy.",
+    "glosnosc": 0.8,
+    "uwaga": "Góry (swiat/gory_pas, kontener GoryPas; 23.12.2026): od 25.12.2026 własny utwór muzyka_09_gory_tundra_petla (z arkusza muzyki E; przyjęty przez Karola w pierwszej partii 16.11). Dopóki plik się nie wczyta, grają zastępcze: las i Pustynia, ciszej. Prostokąt podany wprost: skały i półki Gór wystają poza największą płytę gruntu, z której liczy się strefa (25.12.2026: na 13% miejsc do chodzenia była cisza)",
     "mapy": ["swiat/gory_pas/krotki/czesci.json"],
+    "prostokaty": [[2776, 3232, -784, -616]],
     "kontener": "GoryPas",
-    "utwory": ["muzyka_05_las_b_petla", "muzyka_08_pustynia_petla"]
+    "utwory": ["muzyka_09_gory_tundra_petla"],
+    "zastepcze": {"glosnosc": 0.7, "utwory": ["muzyka_05_las_b_petla", "muzyka_08_pustynia_petla"]}
    },
    "menu": {
     "glosnosc": 0.35,

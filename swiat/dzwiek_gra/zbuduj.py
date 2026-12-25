@@ -251,20 +251,33 @@ def katalog(ustawienia, ident):
     def utwory_z(lista, gdzie):
         """Nazwy utworów → wpisy katalogu: osobny plik { nazwa, id } albo odcinek arkusza muzyki
         { nazwa, id (arkusza), arkusz, poczatek, koniec }."""
+        def odcinek(u):
+            ark = next((a for a, mp in mapy_muzyki.items() if u in mp["utwory"]), None)
+            if ark is None:
+                return None
+            e = mapy_muzyki[ark]["utwory"][u]
+            return KolejnySlownik(nazwa=u, id=arkusze[ark]["id"], arkusz=ark, poczatek=e["graj_od"], koniec=e["graj_do"])
+
+        def ze_swietami(wpis):
+            """Świąteczna wersja utworu (25.12.2026): odcinek <utwór>_swieta z arkusza muzyki, jeśli taki jest."""
+            sw = odcinek(wpis["nazwa"] + "_swieta")
+            if sw is not None:
+                wpis["swieta"] = sw
+            return wpis
+
         wynik = []
         for u in lista:
             if not os.path.isfile(os.path.join(MUZYKA_PLIKI, u + ".ogg")):
                 raise SystemExit("BŁĄD: ustawienia.json — %s: nie ma pliku assets/audio/muzyka/%s.ogg" % (gdzie, u))
             uzyte.add(u)
             if u in ident["muzyka"]:
-                wynik.append(KolejnySlownik(nazwa=u, id=int(ident["muzyka"][u] or 0)))
+                wynik.append(ze_swietami(KolejnySlownik(nazwa=u, id=int(ident["muzyka"][u] or 0))))
                 continue
-            ark = next((a for a, mp in mapy_muzyki.items() if u in mp["utwory"]), None)
-            if ark is None:
+            wpis = odcinek(u)
+            if wpis is None:
                 raise SystemExit("BŁĄD: %s — utwór %s nie ma pozycji w identyfikatory.json (osobny plik) ani w żadnym "
                                  "arkuszu muzyki" % (gdzie, u))
-            e = mapy_muzyki[ark]["utwory"][u]
-            wynik.append(KolejnySlownik(nazwa=u, id=arkusze[ark]["id"], arkusz=ark, poczatek=e["graj_od"], koniec=e["graj_do"]))
+            wynik.append(ze_swietami(wpis))
         return wynik
 
     strefy = KolejnySlownik()
