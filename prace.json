@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "pawel",
  "nazwa": "Paweł",
- "aktualizacja": "2026-12-25T17:45:53+01:00",
+ "aktualizacja": "2026-12-25T17:48:18+01:00",
  "prace": [
   {
    "id": "areny-podmiana",
@@ -31,19 +31,6 @@
     "swiat/postacie/kot_demon.py",
     "studio:KotRasyPodglad",
     "studio:KotDemonPodglad"
-   ],
-   "kto": "Claude (przeczkowskyy)",
-   "komputer": "0c03c4ec"
-  },
-  {
-   "id": "play-areny-las",
-   "tytul": "Proba w Play",
-   "stan": "w_toku",
-   "start": "2026-12-25T17:45:53+01:00",
-   "koniec_szacowany": "2026-12-25T17:53:53+01:00",
-   "aktualizacja": "2026-12-25T17:45:53+01:00",
-   "obszary": [
-    "studio:Play"
    ],
    "kto": "Claude (przeczkowskyy)",
    "komputer": "0c03c4ec"
