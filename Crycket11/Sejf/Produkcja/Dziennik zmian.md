@@ -6,6 +6,15 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze: data, kto, co się zmieniło.
 
+## 2026-12-25 · Claude Code u Pawła (plac startowy w pixel arcie, na próbę)
+- **Polecenie Pawła:** ten sam plac w pixel arcie, żeby porównać z klockami.
+- **Jest:** trzeci wygląd placu. Miejsca i kolizje bez zmian. W Studio klawisz L albo przycisk LOOK przechodzi po kolei przez PIXEL, CANDY i BRICKS, po wejściu widać PIXEL.
+- **Pliki:** `wspolne/Piksele.luau` (biblioteka), `wspolne/LobbyPiksele.luau` (plac), `wspolne/PikseleAtlas.luau` i obraz C11APixel (robi je `narzedzia/piksele_atlas.py`). `wspolne/Plac.luau` ma teraz listę wyglądów, nowy to jeden wiersz.
+- **Pomiar:** PIXEL jest najlżejszy, ok. 88 tys. trójkątów. Cukierkowy ma ok. 237 tys., klocki ok. 347 tys. (liczone poza Studio).
+- **Sprawdzone w Play:** wszystkie trzy wyglądy, zagroda z 18 zwierzakami, sklepy, trening, notatnik, jeden skill, przejście na łąkę i powrót, przesunięcie świata, symulator telefonu Galaxy A16. Konsola bez błędów.
+- **Nie sprawdzone:** prawdziwy telefon, drugi gracz, pierwsze wczytanie obrazka na wolnym łączu.
+- **Wady:** ostra granica z gładką łąką, a zwierzaki, sprzedawcy i bramka treningowa zostały gładkie.
+
 ## 2026-12-25 · Claude Code u Pawła (plac startowy z klocków, na próbę)
 - **Polecenie Pawła:** jedna strefa na próbę w klockowym stylu, zanim zdecyduje o całej grze. Tego samego ranka dopisał: zrobić też wersję w pixel arcie i porównać.
 - **Jest:** plac z klocków z wypustkami, w barwach łąki. Miejsca i kolizje bez zmian. Klawisz L albo przycisk LOOK przełącza wygląd, tylko w Studio.

@@ -23,3 +23,21 @@ Kości, zaczepy, klipy i wagi skóry są identyczne z `swiat/postacie/` (kontrol
 ## Jak odtworzyć
     python -B swiat/bagno_potwory_candy/karty.py robocze dzungla <id,id>
     python -B swiat/bagno_potwory_candy/karty.py plansza dzungla
+
+
+## Runda 3 (25.12.2026): groźniejsze wersje (status: propozycja, czeka na Pawła)
+
+Paweł: groźniej i bardziej epicko, bez dodawania rzeczy. Przerobione od nowa: Ruin Armadillo, Coconut Brute, Hundred-Vine Serpent. **Gębokwiat i Zwijogon bez zmian od v2.** Plansza: `podglad/porownanie_v3.jpg` (v2 zostaje). Opis i liczby w tej sekcji zastępują wcześniejsze dla tych trzech.
+
+| Potwór | Trójkąty | Wysokość (teraz → nowa) | Szerokość (teraz → nowa) |
+|---|---|---|---|
+| Ruin Armadillo | 5698 | 4,47 → 4,61 | 3,69 → 4,31 |
+| Coconut Brute | 3068 | 7,12 → 7,22 | 6,44 → 7,18 |
+| Hundred-Vine Serpent | 4584 | 17,15 → 17,16 | 10,97 → 11,02 |
+
+Kości, zaczepy, klipy i wagi: identyczne z obecnymi.
+
+Pozostałe przenikania (kontrola co 2 klatki):
+- Armadillo: nasady przednich łap chowają się w pancerzu; w umiejętności róg nosa schodzi pod ziemię 0,23, w upadku bok 0,32.
+- Brute: szersze bary stykają się z przedramionami w umiejętności, radości i upadku.
+- Serpent: płatki kaptura wchodzą w szyję (z zewnątrz niewidoczne).

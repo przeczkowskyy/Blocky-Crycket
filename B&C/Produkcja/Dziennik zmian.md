@@ -18,6 +18,13 @@ Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i n
 - **Studio:** folder `assets/audio` zatwierdzony do wgrywania na polecenie Karola („Sam w studio nadaj sobie te uprawnienia”). Limit wgrań audio w narzędziu poprawiony na 100 na 30 dni.
 - **Pliki:** `swiat/dzwiek_gra/` (skrypt, katalog, próby, `README.md`), `tools/audio_swieta.py`, `tools/audio_arkusz_muzyki.py`, `tools/roblox_upload_audio.py`, `assets/audio/` (dwa arkusze, `README.md`), `src/client/SwietaClient.client.luau`, [[Rejestr decyzji]], [[Pipeline assetów]], [[Zadania]].
 
+## 2026-12-25 11:19 · Claude Code u Karola (twórcy: premiera 26.12, lista wysyłki)
+- **Karol (25.12, czat):** „Będę wysyłał powoli zaproszenia. Albo zrobie sobie listę. Gra jutro wychodzi na public”.
+- **Zrobione:** lista wysyłki w dwóch falach (26.12 i 28.12), poza repozytorium. Nikt jeszcze nic nie dostał od agenta.
+- **Do sprawdzenia (Paweł):** 25.12 o 11:18 publiczny adres Roblox nadal pokazywał grę jako nieocenioną („Unrated”).
+- **Pliki:** [[Twórcy i streamerzy — plan (propozycja)]], [[Pytania otwarte]] (286).
+
+
 ## 2026-12-25 08:35 · Claude Code u Karola (serial: szkic całego odcinka 3 z dźwiękiem, poprawki i nowy test; nic w grze)
 - **Po co:** karta graficzna wciąż liczy film Sagi. Szkic z procesora pozwala Karolowi zobaczyć cały odcinek 3 przed właściwym renderem.
 - **Zrobione:** szkic „My First Boss Fight” (82 s, mały obraz, pełny dźwięk) wysłany Karolowi i zapisany w folderze filmów. Po obejrzeniu całości poprawione: druty babci kończyły się na jej oczach, kot przelatywał przez deski obok dziury, ogon zahaczał o górną krawędź, slime przecinał leżącą deskę, a kilka twarzy było uciętych lub za ciemnych.
@@ -59,6 +66,13 @@ Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i n
 - **Odcinek 3:** karta graficzna liczy film Sagi, więc wszystko, co się dało, sprawdzone na procesorze: przenikanie brył w całym odcinku i małe klatki. Poprawione ujęcia ze slime'em w ciemności, świeczkami, praniem, babcią i pierwszym widokiem lasu. Na kartę czeka tylko właściwy render.
 - **Promocja (propozycja agenta, po pytaniach Karola o promocję odcinka 1):** przed premierą gry cel „więcej obserwujących”, od dnia premiery „więcej wizyt na stronie” z linkiem do gry; odbiorcy z krajów anglojęzycznych, 18–34 lata, zainteresowani grami. Szczegóły w [[Wyniki klipów]].
 - **Lekcje zapisane:** [[Filmy w Blenderze — jak je robimy]] (przygotowanie filmu bez karty, wykrywacz podający, co widać w kadrze) i `swiat/serial_film/README.md`.
+
+## 2026-12-25 11:40 · Claude Code u Pawła (siedem potworów Bagna i Dżungli groźniejszych — makieta v3; nic w grze)
+- **Paweł (25.12, czat):** pancernik, goryl i wąż mają być „bardziej epickie, groźniejsze”, tak samo Bubbler, Logsnap, Hut Toad i Mire Guardian; „nie dodawaj niczego”. Status: `propozycja`, czeka na jego akceptację.
+- **Zrobione:** nowe sylwetki, wąskie świecące oczy, kły i kolce; ozdoby z wersji 2 zdjęte. Croaklet, Snapbloom i Curltail zostają z wersji 2.
+- **Kości, zaczepy i klipy** bez zmian; wysokość do +3%, szerokość do +17%.
+- **Do sprawdzenia po wdrożeniu:** Mire Guardian w chodzie (łódź na głowie wchodzi w garb), miejsce ognika Bubblera, światło gry, portrety w walce i Indexie (dziś pokazują stare modele).
+- **Pliki:** `swiat/bagno_potwory_candy/`, `swiat/dzungla_potwory_candy/` (plansze `podglad/porownanie_v3.jpg`), [[Zadania]].
 
 ## 2026-12-25 11:05 · Claude Code u Pawła (makieta 10 potworów Bagna i Dżungli w naszym stylu; nic w grze)
 - **Polecenie Pawła (25.12, czat):** przerobić przeciwników Dżungli i Bagna pod nasz styl i pokazać porównanie; podmiana w grze po jego akceptacji. Status: `propozycja`.

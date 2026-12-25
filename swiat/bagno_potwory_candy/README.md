@@ -25,3 +25,23 @@ Kości, zaczepy, klipy i wagi skóry są identyczne z `swiat/postacie/` (kontrol
     python -B swiat/bagno_potwory_candy/karty.py kontrola bagno          # kości, zaczepy, klipy, trójkąty, wysokości
 
 `cukier.py` — powiększanie głów, oczu i pięści bez ruszania kości; `render_blender.py` — renderer Lasu z przygaszanym światłem. Wdrożenie po akceptacji jak w `swiat/las_potwory_candy/README.md` („Eksport i wdrożenie do gry”).
+
+
+## Runda 3 (25.12.2026): groźniejsze wersje (status: propozycja, czeka na Pawła)
+
+Paweł: groźniej i bardziej epicko, bez dodawania rzeczy. Przerobione od nowa: Bubbler, Logsnap, Hut Toad, Mire Guardian. **Rechotek bez zmian od v2.** Plansza: `podglad/porownanie_v3.jpg` (v2 zostaje). Opis i liczby w tej sekcji zastępują wcześniejsze dla tych czterech.
+
+Wspólne klocki groźby (kolce-kły, wąskie ślepia, brew w V, żarzące się pęknięcia): `groza.py`.
+
+| Potwór | Trójkąty | Wysokość (teraz → nowa) | Szerokość (teraz → nowa) |
+|---|---|---|---|
+| Bubbler | 1840 | 4,25 → 4,36 | 2,99 → 3,42 |
+| Logsnap | 4322 | 3,29 → 3,40 | 4,30 → 4,44 |
+| Hut Toad | 4550 | 12,68 → 12,82 | 12,10 → 12,09 |
+| Mire Guardian | 5362 | 15,54 → 15,95 | 10,86 → 12,74 |
+
+Kości, zaczepy, klipy i wagi: identyczne z obecnymi.
+
+Pozostałe drobne przenikania (kontrola co 2 klatki):
+- Guardian: łódź na łbie wchodzi tyłem w garb w chodzie, a w umiejętności i ryku zahacza o ręce; glony brody częściej niż dziś stykają się z latarnią.
+- Bubbler: kostur dotyka kopca w kilku klatkach umiejętności i radości; w upadku schodzi pod ziemię 0,8 (dziś 0,54). `OgnikAttachment` został w starym miejscu, a kula ognika jest o ok. 0,2–0,3 obok niego (do poprawienia przy podmianie).

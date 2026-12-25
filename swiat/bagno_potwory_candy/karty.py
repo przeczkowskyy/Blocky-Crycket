@@ -2,7 +2,7 @@
 """Runda 2 (25.12.2026): arkusze robocze i plansze „TERAZ / NOWY” (Blender w tle, 0 kredytów).
 
     python -B swiat/bagno_potwory_candy/karty.py robocze <bagno|dzungla> <id,id>   # przód, bok, tył, atak, chód, ciemna arena
-    python -B swiat/bagno_potwory_candy/karty.py plansza <bagno|dzungla>           # podglad/porownanie_v2.jpg
+    python -B swiat/bagno_potwory_candy/karty.py plansza <bagno|dzungla>           # podglad/porownanie_v3.jpg
     python -B swiat/bagno_potwory_candy/karty.py kontrola <bagno|dzungla>          # kości, zaczepy, klipy, trójkąty, wysokości
 """
 import importlib
@@ -22,6 +22,10 @@ KRAINY = {
               ("ropucha_z_chatka", "Hut Toad"), ("straznik_topieli", "Mire Guardian")],
     "dzungla": [("gebokwiat", "Snapbloom"), ("zwijogon", "Curltail"), ("kokosowy_silacz", "Coconut Brute"),
                 ("pancernik_ruin", "Ruin Armadillo"), ("waz_stu_lian", "Hundred-Vine Serpent")]}
+
+
+RUNDA3 = {"bagno": ["bulgotnik", "klodoklap", "ropucha_z_chatka", "straznik_topieli"],
+          "dzungla": ["pancernik_ruin", "kokosowy_silacz", "waz_stu_lian"]}
 
 
 def postac(kraina, n, stary):
@@ -93,8 +97,9 @@ def robocze(kraina, ids, ciemne=True):
 
 
 def plansza(kraina):
+    """Plansza rundy 3 (tylko przerobione w niej potwory); plansza v2 zostaje nietknięta."""
     from PIL import Image, ImageDraw, ImageFont
-    ids = [n for n, _ in KRAINY[kraina]]
+    ids = RUNDA3[kraina]
     M = modele(kraina, ids)
     W, H = 1180, 1000
     uj = []
@@ -115,7 +120,7 @@ def plansza(kraina):
         d.rounded_rectangle((x, y, x + w + 48, y + r + 32), 26, fill=tlo)
         d.text((x + 24, y + 12), t, font=f(r), fill="#FFFFFF")
 
-    for i, (n, nazwa) in enumerate(KRAINY[kraina]):
+    for i, (n, nazwa) in enumerate((n, dict(KRAINY[kraina])[n]) for n in ids):
         y = 20 + blok * i
         d.text((30, y + 26), nazwa, font=f(96), fill="#2D1B3D")
         S.paste(obraz("p_s_%s.png" % n), (10, y + 140))
@@ -124,7 +129,7 @@ def plansza(kraina):
         etykieta(50 + W, y + 160, "NOWY", "#E8417A")
         S.paste(obraz("p_at_%s.png" % n), ((S.width - W) // 2, y + 150 + H))
         etykieta((S.width - W) // 2 + 20, y + 170 + H, "NOWY — ATAK", "#E8417A", 48)
-    cel = os.path.join(REPO, "swiat", "%s_potwory_candy" % kraina, "podglad", "porownanie_v2.jpg")
+    cel = os.path.join(REPO, "swiat", "%s_potwory_candy" % kraina, "podglad", "porownanie_v3.jpg")
     S.save(cel, quality=86)
     print(cel, S.size)
 
