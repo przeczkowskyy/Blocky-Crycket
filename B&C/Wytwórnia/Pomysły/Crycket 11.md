@@ -2,7 +2,7 @@
 status: propozycja
 typ: pomysł-gry
 gra: Crycket 11
-etap: osobny sejf
+etap: osobne repo
 zdanie: "Rudy kotek prowadzi piłkę, ładuje moc i strzela coraz silniejszym skillem, a bramkarz odpowiada własną mocą."
 ocena_agenta: 
 werdykt_agenta: 
@@ -12,12 +12,12 @@ d1:
 d7: 
 sesja_min: 
 ccu: 
-miejsce: Crycket11/
+miejsce: osobny folder i repo u Pawła
 tags: [wytwórnia, pomysł]
 ---
 # Crycket 11
 
-> **Od 25.12.2026 gra ma własny sejf: `Crycket11/Sejf`** (polecenie Pawła). Tam są aktualny opis, zadania i decyzje. Ta notatka opisuje prototyp sprzed rozbudowy.
+> **Od 25.12.2026 gra ma własny folder, repo i sejf na komputerze Pawła** (polecenie Pawła: żeby nie kolidowała z BLOCKY & CRYCKET). Tam są kod, aktualny opis, zadania i decyzje. Ta notatka opisuje prototyp sprzed rozbudowy.
 
 Prototyp z polecenia Pawła (24.12.2026, nagranie i czat). Do zagrania w Studio, nieopublikowany, osobny od [[Blocky & Crycket]].
 
@@ -47,4 +47,4 @@ Skill gra **na tym samym boisku**, bez osobnej scenki (uwaga Pawła z 24.12). Bo
 - **Rynek niesprawdzony:** nie ma jeszcze danych o podobnych grach na Roblox.
 
 ## Pliki
-`Crycket11/README.md` (jak zagrać, budowa), `Crycket11/KONTRAKT.md` (jak dodać skill). Zobacz też [[00 Wytwórnia pomysłów]].
+W osobnym repo gry: `README.md` (jak zagrać, budowa) i `KONTRAKT.md` (jak dodać skill). Starsze wersje zostały w historii tego repo, w folderze `Crycket11/`. Zobacz też [[00 Wytwórnia pomysłów]].

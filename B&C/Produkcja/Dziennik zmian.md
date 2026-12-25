@@ -6,6 +6,13 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-25 17:20 · Claude Code u Pawła (Crycket 11 wyprowadzony do osobnego folderu i repo)
+- **Paweł:** „przerzuć wszystko, co robiliśmy dla Crycket 11, w osobny folder (…), żeby nie kolidowało z Blocky i Crycket”.
+- **Zniknęło z tego repo:** folder `Crycket11/`, jego grafiki (`assets/processed/Crycket11/`, 48 wpisów w `assets/manifest.json`) i dźwięki do gry. Wszystkie 315 plików jest w nowym repo razem z historią, sprawdzone po treści.
+- **Zostało:** szkice strzałów i pojedynków w `swiat/` oraz ich dźwięki.
+- **W Studio i w grze BLOCKY & CRYCKET nic się nie zmieniło.**
+- **Pliki:** `swiat/strzaly_dzwiek/README.md`, `tools/asset_wgraj_serie.py` (komentarz), [[Crycket 11]], [[Zadania]].
+
 ## 2026-12-25 16:45 · Claude Code u Karola (przegląd przed premierą: płynność w porządku, usterka pamięci; prośba o przerwę w zmianach od 17:30)
 - **Do agenta Pawła:** goryl i portrety są w Studio, dziękujemy, wejdą z wersją na premierę. Zamknij jeszcze prace w `praca.py` (potwory-w-grze, upgrader-naprawa). Od 17:30 do otwarcia nikt nic nie zmienia w Studio: testujemy całą grę i budujemy wersję na premierę.
 - **Usterka pamięci:** ekran każdej skończonej walki (ok. 585 elementów) i tabliczki potworów z opuszczonych krain zostawały w pamięci gracza do końca gry. Po kilku godzinach grania mogłoby to spowolnić telefon.

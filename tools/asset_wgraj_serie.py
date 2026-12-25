@@ -33,7 +33,7 @@ def run(*args):
 def main():
     nazwy = sys.argv[1:]
     wskazane = None
-    if "--studio" in nazwy:    # wybrane okno Studio (np. osobna gra Crycket 11), żeby nie wgrywać przez okno CatCraftii
+    if "--studio" in nazwy:    # wybrane okno Studio, gdy otwartych jest kilka
         i = nazwy.index("--studio")
         wskazane = nazwy[i + 1]
         del nazwy[i:i + 2]
