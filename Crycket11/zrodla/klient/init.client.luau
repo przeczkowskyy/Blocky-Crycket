@@ -25,7 +25,7 @@ local Liczby = require(Crycket:WaitForChild("Liczby"))
 local Skladanka = require(Crycket:WaitForChild("Skladanka"))
 local Postac = require(Crycket:WaitForChild("Postac"))
 local Boisko = require(Crycket:WaitForChild("Boisko"))
-local Lobby = require(Crycket:WaitForChild("Lobby"))
+local Plac = require(Crycket:WaitForChild("Plac")) -- lobby w dwóch wyglądach: klocki i cukierkowe
 local Swiat = require(Crycket:WaitForChild("Swiat"))
 local Kamera = require(script:WaitForChild("Kamera"))
 local Stan = require(script:WaitForChild("Stan"))
@@ -937,7 +937,7 @@ end
 aura = Aura.nowa(workspace)
 Dzwiek.cisza()
 st = Stan.czekaj()
-lobby = Lobby.nowe(workspace)
+lobby = Plac.nowe(workspace)
 lobby:mojaZagroda(st.nrZagrody)
 budujPas(1) -- ten widać od razu; pozostałe dwa budują się w tle
 task.spawn(function() for nr = 2, #Katalog.STREFY do budujPas(nr) end end)

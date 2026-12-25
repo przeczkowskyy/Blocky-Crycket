@@ -6,6 +6,15 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze: data, kto, co się zmieniło.
 
+## 2026-12-25 · Claude Code u Pawła (plac startowy z klocków, na próbę)
+- **Polecenie Pawła:** jedna strefa na próbę w klockowym stylu, zanim zdecyduje o całej grze. Tego samego ranka dopisał: zrobić też wersję w pixel arcie i porównać.
+- **Jest:** plac z klocków z wypustkami, w barwach łąki. Miejsca i kolizje bez zmian. Klawisz L albo przycisk LOOK przełącza wygląd, tylko w Studio.
+- **Pliki:** `wspolne/Klocki.luau` (biblioteka), `wspolne/LobbyKlocki.luau` (plac), `wspolne/Plac.luau` (przełącznik).
+- **Pomiar na tym komputerze:** 60 klatek na sekundę w obu wyglądach. Klocki: 352 instancje i ok. 347 tys. trójkątów; cukierkowy: ok. 640 instancji i ok. 237 tys. trójkątów. Trójkąty to szacunek z podglądu poza Studio.
+- **Sprawdzone w Play:** przełącznik w obie strony, zagroda ze zwierzakami i szyldem, sklep, powrót na plac po przesunięciu świata, widok z łąki. Konsola bez błędów.
+- **Nie sprawdzone:** telefon.
+- **Do decyzji Pawła:** który styl → [[Zadania]].
+
 ## 2026-12-25 · Claude Code u Pawła (panel admina, trzecia runda uwag)
 - **Polecenie Pawła:** panel, w którym sam doda sobie skille, PAWS i siłę i obejrzy wszystkie animacje. Opis: [[Ekrany]], „Panel admina”.
 - **Jak działa:** klawisz P albo przycisk ADMIN. Strzał, kapsuła i notatnik grają od ręki dla wybranego skilla, bramkarza, wyniku i zwierzaka. R powtarza ostatnią animację.
