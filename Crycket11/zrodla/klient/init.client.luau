@@ -160,7 +160,9 @@ local function wrog() -- z kim będzie następny pojedynek; na placu: najdalszy 
 	end
 	return nil
 end
+local proba -- pokaz z panelu admina: { atak, obrona, gol, pet }; gra bez serwera, więc bez nagród i bez zmian w postępie
 local function klucz() -- jaka para jest teraz potrzebna
+	if proba then return proba.atak .. "|" .. proba.obrona .. "|" .. tostring(proba.gol), proba.atak, proba.obrona, proba.gol end
 	local s = st and wrog()
 	if not s then return nil end
 	local w = workspace:GetAttribute("WymusWynik") -- do prób
@@ -312,7 +314,7 @@ local function przejdz(nr, p) -- p: kotek w układzie lobby
 		stary.obroncy:reset()
 	end
 	g.nr, g.strefa = nr, if nr > 0 then Katalog.STREFY[nr] else nil
-	g.p = p - przesuniecie()
+	g.p, proba = p - przesuniecie(), nil
 	pilkaOdNowa()
 	aura:schowaj()
 	if nr > 0 then
@@ -388,13 +390,19 @@ local function strzel()
 	end
 	czeka = false
 	para = gotowa
-	Skladanka.sily(para, Wzory.silaRazem(st), g.strefa.sila)
+	local moja = Wzory.silaRazem(st)
+	if proba then moja = if para.gol then max(moja, math.ceil(1.25 * g.strefa.sila)) else min(moja, math.floor(0.8 * g.strefa.sila)) end -- liczby na planszach mają pasować do wyniku
+	Skladanka.sily(para, moja, g.strefa.sila)
 	g.tryb, g.zamach, g.skad, g.dokad, g.v = "zamach", 0, g.p, miejsceStrzalu(para), ZERO
 	g.trwa = 0.30 + 0.022 * (g.dokad - g.p).Magnitude
 	g.odp, g.strzalOd = nil, g.t
 	aura:wybuch(g.t)
 	Dzwiek.poziom(max(1, g.poziom))
 	graDzwiek = pcall(Dzwiek.przygotuj, para.atak, para.obrona, para.gol, para.tempo, g.trwa) -- już przy odskoku, żeby wolny telefon zdążył; kłopot z nagraniem nie może zatrzymać strzału
+	if proba then
+		g.odp = { gol = para.gol, sila = moja, wymagana = g.strefa.sila, pet = proba.pet }
+		return
+	end
 	local nabite = g.szcz
 	task.spawn(function()
 		local ok, w = Stan.akcja("strzal", nabite)
@@ -428,6 +436,20 @@ local function poStrzale() -- znów zwykłe bieganie, szczęście od zera
 	obroncy:reset()
 	obroncy:pokaz(true)
 	Interfejs.ekran("boisko")
+	if proba then
+		proba = nil
+		przebierz() -- z powrotem w strój własnego skilla
+	end
+end
+local function otworzKapsule(pet) -- pet: wynik z serwera albo z panelu admina; kotek i piłka już stoją
+	g.tryb, g.otwOd, g.klasa = "otwieranie", g.t, Wzory.klasa(pet.id, pet.wariant, pet.rozmiar)
+	local klasa = g.klasa
+	boisko.pilka.m.Parent, boisko.cien.Parent = nil, nil -- piłkę rysuje teraz kapsuła
+	otw = Otwieranie.graj({ wynik = pet, pilka = BC * CF(g.pp), kotek = BC * CFrame.lookAlong(g.p, V3(-sin(g.kat), 0, -cos(g.kat))), kamera = kamera, napis = function(co, dane)
+		pokaz:kapsula(co, dane, Katalog.wg.PETY[pet.id].strefa)
+		if co ~= "koniec" then Dzwiek.kapsula(co, klasa) end
+	end })
+	Interfejs.ekran("scena")
 end
 local function wyjdz() -- koniec sceny: kotek i piłka zostają dokładnie tam, gdzie skończył je skill
 	Dzwiek.cisza()
@@ -449,22 +471,11 @@ local function wyjdz() -- koniec sceny: kotek i piłka zostają dokładnie tam, 
 	para = nil
 	local w = g.odp
 	if w and w.gol and w.pet then
-		g.tryb = "otwieranie"
-		g.otwOd = g.t
-		local z = V3(-sin(g.kat), 0, -cos(g.kat))
-		local klasa = Wzory.klasa(w.pet.id, w.pet.wariant, w.pet.rozmiar)
-		g.klasa = klasa
-		local kotCF = BC * CFrame.lookAlong(g.p, z)
-		boisko.pilka.m.Parent, boisko.cien.Parent = nil, nil -- piłkę rysuje teraz kapsuła
-		otw = Otwieranie.graj({ wynik = w.pet, pilka = BC * CF(g.pp), kotek = kotCF, kamera = kamera, napis = function(co, dane)
-			pokaz:kapsula(co, dane, Katalog.wg.PETY[w.pet.id].strefa)
-			if co ~= "koniec" then Dzwiek.kapsula(co, klasa) end
-		end })
-		Interfejs.ekran("scena")
+		otworzKapsule(w.pet)
 	else
 		poStrzale()
 		Kamera.wroc(BC * g.p, g.kat)
-		if w and not w.blad then
+		if w and not w.blad and not w.gol then
 			g.smutek = 1.6
 			local brak = w.wymagana - w.sila
 			hud:krzycz(if brak > 0 then "NEED " .. skrot(brak) .. " MORE POWER!" else "SAVED!", B.CZERWIEN, 2.2)
@@ -494,6 +505,73 @@ Interfejs.pomin:Connect(function()
 		otw:przyspiesz()
 	end
 end)
+
+---------------------------------------------------------------- panel admina: każda animacja na życzenie, pod zasłoną pasów
+local function wolnyDoPokazu() return not para and not otw and pas <= 0 and (g.tryb == "boisko" or g.tryb == "lobby" or g.tryb == "trening") and pola[#Katalog.STREFY] ~= nil end
+local function naPokaz(nr) -- kotek z piłką przed bramką tego pasa; pasy zasłaniają ekran
+	przejdz(nr, V3(2, 0, -6 + Swiat.Z[nr]))
+	g.v, g.kat = ZERO, 0
+	g.pp, g.ma, g.chwyt, g.droga = g.p + V3(0, RP, -2.2), true, 1, g.strefa.droga
+	kotwicz()
+	Kamera.postaw(Swiat.pas(nr) * g.p, 0)
+end
+local function petPokazu(p)
+	return p and { id = p.id, wariant = p.wariant, rozmiar = p.rozmiar, szansa = Wzory.szansa(p.id, p.wariant, p.rozmiar), dochod = Wzory.dochod(p.id, p.wariant, p.rozmiar), nowy = false } or nil
+end
+local Pokazy = {}
+function Pokazy.strzal(x)
+	if not wolnyDoPokazu() then return false, "WAIT A SECOND, THE WORLD IS STILL LOADING" end
+	local nr = 2 -- obrona bez własnego pasa gra na pustyni
+	for i, s in Katalog.STREFY do if s.obrona == x.obrona then nr = i end end
+	return zaslon(Skille.A[x.atak], Katalog.wg.SKILLE[x.atak].nazwa:upper(), function()
+		naPokaz(nr)
+		proba = { atak = x.atak, obrona = x.obrona, gol = x.gol, pet = petPokazu(x.pet) }
+		czeka = true -- strzał padnie sam, gdy pasy odjadą; do tej chwili obrońcy nie zabiorą piłki
+		ubierz(kot("Ataki", x.atak))
+		if x.pet then Otwieranie.przygotuj(Katalog.wg.PETY[x.pet.id].strefa) end
+		local od = os.clock()
+		while not (gotowa and gotowa.klucz == klucz()) and os.clock() - od < 25 do task.wait() end
+		if gotowa and gotowa.klucz == klucz() then return end
+		proba, czeka = nil, false
+		hud:krzycz("COULD NOT BUILD THIS ONE", B.CZERWIEN, 2)
+	end)
+end
+function Pokazy.kapsula(p)
+	if not wolnyDoPokazu() then return false, "WAIT A SECOND, THE WORLD IS STILL LOADING" end
+	local strefa = Katalog.wg.STREFY[Katalog.wg.PETY[p.id].strefa]
+	return zaslon(Skille.STREFY[strefa.id], Katalog.wg.PETY[p.id].nazwa:upper(), function()
+		naPokaz(strefa.nr)
+		Otwieranie.przygotuj(strefa.id)
+		obroncy:pokaz(false)
+		hud:bramkarze(nil)
+		Kamera.scena()
+		g.odp = { gol = true, pet = petPokazu(p) }
+		otworzKapsule(g.odp.pet)
+	end)
+end
+function Pokazy.notatnik(skill) -- ten naprawdę losuje: serwer dokłada notatnik, a wypada z niego wybrany skill
+	if not wolnyDoPokazu() then return false, "WAIT A SECOND, THE WORLD IS STILL LOADING" end
+	local id
+	for _, n in Katalog.NOTATNIKI do if not id and n.szanse[skill] then id = n.id end end
+	if not id then return false, "NO NOTEBOOK HAS THIS SKILL" end
+	local function czytaj()
+		if not Stan.akcja("proba", { notatnik = id, wymusSkill = skill }) then return end
+		for _ = 1, 40 do
+			if table.find(st.notesy, id) then break end
+			task.wait(0.05)
+		end
+		wezNotes(id)
+		if notes then otworzNotes() end
+	end
+	if g.nr == 0 then
+		task.spawn(czytaj)
+		return true
+	end
+	return zaslon(Skille.STREFY.lobby, "LOBBY", function()
+		doLobby()
+		task.delay(0.5, czytaj)
+	end)
+end
 
 ---------------------------------------------------------------- ruch
 local function kierunek() -- z klawiatury, gałki albo dotyku, względem kamery; plac i pasy mają tę samą orientację
@@ -875,6 +953,7 @@ Interfejs.start({
 	end,
 	trzymaj = wezNotes,
 	slot = slot,
+	admin = if st.admin then { strzal = Pokazy.strzal, kapsula = Pokazy.kapsula, notatnik = Pokazy.notatnik, stan = function() return st end, proba = function(x) return Stan.akcja("proba", x) end } else nil,
 })
 Interfejs.stan(st, st)
 Stan.zmiana(function(s, klucze)

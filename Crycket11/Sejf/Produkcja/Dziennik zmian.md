@@ -6,6 +6,14 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze: data, kto, co się zmieniło.
 
+## 2026-12-25 · Claude Code u Pawła (panel admina, trzecia runda uwag)
+- **Polecenie Pawła:** panel, w którym sam doda sobie skille, PAWS i siłę i obejrzy wszystkie animacje. Opis: [[Ekrany]], „Panel admina”.
+- **Jak działa:** klawisz P albo przycisk ADMIN. Strzał, kapsuła i notatnik grają od ręki dla wybranego skilla, bramkarza, wyniku i zwierzaka. R powtarza ostatnią animację.
+- **Bezpieczeństwo:** o uprawnieniach decyduje serwer. Panel ma każdy w Studio, a w opublikowanej grze tylko jej właściciel. Pokazy strzałów i kapsuł nie dają nagród.
+- **Sprawdzone w Play:** dodawanie i zerowanie liczb, komplet skilli i butów, Galaxy Yarn kontra Cardboard Titan (gol), Inkborn Dragon kontra Tidal Claw (obrona), kapsuła HUGE GOLD, notatnik z Zero Hour, powtórka, reset. Serwer: 55 071 sprawdzeń bez błędu.
+- **Uwagi Pawła po drugim graniu** spisane w [[Uwagi Pawła po drugim graniu 25.12.2026]], zadania w [[Zadania]].
+- **Cardboard Titan bez głosu:** okrzyk jest nagrany, ale Studio nie wgra go, dopóki gry nie ma na Roblox. Plik musi wgrać człowiek → [[Zadania]], „Potem”.
+
 ## 2026-12-25 · Claude Code u Pawła (druga runda: poprawki po pierwszym graniu)
 Uwagi: [[Uwagi Pawła po pierwszym graniu 25.12.2026]]. Pracowało sześciu agentów i sesja główna.
 - **Mapa:** sześć zagród w rzędzie, pusty środek placu, ściany. Portali nie ma: z placu biegnie się prosto na łąkę, dalej na pustynię i cukierkowy stadion.

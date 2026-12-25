@@ -78,7 +78,9 @@ local function wejdz(gracz)
 		return
 	end
 	local g = Stan.wczytaj(dane, Random.new())
-	g.proby = RunService:IsStudio()
+	-- panel admina: w Studio każdy, w opublikowanej grze tylko jej właściciel; klient dostaje samą informację, że wolno mu pokazać panel
+	g.proby = RunService:IsStudio() or (game.CreatorType == Enum.CreatorType.User and game.CreatorId > 0 and gracz.UserId == game.CreatorId)
+	g.stan.admin = g.proby or nil
 	g.stan.nrZagrody = nr
 	g.zapisano = os.clock()
 	gracze[gracz] = g

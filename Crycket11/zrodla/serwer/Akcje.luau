@@ -204,8 +204,8 @@ function A.stan(g)
 	return true, g.stan
 end
 
----------------------------------------------------------------- pomoc do prób, tylko w Studio (g.proby)
--- { reset = true, monety, sila, poziom, miejsca, skill = id, notatnik = id, pet = { id, wariant, rozmiar }, ile, wymusPet = { … }, wymusSkill = id, czas = s, tempo = true }
+---------------------------------------------------------------- panel admina i próby: tylko w Studio i dla właściciela gry (g.proby, ustawia Siec.luau)
+-- { reset = true, monety, sila, poziom, miejsca, wszystko = "skille" | "buty" | "bramki", skill = id, notatnik = id, pet = { id, wariant, rozmiar }, ile, wymusPet = { … }, wymusSkill = id, czas = s, tempo = true }
 -- pet: dodaje zwierzaka (ile razy); wymusPet / wymusSkill: następny gol / notatnik da właśnie to; czas: przewija monety i bieg; tempo: zdejmuje przerwy
 function A.proba(g, t, x)
 	if type(x) ~= "table" then return false, ZLE end
@@ -215,7 +215,7 @@ function A.proba(g, t, x)
 		for pole, w in czysty.stan do Stan.ustaw(g, pole, w) end
 	end
 	for _, pole in { "monety", "sila", "poziom" } do
-		if liczba(x[pole]) and x[pole] >= 0 then Stan.ustaw(g, pole, math.floor(x[pole])) end
+		if liczba(x[pole]) and x[pole] >= 0 then Stan.ustaw(g, pole, math.floor(min(x[pole], if pole == "poziom" then 10000 else 1e15))) end
 	end
 	if x.poziom then
 		Stan.ustaw(g, "poziom", max(1, g.stan.poziom))
@@ -225,6 +225,17 @@ function A.proba(g, t, x)
 	if liczba(x.miejsca) then
 		Stan.ustaw(g, "miejsca", math.clamp(math.floor(x.miejsca), K.MIEJSCA, K.MIEJSCA_MAKS))
 		if #g.stan.zagroda > g.stan.miejsca then Stan.najlepsze(g) end -- nadmiar do plecaka
+	end
+	if x.wszystko == "skille" then
+		for _, s in K.SKILLE do if not s.zawsze then g.stan.skille[s.id] = g.stan.skille[s.id] or 1 end end
+		g.zmiany.skille = true
+	elseif x.wszystko == "buty" or x.wszystko == "bramki" then -- wszystkie, a najlepsze od razu założone
+		local z = ZAKLADANE[x.wszystko]
+		local lista = K[z[1]]
+		for _, r in lista do g.stan[z[2]][r.id] = true end
+		g.zmiany[z[2]] = true
+		dolicz(g, t)
+		Stan.ustaw(g, z[3], lista[#lista].id)
 	end
 	if wpis("SKILLE", x.skill) then
 		g.stan.skille[x.skill] = (g.stan.skille[x.skill] or 0) + 1

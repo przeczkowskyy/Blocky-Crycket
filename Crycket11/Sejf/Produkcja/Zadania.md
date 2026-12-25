@@ -4,6 +4,21 @@ tags: [produkcja]
 ---
 # Zadania
 
+## Teraz: uwagi po drugim graniu ([[Uwagi Pawła po drugim graniu 25.12.2026]])
+**Kolejność ustalił Paweł:** najpierw plac na próbę w stylu klocków, potem jego decyzja, potem reszta.
+- [ ] Plac startowy w stylu klocków, na próbę, z przełącznikiem stary/nowy wygląd
+- [ ] Decyzja Pawła: czy w tym stylu przebudować całą grę
+- [x] Panel admina: monety, siła, skille i każda animacja na życzenie (klawisz P) ✅ 2026-12-25
+
+Po decyzji, niezależnie od niej:
+- [ ] Plac podobny do łąki, szersze zagrody, większe zwierzaki; zmieszczą się też te największe
+- [ ] Ekwipunek pokazuje tylko zdobyte skille
+- [ ] Pasek poziomu: okrągłe rogi, z lewej level, z prawej postęp, na przykład 1/10
+- [ ] Głowa kotka na pierwszej arenie przed pierwszym strzałem: znaleźć i usunąć
+- [ ] Skill checki przy kopaniu bramki: trafiony daje postęp razy 2
+- [ ] Notatnik: światła, wyskakujące litery, odgłosy
+- [ ] Kapsuła: bramkarz bierze piłkę i rzuca ją przed kamerę, kadr bez gracza, najazd; sylwetka zmienia się razem z losowaniem; „1 in N” rośnie i jest zawsze liczbą całkowitą
+
 ## Teraz: poprawki po pierwszym graniu ([[Uwagi Pawła po pierwszym graniu 25.12.2026]])
 - [x] Mapa: rząd sześciu zagród, pusty plac, ściany, trzy pasy jeden za drugim zamiast portali ✅ 2026-12-25
 - [x] Ekran: monety bez tła, pasek poziomu nad slotami, plecak po lewej, tylko zajęte sloty, plecak w kafelkach, tytuł MY BAG ✅ 2026-12-25

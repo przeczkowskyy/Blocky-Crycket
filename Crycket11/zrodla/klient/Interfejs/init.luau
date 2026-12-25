@@ -1,4 +1,4 @@
--- Interfejs całej gry: warstwy, dopasowanie do ekranu, przejścia. Części: Hud (stałe elementy), Okna (sklepy i plecak), Pokaz (szczęście w locie, kapsuła), Ksiega (notatnik), Baza (klocki).
+-- Interfejs całej gry: warstwy, dopasowanie do ekranu, przejścia. Części: Hud (stałe elementy), Okna (sklepy i plecak), Pokaz (szczęście w locie, kapsuła), Ksiega (notatnik), Admin (panel właściciela), Baza (klocki).
 local Players = game:GetService("Players")
 local UserInputService = game:GetService("UserInputService")
 local GuiService = game:GetService("GuiService")
@@ -7,6 +7,7 @@ local Hud = require(script:WaitForChild("Hud"))
 local Okna = require(script:WaitForChild("Okna"))
 local Pokaz = require(script:WaitForChild("Pokaz"))
 local Ksiega = require(script:WaitForChild("Ksiega"))
+local Admin = require(script:WaitForChild("Admin"))
 local UO, US, U2, V2, RGB = UDim2.fromOffset, UDim2.fromScale, UDim2.new, Vector2.new, Color3.fromRGB
 local min = math.min
 local K = Enum.KeyCode
@@ -21,7 +22,7 @@ local przejscie = warstwa("Przejscie", Enum.ScreenInsets.None, 50)
 przejscie.Parent = Players.LocalPlayer:WaitForChild("PlayerGui") -- od razu, bo zasłania też wczytywanie
 
 local hud, pokaz, ksiega = Hud.nowy(gui, swiat), Pokaz.nowy(gui, swiat), Ksiega.nowy(gui)
-local okna
+local okna, admin -- admin: tylko gdy serwer pozwala
 I.hud, I.pokaz, I.ksiega = hud, pokaz, ksiega
 
 ---------------------------------------------------------------- pomijanie skilla i losowania
@@ -35,13 +36,15 @@ I.pomin = B.akcja(kScena, "Pomin", { K.Q, K.ButtonB }, pomin)
 
 ---------------------------------------------------------------- ekrany
 local ekran = ""
+function I.wOknie() return (okna ~= nil and okna.otwarte ~= nil) or (admin ~= nil and admin.otwarte) end
 local function ustaw()
-	local wOknie = okna ~= nil and okna.otwarte ~= nil
+	local wOknie = I.wOknie()
 	hud:ekran(if wOknie or ekran == "scena" or ekran == "notatnik" then "" else ekran)
 	scena.Visible = ekran == "scena"
 	kScena.Enabled = scena.Visible
 	local galka = not wOknie and (ekran == "lobby" or ekran == "boisko")
 	if GuiService.TouchControlsEnabled ~= galka then GuiService.TouchControlsEnabled = galka end
+	if admin then admin:pokazGuzik((ekran == "lobby" or ekran == "boisko") and okna.otwarte == nil) end
 end
 function I.ekran(n) -- "lobby" | "boisko" | "scena" | "notatnik" | ""
 	if ekran == n then return end
@@ -52,7 +55,6 @@ function I.ekran(n) -- "lobby" | "boisko" | "scena" | "notatnik" | ""
 	end
 	ustaw()
 end
-function I.wOknie() return okna ~= nil and okna.otwarte ~= nil end
 function I.otworz(co, zakl) okna:otworz(co, zakl) end
 
 ---------------------------------------------------------------- przejście: skośne pasy zakrywają ekran, a potem odjeżdżają
@@ -83,6 +85,7 @@ local function dopasuj()
 	skalaS = math.clamp(min(v.Y / 580, v.X / 960), 0.62, 1.6)
 	skala.Scale = skalaS
 	okna:dopasuj(gui.AbsoluteSize.Y / skalaS, gui.AbsoluteSize.X / skalaS)
+	if admin then admin:dopasuj(gui.AbsoluteSize.Y / skalaS, gui.AbsoluteSize.X / skalaS, hud.dotyk) end
 	ksiega.przes = 0
 end
 pokaz.skala = function() return skalaS end
@@ -94,10 +97,14 @@ local function sterowanie()
 	ksiega.zalKT.Text = if p == Enum.PreferredInput.Gamepad then "X" else "E"
 	ksiega.zalT.Position = US(if p == Enum.PreferredInput.Touch then 0.5 else 0.56, 0.46)
 end
--- f: { akcja(nazwa, …), trzymaj(id notatnika), slot(nr) }
+-- f: { akcja(nazwa, …), trzymaj(id notatnika), slot(nr), admin = funkcje panelu admina (Admin.luau) albo nil }
 function I.start(f)
 	okna = Okna.nowe(gui, { akcja = f.akcja, trzymaj = f.trzymaj, otwarto = ustaw, zamknieto = ustaw })
 	hud.naSlot = f.slot
+	if f.admin then
+		f.admin.zmiana = ustaw
+		admin = Admin.nowy(gui, f.admin)
+	end
 	hud.plecak:Connect(function() I.otworz("plecak") end)
 	hud.plecak2:Connect(function() I.otworz("plecak", "skille") end)
 	skala.Parent = gui
@@ -107,13 +114,14 @@ function I.start(f)
 	local pg = Players.LocalPlayer:WaitForChild("PlayerGui")
 	for _, x in B.konteksty do x.Parent = pg end
 	gui.Parent, swiat.Parent = pg, pg
-	dopasuj()
 	sterowanie()
+	dopasuj()
 	ustaw()
 end
 function I.stan(st, klucze)
 	hud:stan(st)
 	okna:stan(st, klucze)
+	if admin then admin:stan(st) end
 end
 function I.klatka(t, dt)
 	hud:klatka(t, dt)

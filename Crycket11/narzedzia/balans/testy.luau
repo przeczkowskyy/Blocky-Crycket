@@ -342,6 +342,19 @@ g, t = nowy(true), 0
 s = g.stan
 rowne(s.miejsca, 5, "miejsca na start")
 a("proba", { miejsca = 10 })
+-- panel admina: komplet rzeczy, założone najlepsze, liczby z limitem; bez uprawnień nic z tego
+do
+	local h = nowy(true)
+	local ok = Akcje.wykonaj(h, 1, "proba", { wszystko = "buty" }) and Akcje.wykonaj(h, 1, "proba", { wszystko = "bramki" }) and Akcje.wykonaj(h, 1, "proba", { wszystko = "skille", monety = 1e300, sila = 0 / 0 })
+	spr(ok, "panel admina: akcje")
+	local ile = 0
+	for _ in h.stan.skille do ile += 1 end
+	spr(h.stan.but == K.BUTY[#K.BUTY].id and h.stan.bramka == K.BRAMKI[#K.BRAMKI].id and ile == #K.SKILLE - 1 and h.stan.skille.zwykly == nil, "panel admina: komplet", h.stan.but, h.stan.bramka, ile)
+	spr(h.stan.monety == 1e15 and h.stan.sila == 0, "panel admina: limit liczb", h.stan.monety, h.stan.sila)
+	spr(Stan.doZapisu(h).admin == nil, "uprawnienie nie trafia do zapisu")
+	local n = nowy(false)
+	spr(not Akcje.wykonaj(n, 1, "proba", { wszystko = "buty" }) and next(n.stan.buty) == nil, "bez uprawnień panel nic nie daje")
+end
 a("proba", { pet = { "krolik" }, ile = 9 }) a("proba", { pet = { "jelen", "gold", "big" } }) a("proba", { pet = { id = "smoczek" } })
 rowne(#s.zagroda, 10, "zagroda pełna") rowne(#s.plecak, 1, "nadmiar w plecaku")
 rowne(s.dochod, 9 * W.dochod("krolik") + W.dochod("jelen", "gold", "big"), "dochód")
