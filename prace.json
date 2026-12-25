@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-25T14:13:02+01:00",
+ "aktualizacja": "2026-12-25T14:13:15+01:00",
  "prace": [
   {
    "id": "serial-odc3-obraz",
@@ -22,10 +22,10 @@
    "id": "wielki-przeglad",
    "tytul": "Przegląd przed premierą: szybsze wczytywanie gry",
    "stan": "w_toku",
-   "etap": "Teraz przygotowania na plikach; Studio od 16:00",
+   "etap": "Studio otwarte wcześniej: próby, pomiary, regresja",
    "start": "2026-12-25T12:05:47+01:00",
-   "koniec_szacowany": "2026-12-25T20:00:00+01:00",
-   "aktualizacja": "2026-12-25T13:15:45+01:00",
+   "koniec_szacowany": "2026-12-25T19:00:00+01:00",
+   "aktualizacja": "2026-12-25T14:13:15+01:00",
    "obszary": [
     "src/client/PreloadUI.client.luau",
     "src/client/DoczytywanieZasobow.client.luau",
