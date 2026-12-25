@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-25T17:33:18+01:00",
+ "aktualizacja": "2026-12-25T18:07:42+01:00",
  "prace": [
   {
    "id": "serial-odc3-obraz",
@@ -22,10 +22,10 @@
    "id": "wielki-przeglad",
    "tytul": "Przegląd przed premierą: szybsze wczytywanie gry",
    "stan": "w_toku",
-   "etap": "Duza proba gry: czesc bez walk, walki po zamrozeniu",
+   "etap": "Studio od nowa, próby krain i walk na nowych arenach",
    "start": "2026-12-25T12:05:47+01:00",
-   "koniec_szacowany": "2026-12-25T20:00:00+01:00",
-   "aktualizacja": "2026-12-25T16:35:52+01:00",
+   "koniec_szacowany": "2026-12-25T20:15:00+01:00",
+   "aktualizacja": "2026-12-25T18:07:42+01:00",
    "obszary": [
     "src/client/PreloadUI.client.luau",
     "src/client/DoczytywanieZasobow.client.luau",
