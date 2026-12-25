@@ -6,6 +6,16 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-25 12:50 · Claude Code u Pawła (nowe potwory Bagna i Dżungli w świetle gry; propozycja, w grze nadal stare)
+- **Po co:** Paweł przyjął plan „to dawaj tak”: najpierw stare modele z powrotem, potem zdjęcia nowych w świetle gry, podmiana dopiero po jego zgodzie.
+- **Makieta v4 według uwag Pawła:** goryl bez ostrych trójkątów, Mire Guardian w barwach bagna, Hut Toad, Logsnap i Bubbler z mniejszą liczbą kolców, Bubbler z łagodniejszą twarzą, jaśniejsze kolory Serpenta i Armadillo. Kolor futra goryla (niebieskofioletowy) to pomysł agenta, nie Pawła.
+- **Zdjęcia z gry:** wszystkie dziesięć ma właściwe kolory, a świecące części świecą. Modele pokazały się tylko na ekranie testowym.
+- **Nowa droga eksportu:** `swiat/las_potwory_candy/wdroz_neon.py`. Podmiana w grze wymaga dopisku `--zgoda-pawla`.
+- **Uwaga techniczna:** `PreloadAsync` zgłasza błąd obrazków, które w Play się wczytują (także przy Kopczyku Wichrów z Gór), więc nie jest dowodem na brak tekstury. Po pierwszym pokazaniu model bywa przez chwilę szary.
+- **Nie sprawdzone:** prawdziwa walka i telefon.
+- **Stan:** dziesięć modeli jest na koncie Roblox, próbka usunięta ze Studio, gra nieopublikowana.
+- **Pliki:** `swiat/bagno_potwory_candy/podglad/w_swietle_gry_v4.jpg`, `swiat/dzungla_potwory_candy/podglad/w_swietle_gry_v4.jpg`, [[Zadania]].
+
 ## 2026-12-25 12:43 · Claude Code u Karola (wersja 2284 dla testerów: święta, muzyka krain, praca Pawła z 24–25.12, szybsze wejście do gry)
 - **Opublikowane 25.12 o 12:38, wersja 2284.** Testerzy mieli wcześniej 2165. Kto jest w grze, musi wejść ponownie. Gra dalej prywatna.
 - **Zgoda:** Karol na czacie 25.12: „Po tych zmianach publikuj w porozumieniu z agentem Pawła”. Agent Pawła nie zgłosił zastrzeżeń do 12:30.

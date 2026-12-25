@@ -1,0 +1,84 @@
+{
+  "rechotek": {
+    "etap": "zasob",
+    "sha256": "899f9573de17304680590ea440be7017460541c016207c8e07e5b0e7855890ab",
+    "czas": "2026-12-25 11:58",
+    "asset": "87737080376033",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "opis": "Zasoby Model potworów Bagna i Dżungli (siatka na kość, Neon). Pisze swiat/las_potwory_candy/wdroz_neon.py.",
+  "zgoda": "Paweł 2026-12-25: „to dawaj tak” — próbka w świetle gry; podmiana w grze osobno, po jego „wchodzą”",
+  "bulgotnik": {
+    "etap": "zasob",
+    "sha256": "4b350ed022b6d113353c0cd0920659bfa36145e4ca110c86d8816b7d4a7ee195",
+    "czas": "2026-12-25 11:58",
+    "asset": "109783361157417",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "klodoklap": {
+    "etap": "zasob",
+    "sha256": "46e4875fb050ee6dc0d6e563a79a68463a1d6e887f605759a5fe695b9ee96ad6",
+    "czas": "2026-12-25 11:59",
+    "asset": "117964608994001",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "ropucha_z_chatka": {
+    "etap": "zasob",
+    "sha256": "5a93e30d5edbdada075d3c837ea71ad71ad9cc9a7e643689e6c92532f023b104",
+    "czas": "2026-12-25 11:59",
+    "asset": "131030851304970",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "straznik_topieli": {
+    "etap": "zasob",
+    "sha256": "4447231fa9425f739e815a9b8c1b7ef0c1e13781ae04b174c6f7a20ee676ca79",
+    "czas": "2026-12-25 11:59",
+    "asset": "92584845520995",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "zwijogon": {
+    "etap": "zasob",
+    "sha256": "539ea68bc47e1ec695c7746e2edd148b592cd763bd6f438bc0bc32e775ffc02b",
+    "czas": "2026-12-25 11:59",
+    "asset": "90915491638335",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "gebokwiat": {
+    "etap": "zasob",
+    "sha256": "d1714d7ee5fdd51f65527b4cca7d8427217ce033854a25fcb5592d6a559687b5",
+    "czas": "2026-12-25 11:59",
+    "asset": "81740123256891",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "kokosowy_silacz": {
+    "etap": "zasob",
+    "sha256": "0df2df2e40d4299fae21faf18a0680e2097c423de1aba20d2ff712a2ceb51cb2",
+    "czas": "2026-12-25 11:59",
+    "asset": "82481571508717",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "pancernik_ruin": {
+    "etap": "zasob",
+    "sha256": "d1722316a91d330555db8a80fbbe86149acd4bcdce88737a3b2f4f50cf27d486",
+    "czas": "2026-12-25 11:59",
+    "asset": "82698135949475",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "waz_stu_lian": {
+    "etap": "zasob",
+    "sha256": "a5e5c362cf1d88d708d865406e9c3013150eeef32b766574e6e9249b14ce3863",
+    "czas": "2026-12-25 11:59",
+    "asset": "109137457162533",
+    "moderacja": "Approved",
+    "use": true
+  }
+}
