@@ -6,6 +6,12 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-25 23:40 · Claude Code u Karola (marketing: reklama na premierę powstanie z nagrań gry; w grze nic się nie zmieniło)
+- **Zmiana kierunku** (Karol 25.12, 22:38): „Reklama out now musi chyba być z faktycznej gry, a nie z takiego filmiku”. Obraz w Blenderze wstrzymany, dźwięk zostaje i będzie dopasowany do nagrań. Nowy podział na sceny jest w notatce.
+- **Zgoda na nagranie w Studio** (Karol, 23:33): „Leć z renderami, ale po sesji sagi. Dogadaj się z nią o harmonogram na sesje nocną”. Ustalone: Saga liczy najdalej do 6:00, nagranie od 6:00 do 8:30 w trybie próby (Play), potem montaż do ok. 12:00. Studio jest wolne przed poranną kontrolą o 8:37.
+- **W grze nic się nie zmienia:** bez zapisywania, publikowania i zmian w Edit. Z kadru znikają nazwa konta, przycisk ADM i Diamenty z trybu prób.
+- **Pliki:** [[Zwiastun premierowy — One Hit (scenariusz, propozycja)]], [[00 Marketing]], [[Zadania]].
+
 ## 2026-12-25 23:00 · Claude Code u Karola (pomysł Karola: ręczna walka turowa; w grze nic się nie zmieniło)
 - **Pomysł Karola:** zwykłe potwory biją się jak dziś, a w lochach, PvP i walkach gildii ruchy kota wybiera gracz. Zapisane jako propozycja, z pytaniem 291: kiedy i od czego zacząć.
 - **Zdanie agenta:** po premierze, najpierw Strażnicy i jedna walka w pierwszych 15 minutach, potem lochy, PvP, na końcu gildie. Wersja na premierę zostaje bez zmian.

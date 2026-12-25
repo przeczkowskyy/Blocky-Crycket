@@ -98,6 +98,7 @@ tags: [marketing, film, blender, serial, know-how, pipeline]
 - **Cienka deska oszukuje wykrywacz.** Głębokość przenikania nigdy nie przekracza połowy grubości deski, więc „kot przeleciał przez wrota” wyglądał jak drobne otarcie. `kolizje1.py` ma teraz osobny wiersz `NA WYLOT`: część ciała jest po obu stronach deski naraz.
 - **Minę oglądać osobno, na większych klatkach.** W szarży na Strażnika kot wyglądał na sennego, choć ruch i kadr były dobre. Zacięta mina to obie powieki po trochu i mocny skos brwi, nie sama opuszczona górna powieka.
 - **Przelot przez dziurę planować jak nurkowanie:** głowa w osi ciała, uszy i ogon po sobie, prosto aż przejdą stopy. Ogon podnosi się ostatni, a listek na głowie slime'a kładzie się na czas przejścia.
+- **Zbroja z gry na filmowym kocie:** `swiat/serial_film/zbroja.py` bierze kształt i kolory siatek 1:1 z gry, daje im filmowe materiały i wycina futro pod blachą, więc nic nie przebija. Sprawdzone 25.12 na zestawach Wojownika przy wstrzymanym zwiastunie „One Hit”; przyda się w odcinkach, w których kot dostaje zbroję.
 
 ## Scenariusze: lekcje z pisania całego sezonu (25.12.2026)
 - **Czas liczy skrypt.** Liczba słów podzielona przez zmierzone tempo głosu plus pauzy: narrator 2,75 słowa na sekundę, Crycket 2,6, babcia i tata 2,3, Blocky 2,0, Strażnik 1,8. Kwestia, która nie mieści się w ujęciu, wychodzi od razu, a nie dopiero przy nagraniu.
