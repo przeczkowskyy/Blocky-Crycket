@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-25T13:17:10+01:00",
+ "aktualizacja": "2026-12-25T13:34:18+01:00",
  "prace": [
   {
    "id": "serial-odc3-obraz",
@@ -33,6 +33,24 @@
     "src/client/KinoLosowania.luau",
     "tools/studio/ekran_ladowania_klient.luau",
     "tools/studio/build_loading_screen.luau"
+   ],
+   "kto": "Claude (Karol)",
+   "komputer": "3f925810"
+  },
+  {
+   "id": "wspolny-potwor",
+   "tytul": "Potwor dla kilku graczy naraz (przed premiera)",
+   "stan": "w_toku",
+   "start": "2026-12-25T13:34:18+01:00",
+   "koniec_szacowany": "2026-12-25T17:30:00+01:00",
+   "aktualizacja": "2026-12-25T13:34:18+01:00",
+   "obszary": [
+    "swiat/las_potwory/zrodla/**",
+    "studio:LasPasGra",
+    "studio:BagnoPasGra",
+    "studio:DzunglaPasGra",
+    "studio:PustyniaPasGra",
+    "studio:GoryPasGra"
    ],
    "kto": "Claude (Karol)",
    "komputer": "3f925810"
