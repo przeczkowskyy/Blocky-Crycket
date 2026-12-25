@@ -1,0 +1,20 @@
+---
+status: propozycja
+tags: [produkcja]
+---
+# Pytania otwarte
+
+Żadne nie wstrzymuje pracy; do czasu odpowiedzi obowiązuje wersja z nawiasu.
+
+### 1. Jak ma się nazywać gra przed publikacją?
+- „Crycket 11” przypomina Inazuma Eleven.
+- (Na razie zostaje robocza nazwa.)
+
+**Odpowiedź:**
+
+### 2. Czy strefy mają być wspólne, z innymi graczami na boisku?
+- Prywatna: szybka, bez przeszkadzania sobie.
+- Wspólna: weselej, ale trzeba przebudować skille.
+- (Na razie prywatna, a innych widać w lobby.)
+
+**Odpowiedź:**

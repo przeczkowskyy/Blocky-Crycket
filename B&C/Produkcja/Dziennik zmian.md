@@ -6,6 +6,10 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-25 01:27 · Claude Code u Pawła (Crycket 11 dostaje własny sejf)
+- **Polecenie Pawła (25.12, czat):** osobny sejf Obsidian dla tej gry. Leży w `Crycket11/Sejf`; dalsze wpisy o Crycket 11 będą tam.
+- **Pliki:** `Crycket11/Sejf/`, `Crycket11/CLAUDE.md`, [[Crycket 11]], [[Zadania]].
+
 ## 2026-12-25 01:19 · Claude Code u Karola (serial: odpowiedzi na komentarze, lekcje z pisania scenariuszy, termin odcinka 3; nic w grze)
 - **Karol (25.12, czat):** pytanie, jak odpowiedzieć na pierwszy komentarz pod odcinkiem 1. Powstała ściąga siedemnastu odpowiedzi w roli Crycketa: [[Odpowiedzi w komentarzach — ściąga]] (`propozycja`). Komentarze pisze człowiek.
 - **Odcinek 3:** sesja Sagi potrzebuje karty całą noc i szacuje, że zwolni ją 25.12 koło południa. Obraz odcinka 3 rusza po jej sygnale.

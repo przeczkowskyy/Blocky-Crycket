@@ -2,7 +2,7 @@
 status: propozycja
 typ: pomysł-gry
 gra: Crycket 11
-etap: prototyp
+etap: osobny sejf
 zdanie: "Rudy kotek prowadzi piłkę, ładuje moc i strzela coraz silniejszym skillem, a bramkarz odpowiada własną mocą."
 ocena_agenta: 
 werdykt_agenta: 
@@ -16,6 +16,8 @@ miejsce: Crycket11/
 tags: [wytwórnia, pomysł]
 ---
 # Crycket 11
+
+> **Od 25.12.2026 gra ma własny sejf: `Crycket11/Sejf`** (polecenie Pawła). Tam są aktualny opis, zadania i decyzje. Ta notatka opisuje prototyp sprzed rozbudowy.
 
 Prototyp z polecenia Pawła (24.12.2026, nagranie i czat). Do zagrania w Studio, nieopublikowany, osobny od [[Blocky & Crycket]].
 

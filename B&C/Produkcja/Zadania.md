@@ -7,7 +7,7 @@ tags: [produkcja, zadania]
 > Format: `- [ ] Zadanie — kontekst · #priorytet`. Ukończone przenoś do sekcji „Zrobione” z datą.
 
 ## 🔥 Teraz (Sprint 1 — fundament Fazy 1)
-- [ ] **Crycket 11 — prototyp piłkarski** ([[Crycket 11]]) · agent Pawła · #średni · #gra/wytwornia
+- [ ] **Crycket 11 — prototyp piłkarski** ([[Crycket 11]]; dalsze zadania w osobnym sejfie `Crycket11/Sejf`) · agent Pawła · #średni · #gra/wytwornia
   - [x] Boisko, prowadzenie piłki, ładowanie i skille grające na boisku — w Studio · #gra/wytwornia · ✅ 2026-12-24
   - [x] Zero Hour na boisku · #gra/wytwornia · ✅ 2026-12-25
   - [x] Baza gry: szatnia, trzy założone skille pod jednym przyciskiem, licznik mocy, aura z cyfrą, dwa arkusze UI — w Studio · #gra/wytwornia · ✅ 2026-12-25

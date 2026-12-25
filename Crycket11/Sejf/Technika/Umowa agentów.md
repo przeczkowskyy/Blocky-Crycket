@@ -1,0 +1,82 @@
+---
+status: propozycja
+tags: [technika]
+---
+# Umowa agentów
+
+Techniczna strona gry z [[Polecenie Pawła 25.12.2026]]: co budujemy, kto co robi, jak części się łączą. Gra po angielsku, kod i komentarze po polsku.
+Zasady skilli: plik `Crycket11/KONTRAKT.md`. Opis gry dla ludzi: [[00 Start]].
+
+## Pętla gry
+1. **Lobby:** zagrody graczy, trzy sklepy, trzy bramy stref. Gracz biega rudym kotkiem.
+2. **Trening:** klawisz 1 → kotek stawia bramkę, staje naprzeciwko i sam w nią kopie. Każde kopnięcie: +siła i pasek poziomu. Lepsza bramka = więcej siły.
+3. **Strefa (boisko):** od każdego kroku rośnie szczęście, od ×1 do maksimum strefy. Koci obrońcy gonią: lekko wybijają piłkę albo ją przejmują i wykopują na początek strefy (szczęście wraca do ×1).
+4. **Strzał** (można wcześniej, ale to się nie opłaca): gra animacja skilla. W locie piłki szczęście dolicza się aż do `szczęście strefy × szczęście skilla`.
+5. **Wynik:** gol, gdy `siła gracza ≥ siła bramkarza`. Bez losowania. Nad bramkarzem stale widać wymaganą siłę.
+6. **Nagroda po golu:** odrzucona piłka zmienia się w kapsułę, trzęsie się, otwiera, wypada orb światła i losuje się zwierzak („1 in N”; im większe szczęście, tym rzadszy). Zwierzak idzie do zagrody i daje monety na sekundę.
+7. **Monety** (PAWS) → buty (szybkość), bramki (siła za kopnięcie), notatniki (losują skill). Skill daje siłę i mnożnik szczęścia.
+
+## Jak stoi świat
+- **Wszystko rysuje klient.** Serwer trzyma stan gracza i liczy wyniki.
+- **Lobby** jest wspólne: `LobbyDane.CF`, daleko od boiska. Widać innych graczy i ich zagrody.
+- **Strefa jest prywatna:** każdy klient rysuje swoje boisko zawsze w tym samym miejscu (`BoiskoDane.CF`), tylko w innym wystroju. Skille grają na nim bez zmian. W pamięci jest najwyżej jedna strefa.
+- Układ boiska: bramka przy z = −33, tył boiska z = `TYL` (+58), gracz startuje przy z = 50. Układ lobby: opisuje go `LobbyDane`.
+- Kamera na boisku stoi za kotkiem i patrzy na bramkę (−Z). W lobby gracz może ją obracać.
+- Postać gracza: niewidoczny znacznik z Humanoidem (`serwer/Start.server.luau`), kotka rysuje `Postac.luau`. Ruch liczy klient, kolizje to listy kół i prostokątów, nie fizyka.
+
+## Kto co robi
+| Kto | Pliki (tylko on je zmienia) |
+|---|---|
+| **MAPA** | `wspolne/LobbyDane.luau`, `wspolne/Lobby.luau`, `wspolne/Boisko.luau`, `wspolne/BoiskoDane.luau`, `wspolne/Strefy/*.luau` |
+| **LOGIKA** | `wspolne/Katalog.luau` (liczby), `wspolne/Wzory.luau`, `serwer/**`, `narzedzia/balans/**` |
+| **MODELE** | `modele/*.py`, `wspolne/Modele/**` (oprócz `init.luau`) |
+| **ZWIERZAKI** | `modele/zwierzaki*.py`, `wspolne/Zwierzaki/**`, `klient/Otwieranie.luau` |
+| **MECZ** | `pojedynek/Ataki/zwykly/**`, `pojedynek/Obrony/zwykla/**`, `klient/Obroncy.luau`, `wspolne/Skladanka.luau`, `pojedynek/Wspolne/**` |
+| **sesja główna** | `klient/init.client.luau`, `klient/Interfejs*`, trening, notatnik, okna, grafiki, złożenie całości, dokumenty, git |
+
+Cudzego pliku nie zmieniasz. Potrzebna zmiana → napisz w raporcie końcowym. Nikt poza sesją główną nie robi commitów, nie rusza sejfu `B&C/`, panelu ani `assets/manifest.json`.
+
+## Wspólne części
+- `Katalog.luau` — wszystkie przedmioty, skille, strefy, zwierzaki. **`id` są stałe**; liczby stroi LOGIKA.
+- `Modele/init.luau` — siatki z tabel: `Modele.nowy(dane, skala) → { dom = Folder, cz = { { m = MeshPart, kosc = "..." } }, st = { [kosc] = Vector3 } }`. Format danych jest ten sam co w `DaneKota.luau` (tysięczne części studa, trójkąty z numerem barwy). Kształty wczytują się raz, potem są kopiowane.
+- `Liczby.luau` — `skrot(n)`: duże liczby z literą (12.3K).
+- `Grafiki.luau` — numery wgranych obrazów (sesja główna).
+- Arkusze wzorów (Higgsfield, 25.12): `assets/raw/Crycket11/gra1_buty.png` (12 butów), `gra2_bramki.png` (9 bramek), `gra3_zwierzaki.png` (12 zwierzaków), `gra4_ikony.png`, `gra5_okna.png`. Kolejność na arkuszu = kolejność w `Katalog.luau`, rzędami od lewej.
+
+## Moduły i ich funkcje
+**LobbyDane** (MAPA): `CF`; `START` (Vector3 w układzie lobby); `SKLEPY = { buty, bramki, notatniki }`, każdy `{ p = Vector3, r = promień wejścia, kasa = CFrame sprzedawcy }`; `BRAMY = { trawa, pustynia, candy }`, każda `{ p, r }`; `ZAGRODY[1..6] = { cf = CFrame środka (−Z to wejście), szer, gl }`; `KOLIZJE = { { x, z, r } | { x, z, sx, sz, kat } }`; `GRANICE = { x0, x1, z0, z1 }`.
+**Lobby** (MAPA): `Lobby.nowe(rodzic) → s`; `s:ustaw(t, dt, { gracz = Vector3 })` (sprzedawcy, bramy, ozdoby); `s:pokaz(tak)`; `s:tabliczka(nr, tekst)` — podpis zagrody.
+**Boisko** (MAPA): `Boisko.nowe(rodzic, strefa)`; dotychczasowe metody bez zmian (`ustaw`, `ustawPilke`, `oddaj`, `nastroj`, `fala`, pola `bramka`, `pilka`, `domBramki`), do tego `s:usun()`. `strefa`: `"trawa" | "pustynia" | "candy"`.
+**Zwierzaki** (ZWIERZAKI): `Zwierzaki.nowy(id, wariant, rozmiar) → z`; `z:ustaw(cf, { t, dt, bieg, skok })`; `z:sylwetka(tak)`; `z:pokaz(tak, rodzic)`; `z:usun()`. `Zagroda.nowa(rodzic, zagroda)` (wpis z `LobbyDane.ZAGRODY`, liczone od `LobbyDane.CF`); `:pety(lista)`; `:ustaw(t, dt)`; `:usun()`.
+**Otwieranie** (ZWIERZAKI): `Otwieranie.graj({ wynik, pilka = CFrame, kotek = CFrame, kamera, napis = function(co, dane) end }) → o`; `o:ustaw(dt) → koniec?`, `o:kamera() → CFrame, FOV`, `o:przyspiesz()`. `wynik = { id, wariant, rozmiar, szansa, dochod, nowy }`. Napisy rysuje interfejs: moduł woła `napis("tasma", { szansa, nazwa })`, `napis("wynik", wynik)`, `napis("koniec")`.
+**Obroncy** (MECZ): `Obroncy.nowe(rodzic, strefa) → s`; `s:ustaw(t, dt, { p, v, pilka, ma }) → nil | { co = "wybita", v = Vector3 } | { co = "wykopana" }`; `s:reset()`; `s:pokaz(tak)`; `s:usun()`. Pozycje w układzie boiska.
+**Skladanka** (MECZ): `S.zbuduj(atak, obrona, gol, silaA, silaO)`; dwie ostatnie to prawdziwe liczby na planszach.
+**Wzory** (LOGIKA): czyste funkcje, te same na serwerze i u klienta: `silaRazem(stan)`, `szybkosc(stan)`, `zaKopniecie(stan)`, `xpMax(poziom)`, `szczescie(strefa, skill)`, `szansa(...)`.
+
+## Sieć (`ReplicatedStorage.Siec`, tworzy serwer)
+- `Akcja` (RemoteFunction): `(nazwa, ...) → ok, wynik | "powód po angielsku"`
+  - `"kup", "buty"|"bramki"|"notatniki", id` · `"zaloz", "buty"|"bramki"|"skille", id` (skill `"zwykly"` = bez skilla)
+  - `"otworzNotatnik", nr` → `{ skill, rzadkosc, szansa, nowy }`
+  - `"strefa", id | nil` (wejście i wyjście) · `"strzal", szczescie` → `{ gol, sila, wymagana, szczescie, pet = wynik | nil }`
+  - `"zagroda", "wstaw"|"zdejmij"|"najlepsze"|"sprzedaj", uid`
+- `Kop` (RemoteEvent, klient → serwer): jedno kopnięcie treningowe; serwer pilnuje tempa.
+- `Stan` (RemoteEvent, serwer → klient): kawałek stanu do scalenia; pierwszy raz całość.
+- `Publiczne` (RemoteEvent, serwer → wszyscy): `{ [userId] = { nazwa, zagroda = nr, pety = lista, but, skill, poziom } }`, tylko zmiany; `false`, gdy gracz wyszedł.
+- `Poz` (UnreliableRemoteEvent): pozycja kotka w lobby, serwer rozsyła innym.
+
+**Stan gracza:** `monety, sila, poziom, xp, xpMax, buty = { [id] = true }, but, bramki = { [id] = true }, bramka, notesy = { id, … }, skille = { [id] = ile }, skill, zagroda = { pet, … }, plecak = { pet, … }, miejsca, nrZagrody, strefa, dochod`. Pet: `{ uid, id, wariant, rozmiar, dochod }`.
+
+## Praca na jednym komputerze
+Komputer jest obciążony: **jedno okno Studio i jeden Blender naraz.** Przed użyciem weź zamek, po użyciu oddaj:
+```
+python -B Crycket11/narzedzia/zamek.py wez studio <KTO>      # kod 3 = zajęte, rób coś innego i wróć
+python -B Crycket11/narzedzia/zamek.py oddaj studio <KTO>
+```
+Tak samo `blender`. Zamek sam wygasa po 6 minutach; nie trzymaj go podczas pisania kodu.
+- Okno Studio: tylko `Crycket11.rbxl`, przez `narzedzia/okno.py` (`wgraj`, `luau`, `zrzut`…). Okna CatCraftia nie dotykać.
+- Swój moduł pokazuj w trybie Edit w folderze `workspace.Podglad_<KTO>` i kasuj go po sobie. Kamera i zrzut: `zrzut_edit` w `okno.py`.
+- Sprawdzenie składni: `luau-compile.exe --null <plik>` (ścieżka w zleceniu).
+- Polecenia do ok. minuty. Obrazy oglądaj na jednej planszy zbiorczej, nie po jednym.
+
+## Styl
+Candy Sky: gładkie, błyszczące, grube kształty jak zabawki, czyste plamy barw. Bez kolczastych gwiazdek. Żółty wychodzi w Roblox zielonkawo, a krem szaro, więc palety o ton cieplejsze. Budżet na telefon: lobby do ok. 2500 części, strefa do ok. 900, zwierzak do 1500 trójkątów, but do 900, bramka do 2000.
