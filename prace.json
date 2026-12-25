@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "pawel",
  "nazwa": "Paweł",
- "aktualizacja": "2026-12-25T13:32:24+01:00",
+ "aktualizacja": "2026-12-25T16:23:15+01:00",
  "prace": [
   {
    "id": "areny-candy",
@@ -29,6 +29,19 @@
    "obszary": [
     "Crycket11/zrodla/**",
     "studio:Crycket11"
+   ],
+   "kto": "Claude (przeczkowskyy)",
+   "komputer": "0c03c4ec"
+  },
+  {
+   "id": "goryl-braz",
+   "tytul": "Goryl Dzungli: stare brazowe barwy",
+   "stan": "w_toku",
+   "start": "2026-12-25T16:23:15+01:00",
+   "koniec_szacowany": "2026-12-25T17:23:15+01:00",
+   "aktualizacja": "2026-12-25T16:23:15+01:00",
+   "obszary": [
+    "model:kokosowy_silacz"
    ],
    "kto": "Claude (przeczkowskyy)",
    "komputer": "0c03c4ec"
