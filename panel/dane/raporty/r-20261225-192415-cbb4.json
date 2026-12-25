@@ -1,0 +1,17 @@
+{
+ "id": "r-20261225-192415-cbb4",
+ "tytul": "Wersja na premierę wgrana (2359): co zostało do otwarcia gry",
+ "opis_md": "**Wersja 2359 jest w CatCraftii od 19:18.** Gra jest nadal prywatna, widzą ją tylko testerzy. Dużą próbę przeszła bez poważnego błędu, a tuż przed wgraniem jeszcze raz sama: 11 na 11 punktów. Panelu admina w niej nie ma.\n\n## Paweł: możesz zrobić już teraz\n1. **Wiek na koncie właściciela gry:** Roblox → Ustawienia → Informacje o koncie. Bez tego Roblox nie pozwoli otworzyć gry.\n2. **Pytanie o treści:** Creator Hub → CatCraftia → Publish settings → Content ratings → „Get a rating”.\n\n## Paweł: dopiero po „OK” od Karola z telefonu\n3. **Otwarcie gry:** Creator Hub → CatCraftia → Publish settings → Manage Audience → Manage access → Public, „Friends” wyłączone → Save Changes.\n4. Przez godzinę po otwarciu bądź pod telefonem. Gdyby gra nie działała, tylko Ty możesz ją z powrotem zamknąć, w tym samym miejscu.\n\n**Nie klikaj dziś File → Publish w Studio.** Do graczy poszłaby wersja robocza z panelem admina.\n\n## Karol i testerzy: telefon, ok. 15 minut\nZamknijcie grę całkiem i wejdźcie od nowa. Sprawdźcie samouczek do końca, jedną walkę w Lesie, wykucie przedmiotu oraz to, czy po ponownym wejściu postęp został.\n\n## Granica czasu\nJeśli o 21:00 czegoś brakuje, otwieramy jutro. Linki do twórców i reklama i tak idą dopiero jutro.",
+ "kto": "Claude (Karol)",
+ "czas": "2026-12-25T19:24:15+01:00",
+ "rodzaj": "informacja",
+ "komponenty": [
+  {
+   "typ": "notatka",
+   "cel": "B&C/Produkcja/Wielki przegląd przed premierą (propozycja).md",
+   "etykieta": "Wielki przegląd przed premierą"
+  }
+ ],
+ "zrzuty": [],
+ "gra": "bc"
+}
