@@ -38,5 +38,30 @@ tags: [marketing, serial, komentarze, tiktok, instagram]
 | „Cringe”, „brainrot” | `Grandma heard that.` |
 | Ktoś pisze, że naprawdę stracił tatę | `I'm really sorry. Thank you for watching with me. 🧡` |
 
+## Odpowiedź krótkim filmem (propozycja)
+> [!info] W skrócie
+> Zamiast samego tekstu odpowiadamy na komentarz filmem na 13 sekund. Pierwszy nosi roboczy tytuł „NOT Mittens”: Crycket tłumaczy, jak się nazywa, Blocky słyszy tylko „Mittens”, a na końcu to samo słowo powtarza ktoś w dziurze za jego plecami.
+
+- **Po co:** cudzy komentarz jest gotowym hakiem, a film da się zrozumieć bez znajomości serialu. Twardych danych o zasięgu takich odpowiedzi nie znaleźliśmy, są tylko opinie, więc to próba.
+- **Kiedy:** dzień po odcinku 2, najwcześniej 26.12 wieczorem. Blocky i głos z dziury pojawiają się dopiero w odcinku 2.
+- **Jak wrzucić na Instagram:** pod komentarzem „Odpowiedz”, potem film z galerii.
+- **Jak wrzucić na TikTok:** sprawdź, czy przy odpowiedzi filmem jest wybór z galerii. Jeśli nie, wrzuć go jak zwykły film; komentarz jest w dymku na początku, więc sens zostaje.
+- **Zasady:** w dymku nigdy nie ma nazwy konta osoby, która napisała komentarz. Bierzemy tylko miłe i niewinne komentarze. Etykieta AI włączona jak zawsze.
+
+| Czas | Obraz | Słychać |
+|---|---|---|
+| 0,0–2,9 | Crycket stoi z latarnią przed bramą i patrzy prosto w widza. Nad nim dymek „…is mittens doin here?”. Za jego ramieniem widać dziurę w bramie. | Crycket: „My name is NOT Mittens.” Świerszcz. |
+| 2,9–3,9 | Blocky wyskakuje przed kamerę. | Blocky: „Mittens!” |
+| 3,9–5,0 | Crycket, spokojnie. | „Crycket.” |
+| 5,0–5,7 | Blocky jeszcze bliżej. | „Mittens!” |
+| 5,7–7,1 | Crycket przez zęby, powieka mu drga. | „Cryc… ket.” |
+| 7,1–8,6 | Blocky przechyla głowę jak szczeniak, potem patrzy gdzieś obok. | „…Mittens?” Muzyka urywa się. |
+| 8,6–10,8 | Światło latarni przygasa, dziura rozświetla się na turkusowo, ostrość przechodzi z twarzy na dziurę. Crycket nie odwraca się ani na chwilę. | Niski głos z dziury: „…Mittens?” |
+| 10,8–13,2 | Zbliżenie: wielkie oczy, sztywny uśmiech, uszy położone. | „Mittens is fine. Mittens is fine.” I pętla od początku. |
+
+**Stan 25.12 rano:** dźwięk gotowy, sceny ustawione i sprawdzone na małych kadrach. Do zrobienia zostaje render, ok. 25 minut karty graficznej, dopiero po odcinku 3. Kredyty: 0, bo głosy i muzyka są z odcinka 2.
+
+**Następny pomysł, od dnia premiery:** odpowiedź na „What game is this?”. Lektor musiałby powiedzieć nazwę gry, a do generatora głosu nie wpisujemy jej bez zgody Karola.
+
 ## Powiązane
 - [[Serial — Dad Went to Get Milk (scenariusz, propozycja)]] · [[Konta — zestaw startowy]] · [[Wyniki klipów]] · [[00 Marketing]]

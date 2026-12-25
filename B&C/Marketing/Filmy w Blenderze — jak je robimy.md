@@ -94,6 +94,9 @@ tags: [marketing, film, blender, serial, know-how, pipeline]
 - **Twarze i napisy liczy `oczy1.py`:** oko ucięte krawędzią kadru, zasłonięte bronią albo łapą, pyszczek pod napisem.
 - **Jasność porównywać z poprzednim odcinkiem,** na klatkach po obróbce koloru (średnia i mediana środka kadru). Za ciemne ujęcia rozjaśniać światłem w scenie, a nie korekcją.
 - **Koniec pracy też przećwiczyć na sucho.** Skrypt, który skleja film, puścić na ośmiu małych sztucznych kawałkach, zanim powstanie obraz. Próba wykryła, że trzy złącza powtarzałyby klatkę i pod koniec filmu obraz spóźniałby się o 0,125 s. `kontrola1.py --film` sprawdza to teraz na gotowym pliku.
+- **Cały film w małych klatkach z dźwiękiem, zanim ruszy karta.** Co trzecia klatka na dwóch rdzeniach, ok. godziny na odcinek. Znalazł osiem błędów, których nie zgłosiły testy: druty babci kończyły się dokładnie na jej źrenicach, Blocky uciekał z kadru, Strażnik nie miał miejsca na czoło. Ten sam szkic Karol dostaje do oceny przed właściwym renderem.
+- **Cienka deska oszukuje wykrywacz.** Głębokość przenikania nigdy nie przekracza połowy grubości deski, więc „kot przeleciał przez wrota” wyglądał jak drobne otarcie. `kolizje1.py` ma teraz osobny wiersz `NA WYLOT`: część ciała jest po obu stronach deski naraz.
+- **Przelot przez dziurę planować jak nurkowanie:** głowa w osi ciała, uszy i ogon po sobie, prosto aż przejdą stopy. Ogon podnosi się ostatni, a listek na głowie slime'a kładzie się na czas przejścia.
 
 ## Scenariusze: lekcje z pisania całego sezonu (25.12.2026)
 - **Czas liczy skrypt.** Liczba słów podzielona przez zmierzone tempo głosu plus pauzy: narrator 2,75 słowa na sekundę, Crycket 2,6, babcia i tata 2,3, Blocky 2,0, Strażnik 1,8. Kwestia, która nie mieści się w ujęciu, wychodzi od razu, a nie dopiero przy nagraniu.

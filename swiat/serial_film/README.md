@@ -37,8 +37,9 @@ Jedno ujęcie od nowa: usuń folder `uNN` i puść `render.sh` z numerem ujęcia
 | `odsluch.py`, `odsluch2.py`, `odsluch3.py`, `odsluch4.py` | film do odsłuchu: dźwięk i opis ujęcia na ekranie, zanim powstanie obraz; `odsluch.py` jest wspólny |
 | `czasy3.py`, `dzwiek3.py` | odcinek 3: chwile zdarzeń i ścieżka dźwiękowa; obraz w przygotowaniu |
 | `czasy4.py`, `dzwiek4.py` | odcinek 4: to samo; walka idzie na siatce 150 uderzeń na minutę (`TAKT`); obrazu jeszcze nie ma |
+| `czasyk1.py`, `dzwiekk1.py`, `odcinekk1.py`, `montazk1.py` | krótki film „NOT Mittens” (13 s w pętli, odpowiedź na komentarz): te same narzędzia z `ODC=k1`; dźwięk z gotowych już głosów i muzyki odcinka 2, dymek z komentarzem rysuje montaż |
 | `kontrola1.py`, `tablica.py`, `proby.sh`, `render.sh` | sprawdzanie i render; `kontrola1.py --film <gotowy.mp4>` pilnuje, żeby po sklejeniu kawałków każde cięcie wypadało w swojej klatce |
-| `kolizje1.py` | wykrywacz przenikania brył bez renderu (10–70 s na ujęcie): puścić przed pełnym renderem; `widać n/m` = w ilu klatkach miejsce jest w kadrze i niezasłonięte, `--kl 5,9` wybrane klatki, `--gdzie` punkt w scenie |
+| `kolizje1.py` | wykrywacz przenikania brył bez renderu (10–70 s na ujęcie): puścić przed pełnym renderem; `widać n/m` = w ilu klatkach miejsce jest w kadrze i niezasłonięte, `--kl 5,9` wybrane klatki, `--gdzie` punkt w scenie; `--wlasne` = łapy postaci kontra jej własny pyszczek, broda i druga łapa; wiersz `NA WYLOT` = część ciała przechodzi przez deskę na drugą stronę, do poprawki, jeśli widać ją w kadrze (szalik, sznur i woda są pomijane) |
 | `skoki1.py` | wykrywacz szarpnięć bez renderu (3–25 s na ujęcie): skok części ciała, rekwizytu albo kamery w jednej klatce, ślizgająca się stopa, zamarła głowa, bryła pojawiająca się w kadrze |
 | `oczy1.py` | czy widać twarze, bez renderu (10–40 s na ujęcie): oko ucięte krawędzią, zasłonięte pyłkiem, bronią albo łapą, oczy i pyszczek pod napisem |
 | `podglad1.py` | podgląd ruchu całego odcinka na samym procesorze, gdy karta jest zajęta: małe klatki co trzy i jedna tablica na ujęcie (od odcinka 2) |
@@ -49,10 +50,13 @@ Jedno ujęcie od nowa: usuń folder `uNN` i puść `render.sh` z numerem ujęcia
 - `kier=0` patrzy w −Y (na widza), `kier=180` na bramę. `glowa` dodatnia = głowa w tył, ujemna = broda do piersi.
 - Znak kwaternionu pilnuje `film.nagraj`; inaczej rozmycie ruchu przekręca obiekt o cały obrót.
 - Klęcząca babcia i kłódka, ogon taty i zamknięte wrota, Crycket i beczka przenikały się, choć na małym podglądzie nie było tego widać. Najpierw `kolizje1.py`, potem render.
+- Głowa wciśnięta w dziurę: sprawdź, czy przy mocniejszym napieraniu nic nie wychodzi po drugiej stronie desek (odcinek 3: powieka i brew). Napiera pyszczek, więc głowa ma się lekko zadzierać, a nie pochylać.
+- Przelot przez dziurę: kot z zadartą głową i ogonem w górze nie mieści się pod deskami, a skręt tuż za dziurą ciągnie tył ciała przez deski obok. Nurek z głową w osi ciała, lekkie spłaszczenie postaci i lot prosto, aż przejdą stopy. Ogon wzdłuż nóg (`nasada=-104`) i podnosi się ostatni, listek slime'a na czas przejścia leży (odcinek 3, ujęcia 6, 16 i 24).
+- Czubek drutu, miecza ani patyka nie może w kadrze kończyć się na oku postaci, nawet gdy w scenie jest daleko przed nim (odcinek 3, druty babci). Testy tego nie złapią, widać to dopiero na tablicach.
 - Gdy odsuwasz postać od ściany, sprawdź, czy łapa nadal jej dosięga; skręt tułowia o 30° daje ok. 30 cm zasięgu.
 - Testy na procesorze w trakcie renderu spowalniają kartę nawet o połowę. Robić je przed renderem.
 - Karta zajęta przez inną pracę: `BC_PROCESOR=1` pozwala puścić wykrywacze i małe klatki próbne (216×384) na samym procesorze.
-- Kolejność testów przed pełnym renderem: `kolizje1.py` (przenikanie), `skoki1.py` (szarpnięcia), `oczy1.py` (twarze i napisy), na końcu `podglad1.py` i oglądanie tablic.
+- Kolejność testów przed pełnym renderem: `kolizje1.py` (przenikanie; drugi raz z `--wlasne`), `skoki1.py` (szarpnięcia), `oczy1.py` (twarze i napisy), na końcu `podglad1.py` i oglądanie tablic.
 - Bryła z profilu obrotowego podanego z góry na dół ma ściany odwrócone do środka; `kolizje1.py` rozpoznaje to po znaku objętości.
 - Pusta lista włosów (mała bryła przy małej gęstości) wyłączała Blendera; `film.futro` pomija taką bryłę.
 - Kamera pod sufitem potrafi wejść w belkę: czarne klatki wyłapuje `kontrola1.py`.
