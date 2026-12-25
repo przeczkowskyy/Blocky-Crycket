@@ -50,7 +50,7 @@ S.przedmioty = {
 	------------------------------------------------------------ zestaw Ucznia (Mag)
 	uczen_kapelusz = { nazwa = "Apprentice Hat", slot = "Helmet", klasa = "mag", zestaw = "uczen",
 		uszy = { kolor = "granat", srodek = "granat_c" },
-		ukrywa = { "^Wlosy kopula", "^Wlosy czapa", "^Kucyk", "^Kok", "^Sznurek", "^Irokez" },
+		ukrywa = { "^Wlosy", "^Kucyk", "^Kok", "^Sznurek", "^Irokez", "^Grzywka", "^Kosmyk", "^Pasmo", "^Warkocz" },
 		czesci = {
 			-- rondo na wysokości czoła, opaska i denko obejmujące czubek głowy — kapelusz jest NA głowie, nie w niej
 			c("Head", "walec", { 3.1, 0.12 }, { 0, 0.64, 0 }, "granat"),
@@ -110,7 +110,7 @@ S.przedmioty = {
 	------------------------------------------------------------ zestaw Tropiciela (Zwiadowca)
 	tropiciel_kaptur = { nazwa = "Tracker Hood", slot = "Helmet", klasa = "zwiadowca", zestaw = "tropiciel",
 		uszy = { kolor = "zielen", srodek = "zielen_c" },
-		ukrywa = { "^Wlosy", "^Kucyk", "^Kok", "^Sznurek", "^Irokez" },
+		ukrywa = { "^Wlosy", "^Kucyk", "^Kok", "^Sznurek", "^Irokez", "^Grzywka", "^Kosmyk", "^Pasmo", "^Warkocz" },
 		czesci = {
 			-- skorupa: góra, tył, boki — cała głowa w kapturze
 			c("Head", "blok", { 2.04, 0.2, 1.86 }, { 0, 0.98, 0.04 }, "zielen"),
@@ -271,8 +271,10 @@ local function kapturBryly(kolor, lamowka)
 		c("UpperTorso", "blok", { 1.9, 0.26, 1.7 }, { 0, 0.38, -0.05 }, lamowka),
 	}
 end
-local WLOSY_GORA = { "^Wlosy kopula", "^Wlosy czapa", "^Kucyk", "^Kok", "^Sznurek", "^Irokez" }
-local WLOSY = { "^Wlosy", "^Kucyk", "^Kok", "^Sznurek", "^Irokez" }
+-- 25.12.2026 (Paweł: na elfie i mrocznym elfie nie widać kapelusza): włosy kotów v3 to jedna bryła „Wlosy”, więc
+-- nakrycie chowa całe włosy, a nie samą „kopułę” i „czapę” ze starych modeli
+local WLOSY = { "^Wlosy", "^Kucyk", "^Kok", "^Sznurek", "^Irokez", "^Grzywka", "^Kosmyk", "^Pasmo", "^Warkocz" }
+local WLOSY_GORA = WLOSY
 local function dodaj(id, slot, klasa, zestaw, czesci, uszy, ukrywa)
 	S.przedmioty[id] = { slot = slot, klasa = klasa, zestaw = zestaw, czesci = czesci, uszy = uszy, ukrywa = ukrywa }
 end

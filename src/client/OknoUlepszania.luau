@@ -339,7 +339,7 @@ function M.zbuduj(ctx: any): any
 			local wyb = s.id == stat
 			-- wybrany wiersz: niebieska ramka (pigułka paska zabarwiona), w środku biały wiersz (Paweł 24.12)
 			local czesc = if wyb then KZ.PasekPusty else KZ.Wiersz
-			local row = Rama.plytka(statyBox, czesc, { Name = s.id, Position = UDim2.fromOffset(0, (i - 1) * krok), Size = rozm(szer, h), ZIndex = 4 },
+			local row = Rama.plytka(statyBox, czesc, { Name = s.id, AnchorPoint = SRODEK, Position = UDim2.fromOffset(szer / 2, (i - 1) * krok + h / 2), Size = rozm(szer, h), ZIndex = 4 },
 				nil, h / czesc[3], "ImageButton")
 			if wyb then
 				row.ImageColor3 = KoloOcen.NIEBIESKI
@@ -369,9 +369,9 @@ function M.zbuduj(ctx: any): any
 			elseif #(s.cele or {}) == 0 then
 				tekst ..= "  MAX"
 			end
-			naTel(Rama.napis(row, tekst, { AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.fromOffset(szer - 12, h / 2), Size = rozm(260, h * 0.64),
+			naTel(Rama.napis(row, tekst, { AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.fromOffset(szer - 24, h / 2), Size = rozm(260, h * 0.64),
 				TextXAlignment = Enum.TextXAlignment.Right, TextColor3 = if c then ZIELONY else Color3.new(1, 1, 1), ZIndex = 5 }, 36, 3), 340) -- Karol 18.12 (zadanie: Kuźnia na telefonie): 330 → 370
-			Rama.sprezyna(row)
+			Rama.sprezyna(row, 0.012) -- Paweł 25.12: wiersz rośnie od środka i lekko; przy 5% w prawo wychodził za ramkę panelu
 			row.Activated:Connect(function()
 				if ctx.zajete() then
 					return

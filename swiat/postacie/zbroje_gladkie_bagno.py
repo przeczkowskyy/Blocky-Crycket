@@ -23,8 +23,9 @@ loft, stozek, kula, obie, klejnot = ZG.loft, ZG.stozek, ZG.kula, ZG.obie, ZG.kle
 KAMERA = {"helm": (0.7, 0.22, 1.0), "klata": (0.45, 0.25, 1.0), "rekawice": (0.5, 0.3, 1.0),
           "pas": (0.3, 0.15, 1.0), "buty": (0.6, 0.35, 1.0)}
 HELM_KW = dict(ukrywa=ZG.WLOSY_HELMU + ("^Warkocz",), przechodzi=SZ.TWARZ_PRZECHODZI)
-# opaska dookoła głowy: wierzch głowy i włosy zostają na wierzchu (bez „okrywa” i bez chowania włosów)
-OPASKA_KW = dict(przechodzi=list(SZ.TWARZ_PRZECHODZI) + list(ZG.WLOSY_HELMU) + ["^Warkocz"])
+# opaska dookoła głowy: wierzch głowy, kucyk, kok i irokez zostają; same włosy na czaszce chowamy, bo bujna fryzura
+# elfów v3 zakrywała całą opaskę (Paweł 25.12.2026: „nie widać kapelusza”)
+OPASKA_KW = dict(ukrywa=("^Wlosy", "^Grzywka", "^Kosmyk", "^Pasmo"), przechodzi=list(SZ.TWARZ_PRZECHODZI) + list(ZG.WLOSY_HELMU) + ["^Warkocz"])
 RX, BX = SZ.RX, SZ.BX
 
 

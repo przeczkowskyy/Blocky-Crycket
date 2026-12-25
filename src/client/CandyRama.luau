@@ -87,10 +87,12 @@ function CandyRama.plytka(parent: Instance, czesc: { any }, props: { [string]: a
 end
 
 -- przycisk z podskokiem przy najechaniu i wciśnięciu
-function CandyRama.sprezyna(b: GuiButton)
+-- wzrost: o ile rośnie po najechaniu (domyślnie 0,05); szerokie wiersze dostają mniej, żeby nie wychodziły za panel
+function CandyRama.sprezyna(b: GuiButton, wzrost: number?)
+	local duzy = 1 + (wzrost or 0.05)
 	local sc = b:FindFirstChildOfClass("UIScale") or new("UIScale", {}, b)
 	b.MouseEnter:Connect(function()
-		TS:Create(sc, QUICK, { Scale = 1.05 }):Play()
+		TS:Create(sc, QUICK, { Scale = duzy }):Play()
 	end)
 	b.MouseLeave:Connect(function()
 		TS:Create(sc, QUICK, { Scale = 1 }):Play()
@@ -99,7 +101,7 @@ function CandyRama.sprezyna(b: GuiButton)
 		TS:Create(sc, QUICK, { Scale = 0.94 }):Play()
 	end)
 	b.MouseButton1Up:Connect(function()
-		TS:Create(sc, QUICK, { Scale = 1.05 }):Play()
+		TS:Create(sc, QUICK, { Scale = duzy }):Play()
 	end)
 end
 

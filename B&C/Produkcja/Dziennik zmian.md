@@ -48,6 +48,15 @@ Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i n
 - **Promocja (propozycja agenta, po pytaniach Karola o promocję odcinka 1):** przed premierą gry cel „więcej obserwujących”, od dnia premiery „więcej wizyt na stronie” z linkiem do gry; odbiorcy z krajów anglojęzycznych, 18–34 lata, zainteresowani grami. Szczegóły w [[Wyniki klipów]].
 - **Lekcje zapisane:** [[Filmy w Blenderze — jak je robimy]] (przygotowanie filmu bez karty, wykrywacz podający, co widać w kadrze) i `swiat/serial_film/README.md`.
 
+## 2026-12-25 10:45 · Claude Code u Pawła (kapelusze widoczne na elfach, wiersz statystyki nie wychodzi za ramkę; w grze w Studio, gra nieopublikowana)
+- **Paweł (25.12, czat):** na elfie i mrocznym elfie czasem nie widać założonego kapelusza. Przyczyna: bujne włosy nowych kotów v3 zakrywały cztery nakrycia głowy — Dragonfly Goggles, Banana Leaf Headband, Apprentice Hat i Tracker Hood.
+- **Poprawka:** te nakrycia chowają włosy na czaszce, jak pozostałe hełmy. Przy goglach i opasce zostają kucyk i warkocze.
+- **Uwaga do prób:** włączona przymiarka w panelu admina zastępuje cały ekwipunek, więc rzecz założona w EQ wtedy się nie pokaże. To celowe działanie z 5.12.
+- **Okno UPGRADE (zrzut Pawła):** wiersz statystyki po najechaniu rósł o 5% tylko w prawo i wychodził za ramkę. Teraz rośnie od środka o 1,2%, a liczba nie dotyka niebieskiej obwódki.
+- **Sprawdzone:** 93 nakrycia głowy na obu elfach (skrypt), cztery poprawione i okno UPGRADE obejrzane w Play, konsola czysta. Niesprawdzone: telefon.
+- **W toku:** nowe modele potworów Bagna i Dżungli w naszym stylu, polecenie Pawła z 25.12. Najpierw plansza porównawcza; podmiana w grze dopiero po jego akceptacji. D-296 (Karol, 16.12: „stare były lepsze”) obowiązuje do nowej decyzji.
+- **Pliki:** `src/shared/StrojeKota.luau`, `src/client/CandyRama.luau`, `src/client/OknoUlepszania.luau`, `swiat/postacie/zbroje_gladkie_bagno.py`, `swiat/postacie/wynik/koty_ras_v3/kapelusze_na_elfach.jpg`, atrybut `Ukrywa` dwóch wzorów w `ReplicatedStorage/ZbrojeKota`, [[Zadania]].
+
 ## 2026-12-25 01:52 · Claude Code u Pawła (sprawdzenie wersji do wydania; nic w Studio, gra nieopublikowana)
 - **Wynik:** wszystkie 27 pakietów buduje się do wydania bez błędów, już z nową pozą z łukiem i blokiem tarczą. To sprawdzenie na plikach; wersji do wydania w Studio jeszcze nie ma, czeka na zgodę Pawła.
 - **Poprawka narzędzia:** sprawdzenie biżuterii przerywało się w konsoli Windows na znaku „⚙” z ostrzeżenia i zgłaszało nieaktualne dane, choć były aktualne. Zatrzymałoby to też budowanie wydania. Dane biżuterii się nie zmieniły.
