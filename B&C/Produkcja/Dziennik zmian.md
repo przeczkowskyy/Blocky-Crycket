@@ -6,6 +6,11 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-25 23:00 · Claude Code u Karola (pomysł Karola: ręczna walka turowa; w grze nic się nie zmieniło)
+- **Pomysł Karola:** zwykłe potwory biją się jak dziś, a w lochach, PvP i walkach gildii ruchy kota wybiera gracz. Zapisane jako propozycja, z pytaniem 291: kiedy i od czego zacząć.
+- **Zdanie agenta:** po premierze, najpierw Strażnicy i jedna walka w pierwszych 15 minutach, potem lochy, PvP, na końcu gildie. Wersja na premierę zostaje bez zmian.
+- **Pliki:** [[Pytania otwarte]] (291), [[Arena (PvP)]].
+
 ## 2026-12-25 22:40 · Claude Code u Karola (ocena gry przed premierą; w grze nic się nie zmieniło)
 - **Karol poprosił o szczerą ocenę gry i szans.** Odpowiedź dostał na czacie, a karta gry w Wytwórni ma nową ocenę agenta: **19/30, „popraw”** (22.11 było 12/30 i „odrzuć”). Pola Karola i Pawła są puste, można je wypełnić w panelu.
 - **Najmocniejsze:** wygląd, kucie łupu z części potworów, pięć krain, gra działa płynnie. **Największe ryzyko:** gracz walkę tylko ogląda, a w grę nie grał jeszcze nikt spoza zespołu i testerów.

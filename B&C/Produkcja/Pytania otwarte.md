@@ -3084,3 +3084,13 @@ Gra: wspolne
 Szczegóły: tabela sezonu, prawda o postaciach i plan są w [[Serial — Dad Went to Get Milk (scenariusz, propozycja)]], a każdy odcinek ma własną notatkę z ujęciami. Przyjęcie historii nie uruchamia produkcji: przed każdym filmem i tak jest dźwięk do odsłuchu. Koszt całej siódemki to ok. 200–230 kredytów na dźwięk, ok. 40 godzin pracy agenta i 21–27 godzin karty graficznej nocami. Nie mamy jeszcze liczb ze zwykłego ruchu, dlatego agent radzi robić po jednym filmie.
 **Dopisek 2026-12-25 04:45 (noc, bez odpowiedzi Karola, w duchu D-301):** agent przygotował sam dźwięk odcinka 4 do odsłuchu, bo jest potrzebny i w (a), i w (b); mieści się w stałej zgodzie na dźwięk. Historii sezonu nie przyjmuje za Karola, pytanie zostaje otwarte.
 **Odpowiedź:**
+
+## 291. Karol: ręczna walka — kiedy i od czego zacząć?
+- Pomysł Karola: zwykłe potwory biją się jak dziś, a ruchy kota wybiera gracz w lochach, PvP i walkach gildii.
+- (a) po premierze, najpierw Strażnicy i jedna walka w pierwszych 15 minutach, potem lochy, PvP, na końcu gildie — poleca agent;
+- (b) po premierze, od razu lochy i PvP, a Strażnicy zostają bez zmian;
+- (c) przed premierą, otwarcie przesuwa się o kilka dni.
+Gra: bc
+
+Szczegóły: słowa Karola z czatu 25.12.2026: „Myśleliśmy też że tylko gracz będzie się manualnie bił, turówkę, w danegonacj i walkach pvp - gildie”. Zdanie agenta: (a). Podział jest dobry, bo trzy krainy to ok. 720 walk i na telefonie nikt nie chce klikać każdej. Lochy i gildie zobaczy jednak dopiero gracz, który już został, więc nie poprawią pierwszego dnia. Strażnicy mają gotowe areny i zawsze są uruchamiani ręcznie, ale pierwszy wypada po ok. godzinie gry (model), dlatego potrzebna jest też jedna wcześniejsza walka. Przeciw (c): cała trudność pięciu krain jest ustawiona pod walkę automatyczną, a wersja na premierę jest już sprawdzona. Roblox pisze, że słaby start nie jest karą na zawsze i że poprawiona gra dostaje kolejną szansę ([Discovery FAQ](https://create.roblox.com/docs/discovery-faq)). Technika: silnik liczy tury i manę już dziś, a ruch kota wybiera jedna funkcja (`Umiejetnosci.akcja`), więc na serwerze zmiana jest mała. Większa praca to ekran, który odtwarza dziś całą walkę naraz. Gildie po premierze: [[Rejestr decyzji]], D-067. Zob. [[Arena (PvP)]], [[Katakumby — pierwszy loch (propozycja)]].
+**Odpowiedź:**
