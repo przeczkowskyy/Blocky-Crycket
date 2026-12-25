@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "pawel",
  "nazwa": "Paweł",
- "aktualizacja": "2026-12-25T16:35:55+01:00",
+ "aktualizacja": "2026-12-25T16:38:16+01:00",
  "prace": [
   {
    "id": "crycket11-klocki-proba",
@@ -44,21 +44,6 @@
    "aktualizacja": "2026-12-25T16:35:55+01:00",
    "obszary": [
     "studio:Play"
-   ],
-   "kto": "Claude (przeczkowskyy)",
-   "komputer": "0c03c4ec"
-  },
-  {
-   "id": "potwory-w-grze",
-   "tytul": "Podmiana 8 potworow Dzungli i Bagna w Studio",
-   "stan": "w_toku",
-   "start": "2026-12-25T13:11:37+01:00",
-   "koniec_szacowany": "2026-12-25T14:41:37+01:00",
-   "aktualizacja": "2026-12-25T13:11:37+01:00",
-   "obszary": [
-    "studio:SiatkiPotworow",
-    "studio:TestWalki2",
-    "swiat/las_potwory_candy"
    ],
    "kto": "Claude (przeczkowskyy)",
    "komputer": "0c03c4ec"
