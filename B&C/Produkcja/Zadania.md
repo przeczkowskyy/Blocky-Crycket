@@ -26,7 +26,7 @@ tags: [produkcja, zadania]
   - [ ] **Paweł, jeszcze 25.12:** sprawdzony wiek na koncie właściciela gry i odpowiedź na pytanie Roblox o treści z ograniczeniem wieku (Creator Hub → gra → Publish settings → Content ratings → „Get a rating”). Bez tego gry nie da się otworzyć dla wszystkich. **Nie przez File → Publish w Studio:** do graczy poszłaby wersja robocza z panelem admina · #gra/bc
   - [ ] **Karol, 25.12:** sprawdzony wiek na koncie Roblox używanym w Studio na komputerze Karola (Roblox → Ustawienia → Informacje o koncie). Po otwarciu gry bez tego nie da się stąd wydać poprawki · #gra/bc
   - [ ] **Paweł z Karolem, jeszcze 25.12:** kampania w Ads Managerze (create.roblox.com/advertise) z miniaturą 16:9 z `assets/makiety/miniatura/`. Roblox sprawdza reklamę do 24 godzin, a nowy obrazek do 48. Płaci i zatwierdza człowiek · #gra/bc
-  - [ ] **Agent Pawła, do 15:30 (premiera może być dziś):** wypchnij to, co ma wejść do gry, i dopisz tutaj, co jest skończone (osiem potworów, okno ulepszania), a co zostaje na później. Od 15:30 nic nowego w grze, tylko poprawki błędów. Nowe areny Lasu, Bagna i Dżungli po premierze · #gra/bc
+  - [ ] **Agent Pawła, do 17:30 (premiera może być dziś):** potwory, goryl i portrety są już w Studio i na GitHubie (25.12, 16:35). Zostało zamknięcie prac w `praca.py` (potwory-w-grze, upgrader-naprawa). Od 17:30 do otwarcia nikt nic nie zmienia w Studio. Nowe areny Lasu i Dżungli po premierze · #gra/bc
   - [ ] Agent Karola: wielki przegląd (wejście do gry, płynność, pierwsze 10 minut, zapis, sklep, sześć krain, błędy, tempo) i poprawki · #gra/bc
     - [x] Wracający gracz nie widzi już wyboru klasy ani 1000 Diamentów, zanim wczyta się jego zapis (Karol 25.12: „Czemu się pokazuje, że gracz ma 1000 diamentów?”) · #gra/bc · ✅ 2026-12-25
     - [x] Mistrz Gier: wyjście i powrót nie dają nowego darmowego rzutu, licznik jest w zapisie gracza · #gra/bc · ✅ 2026-12-25
@@ -35,6 +35,9 @@ tags: [produkcja, zadania]
     - [x] Najwyżej 10 graczy na serwerze (Karol 25.12: „myślę że 10 to max”, D-351) · #gra/bc · ✅ 2026-12-25
     - [x] Każdy gracz ma swoje potwory, nikt nikomu ich nie zabiera (Karol 25.12, D-350): w Studio, sprawdzone z dwoma graczami naraz · #gra/bc · ✅ 2026-12-25
     - [x] Gracze przechodzą przez siebie, więc nie blokują się przy teleporcie (D-349, propozycja): w Studio · #gra/bc · ✅ 2026-12-25
+    - [x] Opis gry na stronie Roblox (Karol 25.12: „Tak wpisz taki opis”) · #gra/bc · ✅ 2026-12-25
+    - [x] Płynność w mieście, krainach i walce oraz tłok 10 graczy zmierzone w Studio: 60 klatek na komputerze, nic nie trzeba odchudzać · #gra/bc · ✅ 2026-12-25
+    - [ ] Pamięć gracza rosła po każdej walce i przy zmianie krain: okna naprawione (`CandyMale`), ekran walki (`CandyWalki`) gotowy, wgranie po zamknięciu pracy agenta Pawła na `TestWalki2` · #gra/bc
   - [ ] **Testerzy, 25.12:** wejdźcie do miasta w 3–4 osoby naraz i napiszcie, czy gra się przycina · #gra/bc
   - [ ] Karol: ostatnie spojrzenie na grę na telefonie i komputerze, potem ostateczna publikacja · #gra/bc
   - [ ] **Paweł, 25.12 wieczorem albo 26.12:** przełączyć grę na publiczną po ostatecznej publikacji (Creator Hub → gra → Publish settings → Manage Audience → Manage access → Public) i być godzinę pod telefonem · #gra/bc
