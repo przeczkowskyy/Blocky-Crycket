@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-25T11:45:11+01:00",
+ "aktualizacja": "2026-12-25T12:05:47+01:00",
  "prace": [
   {
    "id": "muzyka-swieta",
@@ -31,6 +31,24 @@
    "aktualizacja": "2026-12-25T11:24:17+01:00",
    "obszary": [
     "swiat/serial_film/*3.py"
+   ],
+   "kto": "Claude (Karol)",
+   "komputer": "3f925810"
+  },
+  {
+   "id": "wielki-przeglad",
+   "tytul": "Przegląd przed premierą: szybsze wczytywanie gry",
+   "stan": "w_toku",
+   "start": "2026-12-25T12:05:47+01:00",
+   "koniec_szacowany": "2026-12-25T13:05:47+01:00",
+   "aktualizacja": "2026-12-25T12:05:47+01:00",
+   "obszary": [
+    "src/client/PreloadUI.client.luau",
+    "src/client/DoczytywanieZasobow.client.luau",
+    "src/shared/ZasobyGracza.luau",
+    "src/client/KinoLosowania.luau",
+    "tools/studio/ekran_ladowania_klient.luau",
+    "tools/studio/build_loading_screen.luau"
    ],
    "kto": "Claude (Karol)",
    "komputer": "3f925810"
