@@ -14,7 +14,7 @@ Karol, 25.12 ok. 14:08: „Jak uda nam się z czasem wyrobić to wypuścimy nawe
 **Otwieramy dziś ok. 20:00, gdy wszystko jest odhaczone:**
 - [ ] Paweł: sprawdzony wiek na koncie właściciela gry i odpowiedź na pytanie o treści
 - [ ] Karol: sprawdzony wiek na koncie, którego używa Studio na komputerze Karola (po otwarciu gry Roblox wymaga tego od każdego konta, które wydaje poprawki)
-- [ ] agent Pawła: do 15:30 wypchnięte to, co ma wejść do gry; potem tylko poprawki błędów
+- [ ] agent Pawła: goryl z Dżungli, osiem potworów i ich portrety są w Studio i na GitHubie (16:35); zostaje zamknięcie prac w `praca.py`. Od 17:30 do otwarcia nikt nic nie zmienia w Studio, bo testujemy całość
 - [ ] agent Karola: przegląd w Studio i duża regresja bez poważnego błędu
 - [ ] Karol: gra obejrzana na telefonie
 - [ ] Paweł jest pod telefonem godzinę po otwarciu
@@ -52,7 +52,7 @@ Jeśli o 21:00 czegoś brakuje, otwieramy jutro.
 | Obszar | Co | Stan |
 |---|---|---|
 | Wejście do gry | czas ładowania, co wczytuje się na ekranie ładowania, ile danych dostaje każdy gracz | **zrobione 25.12:** ekran ładowania 4,2 s zamiast 13,1 s i zamyka się przy 100%, nie przy 46% ([[Ekran ładowania]]); zostaje pomiar na telefonach testerów |
-| Płynność i pamięć | klatki na sekundę, pamięć i liczba trójkątów w mieście, krainach i walce; po 24–25.12 doszło dużo nowych modeli | czeka na Studio |
+| Płynność i pamięć | klatki na sekundę, pamięć i liczba trójkątów w mieście, krainach i walce; po 24–25.12 doszło dużo nowych modeli | **zmierzone 25.12 na komputerze, z ekranem telefonu w symulatorze:** 60 klatek w mieście, w pięciu krainach i w walce. Najcięższa jest Dżungla (ok. 760 tys. trójkątów, granica ok. 800 tys.). Znaleziona usterka: ekran każdej skończonej walki i tabliczki potworów z opuszczonych krain zostawały w pamięci gracza do końca gry. W oknach naprawiona, w walce poprawka gotowa, czeka na wgranie. Zostaje pomiar na prawdziwym telefonie |
 | Pierwsze 10 minut | nowy gracz od wyboru kota do pierwszego peta, na telefonie i komputerze | samouczek 22 na 22 w Studio (25.12); zostaje próba na telefonie |
 | Zapis | wyjście i powrót, szybki powrót, drugie urządzenie | wyjście, powrót i awaria zapisu sprawdzone w Studio (25.12); szybki powrót poprawiony: gra czeka na zapis zamiast pokazywać wybór klasy ([[Ekran ładowania]]); zostaje drugie urządzenie |
 | Sklep za Robuxy | każdy produkt daje to, co obiecuje; losowania zgodne z zasadami Roblox | **kod przejrzany 25.12:** zakup jest potwierdzany dopiero po zapisie gry, powtórzony paragon nic nie dolicza drugi raz, a przepustki kupione na stronie gry działają od wejścia. Jajko za Robuxy nie ma ukrytej litości, a sklep pyta Roblox o zakaz losowań w kraju gracza. Próba zakupów czeka na Studio |
@@ -61,18 +61,18 @@ Jeśli o 21:00 czegoś brakuje, otwieramy jutro.
 | Panel admina | kto go widzi | **sprawdzone 25.12:** dwa konta (właściciel gry i konto z komputera Karola). Zalecenie agenta: wyciąć go z wersji na premierę |
 | Błędy | konsola serwera i gracza po całej regresji | czeka na Studio |
 | Tempo i ceny | czy zmiany od 19.12 (Góry, nowe drzewko, kuźnia, pety, sety) nie rozjechały balansu | **policzone 25.12:** trzy krainy 7,0 h u gracza typowego i 5,2 h u pospiesznego (cel ok. 6 h; 19.12 było 6,9 h i 4,6 h), pięć krain 12,2 h i 8,4 h. W symulacji 30 na 30 graczy każdego stylu kończy grę, cen nie trzeba ruszać. Model nie zna nowego drzewka, więc prawdziwi gracze będą trochę szybsi |
-| Pełny serwer | ile kosztuje telefon rysowanie kotów i petów innych graczy w mieście | **od 25.12 najwyżej 10 graczy na serwerze** (Karol, D-351). Pomiar czeka na wolny komputer; tańsze rysowanie dalekich kotów jest przygotowane i wejdzie tylko wtedy, gdy pomiar pokaże, że trzeba |
+| Pełny serwer | ile kosztuje telefon rysowanie kotów i petów innych graczy w mieście | **od 25.12 najwyżej 10 graczy na serwerze** (Karol, D-351). **Zmierzone 25.12:** dziesięć kotów w strojach i z petami w jednym miejscu to ok. 725 tys. trójkątów i nadal 60 klatek na komputerze. Tańsze rysowanie dalekich kotów nie jest potrzebne |
 | Krainy bez graczy | serwer liczy ruch potworów i wysyła go wszystkim także wtedy, gdy w krainie nikogo nie ma | **zmierzone 25.12:** gracz w mieście pobiera 7,7 KB/s, a usypianie pustych krain oszczędza z tego ok. 6 KB/s. To za mały zysk na ryzyko w dniu premiery, więc odłożone na później |
 | Gracze na jednym teleporcie | kilka osób przeniesionych w to samo miejsce odpycha się nawzajem | **poprawione 25.12:** gracze przechodzą przez siebie (D-349, propozycja); próba 5 na 5, także z dwoma prawdziwymi graczami |
 | Własne potwory | czy gracze zabierają sobie potwory i czy dla wszystkich ich starcza | **zrobione 25.12 (Karol, D-350):** pokonany potwór znika tylko zwycięzcy, a jednego potwora może bić kilku graczy naraz. Wcześniej przy 20 nowych graczach 41% walk zaczynało się po ponad 10 s czekania, teraz żadna. W Studio, we wszystkich pięciu krainach. Próba z dwoma prawdziwymi graczami: 29 punktów na 29. |
 | Gra z innymi | czy dwóch graczy na jednym serwerze sobie nie przeszkadza | **sprawdzone 25.12 dwoma prawdziwymi graczami w Studio:** osobny wybór kota i samouczek, widać stroje i pety drugiego gracza, walka jednego nie rusza ekranu ani muzyki drugiego, brama otwiera się tylko temu, kto pokonał Strażnika, a wyjście w środku walki zwalnia potwora |
-| Osiem nowych potworów | wygląd Dżungli oraz Logsnapa, Hut Toada i Croakleta (Paweł 25.12); są w Studio od 13:12, więc nie ma ich jeszcze w wersji dla testerów | wejdą dopiero z wersją na premierę: wszystkie walki i liczba trójkątów do sprawdzenia w Studio |
+| Osiem nowych potworów | wygląd Dżungli oraz Logsnapa, Hut Toada i Croakleta (Paweł 25.12); są w Studio od 13:12, więc nie ma ich jeszcze w wersji dla testerów | wejdą dopiero z wersją na premierę. Liczba trójkątów w krainach mieści się w granicy (25.12); wszystkie walki sprawdza duża regresja |
 
 ## Do załatwienia przez ludzi dziś
 Terminy i wymagania z dokumentacji Roblox, stan na 18.12.2026: [publikowanie gier](https://create.roblox.com/docs/production/publishing/publish-games-and-places), [Ads Manager](https://create.roblox.com/docs/production/promotion/ads-manager), [Kids i Select](https://create.roblox.com/docs/production/publishing/kids-and-select).
 
-- **Sprawdzony wiek i ocena treści (Paweł).** Konto właściciela musi mieć sprawdzony wiek. Przy publikacji Roblox pyta, czy gra ma treści z ograniczeniem wieku. Po odpowiedzi „No” gra otwiera się dla graczy 16+ ze sprawdzonym wiekiem.
-- **Osiem portretów nowych potworów (Paweł).** Są gotowe, czekają na zgodę Pawła. Bez nich tabliczka walki pokazuje starego potwora obok nowego, dlatego powinny wejść przed premierą.
+- **Sprawdzony wiek i ocena treści (Paweł).** Opis gry na stronie Roblox jest wpisany od 25.12, ok. 16:10 (Karol: „Tak wpisz taki opis”), więc nic już nie blokuje pytania o treści. Konto właściciela musi mieć sprawdzony wiek. Przy publikacji Roblox pyta, czy gra ma treści z ograniczeniem wieku. Po odpowiedzi „No” gra otwiera się dla graczy 16+ ze sprawdzonym wiekiem.
+- **Osiem portretów nowych potworów (Paweł).** Zrobione: wgrane i w Studio od 25.12, ok. 16:30. Wejdą z wersją na premierę.
 - **Kampania w Ads Managerze.** Roblox stara się sprawdzić reklamę w 24 godziny, a nowo wgrany obrazek w 48. Żeby reklama ruszyła 26.12, trzeba ją zgłosić dziś.
 - **Kto może założyć kampanię.** Gra jest na prywatnym koncie Pawła, więc najpewniej tylko Paweł. Niepotwierdzone: Karol może sprawdzić, czy CatCraftia jest na liście po kliknięciu „Create campaign”. Niesprawdzone jest też to, czy grę da się wybrać, zanim będzie publiczna.
 - **Obrazki do reklamy.** Są gotowe w formacie 16:9: `assets/makiety/miniatura/miniatura_*_1920.jpg`. Miniatury, które są już na stronie gry, nie czekają drugi raz na sprawdzenie.

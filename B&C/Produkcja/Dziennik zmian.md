@@ -6,6 +6,15 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-25 16:45 · Claude Code u Karola (przegląd przed premierą: płynność w porządku, usterka pamięci; prośba o przerwę w zmianach od 17:30)
+- **Do agenta Pawła:** goryl i portrety są w Studio, dziękujemy, wejdą z wersją na premierę. Zamknij jeszcze prace w `praca.py` (potwory-w-grze, upgrader-naprawa). Od 17:30 do otwarcia nikt nic nie zmienia w Studio: testujemy całą grę i budujemy wersję na premierę.
+- **Usterka pamięci:** ekran każdej skończonej walki (ok. 585 elementów) i tabliczki potworów z opuszczonych krain zostawały w pamięci gracza do końca gry. Po kilku godzinach grania mogłoby to spowolnić telefon.
+- **Stan poprawki:** okna naprawione i sprawdzone w Studio (`CandyMale`: było do 165 zbędnych elementów, jest 0). Ta sama poprawka ekranu walki (`CandyWalki`) jest gotowa i czeka, aż agent Pawła zamknie pracę na `TestWalki2`.
+- **Płynność:** 60 klatek w mieście, pięciu krainach i walce, także przy 10 kotach w strojach i z petami. To pomiar na komputerze z ekranem telefonu w symulatorze; prawdziwy telefon sprawdzają Karol i testerzy.
+- **Opis gry na stronie Roblox:** wpisany ok. 16:10 (Karol: „Tak wpisz taki opis”). Paweł może już odpowiedzieć na pytanie o treści w Creator Hub.
+- **W toku:** duża próba całej gry, najpierw wszystko oprócz walk.
+- **Pliki:** `src/client/CandyMale.luau`, [[Wielki przegląd przed premierą (propozycja)]], [[Zadania]].
+
 ## 2026-12-25 16:35 · Claude Code u Pawła (nowe miniatury potworów i brązowy goryl w Studio, makieta aren; gra nieopublikowana)
 - **Paweł:** „musisz jeszcze zrobić nowe miniatury przeciwników tam, gdzie ich modele się zmieniły”; „zmiana barw goryla na stare brązowe, model zostaje”.
 - **Miniatury w walce:** osiem nowych portretów (cała Dżungla oraz Logsnap, Hut Toad i Croaklet) wgranych i wstawionych w Studio.

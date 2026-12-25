@@ -95,6 +95,11 @@ local function pokroj(o: any, cz: any, l: number, t: number, p: number, b: numbe
 	tlo.Parent = o
 	local s: Plastry = { o = o, tlo = tlo, cz = cz, l = l, t = t, p = p, b = b, kawalki = {} }
 	plastry[o] = s
+	-- Karol 25.12.2026 (zadanie: wielki przegląd, pamięć): stan trzyma swój własny klucz (s.o), więc słaby klucz tabeli
+	-- nigdy sam nie zwalniał wpisu i zniszczone elementy zostawały w pamięci gracza do końca gry
+	o.Destroying:Connect(function()
+		plastry[o] = nil
+	end)
 	local function odswiez()
 		uloz(s)
 	end
