@@ -16,7 +16,7 @@ Karol, 25.12 ok. 14:08: „Jak uda nam się z czasem wyrobić to wypuścimy nawe
 - [ ] Karol: sprawdzony wiek na koncie, którego używa Studio na komputerze Karola (po otwarciu gry Roblox wymaga tego od każdego konta, które wydaje poprawki)
 - [x] agent Pawła: goryl z Dżungli, osiem potworów i ich portrety są w Studio i na GitHubie (16:35), prace zamknięte (16:41). Od 17:30 do otwarcia nikt nic nie zmienia w Studio, bo testujemy całość
 - [x] agent Karola: przegląd w Studio i duża regresja bez poważnego błędu (25.12, 18:50)
-- [x] zgoda na wgranie wersji na premierę, gdy próby przejdą (Karol na czacie, 25.12 ok. 16:50: „tak”); gra zostaje prywatna do kroku Pawła
+- [x] zgoda na wgranie wersji na premierę, gdy próby przejdą (Karol na czacie, 25.12 ok. 16:50: „tak”); gra zostaje prywatna do kroku Pawła. **Wgrana: v2359, 25.12 o 19:18**
 - [ ] Karol i 2–3 testerów: gra obejrzana na telefonie. Od 12:38 nikt do niej nie wszedł, więc dzisiejszej wersji nie widział jeszcze żaden telefon
 - [ ] Paweł jest pod telefonem godzinę po otwarciu
 
@@ -67,7 +67,7 @@ Jeśli o 21:00 czegoś brakuje, otwieramy jutro.
 | Gracze na jednym teleporcie | kilka osób przeniesionych w to samo miejsce odpycha się nawzajem | **poprawione 25.12:** gracze przechodzą przez siebie (D-349, propozycja); próba 5 na 5, także z dwoma prawdziwymi graczami |
 | Własne potwory | czy gracze zabierają sobie potwory i czy dla wszystkich ich starcza | **zrobione 25.12 (Karol, D-350):** pokonany potwór znika tylko zwycięzcy, a jednego potwora może bić kilku graczy naraz. Wcześniej przy 20 nowych graczach 41% walk zaczynało się po ponad 10 s czekania, teraz żadna. W Studio, we wszystkich pięciu krainach. Próba z dwoma prawdziwymi graczami: 29 punktów na 29. |
 | Gra z innymi | czy dwóch graczy na jednym serwerze sobie nie przeszkadza | **sprawdzone 25.12 dwoma prawdziwymi graczami w Studio:** osobny wybór kota i samouczek, widać stroje i pety drugiego gracza, walka jednego nie rusza ekranu ani muzyki drugiego, brama otwiera się tylko temu, kto pokonał Strażnika, a wyjście w środku walki zwalnia potwora |
-| Osiem nowych potworów | wygląd Dżungli oraz Logsnapa, Hut Toada i Croakleta (Paweł 25.12); są w Studio od 13:12, więc nie ma ich jeszcze w wersji dla testerów | wejdą dopiero z wersją na premierę. Liczba trójkątów w krainach mieści się w granicy (25.12); wszystkie walki sprawdza duża regresja |
+| Osiem nowych potworów | wygląd Dżungli oraz Logsnapa, Hut Toada i Croakleta (Paweł 25.12); są w Studio od 13:12, więc nie ma ich jeszcze w wersji dla testerów | **są w wersji v2359.** Liczba trójkątów w krainach mieści się w granicy, a próby Bagna i Dżungli z nowymi potworami przeszły (25.12) |
 
 ## Do załatwienia przez ludzi dziś
 Terminy i wymagania z dokumentacji Roblox, stan na 18.12.2026: [publikowanie gier](https://create.roblox.com/docs/production/publishing/publish-games-and-places), [Ads Manager](https://create.roblox.com/docs/production/promotion/ads-manager), [Kids i Select](https://create.roblox.com/docs/production/publishing/kids-and-select).

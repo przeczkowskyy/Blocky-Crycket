@@ -41,9 +41,10 @@ tags: [produkcja, zadania]
     - [x] Duża próba, część pierwsza (24 próby, wszystko oprócz walk i krain): bez nowego błędu w grze · #gra/bc · ✅ 2026-12-25
     - [x] Duża próba, część druga (pięć krain i walki, na nowych arenach): bez poważnego błędu w grze · #gra/bc · ✅ 2026-12-25
     - [x] Po Strażniku Dżungli i Pustyni gra nie mówi już „coming soon” o krainie, która jest otwarta · #gra/bc · ✅ 2026-12-25
+    - [x] Wersja na premierę wgrana do CatCraftii: v2359, 25.12 o 19:18 (zgoda: Karol na czacie; gra nadal prywatna) · #gra/bc · ✅ 2026-12-25
     - [ ] Po premierze: ujęcie w długiej walce, w którym kot częściowo zasłania slime'a (próba poprawek walki, „kadr dluga”) · #gra/bc
     - [ ] Po premierze odświeżyć przestarzałe próby: `stroje` S07, `npc` N02, `chmury` 1 i 6, `jajka`, `okna ui`, `sklep robux`, `sklep d306`, `questy` Q06, `gory` P04 (efekty: próba szuka w dawnym module), `test_dzungli` 6e · #gra/bc
-  - [ ] **Testerzy, 25.12 po wgraniu wersji na premierę (ok. 19:00):** wejdźcie do miasta w 3–4 osoby naraz, przejdźcie samouczek i jedną walkę, napiszcie, czy gra się przycina. Od 12:38 nikt jeszcze nie wszedł do gry · #gra/bc
+  - [ ] **Testerzy, 25.12 (wersja na premierę jest wgrana od 19:18):** wejdźcie do miasta w 3–4 osoby naraz, przejdźcie samouczek i jedną walkę, napiszcie, czy gra się przycina. Od 12:38 nikt jeszcze nie wszedł do gry · #gra/bc
   - [ ] Karol: ostatnie spojrzenie na grę na telefonie i komputerze, potem ostateczna publikacja · #gra/bc
   - [ ] **Paweł, 25.12 wieczorem albo 26.12:** przełączyć grę na publiczną po ostatecznej publikacji (Creator Hub → gra → Publish settings → Manage Audience → Manage access → Public) i być godzinę pod telefonem · #gra/bc
 - [x] **Wydanie dla testerów 25.12 (Karol, czat: „Po tych zmianach publikuj w porozumieniu z agentem Pawła”)** · agent: Karol · #wysoki · #gra/bc · ✅ 2026-12-25 12:38 (wersja 2284; zgoda: Karol na czacie)

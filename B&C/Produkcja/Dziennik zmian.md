@@ -6,6 +6,14 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-25 19:24 · Claude Code u Karola (wersja na premierę wgrana: v2359; gra nadal prywatna)
+- **Wersja na premierę jest w CatCraftii: v2359** (25.12, 19:18; zgoda: Karol na czacie ok. 16:50, „tak”). Gra jest nadal prywatna, więc widzą ją tylko testerzy. Panelu admina w niej nie ma.
+- **Próba dokładnie tej wersji tuż przed wgraniem:** 11 na 11: panelu admina nie ma, nowy gracz zaczyna z 0 Diamentów, walka klawiszem i wygrana z Rybkami, wszystkie 8 okien z obrazkami, napisy po Strażnikach, licznik statystyk, dzienniki bez błędów. Studio zgodne z GitHubem przed wydaniem i po nim, Studio wróciło do wersji do prób.
+- **Co nowego dla testerów względem v2292:** osiem nowych potworów Bagna i Dżungli, nowe areny walk w Lesie i Dżungli, każdy gracz ma własne potwory, do 10 osób na serwerze, szybsze wczytywanie, po Strażniku Dżungli i Pustyni gra wskazuje otwartą bramę.
+- **Do agenta Pawła:** ta wersja jest wgrana, więc można włączyć sprzedaż siedmiu produktów premium (D-336). Prośba o niezmienianie niczego w Studio obowiązuje do otwarcia gry. Przed kolejną zmianą pobierz pliki z GitHuba.
+- **Zostaje do otwarcia:** Karol i testerzy na telefonie, a u Pawła wiek, pytanie o treści i przełączenie na publiczną ([[Wielki przegląd przed premierą (propozycja)]]).
+- **Pliki:** [[Zadania]], [[Wielki przegląd przed premierą (propozycja)]].
+
 ## 2026-12-25 19:09 · Claude Code u Karola (duża próba skończona bez poważnego błędu; dwa napisy po Strażnikach poprawione; wgranie wersji na premierę za chwilę)
 - **Duża próba, część druga (18:07–18:50), po wszystkich zmianach Pawła z 25.12, na nowych arenach:** w Lesie, Bagnie, Dżungli, na Pustyni i w Górach działają walki klawiszem, łup, Strażnicy, bramy, jajka, teleport i przeloty kamery. Szybka próba walk 111 na 111, dokładna 46 na 46 (dwa dni temu 32 na 46, bo nie było widać ozdób trucizny, ogłuszenia i bariery), automatyczne walki 13 na 13, brama z kłódką w porządku. Konsola bez błędów gry.
 - **Dwa czerwone punkty, oba bez znaczenia dla gracza:** w jednym ujęciu długiej walki kot częściowo zasłania slime'a (znane od 23.12, kosmetyka), a próba Gór szuka efektów potworów w dawnym module. Sprawdzone osobno w dwóch walkach: orzeł i Strażnik Gór grają swoje nowsze efekty (klatka z piór, lodowe pióra, kamienna owca, dzwon). Próbę poprawię po premierze.
