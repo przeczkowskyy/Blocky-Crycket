@@ -6,6 +6,12 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-25 01:19 · Claude Code u Karola (serial: odpowiedzi na komentarze, lekcje z pisania scenariuszy, termin odcinka 3; nic w grze)
+- **Karol (25.12, czat):** pytanie, jak odpowiedzieć na pierwszy komentarz pod odcinkiem 1. Powstała ściąga siedemnastu odpowiedzi w roli Crycketa: [[Odpowiedzi w komentarzach — ściąga]] (`propozycja`). Komentarze pisze człowiek.
+- **Odcinek 3:** sesja Sagi potrzebuje karty całą noc i szacuje, że zwolni ją 25.12 koło południa. Obraz odcinka 3 rusza po jej sygnale.
+- **Nowe zadanie dla Karola:** w dniu premiery gry zmienić bio na obu kontach.
+- **Pliki:** [[Filmy w Blenderze — jak je robimy]] (sekcja o scenariuszach), [[Zadania]], [[00 Marketing]].
+
 ## 2026-12-25 01:14 · Claude Code u Karola (serial: scenariusze odcinków 4–10, do końca sezonu; nic w grze)
 - **Karol (24.12, czat):** „Zaplanuj w międzyczasie scenariusz każdego następnwgo odcinka”.
 - **Zrobione (`propozycja`):** siedem scenariuszy ujęcie po ujęciu, razem ok. 590 s. Sezon ma teraz dziesięć odcinków zamiast ośmiu, bo dwa z dawnego planu były za gęste.
