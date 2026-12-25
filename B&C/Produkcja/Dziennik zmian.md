@@ -6,6 +6,13 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-25 20:30 · Claude Code u Karola (marketing: odcinek 3 serialu gotowy w pełnej jakości; w grze nic się nie zmieniło)
+- **Odcinek 3 „My First Boss Fight” jest gotowy:** 82 s, 20 ujęć, pion 1080 × 1920, 24 klatki/s, jakość jak w odcinku 2. Czeka na ocenę Karola. Plan: publikacja w dniu premiery gry, między 21 a 23.
+- **Sprawdzone:** komplet 1932 klatek, żadnej czarnej ani skaczącej, każde cięcie w swojej klatce, dźwięk na poziomie TikToka. Okładka poprawiona po pierwszej próbie: kamień zasłaniał kotu oko.
+- **Czas:** 140 minut pracy karty (ok. 4,4 s na klatkę), rozłożone na cały dzień, bo pierwszeństwo miały próby gry.
+- **Odcinek 2 na TikToku:** Karol wrzucił go o 19:46. Agent nie znalazł na stronie filmu etykiety AI, a ostatni hashtag skleił się z poprzednim. Film jest już usunięty, nowy link do uzupełnienia.
+- **Pliki:** `swiat/serial_film/` (`odcinek3.py`, `montaz3.py`, `rekwizyty3.py`, `okladka3_kadr.py`, `blender.py`, `README.md`), [[Serial — odcinek 3, My First Boss Fight (scenariusz, propozycja)]], [[Serial — Dad Went to Get Milk (scenariusz, propozycja)]], [[Dzień premiery — kroki marketingu (propozycja)]], [[Zadania]].
+
 ## 2026-12-25 19:24 · Claude Code u Karola (wersja na premierę wgrana: v2359; gra nadal prywatna)
 - **Wersja na premierę jest w CatCraftii: v2359** (25.12, 19:18; zgoda: Karol na czacie ok. 16:50, „tak”). Gra jest nadal prywatna, więc widzą ją tylko testerzy. Panelu admina w niej nie ma.
 - **Próba dokładnie tej wersji tuż przed wgraniem:** 11 na 11: panelu admina nie ma, nowy gracz zaczyna z 0 Diamentów, walka klawiszem i wygrana z Rybkami, wszystkie 8 okien z obrazkami, napisy po Strażnikach, licznik statystyk, dzienniki bez błędów. Studio zgodne z GitHubem przed wydaniem i po nim, Studio wróciło do wersji do prób.

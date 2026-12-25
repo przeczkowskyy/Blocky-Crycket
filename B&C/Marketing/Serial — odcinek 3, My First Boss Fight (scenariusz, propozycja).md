@@ -7,7 +7,7 @@ tags: [marketing, serial, scenariusz, tiktok, instagram, blender]
 
 > [!info] W skrócie
 > Coś w ciemności dowiedziało się, że tata ma syna. Crycket musi znaleźć tatę pierwszy. Blocky wygryza dziurę i razem wychodzą na drugą stronę bramy. Jest tam pięknie, a pod wrotami stoi siedem wypalonych świeczek: tata też zapalał jedną na każde urodziny. Wtedy drzewo obok otwiera oczy. Pierwsza walka z bossem trwa jedną sekundę.
-> **Tytuł na ekranie:** MY FIRST BOSS FIGHT. **Długość:** 82 s, 20 ujęć. **Stan (24.12.2026):** scenariusz przyjęty przez Karola, ścieżka dźwiękowa odsłuchana przez Karola („Super odcinek 3”). Zgoda na obraz: Karol 24.12 na czacie („Gdy skończysz 2 … leć od razu z 3”). Od 25.12 rano Karol ma szkic całego filmu z dźwiękiem (małe klatki). Znalezione na nim błędy są poprawione. Pełny render (ok. 2–3 godziny) czeka na kartę graficzną: 24.12 o 23:46 Karol oddał moc komputera Sadze.
+> **Tytuł na ekranie:** MY FIRST BOSS FIGHT. **Długość:** 82 s, 20 ujęć. **Stan (24.12.2026):** scenariusz przyjęty przez Karola, ścieżka dźwiękowa odsłuchana przez Karola („Super odcinek 3”). Zgoda na obraz: Karol 24.12 na czacie („Gdy skończysz 2 … leć od razu z 3”). **Film gotowy 25.12.2026 wieczorem** w pełnej jakości, czeka na ocenę Karola. Leży w folderze „Roblox filmy”, podfolder „Serial”, razem z okładką i opisami.
 
 ## Po co ten odcinek
 | | |

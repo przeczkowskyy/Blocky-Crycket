@@ -1,6 +1,6 @@
 # Serial „The Gate Took My Dad” — film animowany w Blenderze z kodu
 
-Odcinek 1: 59,5 s, 16 ujęć. Odcinek 2: 69,2 s, 18 ujęć. Pion, 24 klatki/s. Modele, ruch, światło i kamera są w kodzie, więc każdą poprawkę da się powtórzyć co do klatki.
+Odcinek 1: 59,5 s, 16 ujęć. Odcinek 2: 69,2 s, 18 ujęć. Odcinek 3: 82 s, 20 ujęć. Pion, 24 klatki/s. Modele, ruch, światło i kamera są w kodzie, więc każdą poprawkę da się powtórzyć co do klatki.
 Scenariusz: `B&C/Marketing/Serial — Dad Went to Get Milk (scenariusz, propozycja).md`. Metoda i lekcje: `B&C/Marketing/Filmy w Blenderze — jak je robimy.md`.
 Klatki, dźwięk i gotowy film leżą poza repozytorium: `%LOCALAPPDATA%\BlockyCrycket\marketing\` (`film/serial/`, `muzyka/s1e1/`, `lektor/s1e1/`, `efekty/s1e1/`).
 
@@ -14,6 +14,7 @@ python -B swiat/serial_film/kontrola1.py <katalog>                       # 5. br
 python -B swiat/serial_film/montaz1.py <katalog> <film.mp4>              # 6. obróbka koloru, napisy, dźwięk
 ```
 Odcinek 2: te same polecenia z `ODC=2` na początku (`proby.sh`, `render.sh`, `kolizje1.py`, `kontrola1.py`), a do tego `dzwiek2.py` i `montaz2.py`. Lista ujęć do `render.sh`: `1 2 … 12 19 13 … 18` (`u19` to druga część ujęcia 12).
+Odcinek 3: tak samo z `ODC=3`. Kolejność ujęć: `1 … 13 23 14 15 24 16 17 25 26 18 27 28 19 29 20`; `u23`–`u29` to dalsze części ujęć 13, 15, 17, 17, 18, 18 i 19, a ich klatki trafiają do folderu ujęcia głównego. Próbki: zbliżenia slime'a (2, 4, 5, 25) 40, ujęcie 16 — 24, ujęcie 14 — 20, reszta 18.
 
 Jedno ujęcie od nowa: usuń folder `uNN` i puść `render.sh` z numerem ujęcia.
 
@@ -35,7 +36,8 @@ Jedno ujęcie od nowa: usuń folder `uNN` i puść `render.sh` z numerem ujęcia
 | `tusz.py` | surowa klatka filmu → rysunek tuszem na papierze: „rysunki taty” do odcinka 6 i wspomnienie w 9; bez karty, ok. 1 s na rysunek |
 | `sklej.sh` | łączy kawałki filmu (`montazN.py … --od … --do …`) klatka w klatkę i dokłada całą ścieżkę dźwiękową; dzięki temu montaż idzie już w trakcie renderu |
 | `odsluch.py`, `odsluch2.py`, `odsluch3.py`, `odsluch4.py` | film do odsłuchu: dźwięk i opis ujęcia na ekranie, zanim powstanie obraz; `odsluch.py` jest wspólny |
-| `czasy3.py`, `dzwiek3.py` | odcinek 3: chwile zdarzeń i ścieżka dźwiękowa; obraz w przygotowaniu |
+| `czasy3.py`, `dzwiek3.py`, `odcinek3.py`, `montaz3.py`, `okladka3_kadr.py` | odcinek 3: chwile zdarzeń, dźwięk, ujęcia, montaż i kadr okładki |
+| `rekwizyty3.py` | Strażnik Gaju z brył, wygryzione wrota, świece, las za bramą, oko w dziurze, pranie babci, druty |
 | `czasy4.py`, `dzwiek4.py` | odcinek 4: to samo; walka idzie na siatce 150 uderzeń na minutę (`TAKT`); obrazu jeszcze nie ma |
 | `czasyk1.py`, `dzwiekk1.py`, `odcinekk1.py`, `montazk1.py` | krótki film „NOT Mittens” (13 s w pętli, odpowiedź na komentarz): te same narzędzia z `ODC=k1`; dźwięk z gotowych już głosów i muzyki odcinka 2, dymek z komentarzem rysuje montaż |
 | `kontrola1.py`, `tablica.py`, `proby.sh`, `render.sh` | sprawdzanie i render; `kontrola1.py --film <gotowy.mp4>` pilnuje, żeby po sklejeniu kawałków każde cięcie wypadało w swojej klatce |

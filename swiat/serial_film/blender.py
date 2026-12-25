@@ -22,7 +22,7 @@ def main():
     skrypt = os.path.join(TU, sys.argv[1]) if not os.path.isabs(sys.argv[1]) else sys.argv[1]
     cmd = [BLENDER, "-b", "--factory-startup", "--python-exit-code", "1", "--python", skrypt, "--"] + sys.argv[2:]
     if os.path.exists(KOLEJKA):
-        cmd = [sys.executable, "-B", KOLEJKA, "--label", "Serial " + os.path.basename(skrypt), "--"] + cmd
+        cmd = [sys.executable, "-B", KOLEJKA, "--label", os.environ.get("KOLEJKA_OPIS") or "Serial " + os.path.basename(skrypt), "--"] + cmd
     r = subprocess.run(cmd, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding="utf-8",
                        errors="replace", creationflags=0x08004000 if os.name == "nt" else 0)   # bez okna, niższy priorytet
     pomin = ("unreachable", "Code marked", "Fra:", "Saved:", "Time:", "ALSA", "gpu_lock")
