@@ -2,24 +2,8 @@
  "wersja": 1,
  "osoba": "pawel",
  "nazwa": "Paweł",
- "aktualizacja": "2026-12-25T01:28:48+01:00",
+ "aktualizacja": "2026-12-25T01:31:17+01:00",
  "prace": [
-  {
-   "id": "bronie-v4-gotowosc",
-   "tytul": "Poza gotowosci z lukiem",
-   "stan": "w_toku",
-   "etap": "Bramki i plansza",
-   "start": "2026-12-25T00:34:09+01:00",
-   "koniec_szacowany": "2026-12-25T02:10:00+01:00",
-   "aktualizacja": "2026-12-25T01:16:59+01:00",
-   "obszary": [
-    "swiat/postacie/kot_zwiadowca.py",
-    "swiat/postacie/luki_trzymanie.py",
-    "swiat/test_walki2/dane/kot_zwiadowca.json"
-   ],
-   "kto": "Claude (przeczkowskyy)",
-   "komputer": "0c03c4ec"
-  },
   {
    "id": "bronie-v4-gra",
    "tytul": "Nowe modele broni Wojownika do gry",
