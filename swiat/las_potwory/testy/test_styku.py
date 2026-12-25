@@ -120,7 +120,7 @@ class TestSciezek(unittest.TestCase):
         self.assertIn('FindFirstChild("ZwolnijPoPominieciu")', SERWER)
         blok = SERWER.split('FindFirstChild("ZwolnijPoPominieciu")', 1)[1].split("\nend\n", 1)[0]
         for kawalek in ("zwolnij.OnInvoke = function(gracz: Player)", 'gracz:IsA("Player")', "walkaDo[gracz] = czas",
-                        "p.zajety.gracz == gracz", "p.zajety.koniec = czas", "return true"):
+                        "local z = walkaGracza(p, gracz)", "z.koniec = czas", "return true"):
             self.assertIn(kawalek, blok, kawalek)
         # zwalnianie kończy zajętość przez zwykłą pętlę ruchu (koniec <= czas), nie usuwa potwora bezpośrednio
         self.assertIn("if p.zajety and czas >= p.zajety.koniec then", SERWER)
@@ -150,6 +150,9 @@ class TestAtrybutow(unittest.TestCase):
         dozwolone = napisy(SERWER, "SetAttribute") | set(zbuduj.ATRYBUTY_TESTOWE) | {"Wygenerowane", "SerwerStanuGotowy"}
         # D-291 (16.12.2026): tempo walki odblokowane w drzewku — atrybut gracza ST_BattleSpeed od src/server/SkillTree
         dozwolone |= {"ST_BattleSpeed"}
+        # 25.12.2026 (własne potwory): udawany drugi gracz obok — tylko w bloku prób, w wydaniu gry go nie ma
+        self.assertNotIn("TestInnyObok", re.sub(r"-- @proby.*?-- @/proby", "", SERWER, flags=re.S))
+        dozwolone |= {"TestInnyObok"}
         self.assertEqual(sorted(napisy(SERWER, "GetAttribute") - dozwolone), [])
 
     def test_kolejnosc_gotowosci(self):
@@ -210,7 +213,7 @@ class TestZdalnej(unittest.TestCase):
         # kolejność kontroli jak w rozdz. 5.1 (1 → 9)
         kolejnosc = [cialo.find(k) for k in ("Stale.ODSTEP_PROSB", "sprawdzWybor(wybor)", "hum.Health <= 0",
                                                "walkaDo[gracz]", "p.zajety and", "Stale.ZASIEG_E", "Wzorcowe.postac",
-                                               "pcall(Silnik.symuluj", "p.zajety = {")]
+                                               "pcall(Silnik.symuluj", "dodajWalke(p, {")]
         self.assertNotIn(-1, kolejnosc)
         self.assertEqual(kolejnosc, sorted(kolejnosc))
         self.assertIn('string.match(przeciwnik, "^[%w_]+%-%d+$")', cialo + kod)

@@ -122,6 +122,16 @@ SLOTY = ('local f = game:GetService("ReplicatedStorage").SkillSloty f:InvokeServ
 BRAMA = ('local b = workspace:FindFirstChild("BramyKrain") return H:JSONEncode({ etap = tostring(b:GetAttribute("BramaKrainyEtap")), '
          'czasy = tostring(b:GetAttribute("BramaKrainyCzasy")), kamera = workspace.CurrentCamera.CameraType.Name, '
          'ms = DateTime.now().UnixTimestampMillis })')
+# próba, gdy ktoś siedzi przy komputerze (25.12.2026): to samo, co robi ekran wyboru kota po PLAY, bez klawiatury
+WYBOR_ZDALNY = ('local RS, lp = game:GetService("ReplicatedStorage"), game:GetService("Players").LocalPlayer '
+                'if not lp:GetAttribute("Class") then RS:WaitForChild("ChooseClass"):FireServer("Warrior") task.wait(1) end '
+                'if not lp:GetAttribute("Race") then RS:WaitForChild("ChooseRace"):FireServer("Elf") task.wait(1) end '
+                'pcall(function() game:GetService("RunService"):UnbindFromRenderStep("ClassSelectCam") end) '
+                'local g = lp.PlayerGui:FindFirstChild("ClassSelect") if g then g.Enabled = false end '
+                'local hud = lp.PlayerGui:FindFirstChild("HUD") if hud then hud.Enabled = true end '
+                'local c = workspace.CurrentCamera c.CameraType = Enum.CameraType.Custom c.FieldOfView = 70 '
+                'c.CameraSubject = lp.Character:FindFirstChildOfClass("Humanoid") task.wait(0.3) '
+                'return tostring(lp:GetAttribute("Class")) .. " " .. tostring(lp:GetAttribute("Race")) .. " " .. c.CameraType.Name')
 PRZELOT = 'return tostring(workspace.CutscenkaBiomu:GetAttribute("KlientTrwa") == true) .. " " .. workspace.CurrentCamera.CameraType.Name'
 
 
@@ -225,12 +235,18 @@ class Film:
             self.czekaj(lambda: "Client" in self.call("get_studio_state")["text"] and self.luau(KOD["gotowy_klient"]) == "true", 120, 1.0)
             self.imie = self.luau('return game:GetService("Players"):GetPlayers()[1].Name', "Server")
             self.luau(KOD["bez_nazwy"])
-            for _ in range(20):
+            # od 25.12.2026 ekran wyboru czeka na zapis gracza (do 2 s w próbie), więc „nie ma ekranu” tuż po starcie nic
+            # nie znaczy: koniec dopiero z klasą i rasą. Okno Studio w tle nie dostaje klawiszy — wtedy wybór bez klawiatury
+            wybrany = 'return tostring(p:GetAttribute("Class") ~= nil and p:GetAttribute("Race") ~= nil)'
+            for _ in range(8):
                 w = self.js(KOD["wybor_klasy"])
-                if not w.get("ekran") and w.get("kamera") == "Custom":
+                if not w.get("ekran") and w.get("kamera") == "Custom" and \
+                        self.luau('local p = game:GetService("Players").LocalPlayer ' + wybrany) == "true":
                     break
                 self.klawisz("Return")
                 time.sleep(1.5)
+            else:
+                log("wybór kota zdalnie:", self.luau(WYBOR_ZDALNY))
             self.luau('local h = game:GetService("Players").LocalPlayer.Character:FindFirstChildOfClass("Humanoid") '
                       'h.DisplayDistanceType = Enum.HumanoidDisplayDistanceType.None return "ok"')
         except BaseException:

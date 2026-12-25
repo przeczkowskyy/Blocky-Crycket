@@ -82,6 +82,7 @@ Uzasadnienie — Karol Balucki, 2026-11-13: Okej, bez hazadu symulowanego. Docel
 ### D-016 Hub na 16–20 graczy, walki liczone na serwerze
 ✅ zatwierdzona · technika · 2026-11-12 · źródło: [[Technika gry — serwery, światy, walki]] · zdecydował: Karol Balucki 2026-11-13
 Serwer huba na 16–20 osób; wydarzenia „dla wszystkich” przez wspólny stan serwerów. Każdą walkę liczy serwer, a klient ją odtwarza (ekran 2D albo cutscenka 3D — po teście).
+Od 2026-12-25 liczbę osób na serwerze (16–20) zastępuje D-351: najwyżej 10. Walki liczone na serwerze obowiązują dalej.
 Uzasadnienie — Karol Balucki, 2026-11-13: Tak, ale decyzja definitywna padnie, że wszystlie walki będą 3D tak jak widzę w Roblox Studio po wciśnięciu "E" na arenie
 
 ### D-017 Mapy z klocków: jeden plik `czesci.json` dla Blendera, Studio i panelu
@@ -2495,10 +2496,34 @@ Gra: bc
 - **Statystyki, umiejętności i animacje** bez zmian. Powrót do starych modeli jest prosty: usunięcie wpisu z `SiatkiPotworow` i przebudowa szablonu.
 
 ### D-348 Tego samego potwora może bić kilku graczy naraz
-💡 propozycja · gra / walka · 2026-12-25 · źródło: przegląd przed premierą zlecony przez Karola 25.12 · zaproponował: Claude Code
+♻️ zastąpiona · gra / walka · 2026-12-25 · źródło: przegląd przed premierą zlecony przez Karola 25.12 · zaproponował: Claude Code · zastąpiona przez D-350 (2026-12-25)
 Gra: bc
 - **Co:** gracz może zacząć walkę także z potworem, którego już ktoś bije. Każdy ma swoją arenę, swój wynik i swój łup.
 - **Dlaczego:** dziś potwór jest zajęty dla jednego gracza. Gdy 20 widzów twórcy wejdzie razem na serwer, dwie walki na pięć zaczną się po ponad 10 sekundach czekania (symulacja). Po zmianie nikt nie czeka, także na Strażnika.
 - **Co widzi gracz:** nad zajętym potworem dalej są miecze. Po pierwszej wygranej potwór znika dla wszystkich, a kto go jeszcze bije, kończy swoją walkę i dostaje swój łup.
 - **Bez zmian:** liczba potworów, czas ich powrotu, siła i łup.
 - **Stan:** kod gotowy, czeka na próbę w Studio. Do graczy trafi dopiero z wydaniem, na które zgodzi się Karol albo Paweł. Powrót do starej zasady to jeden przełącznik.
+
+### D-349 Gracze przechodzą przez siebie
+💡 propozycja · gra / wieloosobowość · 2026-12-25 · źródło: przegląd przed premierą zlecony przez Karola 25.12 · zaproponował: Claude Code
+Gra: bc
+- **Co:** postacie graczy nie zderzają się ze sobą. Z mapą i mieszkańcami miasta zderzają się jak dotąd.
+- **Dlaczego:** samouczek i teleport stawiają wszystkich w tym samym punkcie, więc gracze odpychali się nawzajem.
+- **Stan:** w Studio, sprawdzone z dwoma graczami. Powrót do zderzeń to jeden przełącznik.
+
+### D-350 Każdy gracz ma swoje potwory (zastępuje D-348)
+✅ zatwierdzona · gra / walka · 2026-12-25 · źródło: Karol na czacie 25.12: „Niech każdy gracz ma również swoje potwory i nie kradnie innym graczom” · zdecydował: Karol 2026-12-25
+Gra: bc
+- **Co:** pokonany potwór znika tylko temu, kto go pokonał. Inni widzą go dalej i mogą go pokonać sami, z własnym łupem.
+- **Naraz:** tego samego potwora, także Strażnika, może bić kilku graczy. Każdy ma swoją arenę i swój wynik.
+- **Powrót potwora do zwycięzcy:** zwykły po 8–20 sekundach, rzadki po 20, Strażnik po 30.
+- **Bez zmian:** siła potworów, łup i ich liczba na mapie. Gdy obok nie ma innego gracza, wszystko działa jak dotąd.
+- **Stan:** w Studio, we wszystkich pięciu krainach. Próba z dwoma prawdziwymi graczami: 29 punktów na 29. Do graczy trafi z wydaniem na premierę.
+
+### D-351 Najwyżej 10 graczy na serwerze (zmienia D-016)
+✅ zatwierdzona · technika / wieloosobowość · 2026-12-25 · źródło: Karol na czacie 25.12: „Poprawmy również pojemność serwera, myślę że 10 to max” · zdecydował: Karol 2026-12-25
+Gra: bc
+- **Co:** na jednym serwerze gra najwyżej 10 osób, jedenasta trafia na następny.
+- **Dlaczego:** telefon ma mniej kotów i petów do narysowania, a w krainach jest luźniej.
+- **Zmienia D-016** tylko w liczbie osób (było 16–20).
+- **Stan:** ustawione w Roblox 25.12 ok. 14:47, dotyczy nowych serwerów.

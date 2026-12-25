@@ -108,6 +108,8 @@ end
 	Grupa: { s = czoło na pętli parametru, sStare, dlugosc, rezerwacja = bool, czlonkowie = { [miejsce] = potwor } }
 	Potwor: { id, strefa, gatunek, nazwa, wariant, poziom, stan = "wychodzi" | "czeka" | "chodzi", dom,
 	          x, y, z, yaw, ruszyl, grupa?, miejsce, rezerwacja?, zajety? = { gracz, wynik, koniec },
+	          dalsze? = { { gracz, wynik, koniec } } (walki następnych graczy z tym samym potworem, WSPOLNY_POTWOR),
+	          pokonali? = { [gracz] = czas serwera } (kto go pokonał i od kiedy może znowu, WLASNE_POTWORY),
 	          konfig = Configuration, zapisanaPozycja?, zapisanyKierunek?, zapisanyStan? } ]]
 local strefy = {}
 local potwory: { [string]: any } = {}
@@ -294,19 +296,107 @@ local function usunPotwora(p)
 	ustawPotworow()
 end
 
--- koniec zajętości (rozdz. 3.6): wygrana gracza → usunięty; przegrana → wraca do swojego stanu, grupa rusza
+-- Potwór dla kilku graczy naraz (Stale.WSPOLNY_POTWOR, 25.12.2026). p.zajety to pierwsza walka, p.dalsze — walki
+-- następnych graczy; póki trwa którakolwiek, potwór jest „zajety” (stoi, miecze nad nim). Skończona wygrana zabiera go
+-- zwycięzcy (niżej: własne potwory). Pozostałe walki toczą się dalej: wynik i łup policzył serwer przy ich starcie.
+local function walkaGracza(p, gracz)
+	if p.zajety and p.zajety.gracz == gracz then
+		return p.zajety
+	end
+	if p.dalsze then
+		for _, z in p.dalsze do
+			if z.gracz == gracz then
+				return z
+			end
+		end
+	end
+	return nil
+end
+
+local function dodajWalke(p, walka)
+	if not p.zajety or p.zajety.gracz == walka.gracz then
+		p.zajety = walka
+		return
+	end
+	local dalsze = p.dalsze or {}
+	p.dalsze = dalsze
+	for i, z in dalsze do
+		if z.gracz == walka.gracz then
+			dalsze[i] = walka -- rewanż tego samego gracza
+			return
+		end
+	end
+	table.insert(dalsze, walka)
+end
+
+-- pierwsza z p.dalsze, która spełnia warunek, zamienia się miejscem z p.zajety (zakonczZajetosc kończy p.zajety)
+local function naPierwszeMiejsce(p, warunek: (any) -> boolean)
+	if not p.zajety or not p.dalsze or warunek(p.zajety) then
+		return
+	end
+	for i, z in p.dalsze do
+		if warunek(z) then
+			p.dalsze[i], p.zajety = p.zajety, z
+			return
+		end
+	end
+end
+
+-- Własne potwory (Stale.WLASNE_POTWORY, polecenie Karola 25.12.2026): czy potwora widzi jeszcze ktoś poza zwycięzcą —
+-- gracz w pobliżu, dla którego potwór żyje (sam go przed chwilą nie pokonał)
+local function widziInny(p, zwyciezca, czas: number): boolean
+	-- @proby: udawany drugi gracz obok (próba w Play solo)
+	if kontener:GetAttribute("TestInnyObok") == true then
+		return true
+	end
+	-- @/proby
+	for _, g in Players:GetPlayers() do
+		if g ~= zwyciezca and not (p.pokonali and (p.pokonali[g] or 0) > czas) then
+			local hrp = g.Character and g.Character:FindFirstChild("HumanoidRootPart")
+			if hrp and hrp:IsA("BasePart") then
+				local dx, dz = hrp.Position.X - p.x, hrp.Position.Z - p.z
+				if dx * dx + dz * dz <= Stale.WIDZI_POTWORA * Stale.WIDZI_POTWORA then
+					return true
+				end
+			end
+		end
+	end
+	return false
+end
+
+-- potwór zostaje innym, a zwycięzca może go zaatakować znowu po czasie odrodzenia strefy (pilnuje tego prośba o walkę;
+-- klient zwycięzcy chowa potwora według atrybutu)
+local function oznaczPokonanego(p, gracz, czas: number)
+	local wraca = czas + p.strefa.d.odrodzenieS
+	p.pokonali = p.pokonali or {}
+	p.pokonali[gracz] = wraca
+	if p.konfig and typeof(gracz) == "Instance" then
+		p.konfig:SetAttribute(Stale.ATRYBUT_POKONANY .. tostring(gracz.UserId), wraca)
+	end
+end
+
+-- koniec zajętości (rozdz. 3.6): wygrana → potwór znika zwycięzcy (a gdy nikt inny go nie widzi — z mapy); przegrana →
+-- wraca do swojego stanu, grupa rusza (chyba że bije go jeszcze ktoś inny — wtedy dalej zajęty)
 local function zakonczZajetosc(p)
 	local z = p.zajety
 	if not z then
 		return
 	end
 	if z.wynik == "wygrana" then
-		gadaj(string.format("%s pokonany — znika", p.id))
-		usunPotwora(p)
-	else
-		p.zajety = nil
-		zapiszAtrybuty(p)
+		local czas = teraz()
+		if not Stale.WLASNE_POTWORY or not widziInny(p, z.gracz, czas) then
+			gadaj(string.format("%s pokonany — znika", p.id))
+			usunPotwora(p)
+			return
+		end
+		gadaj(string.format("%s pokonany — znika tylko zwycięzcy", p.id))
+		oznaczPokonanego(p, z.gracz, czas)
 	end
+	p.zajety = if p.dalsze then table.remove(p.dalsze, 1) else nil
+	if p.dalsze and #p.dalsze == 0 then
+		p.dalsze = nil
+	end
+	zapiszAtrybuty(p)
 end
 
 ------------------------------------------------------------------ wejście na pętlę (rozdz. 3.3)
@@ -445,6 +535,11 @@ local function tyknijStrefe(st, czas: number, dt: number, gracze)
 	-- 1. koniec zajętości (zbieramy najpierw, bo usuwanie zmienia listę)
 	local konczace = {}
 	for _, p in st.potwory do
+		if p.dalsze then
+			naPierwszeMiejsce(p, function(z)
+				return czas >= z.koniec
+			end)
+		end
 		if p.zajety and czas >= p.zajety.koniec then
 			table.insert(konczace, p)
 		end
@@ -994,8 +1089,14 @@ zdalna.OnServerInvoke = function(gracz: Player, wybor: any)
 		return odmowa("walka_trwa", koniec - czas)
 	end
 
-	-- 5. zajętość: inny gracz albo ten sam po wygranej → zly_wybor; ten sam po przegranej → rewanż dozwolony
-	if p.zajety and (p.zajety.gracz ~= gracz or p.zajety.wynik == "wygrana") then
+	-- 5. zajętość: ten sam gracz po wygranej → zly_wybor; ten sam po przegranej → rewanż dozwolony. Inny gracz też może
+	--    zacząć walkę z zajętym potworem (Stale.WSPOLNY_POTWOR) — przy wyłączonej zasadzie dostaje zly_wybor jak dawniej
+	local moja = walkaGracza(p, gracz)
+	if (moja and moja.wynik == "wygrana") or (p.zajety and not moja and not Stale.WSPOLNY_POTWOR) then
+		return odmowa("zly_wybor")
+	end
+	-- własne potwory: pokonanego przed chwilą ten gracz jeszcze nie ma (inni tak)
+	if p.pokonali and (p.pokonali[gracz] or 0) > czas then
 		return odmowa("zly_wybor")
 	end
 
@@ -1053,7 +1154,7 @@ zdalna.OnServerInvoke = function(gracz: Player, wybor: any)
 	if kontener:GetAttribute("TestBezSesji") == true then
 		walkaDo[gracz] = czas
 	end
-	p.zajety = { gracz = gracz, wynik = walka.wynik, koniec = czas + pokaz + Stale.ZAPAS_ZAJETOSCI }
+	dodajWalke(p, { gracz = gracz, wynik = walka.wynik, koniec = czas + pokaz + Stale.ZAPAS_ZAJETOSCI })
 	p.ruszyl = false
 	zapiszAtrybuty(p)
 
@@ -1111,7 +1212,10 @@ Players.PlayerRemoving:Connect(function(gracz: Player)
 	arenaDo[gracz] = nil
 	local jego = {}
 	for _, p in potwory do
-		if p.zajety and p.zajety.gracz == gracz then
+		if walkaGracza(p, gracz) then
+			naPierwszeMiejsce(p, function(z)
+				return z.gracz == gracz
+			end)
 			table.insert(jego, p)
 		end
 	end
@@ -1121,6 +1225,14 @@ Players.PlayerRemoving:Connect(function(gracz: Player)
 		end, debug.traceback)
 		if not udalo then
 			warn(P .. "błąd przy końcu zajętości po wyjściu gracza: " .. tostring(blad))
+		end
+	end
+	for _, p in potwory do
+		if p.pokonali and p.pokonali[gracz] then
+			p.pokonali[gracz] = nil
+			if p.konfig then
+				p.konfig:SetAttribute(Stale.ATRYBUT_POKONANY .. tostring(gracz.UserId), nil)
+			end
 		end
 	end
 end)
@@ -1212,11 +1324,12 @@ local function opisPotwora(id: any)
 		zajetyDo = if p.zajety then p.zajety.koniec else 0,
 		zajetyPrzez = if p.zajety then p.zajety.gracz.Name else "",
 		wynik = if p.zajety then p.zajety.wynik else "",
+		walk = (if p.zajety then 1 else 0) + (if p.dalsze then #p.dalsze else 0), -- ilu graczy bije go naraz
 	}
 end
 
 -- @proby: haczyk testowy, w wydaniu wycięty (tools/publikacja_bc.py)
-sterowanie.OnInvoke = function(polecenie: string, a: any)
+sterowanie.OnInvoke = function(polecenie: string, a: any, b: any, c: any)
 	if polecenie == "strefy" then
 		return opisStref()
 	elseif polecenie == "potwor" then
@@ -1227,6 +1340,16 @@ sterowanie.OnInvoke = function(polecenie: string, a: any)
 			return false
 		end
 		usunPotwora(p)
+		return true
+	elseif polecenie == "obca_walka" then
+		-- (id, "wygrana" | "przegrana", sekundy): walka udawanego drugiego gracza — próba wspólnego potwora w Play solo
+		local p = potwory[a]
+		if not p then
+			return false
+		end
+		dodajWalke(p, { gracz = { Name = "drugi gracz (próba)" }, wynik = b, koniec = teraz() + (tonumber(c) or 10) })
+		p.ruszyl = false
+		zapiszAtrybuty(p)
 		return true
 	elseif polecenie == "gracze" then
 		kontener:SetAttribute("TestGraczy", if type(a) == "number" then a else nil)
@@ -1253,8 +1376,9 @@ if zwolnij and zwolnij:IsA("BindableFunction") then
 		local czas = teraz()
 		walkaDo[gracz] = czas
 		for _, p in potwory do
-			if p.zajety and p.zajety.gracz == gracz then
-				p.zajety.koniec = czas -- pętla ruchu zamknie zajętość w ciągu 0,25 s (wygrana: potwór znika)
+			local z = walkaGracza(p, gracz)
+			if z then
+				z.koniec = czas -- pętla ruchu zamknie zajętość w ciągu 0,25 s (wygrana: potwór znika)
 			end
 		end
 		return true

@@ -209,3 +209,22 @@ więc dwa wilki tuż przy graczu były niewidoczne (z podpowiedzią E w pustym m
 zwalnia najdalsze widoki — tylko dalsze od niego — i buduje bliższego. Budżet (koszt klienta) zostaje ten sam, nic nie
 miga (zwolniony widok nie wyprze potem bliższego). Wynik w próbie: 7 wilków = 7 widoków wilków (3965 brył z jednym
 muchomornikiem). Liczbę wilków w lesie zmniejszono do 3 / 6 / 7 (8 wilków to 4352 bryły — ponad budżet).
+
+## Każdy gracz ma swoje potwory (25.12.2026, D-350)
+
+Dotąd potwora mógł bić jeden gracz; reszta czekała, chociaż każdy ogląda walkę na własnej arenie, a wygrana zabierała
+potwora wszystkim. Teraz zajęty potwór przyjmuje następnych graczy, a po wygranej znika tylko zwycięzcy. Zasady,
+przypadki brzegowe i wyłączniki (`Stale.WSPOLNY_POTWOR`, `Stale.WLASNE_POTWORY`): `PROJEKT.md` 3.6.
+
+Symulacja nowych graczy, którzy wchodzą razem i grają godzinę w Lesie (liczby potworów jak w grze):
+
+| Graczy naraz | Walki po ponad 10 s czekania — dawniej | Stracony czas gry — dawniej | Po zmianie |
+|---|---|---|---|
+| 8 | 0% | 0,4% | bez czekania |
+| 12 | 8% | 5% | bez czekania |
+| 16 | 17% | 9% | bez czekania |
+| 20 | 41% | 20% | bez czekania |
+| 30 | 59% | 39% | bez czekania |
+
+Próby w Play: `python -B swiat/las_potwory/testy/proba_wspolnego.py` (jeden gracz, drugiego udaje haczyk `obca_walka`)
+i `python -B swiat/las_potwory/testy/proba_dwoch_graczy.py` (dwóch prawdziwych graczy w osobnych oknach Studio).

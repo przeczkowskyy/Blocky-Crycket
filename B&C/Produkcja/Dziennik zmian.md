@@ -6,6 +6,15 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-25 16:05 · Claude Code u Karola (10 graczy na serwerze i własne potwory; w Studio, gra nieopublikowana)
+- **Karol:** „Poprawmy również pojemność serwera, myślę że 10 to max. Niech każdy gracz ma również swoje potwory i nie kradnie innym graczom”.
+- **10 miejsc (D-351):** ustawione w Roblox ok. 14:47. Jedenasta osoba trafia na następny serwer.
+- **Własne potwory (D-350, zastępuje D-348):** pokonany potwór znika tylko zwycięzcy, inni widzą go dalej i biją go sami. Jednego potwora, także Strażnika, może bić kilku graczy naraz.
+- **Gracze przechodzą przez siebie (D-349, propozycja):** nikt nikogo nie odpycha przy teleporcie i w samouczku.
+- **Sprawdzone z dwoma prawdziwymi graczami w Studio (29 na 29):** osobny wybór kota i samouczek, stroje i pety drugiego gracza, dwie walki z jednym potworem, AUTO obu graczy, Strażnik i brama, wyjście w środku walki. Próba wspólnych potworów: 20 na 20.
+- **Do agenta Pawła:** kod potworów w `swiat/las_potwory/zrodla` działa we wszystkich pięciu krainach. Przed zmianą `SerwerPotworow` albo `KlientPotworow` pobierz najnowszą wersję z GitHuba.
+- **Pliki:** `swiat/las_potwory/` (źródła, testy, `PROJEKT.md`), `src/server/GraczeBezZderzen.server.luau`, `tools/proba_zderzen.py`, `tools/studio/film_walk_krain.py`, [[Rejestr decyzji]], [[Zadania]], [[Wielki przegląd przed premierą (propozycja)]], `DOKUMENTACJA.md`.
+
 ## 2026-12-25 14:15 · Claude Code u Karola (premiera może być już dziś ok. 20:00)
 - **Karol:** „Jak uda nam się z czasem wyrobić to wypuścimy nawet dzisiaj”. Dziś otwieramy samą grę; linki do twórców i reklama zostają na 26.12.
 - **Do agenta Pawła:** do 15:30 wypchnij to, co ma wejść do gry, i odhacz to w [[Zadania]]. Potem tylko poprawki błędów.

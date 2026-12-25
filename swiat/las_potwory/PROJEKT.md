@@ -250,8 +250,8 @@ z08, z09, z11, z13, z15.
 | `chodzi` | `punktTrasy(trasa, wGrupie(s_grupy, miejsce, odstepWGrupie, L))` | `"idzie"` albo `"stoi"` (czy przesunął się w tym tyknięciu o > 0,05) | walka → `zajety` |
 | `zajety` | tam, gdzie zaczęła się walka; jego grupa stoi | `"zajety"` | koniec walki: wygrana gracza → usunięty; przegrana → poprzedni stan |
 
-Walczyć można z każdym żywym potworem, który nie jest zajęty (także z idącym z domu i czekającym) — najprostsze
-odczytanie „walkę zaczyna gracz”.
+Walczyć można z każdym żywym potworem (także z idącym z domu i czekającym) — najprostsze odczytanie „walkę zaczyna
+gracz”. Od 25.12.2026 także z zajętym: tego samego potwora może bić kilku graczy naraz (3.6, `Stale.WSPOLNY_POTWOR`).
 
 ### 3.2 Ruch (4 Hz, bez PathfindingService)
 
@@ -348,6 +348,42 @@ gracza (`SerwerWalki2`, `walkaDo`). W każdym tyknięciu, gdy `teraz ≥ zajetyD
 (Configuration niszczona, grupa bez watahy znika, miejsce w watasze się zwalnia, kolejka odrodzeń dostaje wpis wg 3.5);
 przegrana → potwór wraca do poprzedniego stanu, grupa rusza. `Players.PlayerRemoving` kończy zajętość od razu
 (wynik zostaje: wygrana → usunięty teraz; przegrana → wolny teraz).
+
+**Potwór dla kilku graczy naraz (25.12.2026, D-350, `Stale.WSPOLNY_POTWOR = true`).** Każdy
+gracz ogląda swoją walkę na własnej arenie, a wynik i łup liczy serwer przy jej starcie, więc zajętość jednego gracza
+nie musi zatrzymywać drugiego. Do tej pory zatrzymywała: symulacja 20 nowych graczy, którzy wchodzą razem (widzowie
+jednego twórcy), dawała czekanie ponad 10 s przed 41% walk, a przy Strażniku kolejkę do kilku minut.
+
+- `p.zajety` to pierwsza walka, `p.dalsze` — walki następnych graczy (najwyżej jedna na gracza). Póki trwa którakolwiek,
+  potwór stoi i ma `Stan = "zajety"` (miecze nad nim).
+- Skończona **wygrana** zabiera potwora zwycięzcy, a nie innym — zasada własnych potworów niżej. Pozostałe walki toczą
+  się dalej do swojego końca z pełnym łupem.
+- Skończona **przegrana** zdejmuje tylko tę walkę; potwór wraca na trasę, gdy nikt go już nie bije.
+- Rozłączenie gracza i pominięcie walki dotyczą tylko jego walki.
+- Klient przy wyborze celu (podpowiedź E, AUTO) woli wolnego potwora: zajęty jest liczony o `Stale.KARA_ZAJETEGO`
+  (30 st) dalej.
+- Wyłącznik: `S.WSPOLNY_POTWOR = false` w `Stale.luau` albo atrybut kontenera `Stale_WSPOLNY_POTWOR = false` (test) —
+  wtedy wraca dawna zasada „jeden potwór, jeden gracz”.
+- Próba w Play: `python -B swiat/las_potwory/testy/proba_wspolnego.py` (drugiego gracza udaje haczyk `obca_walka`, 8.6).
+
+**Własne potwory każdego gracza (25.12.2026, D-350, Karol: „Niech każdy gracz ma również swoje potwory i nie kradnie innym
+graczom”; `Stale.WLASNE_POTWORY = true`).** Potwór na mapie jest jeden, ale to, czy „jeszcze żyje”, każdy gracz ma swoje.
+
+- Po wygranej serwer patrzy, czy potwora widzi jeszcze ktoś inny: żywy gracz do `Stale.WIDZI_POTWORA` (190 st) w poziomie,
+  który sam go przed chwilą nie pokonał. **Ktoś jest** → potwór zostaje na mapie, a zwycięzca dostaje na jego
+  Configuration atrybut `Pokonany_<UserId>` = czas serwera, do którego potwór jest dla niego pokonany. **Nikogo nie ma**
+  → jak dotąd: potwór schodzi z mapy, a nowy wychodzi z domu (3.5).
+- Klient zwycięzcy chowa potwora od końca pokazu walki, razem z podpowiedzią E i celem AUTO. Potwór wraca do niego
+  najwcześniej po `WLASNE_UKRYCIE_S` (8 s), i to dopiero, gdy zwycięzca odszedł o `WLASNE_DALEKO` (20 st) albo minęło
+  `WLASNE_NAJDLUZEJ_S` (20 s); pojawia się płynnie przez `POJAWIENIE_S`. Rzadki potwór i Strażnik wracają do zwycięzcy
+  po czasie odrodzenia swojej strefy (20 i 30 s).
+- Serwer pilnuje tego samego: prośba o walkę z potworem, który jest dla gracza jeszcze pokonany, dostaje odmowę
+  `zly_wybor` (klient nie skróci odrodzenia).
+- Wyłącznik: `S.WLASNE_POTWORY = false` albo atrybut kontenera `Stale_WLASNE_POTWORY = false` — wtedy pierwsza wygrana
+  zabiera potwora wszystkim.
+- Próba z dwoma prawdziwymi graczami (osobne okno serwera i każdego gracza, bez prawdziwych zapisów):
+  `python -B swiat/las_potwory/testy/proba_dwoch_graczy.py`. Sprawdza też wejście dwóch nowych graczy, stroje, pety, bramę po
+  Strażniku, AUTO w jednej strefie i wyjście gracza w środku walki.
 
 ### 3.7 Moduł `Logika` (czysta matematyka) i jego lustro w Pythonie
 
@@ -525,8 +561,10 @@ Jedna lokalna kotwica `Part` „KotwicaE” w `Widoki` (niewidzialna, `Anchored`
 `ProximityPrompt` „PodpowiedzLasu”: `KeyboardKeyCode = E`, `GamepadKeyCode = ButtonX`, `HoldDuration = 0`,
 `RequiresLineOfSight = false`, `ClickablePrompt = true` (na telefonie podpowiedź jest przyciskiem do stuknięcia),
 `MaxActivationDistance = 40` (bramkę robimy sami). Co 0,1 s klient wybiera **najbliższego dozwolonego** potwora:
-istnieje, `Stan ~= "zajety"`, nie jest ukryty lokalnie (4.6), odległość w poziomie od `HumanoidRootPart` do `Pozycja` ≤
-`8 + promien`, różnica wysokości ≤ 6 (żeby nie walczyć z wilkami na półce 12 nad głową). Kotwica staje w punkcie głowy
+istnieje, nie jest ukryty lokalnie (4.6), odległość w poziomie od `HumanoidRootPart` do `Pozycja` ≤
+`8 + promien`, różnica wysokości ≤ 6 (żeby nie walczyć z wilkami na półce 12 nad głową). Potwór z `Stan = "zajety"`
+też jest dozwolony (3.6), ale wolny ma pierwszeństwo (`Stale.KARA_ZAJETEGO`); przy wyłączonym `Stale.WSPOLNY_POTWOR`
+zajęty odpada, jak dawniej. Kotwica staje w punkcie głowy
 jego widoku (albo `Pozycja + (0, wymiary[2] / 2, 0)`), `ObjectText = "Leśny Slime · poz. 2"`, `ActionText = "Walcz"`
 albo `"Walcz (za N s)"`, gdy `Odtwarzacz.wolnaZa() > 0`, albo `"Walka niedostępna"`, gdy nie ma odtwarzacza.
 Brak kandydata albo trwa walka (`Odtwarzacz.czyTrwa()`) → `Enabled = false`.
@@ -575,9 +613,10 @@ Jedyne liczby w odpowiedzi to te, które prototyp już przyjmuje. Serwer (`OnSer
    `zly_wybor`.
 3. Postać żyje (`Humanoid.Health > 0`, jest `HumanoidRootPart`) → inaczej `brak_postaci`.
 4. Sesja gracza: `teraz < walkaDo[gracz]` (i brak `TestBezSesji`) → `walka_trwa` z `ponowZa`.
-5. Potwór zajęty przez **innego** gracza albo zajęty przez tego samego po jego **wygranej** → `zly_wybor`
-   (odtwarzacz zna tylko powody z listy `POWODY_CICHE`; inny powód skończyłby się `warn` i stanem „blad”).
-   Zajęty przez tego samego po **przegranej** → dozwolone (rewanż przyciskiem JESZCZE RAZ).
+5. Potwór zajęty przez tego samego gracza po jego **wygranej** → `zly_wybor` (odtwarzacz zna tylko powody z listy
+   `POWODY_CICHE`; inny powód skończyłby się `warn` i stanem „blad”). Zajęty przez tego samego po **przegranej** →
+   dozwolone (rewanż przyciskiem JESZCZE RAZ). Zajęty przez **innego** gracza → dozwolone od 25.12.2026 (3.6); przy
+   wyłączonym `Stale.WSPOLNY_POTWOR` → `zly_wybor`, jak dawniej.
 6. Odległość w poziomie `HumanoidRootPart` → `Pozycja` ≤ `8 + promien + 6` (zapas 6 na opóźnienie i ruch 4 Hz) i
    różnica wysokości ≤ 6 → inaczej `za_daleko` (dymek prototypu mówi wtedy o „tablicy” — znana usterka tekstu).
 7. Bohater: `Wzorcowe.postac(klasa, poziomBohatera)`, gdzie `poziomBohatera` = poziom potwora przy `"auto"`, inaczej
@@ -607,9 +646,10 @@ statystykami i ekwipunkiem — do ustalenia przy zapisie postaci (pytanie 1).
 | Sytuacja | Serwer | Klient |
 |---|---|---|
 | Łup | liczy go silnik w tym samym wywołaniu (`walka.lup`); **niczego nie zapisujemy** (w grze tu byłby zapis) | okno wyniku odtwarzacza pokazuje łup z dziennika |
-| Wygrana | potwór zajęty do `zajetyDo`, potem usunięty i wpis do kolejki odrodzeń | po zamknięciu okna wyniku widok znika od razu; inni widzą miecze do `zajetyDo` |
-| Przegrana | potwór zajęty do `zajetyDo`, potem wraca na trasę; rewanż JESZCZE RAZ dozwolony | postać gracza stoi tam, gdzie stała (bez teleportu na polanę — HP nie jest zapisywane, więc „śmierci” nie ma) |
+| Wygrana | potwór zajęty do `zajetyDo`, potem usunięty i wpis do kolejki odrodzeń; walki innych graczy z nim toczą się dalej (3.6) | po zamknięciu okna wyniku widok znika od razu; inni widzą miecze do `zajetyDo` |
+| Przegrana | potwór zajęty do `zajetyDo` (dłużej, jeśli bije go ktoś inny), potem wraca na trasę; rewanż JESZCZE RAZ dozwolony | postać gracza stoi tam, gdzie stała (bez teleportu na polanę — HP nie jest zapisywane, więc „śmierci” nie ma) |
 | POMIŃ, ×2, ×4 | nic (czas zajętości i blokady sesji to pełny czas ×1) | odtwarzacz kończy wcześniej; podpowiedź pokazuje „Walcz (za N s)” |
+| JESZCZE RAZ po przegranej, gdy potwora pokonał w tym czasie ktoś inny | `zly_wybor` (potwora już nie ma) | jak niżej |
 | JESZCZE RAZ po wygranej | `zly_wybor` (potwór już pokonany) | dymek prototypu „Serwer nie przyjął tego wyboru…” — znana usterka, poprawka P2 |
 | Rozłączenie w trakcie | `PlayerRemoving`: wygrana → usunięty teraz; przegrana → wolny teraz; `walkaDo` czyszczone | — |
 | Reset postaci w trakcie | nic (zajętość do `zajetyDo`) | odtwarzacz przerywa sesję sam (`pilnujPrzerwania`) |
@@ -724,6 +764,8 @@ labirynt — plan lasu sam wskazuje to ryzyko w rozdz. 13). **Nie na pierwszy ra
 - **Dlaczego wspólny, a nie osobny dla gracza:** plan domyślnie chce strażnika osobnego dla każdego gracza (wybór dla
   ludzi nr 1). Wspólny Strażnik to ta sama ścieżka kodu co zwykły potwór (strefa z jednym punktem i `L = 0`), bez
   nowego systemu. Wariant osobny = brak zajętości dla innych i czas powrotu liczony na gracza — etap B (pytanie 2).
+  Od 25.12.2026 Strażnika może bić kilku graczy naraz (3.6), więc kolejki do walki nie ma; zostaje przerwa po jego
+  pokonaniu.
 
 ---
 
@@ -795,6 +837,8 @@ S.OKRES_ODRADZANIA = 1.0      -- s
 S.ODSTEP_PROSB = 1.0          -- s, jak SerwerWalki2
 S.ZAPAS_SESJI = 0.4           -- s, jak SerwerWalki2
 S.ZAPAS_ZAJETOSCI = 1.0       -- s ponad walka.czas
+S.WSPOLNY_POTWOR = true       -- 25.12.2026: kilku graczy może bić tego samego potwora naraz (3.6)
+S.KARA_ZAJETEGO = 30          -- studs: o tyle dalej liczy się zajęty potwór przy wyborze celu (4.5)
 S.ZASIEG_E = 8                -- studs w poziomie od punktu bazowego + promień gatunku
 S.ZAPAS_E_SERWER = 6          -- studs zapasu po stronie serwera (opóźnienie, ruch 4 Hz) — 17.11.2026 (M6): 10, a klient ma
                               -- histerezę HISTEREZA_E = 7 dla bieżącego kandydata (patrz Stale.luau i testy/test_podpowiedzi_e.py)
@@ -859,7 +903,8 @@ return S
 | Polecenie | Wynik |
 |---|---|
 | `"strefy"` | `{ [id] = { cel, istnieje, kolejka, grupy = { {s, dlugosc, stoi} }, minLuka, czekajacy } }` |
-| `"potwor", id` | stan wewnętrzny jednego potwora (stan, grupa, miejsce, zajetyDo, wynik) |
+| `"potwor", id` | stan wewnętrzny jednego potwora (stan, grupa, miejsce, zajetyDo, wynik, `walk` = ilu graczy bije go naraz) |
+| `"obca_walka", id, wynik, s` | walka udawanego drugiego gracza z tym potworem (`"wygrana"` albo `"przegrana"`, tyle sekund) |
 | `"zabij", id` | potwór usunięty jak po wygranej (wpis do kolejki) — test odradzania |
 | `"gracze", n` | jak atrybut `TestGraczy` (nil = wyłącz) |
 | `"zgodnosc"` | `{ ok, n, bledy }` z `Logika.sprawdzPrzypadki()` |

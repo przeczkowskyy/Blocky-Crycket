@@ -64,7 +64,14 @@ def main():
             s = f.js(SERWER % (kont, c["id"]))
             punkt(kraina + " a3 serwer", s.get("powod") == "poziom_straznika", s)
             if kraina == "Pustyni":
+                # znacznik włączamy z miasteczka: włączony przy arenie uruchamia po 2,5 s scenę otwarcia bramy
+                # (swiat/bramy_krain), która zabiera postać do bramy w środku dalszych punktów (25.12.2026)
+                f.luau(F.KOD["przestaw"] % (990, 3.5, -697, 1.0), "Server")
+                F.time.sleep(1.0)
                 f.luau(F.KOD["gracz_ustaw"] % ("PokonalStraznikaPustyni", "true"), "Server")
+                F.time.sleep(0.5)
+                f.luau(F.KOD["przestaw"] % (p[0] - 8, p[1] + 3.5, p[2], 1.0), "Server")
+                F.time.sleep(1.0)
                 nap = f.czekaj(lambda: (lambda x: x if x.startswith("Fight|") else None)(f.luau(PODP)), 8, 0.4) or f.luau(PODP)
                 punkt("c pokonany wcześniej", nap.startswith("Fight|"), "poziom %d: %s" % (lv, nap))
                 f.luau(F.KOD["gracz_ustaw"] % ("PokonalStraznikaPustyni", "nil"), "Server")

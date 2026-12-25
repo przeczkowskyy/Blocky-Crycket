@@ -515,7 +515,7 @@ class TestStyku(unittest.TestCase):
         cialo = kod.split("zdalna.OnServerInvoke = function", 1)[1].split("\nend\n", 1)[0]
         self.assertIn("local zeStanu = bohaterZeStanu(gracz)", cialo)
         self.assertIn("local bohater = zeStanu or Wzorcowe.postac(klasa, poziomBohatera)", cialo)
-        i_zajety, i_lup = cialo.find("p.zajety = {"), cialo.find("nagrodaZaWalke(gracz, p, walka)")
+        i_zajety, i_lup = cialo.find("dodajWalke(p, {"), cialo.find("nagrodaZaWalke(gracz, p, walka)")
         self.assertTrue(0 < i_zajety < i_lup, "łup dopiero po przyjęciu walki")
         self.assertIn("if zeStanu then\n\t\tnagrodaZaWalke(gracz, p, walka)", cialo)
         # 30.11.2026: warunek trybu testowego i kontenera stanu przeniesiony do stanJest() (wołanej przez sygnalStanu)

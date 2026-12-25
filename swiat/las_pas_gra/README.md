@@ -400,6 +400,8 @@ pominięta idzie tą samą drogą (łup już przyznany), przegrana daje 20% doś
 5. **Strażnik wspólny dla serwera — kolejka.** Pierwszą walkę każdy musi obejrzeć, Strażnik jest wtedy zajęty
    (co najmniej ¼ czasu walki), a po wygranej wraca po 30 s: 20 graczy = kilka minut kolejki. Bez kolejki: kilku
    graczy naraz albo Strażnik osobny dla gracza — większa zmiana, nie zrobiona.
+   **25.12.2026:** zrobione dla Strażnika i zwykłych potworów: bije kilku graczy naraz, a pokonany znika tylko
+   zwycięzcy (D-350; `swiat/las_potwory/PROJEKT.md` 3.6, przełączniki `Stale.WSPOLNY_POTWOR` i `Stale.WLASNE_POTWORY`).
 6. **Odstęp na pętli 12 st (było 25)** i potwory wychodzące z domu także obok gracza — do oceny na oko w Studio
    (zrzut `klatki/d107_strefa_pelna.jpg`). Przy skoku liczby graczy kilka potworów wychodzi z jednego domu naraz.
 7. **Blokada po walce = najkrótszy pokaz.** Albo zwolnienie zgłasza klient po zamknięciu wyniku (dokładniej, więcej

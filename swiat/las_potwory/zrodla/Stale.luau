@@ -26,6 +26,24 @@ S.OKRES_ODRADZANIA = 1.0      -- s
 S.ODSTEP_PROSB = 1.0          -- s, jak SerwerWalki2
 S.ZAPAS_SESJI = 0.4           -- s, jak SerwerWalki2
 S.ZAPAS_ZAJETOSCI = 1.0       -- s ponad czas zajętości (niżej)
+-- 25.12.2026 (agent Karola, przegląd przed premierą, propozycja): jednego potwora może bić kilku graczy naraz. Walka i
+-- tak toczy się na arenie każdego gracza osobno, a przy 20 nowych graczach w jednym Lesie czekanie na wolnego potwora
+-- zabierało 1/5 czasu gry (2 na 5 walk zaczynało się po ponad 10 s czekania). false = dawna zasada „jeden potwór, jeden
+-- gracz” (także atrybutem kontenera Stale_WSPOLNY_POTWOR)
+S.WSPOLNY_POTWOR = true
+S.KARA_ZAJETEGO = 30          -- studs doliczane zajętemu potworowi przy wyborze celu (E i AUTO: najpierw wolne potwory)
+-- 25.12.2026 (Karol: „Niech każdy gracz ma również swoje potwory i nie kradnie innym graczom”): wygrana zabiera potwora
+-- tylko zwycięzcy. Inni gracze w pobliżu widzą go dalej i mogą go pokonać sami (własny łup i postęp), a do zwycięzcy
+-- potwór wraca po chwili: zwykły po WLASNE_UKRYCIE_S, rzadki i Strażnik po czasie odrodzenia swojej strefy. Gdy nikogo
+-- innego w pobliżu nie ma, jest jak dotąd: potwór schodzi z mapy, a nowy wychodzi z domu. false = wygrana zabiera
+-- potwora wszystkim (także atrybutem kontenera Stale_WLASNE_POTWORY)
+S.WLASNE_POTWORY = true
+S.WIDZI_POTWORA = 190         -- studs w poziomie: tak blisko gracz może widzieć potwora (widok do 135 od kamery + zapas)
+S.ATRYBUT_POKONANY = "Pokonany_" -- atrybut Configuration + UserId zwycięzcy = czas serwera, od którego potwór do niego wraca
+S.WLASNE_UKRYCIE_S = 8        -- s od końca pokazu walki: najwcześniej wtedy potwór wraca do widoku zwycięzcy…
+S.WLASNE_DALEKO = 20          -- studs: …i dopiero, gdy zwycięzca odszedł tak daleko (nie wyrasta pod nogami)…
+S.WLASNE_NAJDLUZEJ_S = 20     -- s: …albo minęło tyle (gracz stoi w miejscu)
+S.POJAWIENIE_S = 0.5          -- s: powracający potwór pojawia się płynnie
 -- D-107 (19.11.2026, walka bez przestojów): po walce NIE MA czekania. Blokada sesji gracza i zajętość potwora trwają
 -- walka.czas / TEMPO_POKAZU_MAKS — tyle co najmniej trwa pokaz przy najszybszym tempie odtwarzacza (×4), a do tego
 -- dochodzą wejście i wynik, więc gracz, który obejrzał walkę (także przegraną), jest wolny, zanim wróci na pas, a

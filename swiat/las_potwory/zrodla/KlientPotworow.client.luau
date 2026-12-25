@@ -513,7 +513,9 @@ folderWidokow.Name = "Widoki"
 folderWidokow.Parent = kontener -- lokalny: inni gracze go nie mają
 
 local widoki: { [string]: any } = {}     -- id → widok
-local ukryte: { [string]: boolean } = {} -- pokonani przez nas (do usunięcia przez serwer)
+local ukryte: { [string]: number } = {} -- pokonani przez nas: id → os.clock(), od którego potwór może do nas wrócić
+local wracajacy: { [string]: boolean } = {} -- własny potwór właśnie wraca: widok pojawia się płynnie
+local ATR_POKONANY = Stale.ATRYBUT_POKONANY .. tostring(gracz.UserId)
 local zepsute: { [string]: boolean } = {} -- gatunki, których model nie zbudował się — pokazujemy bryłę
 local sumaCzesci = 0
 local liczbaAnimowanych = 0
@@ -875,6 +877,27 @@ local function zniszczWidok(id: string)
 	end
 end
 
+-- własny potwór wraca po wygranej: płynnie, bez pstryknięcia w polu widzenia
+local function pojawSie(w)
+	local czesci = {}
+	for _, d in w.model:GetDescendants() do
+		if d:IsA("BasePart") then
+			d.LocalTransparencyModifier = 1
+			table.insert(czesci, d)
+		end
+	end
+	task.spawn(function()
+		local t0 = os.clock()
+		repeat
+			task.wait()
+			local a = math.min((os.clock() - t0) / Stale.POJAWIENIE_S, 1)
+			for _, d in czesci do
+				d.LocalTransparencyModifier = 1 - a
+			end
+		until a >= 1 or not w.model.Parent
+	end)
+end
+
 local function zbudujWidok(cfg: Instance)
 	local id = cfg.Name
 	local klucz = cfg:GetAttribute("Gatunek")
@@ -917,6 +940,32 @@ local function zbudujWidok(cfg: Instance)
 	widoki[id] = w
 	sumaCzesci += w.koszt
 	dodajTabliczke(w)
+	if wracajacy[id] then
+		wracajacy[id] = nil
+		pojawSie(w)
+	end
+end
+
+-- Własne potwory (Stale.WLASNE_POTWORY, 25.12.2026): pokonanego potwora serwer zostawia innym graczom, a nam podaje w
+-- atrybucie czas powrotu. Wraca, gdy ten czas minął, od walki upłynęło WLASNE_UKRYCIE_S i odeszliśmy kawałek dalej.
+-- Bez atrybutu (nikogo innego w pobliżu) serwer usuwa potwora z mapy i sprząta ChildRemoved niżej.
+local function odkryjWlasne()
+	local teraz, serwer = os.clock(), workspace:GetServerTimeNow()
+	local postac = gracz.Character
+	local hrp = postac and postac:FindFirstChild("HumanoidRootPart")
+	for id, od in ukryte do
+		local cfg = folderStanu:FindFirstChild(id)
+		local wraca = cfg and cfg:GetAttribute(ATR_POKONANY)
+		if cfg and type(wraca) == "number" and wraca <= serwer and teraz >= od then
+			local poz = cfg:GetAttribute("Pozycja")
+			local blisko = hrp and hrp:IsA("BasePart") and typeof(poz) == "Vector3"
+				and Vector2.new(poz.X - hrp.Position.X, poz.Z - hrp.Position.Z).Magnitude < Stale.WLASNE_DALEKO
+			if not blisko or teraz >= od + Stale.WLASNE_NAJDLUZEJ_S - Stale.WLASNE_UKRYCIE_S then
+				ukryte[id] = nil
+				wracajacy[id] = true
+			end
+		end
+	end
 end
 
 ------------------------------------------------------------------ wybór widoków (co 0,5 s) i budowa (co 0,1 s)
@@ -924,6 +973,7 @@ local function wybierzWidoki()
 	if walkaTrwa() then
 		return -- kamera stoi przy arenie prototypu: wybór „najbliższych kamerze” poczeka do końca walki
 	end
+	odkryjWlasne()
 	if not biom or not biom.Parent then
 		biom = workspace:FindFirstChild(Stale.NAZWA_BIOMU)
 		promien.FilterDescendantsInstances = if biom then { biom } else {}
@@ -1029,6 +1079,7 @@ end
 folderStanu.ChildRemoved:Connect(function(cfg)
 	zniszczWidok(cfg.Name)
 	ukryte[cfg.Name] = nil
+	wracajacy[cfg.Name] = nil
 end)
 
 ------------------------------------------------------------------ podpowiedź E (rozdz. 4.5)
@@ -1058,6 +1109,7 @@ podpowiedz.Enabled = false
 podpowiedz.Parent = kotwica
 
 local kandydat: string? = nil
+local mojaWalka: { id: string, gatunek: string, straznik: boolean, auto: boolean }? = nil
 
 local function wybierzKandydata(): string?
 	local postac = gracz.Character
@@ -1068,7 +1120,10 @@ local function wybierzKandydata(): string?
 	local p = hrp.Position
 	local najlepszy, najblizej = nil, math.huge
 	for _, cfg in folderStanu:GetChildren() do
-		if not cfg:IsA("Configuration") or ukryte[cfg.Name] or cfg:GetAttribute("Stan") == "zajety" then
+		-- 25.12.2026 (Stale.WSPOLNY_POTWOR): potwora, z którym walczy inny gracz, też można zaatakować; najpierw wolne
+		local zajety = cfg:GetAttribute("Stan") == "zajety"
+		if not cfg:IsA("Configuration") or ukryte[cfg.Name] or (zajety and not Stale.WSPOLNY_POTWOR)
+			or (mojaWalka and mojaWalka.id == cfg.Name) then -- wynik mojej walki z nim jeszcze nieodczytany (poWalce)
 			continue
 		end
 		local poz = cfg:GetAttribute("Pozycja")
@@ -1082,8 +1137,9 @@ local function wybierzKandydata(): string?
 			zasieg += Stale.HISTEREZA_E
 		end
 		local d = Vector2.new(poz.X - p.X, poz.Z - p.Z).Magnitude
-		if d <= zasieg and d < najblizej then
-			najlepszy, najblizej = cfg.Name, d
+		local dd = if zajety then d + Stale.KARA_ZAJETEGO else d
+		if d <= zasieg and dd < najblizej then
+			najlepszy, najblizej = cfg.Name, dd
 		end
 	end
 	return najlepszy
@@ -1216,7 +1272,6 @@ end
 local OPCJE_WALKI = { bezPowtorki = true }
 -- D-287 (auto-walka): walka z serii AUTO gra się normalnie (tempo gracza), bez pomijania; okno wyniku zamyka się samo
 local OPCJE_AUTO = { bezPowtorki = true, zamknijPo = Stale.AUTO_ZAMKNIJ_WYNIK_S }
-local mojaWalka: { id: string, gatunek: string, straznik: boolean, auto: boolean }? = nil
 local poWalce: () -> () -- niżej
 
 local prosbaWalkiOd = -math.huge -- M6: kiedy ten las ostatnio poprosił o walkę (odmowa po tym czasie → dymek)
@@ -1290,10 +1345,11 @@ game:GetService("UserInputService").InputBegan:Connect(function(wejscie: InputOb
 	local zajetyObok = false -- Paweł 23.12.2026: potwór walczący z innym graczem — dawniej E milczało
 	for _, cfg in folderStanu:GetChildren() do
 		local poz = cfg:GetAttribute("Pozycja")
-		if typeof(poz) == "Vector3" and cfg:GetAttribute("Stan") == "zajety" and Vector2.new(poz.X - p.X, poz.Z - p.Z).Magnitude <= Stale.ZASIEG_E + 6 then
+		local niedostepny = cfg:GetAttribute("Stan") == "zajety" and not Stale.WSPOLNY_POTWOR
+		if typeof(poz) == "Vector3" and niedostepny and Vector2.new(poz.X - p.X, poz.Z - p.Z).Magnitude <= Stale.ZASIEG_E + 6 then
 			zajetyObok = true
 		end
-		if typeof(poz) == "Vector3" and cfg:GetAttribute("Stan") ~= "zajety" and not ukryte[cfg.Name]
+		if typeof(poz) == "Vector3" and not niedostepny and not ukryte[cfg.Name]
 			and math.abs(poz.Y - p.Y) <= Stale.MAKS_ROZNICA_WYSOKOSCI then
 			local g = gatunek(cfg:GetAttribute("Gatunek"))
 			local zasieg = Stale.ZASIEG_E + (if g and type(g.promien) == "number" then g.promien else 0) + Stale.ZASIEG_DYMKU_E
@@ -1317,11 +1373,12 @@ function poWalce()
 	local wynik = kontener:GetAttribute("OstatniWynik")
 	kontener:SetAttribute("KlientOstatniaWalka", walka.id .. "/" .. tostring(wynik))
 	if wynik == "wygrana" then
-		-- widok znika od razu; serwer usunie potwora po zajetyDo (inni widzą do tego czasu miecze).
+		-- widok znika od razu; serwer usunie potwora po zajetyDo, a gdy widzi go ktoś inny — zostawi go innym i poda nam
+		-- czas powrotu (własne potwory, odkryjWlasne).
 		-- Poprawka wdrożenia: odtwarzanie trwa dłużej niż walka.czas (wejście i okno wyniku), więc serwer zwykle usunął
 		-- już Configuration — wtedy nie wpisujemy id na listę ukrytych (ChildRemoved już przeszło i nie wyczyściłoby go).
 		if folderStanu:FindFirstChild(walka.id) then
-			ukryte[walka.id] = true
+			ukryte[walka.id] = os.clock() + Stale.WLASNE_UKRYCIE_S
 		end
 		zniszczWidok(walka.id)
 		if walka.straznik then
@@ -1717,11 +1774,12 @@ local function autoKrok()
 	local wymagane = gracz:GetAttribute(Stale.ATRYBUT_AUTO_WYMAGANE)
 	local bezWarunku = type(wymagane) == "number" and wymagane <= 0
 	local pelne = zbiorZListy(gracz:GetAttribute(Stale.ATRYBUT_AUTO_PELNE))
-	-- cel: najbliższy wolny potwór gatunku z ≥ 5 wygranymi, bez pełnego składnika, nie Strażnik, w zasięgu
+	-- cel: najbliższy potwór gatunku z ≥ 5 wygranymi (najpierw wolny), bez pełnego składnika, nie Strażnik, w zasięgu
 	local najlepszy, najblizej, poz = nil, math.huge, nil
 	local nowe, zapelnione = false, false
 	for _, cfg in folderStanu:GetChildren() do
-		if not cfg:IsA("Configuration") or ukryte[cfg.Name] or cfg:GetAttribute("Stan") == "zajety" then
+		local zajety = cfg:GetAttribute("Stan") == "zajety"
+		if not cfg:IsA("Configuration") or ukryte[cfg.Name] or (zajety and not Stale.WSPOLNY_POTWOR) then
 			continue
 		end
 		local klucz = cfg:GetAttribute("Gatunek")
@@ -1750,6 +1808,9 @@ local function autoKrok()
 		end
 		-- bieżący cel ma zapas (nie przeskakujemy między dwoma potworami w podobnej odległości)
 		local dd = if cfg.Name == autoCel then d - 6 else d
+		if zajety then
+			dd += Stale.KARA_ZAJETEGO -- najpierw wolne potwory, dopiero potem ten, którego bije inny gracz
+		end
 		if dd < najblizej then
 			najlepszy, najblizej, poz = cfg, dd, pc
 		end

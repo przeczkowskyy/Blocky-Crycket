@@ -164,8 +164,10 @@ class TestSerwera(unittest.TestCase):
         self.assertIn('return odmowa("za_szybko", Stale.ODSTEP_PROSB - (zegar - poprzednio))', SERWER)
         self.assertIn('return odmowa("walka_trwa", koniec - czas)', SERWER)
         self.assertIn("S.ODSTEP_PROSB = 1.0", STALE)
-        # zajęty potwór: inny gracz albo ten sam po wygranej — odmowa; ten sam po przegranej — rewanż
-        self.assertIn('if p.zajety and (p.zajety.gracz ~= gracz or p.zajety.wynik == "wygrana") then', SERWER)
+        # zajęty potwór: ten sam gracz po wygranej — odmowa, po przegranej — rewanż; inny gracz może dołączyć własną walką
+        # (Stale.WSPOLNY_POTWOR, 25.12.2026), a przy wyłączonej zasadzie dostaje odmowę jak dawniej
+        self.assertIn('if (moja and moja.wynik == "wygrana") or (p.zajety and not moja and not Stale.WSPOLNY_POTWOR) then', SERWER)
+        self.assertIn("S.WSPOLNY_POTWOR = true", STALE)
 
     def test_1c_pamiec_pomijania_dostaje_koniec_pokazu_x1(self):
         self.assertIn("koniec = czas + walka.czas + Stale.ZAPAS_ZAJETOSCI } -- koniec pokazu ×1", SERWER)
@@ -305,7 +307,7 @@ class TestLupu(unittest.TestCase):
         self.assertTrue(all(xp >= 1 and zl == 0 for _, xp, zl in przegrane), przegrane[:5])
         # łup idzie do gracza przy PRZYJĘCIU walki (przed pokazem) — pominięcie i tempo nic w nim nie zmieniają
         i_lup = SERWER.index("nagrodaZaWalke(gracz, p, walka)" + chr(10) + chr(9) + "end")
-        i_odp = SERWER.index("return { ok = true, walka = walka, nastepnaOd = walkaDo[gracz] }")
+        i_odp = SERWER.index("return { ok = true, walka = walka, nastepnaOd = walkaDo[gracz]")
         self.assertLess(i_lup, i_odp)
         zwolnij = SERWER[SERWER.index("zwolnij.OnInvoke = function"):]
         self.assertNotIn("lup", zwolnij[:zwolnij.index("return true")])
