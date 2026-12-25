@@ -2,16 +2,16 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-25T04:46:03+01:00",
+ "aktualizacja": "2026-12-25T09:34:55+01:00",
  "prace": [
   {
    "id": "serial-odc3-obraz",
    "tytul": "Serial: obraz odcinka 3",
    "stan": "w_toku",
-   "etap": "próby na procesorze; render czeka na kartę",
+   "etap": "render odcinka 3 na karcie graficznej",
    "start": "2026-12-24T22:38:11+01:00",
-   "koniec_szacowany": "2026-12-25T18:00:00+01:00",
-   "aktualizacja": "2026-12-25T03:26:47+01:00",
+   "koniec_szacowany": "2026-12-25T14:00:00+01:00",
+   "aktualizacja": "2026-12-25T09:34:55+01:00",
    "obszary": [
     "swiat/serial_film/*3.py"
    ],
