@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-25T18:07:42+01:00",
+ "aktualizacja": "2026-12-25T18:43:28+01:00",
  "prace": [
   {
    "id": "serial-odc3-obraz",
@@ -10,8 +10,8 @@
    "stan": "w_toku",
    "etap": "render wstrzymany na próby przed premierą; zostały ujęcia 16-20, ok. 50 min",
    "start": "2026-12-24T22:38:11+01:00",
-   "koniec_szacowany": "2026-12-25T21:00:00+01:00",
-   "aktualizacja": "2026-12-25T14:13:02+01:00",
+   "koniec_szacowany": "2026-12-25T21:45:00+01:00",
+   "aktualizacja": "2026-12-25T18:43:28+01:00",
    "obszary": [
     "swiat/serial_film/*3.py"
    ],
