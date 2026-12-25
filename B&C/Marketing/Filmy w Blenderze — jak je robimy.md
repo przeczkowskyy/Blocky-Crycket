@@ -79,6 +79,14 @@ tags: [marketing, film, blender, serial, know-how, pipeline]
 - **Po przerwaniu zadania w Windows Blender działa dalej** i zajmuje kartę. Trzeba zatrzymać go osobno, po wierszu poleceń.
 - **Dwa pliki:** wersja do wgrania ok. 70 MB i lekka na telefon ok. 25 MB. Oryginał w pełnej jakości zostaje poza repozytorium.
 
+## Scenariusze: lekcje z pisania całego sezonu (25.12.2026)
+- **Czas liczy skrypt.** Liczba słów podzielona przez zmierzone tempo głosu plus pauzy: narrator 2,75 słowa na sekundę, Crycket 2,6, babcia i tata 2,3, Blocky 2,0, Strażnik 1,8. Kwestia, która nie mieści się w ujęciu, wychodzi od razu, a nie dopiero przy nagraniu.
+- **Przy każdym odcinku tabela „pytania widza”.** Brak odpowiedzi oznacza dziurę w fabule.
+- **Recenzent, który czyta jak widz.** Osobny agent znalazł 18 miejsc, w tym jedno, które burzyło cały sezon (czarnoksiężnik stał przy kołysce, więc musiałby wiedzieć o synu). Trwało to 33 minuty i ok. 250 tys. tokenów.
+- **Po poprawkach przeczytać całość jeszcze raz:** zamiana kolejności ujęć psuje numery w opisach, a poprawka recenzenta też może mieć błąd (w odcinku 3 gasły muchomory, nie świetliki).
+- **Do oceny człowiek dostaje PDF pod telefon:** skrót na pierwszej stronie, decyzja na drugiej, kwestie w kolorach postaci.
+- **Tani wygląd wspomnień i rysunków:** `swiat/serial_film/tusz.py` zamienia nasze własne klatki w rysunki tuszem, ok. 1 s na rysunek, bez karty.
+
 ## Dźwięk: lekcje z odcinka 2
 - **Agent nie słyszy, więc sprawdza zrozumiałość transkrypcją.** Lokalny Whisper słucha najpierw każdego nagrania, a potem gotowego miksu. Wykrył „No” zamiast „Knock” i zdanie „A son?” utopione w pogłosie.
 - **Jednosylabowe kwestie generować w kilku głosach** i brać tę, którą transkrypcja rozpoznaje. Pogłos dopiero po słowie, nie na nim.

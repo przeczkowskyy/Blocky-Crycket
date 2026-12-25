@@ -26,6 +26,7 @@ tags: [marketing, hub]
 - [[Zapowiedź gry — In this town (scenariusz, propozycja)]] — pierwsza zapowiedź CatCraftii: scenariusz, wersje 1–3b i uwagi Karola.
 - [[Serial — Dad Went to Get Milk (scenariusz, propozycja)]] — serial „The Gate Took My Dad” z naszymi kotami: obsada, zasady świata, sezon w dziesięciu odcinkach, plan i koszt (kierunek zatwierdzony 24.12.2026, D-331; odcinki 1–3 przyjęte, scenariusze 4–10 to propozycja z 25.12.2026). Każdy odcinek od 2 do 10 ma własną notatkę.
 - [[Twórcy i streamerzy — plan (propozycja)]] — kogo zapraszamy do zagrania w CatCraftię, kiedy, na jakich zasadach i za ile (24.12.2026; lista osób poza repozytorium).
+- [[Odpowiedzi w komentarzach — ściąga]] — gotowe odpowiedzi pod filmami serialu, w roli Crycketa.
 - [[Konta — zestaw startowy]] — nazwa, uchwyt, bio i zdjęcie profilowe do wklejenia, rozgrzewanie kont.
 - [[Plan treści — pierwsze dwa tygodnie]] — kalendarz klipów, lista nagrań z gry, propozycja dziennika twórców.
 - [[Obsada wirtualnych streamerów]] — pula postaci AI i gotowe reakcje.
