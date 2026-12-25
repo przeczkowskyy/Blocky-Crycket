@@ -29,11 +29,11 @@ PLAN = [
     (L["n1a"], L["n1a"] + 0.98, "MY NAME IS", BIALY, 1.05, 540, NAP_Y, "napis"), (L["n1a"] + 0.98, L["n1a"] + 1.50, "NOT", ZOLTY, 2.0, 540, NAP_Y, "napis"),
     (L["n1a"] + 1.50, T["swierszcz"], "MITTENS.", BIALY, 1.25, 540, NAP_Y, "napis"),
     (T["swierszcz"] + 0.02, UJECIA[0][2], "*CRICKET*", SZARY, 0.62, 300, 1130, ("szept", -4)),
-    (L["m1"] + 0.10, UJECIA[1][2], "MITTENS!", ZIELEN, 1.7, 540, NAP_Y, ("huk", -4)),
+    (L["m1"] + 0.10, UJECIA[1][2] - 0.02, "MITTENS!", ZIELEN, 1.7, 540, NAP_Y + 75, ("huk", -4)),              # niżej niż zwykle: Blocky ląduje pyszczkiem tuż nad napisem
     (L["n2a"], UJECIA[2][2] - 0.10, "CRYCKET.", BIALY, 1.35, 540, NAP_Y, "napis"),
-    (L["m2"] + 0.10, UJECIA[3][2], "MITTENS!", ZIELEN, 2.0, 540, NAP_Y, ("huk", 5)),
-    (L["n3a"], L["n3a"] + 0.80, "CRYC\u2026", BIALY, 1.35, 540, NAP_Y, "drzy"), (L["n3a"] + 0.80, UJECIA[4][2], "CRYC\u2026KET.", BIALY, 1.35, 540, NAP_Y, "drzy"),
-    (L["m3"] + 0.12, UJECIA[5][2] - 0.06, "\u2026MITTENS?", ZIELEN, 1.35, 540, NAP_Y, "napis"),
+    (L["m2"] + 0.10, UJECIA[3][2] - 0.02, "MITTENS!", ZIELEN, 2.0, 540, NAP_Y + 60, ("huk", 5)),
+    (L["n3a"], L["n3a"] + 0.80, "CRYC\u2026", BIALY, 1.35, 540, NAP_Y + 90, "drzy"), (L["n3a"] + 0.80, UJECIA[4][2], "CRYC\u2026KET.", BIALY, 1.35, 540, NAP_Y + 90, "drzy"),
+    (L["m3"] + 0.12, UJECIA[5][2] - 0.06, "\u2026MITTENS?", ZIELEN, 1.35, 540, NAP_Y + 60, "napis"),
     (L["g1"] + 0.05, UJECIA[6][2] - 0.10, "\u201c\u2026MITTENS?\u201d", CZERW, 1.9, 540, 470, ("glab", 0)),
     (L["n4b"], L["n4b"] + 0.86, "MITTENS IS FINE.", BIALY, 1.0, 540, NAP_Y, "drzy"), (L["n4b"] + 0.98, CZAS, "MITTENS IS FINE.", ZOLTY, 1.08, 540, NAP_Y, "drzy"),
 ]

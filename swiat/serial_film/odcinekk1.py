@@ -119,7 +119,7 @@ def u5(N, D):
         return dict(tulow=(5, 0, 0), glowa=(-7 + 0.7 * dr * math.sin(t * 71), 14, -5 + 0.6 * dr * math.sin(t * 63 + 1)),
                     oczy=dict(zamk=0.30 + 0.34 * (imp(t, 0.04, 0.12) + imp(t, 0.17, 0.12) + imp(t, s + 0.62, 0.12)), dol=0.24, x=0.045, z=-0.040, zrenica=0.085),
                     brwi=(-0.065, -0.065, 20), usta=0.10 + 0.26 * mo, usmiech=0.55, uchoL=(18, 40), uchoP=(18, 40))
-    brama(N, gra, lambda t: kadr(2.45 - 0.12 * t, 2.04, -0.07, 4.6, 2.55, przysl=1.1, ostrosc=(CR[0], CR[1] - 0.62, 2.1), reka=0.10), gest=1.7)
+    brama(N, gra, lambda t: kadr(2.45 - 0.12 * t, 1.80, -0.07, 4.6, 2.55, przysl=1.1, ostrosc=(CR[0], CR[1] - 0.62, 2.1), reka=0.10), gest=1.7)
 
 
 def u7(N, D):

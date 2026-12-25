@@ -59,7 +59,7 @@ tags: [marketing, serial, komentarze, tiktok, instagram]
 | 8,6–10,8 | Światło latarni przygasa, dziura rozświetla się na turkusowo, ostrość przechodzi z twarzy na dziurę. Crycket nie odwraca się ani na chwilę. | Niski głos z dziury: „…Mittens?” |
 | 10,8–13,2 | Zbliżenie: wielkie oczy, sztywny uśmiech, uszy położone. | „Mittens is fine. Mittens is fine.” I pętla od początku. |
 
-**Stan 25.12 rano:** dźwięk gotowy, sceny ustawione i sprawdzone na małych kadrach. Do zrobienia zostaje render, ok. 25 minut karty graficznej, dopiero po odcinku 3. Kredyty: 0, bo głosy i muzyka są z odcinka 2.
+**Stan 25.12 rano:** Karol dostał szkic całego filmu (mały obraz, pełny dźwięk) i ma zdecydować, czy go robimy. Zostaje render, ok. 25 minut karty graficznej, dopiero po odcinku 3. Kredyty: 0, bo głosy i muzyka są z odcinka 2.
 
 **Następny pomysł, od dnia premiery:** odpowiedź na „What game is this?”. Lektor musiałby powiedzieć nazwę gry, a do generatora głosu nie wpisujemy jej bez zgody Karola.
 

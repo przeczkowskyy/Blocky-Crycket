@@ -10,7 +10,8 @@ Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i n
 - **Po co:** karta graficzna wciąż liczy film Sagi. Szkic z procesora pozwala Karolowi zobaczyć cały odcinek 3 przed właściwym renderem.
 - **Zrobione:** szkic „My First Boss Fight” (82 s, mały obraz, pełny dźwięk) wysłany Karolowi i zapisany w folderze filmów. Po obejrzeniu całości poprawione: druty babci kończyły się na jej oczach, kot przelatywał przez deski obok dziury, ogon zahaczał o górną krawędź, slime przecinał leżącą deskę, a kilka twarzy było uciętych lub za ciemnych.
 - **Nowy test:** `kolizje1.py` wykrywa teraz część ciała, która przechodzi przez deskę na drugą stronę (`NA WYLOT`), i sprawdza łapy postaci względem jej własnego pyszczka (`--wlasne`). Wszystkie 20 ujęć odcinka 3 sprawdzone.
-- **Krótki film „NOT Mittens” (`propozycja`):** 13 sekund w pętli jako odpowiedź na pierwszy komentarz pod odcinkiem 1. Dźwięk i sceny gotowe, bez nowych kredytów. Render ok. 25 minut, dopiero po odcinku 3; o publikacji decyduje Karol.
+- **Krótki film „NOT Mittens” (`propozycja`):** 13 sekund w pętli jako odpowiedź na pierwszy komentarz pod odcinkiem 1. Szkic z pełnym dźwiękiem wysłany Karolowi o 9:22, bez nowych kredytów. Render ok. 25 minut, dopiero po odcinku 3; o tym, czy go robimy i publikujemy, decyduje Karol.
+- **Druga runda poprawek (9:20):** kot ma zaciętą, a nie senną minę przy zaciskaniu szalika i w szarży na Strażnika, a napisy „BONK” i „-1” stoją przy kamieniu. Nowszy szkic odcinka 3 podmieniony w folderze filmów.
 - **Zostało:** pełny render odcinka 3 (ok. 2–3 godziny) od chwili, gdy Saga zwolni kartę, według niej koło południa.
 - **Pliki:** `swiat/serial_film/` (`kolizje1.py`, `README.md`, `czasyk1.py`, `dzwiekk1.py`, `odcinekk1.py`, `montazk1.py`), [[Filmy w Blenderze — jak je robimy]], [[Serial — odcinek 3, My First Boss Fight (scenariusz, propozycja)]], [[Odpowiedzi w komentarzach — ściąga]], [[Zadania]].
 
