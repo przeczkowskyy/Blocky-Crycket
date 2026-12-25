@@ -5,7 +5,7 @@ tags: [technika, telemetria, analityka]
 # Telemetria gry
 
 > [!info] W skrócie
-> Moduł w grze (`src/server/Telemetria`) liczy na serwerach **same liczby zbiorcze** — sesje i ich długość, graczy naraz, wydane Robuxy, błędy skryptów, serwery na żywo — i co 5 minut zapisuje je godzina po godzinie do Data Store. Panel zespołu czyta je kluczem Open Cloud **tylko do odczytu** i pokazuje w zakładce Analityka → „Telemetria gry”. **Dziś wszystko jest wyłączone**: gra jest prywatna, moduł nie jest uruchamiany przez żaden skrypt, a na żadnym komputerze nie ma klucza. Włączenie to decyzja Game Directora (kroki niżej). Kod powstał 13.11.2026 na zlecenie Karola — to propozycja, nie kanon.
+> Moduł w grze (`src/server/Telemetria`) liczy na serwerach **same liczby zbiorcze** — sesje i ich długość, graczy naraz, wydane Robuxy, błędy skryptów, serwery na żywo — i co 5 minut zapisuje je godzina po godzinie do Data Store. Panel zespołu czyta je kluczem Open Cloud **tylko do odczytu** i pokazuje w zakładce Analityka → „Telemetria gry”. **Od 25.12.2026 moduł włącza skrypt `src/server/TelemetriaStart.server.luau`** (D-023) i prowadzi lejek wejścia nowych graczy; dane ruszą od najbliższego wydania. Lejek widać w Creator Hub bez żadnego klucza; klucz Open Cloud jest potrzebny tylko, gdy liczby mają być także w panelu — dziś na żadnym komputerze go nie ma. Włączenie to decyzja Game Directora (kroki niżej). Kod powstał 13.11.2026 na zlecenie Karola — to propozycja, nie kanon.
 
 ## Po co
 - Publiczne API Roblox (kafle w Analityce) daje tylko „gracze teraz”, wizyty i oceny, i to **dopiero dla gry publicznej**. Wbudowana analityka Roblox (Creator Dashboard) rusza od 10 DAU z ostatnich 7 dni (zob. [[Rynek Roblox i konkurencja]]).
@@ -82,8 +82,24 @@ Koszt w pieniądzach: **zero** (Data Store, Memory Store i Open Cloud są w ceni
 - [x] Moduł w grze: `init.luau` (API: `start`, `zdarzenie`, `lejek`, `zakup`, `blad`, `zapisz_teraz`, `stan`), `Agregator.luau` (czysta logika), `Magazyn.luau` (zapis co 5 min i w `BindToClose`, ponawianie, budżet), `Zrodla.luau` (gracze, błędy, próbki)
 - [x] Panel: `GET /api/telemetria`, karta „Jak włączyć”, cztery karty z liczbami, wykres godzinowy, dane przykładowe; testy `panel/testy/test_telemetria.py`
 - [x] Generator testu Luau `tools/studio/test_telemetrii.py` (logika sprawdzona poza Studio pomocniczym interpreterem; **w Studio jeszcze nieuruchomiony**)
-- [ ] Uruchomić test w Studio (gdy będzie wolne)
+- [x] Test uruchomiony w Studio 25.12.2026: 422 sprawdzenia, wszystkie dobre
+- [x] Skrypt startowy i lejek wejścia (25.12.2026): sekcja „Lejek nowych graczy” niżej; w próbie samouczka nowy gracz zaliczył kroki 1–16 po kolei, czas ładowania też się zapisał
+- [ ] Po wydaniu: sprawdzić w Creator Hub, że lejek się pojawił (wykresy odświeżają się do 24 godzin)
 - [ ] Decyzje z listy niżej, potem kroki włączenia
+
+## Lejek nowych graczy (od 25.12.2026)
+**Gdzie:** Creator Hub → gra → Analytics → Funnel (lejek „Onboarding”) oraz Explore → `LoadingSeconds`. Roblox sam dzieli wynik na telefon, tablet i komputer. **Po co:** przy płatnej reklamie widać, na którym kroku odpadają nowi gracze, więc wiadomo, co poprawić najpierw.
+
+| Kroki | Co znaczą |
+|---|---|
+| 1 Joined, 2 Loading done | wejście na serwer, koniec ekranu ładowania |
+| 3 Class picked, 4 Race picked | wybór klasy i kota |
+| 5 Gate opened, 6 First fight won | samouczek: Król otworzył bramę, pierwsza wygrana walka |
+| 7 First forge, 8 First upgrade, 9 First spell, 10 First jewelry bag | pierwsze kucie, ulepszenie, zaklęcie, sakwa |
+| 11 First pet, 12 Pet in the Yard, 13 First tree skill, 14 First quest, 15 Game Master roll, 16 Tutorial done | reszta samouczka |
+| 17–23 Level 5, 10, 15, 20, 30, 40, 50 | dalszy postęp |
+
+Krok liczy się raz na gracza, a pominięty zalicza się sam (zasada Roblox). Nazw i numerów nie zmieniać bez potrzeby, bo psuje to porównanie dni. Czas ładowania wysyła klient (`src/client/TelemetriaKlient.client.luau`), serwer sprawdza liczbę i przyjmuje ją raz.
 
 ## Otwarte pytania
 Do przeniesienia do [[Pytania otwarte]], jeśli Game Director uzna je za ważne:
