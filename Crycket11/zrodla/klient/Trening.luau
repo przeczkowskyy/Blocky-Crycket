@@ -1,8 +1,8 @@
 -- Trening w lobby: kotek stawia bramkę, staje naprzeciwko i sam w nią kopie. Każde kopnięcie zgłasza serwerowi init.client.
--- Wszystko w układzie lobby (LobbyDane.CF). Rytm: zamach → kop → piłka w siatce → odbita wraca pod łapę.
+-- Wszystko w układzie lobby (Swiat.lobby()). Rytm: zamach → kop → piłka w siatce → odbita wraca pod łapę.
 local Crycket = game:GetService("ReplicatedStorage"):WaitForChild("Crycket")
 local Wspolne = game:GetService("ReplicatedStorage"):WaitForChild("Pojedynek"):WaitForChild("Wspolne")
-local Lobby = require(Crycket:WaitForChild("LobbyDane"))
+local Swiat = require(Crycket:WaitForChild("Swiat"))
 local Katalog = require(Crycket:WaitForChild("Katalog"))
 local Modele = require(Crycket:WaitForChild("Modele"))
 local Boisko = require(Crycket:WaitForChild("BoiskoDane"))
@@ -10,7 +10,7 @@ local S = require(Wspolne:WaitForChild("Siatki"))
 local Rzeczy = require(script.Parent:WaitForChild("Rzeczy"))
 local V3, CF, KAT = Vector3.new, CFrame.new, CFrame.Angles
 local sin, cos, pi, min, max, exp = math.sin, math.cos, math.pi, math.min, math.max, math.exp
-local C, RP = Lobby.CF, Boisko.RP
+local RP = Boisko.RP
 local T = {}
 T.__index = T
 local DAL, PILKA = 9.5, 2.0 -- bramka i piłka przed kotkiem
@@ -31,7 +31,7 @@ function T.nowy(rodzic)
 end
 local function wolne(p, d) -- czy na bramkę jest tu miejsce
 	local b = p + d * DAL
-	local q = Lobby.wypchnij(b, 3.9)
+	local q = Swiat.wypchnij(b, 3.9)
 	return (q - b).Magnitude < 0.05
 end
 -- p: kotek, kat: dokąd patrzy; zwraca kąt, w którym stanie, albo nil, gdy wszędzie ciasno
@@ -69,6 +69,7 @@ function T:stop()
 end
 -- → { zamach, kop, skok }, czy właśnie padło kopnięcie, punkt siatki w świecie (gdy piłka właśnie doleciała)
 function T:ustaw(t)
+	local C = Swiat.lobby()
 	local e = t - self.od
 	local okres = Katalog.TRENING.odstep
 	local start = 0.45 -- najpierw spada bramka

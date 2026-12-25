@@ -16,18 +16,18 @@ local P = {}
 
 ---------------------------------------------------------------- słodycze
 function P.lizak(w) -- wys. 5, tarcza o promieniu 1.4
-	w("kij", KREM):cien(0.8, 1):walec(CF(0, 1.7, 0), 0.13, 3.4, 0.05, 8)
+	w("kij", KREM):cien(0.8, 1):toczone(CF(), { { 0.13, 0 }, { 0.13, 3.3 } }, 7)
 	local t = CF(0, 3.6, 0) * STOJ
-	w("tarcza", RGB(248, 134, 208)):cien(0.86, 1):walec(t, 1.4, 0.55, 0.22, 26)
+	w("tarcza", RGB(248, 134, 208)):cien(0.86, 1):walec(t, 1.4, 0.55, 0.22, 22)
 	for _, z in { -1, 1 } do -- ślimak z dwóch ramion po obu stronach
 		for a = 0, 1 do
 			local pkt = {}
-			for i = 0, 16 do
-				local x = i / 16
+			for i = 0, 13 do
+				local x = i / 13
 				local f = a * pi + x * 2.6 * pi
 				pkt[i + 1] = t * V3(cos(f) * (0.12 + 1.06 * x), z * 0.27, sin(f) * (0.12 + 1.06 * x))
 			end
-			w("slimak", KREM):rura(pkt, function(x) return 0.10 + 0.07 * x end, 5)
+			w("slimak", KREM):rura(pkt, function(x) return 0.10 + 0.07 * x end, 4, true)
 		end
 	end
 	w("wstazka", RGB(255, 216, 120)):kula(CF(0, 2.05, -0.1), V3(0.3, 0.3, 0.3), 8, 5):kula(CF(-0.36, 2.1, -0.1) * KAT(0, 0, 0.4), V3(0.7, 0.42, 0.22), 8, 5):kula(CF(0.36, 2.1, -0.1) * KAT(0, 0, -0.4), V3(0.7, 0.42, 0.22), 8, 5)
@@ -52,7 +52,7 @@ function P.drzewo(w) -- liściaste, wys. 6
 	w("pien", RGB(158, 98, 58)):cien(0.7, 1):rura({ V3(0, -0.3, 0), V3(0.05, 0.9, 0), V3(-0.05, 2.0, 0), V3(0, 3.0, 0) }, function(x) return 0.46 - 0.20 * x end, 8)
 	w("pien"):rura({ V3(0, 1.7, 0), V3(0.5, 2.3, 0.1), V3(0.9, 2.9, 0.1) }, 0.15, 6)
 	local s = w("korona", RGB(96, 190, 74)):cien(0.66, 1)
-	for j, q in { { 0, 4.3, 0, 3.2 }, { -1.15, 3.6, 0.2, 2.2 }, { 1.2, 3.7, 0.1, 2.3 }, { 0.2, 3.5, -1.05, 2.2 }, { -0.1, 3.6, 1.1, 2.2 }, { 0.3, 5.3, -0.1, 1.9 } } do s:kula(CF(q[1], q[2], q[3]), V3(1, 0.92, 1) * q[4], 11, 7) end
+	for j, q in { { 0, 4.3, 0, 3.2 }, { -1.15, 3.6, 0.2, 2.2 }, { 1.2, 3.7, 0.1, 2.3 }, { 0.2, 3.5, -1.05, 2.2 }, { -0.1, 3.6, 1.1, 2.2 }, { 0.3, 5.3, -0.1, 1.9 } } do s:kula(CF(q[1], q[2], q[3]), V3(1, 0.92, 1) * q[4], 10, 6) end
 end
 function P.jablka(w) -- owoce do drzewa (ta sama skala i miejsce)
 	for j = 1, 7 do
@@ -139,7 +139,7 @@ end
 ---------------------------------------------------------------- niebo i wspólne
 function P.chmura(w) -- szer. 4.4, wys. 1.8, środek w zerze
 	local s = w("puch", RGB(255, 255, 255)):cien(0.80, 1)
-	for _, q in { { 0, 0.1, 0, 2.1 }, { -1.2, -0.12, 0.1, 1.5 }, { 1.25, -0.1, 0, 1.6 }, { -0.55, 0.3, -0.25, 1.5 }, { 0.65, 0.35, 0.1, 1.5 }, { -2.0, -0.3, 0, 0.95 }, { 2.05, -0.3, 0.1, 0.95 } } do s:kula(CF(q[1], q[2], q[3]), V3(1, 0.82, 0.95) * q[4], 11, 7) end
+	for _, q in { { 0, 0.1, 0, 2.1 }, { -1.2, -0.12, 0.1, 1.5 }, { 1.25, -0.1, 0, 1.6 }, { -0.55, 0.3, -0.25, 1.5 }, { 0.65, 0.35, 0.1, 1.5 }, { -2.0, -0.3, 0, 0.95 }, { 2.05, -0.3, 0.1, 0.95 } } do s:kula(CF(q[1], q[2], q[3]), V3(1, 0.82, 0.95) * q[4], 10, 6) end
 end
 function P.wzgorze(w) -- łagodne wzgórze albo wydma: promień 1, wys. 1 (skala to Vector3)
 	w("z", RGB(255, 255, 255)):cien(0.80, 1):powloka(26, 9, function(u, v)
@@ -174,13 +174,13 @@ function P.pilka(w) -- promień 1, środek w zerze: biała kula z ciemnymi łata
 end
 function P.kibic(w) -- kot na trybunie, wys. 3.4, twarzą w −Z
 	local f = w("futro", RGB(244, 150, 66)):cien(0.84, 1)
-	f:pudlo(CF(0, 2.0, 0), V3(2.3, 1.75, 1.7), 0.55, 2)
+	f:pudlo(CF(0, 2.0, 0), V3(2.3, 1.75, 1.7), 0.5)
 	for _, x in { -1, 1 } do
-		f:placek(CF(0.72 * x, 2.88, 0) * KAT(-pi / 2, 0, 0) * KAT(0, -x * 0.25, 0), B.gwiazda(3, 0.62, 0.40, 15), { { -0.2, -0.16 }, { 0, -0.05 }, { 0, 0.05 }, { -0.2, 0.16 } })
-		f:kula(CF(0.95 * x, 0.75, -0.55), V3(0.5, 0.5, 0.6), 7, 5)
-		w("oczy", RGB(40, 28, 52)):kula(CF(0.52 * x, 2.1, -0.84), V3(0.30, 0.46, 0.14), 8, 5)
+		f:placek(CF(0.72 * x, 2.88, 0) * KAT(-pi / 2, 0, 0) * KAT(0, -x * 0.25, 0), B.gwiazda(3, 0.62, 0.40, 9), { { -0.12, -0.16 }, { 0, 0 }, { -0.12, 0.16 } })
+		f:kula(CF(0.95 * x, 0.75, -0.55), V3(0.5, 0.5, 0.6), 6, 4)
+		w("oczy", RGB(40, 28, 52)):kula(CF(0.52 * x, 2.1, -0.84), V3(0.30, 0.46, 0.14), 7, 4)
 	end
-	w("oczy"):kula(CF(0, 1.86, -0.88), V3(0.24, 0.16, 0.12), 7, 4)
+	w("oczy"):kula(CF(0, 1.86, -0.88), V3(0.24, 0.16, 0.12), 6, 3)
 	w("koszulka", RGB(248, 134, 208)):cien(0.78, 1):pudlo(CF(0, 0.55, 0), V3(1.75, 1.3, 1.35), 0.4)
 end
 function P.lampa(w) -- latarnia, wys. 7.2, klosz świeci

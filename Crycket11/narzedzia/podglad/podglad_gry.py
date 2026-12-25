@@ -39,10 +39,11 @@ def main():
     atak, obrona, kon, out, xz, czasy = a[0], a[1], a[2], a[3], a[4].split(","), a[5:]
     os.makedirs(out, exist_ok=True)
     s = P.sklej(atak, obrona, kon, "")
-    for n in ("BoiskoDane", "Strefy/Bryly", "Strefy/Ozdoby", "Strefy/" + op["--strefa"], "Boisko"):
+    for n in ("BoiskoDane", "Katalog", "Liczby", "LobbyDane", "Swiat", "Strefy/Bryly", "Strefy/Ozdoby", "Strefy/Korytarz", "Strefy/" + op["--strefa"], "Boisko"):
         m = open(os.path.join(WSP, n + ".luau"), encoding="utf-8").read()
         m = "\n".join(l for l in m.split("\n") if not l.startswith(("local Wspolne =", "local Strefy =")))
         m = re.sub(r'(?:Wspolne|Strefy):(?:WaitForChild|FindFirstChild)\(("?\w+"?)(?:, \d+)?\)', r"{ _mod = \1 }", m)
+        m = m.replace("script.Parent.Parent.", "script.Parent.")  # tu wszystkie moduły leżą obok siebie
         n = n.split("/")[-1]
         assert 'MOD["%s"]' % n not in s, "dwa moduły o nazwie " + n
         s += '\nMOD["%s"] = function(script)\n%s\nend' % (n, m)

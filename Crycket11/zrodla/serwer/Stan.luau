@@ -119,6 +119,17 @@ function Stan.najlepsze(g)
 	policzDochod(g)
 end
 
+-- jedno miejsce więcej; od razu zajmuje je najlepszy zwierzak z plecaka
+function Stan.powieksz(g)
+	local s = g.stan
+	Stan.ustaw(g, "miejsca", s.miejsca + 1)
+	local naj
+	for i, p in s.plecak do
+		if not naj or mocniejszy(p, s.plecak[naj]) then naj = i end
+	end
+	if naj and #s.zagroda < s.miejsca then Stan.przenies(g, "plecak", naj, "zagroda") end
+end
+
 ---------------------------------------------------------------- nowy gracz, zapis i odczyt
 function Stan.nowy(los)
 	local g = {
@@ -156,7 +167,7 @@ function Stan.doZapisu(g)
 		monety = s.monety, sila = s.sila, poziom = s.poziom, xp = s.xp, gole = s.gole,
 		buty = klucze(s.buty), but = s.but, bramki = klucze(s.bramki), bramka = s.bramka,
 		notesy = table.clone(s.notesy), skille = table.clone(s.skille), skill = s.skill,
-		zagroda = petyDoZapisu(s.zagroda), plecak = petyDoZapisu(s.plecak), odkryte = klucze(s.odkryte),
+		zagroda = petyDoZapisu(s.zagroda), plecak = petyDoZapisu(s.plecak), miejsca = s.miejsca, odkryte = klucze(s.odkryte),
 	}
 end
 
@@ -184,13 +195,15 @@ function Stan.wczytaj(dane, los)
 	if s.buty[dane.but] then s.but = dane.but end
 	if s.bramki[dane.bramka] then s.bramka = dane.bramka end
 	if s.skille[dane.skill] then s.skill = dane.skill end
+	s.miejsca = min(liczba(dane.miejsca, K.MIEJSCA), K.MIEJSCA_MAKS) -- stary zapis bez tego pola: tyle co na start
 	for _, pole in { "zagroda", "plecak" } do
 		for _, p in lista(dane[pole]) do
 			if type(p) == "table" and K.wg.PETY[p[1]] and K.wg.WARIANTY[p[2]] and K.wg.ROZMIARY[p[3]] then
-				table.insert(s[if #s.zagroda < s.miejsca and pole == "zagroda" then "zagroda" else "plecak"], pet(g, p[1], p[2], p[3]))
+				table.insert(s[pole], pet(g, p[1], p[2], p[3]))
 			end
 		end
 	end
+	if #s.zagroda > s.miejsca then Stan.najlepsze(g) end -- stary zapis miał większą zagrodę: zostają najlepsze, reszta do plecaka
 	policzDochod(g)
 	table.clear(g.zmiany)
 	return g

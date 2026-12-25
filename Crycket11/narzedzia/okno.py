@@ -10,6 +10,7 @@ python -B Crycket11/narzedzia/okno.py konsola [ile]            # ostatnie wiersz
 python -B Crycket11/narzedzia/okno.py swieze "<kod>"           # Edit: świeże kopie modułów (bez pamięci starych wersji), potem kod
 python -B Crycket11/narzedzia/okno.py zrzut_edit <plik.jpg> x,y,z x,y,z   # Edit: kamera w pierwszym punkcie patrzy na drugi
 Gdy ktoś trzyma zamek studio (zamek.py), polecenia innych są odrzucane: ustaw zmienną C11_KTO=<KTO>.
+Gdy w oknie gra człowiek, każde polecenie kończy się kodem 4 i niczego nie rusza.
 Nowy plik .rbxl ze źródeł: rojo build Crycket11 -o Crycket11/Crycket11.rbxl (przy zamkniętym oknie).
 """
 import hashlib, json, os, sys
@@ -60,6 +61,9 @@ class Okno:
         if len(moje) != 1:
             sys.exit("Otwórz w Studio plik Crycket11/%s (znalezione okna: %d)." % (PLIK, len(moje)))
         self.s, self.id, self.tryb = s, moje[0]["id"], moje[0].get("mode")
+        if self.tryb == "Play" and self.luau("return tostring(workspace:GetAttribute('PlayAgenta'))").strip() != "true":
+            print("W tym oknie gra teraz człowiek. Nie przerywaj mu: pracuj poza Studio i wróć później.")
+            sys.exit(4)
 
     def luau(self, kod, gdzie="Client", timeout=60):
         r = self.s.call("execute_luau", dict(code=kod, datamodel_type=gdzie, studio_id=self.id), timeout=timeout)
@@ -68,7 +72,10 @@ class Okno:
         return r["text"]
 
     def gra(self, tak):
-        return self.s.call("start_stop_play", dict(is_start=tak, studio_id=self.id), timeout=60)["text"]
+        w = self.s.call("start_stop_play", dict(is_start=tak, studio_id=self.id), timeout=60)["text"]
+        if tak:  # po tym znaku widać, że grę włączył agent, a nie człowiek
+            self.luau("workspace:SetAttribute('PlayAgenta', true) return 1")
+        return w
 
     def zrzut(self, plik, gdzie="Client"):
         r = self.s.call("screen_capture", dict(capture_id="k", datamodel_type=gdzie, studio_id=self.id))

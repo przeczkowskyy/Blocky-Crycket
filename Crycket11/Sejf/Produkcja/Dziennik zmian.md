@@ -6,6 +6,21 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze: data, kto, co się zmieniło.
 
+## 2026-12-25 · Claude Code u Pawła (druga runda: poprawki po pierwszym graniu)
+Uwagi: [[Uwagi Pawła po pierwszym graniu 25.12.2026]]. Pracowało sześciu agentów i sesja główna.
+- **Mapa:** sześć zagród w rzędzie, pusty środek placu, ściany. Portali nie ma: z placu biegnie się prosto na łąkę, dalej na pustynię i cukierkowy stadion.
+- **Ekran:** monety i siła bez tła, plecak po lewej z [Tab], pasek poziomu nad slotami, tylko zajęte sloty, plecak w kafelkach, mniejszy wskaźnik szczęścia.
+- **Boisko:** kamera obraca się swobodnie, siła stoi nad bramkarzem bez tła, w locie małe koniczynki wpadają w dużą i szczęście rośnie na żywo. Szybsze buty szybciej ładują szczęście.
+- **Notatnik:** kotek trzyma go w łapkach i czyta, kamera stoi za nim, kartki się przewracają, znaki układają się na banerze skilla, pod spodem tłumaczenie i „1 in N”.
+- **Kapsuła:** nowy model piłki, trzy szarpnięcia, orb w barwie rzadkości i wielkości zwierzaka. Zwierzak odlatuje i nic po nim nie zostaje. Model, który stał na boisku, pochodził z zagrody: pokazywała nowego zwierzaka, zanim dostał miejsce.
+- **Zagroda:** 5 miejsc na start, każde następne za monety, najwięcej 20.
+- **Dźwięk:** nagranie nie jest już przewijane w trakcie sceny. Miernik na wyjściu pokazuje dźwięk przez cały pojedynek Galaxy Yarn kontra Cardboard Titan. Nikt go jeszcze nie słuchał.
+- **Znalezione przy ostatniej próbie i naprawione:** pierwszy strzał czekał ok. 5 s na zbudowanie sceny, teraz scena buduje się już na placu (start po 0,7 s). Kto nacisnął SHOOT i czeka, temu obrońca nie zabierze piłki. Po kapsule kamera krąży wokół kotka i nie gubi go z kadru. Na telefonie przyciemnienie sięga krawędzi, zakładki plecaka łapią palec, a Home stoi pod plecakiem.
+- **Sprawdzone w Play:** nowy gracz bez ułatwień od treningu do pierwszego zwierzaka, łąka, pustynia i candy, kapsuła zwykła i złota legendarna, zakup miejsca w zagrodzie, sklepy, plecak ze sprzedażą, notatnik, SKIP, Home. W symulatorze dwa telefony i iPad. 60 klatek na sekundę, pamięć nie rośnie od biegania ani strzałów.
+- **Testy:** serwer 55 066 sprawdzeń bez błędu, obrońcy, dźwięk, ekran, kapsuła.
+- **Nie sprawdzone:** prawdziwy telefon, pad, kilka osób naraz, zapis postępu, odsłuch.
+- **Czeka na człowieka:** wgranie nagrania z nowymi okrzykami → [[Zadania]].
+
 ## 2026-12-25 · Claude Code u Pawła (cała pętla gry działa w Studio)
 - **Jest cała pętla:** trening → strefa i szczęście → strzał → kapsuła ze zwierzakiem → monety → sklepy → skille z notatników.
 - **Lobby:** trzy sklepy ze sprzedawcami, sześć zagród, trzy bramy. **Strefy:** łąka, pustynia, cukierkowy stadion.

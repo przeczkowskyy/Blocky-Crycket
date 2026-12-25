@@ -4,7 +4,12 @@ tags: [gra, lobby]
 ---
 # Lobby i sklepy
 
-Wspólne dla graczy na serwerze: sześć zagród, trzy sklepy, trzy bramy stref i wolny plac do treningu.
+Wspólne dla graczy na serwerze. Cały świat to jeden korytarz między ścianami, pas za pasem ([[Uwagi Pawła po pierwszym graniu 25.12.2026]]):
+
+1. **Rząd sześciu zagród**, obok siebie, w odstępach.
+2. **Pusty plac** do treningu, tu kotek zaczyna.
+3. **Trzy sklepy** po bokach wejścia na łąkę (`propozycja` agenta; w ich dawnym miejscu stoją teraz zagrody).
+4. **Trzy pasy z boiskami**: łąka, pustynia, candy. Portali nie ma, przechodzi się po bokach bramki → [[Strefy i bramkarze]]
 
 | Sklep | Co daje | Karta |
 |---|---|---|

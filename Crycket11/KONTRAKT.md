@@ -50,6 +50,11 @@ LUAU=<ścieżka do luau.exe> PYTHONUTF8=1 python -B Crycket11/narzedzia/podglad/
 ```
 `-7,13` to miejsce gracza na boisku. Sprawdź kilka: `16,4`, `0,28`, `20,-6`. Wystrój: `--strefa trawa|pustynia|candy`.
 
+Sam ekran (HUD, sklepy, plecak) też da się narysować bez Studio; przykładowa scena: `narzedzia/podglad/ekran_scena.luau`, test przycisków: `ekran_test.luau`.
+```
+LUAU=<ścieżka do luau.exe> PYTHONUTF8=1 python -B Crycket11/narzedzia/podglad/podglad_ekranu.py <scena.luau> <folder poza repo>
+```
+
 ## Tempo w grze
 Scena trwa 15,7 s, a w grze ok. 8,7 s: `Wspolne/Tempo.luau` przelicza czas gry na czas sceny. Zwykły strzał kontra zwykły bramkarz ma własną krótką oś (`Czas.SZYBKO`, 4,4 s gol, 4,9 s obrona), bo oba pliki stylu mają `PROSTY = true`. Ten sam zbudowany skill gra wiele razy, więc `ustaw(t)` musi zależeć tylko od `t`, bez pamięci poprzednich klatek.
 

@@ -4,8 +4,8 @@ tags: [gra]
 ---
 # Pętla gry
 
-1. **Trening** w lobby podnosi siłę kopnięcia → [[Trening i siła]]
-2. **Boisko**: bieganie z piłką nabija szczęście, obrońcy próbują je zabrać → [[Szczęście i strzał]], [[Obrońcy]]
+1. **Trening** na placu podnosi siłę kopnięcia → [[Trening i siła]]
+2. **Boisko** (wchodzi się na nie pieszo, bez portalu): bieganie z piłką nabija szczęście, obrońcy próbują je zabrać → [[Szczęście i strzał]], [[Obrońcy]]
 3. **Strzał** skillem. Dość siły = gol → [[Strefy i bramkarze]]
 4. **Kapsuła** ze zwierzakiem; im więcej szczęścia, tym rzadszy → [[Zwierzaki]]
 5. **Zagroda** zarabia monety na sekundę

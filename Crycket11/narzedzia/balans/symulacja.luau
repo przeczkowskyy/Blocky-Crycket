@@ -2,16 +2,31 @@
 -- sprawdza, czy serwer nie przycina uczciwemu graczowi szczęścia.
 local K, W = require(RS.Crycket.Katalog), require(RS.Crycket.Wzory)
 local Stan, Akcje = require(SERWER.Stan), require(SERWER.Akcje)
-local ZIARNA, GODZIN = tonumber(ARG[1]) or 60, tonumber(ARG[2]) or 12
+local ZIARNA, GODZIN = tonumber(ARG[1]) or 60, tonumber(ARG[2]) or 24
 local TYLKO = ARG[3] -- "tempo": bez porównania stylów gry
 
 ---------------------------------------------------------------- założenia o graczu
 local STRZAL, KAPSULA, POWROT = 9, 6, 2 -- sekundy: animacja strzału, losowanie zwierzaka, ustawienie się do nowego biegu
-local WEJSCIE, SKLEP, KARTA = 5, 10, 3 -- przejście między lobby a strefą, dojście do sklepu, jeden zakup
+local PLAC_DO = { trawa = 80, pustynia = 205, candy = 330 } -- studów pieszo z placu (sklepy, trening, zagroda) na środek pasa; z LobbyDane.Z
+local SKLEP, KARTA = 6, 3 -- sekundy: dojście do sklepu już na placu, jeden zakup
 local POCZATEK = 20 -- rozglądanie się po wejściu do gry
 local NOTES = 7 -- otwarcie notatnika
-local STRATA = { trawa = 0.18, pustynia = 0.28, candy = 0.36 } -- szansa, że w jednym biegu obrońca wykopie piłkę graczowi bez butów
-local POTKNIECIE = 1.12 -- wybicia i omijanie wydłużają bieg
+local ZAPAS = 5 -- tyle zwierzaków trzyma w plecaku na nowe miejsca, słabsze sprzedaje
+-- ile razy na sekundę biegu obrońca wykopuje piłkę, zależnie od szybkości (1 = bez butów); średnia trzech rodzajów gracza z narzedzia/obroncy_test
+local SZYBKOSCI = { 1, 1.10, 1.21, 1.33, 1.47, 1.54, 1.62, 1.80 }
+local RYZYKO = {
+	trawa = { 0.020, 0.003, 0.001, 0, 0, 0, 0, 0 },
+	pustynia = { 0.028, 0.028, 0.017, 0.015, 0.004, 0.001, 0, 0 },
+	candy = { 0.062, 0.062, 0.062, 0.045, 0.031, 0.025, 0.017, 0.011 },
+}
+local function ryzyko(strefa, r)
+	local l = RYZYKO[strefa]
+	for i = 2, #l do
+		if r <= SZYBKOSCI[i] then return l[i - 1] + (l[i] - l[i - 1]) * (r - SZYBKOSCI[i - 1]) / (SZYBKOSCI[i] - SZYBKOSCI[i - 1]) end
+	end
+	return l[#l]
+end
+local POTKNIECIE = 1.15 -- wybicia i omijanie wydłużają bieg
 
 local function godzina(t) return if t < 5400 then string.format("%.1f min", t / 60) else string.format("%.1f h", t / 3600) end
 local function mediana(l, q)
@@ -20,7 +35,7 @@ local function mediana(l, q)
 	return l[math.clamp(math.ceil(#l * (q or 0.5)), 1, #l)]
 end
 
--- styl: { trening = jaka część czasu to trening (gdy siła jest potrzebna), ulamek = przy jakiej części szczęścia strzela, buty, strefa = najdalsza }
+-- styl: { trening = jaka część czasu to trening (gdy siła jest potrzebna), ulamek = przy jakiej części szczęścia strzela, buty, zagroda = czy kupuje, strefa = najdalsza }
 local function gra(ziarno, styl, koniec)
 	local los = losowe(ziarno)
 	local g = Stan.nowy(los)
@@ -42,6 +57,7 @@ local function gra(ziarno, styl, koniec)
 			end
 			if dobre / suma >= 0.03 then naj = math.min(naj, n.cena) end
 		end
+		naj = math.min(naj, W.cenaMiejsca(s.miejsca) or naj)
 		return naj / math.max(s.dochod, 0.1) / 60
 	end
 	local function mija(dt)
@@ -58,7 +74,14 @@ local function gra(ziarno, styl, koniec)
 		table.clear(g.tempo) -- symulacja skacze w czasie, tempo sprawdzają testy
 		return Akcje.wykonaj(g, t, ...)
 	end
-	local function trenuj(sek)
+	local function idz(strefa) -- nil: na plac
+		if strefa == wStrefie then return end
+		mija(math.abs((PLAC_DO[strefa] or 0) - (PLAC_DO[wStrefie] or 0)) / W.szybkosc(s))
+		wStrefie = strefa
+		akcja("strefa", strefa)
+	end
+	local function trenuj(sek) -- tylko na placu
+		idz(nil)
 		local n = math.max(1, math.floor(sek / K.TRENING.odstep))
 		for _ = 1, n do
 			mija(K.TRENING.odstep)
@@ -78,16 +101,12 @@ local function gra(ziarno, styl, koniec)
 		local x = najdalsza()
 		if not x then return trenuj(20) end
 		local od = t
-		if wStrefie ~= x.id then
-			mija(WEJSCIE)
-			akcja("strefa", x.id)
-			wStrefie = x.id
-		end
+		idz(x.id)
 		local v = W.szybkosc(s)
 		local ulamek = styl.ulamek or 1
 		while true do
-			local pelny = x.droga * ulamek / v * POTKNIECIE
-			if los:NextNumber() < STRATA[x.id] * ulamek * (K.GRACZ.szybkosc / v) ^ 1.5 then
+			local pelny = x.droga * ulamek / W.ladowanie(v) * POTKNIECIE
+			if los:NextNumber() < 1 - math.exp(-ryzyko(x.id, v / K.GRACZ.szybkosc) * pelny) then
 				mija(pelny * (0.3 + 0.7 * los:NextNumber()) + 1.5) -- wykopana: od początku strefy
 			else
 				mija(pelny)
@@ -103,8 +122,8 @@ local function gra(ziarno, styl, koniec)
 			mija(KAPSULA)
 			raz("gol " .. x.id)
 			if #s.plecak > 0 then
-				akcja("zagroda", "najlepsze")
-				while #s.plecak > 0 do akcja("zagroda", "sprzedaj", s.plecak[1].uid) end
+				akcja("zagroda", "najlepsze") -- plecak jest potem od najlepszego
+				while #s.plecak > ZAPAS do akcja("zagroda", "sprzedaj", s.plecak[#s.plecak].uid) end
 			end
 		end
 		biegu += t - od
@@ -125,6 +144,8 @@ local function gra(ziarno, styl, koniec)
 		end
 		drabina(K.BRAMKI, "bramki", "kop", K.wg.BRAMKI[s.bramka].kop)
 		if styl.buty ~= false then drabina(K.BUTY, "buty", "szybkosc", if s.but then K.wg.BUTY[s.but].szybkosc else 0) end
+		local miejsce = W.cenaMiejsca(s.miejsca)
+		if miejsce and styl.zagroda ~= false and #s.zagroda >= s.miejsca then kandydat("zagroda", { id = "miejsce " .. s.miejsca + 1, cena = miejsce }, miejsce) end
 		local mam = K.wg.SKILLE[s.skill].nr
 		for _, n in K.NOTATNIKI do
 			local suma, dobre = 0, 0
@@ -142,10 +163,14 @@ local function gra(ziarno, styl, koniec)
 		while true do
 			local c = cel()
 			if not c or c[2].cena > s.monety then return end
-			if not bylem then mija(SKLEP) end
-			bylem, wStrefie = true, nil
+			if not bylem then
+				idz(nil)
+				mija(SKLEP)
+			end
+			bylem = true
 			mija(KARTA)
-			local ok, w = akcja("kup", c[1], c[2].id)
+			local ok, w
+			if c[1] == "zagroda" then ok, w = akcja("zagroda", "powieksz") else ok, w = akcja("kup", c[1], c[2].id) end
 			assert(ok, w)
 			raz(c[2].id)
 			raz(c[1])
@@ -170,7 +195,7 @@ local function gra(ziarno, styl, koniec)
 		elseif #s.zagroda < 3 and styl.trening < 1 then
 			bieg()
 		elseif not ostatnia and treningu < styl.trening * (treningu + biegu) then
-			trenuj(40)
+			trenuj(if x.nr == 1 then 40 else 120) -- im dalej na pas, tym rzadziej się wraca
 		else
 			if styl.trening >= 1 and kiedy["gol trawa"] then trenuj(40) else bieg() end
 		end
@@ -198,6 +223,7 @@ local lista = { "gol trawa", "buty", "bramka02", "notatniki", "gol pustynia", "g
 for _, x in K.BUTY do table.insert(lista, x.id) end
 for _, x in K.BRAMKI do if x.cena > 0 and x.id ~= "bramka02" then table.insert(lista, x.id) end end
 for _, x in K.NOTATNIKI do table.insert(lista, x.id) end
+for i = K.MIEJSCA + 1, K.MIEJSCA_MAKS do table.insert(lista, "miejsce " .. i) end
 for _, x in K.SKILLE do if not x.zawsze then table.insert(lista, "skill " .. x.id) end end
 for _, co in lista do
 	local m, ile = kiedy(gry, co)
@@ -205,7 +231,7 @@ for _, co in lista do
 end
 
 print("\nminuta   siła        monety/s    strefa     (mediany; strefa z pierwszej gry)   ostatni zakup w pierwszej grze")
-for _, m in { 1, 2, 3, 5, 8, 12, 20, 30, 45, 60, 90, 120, 150, 180, 240, 300, 420, 600, 720 } do
+for _, m in { 1, 2, 3, 5, 8, 12, 20, 30, 45, 60, 90, 120, 150, 180, 240, 300, 420, 600, 720, 960, 1200, 1440 } do
 	if m <= GODZIN * 60 then
 		local sila, dochod = {}, {}
 		for i, r in gry do sila[i], dochod[i] = r.wykres[m].sila, r.wykres[m].dochod end
@@ -216,7 +242,7 @@ for _, m in { 1, 2, 3, 5, 8, 12, 20, 30, 45, 60, 90, 120, 150, 180, 240, 300, 42
 end
 
 print("\nza ile minut stać go na najtańszą użyteczną rzecz (mediana / 90% chwil), i ile rzeczy kupuje w tym czasie jedna gra")
-for _, okno in { { 2, 10 }, { 10, 30 }, { 30, 60 }, { 60, 120 }, { 120, 180 }, { 180, 300 }, { 300, 420 }, { 420, 600 } } do
+for _, okno in { { 2, 10 }, { 10, 30 }, { 30, 60 }, { 60, 120 }, { 120, 180 }, { 180, 300 }, { 300, 420 }, { 420, 600 }, { 600, 960 }, { 960, 1440 } } do
 	if okno[2] <= GODZIN * 60 then
 		local czeka, n = {}, 0
 		for _, r in gry do
@@ -246,6 +272,7 @@ styl("samo boisko (trening tylko do pierwszego bramkarza)", { trening = 0 })
 for _, f in { 0.2, 0.4, 0.6, 0.8 } do styl("trening " .. f * 100 .. "%", { trening = f }) end
 styl("samo stanie i kopanie po pierwszym golu", { trening = 1 })
 styl("trening 40%, nigdy nie kupuje butów", { trening = 0.4, buty = false })
+styl("trening 40%, nigdy nie powiększa zagrody", { trening = 0.4, zagroda = false })
 for _, u in { 0, 0.25, 0.5, 0.75 } do styl("trening 40%, strzela przy " .. u * 100 .. "% szczęścia", { trening = 0.4, ulamek = u }) end
 styl("trening 40%, zostaje na trawie", { trening = 0.4, strefa = "trawa" })
 styl("trening 40%, zostaje na pustyni", { trening = 0.4, strefa = "pustynia" })

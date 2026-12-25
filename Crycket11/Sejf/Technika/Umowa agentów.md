@@ -7,6 +7,54 @@ tags: [technika]
 Techniczna strona gry z [[Polecenie Pawła 25.12.2026]]: co budujemy, kto co robi, jak części się łączą. Gra po angielsku, kod i komentarze po polsku.
 Zasady skilli: plik `Crycket11/KONTRAKT.md`. Opis gry dla ludzi: [[00 Start]].
 
+## Druga runda ([[Uwagi Pawła po pierwszym graniu 25.12.2026]])
+**Ta część ma pierwszeństwo przed resztą notatki.**
+
+### Świat: jeden ciąg, bez portali
+- Jeden korytarz między ścianami: **rząd sześciu zagród** (najdalej w +Z) → pusty plac → łąka → pustynia → candy (coraz dalej w −Z). Gracz przechodzi z pasa do pasa na nogach, bez ekranu przejścia.
+- **Lobby i wszystkie boiska mają tę samą orientację**, różnią się tylko przesunięciem w Z. Bramka każdego pasa stoi przy −Z.
+- Zagrody mają wejście w −Z (na plac). Kotek startuje na placu i patrzy w −Z, na pasy. Lewa i prawa strona placu są puste.
+- Sklepy stoją na końcu placu, po bokach wejścia na łąkę, przodem do zagród. Środek jest wolny i widać przez niego boisko.
+- Z pasa do pasa przechodzi się po obu stronach bramki. Nad przejściem łuk z nazwą następnego pasa i wymaganą siłą.
+- **Skille grają zawsze w jednym miejscu świata** (`BoiskoDane.CF`), więc to świat się przesuwa: przed strzałem pas, na którym stoi gracz, trafia dokładnie w `BoiskoDane.CF`. Robi to `Swiat.kotwicz(nr)`, rzadko, raz po zmianie pasa.
+- Wszystkie trzy pasy i lobby są zbudowane naraz. Budżet razem: do 3000 instancji. Żywa siatka bramki (`Bramka.em`) tylko na czynnym pasie, bo edytowalnych siatek może być naraz 8.
+
+**`wspolne/Swiat.luau`** (MAPA):
+- `Swiat.nr` — który pas stoi w `BoiskoDane.CF` (na starcie 1); `Swiat.pas(nr) → CFrame` układu boiska tego pasa; `Swiat.lobby() → CFrame` układu lobby. Nigdy nie zapamiętuj ich wyniku na stałe.
+- `Swiat.Z[nr]` — przesunięcie: punkt boiska = punkt lobby − `V3(0, 0, Swiat.Z[nr])`.
+- `Swiat.gdzie(p) → nr` — `p` w układzie lobby; 0 = plac. Granica pasa to jego tylna linia (`TYL`).
+- `Swiat.wypchnij(p, r) → p` — kolizje całego świata w układzie lobby (sklepy, zagrody, ściany, płoty, bramki, trybuny).
+- `Swiat.dodaj(folder | funkcja(v))` — co ma jechać ze światem przy przesunięciu. Części liczone co klatkę ze `Swiat.pas/lobby` też mogą tu być, niczego to nie psuje.
+- `Swiat.kotwicz(nr) → Vector3` — przesuwa świat i zwraca, o ile (zero, gdy nic nie trzeba).
+- `LobbyDane.CF` zostaje jako wartość na start (używa jej serwer). U klienta: `Swiat.lobby()`.
+**`Boisko.nowe(rodzic, strefa)`** — metody jak dotąd, buduje się w miejscu swojego pasa. Nowe: `s:czynne(tak)` (piłka i żywa siatka). `s:nastroj` i `s:fala` woła się tylko na czynnym; niebo i sąsiednie pasy załatwia MAPA.
+**`LobbyDane`**: `BRAMY` znikają. `ZAGRODY[i].ulepsz = { p, r }` — miejsce przed zagrodą, gdzie wciska się E. `Lobby`: `s:mojaZagroda(nr)` — świecący krąg w tym miejscu, tylko u właściciela.
+
+### Kto co robi teraz
+| Kto | Pliki (tylko on je zmienia) |
+|---|---|
+| **MAPA** | `wspolne/LobbyDane`, `Lobby`, `Boisko`, `BoiskoDane`, `Swiat` (nowy), `Strefy/*` |
+| **LOGIKA** | `wspolne/Katalog`, `wspolne/Wzory`, `serwer/**`, `narzedzia/balans/**` |
+| **EKRAN** | `klient/Interfejs/{init,Hud,Okna,Pokaz,Baza}`, `wspolne/{Atlas,Grafiki}` (bez banerów) |
+| **NOTATNIK** | `klient/Interfejs/Ksiega`, `klient/Notatnik` (nowy), `klient/Rzeczy`, `wspolne/Postac`, `modele/notatniki.py`, `wspolne/Modele/Notatniki/*` |
+| **KAPSULA** | `klient/Otwieranie`, `wspolne/Zwierzaki/**`, `modele/zwierzaki*.py` |
+| **DZWIEK** | `klient/Dzwiek`, `swiat/strzaly_dzwiek/**` |
+| **sesja główna** | `klient/init.client`, `Inni`, `Trening`, `Podpowiedzi`, `Aura`, `Obroncy`, banery skilli, złożenie, dokumenty, git |
+
+### Funkcje na styku
+- `Wzory.cenaMiejsca(miejsca) → cena | nil`; akcja serwera `"zagroda", "powieksz"` → `{ miejsca, dochod }`. Pole stanu `miejsca` (na start 5, najwięcej 20) zapisuje się.
+- `Wzory.ladowanie(predkosc)` — ile drogi na sekundę dolicza się do szczęścia. Klient i serwer używają tej samej.
+- `Wzory.klasa(id, wariant, rozmiar) → 1–5` (kolejność `K.RZADKOSCI`) — barwa orbu.
+- `Poz`: pozycja zawsze w układzie lobby, także na boisku; `co`: 0 nic, 1 trenuje, 2 czyta notatnik, 3 prowadzi piłkę, 4 strzela.
+- `hud:szczescie(x, maks, skill, tempo)` — `tempo`: ile razy szybciej niż bez butów ładuje się szczęście.
+- `hud:bramkarze(lista | nil)` — `{ { p = Vector3 w świecie, nazwa, sila, ma = czy gracz go pokona }, … }`; zastępuje `hud:bramkarz`.
+- `pokaz:lot(x, u, kolor, skad)` — `skad`: miejsce piłki w świecie; stamtąd lecą małe koniczynki. `pokaz:lot(nil)` chowa.
+- `Notatnik.graj({ id, m = model z Rzeczy.notatnik }) → n`; `n:wynik(w)`; `n:ustaw(t, dt, cf) → pozy` (`cf`: kotek w świecie; wynik trafia wprost do `Postac:ustaw`, np. `{ czyta = 0–1 }`); `n:rysuj(R)` po ustawieniu kotka; `n:kamera() → CFrame, FOV`; `n:usun()`. Napisy: `ksiega:notatnik(t, w, skad, koniec)` jak dotąd.
+- Banery skilli: `B.obraz(rodzic, "baner_" .. id, …)`; numery wpisze sesja główna. Dopóki ich nie ma, baner składa się z barw i ikony skilla (`Skille.A[id]`).
+
+### Okno Studio
+Gdy w oknie gra Paweł, `okno.py` kończy się **kodem 4** i niczego nie rusza. Nie obchodź tego, pracuj poza Studio: `narzedzia/podglad` rysuje moduły bez niego, a testy czystych funkcji idą w `luau.exe`.
+
 ## Pętla gry
 1. **Lobby:** zagrody graczy, trzy sklepy, trzy bramy stref. Gracz biega rudym kotkiem.
 2. **Trening:** klawisz 1 → kotek stawia bramkę, staje naprzeciwko i sam w nią kopie. Każde kopnięcie: +siła i pasek poziomu. Lepsza bramka = więcej siły.
@@ -21,7 +69,8 @@ Zasady skilli: plik `Crycket11/KONTRAKT.md`. Opis gry dla ludzi: [[00 Start]].
 - **Lobby** jest wspólne: `LobbyDane.CF`, daleko od boiska. Widać innych graczy i ich zagrody.
 - **Strefa jest prywatna:** każdy klient rysuje swoje boisko zawsze w tym samym miejscu (`BoiskoDane.CF`), tylko w innym wystroju. Skille grają na nim bez zmian. W pamięci jest najwyżej jedna strefa.
 - Układ boiska: bramka przy z = −33, tył boiska z = `TYL` (+58), gracz startuje przy z = 50. Układ lobby: opisuje go `LobbyDane`.
-- Kamera na boisku stoi za kotkiem i patrzy na bramkę (−Z). W lobby gracz może ją obracać.
+- Kamera wszędzie krąży wokół kotka tak, jak obróci ją gracz (`klient/Kamera.luau`). Skill, kapsuła i notatnik przejmują ją na chwilę: `Kamera.scena()`, potem `Kamera.wroc` albo `Kamera.postaw`.
+- Scena strzału (`gotowa` w `init.client.luau`) buduje się w tle ok. 5 s. Na placu powstaje od razu ta dla najdalszego bramkarza, którego gracz już pokona.
 - Postać gracza: niewidoczny znacznik z Humanoidem (`serwer/Start.server.luau`), kotka rysuje `Postac.luau`. Ruch liczy klient, kolizje to listy kół i prostokątów, nie fizyka.
 
 ## Kto co robi

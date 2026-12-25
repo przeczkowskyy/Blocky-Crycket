@@ -4,7 +4,20 @@ tags: [produkcja]
 ---
 # Zadania
 
-## Teraz: baza gry ([[Polecenie Pawła 25.12.2026]])
+## Teraz: poprawki po pierwszym graniu ([[Uwagi Pawła po pierwszym graniu 25.12.2026]])
+- [x] Mapa: rząd sześciu zagród, pusty plac, ściany, trzy pasy jeden za drugim zamiast portali ✅ 2026-12-25
+- [x] Ekran: monety bez tła, pasek poziomu nad slotami, plecak po lewej, tylko zajęte sloty, plecak w kafelkach, tytuł MY BAG ✅ 2026-12-25
+- [x] Wskaźnik szczęścia mniejszy, koniczynka na miejscu; w locie małe koniczynki lecą w dużą ✅ 2026-12-25
+- [x] Szybszy kotek szybciej ładuje szczęście ✅ 2026-12-25
+- [x] Kamera na boisku obraca się swobodnie; siła bramkarza bez tła, przyklejona nad nim ✅ 2026-12-25
+- [x] Notatnik czytany jak książka, baner skilla z „1 in N” ✅ 2026-12-25
+- [x] Miejsca w zagrodzie ulepszane za monety, do 20 ✅ 2026-12-25
+- [x] Kapsuła: lepszy model, trzęsienie, orb w barwie rzadkości i wielkości peta, pet znika po pokazaniu ✅ 2026-12-25
+- [x] Inni gracze widoczni także na pasach ✅ 2026-12-25
+- [x] Dźwięki Galaxy Yarn i Cardboard Titan słychać przez cały pojedynek, bez przeskoków ✅ 2026-12-25
+- [ ] Obejrzenie poprawek przez Pawła
+
+## Baza gry ([[Polecenie Pawła 25.12.2026]])
 - [x] Pięć arkuszy: buty, bramki, zwierzaki, ikony, okna ✅ 2026-12-25
 - [x] Lobby: sześć zagród, trzy sklepy ze sprzedawcami, trzy bramy ✅ 2026-12-25
 - [x] Trzy strefy: trawa, pustynia, candy ✅ 2026-12-25
@@ -16,7 +29,8 @@ tags: [produkcja]
 - [x] Próba całej pętli w Studio, mały telefon w symulatorze ✅ 2026-12-25
 
 ## Potem
-- [ ] Własne nagrania dla Galaxy Yarn, Cardboard Titan, sklepów i kapsuły (dziś grają dźwięki wbudowane w Roblox)
+- [ ] Wgranie nagrania z własnymi okrzykami dla Galaxy Yarn i Cardboard Titan (`assets/audio/arkusz/crycket11_pojedynki.ogg`). Studio odmówiło, bo gra nie jest jeszcze na Roblox. Jak to zrobić: `swiat/strzaly_dzwiek/README.md`
+- [ ] Własne nagrania dla sklepów i kapsuły (dziś grają dźwięki wbudowane w Roblox)
 - [ ] Próba zapisu postępu po umieszczeniu gry na Roblox
 - [ ] Próba w kilka osób na jednym serwerze
 - [ ] Próba na prawdziwym telefonie i na padzie

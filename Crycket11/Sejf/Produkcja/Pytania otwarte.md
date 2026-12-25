@@ -15,7 +15,7 @@ tags: [produkcja]
 ### 2. Czy strefy mają być wspólne, z innymi graczami na boisku?
 - Prywatna: szybka, bez przeszkadzania sobie.
 - Wspólna: weselej, ale trzeba przebudować skille.
-- (Na razie prywatna, a innych widać w lobby.)
+- (Od 25.12 pośrodku: kotki innych widać na pasach, ale piłkę, bramkarza i obrońców każdy ma swoich.)
 
 **Odpowiedź:**
 

@@ -544,18 +544,18 @@ def koduj(V, N, C, T, zakres=2.5):
     return znaki(w), znaki(t)
 
 
-def luau(z, w, opis=""):
+def luau(z, w, opis="", zakres=2.5):
     il = sum(len(x[3]) for x in w.values())
     P = np.vstack([x[0] + z.staw(n) for n, x in w.items()])
     r = float(np.quantile(np.hypot(P[:, 0], P[:, 2]), 0.93))
     o = ["-- Wygenerowane przez Crycket11/modele/zwierzaki.py%s. Trójkątów: %d." % (opis, il),
          "-- v: 12 znaków na wierzchołek (położenie od stawu 3×2, normalna 3, barwa 3), t: 6 znaków na trójkąt. Czyta to Siatka.luau.",
-         "return {", '\tid = "%s", wys = %.3f, r = %.3f, zakres = 2.5, trojkaty = %d,' % (z.id, z.wys, r, il), "\tkosci = {"]
+         "return {", '\tid = "%s", wys = %.3f, r = %.3f, zakres = %s, trojkaty = %d,' % (z.id, z.wys, r, zakres, il), "\tkosci = {"]
     for n, ro, p in z.kosci:
         o.append('\t\t{ "%s", "%s", %.4f, %.4f, %.4f },' % (n, ro, *z.staw(n)))
     o += ["\t},", "\tsiatki = {"]
     for n, x in w.items():
-        v, t = koduj(*x)
+        v, t = koduj(*x, zakres=zakres)
         o.append('\t\t{ kosc = "%s"%s, v = [[%s]], t = [[%s]] },' % (n, ", stale = true" if n in z.stale else "", v, t))
     o += ["\t},", "}"]
     return "\n".join(o) + "\n", il

@@ -1,6 +1,6 @@
 -- Pisze Crycket11/narzedzia/ui_tnij3.py. Część: { obraz, x, y, szerokość, wysokość, brzegi do rozciągania }
 return {
-	okno = { "AWindow", 0, 0, 1024, 704 },
+	okno = { "AWindow", 0, 0, 1024, 704, { 500, 340, 500, 344 } },
 	kartaGreen = { "ACards", 4, 2, 1016, 190, { 190, 60, 60, 60 } },
 	kartaBlue = { "ACards", 4, 198, 1016, 190, { 190, 60, 60, 60 } },
 	kartaPink = { "ACards", 4, 394, 1016, 190, { 190, 60, 60, 60 } },
@@ -18,6 +18,9 @@ return {
 	fartZ = { "AParts", 272, 750, 440, 69, { 36, 26, 36, 26 } },
 	pasek = { "AParts", 4, 832, 500, 65, { 36, 28, 36, 28 } },
 	pasekZ = { "AParts", 512, 832, 470, 34, { 22, 18, 22, 18 } },
+	-- dopisane ręcznie (obraz C11ATile.png): jasny kafelek do barwienia i biała obwódka zaznaczenia
+	kafel = { "ATile", 0, 0, 256, 256, { 74, 74, 74, 80 } },
+	kafelO = { "ATile", 256, 0, 256, 256, { 80, 80, 80, 80 } },
 	but01 = { "ABoots", 0, 0, 256, 256 },
 	but02 = { "ABoots", 256, 0, 256, 256 },
 	but03 = { "ABoots", 512, 0, 256, 256 },

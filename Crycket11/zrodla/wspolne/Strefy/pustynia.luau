@@ -1,39 +1,40 @@
 --!optimize 2
--- STREFA PUSTYNIA: gorące piaski kociego faraona. Murek z piaskowca, dwa kamienne koty przy bramce, piramidy ze złotym czubkiem,
--- wielkie słońce, wydmy, ostańce, oaza, palmy, kaktusy i parasole nad trybunami.
+-- PAS 2, PUSTYNIA: gorące piaski kociego faraona. Murek z piaskowca, dwa kamienne koty przy bramce, schodkowe piramidy ze złotym czubkiem za ścianą,
+-- wydmy, ostańce, oaza, palmy, kaktusy i parasole nad trybunami.
 local Wspolne = game:GetService("ReplicatedStorage"):WaitForChild("Pojedynek"):WaitForChild("Wspolne")
 local S = require(Wspolne:WaitForChild("Siatki"))
+local Swiat = require(script.Parent.Parent.Swiat)
 local B = require(script.Parent.Bryly)
 local O = require(script.Parent.Ozdoby)
 local V3, CF, RGB, KAT = Vector3.new, CFrame.new, Color3.fromRGB, CFrame.Angles
-local sin, cos, pi, abs = math.sin, math.cos, math.pi, math.abs
+local sin, cos, pi = math.sin, math.cos, math.pi
 local TAU, NEON = 2 * pi, Enum.Material.Neon
+local NA_PRZOD = B.NA_PRZOD
 local los = O.los
 local BIEL, KAMIEN, JASNY, TURKUS, ZLOTO, KORAL = RGB(255, 250, 238), RGB(240, 178, 112), RGB(255, 220, 160), RGB(44, 184, 190), RGB(255, 200, 70), RGB(244, 98, 78)
-local ROWNINA = -14
+local DNO = -18 -- morze chmur, z którego wystają wydmy za ścianami
 
 local st = {
-	jasne = true, niebo = { { 0, RGB(238, 176, 104) }, { 0.45, RGB(250, 200, 136) }, { 0.5, RGB(255, 222, 160) }, { 0.535, RGB(255, 206, 140) }, { 0.59, RGB(166, 212, 204) }, { 0.70, RGB(74, 180, 220) }, { 1, RGB(34, 116, 204) } },
-	obrzeze = RGB(252, 200, 134), brzeg = RGB(255, 222, 156), krople = 2.4,
-	warstwy = { RGB(232, 146, 90), RGB(250, 190, 122), RGB(214, 112, 76), RGB(180, 88, 70) },
+	ziemia = RGB(252, 200, 134), brzeg = RGB(255, 226, 164), mur = "murP", wieza = { trzon = JASNY, pas = TURKUS, kula = ZLOTO },
+	szyld = { y = 11.05, z = -2.5, tlo = RGB(48, 150, 164) }, sciezka = { TURKUS, RGB(255, 226, 176), RGB(240, 178, 112) },
 	linie = RGB(255, 254, 246), pasy = { RGB(255, 206, 142), RGB(248, 180, 112) }, punkt = { TURKUS, BIEL, TURKUS },
 	trybuny = { RGB(236, 166, 104), RGB(208, 128, 84) },
 	futra = { RGB(244, 150, 66), RGB(250, 240, 230), RGB(120, 100, 116), RGB(196, 140, 92), RGB(250, 214, 150), RGB(92, 74, 92) },
 	koszulki = { TURKUS, KORAL, BIEL, ZLOTO, RGB(96, 120, 230) }, flaga = TURKUS, cien = RGB(120, 62, 52),
-	SWIATLO = { Brightness = 1.4, Ambient = RGB(166, 150, 150), OutdoorAmbient = RGB(166, 150, 150) },
-	ozdoby = { "kaktus", "palma", "skala", "mesa", "wzgorze", "trawka" },
+	ozdoby = { "kaktus", "palma", "skala", "mesa", "trawka" },
 }
+function st.slupek(w, cf, nr)
+	w("kamien", KAMIEN):cien(0.74, 1):pudlo(cf * CF(0, 0.85, 0), V3(1.1, 2.0, 1.1), 0.2)
+	w("czapka", JASNY):cien(0.86, 1):pudlo(cf * CF(0, 1.95, 0), V3(1.4, 0.4, 1.4), 0.16)
+	w(if nr % 2 == 0 then "pas" else "kula", if nr % 2 == 0 then TURKUS else ZLOTO):cien(0.8, 1):kula(cf * CF(0, 2.45, 0), V3(0.8, 0.8, 0.8), 10, 7)
+end
+function st.przeslo(w, a, b)
+	local m, d = (a + b) / 2, (b - a).Magnitude
+	w("czapka", JASNY):cien(0.80, 1):pudlo(CF(m + V3(0, 0.5, 0)), V3(0.7, 1.2, d), 0.12)
+	w("pas", TURKUS):cien(0.9, 1):pudlo(CF(m + V3(0, 1.17, 0)), V3(0.86, 0.26, d), 0.1)
+end
 
 function st.wzory(k)
-	k.wzor("slupekP", function(w)
-		w("kamien", KAMIEN):cien(0.74, 1):pudlo(CF(0, 0.85, 0), V3(1.1, 2.0, 1.1), 0.2)
-		w("czapka", JASNY):cien(0.86, 1):pudlo(CF(0, 1.95, 0), V3(1.4, 0.4, 1.4), 0.16)
-		w("kula", ZLOTO):cien(0.8, 1):kula(CF(0, 2.45, 0), V3(0.8, 0.8, 0.8), 12, 8)
-	end)
-	k.wzor("murekP", function(w) -- odcinek długości 1
-		w("mur", RGB(248, 192, 126)):cien(0.76, 1):pudlo(CF(0, 0.5, 0), V3(0.7, 1.2, 1), 0.12)
-		w("pas", TURKUS):cien(0.9, 1):pudlo(CF(0, 1.17, 0), V3(0.86, 0.26, 1), 0.1)
-	end)
 	k.wzor("posag", function(w) -- siedzący kot, wys. 11.4 z cokołem, przód w −Z
 		w("cokol", RGB(226, 150, 96)):cien(0.76, 1):pudlo(CF(0, 0.75, 0), V3(6, 1.7, 7), 0.3)
 		w("pas", TURKUS):cien(0.9, 1):pudlo(CF(0, 1.72, 0), V3(5.6, 0.4, 6.6), 0.18)
@@ -65,7 +66,11 @@ function st.wzory(k)
 			local a, y0, y1 = 1 - i * 0.104, i / n * 0.86, (i + 1) / n * 0.86
 			w(if i % 2 == 0 then "a" else "b", if i % 2 == 0 then RGB(250, 190, 118) else RGB(240, 170, 100)):cien(0.86, 1):placek(CF(), B.prost(a, a, 0.03, 2), { { -0.01, y0 - 0.02 }, { 0, y0 }, { 0, y1 - 0.012 }, { -0.012, y1 } })
 		end
-		w("a"):pudlo(CF(0, 0.38, -0.86) * KAT(0.86, 0, 0), V3(0.24, 1.18, 0.10), 0.02) -- schody w górę
+		for i = 0, 2 * n - 1 do -- schody: dwa stopnie na każdy poziom, wsunięte w ścianę
+			local a, y = 1 - (i // 2) * 0.104, (i + 1) / (2 * n) * 0.86
+			local d = if i % 2 == 0 then 0.10 else 0.05
+			w("schody", RGB(255, 214, 146)):cien(0.9, 1):pudlo(CF(0, y - 0.03, -a - d / 2 + 0.02), V3(0.26, 0.06, d + 0.04), 0.008)
+		end
 		w("czubek", ZLOTO):cien(0.82, 1):toczone(CF(0, 0.85, 0) * KAT(0, pi / 4, 0), { { 0.20, 0 }, { 0.02, 0.19 }, { 0, 0.2 } }, 4)
 		w("wejscie", RGB(110, 52, 70)):pudlo(CF(0, 0.09, -1.16), V3(0.17, 0.2, 0.1), 0.02)
 	end)
@@ -107,62 +112,78 @@ function st.wzory(k)
 		p.a[1] = 0.75 -- środek poświaty, brzeg niżej
 		for i = 2, #p.p do p.a[i] = 0 end
 	end)
+	k.wzor("bramapustynia", function(w)
+		for _, x in { -1, 1 } do
+			for i, q in { { 4.4, 1.4 }, { 3.7, 2.5 }, { 3.5, 2.5 }, { 3.3, 2.5 }, { 3.9, 1.1 } } do
+				local y = ({ 0.6, 2.5, 5.0, 7.5, 9.3 })[i]
+				w(if i % 2 == 1 then "a" else "b", if i % 2 == 1 then RGB(226, 140, 84) else RGB(250, 190, 116)):cien(0.84, 1):pudlo(CF(x * 6.7, y, 0) * KAT(0, 0.03 * sin(i * 4 + x), 0), V3(q[1], q[2] + 0.1, q[1]), 0.32)
+			end
+			w("znak", RGB(70, 190, 200)):lapa(CF(x * 6.7, 5.0, -1.78) * NA_PRZOD, 1.0, 0.24, 10)
+			-- uszy
+			w("b"):placek(CF(x * 4.0, 13.4, 0) * KAT(-pi / 2, 0, 0) * KAT(0, -x * 0.2, 0), B.gwiazda(3, 2.7, 1.55, 21), { { -0.4, -0.9 }, { 0, -0.6 }, { 0, 0.6 }, { -0.4, 0.9 } })
+			w("ucho", RGB(255, 128, 110)):placek(CF(x * 4.0, 13.3, -0.86) * KAT(-pi / 2, 0, 0) * KAT(0, -x * 0.2, 0), B.gwiazda(3, 1.5, 0.85, 15), { { -0.1, -0.2 }, { 0, 0 }, { -0.1, 0.2 } })
+		end
+		w("b"):pudlo(CF(0, 11.0, 0), V3(18.4, 2.5, 4.2), 0.5, 2)
+		w("a"):pudlo(CF(0, 12.4, 0), V3(13.6, 0.7, 3.6), 0.25)
+		w("b"):pudlo(CF(0, 13.2, 0), V3(8.8, 1.6, 2.6), 0.5, 2)
+		for i = 0, 6 do w("znak"):pudlo(CF(-7.8 + 2.6 * i, 10.2, -2.1), V3(1.5, 0.5, 0.3), 0.12) end
+		w("oko", RGB(255, 186, 70), NEON):kula(CF(0, 13.3, -1.3), V3(1.5, 1.5, 0.5), 14, 7)
+	end)
 end
 
 function st.buduj(c)
-	local k, W = c.k, c.W
-	local function daj(n, x, z, sk, obr, kol, cien)
-		if cien then k.cien(CF(x, 0, z), cien * sk, cien * sk) end
-		return k.daj(n, CF(x, 0, z) * KAT(0, obr or 0, 0), sk, kol)
-	end
-	c.plot(6.5, function(p, nr) k.daj("slupekP", CF(p), nil, { kula = if nr % 2 == 0 then TURKUS else ZLOTO }) k.cien(CF(p), 1.1, 1.1, 0.3) end,
-		function(a, b) k.daj("murekP", CFrame.lookAt((a + b) / 2, b), V3(1, 1, (b - a).Magnitude)) end)
-
+	local k, daj = c.k, c.daj
 	for _, x in { -1, 1 } do
-		daj("posag", x * 20, W.z0 + 4.6, 1.12, pi + x * 0.22)
-		k.cien(CF(x * 20, 0, W.z0 + 4.6), 4.8, 5.2, 0.42)
-		daj("pochodnia", x * 14.4, -39.2, 1.1, 0, nil, 1.1)
-		local pl = CF(x * 14.4, 3.7, -39.2)
-		c.rusza(k.daj("ogien", pl, 1.1), function(t) return pl * KAT(0.10 * sin(t * 7 + x), t * 2.2, 0.12 * sin(t * 9.3 + x * 2)) end)
-		for i = 0, 3 do daj("parasol", x * 36.6, -14 + i * 17.4, 1.0, i, { a = ({ TURKUS, KORAL })[(i + (if x > 0 then 1 else 0)) % 2 + 1] }) end
-		-- z tyłu tylko niskie: stoi tam kamera
-		for i, q in { { 17, 65.5, 1.0 }, { 35.6, 60, 0.95 }, { 34.8, 49.6, 0.8 }, { 29, 66, 0.7 } } do daj("skala", x * q[1], q[2], q[3], x * 1.1 * i, nil, 2) end
-		for i, q in { { 33.4, 54, 0.44 }, { 24, 66, 0.4 } } do daj("kaktus", x * q[1], q[2], q[3], x * i, nil, 1.5) end
-		for i = 0, 4 do daj("trawka", x * 29.1, -17 + i * 14.5 + 2 * los(i, 41), 1.0, i, { lisc = RGB(176, 190, 84) }) end
+		c.K.zaslona(daj("posag", x * 35.5, -41, 1.2, pi + x * 0.42).cz, V3(x * 35.5, 0, -41 + c.zl), 4, 11, 4)
+		k.cien(CF(x * 35.5, 0, -41), 5, 5.4, 0.42)
+		daj("pochodnia", x * 29.6, -33.4, 1.15, 0, nil, 1.1)
+		local pl = CF(x * 29.6, 3.8, -33.4)
+		c.rusza(k.daj("ogien", pl, 1.15), function(t) return pl * KAT(0.10 * sin(t * 7 + x), t * 2.2, 0.12 * sin(t * 9.3 + x * 2)) end)
+		for i = 0, 3 do daj("parasol", x * 38.4, -14 + i * 17.4, 1.05, i, { a = ({ TURKUS, KORAL })[(i + (if x > 0 then 1 else 0)) % 2 + 1] }) end
+		-- przy wejściu tylko niskie: stoi tam kamera
+		for i, q in { { 33, 65, 1.0 }, { 38, 55, 0.95 }, { 31.6, 51, 0.7 }, { 44, 62, 1.3 } } do daj("skala", x * q[1], q[2], q[3], x * 1.1 * i, nil, 2) end
+		for i, q in { { 35.4, 57.6, 0.46 }, { 40.4, 66, 0.5 } } do daj("kaktus", x * q[1], q[2], q[3], x * i, nil, 1.5) end
 	end
-	-- lewy róg: oaza z palmami; prawy róg: skały i kaktusy
-	k.daj("oaza", CF(-32.4, 0, -33.6) * KAT(0, 0.5, 0), 1.0)
-	daj("palma", -36.4, -37.6, 1.5, 2.6, nil, 1.4)
-	daj("palma", -28.6, -41.6, 1.25, 0.6, nil, 1.4)
-	daj("palma", -36.2, -26.6, 1.15, -0.8, nil, 1.4)
-	for i, q in { { -28.8, -38 }, { -34, -29.2 }, { -36.8, -32 } } do daj("trawka", q[1], q[2], 1.6, i * 2, { lisc = RGB(110, 190, 90) }) end
-	daj("skala", 34.4, -40.4, 1.7, 0.5, nil, 2)
-	daj("skala", 30.4, -42.8, 1.1, 1.8, nil, 2)
-	daj("kaktus", 35.6, -32.8, 1.5, 0.3, nil, 1.5)
-	daj("kaktus", 30.6, -36.4, 1.05, 1.2, nil, 1.5)
-	daj("palma", 36.4, -25.8, 1.2, 2.6, nil, 1.4)
-	daj("skala", -25.8, -44.2, 0.9, 1, nil, 2)
+	for _, z in { 40, -20 } do
+		c.drobne(z, function()
+			for _, x in { -1, 1 } do for i = 0, 3 do daj("trawka", x * 28.9, z - 22 + i * 14.5 + 2 * los(i, 41), 1.15, i, { lisc = RGB(176, 190, 84) }) end end
+		end)
+	end
+	-- wydmy między trybunami a ścianą; po lewej oaza z palmami, po prawej ostańce
+	local J1, J2, S1 = RGB(255, 214, 142), RGB(244, 188, 112), RGB(238, 172, 102)
+	for _, q in { { -61, 36, 21, 5.4, J1 }, { 60, 26, 22, 6.2, J2 }, { 60, -8, 19, 4.2, J1 }, { -63, 64, 15, 3.2, J2 }, { 64, 62, 16, 3.6, J1 }, { -62, -44, 16, 3.4, J2 } } do
+		k.daj("wzgorze", CF(q[1], -0.2, q[2]) * KAT(0, q[2] * 0.7, 0), V3(q[3], q[4], q[3] * 0.8), { z = q[5] })
+	end
+	k.daj("oaza", CF(-54, -0.1, -3) * KAT(0, 1.35, 0), 1.9)
+	for i, q in { { -46, -14, 1.7 }, { -63, -11, 2.0 }, { -47, 9, 1.5 }, { -64, 8, 1.8 }, { -60, 15, 1.4 }, { 44, -22, 1.6 } } do daj("palma", q[1], q[2], q[3], i * 2.3, nil, 1.4) end
+	for i, q in { { -47.4, -6 }, { -60, -14.4 }, { -61.6, 2 }, { -50, 11 } } do daj("trawka", q[1], q[2], 2.2, i * 2, { lisc = RGB(110, 190, 90) }) end
+	for i, q in { { 62, -30, 1.25, 0 }, { 52, -44, 0.9, 0 }, { 64, 46, 1.0, 2.0 }, { -65, -28, 1.15, 0 } } do
+		k.daj("mesa", CF(q[1], q[4] - 0.3, q[2]) * KAT(0, i * 1.3, 0), V3(q[3], q[3] * (0.9 + 0.35 * los(i, 51)), q[3]))
+		k.cien(CF(q[1], 0, q[2]), 5 * q[3], 4.4 * q[3], 0.36)
+	end
+	for i, q in { { 48, -30, 1.7 }, { 42.4, -50, 1.3 }, { -47, -30, 1.5 }, { -44, -49, 1.7 }, { -52, 26, 1.2 } } do daj("skala", q[1], q[2], q[3], i * 1.3, nil, 2) end
+	for i, q in { { 47, 6, 1.7, 0 }, { 57, 24, 1.8, 5.4 }, { 66, 10, 1.5, 1 }, { 50, 42, 1.3, 1.4 }, { -58, 38, 1.8, 5 }, { -50, 50, 1.3, 0.6 }, { 56, -16, 1.4, 2.4 }, { -55, -47, 1.4, 2 } } do
+		daj("kaktus", q[1], q[2], q[3], i * 1.9, nil, if q[4] == 0 then 1.5 else nil, q[4])
+	end
 
-	-- dookoła: piaski, wydmy, piramidy, ostańce, słońce
-	k.b(V3(2, 1084, 1084), RGB(255, 200, 132), CF(0, ROWNINA - 1, -260) * KAT(0, 0, pi / 2), B.WALEC)
-	local J1, J2, S1, S2, D1, D2 = RGB(252, 208, 134), RGB(244, 188, 112), RGB(238, 172, 102), RGB(250, 198, 124), RGB(244, 180, 130), RGB(250, 200, 150)
-	for _, q in { -- x, z, promień, wysokość, barwa
-		{ -84, -96, 66, 13, J2 }, { 86, -100, 70, 15, J1 }, { -6, -118, 60, 7, J1 }, { -132, -40, 74, 18, J1 }, { 134, -36, 76, 17, J2 },
-		{ -132, 64, 84, 20, J2 }, { 132, 70, 86, 21, J1 }, { -62, 150, 92, 21, J1 }, { 62, 154, 90, 24, J2 }, { 2, 196, 110, 32, S1 },
-		{ -180, -180, 120, 30, S1 }, { 30, -230, 130, 18, S2 }, { 190, -190, 120, 32, S1 }, { -230, -30, 120, 36, S2 }, { 232, -20, 120, 36, S1 },
-		{ -260, -350, 190, 42, D1 }, { -40, -400, 200, 34, D2 }, { 220, -370, 190, 46, D1 },
-	} do k.daj("wzgorze", CF(q[1], ROWNINA - 0.6, q[2]) * KAT(0, q[2] * 0.7, 0), V3(q[3], q[4], q[3] * 0.62), { z = q[5] }) end
-	k.daj("piramida", CF(-46, ROWNINA - 2, -196) * KAT(0, pi - 0.24, 0), V3(50, 56, 50))
-	k.daj("piramida", CF(54, ROWNINA - 2, -250) * KAT(0, pi + 0.22, 0), V3(42, 47, 42), { a = RGB(252, 200, 140), b = RGB(244, 182, 122) })
-	k.daj("piramida", CF(-124, ROWNINA - 2, -300) * KAT(0, pi - 0.1, 0), V3(44, 48, 44), { a = RGB(252, 204, 150), b = RGB(246, 188, 134) })
-	for i, q in { { 82, -5, -118, 2.7 }, { 112, -4, -140, 3.6 }, { -96, -4, -112, 2.6 }, { -132, 0, -150, 3.4 }, { 146, -6, -230, 5.2 }, { -210, -4, -240, 5.4 }, { 160, 0, -60, 3.2 }, { -160, 0, -50, 3.6 }, { -120, 0, 96, 3.4 }, { 118, 2, 110, 3.6 }, { 30, 2, 170, 3.2 } } do
-		k.daj("mesa", CF(q[1], q[2] - 3, q[3]) * KAT(0, i * 1.3, 0), V3(q[4], q[4] * (0.8 + 0.5 * los(i, 51)), q[4]))
+	-- za ścianami: piramidy, wydmy i ostańce wystają z chmur; słońce wisi tylko nad pustynią
+	k.daj("piramida", CF(-172, DNO - 2, -34) * KAT(0, -pi / 2 + 0.3, 0), V3(66, 84, 66))
+	k.daj("piramida", CF(-150, DNO - 2, 62) * KAT(0, -pi / 2 - 0.2, 0), V3(40, 52, 40), { a = RGB(252, 200, 140), b = RGB(244, 182, 122) })
+	k.daj("piramida", CF(188, DNO - 2, 20) * KAT(0, pi / 2 - 0.2, 0), V3(56, 72, 56), { a = RGB(252, 204, 150), b = RGB(246, 188, 134) })
+	for _, q in { { -112, 10, 42, 12, J1 }, { 112, 48, 44, 13, J2 }, { 116, -20, 46, 14, J1 }, { -118, -56, 40, 10, J2 }, { -270, 10, 110, 34, S1 }, { 290, -30, 120, 38, S1 } } do
+		k.daj("wzgorze", CF(q[1], DNO - 2, q[2]) * KAT(0, q[2] * 0.7, 0), V3(q[3] * 1.3, q[4] - DNO + 2, q[3] * 1.1), { z = q[5] })
 	end
-	for i, q in { { 62, -5, -98, 2.2 }, { 50, -8.5, -92, 1.8 }, { -58, -6.5, -92, 2.2 }, { -108, -1, -80, 2.4 }, { 24, -9.4, -112, 1.7 }, { -30, -9.6, -108, 1.8 } } do
-		k.daj(if i % 3 == 0 then "palma" else "kaktus", CF(q[1], q[2], q[3]) * KAT(0, i * 1.7, 0), q[4])
+	for i, q in { { 120, -56, 3.2 }, { 142, 60, 3.6 }, { -122, 30, 3.0 }, { -230, 70, 5 }, { 240, -70, 5.4 } } do
+		k.daj("mesa", CF(q[1], DNO + 8, q[2]) * KAT(0, i * 1.3, 0), V3(q[3], q[3] * (0.9 + 0.4 * los(i, 52)), q[3]))
 	end
-	local sl = CF(14, 44, -640)
-	c.rusza(k.daj("slonce", sl, 34), function(t) return sl * CF(0, 0.8 * sin(t * 0.4), 0) end)
-	O.chmury(k, { { -190, 60, -380, 9 }, { 170, 66, -400, 10 }, { -70, 120, -250, 9 }, { 110, 130, -240, 10 }, { -170, 110, -40, 10 }, { 180, 112, 30, 10 }, { 0, 110, 190, 11 } }, RGB(255, 248, 232), RGB(255, 226, 196))
+	local cz = k.daj("slonce", CF(), 40).cz
+	for _, p in cz do -- słońce prowadzi Swiat razem z niebem
+		p.Transparency = 1
+		local i = table.find(k.cz, p)
+		table.remove(k.cz, i)
+		table.remove(k.cf, i)
+	end
+	Swiat.slonce(cz)
+	O.chmury(k, { { -158, -12, -90, 13 }, { 160, -12, -84, 13 }, { 156, -13, 86, 14 }, { -210, 74, 30, 11 }, { 220, 82, -10, 12 } }, RGB(255, 248, 232), RGB(255, 226, 196))
 end
 return st

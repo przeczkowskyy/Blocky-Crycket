@@ -107,9 +107,19 @@ def dzwiek(nazwa, od=None, do=None, tempo=1.0, wspak=False, cieplo=0.0, gora=0.0
 
 
 def sciezka(strzal):
-    D, lista, uderzenia = STRZALY[strzal]
+    tor = suma(*STRZALY[strzal])
+    x = wyrownaj(tor, kiedy.WZMOCNIENIE_DB)
+    return wyrownaj(tor, kiedy.WZMOCNIENIE_DB + CEL_LUFS - glosnosc_calosci(x))
+
+
+def suma(D, lista, uderzenia, pod=None, pod_glosem=kiedy.POD_GLOSEM, przed=0.09, zejscie=0.07):
+    """Wszystkie zdarzenia razem, przed ogranicznikiem. `pod`: (od, do) — tam cichnę także pod cudzy okrzyk z innego toru.
+    uderzenia: chwile albo (chwila, ile zostaje z reszty); `przed`: ile sekund wcześniej zaczyna się cichnięcie, `zejscie`: ile trwa."""
+    obcy = pod
     n = int(round(D * SR))
     tor, glosy, pod = np.zeros((n, 2)), np.zeros((n, 2)), np.zeros(n)
+    if obcy:
+        pod[int(obcy[0] * SR): int(obcy[1] * SR)] = 1
     pamiec = {}
     for t, nazwa, db, opcje in lista:
         klucz = (nazwa, tuple(sorted(opcje.items(), key=str)))
@@ -122,17 +132,16 @@ def sciezka(strzal):
         i = (int(round(start * SR)) + np.arange(len(x))) % n  # ogon z końca pętli wchodzi w początek
         g = np.full(len(x), 10 ** (db / 20))
         for h in uderzenia:  # tuż przed wielkim uderzeniem wszystko, co grało, cichnie i robi mu miejsce
+            h, zostaje = h if isinstance(h, tuple) else (h, kiedy.CISZEJ)
             if start + 0.08 < h and not opcje.get("bez_ciszy"):
-                g *= 1 - (1 - kiedy.CISZEJ) * np.clip((np.arange(len(x)) / SR + start - h + 0.09) / 0.07, 0, 1)
+                g *= 1 - (1 - zostaje) * np.clip((np.arange(len(x)) / SR + start - h + przed) / zejscie, 0, 1)
         k = (pan + 1) * np.pi / 4
         if opcje.get("glos"):  # słowa mają być zrozumiałe: reszta cichnie pod głosem
             np.maximum.at(pod, i, np.minimum(1, obwiednia(x, 0.08) / (0.25 * obwiednia(x, 0.08).max())))
         np.add.at(glosy if opcje.get("glos") or opcje.get("nad") else tor, i, np.stack([x * np.cos(k), x * np.sin(k)], 1) * g[:, None] * np.sqrt(2) * 0.9)
     okno = signal.windows.hann(int(0.16 * SR) | 1)
     pod = signal.fftconvolve(np.tile(pod, 3), okno / okno.sum(), "same")[n: 2 * n]
-    tor = tor * (1 - (1 - kiedy.POD_GLOSEM) * np.clip(pod, 0, 1))[:, None] + glosy
-    x = wyrownaj(tor, kiedy.WZMOCNIENIE_DB)
-    return wyrownaj(tor, kiedy.WZMOCNIENIE_DB + CEL_LUFS - glosnosc_calosci(x))
+    return tor * (1 - (1 - pod_glosem) * np.clip(pod, 0, 1))[:, None] + glosy
 
 
 def glosnosc_calosci(x):
@@ -147,10 +156,9 @@ def glosnosc_calosci(x):
     return -0.691 + 10 * np.log10(m.mean())
 
 
-def wyrownaj(tor, db):
-    """Łagodny ogranicznik szczytów (kolowo, żeby pętla nie miała szwu) i głośność całości."""
+def wyrownaj(tor, db, sufit=10 ** (-3.5 / 20)):
+    """Łagodny ogranicznik szczytów (kolowo, żeby pętla nie miała szwu) i głośność całości; sufit ma zapas na OGG."""
     tor = tor * 10 ** (db / 20)
-    sufit = 10 ** (-3.5 / 20)  # zapas na szczyty między próbkami i na OGG
     m = int(0.006 * SR) | 1
     szczyt = np.abs(tor).max(1)
     kolo = np.concatenate([szczyt[-SR:], szczyt, szczyt[:SR]])

@@ -8,14 +8,18 @@ Układ rysuje agent, elementy wymienił Paweł.
 
 | Ekran | Elementy | Stan |
 |---|---|---|
-| **Lobby** | monety, siła i pasek poziomu w lewym dolnym rogu, sloty 1–9 na dole, przycisk ekwipunku | działa w Studio |
+| **Plac** | monety bez tła i przycisk plecaka po lewej, siła w lewym dolnym rogu, sloty na dole (tylko zajęte), nad nimi pasek poziomu | działa w Studio |
 | **Sklep** (3) | cztery karty na stronę, przewijanie, cena, BUY / EQUIP | działa w Studio |
-| **Ekwipunek** | zakładki: skille, notatniki, buty, bramki, zwierzaki | działa w Studio |
+| **Ekwipunek** | zakładki: skille, notatniki, buty, bramki, zwierzaki; wszystko w kafelkach; w zwierzakach zakup miejsca w zagrodzie | działa w Studio |
 | **Boisko** | wskaźnik szczęścia u góry, przycisk strzału, wymagana siła nad bramkarzem | działa w Studio |
-| **Notatnik** | literki układające się w nazwę, angielska nazwa, „1 in N” | działa w Studio |
+| **Notatnik** | baner skilla: znaki u góry, pod nimi angielska nazwa, na końcu „1 in N” | działa w Studio |
 | **Kapsuła** | rosnące „1 in N”, nazwa, wariant, wielkość, monety na sekundę | działa w Studio |
 
-Wszystko ma działać na telefonie, klawiaturze i padzie. Sprawdzone: klawiatura i mały telefon w symulatorze (25.12.2026). Niesprawdzone: prawdziwy telefon i pad.
+Wszystko ma działać na telefonie, klawiaturze i padzie. Sprawdzone: klawiatura, a w symulatorze dwa telefony i iPad (25.12.2026). Niesprawdzone: prawdziwy telefon i pad.
 
-- Na telefonie pasek pokazuje tylko zajęte sloty, najwyżej sześć; reszta jest w plecaku.
-- Na dole zawsze jedno zdanie, co teraz zrobić, a w lobby strzałka nad celem.
+- Pasek pokazuje tylko zajęte sloty; na telefonie najwyżej sześć, reszta jest w plecaku.
+- Na dole zawsze jedno zdanie, co teraz zrobić, a na placu strzałka nad celem.
+- Na telefonie siła kopnięcia stoi pod monetami, plecak obok nich u góry, a Home pod plecakiem, z dala od gałki.
+- „SKILL LUCK ×2” i „×1.8 FAST” (tempo z butów) stoją po prawej stronie wskaźnika szczęścia.
+- Siła bramkarza to sama ikona, liczba i nazwa, przyklejone nad nim. Poza ekranem znika.
+- W zwierzakach: ile jest w zagrodzie, BEST PETS i „+1 SLOT” z ceną.

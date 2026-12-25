@@ -35,12 +35,14 @@ K.BRAMKI = {
 }
 
 K.RZADKOSCI = {
-	common = { nazwa = "COMMON", kolor = RGB(190, 196, 214), nr = 1 },
+	common = { nazwa = "COMMON", kolor = RGB(186, 190, 202), nr = 1 },
 	uncommon = { nazwa = "UNCOMMON", kolor = RGB(110, 226, 120), nr = 2 },
 	rare = { nazwa = "RARE", kolor = RGB(84, 176, 255), nr = 3 },
-	epic = { nazwa = "EPIC", kolor = RGB(255, 110, 220), nr = 4 },
+	epic = { nazwa = "EPIC", kolor = RGB(178, 96, 255), nr = 4 },
 	legendary = { nazwa = "LEGENDARY", kolor = RGB(255, 200, 60), nr = 5 },
 }
+-- Żaden zwierzak nie jest „rare” z rodzaju: tę klasę (Wzory.klasa) ma ten, kto jest co najmniej tyle razy rzadszy od zwykłego „uncommon” swojej strefy
+K.RARE = 3
 -- szczescie: mnożnik szczęścia; sila: dodaje się do siły kopnięcia. id = folder w Pojedynek/Ataki
 K.SKILLE = {
 	{ id = "zwykly", nazwa = "Plain Kick", rzadkosc = "common", szczescie = 1, sila = 0, zawsze = true },
@@ -57,11 +59,11 @@ K.NOTATNIKI = {
 	{ id = "notes3", nazwa = "Ancient Notebook", tier = 3, cena = 2.5e8, szanse = { klebek = 25, czas = 45, zycia = 26, smok = 4 } },
 }
 
--- obrona: folder w Pojedynek/Obrony; maks: największy mnożnik szczęścia; droga: ile studów biegu ładuje go do pełna
+-- obrona: folder w Pojedynek/Obrony; maks: największy mnożnik szczęścia; droga: ile studów biegu bez butów ładuje go do pełna (w butach mniej, patrz K.PED)
 K.STREFY = {
-	{ id = "trawa", nazwa = "MEADOW PITCH", sila = 25, obrona = "zwykla", bramkarz = "Rookie Keeper", maks = 3, droga = 200, obroncy = 1 },
-	{ id = "pustynia", nazwa = "DESERT ARENA", sila = 6000, obrona = "twierdza", bramkarz = "Lucky Fortress", maks = 6, droga = 320, obroncy = 2 },
-	{ id = "candy", nazwa = "CANDY STADIUM", sila = 900000, obrona = "tytan", bramkarz = "Cardboard Titan", maks = 12, droga = 420, obroncy = 3 },
+	{ id = "trawa", nazwa = "MEADOW PITCH", sila = 25, obrona = "zwykla", bramkarz = "Rookie Keeper", maks = 3, droga = 220, obroncy = 1 },
+	{ id = "pustynia", nazwa = "DESERT ARENA", sila = 6000, obrona = "twierdza", bramkarz = "Lucky Fortress", maks = 6, droga = 380, obroncy = 2 },
+	{ id = "candy", nazwa = "CANDY STADIUM", sila = 900000, obrona = "tytan", bramkarz = "Cardboard Titan", maks = 12, droga = 620, obroncy = 3 },
 }
 
 -- szansa: „1 in N” bez szczęścia; dochod: monety na sekundę zwykłego zwierzaka
@@ -101,7 +103,9 @@ K.POZIOM = { xp = 10, przyrost = 5, sila = 0.01 } -- kopnięcia do 2. poziomu, o
 K.STRZAL = { odstep = 3, zapas = 1.1, sekundy = 0.75 }
 K.LOSOWANIE = { wariant = 0.5, rozmiar = 0.5 } -- wykładnik: jak mocno szczęście działa na wariant i wielkość (1 = tak jak na zwierzaka)
 K.SPRZEDAZ = 60 -- zwierzaka sprzedaje się za tyle sekund jego dochodu
-K.MIEJSCA = 10 -- zwierzaki w zagrodzie
+K.MIEJSCA, K.MIEJSCA_MAKS = 5, 20 -- zwierzaki w zagrodzie: na początku i po wszystkich ulepszeniach
+K.CENY_MIEJSC = { 250, 750, 2500, 8000, 25000, 100000, 500000, 2.5e6, 1e7, 4e7, 2.5e8, 4e9, 4e10, 2.5e11, 1e12 } -- za 6., 7., … 20. miejsce
+K.PED = 2.5 -- jak mocno szybkość ładuje szczęście: 1 = tylko od drogi; 2.5 = buty +10% ładują ×1.27, +33% ×2.04, +80% ×4.35 szybciej niż bez butów
 K.PLECAK = 100 -- zwierzaki w plecaku; gdy brakuje miejsca, najsłabszy sprzedaje się sam
 K.NOTESY = 40 -- nieotwarte notatniki
 K.GRACZE = 6 -- tyle jest zagród

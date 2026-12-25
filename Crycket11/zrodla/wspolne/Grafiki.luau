@@ -5,6 +5,7 @@ return {
 	ACards = "rbxassetid://130442078906394",
 	AGoals = "rbxassetid://86089783825428",
 	AIcons = "rbxassetid://73293702549810",
+	ATile = "rbxassetid://133357794831430", -- jasny kafelek do barwienia i obwódka zaznaczenia
 	AParts = "rbxassetid://105488827458019",
 	APets = "rbxassetid://95656274430132",
 	AWindow = "rbxassetid://80900026483217",
@@ -36,4 +37,9 @@ return {
 	Slot3 = "rbxassetid://108173895279869",
 	Star = "rbxassetid://130827805404073",
 	Window = "rbxassetid://86454627483264",
+	baner_czas = "rbxassetid://76792040401984", -- baner skilla w notatniku
+	baner_dzwiek = "rbxassetid://72417115805405", -- baner skilla w notatniku
+	baner_klebek = "rbxassetid://123935298950956", -- baner skilla w notatniku
+	baner_smok = "rbxassetid://125131151601303", -- baner skilla w notatniku
+	baner_zycia = "rbxassetid://133811000362386", -- baner skilla w notatniku
 }

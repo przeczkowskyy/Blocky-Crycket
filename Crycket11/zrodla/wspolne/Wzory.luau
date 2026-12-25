@@ -42,7 +42,17 @@ function W.xpMax(poziom)
 	return K.POZIOM.xp + K.POZIOM.przyrost * (poziom - 1)
 end
 
+-- cena następnego miejsca w zagrodzie; nil, gdy jest już ich najwięcej
+function W.cenaMiejsca(miejsca)
+	return if miejsca < K.MIEJSCA_MAKS then K.CENY_MIEJSC[miejsca - K.MIEJSCA + 1] else nil
+end
+
 ---------------------------------------------------------------- szczęście i strzał
+-- ile „drogi” na sekundę daje bieg z tą szybkością: szybszy kotek ładuje szczęście więcej niż proporcjonalnie, wolniejszy niż bez butów zwyczajnie
+function W.ladowanie(predkosc)
+	local v = max(0, predkosc)
+	return v * max(1, v / K.GRACZ.szybkosc) ^ (K.PED - 1)
+end
 -- szczęście nabite po przebiegnięciu `droga` studów: od ×1 równo w górę do maksimum strefy
 function W.nabite(strefa, droga)
 	local s = wpis("STREFY", strefa)
@@ -117,6 +127,23 @@ function W.napisSzansy(n)
 	return "1 in " .. (if n < 10 and n % 1 ~= 0 then string.format("%.1f", n) else Liczby.skrot(n))
 end
 
+-- klasa całego zwierzaka 1–5 (nr z K.RZADKOSCI). Od niej zależy barwa orbu z kapsuły. Liczy się z tego samego N, które gracz widzi w napisie „1 in N”:
+-- 5 = rzadki co najmniej jak zwykła legenda jego strefy, 4 = jak zwykły epic, 3 = K.RARE razy rzadszy od zwykłego uncommon,
+-- 2 = rzadszy od zwykłego commona, 1 = zwykły common (small albo normal). W jednej strefie większe N nigdy nie ma więc niższej klasy.
+local progi = {} -- [strefa] = { [klasa] = najmniejsze N }
+for _, s in K.STREFY do progi[s.id] = {} end
+for _, p in K.PETY do progi[p.strefa][K.RZADKOSCI[p.rzadkosc].nr] = W.szansa(p.id) end
+for _, g in progi do g[3] = g[3] or g[2] * K.RARE end
+function W.klasaSzansy(strefa, n) -- klasa samego N w tej strefie, np. dla liczb migających w czasie losowania
+	local g = progi[wpis("STREFY", strefa).id]
+	for nr = 5, 3, -1 do
+		if g[nr] and n >= g[nr] then return nr end
+	end
+	return if n > g[1] then 2 else 1
+end
+function W.klasa(id, wariant, rozmiar)
+	return W.klasaSzansy(K.wg.PETY[id].strefa, W.szansa(id, wariant, rozmiar))
+end
 -- monety na sekundę
 function W.dochod(id, wariant, rozmiar)
 	local w, r = K.wg.WARIANTY[wariant or "zwykly"], K.wg.ROZMIARY[rozmiar or "normal"]

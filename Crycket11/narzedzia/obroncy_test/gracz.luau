@@ -91,7 +91,7 @@ local function proba(strefa, szyb, kto, ziarno)
 			local d = 2.0 + 0.95 * bieg * sin(pi * ((faza / pi) % 1) ^ 0.8)
 			local q = 1 - exp(-DT * 24)
 			bx, by, bz = bx + (px + fx * d - bx) * q, RP, bz + (pz + fz * d - bz) * q
-			droga += pred * DT
+			droga += pred * max(1, pred / K.GRACZ.szybkosc) ^ (K.PED - 1) * DT -- jak Wzory.ladowanie
 		else
 			bvy -= 60 * DT
 			bx, by, bz = bx + bvx * DT, by + bvy * DT, bz + bvz * DT

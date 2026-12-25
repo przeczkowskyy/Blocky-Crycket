@@ -1,16 +1,20 @@
--- Inni gracze w lobby: ich kotki w strojach i butach, tabliczki z nazwami oraz sześć zagród ze zwierzakami (także nasza).
+-- Inni gracze na placu i na pasach: ich kotki w strojach i butach (z piłką, gdy ją prowadzą), tabliczki z nazwami oraz sześć zagród ze zwierzakami (także nasza).
+-- Obrońców i skilli innych graczy nie widać: na boisku każdy ma swoją piłkę.
 local Players = game:GetService("Players")
 local Crycket = game:GetService("ReplicatedStorage"):WaitForChild("Crycket")
 local LobbyDane = require(Crycket:WaitForChild("LobbyDane"))
+local Swiat = require(Crycket:WaitForChild("Swiat"))
 local Postac = require(Crycket:WaitForChild("Postac"))
 local Skille = require(Crycket:WaitForChild("Skille"))
 local Skladanka = require(Crycket:WaitForChild("Skladanka"))
 local Katalog = require(Crycket:WaitForChild("Katalog"))
+local Siatki = require(game:GetService("ReplicatedStorage"):WaitForChild("Pojedynek"):WaitForChild("Wspolne"):WaitForChild("Siatki"))
+local RP = require(Crycket:WaitForChild("BoiskoDane")).RP
 local Rzeczy = require(script.Parent:WaitForChild("Rzeczy"))
 local Stan = require(script.Parent:WaitForChild("Stan"))
 local V3, CF, KAT = Vector3.new, CFrame.new, CFrame.Angles
 local exp, pi, min, sin = math.exp, math.pi, math.min, math.sin
-local C = LobbyDane.CF
+local DALEKO = 170 -- dalszych kotków nie rysujemy
 local N = {}
 N.__index = N
 
@@ -55,6 +59,7 @@ function N:wpis(id, w)
 			if k.post then k.post:usun() end
 			k.buty:usun()
 			if k.napis then k.napis:Destroy() end
+			if k.pilka then k.pilka:Destroy() end
 			self.koty[id] = nil
 		end
 		return
@@ -64,7 +69,6 @@ function N:wpis(id, w)
 		self.koty[id] = k
 	end
 	k.buty:zaloz(w.but or nil)
-	k.jest = not w.strefa -- na boisku jest u siebie
 	local skill = if w.skill and Skladanka.jest("Ataki", w.skill) then w.skill else "zwykly"
 	if k.skill ~= skill then
 		k.skill = skill
@@ -88,11 +92,12 @@ function N:wpis(id, w)
 		end)
 	end
 end
-function N:ustaw(t, dt, widac) -- widac: czy lobby jest teraz na ekranie
-	if widac then for _, z in self.zagrody do z.m:ustaw(t, dt) end end
+function N:ustaw(t, dt, ja) -- ja: nasz kotek w układzie lobby; nil w czasie skilla
+	local C = Swiat.lobby()
+	if ja then for _, z in self.zagrody do z.m:ustaw(t, dt) end end
 	for id, k in self.koty do
 		local m = Stan.poz[id]
-		local jest = widac and k.jest and m ~= nil and k.post ~= nil
+		local jest = ja ~= nil and m ~= nil and k.post ~= nil and (m[1] - ja).Magnitude < DALEKO
 		local dom = if jest then self.rodzic else nil
 		if k.post and k.post.dom.Parent ~= dom then
 			k.post.dom.Parent = dom
@@ -100,6 +105,7 @@ function N:ustaw(t, dt, widac) -- widac: czy lobby jest teraz na ekranie
 		end
 		if k.napis and k.napis.Parent ~= dom then k.napis.Parent = dom end
 		if not jest then
+			if k.pilka then k.pilka.Parent = nil end
 			k.p = nil
 			continue
 		end
@@ -116,6 +122,17 @@ function N:ustaw(t, dt, widac) -- widac: czy lobby jest teraz na ekranie
 		})
 		k.buty:ustaw(k.post.R)
 		k.napis.CFrame = C * CF(k.p + V3(0, 6.6, 0))
+		if m[4] == 3 or m[4] == 4 then -- prowadzi piłkę
+			if not k.pilka then
+				k.pilka = Siatki.pilka()
+				k.pilka.Size *= 2 * RP
+				k.pilka.Name = "PilkaGracza"
+			end
+			k.pilka.Parent = dom
+			k.pilka.CFrame = C * CF(k.p + V3(-sin(k.kat) * 2.4, RP, -math.cos(k.kat) * 2.4)) * KAT(0, k.kat, 0) * KAT(-k.faza, 0, 0)
+		elseif k.pilka then
+			k.pilka.Parent = nil
+		end
 	end
 end
 return N

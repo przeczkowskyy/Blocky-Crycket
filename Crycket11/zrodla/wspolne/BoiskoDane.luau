@@ -1,5 +1,6 @@
--- Miejsca na boisku w jego układzie: bramka stoi przy −Z, gracz zaczyna przy +Z. Bramka boiska stoi dokładnie tam, gdzie
--- bramka pojedynku (U.BRAMA w Wspolne/Uklad.luau), więc skille grają prosto na boisku.
+-- Miejsca na boisku w jego układzie: bramka stoi przy −Z, gracz zaczyna przy +Z. Każdy pas świata ma takie samo boisko.
+-- Skille grają zawsze w CF: tam bramka boiska stoi dokładnie tam, gdzie bramka pojedynku (U.BRAMA w Wspolne/Uklad.luau).
+-- Przed strzałem Swiat.kotwicz(nr) przesuwa świat tak, żeby pas gracza trafił w CF.
 local V3 = Vector3.new
 return {
 	CF = CFrame.fromMatrix(V3(13.5, 0, -7.5), V3(0.78, 0, 0.626).Unit, Vector3.yAxis) * CFrame.new(0, 0, 33),

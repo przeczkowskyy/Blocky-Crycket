@@ -29,11 +29,11 @@ local function tempo(g, t, co, naSekunde, zapas)
 	return true
 end
 
----------------------------------------------------------------- bieg po strefie: ile studów gracz mógł przebiec od wejścia albo ostatniego strzału
+---------------------------------------------------------------- bieg po strefie: ile drogi (Wzory.ladowanie) gracz mógł nabić od wejścia albo ostatniego strzału
 local function dolicz(g, t) -- zamyka odcinek biegu z dotychczasową szybkością (przed zmianą butów)
 	local b = g.bieg
 	if t > b.od then
-		b.droga += (t - b.od) * W.szybkosc(g.stan)
+		b.droga += (t - b.od) * W.ladowanie(W.szybkosc(g.stan))
 		b.od = t
 	end
 end
@@ -42,14 +42,14 @@ local function nowyBieg(g, od)
 end
 local function najwiecej(g, t) -- największe szczęście, w jakie serwer uwierzy
 	dolicz(g, t)
-	return W.nabite(g.stan.strefa, g.bieg.droga * K.STRZAL.zapas + W.szybkosc(g.stan) * K.STRZAL.sekundy)
+	return W.nabite(g.stan.strefa, g.bieg.droga * K.STRZAL.zapas + W.ladowanie(W.szybkosc(g.stan)) * K.STRZAL.sekundy)
 end
 
 -- jedno kopnięcie treningowe; za szybkie przepada bez słowa. Kto trenuje, ten nie biega: czas kopnięcia nie liczy się do biegu po strefie
 function Akcje.kop(g, t)
 	if t < g.strzalOd or not tempo(g, t, "kop", 1.05 / K.TRENING.odstep, 3) then return false end
 	dolicz(g, t)
-	g.bieg.droga = max(0, g.bieg.droga - K.TRENING.odstep * W.szybkosc(g.stan))
+	g.bieg.droga = max(0, g.bieg.droga - K.TRENING.odstep * W.ladowanie(W.szybkosc(g.stan)))
 	Stan.trening(g)
 	return true
 end
@@ -119,12 +119,16 @@ function A.otworzNotatnik(g, _, nr)
 	return true, { skill = skill, rzadkosc = K.wg.SKILLE[skill].rzadkosc, szansa = W.szansaSkilla(id, skill), nowy = nowy, notatnik = id }
 end
 
--- wejście do strefy (id) albo wyjście do lobby (nil) → { strefa, wymagana, sila }
+-- wejście na pas (id) albo zejście na plac (nil) → { strefa, wymagana, sila }. Pasy leżą jeden za drugim, więc przy granicy przychodzi to nieraz
+-- kilka razy na sekundę. Każda zmiana pasa zaczyna szczęście od zera; powtórzenie tego samego pasa niczego nie zmienia
 function A.strefa(g, t, id)
 	local x = wpis("STREFY", id)
 	if id ~= nil and id ~= false and not x then return false, ZLE end
-	nowyBieg(g, max(t, g.strzalOd))
-	Stan.ustaw(g, "strefa", if x then x.id else false)
+	local nowa = if x then x.id else false
+	if nowa ~= g.stan.strefa then
+		nowyBieg(g, max(t, g.strzalOd))
+		Stan.ustaw(g, "strefa", nowa)
+	end
 	return true, { strefa = g.stan.strefa, wymagana = if x then x.sila else nil, sila = W.silaRazem(g.stan) }
 end
 
@@ -170,11 +174,18 @@ end
 function Z.sprzedaj(g, gdzie, i)
 	return true, { monety = Stan.sprzedaj(g, gdzie, i) }
 end
--- → { dochod }, przy sprzedaży też { monety = ile dostał }
+-- → { dochod }, przy sprzedaży też { monety = ile dostał }, po powiększeniu też { miejsca }
 function A.zagroda(g, _, co, uid)
 	local w = {}
 	if co == "najlepsze" then
 		Stan.najlepsze(g)
+	elseif co == "powieksz" then
+		local cena = W.cenaMiejsca(g.stan.miejsca)
+		if not cena then return false, "Your pen is already max size" end
+		if g.stan.monety < cena then return false, "Not enough coins" end
+		Stan.monety(g, -cena)
+		Stan.powieksz(g)
+		w.miejsca = g.stan.miejsca
 	else
 		local f = if type(co) == "string" then Z[co] else nil
 		if not f or not liczba(uid) then return false, ZLE end
@@ -194,7 +205,7 @@ function A.stan(g)
 end
 
 ---------------------------------------------------------------- pomoc do prób, tylko w Studio (g.proby)
--- { reset = true, monety, sila, poziom, skill = id, notatnik = id, pet = { id, wariant, rozmiar }, ile, wymusPet = { … }, wymusSkill = id, czas = s, tempo = true }
+-- { reset = true, monety, sila, poziom, miejsca, skill = id, notatnik = id, pet = { id, wariant, rozmiar }, ile, wymusPet = { … }, wymusSkill = id, czas = s, tempo = true }
 -- pet: dodaje zwierzaka (ile razy); wymusPet / wymusSkill: następny gol / notatnik da właśnie to; czas: przewija monety i bieg; tempo: zdejmuje przerwy
 function A.proba(g, t, x)
 	if type(x) ~= "table" then return false, ZLE end
@@ -210,6 +221,10 @@ function A.proba(g, t, x)
 		Stan.ustaw(g, "poziom", max(1, g.stan.poziom))
 		Stan.ustaw(g, "xp", 0)
 		Stan.ustaw(g, "xpMax", W.xpMax(g.stan.poziom))
+	end
+	if liczba(x.miejsca) then
+		Stan.ustaw(g, "miejsca", math.clamp(math.floor(x.miejsca), K.MIEJSCA, K.MIEJSCA_MAKS))
+		if #g.stan.zagroda > g.stan.miejsca then Stan.najlepsze(g) end -- nadmiar do plecaka
 	end
 	if wpis("SKILLE", x.skill) then
 		g.stan.skille[x.skill] = (g.stan.skille[x.skill] or 0) + 1
@@ -231,7 +246,7 @@ function A.proba(g, t, x)
 	if wpis("SKILLE", x.wymusSkill) then g.wymusSkill = x.wymusSkill end
 	if liczba(x.czas) and x.czas > 0 then
 		Stan.plyn(g, x.czas)
-		g.bieg.droga += x.czas * W.szybkosc(g.stan)
+		g.bieg.droga += x.czas * W.ladowanie(W.szybkosc(g.stan))
 	end
 	if x.tempo then
 		g.strzalOd = t
@@ -244,7 +259,8 @@ end
 function Akcje.wykonaj(g, t, nazwa, ...)
 	local f = if type(nazwa) == "string" then A[nazwa] else nil
 	if not f or (nazwa == "proba" and not g.proby) then return false, "Unknown action" end
-	if not tempo(g, t, "akcja", 5, 10) then return false, "Too fast" end
+	-- przejścia między pasami mają własny, luźniejszy limit: bieganie przez granicę nie blokuje zakupów ani strzału
+	if not (if nazwa == "strefa" then tempo(g, t, "strefa", 10, 20) else tempo(g, t, "akcja", 5, 10)) then return false, "Too fast" end
 	return f(g, t, ...)
 end
 return Akcje

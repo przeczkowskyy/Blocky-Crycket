@@ -156,7 +156,7 @@ def okna():
     t = Image.new("RGBA", (1024, im.height + 8), (34, 14, 72, 0))
     t.paste(im, (4, 4))
     rozlej(t).save(os.path.join(WY, "C11AWindow.png"), optimize=True)
-    wpisy["okno"] = ["C11AWindow", 0, 0, t.width, t.height]
+    wpisy["okno"] = ["C11AWindow", 0, 0, t.width, t.height, [500, 340, 500, 344]]
     # karty: pod spodem jedna pod drugą
     t, y = Image.new("RGBA", (1024, 984), (34, 14, 72, 0)), 2
     for k in ("Green", "Blue", "Pink", "Gold", "Grey"):
@@ -228,11 +228,13 @@ def main():
     with ProcessPoolExecutor(3) as pula:  # każdy arkusz osobno, trzy naraz
         for r in list(pula.map(jeden, ["gra5_okna"] + list(SIATKI))):
             w.update(r)
+    w["kafel"] = ["C11ATile", 0, 0, 256, 256, [74, 74, 74, 80]]  # ten obraz nie pochodzi z arkuszy: jasny kafelek do barwienia i biała obwódka
+    w["kafelO"] = ["C11ATile", 256, 0, 256, 256, [80, 80, 80, 80]]
     lin = ["-- Pisze Crycket11/narzedzia/ui_tnij3.py. Część: { obraz, x, y, szerokość, wysokość, brzegi do rozciągania }", "return {"]
     for k, v in w.items():
         lin.append('\t%s = { "%s", %d, %d, %d, %d%s },' % (k, v[0][3:], *v[1:5], ", { %d, %d, %d, %d }" % tuple(v[5]) if len(v) > 5 else ""))
     open(LUA, "w", encoding="utf8", newline="\n").write("\n".join(lin + ["}", ""]))
-    ob = sorted({v[0] for v in w.values()})
+    ob = sorted({v[0] for v in w.values()} - {"C11ATile"})
     y, t = 0, Image.new("RGB", (2080, 4120), (96, 200, 130))
     for i, n in enumerate(ob):
         im = Image.open(os.path.join(WY, n + ".png"))

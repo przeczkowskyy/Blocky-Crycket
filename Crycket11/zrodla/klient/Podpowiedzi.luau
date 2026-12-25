@@ -1,8 +1,10 @@
--- Co gracz ma teraz zrobić: jedno zdanie na dole ekranu i strzałka nad celem w lobby. Liczy się kilka razy na sekundę.
+-- Co gracz ma teraz zrobić: jedno zdanie na dole ekranu i strzałka nad celem. Liczy się kilka razy na sekundę.
 local Crycket = game:GetService("ReplicatedStorage"):WaitForChild("Crycket")
 local Katalog = require(Crycket:WaitForChild("Katalog"))
 local Wzory = require(Crycket:WaitForChild("Wzory"))
 local Lobby = require(Crycket:WaitForChild("LobbyDane"))
+local Swiat = require(Crycket:WaitForChild("Swiat"))
+local Boisko = require(Crycket:WaitForChild("BoiskoDane"))
 local Liczby = require(Crycket:WaitForChild("Liczby"))
 local P = {}
 local skrot = Liczby.skrot
@@ -31,13 +33,13 @@ function P.lobby(st, tryb, notatnik, dotyk)
 	end
 	if notatnik then return nil, nil end -- mówi o tym zielony przycisk
 	if #st.notesy > 0 and tryb ~= "trening" then return if dotyk then "TAP YOUR NOTEBOOK BELOW" else "PRESS 2 TO HOLD YOUR NOTEBOOK", nil end
-	local brama = cel and Lobby.BRAMY[cel.id]
+	local tam = cel and Boisko.PILKA + Vector3.new(0, 0, Swiat.Z[cel.nr]) -- piłka czekająca na tym pasie
 	if tryb == "trening" then
 		if cel and sila < cel.sila then return "TRAIN TO " .. skrot(cel.sila) .. " POWER TO BEAT " .. cel.bramkarz:upper(), nil end
-		if cel then return "STRONG ENOUGH! RUN TO " .. cel.nazwa, brama.p end
+		if cel then return "STRONG ENOUGH! RUN TO " .. cel.nazwa, tam end
 		return "", nil
 	end
-	if cel and sila >= cel.sila then return "YOU CAN BEAT " .. cel.bramkarz:upper() .. "! GO TO " .. cel.nazwa, brama.p end
+	if cel and sila >= cel.sila then return "YOU CAN BEAT " .. cel.bramkarz:upper() .. "! GO TO " .. cel.nazwa, tam end
 	if cel and cel.nr == 1 then return if dotyk then "TAP THE GOAL BELOW TO TRAIN" else "PRESS 1 TO TRAIN YOUR KICK", nil end
 	-- później: najpierw pierwszy notatnik, potem najtańsze ulepszenie, na które już stać
 	if not maSkill(st) and st.monety >= Katalog.NOTATNIKI[1].cena then return "BUY A NOTEBOOK AND LEARN A SKILL!", Lobby.SKLEPY.notatniki.p end
@@ -49,9 +51,11 @@ function P.lobby(st, tryb, notatnik, dotyk)
 end
 function P.boisko(st, strefa, u, ma, dotyk) -- u 0–1: ile szczęścia już nabite
 	local mocny = Wzory.czyGol(st, strefa)
+	local dalej = Katalog.STREFY[strefa.nr + 1]
+	if dalej and Wzory.czyGol(st, dalej) and u < 0.05 then return "YOU CAN BEAT " .. dalej.bramkarz:upper() .. "! RUN PAST THIS GOAL" end
 	if not ma then return "GET THE BALL!" end
-	if u < 0.05 then return "RUN WITH THE BALL TO GROW YOUR LUCK" end
 	if not mocny then return "TOO WEAK FOR " .. strefa.bramkarz:upper() .. ". TRAIN IN THE LOBBY!" end
+	if u < 0.05 then return "RUN WITH THE BALL TO GROW YOUR LUCK" end
 	if u < 0.999 then return "MORE LUCK = RARER PETS. KEEP RUNNING!" end
 	return if dotyk then "MAX LUCK! TAP SHOOT!" else "MAX LUCK! PRESS E TO SHOOT!"
 end

@@ -1,12 +1,12 @@
 --!optimize 2
--- CRYCKET 11: pętla gry u klienta. Lobby (sklepy, trening, notatniki, zagrody) → brama → prywatna strefa (szczęście, obrońcy, strzał skillem) → zwierzak.
+-- CRYCKET 11: pętla gry u klienta. Plac (sklepy, trening, notatniki, zagrody) i trzy pasy z boiskami w jednym ciągu; kotek przechodzi między nimi na nogach.
+-- Na boisku: szczęście, obrońcy, strzał skillem → zwierzak. Układ kotka (g.p) to układ pasa, na którym stoi, albo układ lobby na placu (Swiat.luau).
 -- Ten plik prowadzi kotka i przełącza tryby; wyniki, monety i losowania liczy serwer (Stan.luau rozmawia z nim).
--- Tryby (g.tryb): lobby → trening | notatnik → lobby; pasy; boisko → zamach → scena → otwieranie → boisko.
+-- Tryby (g.tryb): lobby → trening | notatnik → lobby; boisko → zamach → scena → otwieranie → boisko; pasy (ekran zasłonięty).
 local RunService = game:GetService("RunService")
 local Players = game:GetService("Players")
 local Lighting = game:GetService("Lighting")
 local StarterGui = game:GetService("StarterGui")
-local UserInputService = game:GetService("UserInputService")
 local RS = game:GetService("ReplicatedStorage")
 local Wspolne = RS:WaitForChild("Pojedynek"):WaitForChild("Wspolne")
 local Crycket = RS:WaitForChild("Crycket")
@@ -26,23 +26,28 @@ local Skladanka = require(Crycket:WaitForChild("Skladanka"))
 local Postac = require(Crycket:WaitForChild("Postac"))
 local Boisko = require(Crycket:WaitForChild("Boisko"))
 local Lobby = require(Crycket:WaitForChild("Lobby"))
+local Swiat = require(Crycket:WaitForChild("Swiat"))
+local Kamera = require(script:WaitForChild("Kamera"))
 local Stan = require(script:WaitForChild("Stan"))
 local Aura = require(script:WaitForChild("Aura"))
 local Dzwiek = require(script:WaitForChild("Dzwiek"))
 local Rzeczy = require(script:WaitForChild("Rzeczy"))
+local Notatnik = require(script:WaitForChild("Notatnik"))
 local Trening = require(script:WaitForChild("Trening"))
 local Inni = require(script:WaitForChild("Inni"))
 local Podpowiedzi = require(script:WaitForChild("Podpowiedzi"))
 local Obroncy = require(script:WaitForChild("Obroncy"))
 local Otwieranie = require(script:WaitForChild("Otwieranie"))
-local hud, pokaz, B = Interfejs.hud, Interfejs.pokaz, Interfejs.B
-pokaz.naLitere = Dzwiek.litera
+local hud, pokaz, ksiega, B = Interfejs.hud, Interfejs.pokaz, Interfejs.ksiega, Interfejs.B
+ksiega.naLitere = Dzwiek.litera
+ksiega.naBaner = Dzwiek.poziom -- im rzadszy skill, tym wyżej
+pokaz.naTraf = Dzwiek.koniczynka
 local gladko, mix = L.gladko, L.mix
 local V3, CF, KAT = Vector3.new, CFrame.new, CFrame.Angles
 local sin, cos, pi, min, max, abs, exp, rad = math.sin, math.cos, math.pi, math.min, math.max, math.abs, math.exp, math.rad
-local ZERO, Y, PLASKO = Vector3.zero, Vector3.yAxis, V3(1, 0, 1)
+local ZERO, Y, Z, PLASKO = Vector3.zero, Vector3.yAxis, Vector3.zAxis, V3(1, 0, 1)
 local BC, RP = Dane.CF, Dane.RP
-local CI = BC:Inverse()
+local CI = BC:Inverse() -- pas, na którym gra skill, leży zawsze w BC
 local skrot = Liczby.skrot
 local gracz = Players.LocalPlayer
 local kamera = workspace.CurrentCamera
@@ -69,8 +74,14 @@ local SWIATLO = {
 }
 local bloom = Instance.new("BloomEffect")
 bloom.Name, bloom.Intensity, bloom.Size, bloom.Threshold, bloom.Parent = "BloomBoiska", 0.10, 18, 1.8, Lighting
-local function swiatlo() for k, v in SWIATLO do Lighting[k] = v end end
-swiatlo()
+for k, v in SWIATLO do Lighting[k] = v end
+local otoczenie, swiatloZ = SWIATLO.Ambient, nil -- barwa zwykłego dnia w miejscu, w którym stoi kotek
+local function swiatlo(z) -- z: kotek w układzie lobby; każdy pas ma trochę inne światło
+	if swiatloZ and abs(z - swiatloZ) < 1 then return end
+	swiatloZ = z
+	Lighting.Brightness, otoczenie = Swiat.swiatlo(z)
+	Lighting.Ambient, Lighting.OutdoorAmbient = otoczenie, otoczenie
+end
 
 ---------------------------------------------------------------- stan gry
 local st -- stan z serwera (Stan.teraz)
@@ -78,15 +89,16 @@ local g = {
 	tryb = "pasy", t = 0,
 	p = LobbyDane.START, v = ZERO, kat = LobbyDane.KAT or 0, faza = 0, skret = 0, bieg = 0, stopa = 0, ra = 0, sm = 0, wz = 0, tr = 0, -- kotek (kat 0 = twarzą do −Z)
 	pp = Dane.PILKA, pv = ZERO, obr = CF(), ma = false, chwyt = 0, wolnaOd = 0, trafy = 0, -- piłka
-	bx = 0, bv = 0, fazaB = 0, droga = 0, poziom = 0, tlum = 0, smutek = 0, fokus = Dane.START, widac = 0, szcz = 1,
+	droga = 0, poziom = 0, tlum = 0, smutek = 0, widac = 0, szcz = 1, wejscie = 0,
 	strzalOd = -99, -- chwila ostatniego strzału
-	strefa = nil, -- wpis z Katalogu, gdy kotek jest na boisku
+	nr = 0, strefa = nil, -- pas, na którym stoi kotek (0 = plac) i jego wpis z Katalogu
 }
-local lobby, boisko, obroncy, inni, trening, aura
-local boiskoId
-local kotek, bramkarz, para -- para: skill, który właśnie gra
+local lobby, inni, trening, aura
+local pola = {} -- [nr] = { nr, strefa, boisko, obroncy, kot = bramkarz, bx, bv, faza }: gotowe pasy
+local boisko, obroncy, bramkarz -- te z pasa, na którym jest kotek
+local kotek, para -- para: skill, który właśnie gra
 local buty = Rzeczy.buty()
-local notes -- notatnik w łapce: { m = model, id }
+local notes -- notatnik kotka: { m = model, id, n = scena czytania (Notatnik.luau) albo nil, gdy niesie go pod pachą }
 local otw -- otwieranie kapsuły
 
 ---------------------------------------------------------------- kotki w strojach, budowane raz
@@ -105,6 +117,8 @@ local function kot(rodzaj, id)
 	end
 	return koty[klucz]
 end
+local function uklad() return if g.nr > 0 then Swiat.pas(g.nr) else Swiat.lobby() end
+local function przesuniecie() return V3(0, 0, if g.nr > 0 then Swiat.Z[g.nr] else 0) end -- punkt pasa + to = punkt lobby
 local function skillId() -- założony skill; nieznany albo jeszcze bez animacji gra zwykłym kopnięciem
 	local id = st and st.skill or "zwykly"
 	return if Skladanka.jest("Ataki", id) then id else "zwykly"
@@ -139,11 +153,19 @@ end
 ---------------------------------------------------------------- skill w pogotowiu: buduje się w tle kilka sekund, potem ten sam gra wiele razy (cały efekt jest funkcją czasu)
 local gotowa, zbedne = nil, {}
 local czeka = false -- gracz strzelił, zanim skill się zbudował
+local function wrog() -- z kim będzie następny pojedynek; na placu: najdalszy bramkarz, którego gracz już pokona (nil: jeszcze żadnego)
+	if g.strefa or not pola[#Katalog.STREFY] then return g.strefa end -- zanim stanie cały świat, nic więcej się nie buduje
+	for nr = #Katalog.STREFY, 1, -1 do
+		if Wzory.czyGol(st, Katalog.STREFY[nr]) then return Katalog.STREFY[nr] end
+	end
+	return nil
+end
 local function klucz() -- jaka para jest teraz potrzebna
-	if not g.strefa or not st then return nil end
+	local s = st and wrog()
+	if not s then return nil end
 	local w = workspace:GetAttribute("WymusWynik") -- do prób
-	local gol = if w == "Gol" then true elseif w == "Obrona" then false else Wzory.czyGol(st, g.strefa)
-	local ob = if Skladanka.jest("Obrony", g.strefa.obrona) then g.strefa.obrona else "tytan"
+	local gol = if w == "Gol" then true elseif w == "Obrona" then false else Wzory.czyGol(st, s)
+	local ob = if Skladanka.jest("Obrony", s.obrona) then s.obrona else "tytan"
 	return skillId() .. "|" .. ob .. "|" .. tostring(gol), skillId(), ob, gol
 end
 local function zbuduj(kl, atak, ob, gol)
@@ -167,7 +189,8 @@ end
 local function robotnik()
 	while true do
 		task.wait()
-		if g.tryb == "scena" or g.tryb == "zamach" or g.tryb == "otwieranie" then continue end -- w czasie skilla nic nie buduje się w tle
+		if g.tryb == "scena" or g.tryb == "zamach" or g.tryb == "otwieranie" or g.tryb == "notatnik" then continue end -- w czasie skilla nic nie buduje się w tle
+		if g.nr > 0 and not g.ma and g.t - g.wejscie < 2.5 then continue end -- kto tylko przebiega przez pas, temu nic nie budujemy
 		local z = table.remove(zbedne)
 		if z then
 			Skladanka.zwolnij(z)
@@ -190,7 +213,7 @@ end
 ---------------------------------------------------------------- lobby
 local function schowajNotes()
 	if notes then
-		notes.m:usun()
+		if notes.n then notes.n:usun() else notes.m:usun() end
 		notes = nil
 	end
 	hud:zaznacz(if g.tryb == "trening" then 1 else nil)
@@ -217,8 +240,7 @@ local function slot(i)
 	if g.tryb ~= "lobby" and g.tryb ~= "trening" then return end
 	if i == 1 then
 		schowajNotes()
-		local w = kamera.CFrame.LookVector
-		local kat = trening:start(g.t, g.p, math.atan2(-w.X, -w.Z) - rad(52), st.bramka) -- bokiem do kamery, żeby było widać kopnięcie
+		local kat = trening:start(g.t, g.p, Kamera.kat() - rad(52), st.bramka) -- bokiem do kamery, żeby było widać kopnięcie
 		if not kat then return hud:krzycz("NOT ENOUGH SPACE HERE", B.CZERWIEN) end
 		g.tryb, g.v = "trening", ZERO
 		hud:zaznacz(1)
@@ -229,26 +251,24 @@ local function slot(i)
 		wezNotes(id)
 	end
 end
--- otwarcie notatnika: serwer losuje, kotek przewraca strony, literki układają nazwę skilla
+-- otwarcie notatnika: kotek czyta go jak książkę, kamera staje za nim; serwer losuje, znaki siadają na banerze skilla
+local function wolneNaKsiazke(p) return (Swiat.wypchnij(p, 0.8) - p).Magnitude < 0.05 end
 local function otworzNotes()
 	local nr = notes and table.find(st.notesy, notes.id)
 	if not nr or g.tryb ~= "lobby" then return end
-	g.tryb, g.v, g.noteOd, g.noteW = "notatnik", ZERO, g.t, nil
+	g.tryb, g.v, g.katN = "notatnik", ZERO, Notatnik.kierunek(g.p, g.kat, wolneNaKsiazke)
 	Interfejs.ekran("notatnik")
+	Kamera.scena()
+	local n = Notatnik.graj({ m = notes.m })
+	notes.n = n
 	task.spawn(function()
 		local ok, w = Stan.akcja("otworzNotatnik", nr)
 		if not ok then
-			g.tryb = "lobby"
-			Interfejs.ekran("lobby")
-			schowajNotes()
+			n:zamknij()
 			return hud:krzycz(tostring(w):upper(), B.CZERWIEN)
 		end
-		g.noteW = w
-		pokaz:notatnik(g.t + 0.35, w, function() return if notes and notes.m.srodek then notes.m.srodek.Position + V3(0, 0.6, 0) else LobbyDane.CF * g.p end, function(zaloz)
-			g.tryb = "lobby"
-			schowajNotes()
-			Interfejs.ekran("lobby")
-			g.wracaKam = true
+		ksiega:notatnik(g.t + n:wynik(w), w, function() return n:skad() end, function(zaloz)
+			n:zamknij()
 			if zaloz then
 				aura:wybuch(g.t)
 				task.spawn(Stan.akcja, "zaloz", "skille", w.skill)
@@ -257,80 +277,91 @@ local function otworzNotes()
 		end)
 	end)
 end
+local function poNotatniku() -- książka zniknęła z łapek
+	g.tryb, g.tr = "lobby", 0
+	schowajNotes()
+	Interfejs.ekran("lobby")
+	Kamera.wroc(Swiat.lobby() * g.p, g.kat)
+end
 local function sklepObok() -- "buty" | "bramki" | "notatniki" | nil
 	for id, s in LobbyDane.SKLEPY do if ((g.p - s.p) * PLASKO).Magnitude < s.r + 1 then return id end end
 	return nil
 end
 local SKLEP = { buty = "OPEN BOOT SHOP", bramki = "OPEN GOAL SHOP", notatniki = "OPEN NOTEBOOKS" }
 
----------------------------------------------------------------- kamera lobby: zwykła kamera Robloxa krąży wokół niewidocznego punktu przy głowie kotka
-local oko = Instance.new("Part")
-oko.Name, oko.Anchored, oko.CanCollide, oko.CanQuery, oko.CanTouch, oko.Transparency, oko.Size = "Oko", true, false, false, false, 1, V3(1, 1, 1)
-oko.Parent = workspace
-local function kameraLobby(kat) -- kat: z której strony kotka stanie kamera (domyślnie za nim)
-	local k = LobbyDane.KAMERA
-	kat = kat or g.kat
-	kamera.CameraType = Enum.CameraType.Scriptable
-	local za = V3(sin(kat), 0, cos(kat))
-	kamera.CFrame = LobbyDane.CF * CFrame.lookAt(g.p + za * 24 + Y * 12, g.p + Y * 4.2)
-	kamera.FieldOfView = if k then k[3] else 55
-	gracz.CameraMinZoomDistance, gracz.CameraMaxZoomDistance = 25, 25 -- na starcie zawsze ta sama odległość
-	kamera.CameraSubject, kamera.CameraType = oko, Enum.CameraType.Custom
-	task.delay(0.4, function() gracz.CameraMinZoomDistance, gracz.CameraMaxZoomDistance = 12, 44 end)
+---------------------------------------------------------------- pasy: kotek przechodzi z placu na łąkę, z łąki na pustynię, z pustyni na candy
+local function budujPas(nr) -- oddaje klatki
+	local s = Katalog.STREFY[nr]
+	local b, o = Boisko.nowe(workspace, s.id), Obroncy.nowe(workspace, s.id)
+	local k = kot("Obrony", if Skladanka.jest("Obrony", s.obrona) then s.obrona else "tytan")
+	k:pokaz(true, workspace)
+	Swiat.dodaj(o.dom) -- daleki pas stoi bez ruchu, więc przy przesunięciu świata musi pojechać razem z nim
+	Swiat.dodaj(k.dom)
+	pola[nr] = { nr = nr, strefa = s, boisko = b, obroncy = o, kot = k, bx = 0, bv = 0, faza = nr }
 end
-
----------------------------------------------------------------- przejścia lobby ↔ strefa
-local function doLobby()
-	if obroncy then obroncy:pokaz(false) end
-	if boisko then boisko:pokaz(false) end
-	if bramkarz then bramkarz:pokaz(false) end
-	local z = g.strefa
-	g.strefa, g.ma, czeka = nil, false, false
-	lobby:pokaz(true)
-	swiatlo()
-	local br = z and LobbyDane.BRAMY[z.id]
-	g.p, g.v = if br then (br.cf * CF(0, 0, -9)).Position else LobbyDane.START, ZERO
-	g.kat = if br then math.atan2(-br.cf.LookVector.X, -br.cf.LookVector.Z) else LobbyDane.KAT or 0
+local function pilkaOdNowa() -- piłka wraca na początek pasa, szczęście od zera
+	g.pp, g.pv, g.ma, g.wolnaOd = Dane.PILKA, ZERO, false, 0
+	g.droga, g.szcz, g.poziom, g.u, czeka = 0, 1, 0, 0, false
+end
+local function przejdz(nr, p) -- p: kotek w układzie lobby
+	local stary = pola[g.nr]
+	if stary then
+		pilkaOdNowa()
+		stary.boisko:ustawPilke(g.pp, g.obr)
+		stary.boisko:czynne(false)
+		stary.obroncy:reset()
+	end
+	g.nr, g.strefa = nr, if nr > 0 then Katalog.STREFY[nr] else nil
+	g.p = p - przesuniecie()
+	pilkaOdNowa()
 	aura:schowaj()
-	oko.CFrame = LobbyDane.CF * CF(g.p + Y * 4.2)
-	kameraLobby(if br then g.kat + pi else nil) -- po powrocie ze strefy kamera stoi od strony placu, nie w bramie
-	task.spawn(Stan.akcja, "strefa", nil)
-	g.tryb = "lobby"
-	Interfejs.ekran("lobby")
+	if nr > 0 then
+		stopTrening()
+		schowajNotes()
+		g.sklep, g.cenaMiejsca = nil, nil
+		hud:zachec(nil)
+		local s = pola[nr]
+		boisko, obroncy, bramkarz = s.boisko, s.obroncy, s.kot
+		boisko:czynne(true)
+		obroncy:reset()
+		if Otwieranie.przygotuj then task.spawn(Otwieranie.przygotuj, s.strefa.id) end
+		g.tryb, g.wejscie = "boisko", g.t
+		Interfejs.ekran("boisko")
+		hud:krzycz(s.strefa.nazwa, Skille.STREFY[s.strefa.id].b, 1.6)
+	else
+		g.tryb = "lobby"
+		Interfejs.ekran("lobby")
+	end
+	task.spawn(Stan.akcja, "strefa", g.strefa and g.strefa.id)
 end
-local function naBoisko(strefa)
-	stopTrening()
-	schowajNotes()
-	local ok, w = Stan.akcja("strefa", strefa.id)
-	if not ok then
-		hud:krzycz(tostring(w):upper(), B.CZERWIEN)
-		return doLobby()
+-- granica pasa z zapasem, żeby kotek stojący na linii nie przeskakiwał tam i z powrotem; na pas, który się jeszcze buduje, nie da się wejść
+local function pilnujGranic(stare)
+	local p = g.p + przesuniecie()
+	local nr = Swiat.gdzie(p)
+	if nr == g.nr or Swiat.gdzie(p + Z * (if nr > g.nr then 1.5 else -1.5)) ~= nr then return end
+	if nr > 0 and not pola[nr] then
+		g.p, g.v = stare, ZERO
+		return hud:krzycz("LOADING...", B.BLEKIT, 0.6)
 	end
-	if boiskoId ~= strefa.id then
-		if obroncy then obroncy:usun() end
-		if boisko then boisko:usun() end
-		boisko, obroncy = nil, nil
-		boisko = Boisko.nowe(workspace, strefa.id)
-		obroncy = Obroncy.nowe(workspace, strefa.id)
-		boiskoId = strefa.id
+	przejdz(nr, p)
+end
+-- Skill gra zawsze w tym samym miejscu świata, więc gdy gracz bierze piłkę na innym pasie, przesuwa się cały świat. Na ekranie nic się nie zmienia.
+local function kotwicz()
+	if g.nr == 0 or Swiat.nr == g.nr or not g.ma or g.tryb ~= "boisko" then return end
+	local v = Swiat.kotwicz(g.nr)
+	if v.Magnitude < 1e-3 then return end
+	Kamera.przesun(v)
+	local function szalik(k)
+		for _, s in k and k.konce or {} do for i, q in s.p do s.p[i] = q + v end end
 	end
-	local nowy = kot("Obrony", if Skladanka.jest("Obrony", strefa.obrona) then strefa.obrona else "tytan")
-	if bramkarz and bramkarz ~= nowy then bramkarz:pokaz(false) end
-	bramkarz = nowy
-	bramkarz:pokaz(true, workspace)
-	boisko:pokaz(true)
-	obroncy:reset()
-	obroncy:pokaz(true)
-	lobby:pokaz(false)
-	inni:ustaw(g.t, 0, false)
-	if Otwieranie.przygotuj then task.spawn(Otwieranie.przygotuj, strefa.id) end
-	g.strefa = strefa
-	g.p, g.v, g.kat, g.pp, g.pv, g.ma, g.droga, g.szcz, g.poziom, g.bx, g.bv = Dane.START, ZERO, 0, Dane.PILKA, ZERO, false, 0, 1, 0, 0, 0
-	g.fokus = V3(g.p.X * 0.86, 0, g.p.Z)
-	g.tryb, g.wejscie = "boisko", g.t
-	kamera.CameraType = Enum.CameraType.Scriptable
-	Interfejs.ekran("boisko")
-	hud:krzycz(strefa.nazwa, Skille.STREFY[strefa.id].b, 1.6)
+	for _, k in koty do if type(k) == "table" then szalik(k) end end
+	for _, k in inni.koty do szalik(k.post) end
+end
+local function doLobby() -- z przycisku HOME, pod pasami
+	if para then return end
+	przejdz(0, LobbyDane.START)
+	g.v, g.kat = ZERO, LobbyDane.KAT or 0
+	Kamera.postaw(Swiat.lobby() * g.p, g.kat)
 end
 Interfejs.hud.domA:Connect(function()
 	if g.tryb == "boisko" and not Interfejs.wOknie() then
@@ -341,7 +372,6 @@ end)
 ---------------------------------------------------------------- skill na boisku: efekt gra przy kotku i w bramce, ekran zostaje ten sam
 local graDzwiek = false
 local czasSceny, zanik = 0, nil -- czasSceny: sekundy gry od kopnięcia E
-local function kamBoiska() return BC * CFrame.lookAt(g.fokus + V3(0, 13.5, 21), g.fokus + V3(0, 3.4, -8)) end
 local function miejsceStrzalu(p) -- za blisko bramki albo z boku kotek najpierw odskakuje na dobre miejsce
 	local pk = CI * p.modul.PK
 	local d = g.p - V3(pk.X, 0, pk.Z)
@@ -352,7 +382,7 @@ end
 local function strzel()
 	if g.tryb ~= "boisko" or Interfejs.wOknie() or pas > 0 then return end
 	if not g.ma then return hud:krzycz("GET THE BALL FIRST!", B.ZLOTO, 0.9) end
-	if not gotowa or gotowa.klucz ~= klucz() or g.t - g.strzalOd < Katalog.STRZAL.odstep + 0.3 then
+	if not gotowa or gotowa.klucz ~= klucz() or Swiat.nr ~= g.nr or g.t - g.strzalOd < Katalog.STRZAL.odstep + 0.3 then
 		czeka = true
 		return
 	end
@@ -364,6 +394,7 @@ local function strzel()
 	g.odp, g.strzalOd = nil, g.t
 	aura:wybuch(g.t)
 	Dzwiek.poziom(max(1, g.poziom))
+	graDzwiek = pcall(Dzwiek.przygotuj, para.atak, para.obrona, para.gol, para.tempo, g.trwa) -- już przy odskoku, żeby wolny telefon zdążył; kłopot z nagraniem nie może zatrzymać strzału
 	local nabite = g.szcz
 	task.spawn(function()
 		local ok, w = Stan.akcja("strzal", nabite)
@@ -384,32 +415,33 @@ local function wejdz()
 	bramkarz:pokaz(false)
 	obroncy:pokaz(false)
 	aura:schowaj()
-	hud:bramkarz(nil)
+	hud:bramkarze(nil)
+	hud:krzycz("", nil, 0) -- napis z boiska nie zostaje na scenie
+	Kamera.scena()
+	local kier = CI:VectorToWorldSpace(para.stan.gra.kier)
+	g.katStrzalu, g.kamOd, g.fovOd = math.atan2(-kier.X, -kier.Z), kamera.CFrame, kamera.FieldOfView
 	Interfejs.ekran("scena")
-	graDzwiek = pcall(Dzwiek.przygotuj, para.atak, para.obrona, para.gol, para.tempo) -- kłopot z nagraniem nie może zatrzymać strzału
 end
 local function poStrzale() -- znów zwykłe bieganie, szczęście od zera
 	g.tryb, g.droga, g.szcz, g.poziom, g.ma, g.v, g.pv = "boisko", 0, 1, 0, false, ZERO, ZERO
 	g.wolnaOd = 0
 	obroncy:reset()
 	obroncy:pokaz(true)
-	kamera.CameraType, kamera.FieldOfView = Enum.CameraType.Scriptable, 50
 	Interfejs.ekran("boisko")
 end
 local function wyjdz() -- koniec sceny: kotek i piłka zostają dokładnie tam, gdzie skończył je skill
 	Dzwiek.cisza()
 	pokaz:lot(nil)
-	local gra = para.stan.gra
 	local ko, br = L.pozy(para.stan.kot), L.pozy(para.stan.bramkarz)
 	para.stan:schowajSie()
 	para.stan.bloom.Enabled, bloom.Enabled = false, true
 	boisko:fala(0, 0)
 	boisko:oddaj(false)
-	swiatlo()
-	local kier = CI:VectorToWorldSpace(gra.kier)
-	g.kat = math.atan2(-kier.X, -kier.Z)
+	swiatloZ = nil -- skill mógł zmienić światło na nocne
+	g.kat = g.katStrzalu
 	g.pp = g.p + V3(-sin(g.kat), 0, -cos(g.kat)) * 2.2 + Y * RP
-	g.bieg, g.stopa, g.bx, g.bv = 0, 0, 0.5, 0
+	g.bieg, g.stopa = 0, 0
+	pola[g.nr].bx, pola[g.nr].bv = 0.5, 0
 	kotek:pokaz(true, workspace)
 	buty:pokaz(workspace)
 	bramkarz:pokaz(true, workspace)
@@ -420,15 +452,18 @@ local function wyjdz() -- koniec sceny: kotek i piłka zostają dokładnie tam, 
 		g.tryb = "otwieranie"
 		g.otwOd = g.t
 		local z = V3(-sin(g.kat), 0, -cos(g.kat))
+		local klasa = Wzory.klasa(w.pet.id, w.pet.wariant, w.pet.rozmiar)
+		g.klasa = klasa
 		local kotCF = BC * CFrame.lookAlong(g.p, z)
 		boisko.pilka.m.Parent, boisko.cien.Parent = nil, nil -- piłkę rysuje teraz kapsuła
 		otw = Otwieranie.graj({ wynik = w.pet, pilka = BC * CF(g.pp), kotek = kotCF, kamera = kamera, napis = function(co, dane)
-			pokaz:kapsula(co, dane)
-			if co ~= "koniec" then Dzwiek.kapsula(co) end
+			pokaz:kapsula(co, dane, Katalog.wg.PETY[w.pet.id].strefa)
+			if co ~= "koniec" then Dzwiek.kapsula(co, klasa) end
 		end })
 		Interfejs.ekran("scena")
 	else
 		poStrzale()
+		Kamera.wroc(BC * g.p, g.kat)
 		if w and not w.blad then
 			g.smutek = 1.6
 			local brak = w.wymagana - w.sila
@@ -437,10 +472,12 @@ local function wyjdz() -- koniec sceny: kotek i piłka zostają dokładnie tam, 
 	end
 end
 local function poOtwarciu()
+	otw:usun()
 	otw = nil
 	pokaz:kapsula("koniec")
 	boisko.pilka.m.Parent, boisko.cien.Parent = boisko.dom, boisko.dom
 	poStrzale()
+	Kamera.wroc(BC * g.p, g.kat)
 	g.radosc = 1.4
 	local w = g.odp
 	if w.pet.gdzie == "zagroda" then
@@ -459,12 +496,12 @@ Interfejs.pomin:Connect(function()
 end)
 
 ---------------------------------------------------------------- ruch
-local function kierunek() -- z klawiatury, gałki albo dotyku, względem kamery; w układzie lobby albo boiska
+local function kierunek() -- z klawiatury, gałki albo dotyku, względem kamery; plac i pasy mają tę samą orientację
 	local proba = workspace:GetAttribute("Idz") -- do prób
 	if proba then return proba end
 	if Interfejs.wOknie() then return ZERO end
 	local h = gracz.Character and gracz.Character:FindFirstChildOfClass("Humanoid")
-	return if h then (if g.strefa then CI else LobbyDane.CF:Inverse()):VectorToWorldSpace(h.MoveDirection) else ZERO
+	return if h then CI:VectorToWorldSpace(h.MoveDirection) else ZERO
 end
 local function przodKata(k) return V3(-sin(k), 0, -cos(k)) end
 local function wezPilke()
@@ -493,7 +530,7 @@ local function pilka(dt, pred)
 		g.pv = (g.pp - stara) / max(dt, 1e-3)
 		-- szczęście rośnie od przebiegniętej drogi
 		if g.tryb == "boisko" and g.t - g.strzalOd > Katalog.STRZAL.odstep then -- serwer też liczy bieg dopiero od tej chwili
-			g.droga += pred * dt
+			g.droga += Wzory.ladowanie(pred) * dt -- szybszy kotek ładuje szczęście szybciej
 			g.szcz = Wzory.nabite(g.strefa, g.droga)
 		end
 	else
@@ -505,31 +542,48 @@ local function pilka(dt, pred)
 		end
 		if p.Y < RP + 0.02 then g.pv *= V3(exp(-1.5 * dt), 1, exp(-1.5 * dt)) end
 		if abs(p.X) > Dane.SZER - 0.9 then p, g.pv = V3(math.clamp(p.X, -Dane.SZER + 0.9, Dane.SZER - 0.9), p.Y, p.Z), g.pv * V3(-0.6, 1, 1) end
-		if p.Z > Dane.TYL - 0.9 or p.Z < -Dane.DL + 5 then p, g.pv = V3(p.X, p.Y, math.clamp(p.Z, -Dane.DL + 5, Dane.TYL - 0.9)), g.pv * V3(1, 1, -0.6) end
+		if p.Z > Dane.TYL - 0.9 then p, g.pv = V3(p.X, p.Y, Dane.TYL - 0.9), g.pv * V3(1, 1, -0.6) end
+		if p.Z < -Dane.DL + 5 then g.pv = V3(g.pv.X, g.pv.Y, max(g.pv.Z, 16)) end -- zza bramki piłka sama wraca na boisko
 		g.pp = p
 	end
 	local dp = (g.pp - stara) * PLASKO
 	if dp.Magnitude > 1e-4 then g.obr = CFrame.fromAxisAngle(Y:Cross(dp).Unit, dp.Magnitude / RP) * g.obr end
 	boisko:ustawPilke(g.pp, g.obr)
 end
-local function krokBramkarza(dt)
+local function krokBramkarza(s, dt, cel) -- s: pas; cel: piłka w jego układzie
 	local t = g.t
-	local celB = math.clamp(g.pp.X * 0.32, -3.6, 3.6) -- drobi w bok za piłką
-	local vb = math.clamp((celB - g.bx) * 5, -7, 7)
-	g.bv += (vb - g.bv) * (1 - exp(-dt * 8))
-	g.bx += g.bv * dt
-	g.fazaB += (abs(g.bv) / 2.4) * 2 * pi * dt
-	local bp = V3(g.bx, 0, -Dane.DL + 2.4)
-	local d = g.pp - bp
+	local celB = math.clamp(cel.X * 0.32, -3.6, 3.6) -- drobi w bok za piłką
+	local vb = math.clamp((celB - s.bx) * 5, -7, 7)
+	s.bv += (vb - s.bv) * (1 - exp(-dt * 8))
+	s.bx += s.bv * dt
+	s.faza += (abs(s.bv) / 2.4) * 2 * pi * dt
+	local bp = V3(s.bx, 0, -Dane.DL + 2.4)
+	local d = cel - bp
 	local kat = math.atan2(-d.X, -d.Z)
 	kat = pi + math.clamp((kat - pi + pi) % (2 * pi) - pi, -0.6, 0.6)
-	bramkarz:ustaw(BC * CF(bp) * KAT(0, kat, 0), {
-		t = t + 3, dt = dt, bieg = 0, faza = g.fazaB, bok = math.clamp(-g.bv / 5, -1, 1), broni = 1, ped = ZERO,
-		skok = 0.22 * max(0, sin(t * 4.2)) ^ 2 * (1 - min(1, abs(g.bv))),
+	s.kot:ustaw(Swiat.pas(s.nr) * CF(bp) * KAT(0, kat, 0), {
+		t = t + 3 * s.nr, dt = dt, bieg = 0, faza = s.faza, bok = math.clamp(-s.bv / 5, -1, 1), broni = 1, ped = ZERO,
+		skok = 0.22 * max(0, sin(t * 4.2 + s.nr)) ^ 2 * (1 - min(1, abs(s.bv))),
 	})
 end
+-- pasy, na których gracza nie ma, ale je widać: bramkarz czeka, obrońcy chodzą po swoim, co druga klatka
+local SPOKOJ = { p = V3(0, 0, 400), v = ZERO, pilka = Dane.PILKA, ma = false }
+local WIDAC = 175 -- dalej stoją
+local nrKlatki = 0
+local function pozostalePasy(dt)
+	nrKlatki += 1
+	local z = g.p.Z + przesuniecie().Z
+	for nr, s in pola do
+		if nr == g.nr or (nrKlatki + nr) % 2 == 0 or abs(Swiat.Z[nr] - z) > WIDAC then continue end
+		krokBramkarza(s, 2 * dt, V3(3 * sin(g.t * 0.5 + nr), 1, 30))
+		s.obroncy.C = Swiat.pas(nr)
+		s.obroncy:ustaw(g.t, 2 * dt, SPOKOJ)
+		s.boisko:ustaw(g.t, 0)
+	end
+end
 local function krokObroncow(dt)
-	local w = obroncy:ustaw(g.t, dt, { p = g.p, v = g.v, pilka = g.pp, ma = g.ma and g.tryb == "boisko" and g.t - g.wejscie > 1.5 })
+	obroncy.C = Swiat.pas(g.nr)
+	local w = obroncy:ustaw(g.t, dt, { p = g.p, v = g.v, pilka = g.pp, ma = g.ma and not czeka and g.tryb == "boisko" and g.t - g.wejscie > 1.5 }) -- kto już strzelił i czeka na skill, temu nikt nie zabierze piłki
 	if not w or g.tryb ~= "boisko" then return end
 	if w.co == "wybita" then
 		g.ma, g.pv, g.wolnaOd = false, w.v, g.t + 0.45
@@ -549,7 +603,8 @@ end
 local function krok(dt)
 	local t = g.t
 	local wLobby = not g.strefa
-	local C = if wLobby then LobbyDane.CF else BC
+	local C = uklad()
+	local stare = g.p
 	local ch = if g.tryb == "boisko" or g.tryb == "lobby" or g.tryb == "trening" then kierunek() * PLASKO else ZERO
 	if ch.Magnitude > 1 then ch = ch.Unit end
 	if g.tryb == "trening" then
@@ -558,12 +613,16 @@ local function krok(dt)
 	local PR = Wzory.szybkosc(st)
 	g.v += (ch * PR - g.v) * (1 - exp(-dt * (if ch.Magnitude > 0.1 then 9 else 13)))
 	local n = g.p + g.v * dt
-	local gr = if wLobby then LobbyDane.wypchnij(n, 1.3) else V3(math.clamp(n.X, -Dane.SZER + 1.4, Dane.SZER - 1.4), 0, math.clamp(n.Z, -Dane.DL + 12, Dane.TYL - 2))
+	local gr = Swiat.wypchnij(n + przesuniecie(), 1.3) - przesuniecie()
 	if (gr - n).Magnitude > 1e-3 then -- ślizga się po przeszkodzie
 		local w = (gr - n).Unit
 		g.v -= w * min(0, g.v:Dot(w))
 	end
 	g.p = gr * PLASKO
+	if g.tryb == "boisko" or g.tryb == "lobby" then
+		pilnujGranic(stare)
+		C, wLobby = uklad(), g.nr == 0
+	end
 	local odskok, zam, kop = 0, 0, 0
 	if g.tryb == "zamach" then -- odskok na miejsce strzału
 		local x = min(1, g.zamach / g.trwa)
@@ -571,13 +630,15 @@ local function krok(dt)
 		odskok = 4 * x * (1 - x) * min(2.2, 0.16 * (g.dokad - g.skad).Magnitude)
 	end
 	local pred = g.v.Magnitude
-	-- obrót: za ruchem, przy strzale do bramki, w treningu do swojej bramki, z notatnikiem do kamery
+	-- obrót: za ruchem, przy strzale do bramki, w treningu do swojej bramki, z notatnikiem tam, gdzie jest miejsce
 	local cel = g.kat
 	if g.tryb == "zamach" then
 		local d = V3(0, 0, Dane.BRAMKA.Z) - g.p
 		cel = math.atan2(-d.X, -d.Z)
 	elseif g.tryb == "trening" then
 		cel = trening.kat
+	elseif g.tryb == "notatnik" then
+		cel = g.katN
 	elseif pred > 1.2 then
 		cel = math.atan2(-g.v.X, -g.v.Z)
 	end
@@ -600,7 +661,7 @@ local function krok(dt)
 		if trafil then Dzwiek.dotyk(1) end
 	elseif not wLobby then
 		pilka(dt, pred)
-		krokBramkarza(dt)
+		krokBramkarza(pola[g.nr], dt, g.pp)
 		krokObroncow(dt)
 	end
 
@@ -616,9 +677,13 @@ local function krok(dt)
 	g.wz += (math.clamp(-wz, -0.8, 0.8) - g.wz) * (1 - exp(-dt * 6))
 	local skok = 1.7 * g.ra * abs(sin(t * 6.5)) + odskok
 	if kotek then
-		kotek:ustaw(C * CF(g.p + Y * buty.wys) * KAT(0, g.kat, 0), {
+		local cf = C * CF(g.p + Y * buty.wys) * KAT(0, g.kat, 0)
+		local czyta = if notes and notes.n then notes.n:ustaw(t, dt, cf) else nil
+		if czyta then skok += czyta.skok end
+		kotek:ustaw(cf, {
 			t = t, dt = dt, bieg = g.bieg * (1 - max(zam, kop)), faza = g.faza, stopa = g.stopa, skret = g.skret, ped = C:VectorToWorldSpace(g.v),
-			zamach = zam, kop = kop, radosc = g.ra, smutek = g.sm, skok = skok, wzrok = g.wz, trzyma = g.tr,
+			zamach = zam, kop = kop, radosc = g.ra, smutek = g.sm, skok = skok, wzrok = g.wz,
+			niesie = if czyta then czyta.niesie else g.tr, czyta = czyta and czyta.czyta, lapy = czyta and czyta.lapy, glowa = czyta and czyta.glowa,
 		})
 		if zanik then -- z pozy skilla kotek i bramkarz płynnie przechodzą do zwykłego ruchu
 			zanik.t += dt
@@ -630,20 +695,20 @@ local function krok(dt)
 		buty:ustaw(kotek.R)
 	end
 	if notes and kotek and kotek.R then
-		local otwarty, strona = 0, nil
-		if g.tryb == "notatnik" then
-			local e = t - g.noteOd
-			otwarty = gladko(0.05, 0.45, e)
-			if e > 0.5 and e < 2.4 then strona = ((e - 0.5) / 0.26) % 1 end
+		if notes.n then
+			notes.n:rysuj()
+			kamera.CFrame, kamera.FieldOfView = notes.n:kamera()
+			if notes.n.koniec then poNotatniku() end
+		else
+			notes.m:niesiony(kotek.R)
 		end
-		local lap = (kotek.R.RightHand.Position + kotek.R.LeftHand.Position) / 2
-		local przod = C:VectorToWorldSpace(przodKata(g.kat))
-		notes.m:ustaw(CFrame.lookAlong(lap + przod * 0.55 + Y * (0.55 + 0.05 * sin(t * 3)), przod) * KAT(0.22, 0, 0), otwarty, strona)
 	end
 	-- aura rośnie z nabitym szczęściem
 	if g.tryb == "otwieranie" then
 		aura:schowaj()
 		boisko:ustaw(t, min(1, g.tlum))
+	elseif g.tryb == "pasy" then
+		aura:schowaj()
 	elseif not wLobby then
 		local u = (g.szcz - 1) / max(0.01, g.strefa.maks - 1)
 		local poz = 0
@@ -666,45 +731,37 @@ local function krok(dt)
 	end
 end
 
----------------------------------------------------------------- lobby: sklepy, bramy, rady
-local wyslano, radyOd, celStrzalki = 0, 0, nil
-local function krokLobby(dt)
+---------------------------------------------------------------- plac: sklepy, zagroda, rady
+local radyOd, celStrzalki = 0, nil
+local wyslano = 0
+local function wyslijPozycje() -- inni gracze widzą kotka na placu i na pasach
+	if g.t - wyslano < 0.1 then return end
+	wyslano = g.t
+	local co = if g.tryb == "trening" then 1 elseif g.tr > 0.5 then 2 elseif g.tryb == "zamach" or g.tryb == "scena" then 4 elseif g.ma then 3 else 0
+	Stan.pozycja(g.p + przesuniecie(), g.kat, g.bieg, co)
+end
+local function mojaZagroda() -- przed swoją zagrodą: następne miejsce i jego cena; nil, gdy kotek stoi gdzie indziej albo zagroda jest już największa
+	local z = LobbyDane.ZAGRODY[st.nrZagrody]
+	if not z or not z.ulepsz or ((g.p - z.ulepsz.p) * PLASKO).Magnitude > z.ulepsz.r + 1 then return nil end
+	return Wzory.cenaMiejsca(st.miejsca)
+end
+local function krokLobby()
 	local t = g.t
-	lobby:ustaw(t, dt, { gracz = g.p })
-	oko.CFrame = LobbyDane.CF * CF(g.p + Y * 4.2)
-	if t - wyslano > 0.1 then
-		wyslano = t
-		Stan.pozycja(g.p, g.kat, g.bieg, if g.tryb == "trening" then 1 elseif g.tr > 0.5 then 2 else 0)
-	end
-	if g.tryb == "notatnik" then -- spokojna kamera przed kotkiem
-		local x = 1 - exp(-dt * 5)
-		local przod = przodKata(g.kat)
-		local cel = LobbyDane.CF * CFrame.lookAt(g.p + przod * 13 + Y * 7.2, g.p + Y * 7.5) -- kotek niżej, nad nim miejsce na literki
-		kamera.CameraType = Enum.CameraType.Scriptable
-		kamera.CFrame = kamera.CFrame:Lerp(cel, x)
-		kamera.FieldOfView = mix(kamera.FieldOfView, 50, x)
-		return
-	elseif g.wracaKam then
-		g.wracaKam = false
-		kameraLobby()
-	end
-	if g.tryb == "pasy" then return end
-	-- wejście w portal bramy
-	if g.tryb == "lobby" and pas <= 0 then
-		for id, b in LobbyDane.BRAMY do
-			if ((g.p - b.p) * PLASKO).Magnitude < 3.6 then
-				local s = Katalog.wg.STREFY[id]
-				if zaslon(Skille.STREFY[id], s.nazwa, function() naBoisko(s) end) then
-					g.tryb, g.v = "pasy", ZERO
-					hud:zachec(nil)
-				end
-				return
-			end
-		end
-	end
+	if g.tryb == "notatnik" or g.tryb == "pasy" then return end
 	local sk = if g.tryb == "lobby" then sklepObok() else nil
-	g.sklep = sk
-	hud:zachec(if Interfejs.wOknie() then nil elseif notes then "OPEN NOTEBOOK" elseif sk then SKLEP[sk] else nil)
+	local cena = if g.tryb == "lobby" and not sk then mojaZagroda() else nil
+	g.sklep, g.cenaMiejsca = sk, cena
+	if Interfejs.wOknie() then
+		hud:zachec(nil)
+	elseif notes then
+		hud:zachec("OPEN NOTEBOOK")
+	elseif sk then
+		hud:zachec(SKLEP[sk])
+	elseif cena then
+		hud:zachec("PEN SLOT " .. st.miejsca + 1, cena)
+	else
+		hud:zachec(nil)
+	end
 	if t - radyOd > 0.25 then
 		radyOd = t
 		local rada
@@ -712,13 +769,26 @@ local function krokLobby(dt)
 		hud:rada(rada)
 	end
 end
+local function powieksz() -- jeszcze jedno miejsce w zagrodzie
+	if g.kupuje then return end
+	if st.monety < g.cenaMiejsca then return hud:krzycz("NEED " .. skrot(math.ceil(g.cenaMiejsca - st.monety)) .. " MORE PAWS", B.CZERWIEN) end
+	g.kupuje = true
+	task.spawn(function()
+		local ok, w = Stan.akcja("zagroda", "powieksz")
+		g.kupuje = false
+		if not ok then return hud:krzycz(tostring(w):upper(), B.CZERWIEN) end
+		Dzwiek.kup()
+		g.radosc = 0.9
+		hud:krzycz("YOUR PEN NOW FITS " .. w.miejsca .. " PETS!", B.ZIELEN, 1.6)
+	end)
+end
 hud.uzyj:Connect(function()
 	if Interfejs.wOknie() then return end
-	if notes then otworzNotes() elseif g.sklep then Interfejs.otworz(g.sklep) end
+	if notes then otworzNotes() elseif g.sklep then Interfejs.otworz(g.sklep) elseif g.cenaMiejsca then powieksz() end
 end)
 
 ---------------------------------------------------------------- jedna chwila skilla i otwierania
-local NOC, DZIEN = Color3.fromRGB(140, 120, 158), SWIATLO.Ambient
+local NOC = Color3.fromRGB(140, 120, 158)
 local function skill(dt)
 	local T = para.tempo
 	local stary = czasSceny
@@ -738,13 +808,14 @@ local function skill(dt)
 	local koniec = T.KONIEC
 	local x = gladko(0, 0.6, n) * (if para.gol then 1 else 1 - gladko(koniec - 1.0, koniec - 0.05, n))
 	kamera.CameraType = Enum.CameraType.Scriptable
-	kamera.FieldOfView = mix(50, para.modul.KAMERA[3], x)
-	g.fokus = V3(g.p.X * 0.86, 0, g.p.Z)
-	kamera.CFrame = kamBoiska():Lerp(para.stan:ujecie(s), x)
+	local od, fov = g.kamOd, g.fovOd -- skąd patrzył gracz; po obronie kamera kończy już za kotkiem
+	if n > koniec / 2 then od, fov = Kamera.za(BC * g.p, g.katStrzalu), Kamera.FOV end
+	kamera.FieldOfView = mix(fov, para.modul.KAMERA[3], x)
+	kamera.CFrame = od:Lerp(para.stan:ujecie(s), x)
 	if para.skill.nastroj ~= "dzien" then
 		local noc = boisko:fala(300 * math.clamp((s - 0.05) / 1.1, 0, 1) ^ 2, 300 * math.clamp((s - 12.9) / 1.3, 0, 1) ^ 2)
 		if noc then
-			local k = DZIEN:Lerp(NOC, noc)
+			local k = otoczenie:Lerp(NOC, noc)
 			Lighting.Ambient, Lighting.OutdoorAmbient = k, k
 		end
 	end
@@ -758,7 +829,7 @@ local function skill(dt)
 		local u = math.clamp((n - od) / (do_ - od), 0, 1)
 		local mn = Katalog.wg.SKILLE[para.atak].szczescie
 		local baza = g.szcz
-		pokaz:lot(baza * (0.55 + 0.45 * u) * (1 + (mn - 1) * u ^ 1.6), u, B.ZLOTO)
+		pokaz:lot(baza * mn, u, B.ZLOTO, para.stan.poz, baza)
 	else
 		pokaz:lot(nil)
 	end
@@ -773,14 +844,11 @@ end
 local function otwieraj(dt)
 	local bylo = otw.t or 0
 	local koniec = otw:ustaw(dt)
-	if not koniec and g.t - g.otwOd > 25 then -- zwierzak się nie zbudował; i tak już jest w zagrodzie
-		otw:usun()
-		koniec = true
-	end
+	if not koniec and g.t - g.otwOd > 25 then koniec = true end -- zwierzak się nie zbudował; i tak już jest w zagrodzie
 	if koniec then return poOtwarciu() end
 	local jest, ch = otw.t or 0, otw.CH
-	for _, w in ch and ch.wstrzasy or {} do if bylo < w and jest >= w then Dzwiek.kapsula("drga") end end
-	if ch and bylo < ch.otwarcie and jest >= ch.otwarcie then Dzwiek.kapsula("otwarcie") end
+	for _, w in ch and ch.wstrzasy or {} do if bylo < w and jest >= w then Dzwiek.kapsula("drga", g.klasa) end end
+	if ch and bylo < ch.otwarcie and jest >= ch.otwarcie then Dzwiek.kapsula("otwarcie", g.klasa) end
 	local cf, fov = otw:kamera()
 	local x = gladko(0, 0.7, g.t - g.otwOd)
 	kamera.CameraType = Enum.CameraType.Scriptable
@@ -792,6 +860,9 @@ aura = Aura.nowa(workspace)
 Dzwiek.cisza()
 st = Stan.czekaj()
 lobby = Lobby.nowe(workspace)
+lobby:mojaZagroda(st.nrZagrody)
+budujPas(1) -- ten widać od razu; pozostałe dwa budują się w tle
+task.spawn(function() for nr = 2, #Katalog.STREFY do budujPas(nr) end end)
 inni = Inni.nowi(workspace, lobby)
 trening = Trening.nowy(workspace)
 buty:zaloz(st.but or nil)
@@ -843,6 +914,7 @@ RunService:BindToRenderStep("Crycket11", Enum.RenderPriority.Camera.Value - 1, f
 					g.pracuje = false
 					if not ok then
 						warn(blad)
+						g.tryb = "lobby"
 						doLobby()
 					end
 				end)
@@ -851,52 +923,68 @@ RunService:BindToRenderStep("Crycket11", Enum.RenderPriority.Camera.Value - 1, f
 		if pas >= 2 then pas = 0 end
 		Interfejs.pas(pas, pasBarwy)
 	end
+	local cel = workspace:GetAttribute("Przenies") -- do prób: miejsce w układzie lobby, także na pasach
+	if cel then
+		workspace:SetAttribute("Przenies", nil)
+		stopTrening()
+		g.v = ZERO
+		local nr = Swiat.gdzie(cel)
+		if nr ~= g.nr and (nr == 0 or pola[nr]) then przejdz(nr, cel) else g.p = cel - przesuniecie() end
+	end
+	kotwicz()
 	if g.tryb == "scena" then
 		skill(dt)
-	elseif g.tryb == "otwieranie" then
-		krok(dt)
-		otwieraj(dt)
-	elseif g.strefa then
+	else
 		if g.tryb == "zamach" then g.zamach += dt end
 		local lad = workspace:GetAttribute("Ladunek") -- do prób: od razu tyle drogi
-		if lad then
+		if lad and g.strefa then
 			g.droga = lad * g.strefa.droga
 			workspace:SetAttribute("Ladunek", nil)
 		end
 		krok(dt)
-		g.fokus += (V3(g.p.X * 0.86, 0, g.p.Z) - g.fokus) * (1 - exp(-dt * 6))
-		if g.tryb ~= "pasy" then
-			kamera.CameraType, kamera.FieldOfView = Enum.CameraType.Scriptable, 50
-			kamera.CFrame = kamBoiska()
-		end
+		if g.tryb == "otwieranie" then otwieraj(dt) end
+		if g.nr == 0 then krokLobby() end
 		if g.tryb == "zamach" and g.zamach >= g.trwa then wejdz() end
-	else
-		local cel = workspace:GetAttribute("Przenies") -- do prób: miejsce w lobby
-		if cel then
-			stopTrening()
-			g.p, g.v = cel, ZERO
-			workspace:SetAttribute("Przenies", nil)
-		end
-		krok(dt)
-		krokLobby(dt)
 	end
-	inni:ustaw(g.t, dt, not g.strefa)
+	Kamera.klatka(uklad() * g.p, dt)
+	pozostalePasy(dt)
+	local p = g.p + przesuniecie()
+	if g.nr <= 1 then lobby:ustaw(g.t, dt, { gracz = p }) end
+	Swiat.ustaw(p, dt)
+	if g.tryb ~= "scena" then swiatlo(p.Z) end
+	inni:ustaw(g.t, dt, if g.tryb ~= "scena" then p else nil)
+	wyslijPozycje()
 	workspace:SetAttribute("Tryb", g.tryb)
 	workspace:SetAttribute("Ma", g.ma)
+	workspace:SetAttribute("CzasSceny", if g.tryb == "scena" then czasSceny else 0)
 end)
+-- siła nad bramkarzami, których widać z tego miejsca
+local listaSil = {}
+local function sily()
+	table.clear(listaSil)
+	local z = g.p.Z + przesuniecie().Z
+	for nr, s in pola do
+		local d = z - (Swiat.Z[nr] - Dane.DL) -- jak daleko przed kotkiem stoi ten bramkarz
+		if d > -20 and d < 150 then
+			table.insert(listaSil, { p = Swiat.pas(nr) * V3(s.bx, 7.2, -Dane.DL + 2.4), nazwa = s.strefa.bramkarz, sila = s.strefa.sila, ma = Wzory.czyGol(st, s.strefa) })
+		end
+	end
+	return listaSil
+end
 -- napisy przyklejone do świata: już po ruchu kamery
 RunService:BindToRenderStep("Crycket11Napisy", Enum.RenderPriority.Camera.Value + 2, function(dt)
 	local t = g.t
+	local C = uklad()
+	local swobodnie = not Interfejs.wOknie() and (g.tryb == "boisko" or g.tryb == "zamach" or g.tryb == "lobby" or g.tryb == "trening")
+	hud:bramkarze(if swobodnie then sily() else nil)
 	if g.strefa and (g.tryb == "boisko" or g.tryb == "zamach") then
-		hud:szczescie(g.szcz, g.strefa.maks, Katalog.wg.SKILLE[skillId()].szczescie)
-		hud:bramkarz(BC * V3(g.bx, 7.4, -Dane.DL + 2.4), g.strefa.bramkarz, g.strefa.sila, Wzory.czyGol(st, g.strefa))
-		hud:strzalka(if not g.ma and t > g.wolnaOd then BC * (g.pp + Y * 2.4) else nil, t, BC * g.p)
+		hud:szczescie(g.szcz, g.strefa.maks, Katalog.wg.SKILLE[skillId()].szczescie, Wzory.ladowanie(Wzory.szybkosc(st)) / Katalog.GRACZ.szybkosc)
+		hud:strzalka(if not g.ma and t > g.wolnaOd then C * (g.pp + Y * 2.4) else nil, t, C * g.p)
 		if g.tryb == "boisko" then hud:rada(if czeka then "GET READY..." else Podpowiedzi.boisko(st, g.strefa, g.u or 0, g.ma, hud.dotyk)) end
 	elseif not g.strefa and (g.tryb == "lobby" or g.tryb == "trening") and not Interfejs.wOknie() then
-		hud:strzalka(if celStrzalki then LobbyDane.CF * (celStrzalki + Y * 7) else nil, t, LobbyDane.CF * g.p)
+		hud:strzalka(if celStrzalki then C * (celStrzalki + Y * 7) else nil, t, C * g.p)
 	else
 		hud:strzalka(nil)
-		hud:bramkarz(nil)
 	end
 	Interfejs.klatka(t, dt)
 end)

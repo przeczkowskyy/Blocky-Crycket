@@ -116,8 +116,7 @@ function Siec.start()
 		if g then Akcje.kop(g, os.clock()) end
 	end)
 	publiczne.poz.OnServerEvent:Connect(function(gracz, ...)
-		local g = gracze[gracz]
-		if g and not g.stan.strefa then publiczne:przyjmijPoz(gracz, ...) end
+		if gracze[gracz] then publiczne:przyjmijPoz(gracz, ...) end
 	end)
 
 	Players.PlayerAdded:Connect(wejdz)

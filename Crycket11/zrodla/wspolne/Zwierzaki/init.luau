@@ -4,6 +4,7 @@
 --   local z = Zwierzaki.nowy(id, wariant, rozmiar)       -- przy pierwszym takim samym może oddać kilka klatek
 --   z:ustaw(cf, { t, bieg = 0–1, skok = studa, … })      -- cf: miejsce na ziemi, przód −Z
 --   z:sylwetka(tak)   z:pokaz(tak, rodzic)   z:rozmiar(k)   z:usun()   Zwierzaki.sama(id): tylko sylwetka z pytajnikiem
+-- Model, którego nikt jeszcze nie ustawił, nie wchodzi do świata: pokaz(true) zadziała przy pierwszym ustaw (inaczej stałby w punkcie 0, 0, 0).
 -- z.r: promień na ziemi, z.wys: wysokość (oba z wielkością), z.k: skala.
 local Katalog = require(script.Parent:WaitForChild("Katalog"))
 local L = require(game:GetService("ReplicatedStorage"):WaitForChild("Pojedynek"):WaitForChild("Wspolne"):WaitForChild("Klocki"))
@@ -49,8 +50,17 @@ function Z.nowy(id, wariant, rozmiar)
 	end
 	s.st = {} -- staw względem rodzica
 	for n, g in gdzie do s.st[n] = if g.r == "" then g.p else g.p - gdzie[g.r].p end
-	s.rodz = {}
-	for n, g in gdzie do s.rodz[n] = g.r end
+	-- kości poza tułowiem i głową w kolejności części, z rodzajem ruchu policzonym raz (w zagrodach chodzi do 120 zwierzaków)
+	s.kosci, s.w = {}, {}
+	local byla = { Tulow = true, Glowa = true }
+	for _, c in s.cz do
+		local n = c.kosc
+		if not byla[n] then
+			byla[n] = true
+			local typ = if n == "Oczy" or n == "Ogon" then n else string.sub(n, 1, 4)
+			table.insert(s.kosci, { n = n, r = gdzie[n].r, typ = typ, nr = string.sub(n, -1), z = if string.sub(n, -1) == "L" or string.find(n, "L", 5) then -1 else 1 })
+		end
+	end
 	s:rozmiar(Z.skala(rozmiar))
 	return s
 end
@@ -58,6 +68,7 @@ function Z:rozmiar(k)
 	if k == self.k and self.r then return end
 	self.k, self.r, self.wys = k, self.d.r * k, self.d.wys * k
 	for i, c in self.cz do self.m[i].Size = c.b * k end
+	for _, c in self.kosci or {} do c.staw = CF(self.st[c.n] * k) end
 	if self.oczy and self.mrug < 1 then self.m[self.oczy].Size = self.cz[self.oczy].b * V3(k, k * self.mrug, k) end
 	if self.cien then
 		self.cien.Size = self.cienB * k
@@ -65,10 +76,22 @@ function Z:rozmiar(k)
 	end
 end
 function Z:pokaz(tak, rodzic)
-	self.dom.Parent = if tak then rodzic or self.rodzic or workspace else nil
 	if rodzic then self.rodzic = rodzic end
+	local cel = if tak then self.rodzic or workspace else nil
+	if cel and not self.stoi then
+		self.czeka = cel
+	else
+		self.czeka, self.dom.Parent = nil, cel
+	end
 end
-function Z:usun() self.dom:Destroy() end
+local function stanal(self) -- po pierwszym ustawieniu
+	self.stoi = true
+	if self.czeka then self.dom.Parent, self.czeka = self.czeka, nil end
+end
+function Z:usun()
+	self.czeka = nil
+	self.dom:Destroy()
+end
 
 -- ciemna bryła ze znakiem zapytania zamiast zwierzaka
 local function dajCien(self)
@@ -124,6 +147,7 @@ function Z:ustaw(cf, s)
 		local pl = V3(o.X, 0, o.Z)
 		pl = if pl.Magnitude > 0.1 then pl.Unit else b.LookVector
 		self.znak.CFrame = CFrame.lookAlong(p + pl * (self.d.r * 1.4 * k), pl) * KAT(0, 0, 0.10 * sin(t * 2.1))
+		if not self.stoi then stanal(self) end
 		return
 	end
 	local bieg, skok, styl = s.bieg or 0, (s.skok or 0) / k, self.styl
@@ -148,7 +172,7 @@ function Z:ustaw(cf, s)
 	local odd = sin(t * 2.4)
 	local poch = v * 0.15
 
-	local w, st = {}, self.st
+	local w, st = self.w, self.st
 	local T = cf * CF(0, (h + skok - 0.07 * zgn) * k, 0) * KAT(0, 0, kolys)
 	w.Tulow = T * CF(st.Tulow * k) * KAT(poch, 0, 0)
 	-- głowa: rozgląda się, oddycha, przy lądowaniu wjeżdża w tułów
@@ -156,47 +180,46 @@ function Z:ustaw(cf, s)
 	local przech = max(0, sin(t * 0.37 + 2)) ^ 6 * 0.20 * spok
 	w.Glowa = w.Tulow * CF((st.Glowa + V3(0, 0.014 * odd * spok - 0.10 * zgn + 0.03 * lot, 0)) * k) * KAT(-poch * 0.7 + 0.03 * odd * spok + 0.10 * lot, (s.patrz or 0) + rozgl, przech - kolys * 0.6)
 	local strzyg = max(0, sin(t * 0.83 + 0.7)) ^ 24 * sin(t * 26) * 0.16
-	for i, c in self.cz do
-		local n = c.kosc
-		local cfn = w[n]
-		if not cfn then
-			local r = w[self.rodz[n]]
-			local str = string.sub(n, -1)
-			local z = if str == "L" or string.find(n, "L", 5) then -1 else 1
-			local o
-			if n == "Oczy" then
-				o = CFrame.identity
-			elseif string.sub(n, 1, 4) == "Ucho" then
-				o = KAT(v * 0.38 + 0.05 * odd * spok - 0.25 * lot * 0.6, 0, -z * (0.05 * sin(t * 1.7 + z) + 0.16 * zgn + 0.10 * v) + (if z > 0 then strzyg else 0))
-			elseif n == "Ogon" then
-				o = KAT(-v * 0.35 - 0.2 * lot, sin(t * (4 + 5 * radosc)) * (0.10 + 0.22 * max(radosc, przech * 2)), 0.05 * sin(t * 2.2))
-			elseif string.sub(n, 1, 4) == "Noga" then
-				local nr = string.sub(n, -1)
-				if styl == "dwa" then
-					o = KAT(krok * z * 0.65 - 0.25 * lot, 0, z * 0.12 * lot)
-				elseif styl == "owad" then
-					o = KAT(krok * z * (if nr == "2" then -0.5 else 0.5), 0, z * 0.25 * lot)
-				elseif nr == "1" then
-					o = KAT((if v ~= 0 then 0.10 - 0.45 * v else 0) * bieg + 0.55 * lot + (if h > 0 then 0.35 * bieg * (1 - abs(v)) else 0), 0, 0)
-				else
-					o = KAT(-0.75 * v - 0.55 * lot, 0, 0)
-				end
-			elseif string.sub(n, 1, 4) == "Reka" then
-				if styl == "babeczka" then
-					o = KAT(0.25 * radosc, 0, 0)
-				else
-					o = KAT(-krok * z * 0.45 + 0.06 * odd + 1.5 * radosc, 0, z * (0.05 + 0.35 * radosc + 0.03 * odd))
-				end
-			else -- skrzydła
-				local mach = max(bieg * 0.7, radosc)
-				o = KAT(0, 0, z * (0.06 + 0.05 * odd + mach * (0.35 + 0.45 * sin(t * 19))))
-			end
-			cfn = r * CF(st[n] * k) * o
-			w[n] = cfn
+	for _, c in self.kosci do
+		local r, typ, z = w[c.r] * c.staw, c.typ, c.z
+		if typ == "Oczy" then
+			w[c.n] = r
+			continue
 		end
-		self.cf[i] = cfn
+		local o
+		if typ == "Ucho" then
+			o = KAT(v * 0.38 + 0.05 * odd * spok - 0.15 * lot, 0, -z * (0.05 * sin(t * 1.7 + z) + 0.16 * zgn + 0.10 * v) + (if z > 0 then strzyg else 0))
+		elseif typ == "Ogon" then
+			o = KAT(-v * 0.35 - 0.2 * lot, sin(t * (4 + 5 * radosc)) * (0.10 + 0.22 * max(radosc, przech * 2)), 0.05 * sin(t * 2.2))
+		elseif typ == "Noga" then
+			if styl == "dwa" then
+				o = KAT(krok * z * 0.65 - 0.25 * lot, 0, z * 0.12 * lot)
+			elseif styl == "owad" then
+				o = KAT(krok * z * (if c.nr == "2" then -0.5 else 0.5), 0, z * 0.25 * lot)
+			elseif c.nr == "1" then
+				o = KAT((if v ~= 0 then 0.10 - 0.45 * v else 0) * bieg + 0.55 * lot + (if h > 0 then 0.35 * bieg * (1 - abs(v)) else 0), 0, 0)
+			else
+				o = KAT(-0.75 * v - 0.55 * lot, 0, 0)
+			end
+		elseif typ == "Reka" then
+			if styl == "babeczka" then
+				o = KAT(0.25 * radosc, 0, 0)
+			else
+				o = KAT(-krok * z * 0.45 + 0.06 * odd + 1.5 * radosc, 0, z * (0.05 + 0.35 * radosc + 0.03 * odd))
+			end
+		else -- skrzydła
+			local mach = max(bieg * 0.7, radosc)
+			o = KAT(0, 0, z * (0.06 + 0.05 * odd + mach * (0.35 + 0.45 * sin(t * 19))))
+		end
+		w[c.n] = r * o
 	end
-	workspace:BulkMoveTo(self.m, self.cf, BM)
+	for i, c in self.cz do self.cf[i] = w[c.kosc] end
+	if self.dom:IsDescendantOf(workspace) then
+		workspace:BulkMoveTo(self.m, self.cf, BM)
+	else -- poza światem (pierwsze ustawienie, schowana zagroda): zwykły CFrame działa zawsze
+		for i, m in self.m do m.CFrame = self.cf[i] end
+	end
+	if not self.stoi then stanal(self) end
 	-- mruganie: oczy spłaszczają się w pionie; rozmiar zmienia się tylko w chwili mrugnięcia
 	if self.oczy then
 		local q = (t * 0.29 + 0.13 * sin(t * 0.21)) % 1

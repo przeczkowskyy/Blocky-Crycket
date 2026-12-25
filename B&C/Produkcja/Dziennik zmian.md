@@ -6,6 +6,9 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-25 05:35 · Claude Code u Pawła (Crycket 11: druga runda poprawek)
+- Osobna gra Crycket 11 ma poprawki po pierwszym graniu Pawła; szczegóły w jej sejfie: `Crycket11/Sejf/Produkcja/Dziennik zmian.md`. Gra nieopublikowana.
+
 ## 2026-12-25 04:50 · Claude Code u Karola (serial: dźwięk odcinka 4 do odsłuchu; nic w grze)
 - **Po co:** karta graficzna i większość pamięci należą do rana do Sagi, a dźwięk powstaje bez nich. Karol może rano od razu posłuchać następnego odcinka.
 - **Zrobione:** ścieżka „My Grandma Is Level 99” (82 s): te same głosy lektora, babci, Strażnika, Blocky'ego i taty, walka w rytmie maszyny do szycia, duma, która potyka się na „milkman”, i kołysanka przy zdjęciu mamy. Dwa zdania uproszczone, żeby były zrozumiałe na telefonie.

@@ -1,57 +1,29 @@
--- Wielkie chwile: literki z notatnika, szczęście rosnące w locie piłki, szansa „1 in N” nad kapsułą. Wszystko jest funkcją czasu.
+-- Wielkie chwile: szczęście rosnące w locie piłki i szansa „1 in N” nad kapsułą. Notatnik ma własny plik: Ksiega.luau.
 local Crycket = game:GetService("ReplicatedStorage"):WaitForChild("Crycket")
 local B = require(script.Parent:WaitForChild("Baza"))
 local Hud = require(script.Parent:WaitForChild("Hud"))
 local Okna = require(script.Parent:WaitForChild("Okna"))
 local Katalog = require(Crycket:WaitForChild("Katalog"))
 local Wzory = require(Crycket:WaitForChild("Wzory"))
-local Skille = require(Crycket:WaitForChild("Skille"))
 local Liczby = require(Crycket:WaitForChild("Liczby"))
 local UO, US, U2, V2, RGB = UDim2.fromOffset, UDim2.fromScale, UDim2.new, Vector2.new, Color3.fromRGB
-local sin, cos, min, max, exp, floor, pi = math.sin, math.cos, math.min, math.max, math.exp, math.floor, math.pi
-local K = Enum.KeyCode
+local sin, min, max, exp, floor = math.sin, math.min, math.max, math.exp, math.floor
 local P = {}
 P.__index = P
-local LITER, ULOTNE = 5, 14
-
-local function gladko(a, b, x)
-	local u = math.clamp((x - a) / (b - a), 0, 1)
-	return u * u * (3 - 2 * u)
-end
-local function sprezyna(e) return if e <= 0 then 0 else 1 - exp(-7 * e) * cos(13 * e) end
-local znaki = {}
-for _, s in Skille.ATAKI do for _, c in utf8.codes(s.jp) do table.insert(znaki, utf8.char(c)) end end
+local MALYCH, LECI = 16, 0.30 -- najwięcej małych koniczynek; jaką część lotu piłki leci jedna
 
 function P.nowy(gui, swiat)
 	local s = setmetatable({}, P)
-	-- notatnik
-	s.k = B.kontekst("Notatnik", 2050)
-	local d = B.ramka(gui, { Name = "Literki", Size = US(1, 1), Visible = false, ZIndex = 5 })
-	s.dom = d
-	s.luna = B.ramka(d, { AnchorPoint = V2(0.5, 0), Position = U2(0.5, 0, 0, -120), Size = U2(1.4, 0, 0.72, 120), BackgroundColor3 = RGB(24, 10, 50), BackgroundTransparency = 1 })
-	B.nowy("UIGradient", { Rotation = 90, Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0), NumberSequenceKeypoint.new(0.6, 0.05), NumberSequenceKeypoint.new(0.82, 0.55), NumberSequenceKeypoint.new(1, 1) }) }, s.luna) -- ciemne niebo, które ku kotkowi znika
-	s.lit, s.ulot = {}, {}
-	for i = 1, LITER do
-		local n = B.napis(d, { Name = "Litera" .. i, Text = "", Size = UO(150, 150), Obrys = 5, ZIndex = 4 })
-		s.lit[i] = { n = n, sk = B.nowy("UIScale", {}, n) }
-	end
-	for i = 1, ULOTNE do s.ulot[i] = B.napis(d, { Text = "", Size = UO(56, 56), Obrys = 2.5, ZIndex = 3, Visible = false }) end
-	s.rzT = B.napis(d, { Position = U2(0.5, 0, 0.31, -96), Size = UO(340, 34), Text = "", Obrys = 3, ZIndex = 4 })
-	s.enT = B.napis(d, { Position = U2(0.5, 0, 0.31, 82), Size = UO(600, 46), Text = "", Obrys = 4, ZIndex = 4 })
-	s.szT = B.napis(d, { Position = U2(0.5, 0, 0.31, 122), Size = UO(300, 28), Text = "", Obrys = 3, ZIndex = 4, TextColor3 = B.ZLOTO })
-	s.nowT = B.napis(d, { Position = U2(0.5, 290, 0.31, -76), Size = UO(110, 40), Text = "NEW!", Rotation = 12, Obrys = 4, ZIndex = 6, TextColor3 = B.ZIELEN })
-	s.zal = B.guzik(d, "guzG", { Name = "Zaloz", Tnij = 0.62, Position = U2(0.5, -92, 0.31, 182), Size = UO(170, 58), ZIndex = 5 })
-	s.zalT = B.napis(s.zal, { Text = "EQUIP", Position = US(0.56, 0.46), Size = US(0.62, 0.48), Obrys = 3 })
-	s.zalK, s.zalKT = B.klawisz(s.zal, "E", { Position = U2(0, 30, 0.47, 0), Size = UO(28, 26) })
-	s.ok = B.guzik(d, "guzS", { Name = "Ok", Tnij = 0.62, Position = U2(0.5, 92, 0.31, 182), Size = UO(150, 58), ZIndex = 5 })
-	B.napis(s.ok, { Text = "OK", Position = US(0.5, 0.46), Size = US(0.62, 0.48), Obrys = 3 })
-	B.akcja(s.k, "Zaloz", { K.E, K.ButtonX }, s.zal):Connect(function() if s.gotowe then s:koniecNotatnika(true) end end)
-	B.akcja(s.k, "Ok", { K.Q, K.Space, K.ButtonB }, s.ok):Connect(function() if s.gotowe then s:koniecNotatnika(false) end end)
 	-- szczęście w locie i szansa nad kapsułą
-	s.lotO = B.ramka(gui, { Name = "Lot", AnchorPoint = V2(0.5, 0), Position = U2(0.5, 0, 0, 14), Size = UO(420, 110), Visible = false, ZIndex = 6 })
-	B.obraz(s.lotO, "koniczyna", { Name = "Listek", Position = US(0.17, 0.5), Size = US(0.24, 0.92) })
-	s.lotT = B.napis(s.lotO, { Text = "", Position = US(0.62, 0.50), Size = US(0.66, 0.82), Obrys = 6 })
-	s.lotSk = B.nowy("UIScale", {}, s.lotO)
+	s.swiat = swiat
+	s.lotO = B.ramka(gui, { Name = "Lot", AnchorPoint = V2(0.5, 0), Position = U2(0.5, 0, 0, 10), Size = UO(300, 84), Visible = false, ZIndex = 6 })
+	s.lotF = B.obraz(s.lotO, "koniczyna", { Name = "Fala", Position = UO(62, 42), Size = UO(78, 78), Visible = false }) -- rozchodzi się po ostatnim trafieniu
+	s.lotK = B.obraz(s.lotO, "koniczyna", { Name = "Listek", Position = UO(62, 42), Size = UO(78, 78), ZIndex = 2 })
+	s.lotKS = B.nowy("UIScale", {}, s.lotK)
+	s.lotT = B.napis(s.lotO, { Text = "", AnchorPoint = V2(0, 0.5), Position = UO(110, 42), Size = UO(190, 60), Obrys = 5, ZIndex = 2, TextXAlignment = Enum.TextXAlignment.Left })
+	s.lotTS = B.nowy("UIScale", {}, s.lotT)
+	s.male = {}
+	for i = 1, MALYCH do s.male[i] = { n = B.obraz(swiat, "koniczyna", { Name = "Listek" .. i, Visible = false }) } end
 	s.kapO = B.ramka(gui, { Name = "Szansa", AnchorPoint = V2(0.5, 0), Position = U2(0.5, 0, 0, 12), Size = UO(640, 190), Visible = false, ZIndex = 6 })
 	s.kapT = B.napis(s.kapO, { Text = "", Position = US(0.5, 0.22), Size = US(1, 0.40), Obrys = 6 })
 	s.kapN = B.napis(s.kapO, { Text = "", Position = US(0.5, 0.55), Size = US(1, 0.23), Obrys = 4 })
@@ -61,120 +33,94 @@ function P.nowy(gui, swiat)
 	return s
 end
 
----------------------------------------------------------------- notatnik
--- w: { skill, rzadkosc, szansa, nowy }; skad: funkcja → punkt w świecie (otwarty notatnik); koniec(zalozyc)
-function P:notatnik(t, w, skad, koniec)
-	local k = Katalog.wg.SKILLE[w.skill]
-	local rz = Katalog.RZADKOSCI[w.rzadkosc]
-	self.nt = { od = t, w = w, skad = skad, koniec = koniec, kolor = rz.kolor, lit = {} }
-	for _, c in utf8.codes(Skille.A[w.skill].jp) do table.insert(self.nt.lit, utf8.char(c)) end
-	for i, l in self.lit do
-		l.n.Text, l.n.TextColor3, l.n.Visible = self.nt.lit[i] or "", rz.kolor, false
-	end
-	for _, u in self.ulot do u.Visible = false end
-	self.rzT.Text, self.rzT.TextColor3 = rz.nazwa, rz.kolor
-	self.enT.Text, self.szT.Text = k.nazwa:upper(), "1 IN " .. Wzory.napisSzansy(w.szansa):sub(6)
-	self.gotowe = false
-	self.dom.Visible = true
-end
-function P:koniecNotatnika(zaloz)
-	local n = self.nt
-	if not n then return end
-	self.nt, self.dom.Visible, self.k.Enabled = nil, false, false
-	n.koniec(zaloz)
-end
-local ZBIERA, CO_ILE, LOT = 1.0, 0.24, 0.62
-function P:_klatkaNotatnika(t)
-	local n = self.nt
-	local e = t - n.od
-	local kam = workspace.CurrentCamera
-	local q = kam:WorldToViewportPoint(n.skad())
-	local sk = self.skala()
-	local ab, poz = self.dom.AbsoluteSize, self.dom.AbsolutePosition
-	local sx, sy = (q.X - poz.X) / sk, (q.Y - poz.Y + self.przes) / sk
-	local W, H = ab.X / sk, ab.Y / sk
-	-- luźne literki lecą ze stron, zanim ułoży się nazwa
-	for i, u in self.ulot do
-		local zy = 0.75
-		local x = (e - 0.05 - i * 0.07) / zy
-		u.Visible = x > 0 and x < 1
-		if u.Visible then
-			if u.Text == "" then u.Text = znaki[math.random(#znaki)] end
-			local kat = (i * 2.4) % (2 * pi)
-			local r = 60 + 190 * (1 - (1 - x) ^ 2)
-			u.Position = UO(sx + cos(kat) * r * 1.3, sy - 60 - math.abs(sin(kat)) * r - 80 * x)
-			u.Rotation = 40 * sin(i + x * 4)
-			u.TextColor3 = B.BIEL:Lerp(n.kolor, x)
-			u.TextTransparency = gladko(0.6, 1, x)
-			u.UIStroke.Transparency = u.TextTransparency
-		else
-			u.Text = ""
-		end
-	end
-	local ile = #n.lit
-	for i = 1, ile do
-		local l = self.lit[i]
-		local x = (e - ZBIERA - (i - 1) * CO_ILE) / LOT
-		l.n.Visible = x > 0
-		if x > 0 then
-			local u = 1 - (1 - min(1, x)) ^ 3
-			local cx, cy = W / 2 + (i - (ile + 1) / 2) * 106, H * 0.31 + 4 * sin(t * 3 + i)
-			l.n.Position = UO(sx + (cx - sx) * u, sy + (cy - sy) * u - 90 * sin(pi * u) * (1 - u))
-			l.n.Rotation = (1 - u) * (if i % 2 == 0 then 260 else -260)
-			if x > 1 and (self.nt.byly or 0) < i then -- litera wskoczyła na miejsce
-				self.nt.byly = i
-				if self.naLitere then self.naLitere(i) end
-			end
-			l.sk.Scale = 0.35 + 0.65 * u + (if x > 1 then 0.35 * exp(-8 * (x - 1) * LOT) else 0)
-		end
-	end
-	local k = e - ZBIERA - (ile - 1) * CO_ILE - LOT -- od ostatniej litery
-	self.luna.BackgroundTransparency = 1 - 0.72 * gladko(0.2, 1.2, e)
-	for i, x in { { self.rzT, 0.05 }, { self.enT, 0.18 }, { self.szT, 0.42 }, { self.nowT, 0.6 }, { self.zal, 0.7 }, { self.ok, 0.7 } } do
-		local o = x[1]
-		o.Visible = k > x[2] and (o ~= self.nowT or n.w.nowy)
-		if o.Visible then
-			local z = o:FindFirstChildOfClass("UIScale") or B.nowy("UIScale", {}, o)
-			if k - x[2] < 0.6 then z.Scale = sprezyna(k - x[2]) end
-		end
-	end
-	if k > 0.7 and not self.gotowe then self.gotowe, self.k.Enabled = true, true end
-end
-
 ---------------------------------------------------------------- szczęście w locie piłki
-function P:lot(x, u, kolor) -- x: mnożnik (nil chowa), u 0–1: jak blisko bramki
-	self.lotO.Visible = x ~= nil
+-- Z piłki wylatują małe koniczynki, łukiem wpadają w dużą i przy każdym trafieniu liczba skacze. Wszystko zależy od u, więc działa przy każdej długości lotu.
+-- x: szczęście na koniec (nil chowa), u 0–1: jak blisko bramki, skad: miejsce piłki w świecie, baza: szczęście nabite bieganiem (od niej liczba rusza)
+function P:lot(x, u, kolor, skad, baza)
+	local l = self.lotS
 	if not x then
-		self.lotB = nil
+		if l then
+			self.lotS, self.lotO.Visible = nil, false
+			for _, m in self.male do m.n.Visible = false end
+		end
 		return
 	end
-	local tx = Hud.mnoznik(x)
-	if tx ~= self.lotB then
-		self.lotB, self.lotT.Text = tx, tx
-		self.lotPuls = os.clock()
+	local teraz = os.clock()
+	if not l then
+		baza = baza or x
+		local razy = x / max(0.01, baza)
+		l = { ile = if razy < 1.01 then 4 else math.clamp(floor(8 + 3.5 * math.log(razy, 2) + 0.5), 9, MALYCH), trafione = 0, od = -9, baza = baza }
+		self.lotS, self.lotO.Visible, self.lotF.Visible = l, true, false
+		self.lotT.Text, self.lotT.TextColor3 = Hud.mnoznik(baza), B.BIEL
+		for _, m in self.male do m.p, m.n.Visible = nil, false end
+		local lewy = max(0, 150 - (86 + B.szerokosc(Hud.mnoznik(x), 60)) / 2) -- koniczynka z końcową liczbą stoi na środku ekranu
+		self.lotK.Position, self.lotF.Position, self.lotT.Position = UO(lewy + 39, 42), UO(lewy + 39, 42), UO(lewy + 86, 42)
 	end
-	self.lotT.TextColor3 = B.BIEL:Lerp(kolor, u)
-	self.lotSk.Scale = 0.72 + 0.55 * u + 0.05 * exp(-16 * (os.clock() - (self.lotPuls or 0)))
-	self.lotO.Rotation = 1.6 * u * sin(os.clock() * 26) * (if u < 1 then 1 else 0)
+	-- trafienia: i-ta koniczynka dolatuje przy u = LECI + (1 − LECI) · (i − 1) / (ile − 1), ostatnia dokładnie przy 1
+	local n = l.ile
+	local traf = if u >= 1 then n else max(0, floor((u - LECI) / (1 - LECI) * (n - 1) + 1e-6) + (if u >= LECI then 1 else 0))
+	if traf > l.trafione then
+		l.trafione, l.od = traf, teraz
+		local q = traf / n
+		self.lotT.Text = Hud.mnoznik(if traf == n then x else l.baza + (x - l.baza) * q ^ 1.4)
+		self.lotT.TextColor3 = B.BIEL:Lerp(kolor or B.ZLOTO, q)
+		self.lotF.Visible = traf == n
+		if self.naTraf then self.naTraf(traf, n) end
+	end
+	-- duża koniczynka podskakuje przy trafieniu, a z każdym jest trochę większa
+	local e, q = teraz - l.od, l.trafione / n
+	local ostatni = l.trafione == n
+	self.lotKS.Scale = 0.82 + 0.18 * q + (if ostatni then 0.42 else 0.24) * exp(-11 * e)
+	self.lotK.Rotation = (if ostatni then 16 else 9) * exp(-7 * e) * sin(26 * e)
+	self.lotTS.Scale = 0.84 + 0.16 * q + (if ostatni then 0.32 else 0.13) * exp(-12 * e)
+	if self.lotF.Visible then
+		local f = min(1, e / 0.45)
+		local r = 78 * (1 + 1.1 * (1 - (1 - f) ^ 2))
+		self.lotF.Size, self.lotF.ImageTransparency = UO(r, r), 0.35 + 0.65 * f
+	end
+	-- małe: tor zapamiętuje punkt startu na ekranie, więc przeskok kamery go nie zrywa
+	local kam = workspace.CurrentCamera
+	local v, sk = kam.ViewportSize, self.skala()
+	local rog = self.swiat.AbsolutePosition
+	local cel = self.lotK.AbsolutePosition + self.lotK.AbsoluteSize / 2 - rog
+	for i = 1, n do
+		local m = self.male[i]
+		local w = (u - (1 - LECI) * (i - 1) / (n - 1)) / LECI
+		m.n.Visible = w > 0 and w < 1
+		if not m.n.Visible then continue end
+		if not m.p then
+			local p = V2(v.X * 0.5, v.Y * 0.72)
+			if skad then
+				local e3 = kam:WorldToViewportPoint(skad)
+				if e3.Z > 0 then p = V2(math.clamp(e3.X, v.X * 0.04, v.X * 0.96), math.clamp(e3.Y, v.Y * 0.2, v.Y * 0.96)) end
+			end
+			local bok = (if i % 2 == 0 then 1 else -1) * (70 + 45 * (i * 0.618 % 1)) * sk
+			m.p, m.lukX = p, bok * 2
+			m.lukY = 30 * sk * (i * 0.382 % 1)
+		end
+		local a = w ^ 1.7 -- rusza wolno, potem przyspiesza jak do magnesu
+		local s1, s2, s3 = (1 - a) ^ 2, 2 * a * (1 - a), a * a
+		m.n.Position = UO(m.p.X * s1 + ((m.p.X + cel.X) / 2 + m.lukX) * s2 + cel.X * s3, m.p.Y * s1 + (m.p.Y * 0.6 + cel.Y * 0.4 + m.lukY) * s2 + cel.Y * s3)
+		local r = sk * 40 * min(1, w / 0.18) * (1 - 0.35 * a)
+		m.n.Size = UO(r, r)
+		m.n.Rotation = (if i % 2 == 0 then 220 else -220) * a
+	end
 end
 
 ---------------------------------------------------------------- kapsuła
-local function barwaSzansy(n)
-	if n >= 5000 then return RGB(130, 235, 255) end
-	if n >= 500 then return B.ZLOTO end
-	if n >= 80 then return RGB(255, 130, 225) end
-	if n >= 12 then return RGB(110, 190, 255) end
-	return if n >= 4 then B.ZIELEN else B.BIEL
-end
+-- ta sama barwa co orb: klasa liczby N w strefie, z której jest zwierzak
+local function barwaSzansy(strefa, n) return Okna.KLASY[Wzory.klasaSzansy(strefa, n)] end
 P.barwaSzansy = barwaSzansy
-function P:kapsula(co, dane) -- wywołuje Otwieranie: "tasma" { szansa, nazwa }, "wynik" pet, "koniec"
+-- wywołuje Otwieranie: "tasma" { szansa, nazwa }, "wynik" pet, "koniec"; strefa zwierzaka jest potrzebna przy taśmie, wynik ma ją w swoim id
+function P:kapsula(co, dane, strefa)
 	if co == "koniec" then
 		self.kapO.Visible = false
 		return
 	end
 	self.kapO.Visible = true
 	local n = dane.szansa or 1
-	self.kapT.Text, self.kapT.TextColor3 = Wzory.napisSzansy(n):upper(), barwaSzansy(n)
+	strefa = if co == "wynik" then Katalog.wg.PETY[dane.id].strefa else strefa
+	self.kapT.Text, self.kapT.TextColor3 = Wzory.napisSzansy(n):upper(), if strefa then barwaSzansy(strefa, n) else B.BIEL
 	if co == "tasma" then
 		self.kapN.Text, self.kapN.TextColor3, self.kapD.Text, self.kapW.Visible = dane.nazwa or "???", B.BIEL, "", false
 		self.kapSk.Scale = 1.10
@@ -190,7 +136,6 @@ function P:kapsula(co, dane) -- wywołuje Otwieranie: "tasma" { szansa, nazwa },
 end
 
 function P:klatka(t)
-	if self.nt then self:_klatkaNotatnika(t) end
 	if self.kapPuls then self.kapSk.Scale = 1 + 0.10 * exp(-12 * (os.clock() - self.kapPuls)) end
 end
 return P

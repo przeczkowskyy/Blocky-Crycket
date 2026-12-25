@@ -105,6 +105,14 @@
       "kto": "Paweł",
       "kiedy": "2026-12-24 22:23",
       "dlugosc_s": 111.6
+    },
+    {
+      "plik": "assets/audio/arkusz/crycket11_pojedynki.ogg",
+      "sha256": "6650bff8abcbebea99c9b0f6b28f7860f3dbaac652b0fdac16781a2bfbac44d9",
+      "kto": "Paweł",
+      "kiedy": "2026-12-25 04:45",
+      "dlugosc_s": 153.15,
+      "podstawa": "stała zgoda Pawła na dźwięki Crycket 11 z 25.12.2026 (Crycket11/CLAUDE.md); wpis zrobił agent"
     }
   ]
 }

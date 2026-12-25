@@ -1,4 +1,4 @@
--- Interfejs całej gry: warstwy, dopasowanie do ekranu, przejścia. Części: Hud (stałe elementy), Okna (sklepy i plecak), Pokaz (wielkie chwile), Baza (klocki).
+-- Interfejs całej gry: warstwy, dopasowanie do ekranu, przejścia. Części: Hud (stałe elementy), Okna (sklepy i plecak), Pokaz (szczęście w locie, kapsuła), Ksiega (notatnik), Baza (klocki).
 local Players = game:GetService("Players")
 local UserInputService = game:GetService("UserInputService")
 local GuiService = game:GetService("GuiService")
@@ -6,22 +6,23 @@ local B = require(script:WaitForChild("Baza"))
 local Hud = require(script:WaitForChild("Hud"))
 local Okna = require(script:WaitForChild("Okna"))
 local Pokaz = require(script:WaitForChild("Pokaz"))
+local Ksiega = require(script:WaitForChild("Ksiega"))
 local UO, US, U2, V2, RGB = UDim2.fromOffset, UDim2.fromScale, UDim2.new, Vector2.new, Color3.fromRGB
 local min = math.min
 local K = Enum.KeyCode
 local I = { mnoznik = Hud.mnoznik, B = B }
 
 local function warstwa(nazwa, wciecia, kolejnosc)
-	return B.nowy("ScreenGui", { Name = nazwa, ResetOnSpawn = false, ScreenInsets = wciecia, DisplayOrder = kolejnosc, ZIndexBehavior = Enum.ZIndexBehavior.Sibling }, nil)
+	return B.nowy("ScreenGui", { Name = nazwa, ResetOnSpawn = false, ScreenInsets = wciecia, ClipToDeviceSafeArea = false, DisplayOrder = kolejnosc, ZIndexBehavior = Enum.ZIndexBehavior.Sibling }, nil)
 end
 local gui = warstwa("Crycket11", Enum.ScreenInsets.CoreUISafeInsets, 5)
 local swiat = warstwa("Swiat", Enum.ScreenInsets.DeviceSafeInsets, 4) -- ten sam układ co WorldToViewportPoint, także na telefonie z wcięciem
 local przejscie = warstwa("Przejscie", Enum.ScreenInsets.None, 50)
 przejscie.Parent = Players.LocalPlayer:WaitForChild("PlayerGui") -- od razu, bo zasłania też wczytywanie
 
-local hud, pokaz = Hud.nowy(gui, swiat), Pokaz.nowy(gui, swiat)
+local hud, pokaz, ksiega = Hud.nowy(gui, swiat), Pokaz.nowy(gui, swiat), Ksiega.nowy(gui)
 local okna
-I.hud, I.pokaz = hud, pokaz
+I.hud, I.pokaz, I.ksiega = hud, pokaz, ksiega
 
 ---------------------------------------------------------------- pomijanie skilla i losowania
 local scena = B.ramka(gui, { Name = "Scena", Size = US(1, 1), Visible = false })
@@ -82,15 +83,16 @@ local function dopasuj()
 	skalaS = math.clamp(min(v.Y / 580, v.X / 960), 0.62, 1.6)
 	skala.Scale = skalaS
 	okna:dopasuj(gui.AbsoluteSize.Y / skalaS, gui.AbsoluteSize.X / skalaS)
-	pokaz.przes = 0
+	ksiega.przes = 0
 end
 pokaz.skala = function() return skalaS end
+ksiega.skala = pokaz.skala
 local function sterowanie()
 	local p = UserInputService.PreferredInput
 	hud:sterowanie(p == Enum.PreferredInput.Touch, p == Enum.PreferredInput.Gamepad)
-	pokaz.zalK.Visible = p ~= Enum.PreferredInput.Touch
-	pokaz.zalKT.Text = if p == Enum.PreferredInput.Gamepad then "X" else "E"
-	pokaz.zalT.Position = US(if p == Enum.PreferredInput.Touch then 0.5 else 0.56, 0.46)
+	ksiega.zalK.Visible = p ~= Enum.PreferredInput.Touch
+	ksiega.zalKT.Text = if p == Enum.PreferredInput.Gamepad then "X" else "E"
+	ksiega.zalT.Position = US(if p == Enum.PreferredInput.Touch then 0.5 else 0.56, 0.46)
 end
 -- f: { akcja(nazwa, …), trzymaj(id notatnika), slot(nr) }
 function I.start(f)
@@ -116,5 +118,6 @@ end
 function I.klatka(t, dt)
 	hud:klatka(t, dt)
 	pokaz:klatka(t)
+	ksiega:klatka(t)
 end
 return I

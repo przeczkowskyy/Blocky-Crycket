@@ -42,7 +42,7 @@ function P.nowa(dane, rodzic, szalik)
 		local m = L.czesc(em, if d.neon then Enum.Material.Neon else Enum.Material.SmoothPlastic, 0)
 		if d.neon then m.Color = Color3.fromRGB(205, 205, 210) end
 		m.Name, m.Size, m.Parent = "Kotek", m.Size * s.k, dom
-		table.insert(s.cz, { m = m, k = d.kosc })
+		table.insert(s.cz, { m = m, k = d.kosc, b = m.Size })
 	end
 	for _, x in { -0.43, 0.43 } do
 		table.insert(s.oczy, { x = x, lid = klocek(dom, V3(0.42, 0.5, 0.05), "F28A2E"), a = klocek(dom, V3(0.27, 0.08, 0.04) * s.k, "1B1625"), b = klocek(dom, V3(0.27, 0.08, 0.04) * s.k, "1B1625") })
@@ -92,6 +92,70 @@ function P:_noga(R, n, st)
 	return st, kol
 end
 
+-- Książka: `niesie` 0–1 przyciska ją lewą łapą do boku, `czyta` 0–1 trzyma ją przed sobą w obu łapach.
+-- s.lapy = { Right = CFrame, Left = CFrame, lokiec = 0–1 prawy łokieć w bok }: gdzie w świecie mają być dłonie; s.glowa = { w górę, w lewo } w stopniach.
+-- Ręce mogą się wydłużyć (rysunkowo), więc dłoń zawsze dochodzi do celu, a człony się nie rozłączają.
+local OGON_KSIAZKA = 32 -- ogon omija książkę niesioną z lewej
+local UCHWYT = CF(-1.93, 0.02, -0.10) * KAT(rad(4), 0, rad(-3)) -- nadgarstek lewej łapy przy książce pod pachą, w układzie tułowia
+function P:_ksiazka(R, s, czy, nie)
+	local K = self.k
+	local tul = R.UpperTorso
+	if czy > 0 then -- barki idą za łapami, głowa cofa się i chowa brodę, żeby nie zasłaniać stron
+		local nowy = tul * KAT(rad(-13 * czy), 0, 0)
+		local d = nowy * tul:Inverse()
+		R.UpperTorso = nowy
+		for _, n in { "Right", "Left" } do for _, c in { "UpperArm", "LowerArm", "Hand" } do R[n .. c] = d * R[n .. c] end end
+		local g = s.glowa or { -14, 0 }
+		local cel = nowy * self:_od("UpperTorso", "Head") * KAT(rad(13), 0, 0) * CF(0, -0.17 * K, 0.24 * K) * KAT(0, rad(g[2]), 0) * KAT(rad(g[1]), 0, rad(-0.25 * g[2]))
+		R.Head = R.Head:Lerp(cel, czy)
+		tul = nowy
+	end
+	local dl = self.dlugie or {}
+	self.dlugie = if czy > 0 or nie > 0 then dl else nil
+	for i, n in { "Right", "Left" } do
+		local z = if i == 1 then 1 else -1
+		local w = if n == "Left" then max(czy, nie) else czy
+		local g, l, h = n .. "UpperArm", n .. "LowerArm", n .. "Hand"
+		local sg, sl = 1, 1
+		if w > 0 then
+			local A, E0, W0 = R[g].Position, R[l].Position, R[h]
+			local cel = s.lapy and s.lapy[n]
+			if n == "Left" and nie > 0 then
+				local pod = tul * UCHWYT
+				cel = if cel and czy > 0 then pod:Lerp(cel, czy / (czy + nie)) else pod
+			end
+			local H = if cel then W0:Lerp(cel, w) else W0
+			local a, b = (self.st[l] - self.st[g]).Magnitude * K, (self.st[h] - self.st[l]).Magnitude * K
+			local d = H.Position - A
+			local D = max(0.05, d.Magnitude)
+			local roz = max(1, D / (mix(0.96, 0.88, czy) * (a + b)))
+			local a1, b1 = a * roz, b * roz
+			local x0 = math.clamp((a1 * a1 - b1 * b1 + D * D) / (2 * D), -a1, a1)
+			local e = d / D
+			local bok = max(nie * (1 - czy), s.lapy and s.lapy.lokiec and z > 0 and s.lapy.lokiec or 0)
+			local wb = tul.XVector * (z * mix(0.5, 1, bok)) - tul.YVector * mix(0.8, 0.1, bok) -- łokcie w dół i na boki
+			wb = (wb - e * wb:Dot(e)).Unit
+			local E = E0:Lerp(A + e * x0 + wb * sqrt(max(0, a1 * a1 - x0 * x0)), w)
+			local function kosc(p, q, wz)
+				local y = p - q
+				y = if y.Magnitude > 1e-3 then y.Unit else wz.YVector
+				local x = wz.XVector
+				return CFrame.fromMatrix(p, (x - y * x:Dot(y)).Unit, y)
+			end
+			sg, sl = max(1, (E - A).Magnitude / a), max(1, (H.Position - E).Magnitude / b)
+			R[g], R[l], R[h] = kosc(A, E, R[g]), kosc(E, H.Position, R[l]:Lerp(H, 0.5 * w)), H
+		end
+		dl[g], dl[l] = sg, sl
+	end
+	for _, c in self.cz do
+		local x = dl[c.k]
+		if x and x ~= c.dl then
+			c.dl = x
+			c.m.Size = V3(c.b.X, c.b.Y * x, c.b.Z)
+		end
+	end
+end
+
 -- s.t czas (s), s.dt; s.bieg 0–1 siła biegu; s.faza faza kroku (rad); s.stopa 0–1 dreptanie przy piłce w miejscu;
 -- s.skret −1…1 pochylenie w zakręcie; s.bok −1…1 krok w bok (bramkarz); s.skok wysokość; s.zamach 0–1 zamach prawą nogą, s.kop 0–1 kopnięcie;
 -- s.radosc, s.smutek, s.broni, s.trzyma 0–1 pozy; s.wzrok kąt głowy w poziomie (rad); s.ped wektor prędkości w świecie (szalik)
@@ -127,12 +191,14 @@ function P:ustaw(cf, s)
 		p, q, l = mix(p, 34 + 2 * od, tr), mix(q, -10, tr), mix(l, 58, tr) -- trzyma coś przed sobą
 		self:_reka(R, n, p, q, l, 0)
 	end
+	local czy, nie = s.czyta or 0, s.niesie or 0
+	if czy > 0 or nie > 0 or self.dlugie then self:_ksiazka(R, s, czy, nie) end
 	-- uszy i ogon
 	for i, n in { "LeftEar", "RightEar" } do
 		local z = if i == 1 then 1 else -1
 		R[n] = R.Head * self:_od("Head", n) * KAT(rad(-14 * b - 20 * sm + 2.5 * sin(t * 6 + i) + 5 * b * sin(2 * a)), 0, rad(z * (3 * sin(t * 4.7 + i * 2) + 8 * sm)))
 	end
-	R.Tail = R.LowerTorso * self:_od("LowerTorso", "Tail") * KAT(rad(6 * sin(t * 4) + 16 * b), rad(16 * sin(t * 4 + 0.6) + 12 * ra * sin(t * 15)), 0)
+	R.Tail = R.LowerTorso * self:_od("LowerTorso", "Tail") * KAT(rad(6 * sin(t * 4) + 16 * b), rad(16 * sin(t * 4 + 0.6) + 12 * ra * sin(t * 15) + OGON_KSIAZKA * nie), 0)
 	R.TailTip = R.Tail * self:_od("Tail", "TailTip") * KAT(rad(9 * sin(t * 4 - 0.7)), 0, rad(12 * sin(t * 4 - 0.4)))
 	-- stopy: w biegu elipsa, przy piłce małe tupnięcia, w kopnięciu prawa noga idzie daleko w tył i w przód
 	for i, n in { "Right", "Left" } do

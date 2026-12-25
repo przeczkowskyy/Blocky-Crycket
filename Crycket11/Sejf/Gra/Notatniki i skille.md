@@ -5,7 +5,9 @@ tags: [gra, skille]
 # Notatniki i skille
 
 - Notatniki w trzech tierach, kupowane za monety. Lądują w slotach 2–9, nadmiar w ekwipunku.
-- Klawisz slotu: kotek trzyma notatnik w łapce. **E**: przewraca strony, wylatują literki w kolorze rzadkości i układają się w japońską nazwę skilla. Pod nią angielska nazwa i szansa „1 in N”.
+- Klawisz slotu: kotek trzyma notatnik w łapce.
+- **E: kotek czyta go jak książkę.** Kamera staje za nim, kotek wyciąga łapki, zeszyt się otwiera i przewraca strony. Wylatują znaki w kolorze rzadkości.
+- **Baner skilla:** znaki siadają w jego górnej części, pod nimi pojawia się angielska nazwa, na końcu „1 in N”.
 - Zakłada się jeden skill naraz.
 
 | Skill | Rzadkość (`propozycja`) | Daje |

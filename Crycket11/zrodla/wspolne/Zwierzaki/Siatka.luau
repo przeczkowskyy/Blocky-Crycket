@@ -164,17 +164,8 @@ local function przemaluj(wariant, v, n, c, tr, od, wys, stale)
 end
 
 local wzory = {} -- [dane][wariant] = { { m, kosc, stale }, … }
--- Lista części wzorcowych. Pierwsze wywołanie może oddać klatkę.
-function S.wzor(dane, wariant)
-	wzory[dane] = wzory[dane] or {}
-	local w = wzory[dane][wariant]
-	while w == "budowa" do
-		task.wait()
-		w = wzory[dane][wariant]
-	end
-	if w then return w end
-	wzory[dane][wariant] = "budowa"
-	w = {}
+local function buduj(dane, wariant)
+	local w = {}
 	local st = {}
 	for _, k in dane.kosci do st[k[1]] = V3(k[3], k[4], k[5]) end
 	if wariant == "cien" then -- sylwetka: wszystko w jednej części
@@ -195,7 +186,21 @@ function S.wzor(dane, wariant)
 			table.insert(w, { m = m, kosc = d.kosc, stale = d.stale })
 		end
 	end
-	wzory[dane][wariant] = w
 	return w
+end
+-- Lista części wzorcowych. Pierwsze wywołanie może oddać klatkę.
+function S.wzor(dane, wariant)
+	wzory[dane] = wzory[dane] or {}
+	local w = wzory[dane][wariant]
+	while w == "budowa" do
+		task.wait()
+		w = wzory[dane][wariant]
+	end
+	if w then return w end
+	wzory[dane][wariant] = "budowa"
+	local ok, x = pcall(buduj, dane, wariant)
+	wzory[dane][wariant] = if ok then x else nil -- po błędzie (np. brak pamięci) następny spróbuje jeszcze raz, zamiast czekać bez końca
+	if not ok then error(x, 0) end
+	return x
 end
 return S

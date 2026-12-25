@@ -395,20 +395,30 @@ local function czesc(s, mat, przezr)
 end
 
 ---------------------------------------------------------------- stawianie części
--- barwy: lista { p, k, x }, z której korzystają nastroje boiska (nil: część nie zmienia barwy); C: układ, w którym podaje się miejsca
+-- barwy: lista { p, k, x }, z której korzystają nastroje boiska (nil: część nie zmienia barwy)
+-- C: układ, w którym podaje się miejsca: CFrame albo funkcja (świat może się przesunąć w czasie budowy, patrz Swiat.kotwicz)
+-- wzory: wspólny słownik wzorów, gdy kilka map stoi naraz (pasy świata); wzór o znanej nazwie nie liczy się drugi raz
 -- osobne: { ["wzór.warstwa"] = true }. Gdy jest podane (lobby, bez nastrojów), pozostałe zwykłe warstwy wzoru sklejają się w jedną
 -- siatkę z barwami w wierzchołkach: kilka razy mniej siatek do policzenia i części do rysowania.
-function B.klocki(dom, barwy, C, osobne)
-	local k = { ile = 0, troj = 0, dom = dom } -- ile części i trójkątów stoi na mapie
-	local wzory = {}
+function B.klocki(dom, barwy, C, osobne, wzory)
+	-- ile części i trójkątów stoi na mapie; cz, cf: wszystkie części i ich miejsca w układzie mapy
+	local k = { ile = 0, troj = 0, dom = dom, cz = {}, cf = {} }
+	local wspolne = wzory ~= nil
+	wzory = wzory or {}
+	local uklad = if type(C) == "function" then C else function() return C end
+	local zbior -- dokąd dopisywać stawiane części (k.zbierz)
 	local kolejka, robotnicy = {}, 0 -- siatki liczy czterech robotników: gracz może mieć naraz tylko kilka edytowalnych (Klocki.siatka)
 	local function robotnik()
 		while #kolejka > 0 do table.remove(kolejka, 1)() end
 		robotnicy -= 1
 	end
-	local function wstaw(p, kolor)
+	local function wstaw(p, kolor, cf, bezBarw)
+		p.CFrame = uklad() * cf
 		p.Parent = dom
-		if barwy then table.insert(barwy, { p = p, k = kolor, x = 0 }) end
+		table.insert(k.cz, p)
+		table.insert(k.cf, cf)
+		if zbior then table.insert(zbior, p) end
+		if barwy and not bezBarw then table.insert(barwy, { p = p, k = kolor, x = 0 }) end
 		k.ile += 1
 		if k.ile % 150 == 0 then task.wait() end -- klient nie staje na czas budowy
 		return p
@@ -417,10 +427,9 @@ function B.klocki(dom, barwy, C, osobne)
 		local p = Instance.new("Part")
 		p.Shape = ksz or BLOK
 		p.Size, p.Color, p.Material, p.Transparency = rozm, kolor, mat or GLAD, przezr or 0
-		p.CFrame = C * cf
 		p.Anchored, p.CanCollide, p.CanTouch, p.CanQuery, p.CastShadow = true, false, false, false, false
 		p.TopSurface, p.BottomSurface = Enum.SurfaceType.Smooth, Enum.SurfaceType.Smooth
-		return wstaw(p, kolor)
+		return wstaw(p, kolor, cf)
 	end
 	function k.elipsa(rozm, kolor, cf)
 		local p = k.b(V3(1, 1, 1), kolor, cf)
@@ -430,6 +439,7 @@ function B.klocki(dom, barwy, C, osobne)
 	end
 	-- wzór: f dostaje funkcję w(nazwa warstwy, barwa, materiał, przezroczystość) → powierzchnia. Siatki liczą się równolegle w tle.
 	function k.wzor(nazwa, f)
+		if wspolne and wzory[nazwa] then return end
 		local w = { war = {}, czeka = 0 }
 		wzory[nazwa] = w
 		f(function(n, kolor, mat, przezr)
@@ -489,8 +499,8 @@ function B.klocki(dom, barwy, C, osobne)
 			if c ~= false then
 				local m = x.m:Clone()
 				if skala then m.Size = x.m.Size * skala end
-				m.Color, m.CFrame = c or x.k, C * cf
-				wstaw(m, c or x.k)
+				m.Color = c or x.k
+				wstaw(m, c or x.k, cf)
 				k.troj += x.nt
 				table.insert(o.cz, m)
 				o[x.n] = m
@@ -498,17 +508,32 @@ function B.klocki(dom, barwy, C, osobne)
 		end
 		return o
 	end
+	function k.czesc(wzor, skala, cf) -- kopia gotowej części spoza wzorów (bez nastrojów)
+		local m = wzor:Clone()
+		m.Size *= skala
+		return wstaw(m, m.Color, cf, true)
+	end
+	function k.zbierz(f) -- lista części, które postawiła funkcja f
+		local stary, l = zbior, {}
+		zbior = l
+		f()
+		zbior = stary
+		if stary then table.move(l, 1, #l, #stary + 1, stary) end
+		return l
+	end
 	-- cienie na ziemi: zbierają się w czasie budowy, a k.cienie(barwa) kładzie je jedną siatką
 	local plamy = {}
 	function k.cien(cf, rx, rz, moc) table.insert(plamy, { cf, rx, rz or rx, moc or 0.34 }) end
-	function k.cienie(kolor)
-		k.wzor("cienie", function(w)
+	function k.cienie(kolor, nazwa) -- nazwa: przy wspólnych wzorach każda mapa ma swoją
+		nazwa = nazwa or "cienie"
+		k.wzor(nazwa, function(w)
 			local s = w("c", kolor, GLAD, 0.02)
 			for _, q in plamy do s:plamka(CF(V3(1, 0, 1) * q[1].Position + V3(0, 0.036, 0)) * q[1].Rotation, q[2], q[3], q[4]) end
 		end)
-		return k.daj("cienie", CF())
+		return k.daj(nazwa, CF())
 	end
 	function k.zwolnij() -- wzory; kopie znikają razem z folderem
+		if wspolne then return end
 		for _, w in wzory do for _, x in w.war do if x.m then x.m:Destroy() end end end
 		table.clear(wzory)
 	end

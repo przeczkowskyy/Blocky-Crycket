@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """Uruchamia poza Studio prawdziwe moduły gry (Katalog, Wzory, serwer) razem ze skryptem próby.
 
-LUAU=<ścieżka do luau.exe> python -B Crycket11/narzedzia/balans/uruchom.py symulacja [ile_ziaren] [godziny] [tempo]   # „tempo”: bez porównania stylów
+LUAU=<ścieżka do luau.exe> python -B Crycket11/narzedzia/balans/uruchom.py symulacja [ile_ziaren = 60] [godziny = 24] [tempo]   # „tempo”: bez porównania stylów
 LUAU=<ścieżka do luau.exe> python -B Crycket11/narzedzia/balans/uruchom.py testy
 """
 import os, subprocess, sys, tempfile

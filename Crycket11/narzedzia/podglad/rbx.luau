@@ -176,6 +176,7 @@ local function typeof(x)
 	if type(x) == "table" and rawget(x, "_klasa") then return "Instance" end
 	return _typeof(x)
 end
+local UDim2 = { fromScale = function() return 0 end, new = function() return 0 end } -- napisów na szyldach podgląd nie rysuje
 local Enum = setmetatable({}, { __index = function(_, a) return setmetatable({}, { __index = function(_, b) return a .. "." .. b end }) end })
 local ColorSequence = { new = function(a, b) return { a, b or a } end }
 local NumberSequence = { new = function(a, b) return { a, b or a } end }
@@ -234,14 +235,14 @@ I.__newindex = function(s, k, v)
 		odepnij(s)
 		s._p.Parent = v
 		if v then table.insert(v._dz, s) end
-	elseif k == "Position" then
+	elseif k == "Position" and getmetatable(v) == V then
 		s._p.CFrame = s._p.CFrame.Rotation + v
 	else
 		if k == "CFrame" then
 			assert(getmetatable(v) == C, "CFrame oczekiwany")
 			for i = 1, 12 do assert(v[i] == v[i], "NaN w CFrame " .. tostring(s._p.Name)) end
 		end
-		if k == "Size" and s._klasa ~= "BloomEffect" then assert(getmetatable(v) == V and v.X == v.X and v.X >= 0 and v.Y >= 0 and v.Z >= 0, "zły Size " .. tostring(v)) end
+		if k == "Size" and v ~= 0 and s._klasa ~= "BloomEffect" then assert(getmetatable(v) == V and v.X == v.X and v.X >= 0 and v.Y >= 0 and v.Z >= 0, "zły Size " .. tostring(v)) end
 		if k == "Transparency" and type(v) == "number" then assert(v == v, "NaN w Transparency") end
 		s._p[k] = v
 	end
@@ -257,6 +258,7 @@ function Obiekt.GetDescendants(s)
 end
 function Obiekt.IsA(s, k) return s._klasa == k or (k == "BasePart" and (s._klasa == "Part" or s._klasa == "MeshPart")) end
 function Obiekt.Destroy(s) s.Parent = nil end
+function Obiekt.IsDescendantOf(s, d) local p = s.Parent while p do if p == d then return true end p = p.Parent end return false end
 function Obiekt.BulkMoveTo(_, cz, cfy) for i, c in cz do c.CFrame = cfy[i] end end
 function Obiekt.SetAttribute(s, k, v) s._at[k] = v end
 function Obiekt.GetAttribute(s, k) return s._at[k] end

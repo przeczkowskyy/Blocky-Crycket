@@ -83,6 +83,13 @@ function B.drgnij(x)
 		x.Position = p
 	end)
 end
+-- mniej więcej tak szeroki jest napis tej wysokości (czcionka gry); wystarcza, żeby ustawić ikonę obok liczby bez czekania na silnik
+local WASKIE = { ["."] = 0.24, [","] = 0.24, [" "] = 0.24, ["1"] = 0.40, ["I"] = 0.28, ["/"] = 0.40, ["M"] = 0.72, ["W"] = 0.78 }
+function B.szerokosc(tekst, wys)
+	local s = 0
+	for _, c in utf8.codes(tekst) do s += WASKIE[utf8.char(c)] or 0.52 end
+	return s * wys
+end
 -- klawisz: biały kwadracik z literą
 function B.klawisz(rodzic, tekst, wl)
 	local k = B.ramka(rodzic, { AnchorPoint = V2(0.5, 0.5), BackgroundTransparency = 0, BackgroundColor3 = B.BIEL, Size = UO(26, 24) })
