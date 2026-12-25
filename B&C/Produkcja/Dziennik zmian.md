@@ -6,7 +6,7 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
-## 2026-12-25 08:45 · Claude Code u Karola (serial: szkic całego odcinka 3 z dźwiękiem, poprawki i nowy test; nic w grze)
+## 2026-12-25 08:35 · Claude Code u Karola (serial: szkic całego odcinka 3 z dźwiękiem, poprawki i nowy test; nic w grze)
 - **Po co:** karta graficzna wciąż liczy film Sagi. Szkic z procesora pozwala Karolowi zobaczyć cały odcinek 3 przed właściwym renderem.
 - **Zrobione:** szkic „My First Boss Fight” (82 s, mały obraz, pełny dźwięk) wysłany Karolowi i zapisany w folderze filmów. Po obejrzeniu całości poprawione: druty babci kończyły się na jej oczach, kot przelatywał przez deski obok dziury, ogon zahaczał o górną krawędź, slime przecinał leżącą deskę, a kilka twarzy było uciętych lub za ciemnych.
 - **Nowy test:** `kolizje1.py` wykrywa teraz część ciała, która przechodzi przez deskę na drugą stronę (`NA WYLOT`), i sprawdza łapy postaci względem jej własnego pyszczka (`--wlasne`). Wszystkie 20 ujęć odcinka 3 sprawdzone.

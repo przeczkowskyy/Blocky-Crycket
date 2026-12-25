@@ -96,6 +96,7 @@ tags: [marketing, film, blender, serial, know-how, pipeline]
 - **Koniec pracy też przećwiczyć na sucho.** Skrypt, który skleja film, puścić na ośmiu małych sztucznych kawałkach, zanim powstanie obraz. Próba wykryła, że trzy złącza powtarzałyby klatkę i pod koniec filmu obraz spóźniałby się o 0,125 s. `kontrola1.py --film` sprawdza to teraz na gotowym pliku.
 - **Cały film w małych klatkach z dźwiękiem, zanim ruszy karta.** Co trzecia klatka na dwóch rdzeniach, ok. godziny na odcinek. Znalazł osiem błędów, których nie zgłosiły testy: druty babci kończyły się dokładnie na jej źrenicach, Blocky uciekał z kadru, Strażnik nie miał miejsca na czoło. Ten sam szkic Karol dostaje do oceny przed właściwym renderem.
 - **Cienka deska oszukuje wykrywacz.** Głębokość przenikania nigdy nie przekracza połowy grubości deski, więc „kot przeleciał przez wrota” wyglądał jak drobne otarcie. `kolizje1.py` ma teraz osobny wiersz `NA WYLOT`: część ciała jest po obu stronach deski naraz.
+- **Minę oglądać osobno, na większych klatkach.** W szarży na Strażnika kot wyglądał na sennego, choć ruch i kadr były dobre. Zacięta mina to obie powieki po trochu i mocny skos brwi, nie sama opuszczona górna powieka.
 - **Przelot przez dziurę planować jak nurkowanie:** głowa w osi ciała, uszy i ogon po sobie, prosto aż przejdą stopy. Ogon podnosi się ostatni, a listek na głowie slime'a kładzie się na czas przejścia.
 
 ## Scenariusze: lekcje z pisania całego sezonu (25.12.2026)

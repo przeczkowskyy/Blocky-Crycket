@@ -52,6 +52,7 @@ Jedno ujęcie od nowa: usuń folder `uNN` i puść `render.sh` z numerem ujęcia
 - Klęcząca babcia i kłódka, ogon taty i zamknięte wrota, Crycket i beczka przenikały się, choć na małym podglądzie nie było tego widać. Najpierw `kolizje1.py`, potem render.
 - Głowa wciśnięta w dziurę: sprawdź, czy przy mocniejszym napieraniu nic nie wychodzi po drugiej stronie desek (odcinek 3: powieka i brew). Napiera pyszczek, więc głowa ma się lekko zadzierać, a nie pochylać.
 - Przelot przez dziurę: kot z zadartą głową i ogonem w górze nie mieści się pod deskami, a skręt tuż za dziurą ciągnie tył ciała przez deski obok. Nurek z głową w osi ciała, lekkie spłaszczenie postaci i lot prosto, aż przejdą stopy. Ogon wzdłuż nóg (`nasada=-104`) i podnosi się ostatni, listek slime'a na czas przejścia leży (odcinek 3, ujęcia 6, 16 i 24).
+- Sama opuszczona górna powieka to mina senna, nie bojowa. Zacięta: obie powieki po trochu i mocny skos brwi (`oczy=dict(zamk=0.24, dol=0.30, zrenica=0.075)`, `brwi=(-0.02, -0.02, 34)`). Brwi niżej niż −0.05 chowają się pod powieką (odcinek 3, ujęcia 3, 13 i 23).
 - Czubek drutu, miecza ani patyka nie może w kadrze kończyć się na oku postaci, nawet gdy w scenie jest daleko przed nim (odcinek 3, druty babci). Testy tego nie złapią, widać to dopiero na tablicach.
 - Gdy odsuwasz postać od ściany, sprawdź, czy łapa nadal jej dosięga; skręt tułowia o 30° daje ok. 30 cm zasięgu.
 - Testy na procesorze w trakcie renderu spowalniają kartę nawet o połowę. Robić je przed renderem.
