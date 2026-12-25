@@ -44,7 +44,7 @@ Po decyzji, niezależnie od niej:
 - [x] Próba całej pętli w Studio, mały telefon w symulatorze ✅ 2026-12-25
 
 ## Potem
-- [ ] Wgranie nagrania z własnymi okrzykami dla Galaxy Yarn i Cardboard Titan (`assets/audio/arkusz/crycket11_pojedynki.ogg`). Studio odmówiło, bo gra nie jest jeszcze na Roblox. Jak to zrobić: `swiat/strzaly_dzwiek/README.md`
+- [x] Wgranie nagrania z własnymi okrzykami dla Galaxy Yarn i Cardboard Titan ✅ 2026-12-25
 - [ ] Własne nagrania dla sklepów i kapsuły (dziś grają dźwięki wbudowane w Roblox)
 - [ ] Próba zapisu postępu po umieszczeniu gry na Roblox
 - [ ] Próba w kilka osób na jednym serwerze

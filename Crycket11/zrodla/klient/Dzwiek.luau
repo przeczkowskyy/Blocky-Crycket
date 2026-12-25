@@ -9,7 +9,7 @@
 local SoundService = game:GetService("SoundService")
 local TweenService = game:GetService("TweenService")
 local D = {}
-local NAGRANIE = "" -- "rbxassetid://…" pliku crycket11_pojedynki.ogg; numer wpisuje wgraj_gre.py
+local NAGRANIE = "rbxassetid://118194305715774" -- crycket11_pojedynki.ogg, wgrane 25.12.2026
 local KOTKI = "rbxassetid://98242704767304" -- poprzednie nagranie: bez okrzyków włóczki i kartonu
 local SILA = 1.15
 

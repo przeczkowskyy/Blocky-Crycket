@@ -12,7 +12,7 @@ Najnowsze na górze: data, kto, co się zmieniło.
 - **Bezpieczeństwo:** o uprawnieniach decyduje serwer. Panel ma każdy w Studio, a w opublikowanej grze tylko jej właściciel. Pokazy strzałów i kapsuł nie dają nagród.
 - **Sprawdzone w Play:** dodawanie i zerowanie liczb, komplet skilli i butów, Galaxy Yarn kontra Cardboard Titan (gol), Inkborn Dragon kontra Tidal Claw (obrona), kapsuła HUGE GOLD, notatnik z Zero Hour, powtórka, reset. Serwer: 55 071 sprawdzeń bez błędu.
 - **Uwagi Pawła po drugim graniu** spisane w [[Uwagi Pawła po drugim graniu 25.12.2026]], zadania w [[Zadania]].
-- **Cardboard Titan bez głosu:** okrzyk jest nagrany, ale Studio nie wgra go, dopóki gry nie ma na Roblox. Plik musi wgrać człowiek → [[Zadania]], „Potem”.
+- **Dźwięki Cardboard Titan i Galaxy Yarn są w grze:** na polecenie Pawła („sam dodaj sobie ten dźwięk”) nagranie poszło przez okno głównej gry, bo tylko tam Studio ma zgodę na wgrywanie. Numer 118194305715774, moderacja jeszcze trwa. Miernik w Play: oba tory grają przez cały pojedynek. Ze słuchu nikt tego nie sprawdził.
 
 ## 2026-12-25 · Claude Code u Pawła (druga runda: poprawki po pierwszym graniu)
 Uwagi: [[Uwagi Pawła po pierwszym graniu 25.12.2026]]. Pracowało sześciu agentów i sesja główna.

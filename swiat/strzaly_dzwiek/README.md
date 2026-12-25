@@ -2,7 +2,7 @@
 
 Efekty dźwiękowe do czterech strzałów (Sonic Fracture, Nine Lives, Inkborn Dragon, Zero Hour) i trzech pojedynków z bramkarzem. Zlecił Paweł 24.12.2026.
 **W Roblox:** osiem ścieżek (cztery strzały z mocniejszym japońskim akcentem i oba zakończenia dwóch pojedynków) w jednym pliku, zasób `98242704767304` (zgoda Pawła 24.12.2026, moderacja w toku). Szkic gra z niego całe ścieżki, a Crycket 11 tymczasowo wycięte kawałki.
-**Czeka na wgranie:** `assets/audio/arkusz/crycket11_pojedynki.ogg`, tory do gry Crycket 11 z okrzykami Galaxy Yarn i Cardboard Titan (opis niżej). 25.12.2026 Studio odmówiło: gra nie jest opublikowana, więc jej okno nie ma zgód Open Cloud.
+**Wgrane 25.12.2026:** `assets/audio/arkusz/crycket11_pojedynki.ogg` = 118194305715774, tory do gry Crycket 11 z okrzykami Galaxy Yarn i Cardboard Titan (opis niżej). Okno Crycket11 nie ma zgód Open Cloud, dopóki gra nie jest na Roblox, więc plik poszedł przez okno głównej gry: `python tools/roblox_upload_audio.py wgraj-studio <plik> --nazwa "…"`, a numer wpisuje się w `NAGRANIE` w `Dzwiek.luau`.
 Starsze zasoby, już nieużywane: `100879512869430` (sześć ścieżek, słabszy akcent), `136223659477602` (strzały z głosem), `78606464129902` (pojedynek), `134887974120675` (strzały bez głosu).
 
 | Plik | Co to jest |

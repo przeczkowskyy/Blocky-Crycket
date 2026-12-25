@@ -4,11 +4,12 @@
     python swiat/strzaly_dzwiek/wgraj_gre.py
 
 To samo co `tools/roblox_upload_audio.py wgraj-studio`, tylko okno jest wskazane po nazwie pliku: tamto narzędzie zna jedynie okno
-głównej gry, a przez nie Crycket 11 nie wgrywa. Zostają wszystkie blokady: zgoda człowieka na dokładnie ten plik (`zgoda`),
+głównej gry. Zostają wszystkie blokady: zgoda człowieka na dokładnie ten plik (`zgoda`),
 rejestr wgrane.json, limit miesięczny i odmowa Studio, gdy folder nie jest udostępniony (wtedy koniec, bez kopiowania pliku).
 Po udanym wgraniu wpisuje numer zasobu do Crycket11/zrodla/klient/Dzwiek.luau (stała NAGRANIE); wtedy gra przechodzi na nowe tory.
 
 Stan z 25.12.2026: Studio odmówiło, bo gra Crycket 11 nie jest opublikowana, a okno bez opublikowanej gry nie ma zgód Open Cloud.
+Do tego czasu działa tamto narzędzie (tak wgrano plik 25.12.2026, na polecenie Pawła); numer trzeba wtedy wpisać ręcznie.
 Potrzebne w tym oknie: zakresy `asset:read` i `asset:write` oraz folder assets/audio/arkusz dopuszczony do wgrywania.
 """
 import datetime as dt
