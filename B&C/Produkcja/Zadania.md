@@ -39,7 +39,10 @@ tags: [produkcja, zadania]
     - [x] Płynność w mieście, krainach i walce oraz tłok 10 graczy zmierzone w Studio: 60 klatek na komputerze, nic nie trzeba odchudzać · #gra/bc · ✅ 2026-12-25
     - [x] Pamięć gracza nie rośnie już po każdej walce i przy zmianie krain (`CandyMale`, `CandyWalki`): w Studio, zmierzone · #gra/bc · ✅ 2026-12-25
     - [x] Duża próba, część pierwsza (24 próby, wszystko oprócz walk i krain): bez nowego błędu w grze · #gra/bc · ✅ 2026-12-25
-    - [ ] Po premierze odświeżyć przestarzałe próby: `stroje` S07, `npc` N02, `chmury` 1 i 6, `jajka`, `okna ui`, `sklep robux`, `sklep d306`, `questy` Q06 · #gra/bc
+    - [x] Duża próba, część druga (pięć krain i walki, na nowych arenach): bez poważnego błędu w grze · #gra/bc · ✅ 2026-12-25
+    - [x] Po Strażniku Dżungli i Pustyni gra nie mówi już „coming soon” o krainie, która jest otwarta · #gra/bc · ✅ 2026-12-25
+    - [ ] Po premierze: ujęcie w długiej walce, w którym kot częściowo zasłania slime'a (próba poprawek walki, „kadr dluga”) · #gra/bc
+    - [ ] Po premierze odświeżyć przestarzałe próby: `stroje` S07, `npc` N02, `chmury` 1 i 6, `jajka`, `okna ui`, `sklep robux`, `sklep d306`, `questy` Q06, `gory` P04 (efekty: próba szuka w dawnym module), `test_dzungli` 6e · #gra/bc
   - [ ] **Testerzy, 25.12 po wgraniu wersji na premierę (ok. 19:00):** wejdźcie do miasta w 3–4 osoby naraz, przejdźcie samouczek i jedną walkę, napiszcie, czy gra się przycina. Od 12:38 nikt jeszcze nie wszedł do gry · #gra/bc
   - [ ] Karol: ostatnie spojrzenie na grę na telefonie i komputerze, potem ostateczna publikacja · #gra/bc
   - [ ] **Paweł, 25.12 wieczorem albo 26.12:** przełączyć grę na publiczną po ostatecznej publikacji (Creator Hub → gra → Publish settings → Manage Audience → Manage access → Public) i być godzinę pod telefonem · #gra/bc

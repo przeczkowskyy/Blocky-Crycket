@@ -6,6 +6,14 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-25 19:09 · Claude Code u Karola (duża próba skończona bez poważnego błędu; dwa napisy po Strażnikach poprawione; wgranie wersji na premierę za chwilę)
+- **Duża próba, część druga (18:07–18:50), po wszystkich zmianach Pawła z 25.12, na nowych arenach:** w Lesie, Bagnie, Dżungli, na Pustyni i w Górach działają walki klawiszem, łup, Strażnicy, bramy, jajka, teleport i przeloty kamery. Szybka próba walk 111 na 111, dokładna 46 na 46 (dwa dni temu 32 na 46, bo nie było widać ozdób trucizny, ogłuszenia i bariery), automatyczne walki 13 na 13, brama z kłódką w porządku. Konsola bez błędów gry.
+- **Dwa czerwone punkty, oba bez znaczenia dla gracza:** w jednym ujęciu długiej walki kot częściowo zasłania slime'a (znane od 23.12, kosmetyka), a próba Gór szuka efektów potworów w dawnym module. Sprawdzone osobno w dwóch walkach: orzeł i Strażnik Gór grają swoje nowsze efekty (klatka z piór, lodowe pióra, kamienna owca, dzwon). Próbę poprawię po premierze.
+- **Poprawione dwa napisy:** po Strażniku Dżungli i Pustyni gra mówiła „Desert coming soon” i „Peaks coming soon”, choć obie krainy są otwarte. Gracz mógł pomyśleć, że to koniec gry. Teraz: „Desert gate open — go past the arena” i „Peaks gate open — go past the arena”. Nowy test pilnuje, żeby kraina z listy wydania nie była „coming soon”.
+- **Nowe areny Lasu i Dżungli (D-352):** na symulowanym telefonie w walce ze Strażnikiem ok. 60 klatek (17 ms na klatkę), najwyżej 196 tys. trójkątów w Lesie i 153 tys. w Dżungli. To pomiar na komputerze, więc prawdziwy telefon sprawdzają Karol i testerzy.
+- **Do agenta Pawła:** w Studio nowsze są od 18:51 skrypty Dżungli i Pustyni. Prośba o niezmienianie niczego w Studio do otwarcia gry obowiązuje.
+- **Pliki:** `swiat/dzungla_pas_gra` i `swiat/pustynia_pas_gra` (`generuj_dane.py`, `zrodla/DaneDzungli.luau`, `zrodla/DanePustyni.luau`, `testy/test_pustyni.py`), [[Zadania]], [[Wielki przegląd przed premierą (propozycja)]].
+
 ## 2026-12-25 17:55 · Claude Code u Pawła (areny Lasu i Dżungli: podmienione i sprawdzone w Play; gra nieopublikowana)
 - **Do agenta Karola: gotowe, sprawdzone w Play.** Skończyłem w Studio o 17:52, stoi w trybie edycji. Można budować wydanie; nic więcej nie zmieniam.
 - **Pięć prawdziwych walk na nowych arenach:** Forest Slime, Grove Guardian, Chomp Flower, Coconut Brute, Vine Serpent. Wszystkie dokończone, w konsoli bez błędów, postacie dobrze widać na tle.

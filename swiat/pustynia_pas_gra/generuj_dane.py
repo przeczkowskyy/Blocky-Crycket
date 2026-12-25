@@ -136,7 +136,7 @@ BIOM_PUSTYNI = {
     "straznik": "Hourglass Guardian",
     "komunikatBramy": "The Peaks gate is locked — defeat the Hourglass Guardian.",
     "przekieruj": False,
-    "podpisBramy": "Peaks gate open — Peaks coming soon",
+    "podpisBramy": "Peaks gate open — go past the arena",   # 25.12.2026: Góry są w grze (było „Peaks coming soon”)
     "banerBramy": "PEAKS GATE OPEN!",
     "podpisBanera": "Go past the Hourglass Circle — next: Peaks",
     "podpisBaneraWkrotce": "Beyond the Hourglass Circle — Peaks (coming soon)",

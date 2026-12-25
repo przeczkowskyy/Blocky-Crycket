@@ -15,7 +15,7 @@ Karol, 25.12 ok. 14:08: „Jak uda nam się z czasem wyrobić to wypuścimy nawe
 - [ ] Paweł: sprawdzony wiek na koncie właściciela gry i odpowiedź na pytanie o treści
 - [ ] Karol: sprawdzony wiek na koncie, którego używa Studio na komputerze Karola (po otwarciu gry Roblox wymaga tego od każdego konta, które wydaje poprawki)
 - [x] agent Pawła: goryl z Dżungli, osiem potworów i ich portrety są w Studio i na GitHubie (16:35), prace zamknięte (16:41). Od 17:30 do otwarcia nikt nic nie zmienia w Studio, bo testujemy całość
-- [ ] agent Karola: przegląd w Studio i duża regresja bez poważnego błędu
+- [x] agent Karola: przegląd w Studio i duża regresja bez poważnego błędu (25.12, 18:50)
 - [x] zgoda na wgranie wersji na premierę, gdy próby przejdą (Karol na czacie, 25.12 ok. 16:50: „tak”); gra zostaje prywatna do kroku Pawła
 - [ ] Karol i 2–3 testerów: gra obejrzana na telefonie. Od 12:38 nikt do niej nie wszedł, więc dzisiejszej wersji nie widział jeszcze żaden telefon
 - [ ] Paweł jest pod telefonem godzinę po otwarciu
@@ -25,7 +25,7 @@ Jeśli o 21:00 czegoś brakuje, otwieramy jutro.
 ## Kolejność
 1. **Dziś:** wersja dla testerów. Bez niej nie zmierzymy gry na prawdziwym telefonie.
 2. **Koniec prac:** agent Pawła i agent Karola wypychają to, co skończone. Propozycja agenta: od 15:30 nic nowego w grze, tylko poprawki błędów (było 18:00, zanim pojawiła się szansa na premierę dziś).
-   - **Nowe areny Lasu, Bagna i Dżungli** (praca agenta Pawła, na razie makieta): propozycja agenta — do gry po premierze, chyba że będą w Studio do 15:30. Wszystko, co wejdzie później, nie przejdzie już dużej próby walk.
+   - **Nowe areny Lasu i Dżungli** (D-352, Paweł 25.12: „Podmień od razu”): w Studio od 17:52, przeszły całą drugą część dużej próby, więc idą do wersji na premierę.
 3. **Wielki przegląd** (tabela niżej) i poprawki.
 4. **Karol ogląda grę** na telefonie i komputerze.
 5. **Otwarcie (dziś albo 26.12):** ostateczna publikacja → gra publiczna → wejście z telefonu na koncie spoza zespołu. **26.12:** linki do twórców → po kilku godzinach bez poważnych błędów reklama.
@@ -57,10 +57,10 @@ Jeśli o 21:00 czegoś brakuje, otwieramy jutro.
 | Pierwsze 10 minut | nowy gracz od wyboru kota do pierwszego peta, na telefonie i komputerze | samouczek 22 na 22 w Studio (25.12); zostaje próba na telefonie |
 | Zapis | wyjście i powrót, szybki powrót, drugie urządzenie | wyjście, powrót i awaria zapisu sprawdzone w Studio (25.12); szybki powrót poprawiony: gra czeka na zapis zamiast pokazywać wybór klasy ([[Ekran ładowania]]); zostaje drugie urządzenie |
 | Sklep za Robuxy | każdy produkt daje to, co obiecuje; losowania zgodne z zasadami Roblox | **kod przejrzany 25.12:** zakup jest potwierdzany dopiero po zapisie gry, powtórzony paragon nic nie dolicza drugi raz, a przepustki kupione na stronie gry działają od wejścia. Jajko za Robuxy nie ma ukrytej litości, a sklep pyta Roblox o zakaz losowań w kraju gracza. **Próba zakupów w Studio 25.12:** Diamenty, przepustki i boostery dochodzą, a powtórzony paragon nic nie dodaje. Zostaje jeden prawdziwy zakup w opublikowanej grze |
-| Sześć krain | walki, Strażnicy, jajka, wykuwanie i sety każdej krainy | próba walk 111 na 111 i kuźnia 15 na 15 (25.12); pełna próba krain w dużej regresji |
+| Sześć krain | walki, Strażnicy, jajka, wykuwanie i sety każdej krainy | **sprawdzone 25.12, 18:50, na nowych arenach:** pięć krain z walkami, Strażnikami, bramami, jajkami i teleportem przechodzi w całości; walki 111 na 111 i 46 na 46, automatyczne 13 na 13, kuźnia 15 na 15. Lodowiec jest jeszcze poza grą. Poprawione dwa napisy: po Strażniku Dżungli i Pustyni gra mówiła „coming soon” o otwartej krainie |
 | Oszukiwanie | czy gracz może wysłać serwerowi coś, za co dostanie nagrodę albo zepsuje grę innym | **przejrzane 25.12:** cały kod serwera, który przyjmuje polecenia od gracza. Dziura jedna: wyjście i powrót odnawiały darmowy rzut u Mistrza Gier — poprawione |
 | Panel admina | kto go widzi | **sprawdzone 25.12:** dwa konta (właściciel gry i konto z komputera Karola). Zalecenie agenta: wyciąć go z wersji na premierę |
-| Błędy | konsola serwera i gracza po całej regresji | **pierwsza część (24 próby) 25.12, 17:25:** konsola czysta, nowego błędu w grze nie ma; zostają walki i krainy |
+| Błędy | konsola serwera i gracza po całej regresji | **cała duża próba 25.12 (16:35–17:25 i 18:07–18:50):** konsola czysta, poważnego błędu w grze nie ma. Zostaje drobiazg: w jednym ujęciu długiej walki kot częściowo zasłania slime'a |
 | Tempo i ceny | czy zmiany od 19.12 (Góry, nowe drzewko, kuźnia, pety, sety) nie rozjechały balansu | **policzone 25.12:** trzy krainy 7,0 h u gracza typowego i 5,2 h u pospiesznego (cel ok. 6 h; 19.12 było 6,9 h i 4,6 h), pięć krain 12,2 h i 8,4 h. W symulacji 30 na 30 graczy każdego stylu kończy grę, cen nie trzeba ruszać. Model nie zna nowego drzewka, więc prawdziwi gracze będą trochę szybsi |
 | Pełny serwer | ile kosztuje telefon rysowanie kotów i petów innych graczy w mieście | **od 25.12 najwyżej 10 graczy na serwerze** (Karol, D-351). **Zmierzone 25.12:** dziesięć kotów w strojach i z petami w jednym miejscu to ok. 725 tys. trójkątów i nadal 60 klatek na komputerze. Tańsze rysowanie dalekich kotów nie jest potrzebne |
 | Krainy bez graczy | serwer liczy ruch potworów i wysyła go wszystkim także wtedy, gdy w krainie nikogo nie ma | **zmierzone 25.12:** gracz w mieście pobiera 7,7 KB/s, a usypianie pustych krain oszczędza z tego ok. 6 KB/s. To za mały zysk na ryzyko w dniu premiery, więc odłożone na później |

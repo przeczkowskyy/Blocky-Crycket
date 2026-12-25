@@ -91,7 +91,7 @@ return {
 		straznik = "Vine Serpent",
 		komunikatBramy = "The Desert gate is locked — defeat the Vine Serpent.",
 		przekieruj = false,
-		podpisBramy = "Desert gate open — Desert coming soon",
+		podpisBramy = "Desert gate open — go past the arena",
 		banerBramy = "DESERT GATE OPEN!",
 		podpisBanera = "Go past the Vine Circle — next: Desert",
 		podpisBaneraWkrotce = "Beyond the Vine Circle — Desert (coming soon)",

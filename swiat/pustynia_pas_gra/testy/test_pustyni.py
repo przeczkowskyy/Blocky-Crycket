@@ -124,6 +124,22 @@ class TestOtwartejBramy(unittest.TestCase):
         serwer_pasa = czytaj(PAS, "zrodla", "SerwerPasa.server.luau")
         self.assertIn("Wygenerowane", serwer_pasa)   # Dżungla otwiera bramę tylko przy mapie PustyniaPas z Wygenerowane
 
+    def test_2d_podpis_otwartej_bramy(self):
+        """Karol 25.12.2026 (zadanie: wielki przegląd): po Strażniku gracz nie może przeczytać „coming soon” o krainie,
+        która jest już w grze. Dotyczy wszystkich pasów: następna kraina w liście wydania = podpis bez „coming soon”."""
+        kontenery = {k for p in json.loads(czytaj(REPO, "tools", "publikacja_bc.json"))["pakiety"] for k in p["kontenery"]}
+        sprawdzone = 0
+        for plik in ("las_pas_gra/zrodla/DanePasa.luau", "bagno_pas_gra/zrodla/DaneBagna.luau",
+                     "dzungla_pas_gra/zrodla/DaneDzungli.luau", "pustynia_pas_gra/zrodla/DanePustyni.luau",
+                     "gory_pas_gra/zrodla/DaneGor.luau"):
+            t = czytaj(REPO, "swiat", *plik.split("/"))
+            podpis = re.search(r'podpisBramy = "([^"]+)"', t).group(1)
+            mapa = re.search(r'nastepny = \{ mapa = "(\w+)"', t).group(1)
+            if mapa + "Gra" in kontenery:
+                sprawdzone += 1
+                self.assertNotIn("coming soon", podpis.lower(), plik)
+        self.assertGreaterEqual(sprawdzone, 4)
+
     def test_2c_publikacja_buduje(self):
         kod, wyj = uruchom(os.path.join(PAKIET, "zbuduj.py"), "--publikacja", "--sucho")
         self.assertEqual(kod, 0, wyj[-1500:])

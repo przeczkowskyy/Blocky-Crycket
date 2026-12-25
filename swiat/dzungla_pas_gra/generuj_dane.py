@@ -128,7 +128,7 @@ BIOM_DZUNGLI = {
     "straznik": "Vine Serpent",
     "komunikatBramy": "The Desert gate is locked — defeat the Vine Serpent.",
     "przekieruj": False,
-    "podpisBramy": "Desert gate open — Desert coming soon",
+    "podpisBramy": "Desert gate open — go past the arena",   # 25.12.2026: Pustynia jest w grze (było „Desert coming soon”)
     "banerBramy": "DESERT GATE OPEN!",
     "podpisBanera": "Go past the Vine Circle — next: Desert",
     "podpisBaneraWkrotce": "Beyond the Vine Circle — Desert (coming soon)",
