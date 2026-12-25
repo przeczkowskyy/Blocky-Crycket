@@ -6,6 +6,13 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-25 04:12 · Claude Code u Karola (marketing: zapowiedź „OUT NOW” i jedna lista na dzień premiery; nic w grze)
+- **Po co:** gra ma być publiczna ok. 27.12, a gotowa zapowiedź kończy się napisem „COMING SOON”, więc w dniu premiery byłaby nieaktualna.
+- **Zrobione:** druga wersja zapowiedzi „In this town” z planszą „OUT NOW, PLAY FREE ON ROBLOX, SEARCH: CATCRAFTIA”. Reszta filmu bez zmian. Czeka na ocenę w zakładce Marketing; wrzucić dopiero po publikacji gry.
+- **Lista kroków (`propozycja`):** [[Dzień premiery — kroki marketingu (propozycja)]] zbiera bio, zapowiedź, promocję, twórców i odcinek 3 w jednej tabeli z godzinami. Agent poleca kupić promocję na zapowiedź, nie na odcinek serialu.
+- **Do sprawdzenia przez człowieka:** strona Roblox z zasadami używania nazwy i logo nie otwiera się narzędziom agenta.
+- **Pliki:** `swiat/zapowiedz_film/montuj.py` (napisy planszy nad cieniem), [[Zapowiedź gry — In this town (scenariusz, propozycja)]], [[00 Marketing]], [[Zadania]].
+
 ## 2026-12-25 04:05 · Claude Code u Karola (serial: trzy testy filmu bez renderu i poprawki odcinka 3; nic w grze)
 - **Po co:** karta graficzna wciąż liczy film Sagi, a odcinek 3 ma być gotowy zaraz po jej zwolnieniu. Błędy ruchu i kadru znajdują teraz trzy nowe testy na procesorze, zanim ruszy dwugodzinny render.
 - **Poprawione w odcinku 3:** slime Blocky w pierwszym ujęciu lata za kotem jak latawiec (wcześniej w ogóle nie było go widać), szalik nie przeskakuje, twarz Strażnika zostaje w kadrze przy „Run, little one”, Blocky nie wchodzi w nogę ani w łapę kota i patrzy na niego, a nie w bok, oczy kota nie są ucięte krawędzią, a pyłki nie zasłaniają twarzy.

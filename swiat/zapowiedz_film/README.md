@@ -16,6 +16,7 @@ python -B swiat/zapowiedz_film/montuj.py                                        
 # wersja 2 (z katalogu marketingu): nagranie z rozbiegiem światła i wymuszoną jakością, potem montaż
 python -B swiat/zapowiedz_film/nagraj.py 1-14 --studio <id> --skala 0.5 --rozbieg 6 --jakosc --wyj <marketing>/ujecia/zap2
 python -B swiat/zapowiedz_film/montuj.py --scenariusz scenariusze/zap2_final.json --wyjscie gotowe/zapowiedz1_v2.mp4 --start-planszy 29.5 --logo-po 0.1 --logo-y 170 --cien-srodek 430 --cien-zasieg 560
+# na dzień premiery: jak wersja 2, ale --scenariusz scenariusze/zap4_premiera.json (plansza „OUT NOW”) i --wyjscie gotowe/zapowiedz1_premiera.mp4
 # kontrola przenikania brył (Play musi trwać)
 python -B swiat/zapowiedz_film/kolizje.py <id> 0.08 6 "5:1.0,5:1.5,6:1.5"                  # najgłębsze pary brył w stopklatkach
 python -B swiat/zapowiedz_film/migotanie.py <id> 0.02 40 "2:0.5,3:0.6,12:3.0"            # migotanie ścianek zwróconych do kamery

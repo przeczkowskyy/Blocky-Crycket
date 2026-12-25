@@ -145,6 +145,12 @@ Siatka rytmu: 120 uderzeń na minutę, uderzenie co 0,5 s (15 klatek). Każde ci
 - **Know-how:** cała metoda robienia takich filmów jest spisana w [[Filmy z Roblox Studio — jak je robimy]].
 - **Koszt wersji 3b:** 0 kredytów Higgsfield.
 
+## Wersja na dzień premiery (25.12.2026)
+- **Co się zmieniło:** tylko plansza końcowa: „OUT NOW”, „PLAY FREE ON ROBLOX”, „SEARCH: CATCRAFTIA” zamiast „COMING SOON”, „ON ROBLOX”, „FOLLOW FOR MORE”. Dźwięk jest bit w bit ten sam co w wersji 3b, obraz przed planszą też.
+- **Przy okazji:** napisy na planszy leżą teraz nad cieniem. W wersji 3b cień je przygaszał i żółty wychodził oliwkowy.
+- **Kiedy:** dopiero po publikacji gry; kolejność dnia w [[Dzień premiery — kroki marketingu (propozycja)]].
+- **Plik:** `gotowe/zapowiedz1_premiera.mp4` w katalogu marketingu, kopia z opisami w folderze filmów Karola, wpis „Zapowiedź 1 na dzień premiery: OUT NOW” w zakładce Marketing (czeka na ocenę). Scenariusz montażu: `scenariusze/zap4_premiera.json`. Koszt: 0 kredytów.
+
 ## Fakty z gry do filmu (sprawdzone w sejfie i danych 20.12.2026)
 - **Bramy:** dane krain mają cztery krainy ze Strażnikiem — Las (Strażnik na 10. poziomie), Bagno (25), Dżungla (45), Pustynia (65); źródła: [[Balans v5 — gra na ok. 8 godzin (propozycja)]] i `POZIOM_STRAZNIKA` w `swiat/*_pas_gra/generuj_dane.py`. **Karol 21.12.2026:** „nie mówmy że 4 bramy, bo jest i będzie ich więcej” — liczby bram nie podajemy; w filmie od wersji 3 napis „EVERY GATE. LOCKED.”
 - **Poziom przy Strażniku Gaju:** Strażnik ma 10. poziom, a typowy gracz staje przed nim 2–3 poziomy niżej ([[Sklep za Robuxy — lista i ceny (propozycja)]]). „LVL 9” nad kotem jest więc prawdziwe. „LVL ???” nad Strażnikiem to zabieg filmowy (w grze tabliczka pokaże 10) — do decyzji Karola, czy zostaje, czy dajemy prawdziwe „LVL 10”. W filmie z 21.12 jest prawdziwe „LV 10” (zob. „Film gotowy”).
