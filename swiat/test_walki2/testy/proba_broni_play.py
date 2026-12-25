@@ -298,7 +298,7 @@ end)''').replace(
 		end
 		local np = 0
 		for _, c in model.Parent:GetChildren() do
-			if c:IsA("BasePart") and (c.Name == "Kamyk" or c.Name == "Strzala" or c.Name == "PociskIskra") then
+			if c:IsA("BasePart") and (c.Name == "Kamyk" or c.Name == "Strzala" or c.Name == "PociskIskra" or c.Name == "IskraMaga") then
 				np += 1
 				nazwyPociskow[c.Name] = true
 			end
