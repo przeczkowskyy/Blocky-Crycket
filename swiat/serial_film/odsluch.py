@@ -36,10 +36,11 @@ def napisy(lektor, teksty, inne=()):
     return [(lektor[k], lektor[k] + min(4.0, 0.45 + len(v) * 0.062), v) for k, v in teksty.items()] + [(a, a + b, c) for a, b, c in inne]
 
 
-def zloz(odc, wyj, czasy, opis, nap, duze, koniec, pytanie, nastepny):
-    """opis: {ujęcie: (sekunda odcinka 1 na tło, opis obrazu)}; duze: [(od, do, tekst, kolor)]; koniec: sekunda czerni."""
-    tmp = tempfile.mkdtemp(prefix="odsluch%d_" % odc)
-    film = os.path.join(M, "ujecia", "s1e1", "odcinek1_master.mp4")
+def zloz(odc, wyj, czasy, opis, nap, duze, koniec, pytanie, nastepny, film=None):
+    """opis: {ujęcie: (sekunda odcinka 1 na tło, opis obrazu)}; duze: [(od, do, tekst, kolor)]; koniec: sekunda czerni.
+    odc: numer odcinka albo nazwa kodowa krótkiego filmu („t1”); film: plik na rozmyte tła, domyślnie odcinek 1."""
+    tmp, sciezka = tempfile.mkdtemp(prefix="odsluch%s_" % odc), "s1e%d" % odc if isinstance(odc, int) else odc
+    film = os.path.join(M, film or "ujecia/s1e1/odcinek1_master.mp4")
     f_op, f_ma, f_na, f_pu = (ImageFont.truetype(n, r) for n, r in ((SEG, 40), (SEG, 25), (GRA, 50), (GRA, 120)))
     chwile = sorted({0.0, czasy.CZAS, koniec} | {u[1] for u in czasy.UJECIA} | {x for n in nap + duze for x in n[:2]})
     tla = {}
@@ -76,6 +77,6 @@ def zloz(odc, wyj, czasy, opis, nap, duze, koniec, pytanie, nastepny):
     with open(os.path.join(tmp, "l.txt"), "w", encoding="utf-8") as f:
         f.writelines(lista)
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", os.path.join(tmp, "l.txt"), "-i",
-                    os.path.join(M, "muzyka", "s1e%d" % odc, "sciezka.wav"), "-r", "25", "-c:v", "libx264", "-preset", "veryfast", "-crf", "26", "-threads", "2",
+                    os.path.join(M, "muzyka", sciezka, "sciezka.wav"), "-r", "25", "-c:v", "libx264", "-preset", "veryfast", "-crf", "26", "-threads", "2",
                     "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "224k", "-t", str(czasy.CZAS), "-movflags", "+faststart", wyj], check=True)
     return tmp

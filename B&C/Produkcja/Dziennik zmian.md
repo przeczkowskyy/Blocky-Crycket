@@ -6,6 +6,12 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-25 22:20 · Claude Code u Karola (marketing: nowy zwiastun na premierę i plan odcinka 4; w grze nic się nie zmieniło)
+- **Zwiastun „OUT NOW” powstaje od nowa** (Karol 25.12: „Dodatkowo trailer gry OUT NOW też zrobimy od nowa”). Pomysł agenta: na 1. poziomie boss kładzie kota jednym ciosem, na 999. kot kładzie bossa jednym ciosem. To miniatura gry „LVL 1 → LVL 999” w ruchu, zrobiona jakością serialu.
+- **Dźwięk zwiastuna jest gotowy** (33,5 s, 18 kredytów). Podgląd do odsłuchu dostał Karol. Obraz powstaje w nocy w Blenderze, bez kredytów.
+- **Odcinek 4 „My Grandma Is Level 99”:** uwagi Karola z poprzednich odcinków wpisane w ujęcia (okulary, bieg nitki, wilki przy dziurze). Obraz ruszy dopiero po zgodzie Karola; trzy pytania są w notatce odcinka. Cel: publikacja 28.12 wieczorem.
+- **Pliki:** [[Zwiastun premierowy — One Hit (scenariusz, propozycja)]], [[Serial — odcinek 4, My Grandma Is Level 99 (scenariusz, propozycja)]], [[Dzień premiery — kroki marketingu (propozycja)]], [[00 Marketing]], [[Zadania]], `swiat/serial_film/` (`czasyt1.py`, `dzwiekt1.py`, `odslucht1.py`, `odsluch.py`).
+
 ## 2026-12-25 21:48 · Claude Code u Karola (marketing: odcinek 2 na TikToku, opinia o promocji; w grze nic się nie zmieniło)
 - **Odcinek 2 jest na TikToku** od 20:01 ([film](https://www.tiktok.com/@blocky.crycket.st/video/7723318821871832353)). Etykieta AI jest, wszystkie hashtagi działają. Po niecałych dwóch godzinach bez promocji ma 202 wyświetlenia.
 - **Agent odradza pakiet samych wyświetleń** (oferta TikToka: 6 € za 12 594). Odcinek 1 po promocji za 6 € ma 29 100 wyświetleń, ale 19 polubień i najwyżej 7 obserwujących, a potem stanął. Propozycja: ta sama kwota w dniu premiery na zapowiedź „OUT NOW”, z celem „więcej wizyt na stronie”. Decyduje Karol.

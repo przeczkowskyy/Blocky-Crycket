@@ -23,7 +23,7 @@ tags: [marketing, premiera, plan]
 | od razu | wejście do gry z linku na telefonie, na koncie spoza zespołu (16+, ze sprawdzonym wiekiem); dopóki to nie działa, reszta czeka | — |
 | zaraz potem | nowe bio na TikToku i Instagramie, na Instagramie link do gry | [[Konta — zestaw startowy]] |
 | przed 18:00 | stan konta na TikToku: Profil → Menu → TikTok Studio → Account check ([opis](https://www.shortimize.com/blog/how-to-tell-if-tiktok-is-suppressing-your-video)); stara zapowiedź „coming soon” do usunięcia, bo ma 3 wyświetlenia i od premiery wprowadza w błąd (propozycja agenta) | — |
-| ok. 18:00 | zapowiedź „OUT NOW” na TikToku i Instagramie | plik opisów obok filmu |
+| ok. 18:00 | nowy zwiastun „One Hit” na TikToku i Instagramie ([[Zwiastun premierowy — One Hit (scenariusz, propozycja)]]); gdyby nie był gotowy, zapowiedź „In this town” z planszą „OUT NOW” | plik opisów obok filmu |
 | ok. 18:00 | promocja tej zapowiedzi: cel „więcej wizyt na stronie”, link do gry, 5–10 € | [[Wyniki klipów]] |
 | kilka godzin po otwarciu, bez poważnych błędów | start reklamy w Roblox, mały budżet, cel „Only longer plays” | [[Wielki przegląd przed premierą (propozycja)]] |
 | ok. 18:00 | trzy pierwsze wiadomości do twórców | [[Twórcy i streamerzy — plan (propozycja)]] |
