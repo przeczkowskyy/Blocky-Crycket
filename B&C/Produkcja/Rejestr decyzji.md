@@ -2493,3 +2493,12 @@ Gra: bc
 - **Bagno:** nowy wygląd dostają Logsnap, Hut Toad i Croaklet. Bubbler i Mire Guardian zostają starzy.
 - **Zmienia D-296** (Karol, 16.12: „stare moby były lepsze”) tylko dla tych ośmiu potworów. Las bez zmian.
 - **Statystyki, umiejętności i animacje** bez zmian. Powrót do starych modeli jest prosty: usunięcie wpisu z `SiatkiPotworow` i przebudowa szablonu.
+
+### D-348 Tego samego potwora może bić kilku graczy naraz
+💡 propozycja · gra / walka · 2026-12-25 · źródło: przegląd przed premierą zlecony przez Karola 25.12 · zaproponował: Claude Code
+Gra: bc
+- **Co:** gracz może zacząć walkę także z potworem, którego już ktoś bije. Każdy ma swoją arenę, swój wynik i swój łup.
+- **Dlaczego:** dziś potwór jest zajęty dla jednego gracza. Gdy 20 widzów twórcy wejdzie razem na serwer, dwie walki na pięć zaczną się po ponad 10 sekundach czekania (symulacja). Po zmianie nikt nie czeka, także na Strażnika.
+- **Co widzi gracz:** nad zajętym potworem dalej są miecze. Po pierwszej wygranej potwór znika dla wszystkich, a kto go jeszcze bije, kończy swoją walkę i dostaje swój łup.
+- **Bez zmian:** liczba potworów, czas ich powrotu, siła i łup.
+- **Stan:** kod gotowy, czeka na próbę w Studio. Do graczy trafi dopiero z wydaniem, na które zgodzi się Karol albo Paweł. Powrót do starej zasady to jeden przełącznik.

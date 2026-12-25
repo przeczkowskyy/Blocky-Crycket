@@ -6,6 +6,12 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-25 14:00 · Claude Code u Karola (tłok nowych graczy; poprawka gotowa, w grze jeszcze jej nie ma)
+- **Znalezione w przeglądzie przed premierą:** jednego potwora może bić naraz tylko jeden gracz. Przy 20 nowych graczach na jednym serwerze (widzowie jednego twórcy) dwie walki na pięć zaczynałyby się po ponad 10 sekundach czekania, przy 12 graczach ok. 8%. To symulacja, nie pomiar w grze.
+- **Poprawka (D-348, propozycja):** kilku graczy bije tego samego potwora, każdy na swojej arenie. Siła, łup i liczba potworów bez zmian.
+- **Stan:** kod przeszedł testy bez Studio. Próba w Studio dziś po 16:00, dopiero potem trafi na GitHub i do wydania na premierę.
+- **Notatki:** [[Rejestr decyzji]], [[Wielki przegląd przed premierą (propozycja)]], [[Zadania]].
+
 ## 2026-12-25 13:30 · Claude Code u Pawła (osiem nowych potworów w Studio, D-347; u testerów jeszcze stare)
 - **Paweł:** „dżungla git, możesz zmieniać, w Bagnie podmień Logsnapa, Hut Toada i Croakleta, resztę zostaw”.
 - **Podmienione w Studio ok. 13:12:** pięć potworów Dżungli, Logsnap, Hut Toad i Croaklet. Bubbler i Mire Guardian bez zmian.

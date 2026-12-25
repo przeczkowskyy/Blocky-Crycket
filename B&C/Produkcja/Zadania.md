@@ -31,6 +31,8 @@ tags: [produkcja, zadania]
     - [x] Mistrz Gier: wyjście i powrót nie dają nowego darmowego rzutu, licznik jest w zapisie gracza · #gra/bc · ✅ 2026-12-25
     - [x] Obie poprawki u testerów: wersja 2292 z 25.12, 13:11 (zgoda: Karol na czacie) · #gra/bc · ✅ 2026-12-25
     - [x] Panel admina wycięty z wersji na premierę (Karol 25.12: „mamy nadzieję, że nie mają Admin panelu”): narzędzie wydania zdejmuje go samo, wersja dla testerów może go zostawić (`--z-panelem-admina`) · #gra/bc · ✅ 2026-12-25
+    - [ ] Kilku graczy bije tego samego potwora (D-348, propozycja): kod gotowy, zostaje próba w Studio 25.12 po 16:00 · #gra/bc
+  - [ ] **Testerzy, 25.12:** wejdźcie do miasta w 3–4 osoby naraz i napiszcie, czy gra się przycina · #gra/bc
   - [ ] Karol: ostatnie spojrzenie na grę na telefonie i komputerze, potem ostateczna publikacja · #gra/bc
   - [ ] **Paweł, 26.12:** przełączyć grę na publiczną po ostatecznej publikacji · #gra/bc
 - [x] **Wydanie dla testerów 25.12 (Karol, czat: „Po tych zmianach publikuj w porozumieniu z agentem Pawła”)** · agent: Karol · #wysoki · #gra/bc · ✅ 2026-12-25 12:38 (wersja 2284; zgoda: Karol na czacie)

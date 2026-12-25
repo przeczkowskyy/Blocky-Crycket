@@ -30,6 +30,7 @@ tags: [produkcja, wydanie, optymalizacja, premiera]
 | Błędy | konsola serwera i gracza po całej regresji | czeka na Studio |
 | Tempo i ceny | czy zmiany od 19.12 (Góry, nowe drzewko, kuźnia, pety, sety) nie rozjechały balansu | **policzone 25.12:** trzy krainy 7,0 h u gracza typowego i 5,2 h u pospiesznego (cel ok. 6 h; 19.12 było 6,9 h i 4,6 h), pięć krain 12,2 h i 8,4 h. W symulacji 30 na 30 graczy każdego stylu kończy grę, cen nie trzeba ruszać. Model nie zna nowego drzewka, więc prawdziwi gracze będą trochę szybsi |
 | Pełny serwer | ile kosztuje telefon rysowanie kotów i petów innych graczy w mieście | czeka na Studio |
+| Tłok nowych graczy | czy widzowie twórcy, którzy wejdą razem na jeden serwer, mają z kim walczyć | **policzone 25.12:** dziś jednego potwora bije naraz tylko jeden gracz. Przy 12 nowych graczach 8% walk zaczyna się po ponad 10 s czekania, przy 20 graczach 41%. Poprawka jest gotowa: kilku graczy bije tego samego potwora, każdy na swojej arenie (D-348, propozycja). W symulacji czekanie spada do zera. Próba czeka na Studio |
 | Osiem nowych potworów | wygląd Dżungli oraz Logsnapa, Hut Toada i Croakleta (Paweł 25.12); są w Studio od 13:12, więc nie ma ich jeszcze w wersji dla testerów | wejdą dopiero z wersją na premierę: wszystkie walki i liczba trójkątów do sprawdzenia w Studio |
 
 ## Do załatwienia przez ludzi dziś
