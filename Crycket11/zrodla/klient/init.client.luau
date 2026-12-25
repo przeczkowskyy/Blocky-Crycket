@@ -652,7 +652,9 @@ local function pozostalePasy(dt)
 	nrKlatki += 1
 	local z = g.p.Z + przesuniecie().Z
 	for nr, s in pola do
-		if nr == g.nr or (nrKlatki + nr) % 2 == 0 or abs(Swiat.Z[nr] - z) > WIDAC then continue end
+		if nr == g.nr or (nrKlatki + nr) % 2 == 0 then continue end
+		if s.stoi and abs(Swiat.Z[nr] - z) > WIDAC then continue end -- raz musi stanąć na swoim miejscu, choćby był daleko
+		s.stoi = s.obroncy.gotowe
 		krokBramkarza(s, 2 * dt, V3(3 * sin(g.t * 0.5 + nr), 1, 30))
 		s.obroncy.C = Swiat.pas(nr)
 		s.obroncy:ustaw(g.t, 2 * dt, SPOKOJ)

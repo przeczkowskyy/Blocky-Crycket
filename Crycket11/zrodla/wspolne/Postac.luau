@@ -14,12 +14,13 @@ P.__index = P
 P.SKALA = 1.6
 local UDO, GOLEN = 0.30, 0.27
 local CZLONY, DL = 8, 0.33 -- szalik
+local POD = CF(0, -600, 0) -- tu czekają części, zanim dostaną pierwszą pozę; w środku świata byłoby je widać na boisku
 
 local function klocek(dom, rozm, kolor)
 	local p = Instance.new("Part")
 	p.Name, p.Size, p.Color, p.Material = "Kotek", rozm, Color3.fromHex(kolor), Enum.Material.SmoothPlastic
 	p.Anchored, p.CanCollide, p.CanTouch, p.CanQuery, p.CastShadow = true, false, false, false, false
-	p.Parent = dom
+	p.CFrame, p.Parent = POD, dom
 	return p
 end
 function P.nowa(dane, rodzic, szalik)
@@ -41,7 +42,7 @@ function P.nowa(dane, rodzic, szalik)
 		end
 		local m = L.czesc(em, if d.neon then Enum.Material.Neon else Enum.Material.SmoothPlastic, 0)
 		if d.neon then m.Color = Color3.fromRGB(205, 205, 210) end
-		m.Name, m.Size, m.Parent = "Kotek", m.Size * s.k, dom
+		m.Name, m.Size, m.CFrame, m.Parent = "Kotek", m.Size * s.k, POD, dom
 		table.insert(s.cz, { m = m, k = d.kosc, b = m.Size })
 	end
 	for _, x in { -0.43, 0.43 } do

@@ -16,7 +16,7 @@ Po decyzji, niezależnie od niej:
 - [ ] Plac podobny do łąki, szersze zagrody, większe zwierzaki; zmieszczą się też te największe
 - [ ] Ekwipunek pokazuje tylko zdobyte skille
 - [ ] Pasek poziomu: okrągłe rogi, z lewej level, z prawej postęp, na przykład 1/10
-- [ ] Głowa kotka na pierwszej arenie przed pierwszym strzałem: znaleźć i usunąć
+- [x] Głowa kotka na pierwszej arenie przed pierwszym strzałem: usunięta 25.12
 - [ ] Skill checki przy kopaniu bramki: trafiony daje postęp razy 2
 - [ ] Notatnik: światła, wyskakujące litery, odgłosy
 - [ ] Kapsuła: bramkarz bierze piłkę i rzuca ją przed kamerę, kadr bez gracza, najazd; sylwetka zmienia się razem z losowaniem; „1 in N” rośnie i jest zawsze liczbą całkowitą

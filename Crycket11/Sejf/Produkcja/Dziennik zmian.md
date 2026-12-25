@@ -6,6 +6,12 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze: data, kto, co się zmieniło.
 
+## 2026-12-25 · Claude Code u Pawła (głowa kotka na pierwszej arenie)
+- **Uwaga Pawła:** przed pierwszym strzałem na pierwszej arenie widać głowę kotka.
+- **Przyczyna:** bramkarze i obrońcy z drugiej i trzeciej areny byli za daleko, żeby gra ich ustawiła. Zostawali w środku świata, a to miejsce leży na murawie przed bramką pierwszej areny.
+- **Poprawka:** każdy raz staje na swoim miejscu, choćby był daleko, a przed pierwszą pozą czeka głęboko pod ziemią. Pliki: `klient/init.client.luau`, `wspolne/Postac.luau`.
+- **Sprawdzone w Play:** na starej wersji głowa leży przed bramką, na nowej jej nie ma, a wszyscy bramkarze i obrońcy stoją na swoich arenach.
+
 ## 2026-12-25 · Claude Code u Pawła (plac startowy w pixel arcie, na próbę)
 - **Polecenie Pawła:** ten sam plac w pixel arcie, żeby porównać z klockami.
 - **Jest:** trzeci wygląd placu. Miejsca i kolizje bez zmian. W Studio klawisz L albo przycisk LOOK przechodzi po kolei przez PIXEL, CANDY i BRICKS, po wejściu widać PIXEL.
