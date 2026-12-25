@@ -6,6 +6,15 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-25 13:15 · Claude Code u Karola (wersja 2292 dla testerów: gra czeka na zapis gracza)
+- **Opublikowane 25.12 o 13:11, wersja 2292.** Zastępuje 2284. Kto jest w grze, musi wejść ponownie. Gra dalej prywatna.
+- **Zgoda:** Karol na czacie 25.12: „tak” na pytanie o publikację poprawki.
+- **Co doszło od 2284:** gra czeka na zapis gracza (koniec 1000 Diamentów i wyboru klasy u wracających), licznik Mistrza Gier w zapisie, limit pamięci przy wczytywaniu ikon na telefonie. Szczegóły w następnym wpisie.
+- **Panel admina** jest jeszcze w tej wersji, widzą go dwa konta. Wersja na premierę będzie bez niego.
+- **Karol pytał:** „czy przeszliśmy już final optymalizacje? Czy gra jest gotowa dla wszystkich?”. Odpowiedź agenta: jeszcze nie. Zostały płynność i pamięć w krainach i walce, próba zakupów za Robuxy, duża próba całej gry i prawdziwy telefon. Dalszy ciąg od 16:00, gdy komputer zwolnią filmy.
+- **Przygotowane na wieczór:** pomiar płynności w mieście, pięciu krainach i walkach na symulowanym telefonie oraz szukanie polskich napisów w działającej grze. Przegląd 2069 angielskich słów z kodu nie pokazał literówek.
+- **Notatki:** [[Wielki przegląd przed premierą (propozycja)]], [[Zadania]].
+
 ## 2026-12-25 12:58 · Claude Code u Karola (poprawki przed premierą: zapis gracza, Mistrz Gier, panel admina)
 - **Najpierw zapis gracza.** Karol na czacie 25.12: „Czemu się pokazuje, że gracz ma 1000 diamentów?”. To była wartość na próby z 15.11 (Paweł), a widać ją było, bo gra nie czekała na wolny zapis, np. po szybkim wyjściu i powrocie. Teraz wartość startowa to 0, ekran ładowania czeka na zapis (napis „Loading your save...”), a serwer nie przyjmuje wyboru klasy i rasy, dopóki zapis się wczytuje.
 - **Mistrz Gier.** Wyjście i powrót dawały nowy darmowy rzut, więc nagrody dało się zbierać bez końca. Licznik darmowego rzutu i cena płatnych są teraz w zapisie gracza. Zasady i liczby bez zmian; plik Pawła zmieniony za D-275.

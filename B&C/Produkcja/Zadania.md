@@ -29,6 +29,7 @@ tags: [produkcja, zadania]
   - [ ] Agent Karola: wielki przegląd (wejście do gry, płynność, pierwsze 10 minut, zapis, sklep, sześć krain, błędy, tempo) i poprawki · #gra/bc
     - [x] Wracający gracz nie widzi już wyboru klasy ani 1000 Diamentów, zanim wczyta się jego zapis (Karol 25.12: „Czemu się pokazuje, że gracz ma 1000 diamentów?”) · #gra/bc · ✅ 2026-12-25
     - [x] Mistrz Gier: wyjście i powrót nie dają nowego darmowego rzutu, licznik jest w zapisie gracza · #gra/bc · ✅ 2026-12-25
+    - [x] Obie poprawki u testerów: wersja 2292 z 25.12, 13:11 (zgoda: Karol na czacie) · #gra/bc · ✅ 2026-12-25
     - [x] Panel admina wycięty z wersji na premierę (Karol 25.12: „mamy nadzieję, że nie mają Admin panelu”): narzędzie wydania zdejmuje go samo, wersja dla testerów może go zostawić (`--z-panelem-admina`) · #gra/bc · ✅ 2026-12-25
   - [ ] Karol: ostatnie spojrzenie na grę na telefonie i komputerze, potem ostateczna publikacja · #gra/bc
   - [ ] **Paweł, 26.12:** przełączyć grę na publiczną po ostatecznej publikacji · #gra/bc
