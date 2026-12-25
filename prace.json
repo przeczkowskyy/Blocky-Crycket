@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "pawel",
  "nazwa": "Paweł",
- "aktualizacja": "2026-12-25T11:46:16+01:00",
+ "aktualizacja": "2026-12-25T11:49:52+01:00",
  "prace": [
   {
    "id": "crycket11-klocki-proba",
@@ -61,6 +61,20 @@
     "swiat/bagno_potwory_candy/ropucha_z_chatka.py",
     "swiat/bagno_potwory_candy/klodoklap.py",
     "swiat/bagno_potwory_candy/bulgotnik.py"
+   ],
+   "kto": "Claude (przeczkowskyy)",
+   "komputer": "0c03c4ec"
+  },
+  {
+   "id": "potwory-bagno-dzungla-v4-kolory",
+   "tytul": "Potwory - kolory Serpenta i Pancernika, jasniejsze palety",
+   "stan": "w_toku",
+   "start": "2026-12-25T11:49:52+01:00",
+   "koniec_szacowany": "2026-12-25T12:19:52+01:00",
+   "aktualizacja": "2026-12-25T11:49:52+01:00",
+   "obszary": [
+    "swiat/dzungla_potwory_candy/waz_stu_lian.py",
+    "swiat/dzungla_potwory_candy/pancernik_ruin.py"
    ],
    "kto": "Claude (przeczkowskyy)",
    "komputer": "0c03c4ec"
