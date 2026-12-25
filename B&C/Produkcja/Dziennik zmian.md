@@ -6,6 +6,15 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-25 01:14 · Claude Code u Karola (serial: scenariusze odcinków 4–10, do końca sezonu; nic w grze)
+- **Karol (24.12, czat):** „Zaplanuj w międzyczasie scenariusz każdego następnwgo odcinka”.
+- **Zrobione (`propozycja`):** siedem scenariuszy ujęcie po ujęciu, razem ok. 590 s. Sezon ma teraz dziesięć odcinków zamiast ośmiu, bo dwa z dawnego planu były za gęste.
+- **Sprawdzone:** każda kwestia mieści się w czasie swojego ujęcia (skrypt), a nazwy i poziomy potworów, broni i kwestie króla zgadzają się z danymi gry. Niezależny recenzent przeczytał całość jako widz: 18 uwag, wszystkie uwzględnione (dwie rozwiązane inaczej, niż proponował). Najważniejsza: czarnoksiężnik nie mógł widzieć Crycketa w kołysce, bo wtedy od początku wiedziałby o synu.
+- **Najsłabsze miejsce według recenzenta:** odcinek 8 wymaga znajomości poprzednich, a sezon nie kończy wątku mamy. Dlatego finał ma też wersję bez drugiego sezonu.
+- **Próba stylu:** rysunki taty (odcinek 6 i wspomnienie w 9) robi filtr z naszych własnych klatek, bez generatora i bez karty graficznej: `swiat/serial_film/tusz.py`.
+- **Do decyzji:** pytanie 290 w [[Pytania otwarte]]. Dźwięku i obrazu tych odcinków jeszcze nie ma.
+- **Pliki:** [[Serial — Dad Went to Get Milk (scenariusz, propozycja)]] i siedem notatek „Serial — odcinek 4…10”, [[Zadania]], [[00 Marketing]].
+
 ## 2026-12-25 01:03 · Claude Code u Pawła (sety KITSUNE i PRISM ARCHMAGE w Studio, widoczny łuk i tarcza w walce — gra nieopublikowana)
 - **Podstawa:** D-333 i D-336 (Paweł 24.12: „zrób sobie wszystko, co musisz, nie pytaj mnie o zgody”).
 - **Wgrane i założone w Studio:** set Zwiadowcy KITSUNE (kaptur z maską lisa, płaszcz z dziewięcioma ogonami, rękawiczki, pas, buty, łuk) i set Maga PRISM ARCHMAGE (kapelusz, szata, rękawiczki, pas, buty, kostur). Razem z LIONHEART każda klasa ma już swój set.

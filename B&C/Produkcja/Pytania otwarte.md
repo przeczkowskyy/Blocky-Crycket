@@ -3075,3 +3075,11 @@ Szczegóły: plansza `swiat/postacie/wynik/bronie_v4/pilot.jpg`. W ataku broń z
 Gra: bc
 **Odpowiedź:** Paweł (czat z agentem, 2026-12-24): „dawaj A zwric ywage na trzymanie luku”.
 Rozstrzyga: D-345
+
+## 290. Karol: scenariusze odcinków 4–10 serialu — robimy tak?
+- Siedem odcinków do końca sezonu. Mama okazuje się porwaną kotką króla, a Crycket ma siostrę.
+- (a) przyjmujemy całą historię, a filmy robimy po jednym — poleca agent; (b) na razie tylko odcinek 4, reszta po liczbach; (c) robimy, ale coś zmieniamy.
+Gra: wspolne
+
+Szczegóły: tabela sezonu, prawda o postaciach i plan są w [[Serial — Dad Went to Get Milk (scenariusz, propozycja)]], a każdy odcinek ma własną notatkę z ujęciami. Przyjęcie historii nie uruchamia produkcji: przed każdym filmem i tak jest dźwięk do odsłuchu. Koszt całej siódemki to ok. 200–230 kredytów na dźwięk, ok. 40 godzin pracy agenta i 21–27 godzin karty graficznej nocami. Nie mamy jeszcze liczb ze zwykłego ruchu, dlatego agent radzi robić po jednym filmie.
+**Odpowiedź:**

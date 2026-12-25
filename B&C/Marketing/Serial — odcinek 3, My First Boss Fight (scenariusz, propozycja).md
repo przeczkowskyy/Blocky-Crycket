@@ -96,8 +96,9 @@ Czasy pochodzą z gotowej ścieżki dźwiękowej (`swiat/serial_film/czasy3.py`)
 - Las łatwo przeładować. Najpierw jedna klatka „wow” do oceny, dopiero potem reszta.
 
 ## Zmiany w planie sezonu
-- **Odcinek 4** zaczyna się równo z końcem tego: babcia walczy, a widz dostaje odpowiedź, na którą czeka od odcinka 1. Kowal i zdjęcie zostają, ale po walce.
-- **Odcinek 5:** zamiast siedmiu rysunków ściana pełna rysunków, po jednym na każdy dzień. Siedem świeczek mówi „był tu co roku”, a rysunki powiedzą „był tu codziennie”.
+- Odcinki 4–10 są rozpisane 25.12.2026, sezon ma dziesięć odcinków: [[Serial — Dad Went to Get Milk (scenariusz, propozycja)]].
+- **Odcinek 4** zaczyna się równo z końcem tego: [[Serial — odcinek 4, My Grandma Is Level 99 (scenariusz, propozycja)]].
+- Siedem świeczek mówi „był tu co roku”. Rysunki z [[Serial — odcinek 6, Ten Steps Away (scenariusz, propozycja)|odcinka 6]] mówią „był tu codziennie”.
 
 ## Szacunki
 - **Dźwięk:** 36,6 kredytu, dwa razy więcej niż szacowane 15–20 (kilka wersji każdej kwestii i 18 osobnych efektów). Następnym razem liczyć ok. 1 kredyt na efekt i 0,5 na kwestię. Obraz bez kredytów.

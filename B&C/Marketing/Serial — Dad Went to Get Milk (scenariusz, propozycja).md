@@ -7,7 +7,7 @@ tags: [marketing, serial, scenariusz, tiktok, instagram, brainrot, blender]
 
 > [!info] W skrócie
 > Mały rudy kot Crycket przez siedem lat zapalał tacie świeczkę pod zamkniętą bramą. W siódme urodziny odpuszcza. Tej samej nocy widzi, jak babcia zanosi pod bramę kawałek jego tortu i puka trzy razy, a z drugiej strony ktoś odpukuje. Łapa, która zabiera tort, ma jego pręgi. Każdy następny odcinek to krok za bramę i jedna odpowiedź na pytanie, dlaczego tata zniknął.
-> **Zatwierdzone przez Karola 24.12.2026 (D-331):** serial, oś „szukam taty”, mrok i haki, wygląd filmowy inny niż w grze, odcinek 1. **Propozycja agenta:** odcinki 2–8 i odpowiedzi na koniec sezonu. Fabuła nie jest kanonem gry.
+> **Zatwierdzone przez Karola 24.12.2026:** serial, oś „szukam taty”, mrok i haki, wygląd filmowy inny niż w grze (D-331); scenariusze odcinków 2 (D-338) i 3 (D-343). **Propozycja agenta z 25.12.2026:** scenariusze odcinków 4–10 i cały finał sezonu. Fabuła nie jest kanonem gry.
 > Notatka nosi pierwszy, roboczy tytuł serialu („Dad Went to Get Milk”), żeby nie psuć odnośników.
 
 ## Co się zmieniło po uwagach Karola
@@ -22,42 +22,76 @@ tags: [marketing, serial, scenariusz, tiktok, instagram, brainrot, blender]
 ## Obsada
 | Postać | Kto to | Co ją zdradza |
 |---|---|---|
-| **Crycket** | rudy kot, 7 lat; opowiada w pierwszej osobie | za duży czerwony szalik, w którym chodził tata |
-| **Grandma** | babcia; robi na drutach i zna prawdę | gdy pada słowo o tacie, druty milkną; tabliczka „GRANDMA LV. 99” miga jak usterka gry |
-| **Dad** | wyszedł w noc narodzin dzieci | pręgi, mankiet z tych samych łatek co kołdra Crycketa, gwizd kołysanki |
-| **Blocky** | leśny slime, pierwszy przyjaciel (od odcinka 2) | powtarza wszystko, co usłyszy, także głosem taty; nie umie liczyć |
-| **King, Smith, Guardians** | jak w grze | mówią o tacie jak o starym znajomym |
-| **Sorcerer** | czarny kocur z odcinka lore | pojawia się dopiero pod koniec sezonu |
-| **Mini** | bliźniaczka Crycketa; w odcinkach 1 i 2 jej nie ma | agent proponuje wyciąć: tata mówi „a son”; wątek siostry może wrócić jako zwrot w drugim sezonie |
+| **Crycket** | rudy kot, 7 lat; opowiada w pierwszej osobie | za duży czerwony szalik z włóczki babci |
+| **Grandma** | babcia; robi na drutach i zna prawdę | gdy pada słowo o tacie, druty milkną; LV. 99 |
+| **Dad** | dawny największy bohater królestwa, dziś mleczarz na 1. poziomie | pręgi, mankiet z łatki kołdry Crycketa, gwizd kołysanki, bańka na mleko od pierwszej sceny |
+| **Blocky** | leśny slime, pierwszy przyjaciel (od odcinka 2) | powtarza wszystko, co usłyszy, także głosem taty; nie umie liczyć. W odcinku 9 pierwszy raz dochowuje tajemnicy |
+| **Guardian** | Grove Guardian, przyjaciel taty (od odcinka 3) | jeden palec i „Be gentle” |
+| **Trzy wilki** | mieszkają w jednym swetrze i pilnują dziury (od odcinka 4) | wyją na trzy głosy |
+| **Smith** | kowal z gry (odcinek 5) | „It's a SWORD.” |
+| **Wydra** | Pearl Otter; mówi do Crycketa „Dada” (od odcinka 7) | trzyma za łapę i zjada broń |
+| **Wizard** | czarny kocur z filmu „Zero to Hero”, fioletowa szata w gwiazdy | w ciemności świecą mu fioletowe oczy, a w świetle widać jego własne, zielone; nigdy nie krzyczy |
+| **Mom** | biała kotka z małą koroną, ta sama, którą w grze stracił król | nuci pierwszą połowę kołysanki; na butelkach drapie dwa kotki |
+| **King** | król z gry (odcinek 10) | mówi dokładnie to samo co w grze |
+| **Mini** | bliźniaczka Crycketa; w sezonie 1 tylko wspomniana („Find your sister”) | drugi kotek na butelce, z kokardką |
 
 ## Zasady świata (żeby logika się trzymała)
-1. Tata zniknął **w noc narodzin dzieci**, bo tej samej nocy czarnoksiężnik zabrał mamę. „Po mleko” powiedział babci, żeby nie pytała przy dzieciach.
-2. Bramę widać z domu, ale nikt przez nią nie wraca. Babcia zakazała się do niej zbliżać.
-3. Tata przychodzi pod bramę **raz w roku, w urodziny, o północy**. Babcia obiecała milczeć.
-4. Nie wraca, bo czarnoksiężnik dowiedziałby się o dzieciach. Dlatego się ukrywa.
-5. **Gwizd kołysanki** to znak serialu: tata gwiżdże ją, odchodząc, pozytywka gra ją przez siedem lat, a na końcu słychać ją zza bramy. W każdym odcinku pojawia się raz.
-6. Nie mówimy, ile jest krain ani bram.
+1. **Brama otwiera się tylko od strony miasta.** Nikt przez nią nie wraca: ani tata, ani czarnoksiężnik. Dlatego on działa cudzymi rękami, a babcia bramy nie otwiera: kto wpuści tatę, wpuści też ciemność.
+2. Tata zniknął **w noc narodzin Crycketa**, bo tej samej nocy czarnoksiężnik zabrał mamę. „Po mleko” powiedział nad kołyską, żeby nie powiedzieć „po mamę”. Crycketa czarnoksiężnik wtedy nie widział: babcia zasłoniła kołyskę praniem.
+3. Tata siedzi w pustym drzewie dziesięć kroków za bramą **codziennie**, a pod samą bramę podchodzi **raz w roku, w urodziny, o północy**. Babcia obiecała milczeć.
+4. **Ciemność słyszy każde słowo.** Za bramą nikt nie mówi na głos o rodzinie. Gwizd i rysunek to nie słowa, dlatego tata gwiżdże i rysuje.
+5. **Kolory:** turkus — Blocky powtarza zdanie taty; biel — zdanie mamy (dopiero w finale); zieleń — Strażnik jest sobą; fiolet — patrzy albo mówi czarnoksiężnik. Przy cudzym głosie na ekranie jest tabliczka DAD'S VOICE albo MOM'S VOICE.
+6. **Czar czarnoksiężnika** odsyła na 1. poziom, do miasta, razem z każdym, kogo trafiony trzyma za łapę. Tak wrócił tata siedem lat temu i tak wraca cała czwórka w odcinku 9. Na samego siebie czarnoksiężnik go rzucić nie może.
+7. **Poziom Crycketa:** 1 (odcinki 2–5) → 11 (koniec 5) → 26 (odcinek 8) → 1 (odcinek 9).
+8. Nie mówimy, ile jest krain ani bram. Mówimy „wizard”, tak jak król w grze.
 
-## Sezon 1 — jedna odpowiedź na odcinek (propozycja agenta)
-| Odc. | Co się dzieje | Czego się dowiadujemy | Nowe pytanie na końcu |
+## Sezon 1 — jedna odpowiedź na odcinek
+| Odc. | Co się dzieje | Czego się dowiadujemy | Napis na końcu |
 |---|---|---|---|
-| **1. The gate took my dad** | świeczki, babcia w burzy, łapa z pręgami | tata żyje, a babcia o tym wie | „Why is he hiding?” |
-| **2. My dad knocks three times** | babcia zabija dziurę gwoździami; na oddanym talerzu wydrapane DON'T LOOK FOR ME; w nocy coś puka cztery razy. To Blocky, slime, który powtarza wszystko, co usłyszy | głosem taty: „He can never know I have a son.” | ktoś to usłyszał: „…A son?” |
-| **3. My first boss fight** | Blocky wygryza dziurę i razem przechodzą na drugą stronę; stoi tam siedem świeczek taty; Strażnik kończy walkę jednym palcem | „He is not hiding from you. He is hiding you.” | babcia z drutami jak z mieczami: „Get behind me.” Kim ona jest? |
-| **4. Grandma is level 99** | przez dziurę wchodzą wilki, a babcia odbija je drutami; pod jej łóżkiem stoi skrzynia; kowal kuje Crycketowi prawdziwą broń | zdjęcie: tata w smoczej zbroi obok białej kotki | „Who is SHE?” |
-| **5. He was watching** | król daje klucz („Your dad had one too”); rewanż ze Strażnikiem, brama otwiera się na bagno | obozowisko i ściana rysunków, po jednym na każdy dzień: tata codziennie patrzył przez szparę | ognisko jest jeszcze ciepłe |
-| **6. It called me Dad** | pisklę bierze Crycketa za tatę. „Stay here. I'll be right back.” | Crycket rozumie, jak można odejść i kochać | „…Oh no.” |
-| **7. Same time tomorrow, boss** | noc w dżungli; ktoś w hełmie z bańki niesie mleko do zamku | tata służy czarnoksiężnikowi | „DAD?!” |
-| **8. I went to get your mom** | tata mówi prawdę; w klatce siedzi biała kotka | po co odszedł i czemu się ukrywał | jeden cios, obaj wracają na poziom 1; babcia odkłada druty: „Fine. **I'll** go.” |
+| **1. The Gate Took My Dad** · film opublikowany | świeczki, babcia w burzy, łapa z pręgami | tata żyje, a babcia o tym wie | WHY IS HE HIDING? |
+| **2. My Dad Knocks Three Times** · film gotowy | babcia zabija dziurę gwoździami, w nocy puka slime, który powtarza wszystko, co usłyszy | „He can never know I have a son.” | WHO HEARD THAT? |
+| **3. My First Boss Fight** · dźwięk gotowy, obraz czeka na kartę | druga strona bramy, siedem świeczek taty, walka przegrana w sekundę | „He is hiding **you**.” | WHO IS GRANDMA? |
+| **4. My Grandma Is Level 99** · scenariusz | babcia robi z trzech wilków jeden sweter; skrzynia, medal i zdjęcie | babcia wyszkoliła tatę, największego bohatera królestwa | WHERE IS MY MOM? |
+| **5. My Sword Is Made of the Gate** · scenariusz | miecz z deski, losowanie w kuźni, rewanż ze Strażnikiem wygrany jednym palcem | Strażnik pilnował nie bramy, tylko drzwiczek | WHAT'S BEHIND THE DOOR? |
+| **6. Ten Steps Away** · scenariusz | puste drzewo pełne rysunków, po jednym na każdy dzień | tata przez siedem lat był dziesięć kroków stąd | DID YOU SEE HIM? |
+| **7. It Called Me Dad** · scenariusz | z jajka wychodzi wydra i mówi do Crycketa „Dada” | jak można odejść od kogoś, kogo się kocha | WOULD YOU GO? |
+| **8. My Dad Works for the Bad Guy** · scenariusz | po kropelkach mleka pod czarny zamek; tata mówi do kogoś „boss” | tata udaje, żeby być blisko mamy | BLOCKY. NO. |
+| **9. He Went to Get My Mom** · scenariusz | ucieczka do środka zamku, prawda, drzwi, które trzeba otworzyć we dwoje, mama za kratą, jeden cios | „He never went to get milk.” | WHAT DID SHE SAY? |
+| **10. He Forgot the Milk** · scenariusz | powrót do domu, król z kluczem; ojciec i syn wychodzą razem | Crycket ma siostrę | LEVEL 1. YOUR TURN. |
 
-> Odcinki 2–5 przestawione 24.12.2026 przy planowaniu odcinka 2: [[Serial — odcinek 2, My Dad Knocks Three Times (scenariusz, propozycja)]]. Król, kowal i klucz przeszli do odcinków 4 i 5. Odcinki 3–5 doprecyzowane tego samego dnia: [[Serial — odcinek 3, My First Boss Fight (scenariusz, propozycja)]].
+**Dlaczego dziesięć, a nie osiem:** w dawnych odcinkach 5 i 8 było za dużo naraz (król, rewanż i obozowisko; prawda, mama, przegrana i powrót). Po rozdzieleniu każdy film ma jeden pomysł i jedno pytanie. Miejsca i postacie się powtarzają, więc dwa dodatkowe odcinki są tańsze niż pozostałe.
 
-Druga nitka: w każdym odcinku od drugiego Blocky powtarza jedno zdanie taty, zawsze w złym momencie.
+## Prawda sezonu (dla twórców, w filmach nie zdradzamy jej wcześniej)
+- Czarnoksiężnik to **drugi syn babci**, brat taty. Dlatego babcia nie idzie do zamku sama, a na zdjęciu w odcinku 4 ktoś ma czarną łapę na ramieniu taty.
+- Zabrał mamę, bo zabiera każdemu to, co kocha najbardziej. Wyszedł z nią przez bramę i od tamtej nocy sam też nie może wrócić do domu.
+- **Poznał mleczarza od pierwszego dnia.** Pozwalał mu przychodzić, bo nikt inny go nie odwiedza. Dlatego pyta „Same time tomorrow?”. O synu dowiedział się dopiero od Blocky'ego i to go naprawdę dotyka. Tata do końca myśli, że mundur mleczarza go ukrywa.
+- Mama urodziła w zamku drugiego kotka i ukryła go. Tacie dawała znać rysunkiem na butelkach: dwa kotki, jeden z kokardką. Tata myślał, że to on i syn.
 
-Nitka na cały sezon: w każdym odcinku w tle jest łatka z kołdry. Nie mówimy o niej, dopóki ktoś nie zapyta w komentarzu.
+## Nitki, które wracają
+| Nitka | Gdzie jest | Gdzie się zamyka |
+|---|---|---|
+| urwana kołysanka | 1, 2, 3, 6 | 7: obie połowy, ale z przerwą; 9: syn i mama, bez przerwy; 10: wszyscy |
+| brakująca łatka z kołdry, czyli mankiet taty | 1, 2, 3, 8 | 9: tata ją zabiera; 10: babcia ją wszywa |
+| dwa kotki na butelce | 6, 7, 8, 9 | 10: „you don't wear a bow” |
+| „Be gentle” i jeden palec | 3 | 5: ratuje Crycketa, a potem Strażnika |
+| pranie babci | 3 | 9: ukryło Crycketa w kołysce; 10: miękkie lądowanie i „Somebody has to fold the laundry” |
+| trzymanie za łapę | 7, 8 | 9: dzięki temu wracają razem; 10: ojciec i syn w bramie |
+| dziesięć kroków | 5 | 6: tata; 9: mama |
+| „Same time tomorrow” | 6: do syna | 8: do szefa; 9: do mamy |
+| druty milkną | 1, 2, 4 | 10: babcia patrzy na bramę, scena po napisach |
+| trzy puknięcia | 1, 2 | 10: a tata siedzi obok |
+| zdanie taty od Blocky'ego | w każdym odcinku od 2 do 8, zawsze w złym momencie | 9: Blocky milczy; 10: mówi głosem mamy, w dobrym momencie |
+
+## Drugi sezon (tylko kierunek)
+Znaleźć siostrę i znowu zacząć od 1. poziomu, razem z tatą. Pytanie sezonu: co zrobić z kimś, kto zabrał nam mamę, a sam nie może wrócić do swojej. Robocze tytuły pierwszych odcinków: „The Bad Guy Is My Uncle” i „My Sister Works for the Bad Guy”. Decyzja dopiero po liczbach z sezonu 1.
+
+## Co z serialu mogłoby trafić do gry (propozycje, nic nie jest zlecone)
+- **Puste drzewo w Lesie** z krzesłem, lunetą i rysunkami. Mały koszt, a widzowie mieliby czego szukać.
+- **Wilk w czerwonym swetrze** jako pet albo skórka.
+- **Babcia na placu:** LV. 99, robi na drutach, jedno zdanie o praniu.
 
 ## Odcinek 1 — co jest w filmie (59,5 s, 16 ujęć)
-> **Stan 24.12.2026:** film gotowy (pełny obraz, dźwięk, napisy, okładka, opisy) i czeka na ocenę Karola. Leży w folderze „Roblox filmy\Serial” na komputerze Karola i w kolejce zakładki Marketing. Agent nie słyszy dźwięku, więc głosy, muzykę i głośność ocenia człowiek.
+> **Stan 25.12.2026:** film opublikowany przez Karola na TikToku 24.12.2026 o 21:26, wyniki są w [[Wyniki klipów]]. Leży w folderze „Roblox filmy\Serial” na komputerze Karola i w kolejce zakładki Marketing. Agent nie słyszy dźwięku, więc głosy, muzykę i głośność ocenia człowiek.
 
 | Nr | Czas | Obraz | Głos | Hak |
 |---|---|---|---|---|
@@ -93,20 +127,30 @@ Nitka na cały sezon: w każdym odcinku w tle jest łatka z kołdry. Nie mówimy
 - **Koszt odcinka 1:** ok. 66 kredytów, wszystko na dźwięk: efekty 48, głosy 9,5, muzyka 9. Obraz 0 kredytów, render ok. 2 godzin 40 minut na karcie Karola (6–7 s na klatkę).
 - **Taniej w następnych odcinkach:** efekty robił drogi model (2,4 kredytu za dźwięk). Deszcz, grzmoty, brama, kroki i pukanie zostają w bibliotece, a nowe efekty robimy tańszym modelem (0,1 kredytu). Szacunek agenta: ok. 15–20 kredytów na odcinek.
 
-## Plan i próg
-1. Odcinek 1 → ocena Karola.
-2. Odcinek 2, zanim opublikujemy pierwszy, żeby „co dalej?” miało odpowiedź po 2–3 dniach.
-3. **Po dwóch odcinkach patrzymy na liczby po 48 godzinach.** Ludzie uciekają w pierwszych trzech sekundach → zmieniamy otwarcie. Oglądają do końca, ale nie przechodzą do odcinka 2 → zmieniamy zakończenia. Średnio poniżej 500 wyświetleń mimo obu poprawek → kończymy po trzech odcinkach.
+## Plan i próg (zmienione 25.12.2026)
+| Kiedy | Co |
+|---|---|
+| 25.12 wieczorem | Karol publikuje odcinek 2 |
+| 26.12 wieczorem | liczby odcinka 1 po 48 godzinach |
+| ok. 27.12, dzień premiery gry | **odcinek 3**. Pokazuje dokładnie to, co gracz spotka w pierwszych minutach: Las, kamień na kiju i Strażnika. Render potrzebuje ok. 3–4 godzin wolnej karty przed tym dniem |
+| potem co 2–3 dni | odcinki 4–10, jeśli liczby na to zasługują; finał ok. połowy stycznia |
+
+- **Produkcja po jednym odcinku:** scenariusz → dźwięk do odsłuchu → obraz. Następny zaczynamy, gdy poprzedni jest gotowy.
+- **Pierwszy sygnał jest niejasny:** odcinek 1 miał 24.12 o 22:07 4329 wyświetleń i 3 polubienia, ale część wyświetleń jest z promocji. Decyduje to, ile osób ogląda do końca w zwykłym ruchu.
+- **Próg po odcinku 3** (do ustalenia z Karolem): widzowie uciekają w pierwszych trzech sekundach → zmieniamy otwarcia. Oglądają do końca, ale nie wracają → zmieniamy zakończenia. Średnio poniżej 500 zwykłych wyświetleń mimo obu poprawek → robimy krótszą wersję sezonu.
+- **Krótsza wersja, cztery filmy zamiast siedmiu:** odcinek 4 bez zmian; 5 i 6 razem (miecz, Strażnik, drzewo z rysunkami); 8 bez wydry; 9 i 10 razem. Odcinek 7 wypada.
+
+**Koszt odcinków 4–10 razem (szacunek):** ok. 590 s filmu; dźwięk ok. 200–230 kredytów (na wspólnym koncie jest ok. 290); praca agenta ok. 37–44 godzin; karta graficzna ok. 21–27 godzin, nocami. Obraz bez kredytów.
 
 ## Zdanie agenta (D-114)
 **Zgadzam się z kierunkiem Karola.** „Kto odpukał?” to mocniejszy hak niż żart o mleku, bo widz chce odpowiedzi, a nie puenty.
-- **Ryzyko pierwsze:** wygląd jest inny niż w grze, więc widz po wejściu do gry zobaczy coś prostszego. Dlatego film mówi „historia”, a nie „tak wygląda gra”, a na stronie gry używamy tylko prawdziwych nagrań.
+- **Ryzyko pierwsze:** wygląd jest inny niż w grze, więc widz po wejściu do gry zobaczy coś prostszego. Dlatego film mówi „historia”, a nie „tak wygląda gra”, a na stronie gry używamy tylko prawdziwych nagrań. W każdym scenariuszu od 4 do 10 jest wiersz „Co widz znajdzie w grze”.
 - **Ryzyko drugie:** oglądają nas też dzieci. Straszne jest napięcie, nie krzywda: nikt nie ginie, nie ma krwi, a tata od pierwszego odcinka żyje i kocha.
-- **Ryzyko trzecie:** odcinek kosztuje więcej pracy niż klip z gry. Zmienię zdanie, jeśli dwa odcinki zatrzymają widzów gorzej niż zapowiedź „In this town”.
+- **Ryzyko trzecie:** siedem odcinków to ok. 40 godzin pracy agenta i ponad 20 godzin karty, a nie mamy jeszcze ani jednej liczby ze zwykłego ruchu. Dlatego scenariusze są gotowe wszystkie, a produkcja idzie po jednym. **Zmienię zdanie, jeśli** odcinek 2 albo 3 sam, bez promocji, przebije próg 5 tys. wyświetleń: wtedy warto przygotować dźwięk dwóch następnych naraz.
 
 ## Otwarte
-- Czy porwana kotka króla z odcinka lore to mama Crycketa (przyjęte jako założenie sezonu; w odcinku 1 nie pada).
-- Czy Mini zostaje w serialu (agent: wyciąć, scenariusz odcinka 2 jej nie zakłada).
+- **Scenariusze 4–10:** czekają na ocenę Karola (pytanie 290 w [[Pytania otwarte]]). Z nimi przyjmujemy też, że porwana kotka króla to mama Crycketa i że Crycket ma siostrę.
+- **Drugi sezon:** decyzja dopiero przy odcinku 10. Sezon 1 nie kończy wątku mamy: zostaje w zamku. Gotowa jest też wersja bez niego: Blocky mówi głosem mamy „Same time tomorrow.” zamiast „Find your sister.”, a scena po napisach wypada.
 - Imiona Crycket i Blocky w serialu zostają (Karol, 24.12: „W porządku”). W odcinkach lore postacie dalej nie mają imion.
 
 ## Skąd wiemy, że format działa (24.12.2026)
@@ -118,4 +162,5 @@ Nitka na cały sezon: w każdym odcinku w tle jest łatka z kołdry. Nie mówimy
 
 ## Powiązane
 - [[Serial — odcinek 2, My Dad Knocks Three Times (scenariusz, propozycja)]] · [[Serial — odcinek 3, My First Boss Fight (scenariusz, propozycja)]]
-- [[00 Marketing]] · [[Seria z historią — Zamknięte bramy (propozycja)]] · [[Zapowiedź gry — In this town (scenariusz, propozycja)]] · [[Filmy z Roblox Studio — jak je robimy]] · [[Formaty klipów]]
+- [[Serial — odcinek 4, My Grandma Is Level 99 (scenariusz, propozycja)]] · [[Serial — odcinek 5, My Sword Is Made of the Gate (scenariusz, propozycja)]] · [[Serial — odcinek 6, Ten Steps Away (scenariusz, propozycja)]] · [[Serial — odcinek 7, It Called Me Dad (scenariusz, propozycja)]] · [[Serial — odcinek 8, My Dad Works for the Bad Guy (scenariusz, propozycja)]] · [[Serial — odcinek 9, He Went to Get My Mom (scenariusz, propozycja)]] · [[Serial — odcinek 10, He Forgot the Milk (scenariusz, propozycja)]]
+- [[00 Marketing]] · [[Seria z historią — Zamknięte bramy (propozycja)]] · [[Zapowiedź gry — In this town (scenariusz, propozycja)]] · [[Filmy z Roblox Studio — jak je robimy]] · [[Formaty klipów]] · [[Wyniki klipów]]

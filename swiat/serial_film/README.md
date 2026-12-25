@@ -32,6 +32,7 @@ Jedno ujęcie od nowa: usuń folder `uNN` i puść `render.sh` z numerem ujęcia
 | `montaz1.py` | poświata, krzywa, chłodne cienie, winieta, ziarno, napisy zgrane ze słowami, tabliczki |
 | `czasy2.py`, `dzwiek2.py`, `odcinek2.py`, `montaz2.py`, `okladka2_kadr.py` | to samo dla odcinka 2; napisy i korekcję barw bierze z `montaz1.py` |
 | `rekwizyty2.py` | leśny slime (przeciskanie, mowa, poświata), pęknięta deska, gwoździe, młotek, Rock on a Stick, talerz z napisem, namiot z kołdry |
+| `tusz.py` | surowa klatka filmu → rysunek tuszem na papierze: „rysunki taty” do odcinka 6 i wspomnienie w 9; bez karty, ok. 1 s na rysunek |
 | `sklej.sh` | łączy kawałki filmu (`montazN.py … --od … --do …`) klatka w klatkę i dokłada całą ścieżkę dźwiękową; dzięki temu montaż idzie już w trakcie renderu |
 | `odsluch.py`, `odsluch2.py`, `odsluch3.py` | film do odsłuchu: dźwięk i opis ujęcia na ekranie, zanim powstanie obraz; `odsluch.py` jest wspólny |
 | `czasy3.py`, `dzwiek3.py` | odcinek 3: chwile zdarzeń i ścieżka dźwiękowa; obraz w przygotowaniu |
