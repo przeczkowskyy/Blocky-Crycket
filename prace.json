@@ -2,16 +2,16 @@
  "wersja": 1,
  "osoba": "pawel",
  "nazwa": "Paweł",
- "aktualizacja": "2026-12-25T11:17:32+01:00",
+ "aktualizacja": "2026-12-25T11:32:53+01:00",
  "prace": [
   {
    "id": "crycket11-klocki-proba",
    "tytul": "Crycket 11: plac startowy w stylu klockow, wersja na probe",
    "stan": "w_toku",
-   "etap": "pixel art sprawdzany w grze, obok powstaje mieszanka klocków i pikseli",
+   "etap": "czwarty wyglad placu: klocki w pixel arcie, wersja koncowa",
    "start": "2026-12-25T10:03:00+01:00",
-   "koniec_szacowany": "2026-12-25T12:30:00+01:00",
-   "aktualizacja": "2026-12-25T10:47:10+01:00",
+   "koniec_szacowany": "2026-12-25T13:30:00+01:00",
+   "aktualizacja": "2026-12-25T11:32:53+01:00",
    "obszary": [
     "Crycket11/zrodla/**",
     "studio:Crycket11"
