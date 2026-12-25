@@ -1,0 +1,95 @@
+{
+ "id": "prism_bron",
+ "nazwa": "Pryzmatyczny Kostur",
+ "set": "Prism Archmage",
+ "klasa": "mag",
+ "rzadkosc": "legendary",
+ "kolor_efektu": "5CEFF6",
+ "kolor_efektu2": "F765EC",
+ "efekty": "aura,orbita,wir,smuga,puls",
+ "zaczepy": {
+  "Efekt_Orbita": {
+   "pos": [
+    0.1255,
+    1.4684,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "opis": "środek sierpa; oś Y = oś obrotu kryształu i obiegu dwóch odłamków"
+  },
+  "Efekt_Iskry": {
+   "pos": [
+    0.1255,
+    1.4684,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "opis": "iskry wokół kryształu"
+  },
+  "Efekt_Smuga0": {
+   "pos": [
+    0.0,
+    0.922,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "opis": "początek smugi zamachu: nasada sierpa"
+  },
+  "Efekt_Smuga1": {
+   "pos": [
+    0.0,
+    1.858,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "opis": "koniec smugi zamachu: szczyt sierpa"
+  }
+ },
+ "czesci": {
+  "Swiec_Ksiezyc": {
+   "neon": "9FF2FF",
+   "puls": 0.7
+  },
+  "Krysztal": {
+   "wir": 30
+  },
+  "Orbita_1": {
+   "orbita": 1.0,
+   "promien": 0.255,
+   "kat": 62.0
+  },
+  "Orbita_2": {
+   "orbita": 1.0,
+   "promien": 0.255,
+   "kat": 242.0
+  }
+ },
+ "orbita": {
+  "predkosc": 45,
+  "os": "Efekt_Orbita",
+  "kepler": false
+ },
+ "promien_efektu": 0.55,
+ "budzet_czasteczek": {
+  "wlasna_spoczynek": 20,
+  "wlasna_ruch_max": 36,
+  "inni": "połowa, bez PointLight",
+  "niska_jakosc": "same Swiec_ (bez cząsteczek, smugi, światła, ruchu ogników)"
+ }
+}

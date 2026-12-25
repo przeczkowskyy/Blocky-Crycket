@@ -1,0 +1,25 @@
+{
+ "id": "kitsune_pas",
+ "nazwa": "Szarfa z Dzwonkiem Duchów",
+ "set": "Kitsune",
+ "klasa": "zwiadowca",
+ "rzadkosc": "legendary",
+ "kolor_efektu": "24C8BC",
+ "kolor_efektu2": "F46228",
+ "efekty": "aura,puls",
+ "zaczepy": {
+  "Efekt_Iskry": {
+   "pos": [
+    0.0,
+    0.8,
+    1.0
+   ]
+  }
+ },
+ "czesci": {
+  "Swiec_Ogien": {
+   "neon": "24C8BC",
+   "puls": 0.7
+  }
+ }
+}

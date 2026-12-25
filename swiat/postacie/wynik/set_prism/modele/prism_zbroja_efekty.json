@@ -1,0 +1,25 @@
+{
+ "id": "prism_zbroja",
+ "nazwa": "Szata z Pryzmatycznej Przędzy",
+ "set": "Prism Archmage",
+ "klasa": "mag",
+ "rzadkosc": "legendary",
+ "kolor_efektu": "5CEFF6",
+ "kolor_efektu2": "F765EC",
+ "efekty": "aura,puls",
+ "zaczepy": {
+  "Efekt_Iskry": {
+   "pos": [
+    0.0,
+    1.2,
+    1.0
+   ]
+  }
+ },
+ "czesci": {
+  "Swiec_Blysk": {
+   "neon": "E8FFFF",
+   "puls": 0.7
+  }
+ }
+}

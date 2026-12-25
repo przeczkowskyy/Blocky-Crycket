@@ -155,7 +155,26 @@
    "set_en": "Kitsune",
    "kraina": "bagno",
    "sklep": "set_kitsune",
-   "model": false
+   "akcesorium": "kitsune_bron",
+   "chwyt": "luk",
+   "lapa": "lewa",
+   "zaczep": "LeftGripAttachment",
+   "rodzaj": "luk",
+   "kot": {
+    "zaczep": "LeftGripAttachment",
+    "pos": [
+     0.0,
+     0.0,
+     0.08
+    ],
+    "rot": [
+     66.22,
+     115.09,
+     33.35
+    ]
+   },
+   "efekty": "smuga,iskry",
+   "model": true
   },
   {
    "id": "prism_bron",
@@ -193,7 +212,26 @@
    "set_en": "Prism Archmage",
    "kraina": "bagno",
    "sklep": "set_prism",
-   "model": false
+   "akcesorium": "prism_bron",
+   "chwyt": "drzewce",
+   "lapa": "prawa",
+   "zaczep": "RightGripAttachment",
+   "rodzaj": "kostur",
+   "kot": {
+    "zaczep": "KosturAttachment",
+    "pos": [
+     -0.12,
+     0.03,
+     0.0
+    ],
+    "rot": [
+     -90.0,
+     5.0,
+     0.0
+    ]
+   },
+   "efekty": "aura,orbita,wir,smuga,puls",
+   "model": true
   }
  ]
 }

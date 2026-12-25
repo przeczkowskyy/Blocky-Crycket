@@ -1,0 +1,37 @@
+{
+ "prism_bron": {
+  "idle": {
+   "odstep": 0.191,
+   "bryla": "Kepka mala (Head)",
+   "klatka": 24,
+   "ziemia": 0.081,
+   "klatka_ziemi": 0,
+   "czysto": true,
+   "orbita_odstep": 0.288,
+   "orbita_bryla": "Kepka (Head)",
+   "orbita_klatka": 18
+  },
+  "chod": {
+   "odstep": 0.173,
+   "bryla": "Kepka mala (Head)",
+   "klatka": 5,
+   "ziemia": 0.029,
+   "klatka_ziemi": 7,
+   "czysto": true,
+   "orbita_odstep": 0.276,
+   "orbita_bryla": "Kepka mala (Head)",
+   "orbita_klatka": 5
+  },
+  "atak": {
+   "odstep": 0.19,
+   "bryla": "Was P0 (Head)",
+   "klatka": 19,
+   "ziemia": 0.081,
+   "klatka_ziemi": 0,
+   "czysto": true,
+   "orbita_odstep": 0.29,
+   "orbita_bryla": "Kepka (Head)",
+   "orbita_klatka": 0
+  }
+ }
+}

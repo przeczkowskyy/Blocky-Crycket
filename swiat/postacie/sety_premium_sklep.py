@@ -108,7 +108,8 @@ def modele():
                 w[pid] = collections.OrderedDict([("stroj_kota", pid)])
                 continue
             tarcza = slot == "OffHand"
-            c = czytaj("wynik", zid, "modele", "tarcze_wdrozenie.json" if tarcza else "legendy_wdrozenie.json")[pid]["chwyt"]
+            wdr = czytaj("wynik", zid, "modele", "tarcze_wdrozenie.json" if tarcza else "legendy_wdrozenie.json")[pid]
+            c = wdr["chwyt"]
             if tarcza:
                 pos, rot = TG.kot_tarczy(c["pos"], c["rot"], pid)
             else:
@@ -116,7 +117,7 @@ def modele():
             lewa = tarcza or c["rodzaj"] == "luk"
             w[pid] = collections.OrderedDict([
                 ("akcesorium", pid), ("chwyt", c["rodzaj"]), ("lapa", "lewa" if lewa else "prawa"),
-                ("zaczep", "LeftGripAttachment" if lewa else "RightGripAttachment"), ("rodzaj", c["rodzaj"]),
+                ("zaczep", "LeftGripAttachment" if lewa else "RightGripAttachment"), ("rodzaj", c["rodzaj"] if tarcza else wdr["rodzaj"]),   # kostur: chwyt „drzewce”
                 ("kot", {"zaczep": c["zaczep"], "pos": list(pos), "rot": list(rot)}),
                 ("efekty", czytaj("wynik", zid, "modele", pid + "_efekty.json")["efekty"])])
     return w, wgrane

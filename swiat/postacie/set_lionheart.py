@@ -326,48 +326,9 @@ def przenies(zapisz):
 
 
 def roblox(argv):
-    """Wgranie i wstawienie setu tymi samymi narzędziami co reszta przedmiotów (zbroje_gladkie_roblox, bronie_klas_roblox).
-    Broń i tarczę podajemy narzędziu tylko w tym procesie, dlatego nie trafiają do puli kowala, kuźni ani łupu."""
-    grupa, co, reszta = argv[0], argv[1], argv[2:]
-    if grupa == "zbroja":
-        from swiat.postacie import zbroje_gladkie_roblox as ZR
-        sys.argv = ["zbroje_gladkie_roblox.py", co, SID] + reszta
-        ZR.main()
-        return
-    from swiat.postacie import bronie_gladkie_unique as U
-    from swiat.postacie import bronie_klas_roblox as BKR
-    from swiat.postacie import sety_premium_sklep as SP
-    kat = {b["id"]: b for b in SP.wpisy()[1]}
-
-    def dane(plik):
-        with open(os.path.join(MODELE, plik), encoding="utf-8") as f:
-            return json.load(f)
-
-    def numer(i):
-        return kat[i]["ikona_roblox"].replace("rbxassetid://", "")
-
-    def bronie_do_gry(tylko=None):
-        d, b = dane(BRON + "_efekty.json"), kat[BRON]
-        d["gra"] = {"w_grze": True, "klasa": b["klasa"], "chwyt": b["chwyt"], "rodzaj": b["rodzaj"], "glowna": BRON,
-                    "kot": b["kot"], "kraina": b["kraina"], "ikona_roblox": numer(BRON)}
-        return [{"id": BRON, "nazwa": b["nazwa"], "glb": os.path.join(MODELE, BRON + ".glb"), "efekty": None, "dane": d}]
-
-    def tarcze_do_gry(tylko=None):
-        b = kat[TARCZA]
-        return [{"id": TARCZA, "nazwa": b["nazwa"], "klasa": b["klasa"], "glb": os.path.join(MODELE, TARCZA + ".glb"),
-                 "rzadkosc": b["rzadkosc"], "kraina": b["kraina"], "zestaw": b["set"], "kot": b["kot"],
-                 "efekty": dane(TARCZA + "_efekty.json")}]
-
-    stare = BKR.bronie
-
-    def bronie(tylko=None):
-        w = [x for x in stare(tylko) if x["id"] in (BRON, TARCZA)]
-        for x in w:
-            x["ikona"], x["zrodlo"] = numer(x["id"]), "swiat/postacie/set_lionheart.py (set za Robuxy, D-333)"
-        return w
-    U.bronie_do_gry, TG.tarcze_do_gry, BKR.bronie = bronie_do_gry, tarcze_do_gry, bronie
-    sys.argv = ["bronie_klas_roblox.py", co, "--tylko", BRON + "," + TARCZA] + reszta
-    BKR.main()
+    """Wgranie i wstawienie setu — wspólne dla setów za Robuxy (set_premium_roblox.py)."""
+    from swiat.postacie import set_premium_roblox as SR
+    SR.roblox(SID, MODELE, argv)
 
 
 def main(argv):

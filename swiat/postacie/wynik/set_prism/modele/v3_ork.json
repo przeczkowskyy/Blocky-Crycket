@@ -1,0 +1,23 @@
+{
+ "przebicia": [],
+ "gorzej": [],
+ "odslania": [
+  [
+   "prism_helm/Helm",
+   "Head",
+   0.018,
+   2,
+   [
+    -0.84,
+    3.06,
+    0.61
+   ]
+  ]
+ ],
+ "powlok": 25,
+ "kostur": [
+  0.149,
+  0.001,
+  "lodowy_pocisk:3"
+ ]
+}

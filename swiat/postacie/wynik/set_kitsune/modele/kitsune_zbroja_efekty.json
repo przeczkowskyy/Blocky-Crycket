@@ -1,0 +1,20 @@
+{
+ "id": "kitsune_zbroja",
+ "nazwa": "Płaszcz Dziewięciu Ogonów",
+ "set": "Kitsune",
+ "klasa": "zwiadowca",
+ "rzadkosc": "legendary",
+ "kolor_efektu": "24C8BC",
+ "kolor_efektu2": "F46228",
+ "efekty": "aura",
+ "zaczepy": {
+  "Efekt_Iskry": {
+   "pos": [
+    0.0,
+    2.6,
+    -1.4
+   ]
+  }
+ },
+ "czesci": {}
+}

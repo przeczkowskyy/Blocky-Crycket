@@ -1,0 +1,35 @@
+{
+ "przebicia": [
+  [
+   "kitsune_pas/Pas",
+   "Ogon u nasady",
+   0.028,
+   [
+    0.12,
+    0.67,
+    -0.33
+   ]
+  ]
+ ],
+ "gorzej": [
+  [
+   0.05,
+   "kitsune_helm/Helm",
+   "TailTip",
+   "strzal_luk:25"
+  ],
+  [
+   0.042,
+   "kitsune_zbroja/Rekaw",
+   "TailTip",
+   "trafienie:5"
+  ]
+ ],
+ "odslania": [],
+ "powlok": 20,
+ "luk": [
+  0.004,
+  0.004,
+  "chod_luk:12"
+ ]
+}

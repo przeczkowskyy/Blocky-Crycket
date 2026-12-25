@@ -1,0 +1,1108 @@
+{
+ "pokrycie": {
+  "czlowiek": [
+   [
+    "kitsune_helm",
+    "Head",
+    0.061
+   ],
+   [
+    "kitsune_helm",
+    "Head",
+    0.096
+   ],
+   [
+    "kitsune_pas",
+    "LowerTorso",
+    0.107
+   ]
+  ],
+  "polbog": [
+   [
+    "kitsune_helm",
+    "Head",
+    0.061
+   ],
+   [
+    "kitsune_helm",
+    "Head",
+    0.096
+   ],
+   [
+    "kitsune_pas",
+    "LowerTorso",
+    0.107
+   ]
+  ],
+  "goblin": [
+   [
+    "kitsune_helm",
+    "Head",
+    0.061
+   ],
+   [
+    "kitsune_helm",
+    "Head",
+    0.096
+   ],
+   [
+    "kitsune_pas",
+    "LowerTorso",
+    0.107
+   ]
+  ],
+  "mroczny_elf": [
+   [
+    "kitsune_helm",
+    "Head",
+    0.061
+   ],
+   [
+    "kitsune_helm",
+    "Head",
+    0.096
+   ],
+   [
+    "kitsune_pas",
+    "LowerTorso",
+    0.107
+   ]
+  ],
+  "elf": [
+   [
+    "kitsune_helm",
+    "Head",
+    0.061
+   ],
+   [
+    "kitsune_helm",
+    "Head",
+    0.096
+   ],
+   [
+    "kitsune_pas",
+    "LowerTorso",
+    0.107
+   ]
+  ],
+  "ork": [
+   [
+    "kitsune_helm",
+    "Head",
+    0.061
+   ],
+   [
+    "kitsune_helm",
+    "Head",
+    0.096
+   ],
+   [
+    "kitsune_pas",
+    "LowerTorso",
+    0.107
+   ]
+  ],
+  "demon": [
+   [
+    "kitsune_helm",
+    "Head",
+    0.061
+   ],
+   [
+    "kitsune_helm",
+    "Head",
+    0.096
+   ],
+   [
+    "kitsune_pas",
+    "LowerTorso",
+    0.107
+   ]
+  ]
+ },
+ "spoczynek": {
+  "czlowiek": [],
+  "polbog": [
+   [
+    "zamierzone",
+    "Head/Aureola 7",
+    "kitsune_helm/Helm",
+    0.169
+   ],
+   [
+    "zamierzone",
+    "Head/Aureola 8",
+    "kitsune_helm/Helm",
+    0.308
+   ]
+  ],
+  "goblin": [],
+  "mroczny_elf": [],
+  "elf": [],
+  "ork": [],
+  "demon": []
+ },
+ "ruch": {
+  "czlowiek": [
+   [
+    "kitsune_zbroja/Ogony_L",
+    "TailTip/Ogon koncowka",
+    0.244,
+    "spadanie:9"
+   ],
+   [
+    "kitsune_zbroja/Dol",
+    "TailTip/Ogon pasek 1",
+    0.181,
+    "skok:15"
+   ],
+   [
+    "kitsune_zbroja/Dol",
+    "TailTip/Ogon srodek",
+    0.177,
+    "skok:0"
+   ],
+   [
+    "kitsune_zbroja/Dol",
+    "TailTip/Ogon pasek 2",
+    0.161,
+    "skok:12"
+   ],
+   [
+    "kitsune_zbroja/Dol",
+    "Tail/Ogon nasada",
+    0.152,
+    "skok:0"
+   ],
+   [
+    "kitsune_zbroja/Ogony_L",
+    "TailTip/Ogon srodek",
+    0.152,
+    "bieg:3"
+   ],
+   [
+    "kitsune_rekawice/Rekawica",
+    "TailTip/Ogon pasek 2",
+    0.142,
+    "bieg:9"
+   ],
+   [
+    "kitsune_zbroja/Dol",
+    "Tail/Ogon pasek",
+    0.141,
+    "skok:15"
+   ],
+   [
+    "kitsune_zbroja/Dol",
+    "TailTip/Ogon koncowka",
+    0.126,
+    "skok:12"
+   ],
+   [
+    "kitsune_rekawice/Rekawica",
+    "TailTip/Ogon srodek",
+    0.121,
+    "bieg:9"
+   ],
+   [
+    "kitsune_zbroja/Mankiet",
+    "TailTip/Ogon koncowka",
+    0.116,
+    "idle:24"
+   ],
+   [
+    "kitsune_rekawice/Rekawica",
+    "TailTip/Ogon koncowka",
+    0.107,
+    "bieg:9"
+   ],
+   [
+    "kitsune_zbroja/Mankiet",
+    "Head/Glowa",
+    0.096,
+    "skok:3"
+   ],
+   [
+    "kitsune_pas/Pas",
+    "TailTip/Ogon srodek",
+    0.094,
+    "chod:9"
+   ],
+   [
+    "kitsune_pas/Pas",
+    "TailTip/Ogon pasek 2",
+    0.091,
+    "chod:12"
+   ],
+   [
+    "kitsune_rekawice/Rekawica",
+    "Head/Glowa",
+    0.089,
+    "skok:9"
+   ],
+   [
+    "kitsune_pas/Pas",
+    "TailTip/Ogon pasek 1",
+    0.084,
+    "atak:3"
+   ],
+   [
+    "kitsune_pas/Pas",
+    "TailTip/Ogon koncowka",
+    0.081,
+    "skok:12"
+   ],
+   [
+    "kitsune_zbroja/Dol",
+    "TailTip/Ogon pasek 0",
+    0.081,
+    "skok:3"
+   ],
+   [
+    "kitsune_pas/Pas",
+    "TailTip/Ogon pasek 0",
+    0.074,
+    "skok:12"
+   ],
+   [
+    "kitsune_buty/But_Stopa",
+    "LowerTorso/Spodenki",
+    0.071,
+    "skok:0"
+   ],
+   [
+    "kitsune_zbroja/Klata",
+    "TailTip/Ogon koncowka",
+    0.068,
+    "idle:24"
+   ],
+   [
+    "kitsune_zbroja/Klata",
+    "TailTip/Ogon srodek",
+    0.064,
+    "atak:6"
+   ],
+   [
+    "kitsune_buty/But_Golen",
+    "LowerTorso/Spodenki",
+    0.064,
+    "bieg:12"
+   ],
+   [
+    "kitsune_buty/But_Golen_Prawa",
+    "LowerTorso/Spodenki",
+    0.064,
+    "bieg:6"
+   ]
+  ],
+  "polbog": [
+   [
+    "kitsune_zbroja/Ogony_L",
+    "TailTip/Ogon koncowka",
+    0.244,
+    "spadanie:9"
+   ],
+   [
+    "kitsune_zbroja/Dol",
+    "TailTip/Ogon srodek",
+    0.177,
+    "skok:0"
+   ],
+   [
+    "kitsune_zbroja/Dol",
+    "Tail/Ogon nasada",
+    0.152,
+    "skok:0"
+   ],
+   [
+    "kitsune_zbroja/Ogony_L",
+    "TailTip/Ogon srodek",
+    0.152,
+    "bieg:3"
+   ],
+   [
+    "kitsune_zbroja/Dol",
+    "TailTip/Ogon koncowka",
+    0.126,
+    "skok:12"
+   ],
+   [
+    "kitsune_rekawice/Rekawica",
+    "TailTip/Ogon srodek",
+    0.121,
+    "bieg:9"
+   ],
+   [
+    "kitsune_zbroja/Mankiet",
+    "TailTip/Ogon koncowka",
+    0.116,
+    "idle:24"
+   ],
+   [
+    "kitsune_rekawice/Rekawica",
+    "TailTip/Ogon koncowka",
+    0.107,
+    "bieg:9"
+   ],
+   [
+    "kitsune_zbroja/Mankiet",
+    "Head/Glowa",
+    0.096,
+    "skok:3"
+   ],
+   [
+    "kitsune_pas/Pas",
+    "TailTip/Ogon srodek",
+    0.094,
+    "chod:9"
+   ],
+   [
+    "kitsune_rekawice/Rekawica",
+    "Head/Glowa",
+    0.089,
+    "skok:9"
+   ],
+   [
+    "kitsune_pas/Pas",
+    "TailTip/Ogon koncowka",
+    0.081,
+    "skok:12"
+   ],
+   [
+    "kitsune_buty/But_Stopa",
+    "LowerTorso/Spodenki",
+    0.071,
+    "skok:0"
+   ],
+   [
+    "kitsune_zbroja/Klata",
+    "TailTip/Ogon koncowka",
+    0.068,
+    "idle:24"
+   ],
+   [
+    "kitsune_zbroja/Klata",
+    "TailTip/Ogon srodek",
+    0.064,
+    "atak:6"
+   ],
+   [
+    "kitsune_buty/But_Golen",
+    "LowerTorso/Spodenki",
+    0.064,
+    "bieg:12"
+   ],
+   [
+    "kitsune_buty/But_Golen_Prawa",
+    "LowerTorso/Spodenki",
+    0.064,
+    "bieg:6"
+   ]
+  ],
+  "goblin": [
+   [
+    "kitsune_zbroja/Ogony_L",
+    "TailTip/Ogon kepka 2",
+    0.234,
+    "spadanie:3"
+   ],
+   [
+    "kitsune_zbroja/Ogony_L",
+    "TailTip/Ogon kepka 0",
+    0.215,
+    "spadanie:3"
+   ],
+   [
+    "kitsune_rekawice/Rekawica",
+    "TailTip/Ogon b",
+    0.195,
+    "chod:15"
+   ],
+   [
+    "kitsune_zbroja/Ogony_L",
+    "TailTip/Ogon c",
+    0.187,
+    "spadanie:3"
+   ],
+   [
+    "kitsune_zbroja/Ogony_L",
+    "TailTip/Ogon kepka 1",
+    0.159,
+    "spadanie:9"
+   ],
+   [
+    "kitsune_zbroja/Rekaw",
+    "TailTip/Ogon kepka 2",
+    0.155,
+    "idle:3"
+   ],
+   [
+    "kitsune_rekawice/Rekawica",
+    "TailTip/Ogon c",
+    0.142,
+    "chod:15"
+   ],
+   [
+    "kitsune_rekawice/Rekawica",
+    "Head/Lata bok L2",
+    0.133,
+    "skok:9"
+   ],
+   [
+    "kitsune_zbroja/Rekaw",
+    "Head/Lata bok L1",
+    0.128,
+    "skok:12"
+   ],
+   [
+    "kitsune_zbroja/Mankiet",
+    "TailTip/Ogon kepka 2",
+    0.127,
+    "idle:3"
+   ],
+   [
+    "kitsune_zbroja/Mankiet",
+    "TailTip/Ogon kepka 0",
+    0.121,
+    "bieg:6"
+   ],
+   [
+    "kitsune_rekawice/Rekawica",
+    "TailTip/Ogon kepka 0",
+    0.116,
+    "idle:0"
+   ],
+   [
+    "kitsune_zbroja/Dol",
+    "Tail/Ogon nasada",
+    0.114,
+    "skok:0"
+   ],
+   [
+    "kitsune_zbroja/Mankiet",
+    "Head/Lata bok L1",
+    0.107,
+    "skok:0"
+   ],
+   [
+    "kitsune_zbroja/Mankiet",
+    "TailTip/Ogon c",
+    0.106,
+    "atak:18"
+   ],
+   [
+    "kitsune_zbroja/Dol",
+    "TailTip/Ogon b",
+    0.097,
+    "skok:12"
+   ],
+   [
+    "kitsune_zbroja/Mankiet",
+    "Head/Glowa",
+    0.096,
+    "skok:3"
+   ],
+   [
+    "kitsune_rekawice/Rekawica",
+    "TailTip/Ogon kepka 1",
+    0.093,
+    "idle:42"
+   ],
+   [
+    "kitsune_rekawice/Rekawica",
+    "TailTip/Ogon kepka 2",
+    0.091,
+    "idle:51"
+   ],
+   [
+    "kitsune_rekawice/Rekawica",
+    "Head/Glowa",
+    0.089,
+    "skok:9"
+   ],
+   [
+    "kitsune_zbroja/Rekaw",
+    "TailTip/Ogon kepka 0",
+    0.085,
+    "atak:18"
+   ],
+   [
+    "kitsune_zbroja/Dol",
+    "TailTip/Ogon c",
+    0.08,
+    "skok:12"
+   ],
+   [
+    "kitsune_zbroja/Rekaw_Prawa",
+    "Head/Lata bok P1",
+    0.079,
+    "atak:6"
+   ],
+   [
+    "kitsune_rekawice/Rekawica",
+    "Head/Lata bok L1",
+    0.078,
+    "skok:9"
+   ],
+   [
+    "kitsune_pas/Pas",
+    "TailTip/Ogon b",
+    0.075,
+    "skok:0"
+   ],
+   [
+    "kitsune_buty/But_Stopa",
+    "LowerTorso/Spodenki",
+    0.071,
+    "skok:0"
+   ],
+   [
+    "kitsune_zbroja/Klata",
+    "TailTip/Ogon kepka 2",
+    0.065,
+    "atak:18"
+   ],
+   [
+    "kitsune_buty/But_Golen",
+    "LowerTorso/Spodenki",
+    0.064,
+    "bieg:12"
+   ],
+   [
+    "kitsune_buty/But_Golen_Prawa",
+    "LowerTorso/Spodenki",
+    0.064,
+    "bieg:6"
+   ]
+  ],
+  "mroczny_elf": [
+   [
+    "kitsune_rekawice/Rekawica",
+    "TailTip/Plomyk jezyk 0",
+    0.201,
+    "chod:12"
+   ],
+   [
+    "kitsune_zbroja/Ogony_L",
+    "TailTip/Plomyk",
+    0.199,
+    "spadanie:3"
+   ],
+   [
+    "kitsune_zbroja/Ogony_L",
+    "TailTip/Plomyk srodek",
+    0.15,
+    "spadanie:3"
+   ],
+   [
+    "kitsune_rekawice/Rekawica",
+    "TailTip/Ogon srodek",
+    0.149,
+    "chod:15"
+   ],
+   [
+    "kitsune_rekawice/Rekawica",
+    "TailTip/Plomyk",
+    0.145,
+    "atak:24"
+   ],
+   [
+    "kitsune_zbroja/Dol",
+    "TailTip/Plomyk srodek",
+    0.14,
+    "skok:12"
+   ],
+   [
+    "kitsune_rekawice/Rekawica",
+    "TailTip/Plomyk srodek",
+    0.139,
+    "chod:15"
+   ],
+   [
+    "kitsune_zbroja/Dol",
+    "TailTip/Plomyk jezyk 1",
+    0.133,
+    "skok:3"
+   ],
+   [
+    "kitsune_zbroja/Mankiet",
+    "TailTip/Plomyk",
+    0.128,
+    "idle:9"
+   ],
+   [
+    "kitsune_zbroja/Dol",
+    "TailTip/Plomyk",
+    0.126,
+    "skok:3"
+   ],
+   [
+    "kitsune_zbroja/Dol",
+    "Tail/Ogon nasada",
+    0.109,
+    "skok:0"
+   ],
+   [
+    "kitsune_zbroja/Mankiet",
+    "Head/Glowa",
+    0.096,
+    "skok:3"
+   ],
+   [
+    "kitsune_rekawice/Rekawica",
+    "TailTip/Plomyk jezyk 1",
+    0.092,
+    "bieg:9"
+   ],
+   [
+    "kitsune_pas/Pas",
+    "TailTip/Plomyk srodek",
+    0.091,
+    "atak:21"
+   ],
+   [
+    "kitsune_zbroja/Dol",
+    "TailTip/Ogon srodek",
+    0.091,
+    "skok:12"
+   ],
+   [
+    "kitsune_rekawice/Rekawica",
+    "Head/Glowa",
+    0.089,
+    "skok:9"
+   ],
+   [
+    "kitsune_pas/Pas",
+    "TailTip/Plomyk jezyk 1",
+    0.087,
+    "skok:9"
+   ],
+   [
+    "kitsune_pas/Pas",
+    "TailTip/Plomyk",
+    0.082,
+    "chod:12"
+   ],
+   [
+    "kitsune_zbroja/Mankiet",
+    "TailTip/Plomyk jezyk 1",
+    0.078,
+    "idle:42"
+   ],
+   [
+    "kitsune_buty/But_Stopa",
+    "LowerTorso/Spodenki",
+    0.071,
+    "skok:0"
+   ],
+   [
+    "kitsune_zbroja/Mankiet",
+    "TailTip/Plomyk srodek",
+    0.068,
+    "atak:24"
+   ],
+   [
+    "kitsune_zbroja/Klata",
+    "TailTip/Plomyk jezyk 1",
+    0.066,
+    "idle:45"
+   ],
+   [
+    "kitsune_pas/Pas",
+    "TailTip/Ogon srodek",
+    0.065,
+    "atak:21"
+   ],
+   [
+    "kitsune_buty/But_Golen",
+    "LowerTorso/Spodenki",
+    0.064,
+    "bieg:12"
+   ],
+   [
+    "kitsune_buty/But_Golen_Prawa",
+    "LowerTorso/Spodenki",
+    0.064,
+    "bieg:6"
+   ]
+  ],
+  "elf": [
+   [
+    "kitsune_zbroja/Rekaw",
+    "TailTip/Kita czubek",
+    0.177,
+    "atak:18"
+   ],
+   [
+    "kitsune_zbroja/Dol",
+    "TailTip/Kita czubek",
+    0.171,
+    "skok:3"
+   ],
+   [
+    "kitsune_rekawice/Rekawica",
+    "TailTip/Kita zabek",
+    0.154,
+    "bieg:9"
+   ],
+   [
+    "kitsune_zbroja/Dol",
+    "Tail/Ogon nasada",
+    0.153,
+    "skok:15"
+   ],
+   [
+    "kitsune_zbroja/Ogony_L",
+    "TailTip/Kita czubek",
+    0.152,
+    "spadanie:9"
+   ],
+   [
+    "kitsune_zbroja/Mankiet",
+    "TailTip/Kita zabek 2",
+    0.128,
+    "idle:30"
+   ],
+   [
+    "kitsune_zbroja/Mankiet",
+    "TailTip/Kita",
+    0.122,
+    "idle:3"
+   ],
+   [
+    "kitsune_zbroja/Mankiet",
+    "TailTip/Kita czubek",
+    0.122,
+    "idle:15"
+   ],
+   [
+    "kitsune_rekawice/Rekawica",
+    "TailTip/Kita czubek",
+    0.116,
+    "atak:0"
+   ],
+   [
+    "kitsune_zbroja/Ogony_L",
+    "TailTip/Kita",
+    0.112,
+    "spadanie:3"
+   ],
+   [
+    "kitsune_zbroja/Dol",
+    "TailTip/Kita",
+    0.102,
+    "atak:3"
+   ],
+   [
+    "kitsune_rekawice/Rekawica",
+    "TailTip/Kita",
+    0.102,
+    "bieg:9"
+   ],
+   [
+    "kitsune_zbroja/Mankiet",
+    "Head/Glowa",
+    0.096,
+    "skok:3"
+   ],
+   [
+    "kitsune_rekawice/Rekawica",
+    "Head/Glowa",
+    0.089,
+    "skok:9"
+   ],
+   [
+    "kitsune_zbroja/Ogony_L",
+    "TailTip/Kita zabek",
+    0.088,
+    "spadanie:9"
+   ],
+   [
+    "kitsune_buty/But_Stopa",
+    "LowerTorso/Spodenki",
+    0.071,
+    "skok:0"
+   ],
+   [
+    "kitsune_zbroja/Dol",
+    "TailTip/Kita zabek 2",
+    0.07,
+    "skok:12"
+   ],
+   [
+    "kitsune_pas/Pas",
+    "TailTip/Kita zabek",
+    0.065,
+    "chod:12"
+   ],
+   [
+    "kitsune_buty/But_Golen",
+    "LowerTorso/Spodenki",
+    0.064,
+    "bieg:12"
+   ],
+   [
+    "kitsune_buty/But_Golen_Prawa",
+    "LowerTorso/Spodenki",
+    0.064,
+    "bieg:6"
+   ],
+   [
+    "kitsune_zbroja/Ogony_L",
+    "Tail/Ogon nasada",
+    0.063,
+    "skok:15"
+   ],
+   [
+    "kitsune_buty/But_Stopa",
+    "LowerTorso/Ogon u nasady",
+    0.062,
+    "chod:6"
+   ],
+   [
+    "kitsune_zbroja/Klata",
+    "TailTip/Kita zabek 2",
+    0.061,
+    "chod:15"
+   ],
+   [
+    "kitsune_zbroja/Mankiet",
+    "TailTip/Kita zabek",
+    0.061,
+    "bieg:6"
+   ]
+  ],
+  "ork": [
+   [
+    "kitsune_zbroja/Ogony_L",
+    "TailTip/Ogon koncowka",
+    0.244,
+    "spadanie:9"
+   ],
+   [
+    "kitsune_zbroja/Dol",
+    "TailTip/Ogon pasek 1",
+    0.181,
+    "skok:15"
+   ],
+   [
+    "kitsune_zbroja/Dol",
+    "TailTip/Ogon srodek",
+    0.177,
+    "skok:0"
+   ],
+   [
+    "kitsune_zbroja/Dol",
+    "TailTip/Ogon pasek 2",
+    0.161,
+    "skok:12"
+   ],
+   [
+    "kitsune_zbroja/Dol",
+    "Tail/Ogon nasada",
+    0.152,
+    "skok:0"
+   ],
+   [
+    "kitsune_zbroja/Ogony_L",
+    "TailTip/Ogon srodek",
+    0.152,
+    "bieg:3"
+   ],
+   [
+    "kitsune_rekawice/Rekawica",
+    "TailTip/Ogon pasek 2",
+    0.142,
+    "bieg:9"
+   ],
+   [
+    "kitsune_zbroja/Dol",
+    "Tail/Ogon pasek",
+    0.141,
+    "skok:15"
+   ],
+   [
+    "kitsune_zbroja/Dol",
+    "TailTip/Ogon koncowka",
+    0.126,
+    "skok:12"
+   ],
+   [
+    "kitsune_rekawice/Rekawica",
+    "TailTip/Ogon srodek",
+    0.121,
+    "bieg:9"
+   ],
+   [
+    "kitsune_zbroja/Mankiet",
+    "TailTip/Ogon koncowka",
+    0.116,
+    "idle:24"
+   ],
+   [
+    "kitsune_rekawice/Rekawica",
+    "TailTip/Ogon koncowka",
+    0.107,
+    "bieg:9"
+   ],
+   [
+    "kitsune_zbroja/Mankiet",
+    "Head/Glowa",
+    0.096,
+    "skok:3"
+   ],
+   [
+    "kitsune_pas/Pas",
+    "TailTip/Ogon srodek",
+    0.094,
+    "chod:9"
+   ],
+   [
+    "kitsune_pas/Pas",
+    "TailTip/Ogon pasek 2",
+    0.091,
+    "chod:12"
+   ],
+   [
+    "kitsune_rekawice/Rekawica",
+    "Head/Glowa",
+    0.089,
+    "skok:9"
+   ],
+   [
+    "kitsune_pas/Pas",
+    "TailTip/Ogon pasek 1",
+    0.084,
+    "atak:3"
+   ],
+   [
+    "kitsune_pas/Pas",
+    "TailTip/Ogon koncowka",
+    0.081,
+    "skok:12"
+   ],
+   [
+    "kitsune_zbroja/Dol",
+    "TailTip/Ogon pasek 0",
+    0.081,
+    "skok:3"
+   ],
+   [
+    "kitsune_pas/Pas",
+    "TailTip/Ogon pasek 0",
+    0.074,
+    "skok:12"
+   ],
+   [
+    "kitsune_buty/But_Stopa",
+    "LowerTorso/Spodenki",
+    0.071,
+    "skok:0"
+   ],
+   [
+    "kitsune_zbroja/Klata",
+    "TailTip/Ogon koncowka",
+    0.068,
+    "idle:24"
+   ],
+   [
+    "kitsune_zbroja/Klata",
+    "TailTip/Ogon srodek",
+    0.064,
+    "atak:6"
+   ],
+   [
+    "kitsune_buty/But_Golen",
+    "LowerTorso/Spodenki",
+    0.064,
+    "bieg:12"
+   ],
+   [
+    "kitsune_buty/But_Golen_Prawa",
+    "LowerTorso/Spodenki",
+    0.064,
+    "bieg:6"
+   ]
+  ],
+  "demon": [
+   [
+    "kitsune_rekawice/Rekawica",
+    "TailTip/Grot ogona",
+    0.153,
+    "chod:15"
+   ],
+   [
+    "kitsune_rekawice/Rekawica",
+    "TailTip/Ogon srodek",
+    0.15,
+    "chod:15"
+   ],
+   [
+    "kitsune_zbroja/Dol",
+    "TailTip/Grot ogona",
+    0.067,
+    "idle:51"
+   ]
+  ]
+ },
+ "ruchome": {
+  "kitsune_zbroja/Ogony": {
+   "cialo": [
+    -0.126,
+    "demon",
+    "Head/Glowa",
+    24.72
+   ],
+   "zbroja": [
+    0.074,
+    "kitsune_zbroja/Ogony_L",
+    31.93
+   ],
+   "klipy": [
+    -0.023,
+    "czlowiek",
+    "Head/Glowa",
+    "spadanie:0"
+   ]
+  },
+  "kitsune_zbroja/Ogony_L": {
+   "cialo": [
+    0.194,
+    "elf",
+    "TailTip/Kita zabek 2",
+    0.0
+   ],
+   "zbroja": [
+    0.079,
+    "kitsune_zbroja/Ogony",
+    35.54
+   ],
+   "klipy": [
+    0.245,
+    "elf",
+    "TailTip/Kita",
+    "spadanie:12"
+   ]
+  },
+  "kitsune_zbroja/Ogony_P": {
+   "cialo": [
+    -0.192,
+    "ork",
+    "LowerTorso/Pas",
+    7.21
+   ],
+   "zbroja": [
+    0.079,
+    "kitsune_zbroja/Ogony",
+    39.15
+   ],
+   "klipy": [
+    -0.101,
+    "czlowiek",
+    "Head/Glowa",
+    "atak:9"
+   ]
+  }
+ }
+}

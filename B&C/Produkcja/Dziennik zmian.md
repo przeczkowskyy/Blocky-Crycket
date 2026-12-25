@@ -6,6 +6,16 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-25 01:03 · Claude Code u Pawła (sety KITSUNE i PRISM ARCHMAGE w Studio, widoczny łuk i tarcza w walce — gra nieopublikowana)
+- **Podstawa:** D-333 i D-336 (Paweł 24.12: „zrób sobie wszystko, co musisz, nie pytaj mnie o zgody”).
+- **Wgrane i założone w Studio:** set Zwiadowcy KITSUNE (kaptur z maską lisa, płaszcz z dziewięcioma ogonami, rękawiczki, pas, buty, łuk) i set Maga PRISM ARCHMAGE (kapelusz, szata, rękawiczki, pas, buty, kostur). Razem z LIONHEART każda klasa ma już swój set.
+- **Naprawiony starszy błąd walki:** gładkie rękawice chowały razem z łapą wszystko, co kot w niej trzymał. Zwiadowca w rękawicach walczył z niewidzialnym łukiem, a Wojownik z niewidzialną tarczą. Teraz nic nie znika. Tarczę z kamery walki i tak zwykle zasłania ciało kota; blok tarczą i pozę z łukiem poprawia osobna praca.
+- **Poprawione po próbie:** prawy rękaw, rękawiczka i but KITSUNE są prawdziwym odbiciem lewych. Wcześniej ognik przy prawym bucie wisiał obok nogi.
+- **Sprawdzone w Play:** oba sety na siedmiu rasach, bieg i walka z Leśnym Slime'em, konsola bez błędów. Testy: kuźnia 32 z 32, zakupy 10 z 10, postacie walki 29 z 29.
+- **Niesprawdzone:** telefon i prawdziwy zakup za Robuxy.
+- **Dalej:** publikacja gry i włączenie sprzedaży na słowo Pawła.
+- **Pliki:** `swiat/postacie/` (`set_kitsune*.py`, `set_prism*.py`, `set_premium_roblox.py`, `zbroje_gladkie_lustro.py`, `sety_premium_sklep.py`, katalogi), `src/shared/StrojeKotaSiatki.luau`, `src/shared/ZbrojeGladkieIndeks.luau`, `swiat/stroje_proba/zrodla/`, `DOKUMENTACJA.md`, [[Zadania]], [[Rejestr decyzji]], [[Sklep za Robuxy — lista i ceny (propozycja)]], [[Rasy jako koty — referencje]].
+
 ## 2026-12-25 00:58 · Claude Code u Pawła (sześć nowych tarcz w grze w Studio — gra nieopublikowana)
 - **Podstawa:** D-342 i D-346 (Paweł 24.12).
 - **W Studio:** Muszla Przypływu, Zwinięty Pancernik, Tarcza Zegara Słonecznego, Mur Kopczyków, Skrzydło Smoka Burzy i Ster Okrętu mają nowe modele według ikon. Statystyki, chwyt i lista efektów bez zmian.

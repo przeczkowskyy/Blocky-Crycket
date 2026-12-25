@@ -283,14 +283,24 @@ function S.zestaw(nazwa: string): { string }?
 	return ids
 end
 
--- widoczne bryły ciała przypięte do kości (bez brył stroju)
+-- broń albo tarcza w łapie aktora walki (grupy Bron_<id>, BronStartowa_…, Tarcza_<id> z test_walki2/zrodla/Aktorzy,
+-- spaw „SpawStroju”). 25.12.2026: aktor dostaje broń przed zbroją, więc rękawica (Zakrywa = LeftHand, RightHand) chowała
+-- razem z łapą łuk Zwiadowcy i tarczę Wojownika — w walce były niewidzialne.
+local function wLapie(spaw: Instance, bryla: BasePart): boolean
+	local g = bryla.Parent
+	return spaw.Name == "SpawStroju" and g ~= nil and g:IsA("Model")
+		and (string.sub(g.Name, 1, 4) == "Bron" or string.sub(g.Name, 1, 7) == "Tarcza_")
+end
+
+-- widoczne bryły ciała przypięte do kości (bez brył stroju i bez broni trzymanej w łapie)
 local function przypiete(model: Instance, kosc: BasePart): { BasePart }
 	local w = {}
 	local stroj = model:FindFirstChild(FOLDER)
 	for _, d in ipairs(model:GetDescendants()) do
 		if d:IsA("WeldConstraint") or d:IsA("Weld") then
 			local inny = (d.Part0 == kosc and d.Part1) or (d.Part1 == kosc and d.Part0) or nil
-			if inny and inny:IsA("BasePart") and inny.Transparency < 0.9 and not (stroj and inny:IsDescendantOf(stroj)) then
+			if inny and inny:IsA("BasePart") and inny.Transparency < 0.9 and not (stroj and inny:IsDescendantOf(stroj))
+				and not wLapie(d, inny) then
 				table.insert(w, inny)
 			end
 		end

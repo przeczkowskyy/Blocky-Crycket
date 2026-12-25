@@ -1,0 +1,34 @@
+{
+ "przebicia": [
+  [
+   "prism_pas/Pas",
+   "Ogon u nasady",
+   0.043,
+   [
+    0.06,
+    0.68,
+    -0.35
+   ]
+  ]
+ ],
+ "gorzej": [],
+ "odslania": [
+  [
+   "prism_helm/Helm",
+   "Head",
+   0.017,
+   1,
+   [
+    0.84,
+    3.06,
+    0.61
+   ]
+  ]
+ ],
+ "powlok": 25,
+ "kostur": [
+  0.065,
+  0.001,
+  "lodowy_pocisk:3"
+ ]
+}

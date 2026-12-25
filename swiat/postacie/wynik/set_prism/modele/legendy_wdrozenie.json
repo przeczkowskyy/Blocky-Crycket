@@ -1,0 +1,77 @@
+{
+ "prism_bron": {
+  "nazwa": "Pryzmatyczny Kostur / Prism Staff (Prism Archmage, legenda, Mag)",
+  "klasa": "mag",
+  "rzadkosc": "legendary",
+  "rodzaj": "kostur",
+  "glb": "swiat/postacie/wynik/bronie_gladkie/prism_bron.glb",
+  "efekty_json": "swiat/postacie/wynik/bronie_gladkie/prism_bron_efekty.json",
+  "siatki": {
+   "prism_bron": 3432,
+   "Swiec_Ksiezyc": 404,
+   "Krysztal": 144,
+   "Orbita_1": 120,
+   "Orbita_2": 120
+  },
+  "trojkaty": {
+   "czesc_stala": 3980,
+   "krazace": 240,
+   "razem": 4220
+  },
+  "chwyt": {
+   "rodzaj": "drzewce",
+   "aktor": "kot_mag",
+   "zaczep": "KosturAttachment",
+   "pos": [
+    -0.12,
+    0.03,
+    0.0
+   ],
+   "obrot": [
+    -90.0,
+    5.0,
+    0.0
+   ],
+   "pochylenie": null
+  },
+  "cieciwa": null,
+  "kontrola": {
+   "idle": {
+    "odstep": 0.191,
+    "bryla": "Kepka mala (Head)",
+    "klatka": 24,
+    "ziemia": 0.081,
+    "klatka_ziemi": 0,
+    "czysto": true,
+    "orbita_odstep": 0.288,
+    "orbita_bryla": "Kepka (Head)",
+    "orbita_klatka": 18
+   },
+   "chod": {
+    "odstep": 0.173,
+    "bryla": "Kepka mala (Head)",
+    "klatka": 5,
+    "ziemia": 0.029,
+    "klatka_ziemi": 7,
+    "czysto": true,
+    "orbita_odstep": 0.276,
+    "orbita_bryla": "Kepka mala (Head)",
+    "orbita_klatka": 5
+   },
+   "atak": {
+    "odstep": 0.19,
+    "bryla": "Was P0 (Head)",
+    "klatka": 19,
+    "ziemia": 0.081,
+    "klatka_ziemi": 0,
+    "czysto": true,
+    "orbita_odstep": 0.29,
+    "orbita_bryla": "Kepka (Head)",
+    "orbita_klatka": 0
+   }
+  },
+  "efekty": "aura,orbita,wir,smuga,puls",
+  "kolor_efektu": "5CEFF6",
+  "plansza": "swiat/postacie/wynik/bronie_gladkie/prism_bron_plansza.jpg"
+ }
+}

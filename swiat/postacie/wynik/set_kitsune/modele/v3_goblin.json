@@ -1,0 +1,22 @@
+{
+ "przebicia": [
+  [
+   "kitsune_pas/Pas",
+   "Ogon u nasady",
+   0.046,
+   [
+    0.1,
+    0.67,
+    -0.37
+   ]
+  ]
+ ],
+ "gorzej": [],
+ "odslania": [],
+ "powlok": 20,
+ "luk": [
+  0.163,
+  0.128,
+  "idle_luk:12"
+ ]
+}

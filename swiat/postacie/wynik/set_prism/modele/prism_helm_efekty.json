@@ -1,0 +1,25 @@
+{
+ "id": "prism_helm",
+ "nazwa": "Kapelusz z Koroną Pryzmatu",
+ "set": "Prism Archmage",
+ "klasa": "mag",
+ "rzadkosc": "legendary",
+ "kolor_efektu": "5CEFF6",
+ "kolor_efektu2": "F765EC",
+ "efekty": "aura,puls",
+ "zaczepy": {
+  "Efekt_Iskry": {
+   "pos": [
+    0.0,
+    3.9,
+    0.3
+   ]
+  }
+ },
+ "czesci": {
+  "Swiec_Blysk": {
+   "neon": "E8FFFF",
+   "puls": 0.7
+  }
+ }
+}

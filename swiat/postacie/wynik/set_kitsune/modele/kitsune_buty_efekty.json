@@ -1,0 +1,21 @@
+{
+ "id": "kitsune_buty",
+ "nazwa": "Buty Księżycowego Kroku",
+ "set": "Kitsune",
+ "klasa": "zwiadowca",
+ "rzadkosc": "legendary",
+ "kolor_efektu": "24C8BC",
+ "kolor_efektu2": "F46228",
+ "efekty": "aura,puls",
+ "zaczepy": {},
+ "czesci": {
+  "Swiec_Ogien": {
+   "neon": "7CF0E0",
+   "puls": 0.7
+  },
+  "Swiec_Ogien_Prawa": {
+   "neon": "7CF0E0",
+   "puls": 0.7
+  }
+ }
+}

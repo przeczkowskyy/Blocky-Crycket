@@ -1,0 +1,17 @@
+{
+ "id": "prism_buty",
+ "nazwa": "Kryształowe Buty",
+ "set": "Prism Archmage",
+ "klasa": "mag",
+ "rzadkosc": "legendary",
+ "kolor_efektu": "5CEFF6",
+ "kolor_efektu2": "F765EC",
+ "efekty": "aura,puls",
+ "zaczepy": {},
+ "czesci": {
+  "Swiec_Blysk": {
+   "neon": "E8FFFF",
+   "puls": 0.7
+  }
+ }
+}

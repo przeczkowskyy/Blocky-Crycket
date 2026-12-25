@@ -158,14 +158,14 @@ return {
 			{ id = "lionheart_pas", nazwa = "Pride Belt", slot = "Belt" },
 			{ id = "lionheart_buty", nazwa = "Lion Paw Greaves", slot = "Boots" },
 		} },
-		{ id = "set_kitsune", nazwa = "Kitsune", klasa = "Scout", kraina = "bagno", rzadkosc = "legendary", poziom = 17, sklep = true, bezModelu = true, przedmioty = {
+		{ id = "set_kitsune", nazwa = "Kitsune", klasa = "Scout", kraina = "bagno", rzadkosc = "legendary", poziom = 17, sklep = true, przedmioty = {
 			{ id = "kitsune_helm", nazwa = "Fox Mask Hood", slot = "Helmet" },
 			{ id = "kitsune_zbroja", nazwa = "Nine-Tail Cloak", slot = "Chest" },
 			{ id = "kitsune_rekawice", nazwa = "Foxpaw Gloves", slot = "Gloves" },
 			{ id = "kitsune_pas", nazwa = "Spirit Bell Sash", slot = "Belt" },
 			{ id = "kitsune_buty", nazwa = "Moonstep Boots", slot = "Boots" },
 		} },
-		{ id = "set_prism", nazwa = "Prism Archmage", klasa = "Mage", kraina = "bagno", rzadkosc = "legendary", poziom = 17, sklep = true, bezModelu = true, przedmioty = {
+		{ id = "set_prism", nazwa = "Prism Archmage", klasa = "Mage", kraina = "bagno", rzadkosc = "legendary", poziom = 17, sklep = true, przedmioty = {
 			{ id = "prism_helm", nazwa = "Prism Crown Hat", slot = "Helmet" },
 			{ id = "prism_zbroja", nazwa = "Prismweave Robe", slot = "Chest" },
 			{ id = "prism_rekawice", nazwa = "Shardlight Gloves", slot = "Gloves" },

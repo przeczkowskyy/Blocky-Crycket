@@ -1,0 +1,855 @@
+{
+ "pokrycie": {
+  "czlowiek": [
+   [
+    "prism_helm",
+    "Head",
+    0.076
+   ],
+   [
+    "prism_pas",
+    "LowerTorso",
+    0.036
+   ]
+  ],
+  "polbog": [
+   [
+    "prism_helm",
+    "Head",
+    0.076
+   ],
+   [
+    "prism_pas",
+    "LowerTorso",
+    0.036
+   ]
+  ],
+  "goblin": [
+   [
+    "prism_helm",
+    "Head",
+    0.076
+   ],
+   [
+    "prism_pas",
+    "LowerTorso",
+    0.036
+   ]
+  ],
+  "mroczny_elf": [
+   [
+    "prism_helm",
+    "Head",
+    0.076
+   ],
+   [
+    "prism_pas",
+    "LowerTorso",
+    0.036
+   ]
+  ],
+  "elf": [
+   [
+    "prism_helm",
+    "Head",
+    0.076
+   ],
+   [
+    "prism_pas",
+    "LowerTorso",
+    0.036
+   ]
+  ],
+  "ork": [
+   [
+    "prism_helm",
+    "Head",
+    0.076
+   ],
+   [
+    "prism_pas",
+    "LowerTorso",
+    0.036
+   ]
+  ],
+  "demon": [
+   [
+    "prism_helm",
+    "Head",
+    0.076
+   ],
+   [
+    "prism_pas",
+    "LowerTorso",
+    0.036
+   ]
+  ]
+ },
+ "spoczynek": {
+  "czlowiek": [],
+  "polbog": [],
+  "goblin": [],
+  "mroczny_elf": [],
+  "elf": [],
+  "ork": [],
+  "demon": []
+ },
+ "ruch": {
+  "czlowiek": [
+   [
+    "prism_rekawice/Rekawica",
+    "TailTip/Ogon pasek 2",
+    0.162,
+    "chod:15"
+   ],
+   [
+    "prism_rekawice/Rekawica",
+    "TailTip/Ogon koncowka",
+    0.139,
+    "bieg:9"
+   ],
+   [
+    "prism_rekawice/Rekawica",
+    "TailTip/Ogon srodek",
+    0.127,
+    "bieg:9"
+   ],
+   [
+    "prism_zbroja/Naramiennik (P)",
+    "Head/Prega bok P1",
+    0.1,
+    "bieg:9"
+   ],
+   [
+    "prism_rekawice/Rekawica",
+    "TailTip/Ogon pasek 1",
+    0.098,
+    "chod:15"
+   ],
+   [
+    "prism_zbroja/Naramiennik (P)",
+    "Head/Prega bok P2",
+    0.097,
+    "chod:15"
+   ],
+   [
+    "prism_rekawice/Rekawica",
+    "Head/Glowa",
+    0.092,
+    "skok:0"
+   ],
+   [
+    "prism_buty/But_Stopa",
+    "LowerTorso/Ogon u nasady",
+    0.089,
+    "chod:6"
+   ],
+   [
+    "prism_buty/But_Golen (P)",
+    "LowerTorso/Spodenki",
+    0.088,
+    "bieg:9"
+   ],
+   [
+    "prism_pas/Pas",
+    "TailTip/Ogon srodek",
+    0.086,
+    "idle:42"
+   ],
+   [
+    "prism_pas/Pas",
+    "TailTip/Ogon pasek 1",
+    0.086,
+    "idle:36"
+   ],
+   [
+    "prism_buty/But_Golen",
+    "LowerTorso/Spodenki",
+    0.086,
+    "bieg:3"
+   ],
+   [
+    "prism_pas/Pas",
+    "TailTip/Ogon pasek 2",
+    0.083,
+    "atak:18"
+   ],
+   [
+    "prism_pas/Pas",
+    "TailTip/Ogon koncowka",
+    0.08,
+    "skok:6"
+   ],
+   [
+    "prism_zbroja/Mankiet",
+    "Head/Glowa",
+    0.073,
+    "skok:0"
+   ],
+   [
+    "prism_pas/Pas",
+    "TailTip/Ogon pasek 0",
+    0.073,
+    "skok:0"
+   ],
+   [
+    "prism_zbroja/Klata",
+    "RightUpperLeg/Nogawka",
+    0.07,
+    "bieg:3"
+   ],
+   [
+    "prism_zbroja/Klata",
+    "LeftUpperLeg/Nogawka",
+    0.07,
+    "skok:15"
+   ],
+   [
+    "prism_buty/But_Stopa",
+    "LowerTorso/Spodenki",
+    0.063,
+    "skok:15"
+   ]
+  ],
+  "polbog": [
+   [
+    "prism_rekawice/Rekawica",
+    "TailTip/Ogon koncowka",
+    0.139,
+    "bieg:9"
+   ],
+   [
+    "prism_rekawice/Rekawica",
+    "TailTip/Ogon srodek",
+    0.127,
+    "bieg:9"
+   ],
+   [
+    "prism_rekawice/Rekawica",
+    "Head/Glowa",
+    0.092,
+    "skok:0"
+   ],
+   [
+    "prism_buty/But_Stopa",
+    "LowerTorso/Ogon u nasady",
+    0.089,
+    "chod:6"
+   ],
+   [
+    "prism_buty/But_Golen (P)",
+    "LowerTorso/Spodenki",
+    0.088,
+    "bieg:9"
+   ],
+   [
+    "prism_pas/Pas",
+    "TailTip/Ogon srodek",
+    0.086,
+    "idle:42"
+   ],
+   [
+    "prism_buty/But_Golen",
+    "LowerTorso/Spodenki",
+    0.086,
+    "bieg:3"
+   ],
+   [
+    "prism_pas/Pas",
+    "TailTip/Ogon koncowka",
+    0.08,
+    "skok:6"
+   ],
+   [
+    "prism_zbroja/Mankiet",
+    "Head/Glowa",
+    0.073,
+    "skok:0"
+   ],
+   [
+    "prism_zbroja/Klata",
+    "RightUpperLeg/Nogawka",
+    0.07,
+    "bieg:3"
+   ],
+   [
+    "prism_zbroja/Klata",
+    "LeftUpperLeg/Nogawka",
+    0.07,
+    "skok:15"
+   ],
+   [
+    "prism_rekawice/Rekawica",
+    "Head/Was L0",
+    0.069,
+    "skok:0"
+   ],
+   [
+    "prism_buty/But_Stopa",
+    "LowerTorso/Spodenki",
+    0.063,
+    "skok:15"
+   ]
+  ],
+  "goblin": [
+   [
+    "prism_rekawice/Rekawica",
+    "TailTip/Ogon b",
+    0.19,
+    "chod:15"
+   ],
+   [
+    "prism_rekawice/Rekawica",
+    "TailTip/Ogon c",
+    0.152,
+    "chod:15"
+   ],
+   [
+    "prism_zbroja/Rekaw",
+    "TailTip/Ogon kepka 2",
+    0.145,
+    "atak:18"
+   ],
+   [
+    "prism_rekawice/Rekawica",
+    "TailTip/Ogon kepka 1",
+    0.141,
+    "idle:48"
+   ],
+   [
+    "prism_rekawice/Rekawica",
+    "TailTip/Ogon kepka 0",
+    0.139,
+    "chod:18"
+   ],
+   [
+    "prism_zbroja/Naramiennik (P)",
+    "Head/Lata bok P1",
+    0.129,
+    "idle:9"
+   ],
+   [
+    "prism_zbroja/Rekaw",
+    "Head/Lata bok L1",
+    0.116,
+    "skok:0"
+   ],
+   [
+    "prism_zbroja/Naramiennik",
+    "Head/Lata bok L1",
+    0.114,
+    "spadanie:12"
+   ],
+   [
+    "prism_rekawice/Rekawica",
+    "Head/Lata bok L2",
+    0.112,
+    "skok:9"
+   ],
+   [
+    "prism_rekawice/Rekawica",
+    "Head/Glowa",
+    0.092,
+    "skok:0"
+   ],
+   [
+    "prism_rekawice/Rekawica",
+    "TailTip/Ogon kepka 2",
+    0.091,
+    "idle:3"
+   ],
+   [
+    "prism_rekawice/Rekawica",
+    "Head/Lata bok L1",
+    0.091,
+    "skok:15"
+   ],
+   [
+    "prism_zbroja/Mankiet",
+    "TailTip/Ogon kepka 2",
+    0.088,
+    "atak:3"
+   ],
+   [
+    "prism_buty/But_Golen (P)",
+    "LowerTorso/Spodenki",
+    0.088,
+    "bieg:9"
+   ],
+   [
+    "prism_buty/But_Golen",
+    "LowerTorso/Spodenki",
+    0.086,
+    "bieg:3"
+   ],
+   [
+    "prism_zbroja/Mankiet",
+    "TailTip/Ogon kepka 0",
+    0.076,
+    "bieg:6"
+   ],
+   [
+    "prism_pas/Pas",
+    "TailTip/Ogon b",
+    0.075,
+    "skok:9"
+   ],
+   [
+    "prism_zbroja/Mankiet",
+    "Head/Glowa",
+    0.073,
+    "skok:0"
+   ],
+   [
+    "prism_pas/Pas",
+    "TailTip/Ogon c",
+    0.07,
+    "chod:12"
+   ],
+   [
+    "prism_zbroja/Klata",
+    "RightUpperLeg/Nogawka",
+    0.07,
+    "bieg:3"
+   ],
+   [
+    "prism_zbroja/Klata",
+    "LeftUpperLeg/Nogawka",
+    0.07,
+    "skok:15"
+   ],
+   [
+    "prism_rekawice/Rekawica",
+    "Head/Was L0b",
+    0.068,
+    "skok:0"
+   ],
+   [
+    "prism_buty/But_Stopa",
+    "LowerTorso/Spodenki",
+    0.063,
+    "skok:15"
+   ],
+   [
+    "prism_buty/But_Stopa",
+    "LowerTorso/Ogon u nasady",
+    0.061,
+    "chod:3"
+   ]
+  ],
+  "mroczny_elf": [
+   [
+    "prism_rekawice/Rekawica",
+    "TailTip/Plomyk jezyk 0",
+    0.18,
+    "chod:12"
+   ],
+   [
+    "prism_rekawice/Rekawica",
+    "TailTip/Ogon srodek",
+    0.161,
+    "chod:15"
+   ],
+   [
+    "prism_rekawice/Rekawica",
+    "TailTip/Plomyk srodek",
+    0.157,
+    "chod:15"
+   ],
+   [
+    "prism_rekawice/Rekawica",
+    "TailTip/Plomyk",
+    0.135,
+    "bieg:9"
+   ],
+   [
+    "prism_rekawice/Rekawica",
+    "TailTip/Plomyk jezyk 1",
+    0.128,
+    "chod:15"
+   ],
+   [
+    "prism_rekawice/Rekawica",
+    "Head/Glowa",
+    0.092,
+    "skok:0"
+   ],
+   [
+    "prism_buty/But_Golen (P)",
+    "LowerTorso/Spodenki",
+    0.088,
+    "bieg:9"
+   ],
+   [
+    "prism_buty/But_Golen",
+    "LowerTorso/Spodenki",
+    0.086,
+    "bieg:3"
+   ],
+   [
+    "prism_pas/Pas",
+    "TailTip/Plomyk",
+    0.084,
+    "idle:42"
+   ],
+   [
+    "prism_pas/Pas",
+    "TailTip/Plomyk srodek",
+    0.083,
+    "atak:24"
+   ],
+   [
+    "prism_pas/Pas",
+    "TailTip/Plomyk jezyk 1",
+    0.079,
+    "skok:9"
+   ],
+   [
+    "prism_zbroja/Mankiet",
+    "Head/Glowa",
+    0.073,
+    "skok:0"
+   ],
+   [
+    "prism_zbroja/Klata",
+    "RightUpperLeg/Nogawka",
+    0.07,
+    "bieg:3"
+   ],
+   [
+    "prism_zbroja/Klata",
+    "LeftUpperLeg/Nogawka",
+    0.07,
+    "skok:15"
+   ],
+   [
+    "prism_rekawice/Rekawica",
+    "Head/Was L0",
+    0.069,
+    "skok:0"
+   ],
+   [
+    "prism_pas/Pas",
+    "TailTip/Ogon srodek",
+    0.064,
+    "atak:21"
+   ],
+   [
+    "prism_buty/But_Stopa",
+    "LowerTorso/Spodenki",
+    0.063,
+    "skok:15"
+   ],
+   [
+    "prism_pas/Pas",
+    "TailTip/Plomyk jezyk 0",
+    0.061,
+    "chod:12"
+   ]
+  ],
+  "elf": [
+   [
+    "prism_zbroja/Rekaw",
+    "TailTip/Kita czubek",
+    0.141,
+    "atak:18"
+   ],
+   [
+    "prism_rekawice/Rekawica",
+    "TailTip/Kita zabek",
+    0.139,
+    "chod:18"
+   ],
+   [
+    "prism_rekawice/Rekawica",
+    "TailTip/Kita",
+    0.138,
+    "chod:18"
+   ],
+   [
+    "prism_rekawice/Rekawica",
+    "TailTip/Kita czubek",
+    0.128,
+    "bieg:9"
+   ],
+   [
+    "prism_rekawice/Rekawica",
+    "TailTip/Kita zabek 2",
+    0.104,
+    "chod:18"
+   ],
+   [
+    "prism_rekawice/Rekawica",
+    "Head/Glowa",
+    0.092,
+    "skok:0"
+   ],
+   [
+    "prism_buty/But_Stopa",
+    "Tail/Ogon nasada",
+    0.091,
+    "chod:3"
+   ],
+   [
+    "prism_buty/But_Stopa",
+    "LowerTorso/Ogon u nasady",
+    0.09,
+    "chod:6"
+   ],
+   [
+    "prism_buty/But_Golen (P)",
+    "LowerTorso/Spodenki",
+    0.088,
+    "bieg:9"
+   ],
+   [
+    "prism_buty/But_Golen",
+    "TailTip/Kita",
+    0.087,
+    "skok:12"
+   ],
+   [
+    "prism_buty/But_Golen",
+    "LowerTorso/Spodenki",
+    0.086,
+    "bieg:3"
+   ],
+   [
+    "prism_zbroja/Mankiet",
+    "TailTip/Kita",
+    0.081,
+    "atak:18"
+   ],
+   [
+    "prism_zbroja/Mankiet",
+    "TailTip/Kita zabek 2",
+    0.08,
+    "idle:54"
+   ],
+   [
+    "prism_zbroja/Mankiet",
+    "Head/Glowa",
+    0.073,
+    "skok:0"
+   ],
+   [
+    "prism_zbroja/Klata",
+    "RightUpperLeg/Nogawka",
+    0.07,
+    "bieg:3"
+   ],
+   [
+    "prism_zbroja/Klata",
+    "LeftUpperLeg/Nogawka",
+    0.07,
+    "skok:15"
+   ],
+   [
+    "prism_rekawice/Rekawica",
+    "Head/Was L0",
+    0.069,
+    "skok:0"
+   ],
+   [
+    "prism_zbroja/Mankiet",
+    "TailTip/Kita czubek",
+    0.068,
+    "idle:15"
+   ],
+   [
+    "prism_pas/Pas",
+    "TailTip/Kita zabek",
+    0.064,
+    "chod:12"
+   ],
+   [
+    "prism_buty/But_Stopa",
+    "LowerTorso/Spodenki",
+    0.063,
+    "skok:15"
+   ],
+   [
+    "prism_buty/But_Golen (P)",
+    "LowerTorso/Ogon u nasady",
+    0.061,
+    "bieg:9"
+   ]
+  ],
+  "ork": [
+   [
+    "prism_rekawice/Rekawica",
+    "TailTip/Ogon pasek 2",
+    0.162,
+    "chod:15"
+   ],
+   [
+    "prism_rekawice/Rekawica",
+    "TailTip/Ogon koncowka",
+    0.139,
+    "bieg:9"
+   ],
+   [
+    "prism_rekawice/Rekawica",
+    "TailTip/Ogon srodek",
+    0.127,
+    "bieg:9"
+   ],
+   [
+    "prism_rekawice/Rekawica",
+    "TailTip/Ogon pasek 1",
+    0.098,
+    "chod:15"
+   ],
+   [
+    "prism_rekawice/Rekawica",
+    "Head/Glowa",
+    0.092,
+    "skok:0"
+   ],
+   [
+    "prism_buty/But_Stopa",
+    "LowerTorso/Ogon u nasady",
+    0.089,
+    "chod:6"
+   ],
+   [
+    "prism_buty/But_Golen (P)",
+    "LowerTorso/Spodenki",
+    0.088,
+    "bieg:9"
+   ],
+   [
+    "prism_pas/Pas",
+    "TailTip/Ogon srodek",
+    0.086,
+    "idle:42"
+   ],
+   [
+    "prism_pas/Pas",
+    "TailTip/Ogon pasek 1",
+    0.086,
+    "idle:36"
+   ],
+   [
+    "prism_buty/But_Golen",
+    "LowerTorso/Spodenki",
+    0.086,
+    "bieg:3"
+   ],
+   [
+    "prism_pas/Pas",
+    "TailTip/Ogon pasek 2",
+    0.083,
+    "atak:18"
+   ],
+   [
+    "prism_pas/Pas",
+    "TailTip/Ogon koncowka",
+    0.08,
+    "skok:6"
+   ],
+   [
+    "prism_zbroja/Mankiet",
+    "Head/Glowa",
+    0.073,
+    "skok:0"
+   ],
+   [
+    "prism_pas/Pas",
+    "TailTip/Ogon pasek 0",
+    0.073,
+    "skok:0"
+   ],
+   [
+    "prism_zbroja/Klata",
+    "RightUpperLeg/Nogawka",
+    0.07,
+    "bieg:3"
+   ],
+   [
+    "prism_zbroja/Klata",
+    "LeftUpperLeg/Nogawka",
+    0.07,
+    "skok:15"
+   ],
+   [
+    "prism_buty/But_Stopa",
+    "LowerTorso/Spodenki",
+    0.063,
+    "skok:15"
+   ]
+  ],
+  "demon": [
+   [
+    "prism_rekawice/Rekawica",
+    "TailTip/Grot ogona",
+    0.173,
+    "chod:15"
+   ],
+   [
+    "prism_rekawice/Rekawica",
+    "TailTip/Ogon srodek",
+    0.131,
+    "chod:15"
+   ],
+   [
+    "prism_zbroja/Naramiennik (P)",
+    "Head/Prega bok P1",
+    0.099,
+    "chod:15"
+   ],
+   [
+    "prism_zbroja/Naramiennik (P)",
+    "Head/Prega bok P2",
+    0.091,
+    "idle:6"
+   ],
+   [
+    "prism_pas/Pas",
+    "TailTip/Ogon srodek",
+    0.071,
+    "atak:21"
+   ]
+  ]
+ },
+ "ruchome": {
+  "prism_zbroja/Plaszcz": {
+   "cialo": [
+    0.022,
+    "ork",
+    "LowerTorso/Pas",
+    1.38
+   ],
+   "zbroja": [
+    0.028,
+    "prism_zbroja/Klata",
+    18.89
+   ],
+   "klipy": [
+    0.031,
+    "elf",
+    "TailTip/Kita zabek 2",
+    "chod:6"
+   ]
+  },
+  "prism_zbroja/Plaszcz_Dol": {
+   "cialo": [
+    0.033,
+    "elf",
+    "TailTip/Kita",
+    16.66
+   ],
+   "zbroja": [
+    0.025,
+    "prism_zbroja/Dol",
+    13.05
+   ],
+   "klipy": [
+    0.035,
+    "czlowiek",
+    "TailTip/Ogon pasek 0",
+    "idle:33"
+   ]
+  }
+ }
+}

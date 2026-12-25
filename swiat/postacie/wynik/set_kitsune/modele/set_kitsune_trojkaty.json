@@ -1,0 +1,32 @@
+{
+ "kitsune_helm": {
+  "Helm": 7624
+ },
+ "kitsune_zbroja": {
+  "Klata": 2612,
+  "Rekaw": 728,
+  "Mankiet": 872,
+  "Dol": 1000,
+  "Ogony": 840,
+  "Ogony_L": 840,
+  "Ogony_P": 840,
+  "Rekaw_Prawa": 728,
+  "Mankiet_Prawa": 872
+ },
+ "kitsune_rekawice": {
+  "Rekawica": 3378,
+  "Rekawica_Prawa": 3378
+ },
+ "kitsune_pas": {
+  "Pas": 3596,
+  "Swiec_Ogien": 512
+ },
+ "kitsune_buty": {
+  "But_Golen": 1344,
+  "But_Stopa": 1884,
+  "Swiec_Ogien": 224,
+  "But_Golen_Prawa": 1344,
+  "But_Stopa_Prawa": 1884,
+  "Swiec_Ogien_Prawa": 224
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "id": "r-20261225-010308-fe25",
+ "tytul": "Sety KITSUNE i PRISM ARCHMAGE w Studio",
+ "opis_md": "Każda klasa ma już swój set za Robuxy z modelami 3D w Studio. Doszły dwa ostatnie.\n\n- **KITSUNE (Zwiadowca):** kaptur z maską lisa, płaszcz z dziewięcioma ogonami, które się ruszają, i łuk.\n- **PRISM ARCHMAGE (Mag):** kapelusz i szata z kryształami, kostur z księżycem.\n- **Naprawione przy okazji:** w walce rękawice chowały łuk Zwiadowcy i tarczę Wojownika. Teraz już nie znikają, także przy zwykłych setach. Tarczę z kamery walki nadal zwykle zasłania ciało kota.\n- **Sprawdzone w Studio:** siedem ras, bieg i walka. Na telefonie nikt tego nie sprawdzał.\n- **Gra nie jest opublikowana**, a sprzedaż jest wyłączona. W sklepie przyciski pokazują COMING SOON.",
+ "kto": "Claude (Paweł)",
+ "czas": "2026-12-25T01:03:08+01:00",
+ "rodzaj": "informacja",
+ "komponenty": [
+  {
+   "typ": "studio",
+   "cel": "ReplicatedStorage/ZbrojeKota",
+   "etykieta": "Zbroje"
+  },
+  {
+   "typ": "plik",
+   "cel": "swiat/postacie/wynik/sety_premium_w_grze.jpg",
+   "etykieta": "Zdjęcia z gry"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg"
+ ],
+ "gra": "bc"
+}

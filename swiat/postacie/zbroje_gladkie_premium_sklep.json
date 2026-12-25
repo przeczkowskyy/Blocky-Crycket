@@ -232,7 +232,8 @@
    "set_en": "Kitsune",
    "kraina": "bagno",
    "sklep": "set_kitsune",
-   "model": false
+   "stroj_kota": "kitsune_helm",
+   "model": true
   },
   {
    "id": "kitsune_zbroja",
@@ -269,7 +270,8 @@
    "set_en": "Kitsune",
    "kraina": "bagno",
    "sklep": "set_kitsune",
-   "model": false
+   "stroj_kota": "kitsune_zbroja",
+   "model": true
   },
   {
    "id": "kitsune_rekawice",
@@ -306,7 +308,8 @@
    "set_en": "Kitsune",
    "kraina": "bagno",
    "sklep": "set_kitsune",
-   "model": false
+   "stroj_kota": "kitsune_rekawice",
+   "model": true
   },
   {
    "id": "kitsune_pas",
@@ -343,7 +346,8 @@
    "set_en": "Kitsune",
    "kraina": "bagno",
    "sklep": "set_kitsune",
-   "model": false
+   "stroj_kota": "kitsune_pas",
+   "model": true
   },
   {
    "id": "kitsune_buty",
@@ -380,7 +384,8 @@
    "set_en": "Kitsune",
    "kraina": "bagno",
    "sklep": "set_kitsune",
-   "model": false
+   "stroj_kota": "kitsune_buty",
+   "model": true
   },
   {
    "id": "prism_helm",
@@ -418,7 +423,8 @@
    "set_en": "Prism Archmage",
    "kraina": "bagno",
    "sklep": "set_prism",
-   "model": false
+   "stroj_kota": "prism_helm",
+   "model": true
   },
   {
    "id": "prism_zbroja",
@@ -456,7 +462,8 @@
    "set_en": "Prism Archmage",
    "kraina": "bagno",
    "sklep": "set_prism",
-   "model": false
+   "stroj_kota": "prism_zbroja",
+   "model": true
   },
   {
    "id": "prism_rekawice",
@@ -493,7 +500,8 @@
    "set_en": "Prism Archmage",
    "kraina": "bagno",
    "sklep": "set_prism",
-   "model": false
+   "stroj_kota": "prism_rekawice",
+   "model": true
   },
   {
    "id": "prism_pas",
@@ -531,7 +539,8 @@
    "set_en": "Prism Archmage",
    "kraina": "bagno",
    "sklep": "set_prism",
-   "model": false
+   "stroj_kota": "prism_pas",
+   "model": true
   },
   {
    "id": "prism_buty",
@@ -568,7 +577,8 @@
    "set_en": "Prism Archmage",
    "kraina": "bagno",
    "sklep": "set_prism",
-   "model": false
+   "stroj_kota": "prism_buty",
+   "model": true
   }
  ]
 }

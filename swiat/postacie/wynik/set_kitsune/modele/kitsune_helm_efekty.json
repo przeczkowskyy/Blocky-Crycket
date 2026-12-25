@@ -1,0 +1,20 @@
+{
+ "id": "kitsune_helm",
+ "nazwa": "Kaptur z Lisią Maską",
+ "set": "Kitsune",
+ "klasa": "zwiadowca",
+ "rzadkosc": "legendary",
+ "kolor_efektu": "24C8BC",
+ "kolor_efektu2": "F46228",
+ "efekty": "aura",
+ "zaczepy": {
+  "Efekt_Iskry": {
+   "pos": [
+    0.0,
+    3.9,
+    0.0
+   ]
+  }
+ },
+ "czesci": {}
+}

@@ -1,5 +1,5 @@
 --[[
-	DaneStrojow — WYGENEROWANE przez swiat/stroje_proba/dane.py (nie edytuj ręcznie), skrót bbd73ec0febd.
+	DaneStrojow — WYGENEROWANE przez swiat/stroje_proba/dane.py (nie edytuj ręcznie), skrót 4db2f69a807d.
 	Źródła: swiat/postacie/przedmioty.json, moduły bohaterów (cialo(), przedmioty()), ustawienia.json;
 	przedmioty stopni (swiat/postacie/stopnie.py, sklep_przedmioty.json) w modułach DaneStrojowLas, DaneStrojowBagno, DaneStrojowDzungla — scalane na końcu.
 	Bryła = { kształt (0 klocek, 1 kula, 2 walec, 3 klin, 4 narożnik), nazwa, x, y, z, rx, ry, rz, sx, sy, sz,
@@ -13,7 +13,7 @@ end
 
 local D = {}
 D.wersja = 1
-D.skrot = "bbd73ec0febd"
+D.skrot = "4db2f69a807d"
 D.kontener = "StrojeProba"
 D.atrybut = "StrojProba_"
 D.dobor = "klasa"
@@ -648,6 +648,7 @@ D.klasy["zwiadowca"] = {
 				"bagno_trzcinowy_luk",
 				"klasyk_zwiadowca_bagno_sztylet",
 				"bagno_luk_wazki",
+				"kitsune_bron",
 				"bagno_luk_rechotka",
 				"legenda_lowca_ognikow",
 				"dzungla_luk_z_mapa",
@@ -934,6 +935,7 @@ D.klasy["mag"] = {
 				"bagno_kostur_zarodnikow",
 				"klasyk_kot_mag_bagno_kostur",
 				"bagno_kostur_swietlikow",
+				"prism_bron",
 				"bagno_kostur_bulgotnika",
 				"legenda_arcydruid",
 				"dzungla_kij_do_selfie",
@@ -3070,6 +3072,22 @@ D.przedmioty["bagno_luk_wazki"] = {
 	},
 }
 D.przedmioty["bagno_luk_wazki"].segmenty = {}
+D.przedmioty["kitsune_bron"] = {
+	nazwa = "Foxfire Bow",
+	slot = "Weapon",
+	kategoria = "Weapons",
+	cialo = "dowolne",
+	klasy = { "zwiadowca" },
+	ukrywa = {},
+	akcesorium = {
+		nazwa = "kitsune_bron",
+		zaczep = "LeftGripAttachment",
+		chwyt = "luk",
+		lapa = "lewa",
+		kot = { zaczep = "LeftGripAttachment", pos = { 0, 0, 0.08 }, rot = { 66.22, 115.09, 33.35 } },
+	},
+}
+D.przedmioty["kitsune_bron"].segmenty = {}
 D.przedmioty["bagno_luk_rechotka"] = {
 	nazwa = "Croaker Bow",
 	slot = "Weapon",
@@ -3615,6 +3633,22 @@ D.przedmioty["bagno_kostur_swietlikow"] = {
 	},
 }
 D.przedmioty["bagno_kostur_swietlikow"].segmenty = {}
+D.przedmioty["prism_bron"] = {
+	nazwa = "Prism Staff",
+	slot = "Weapon",
+	kategoria = "Weapons",
+	cialo = "dowolne",
+	klasy = { "mag" },
+	ukrywa = {},
+	akcesorium = {
+		nazwa = "prism_bron",
+		zaczep = "RightGripAttachment",
+		chwyt = "drzewce",
+		lapa = "prawa",
+		kot = { zaczep = "KosturAttachment", pos = { -0.12, 0.03, 0 }, rot = { -90, 5, 0 } },
+	},
+}
+D.przedmioty["prism_bron"].segmenty = {}
 D.przedmioty["bagno_kostur_bulgotnika"] = {
 	nazwa = "Bubbler's Staff",
 	slot = "Weapon",

@@ -229,8 +229,8 @@ Decyzje Pawła: jajko 99 / 449 / 799 R$, set 499 R$ za klasę z możliwością u
 | 10 STARCANDY EGGS | 799 | 3751572513 | wyłączony ze sprzedaży |
 | DEMIGOD (karnet) | 399 | 2130163890 | wyłączony ze sprzedaży |
 | LIONHEART SET (karnet) | 499 | 2133114675 | wyłączony ze sprzedaży |
-| KITSUNE SET (karnet) | 499 | 2133078747 | wyłączony; brak modeli 3D |
-| PRISM ARCHMAGE SET (karnet) | 499 | 2133376699 | wyłączony; brak modeli 3D |
+| KITSUNE SET (karnet) | 499 | 2133078747 | wyłączony ze sprzedaży |
+| PRISM ARCHMAGE SET (karnet) | 499 | 2133376699 | wyłączony ze sprzedaży |
 
 Sprzedaż włącza się po publikacji gry, za zgodą Pawła: `python tools/produkty_roblox.py sprzedaz-wlacz`. Do tego czasu przyciski pokazują COMING SOON.
 

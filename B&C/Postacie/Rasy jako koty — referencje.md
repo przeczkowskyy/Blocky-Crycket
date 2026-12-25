@@ -58,7 +58,7 @@ Paweł 24.12 (czat): sprawdzić wszystkie przedmioty na jednym przykładowym mod
 
 - **Wniosek:** żadnego z tych zestawów nie trzeba przerabiać. Elf jest już w Studio, więc jego dwa przypadki obejrzeć przy próbie w walce.
 - **41 pozostałych zestawów:** obejrzane w Studio na stojąco, z przodu i z tyłu, na sześciu kotach (człowiek ma komplet z przymiarki); nic nie przebija. W ruchu ich nie sprawdzano.
-- **Niesprawdzone:** sety premium Lionheart, Kitsune i Prism (jeszcze bez modeli w grze).
+- **Sety premium Lionheart, Kitsune i Prism:** obejrzane w Play na siedmiu rasach 24–25.12.2026, nic nie przebija na stojąco.
 - **Narzędzie:** `python swiat/postacie/przymiarka_v3.py` (bez argumentów pokazuje polecenia). Wyniki: `wynik/koty_ras_v3/przymiarka_czlowiek_zbroje.json` i `przymiarka_czlowiek_bronie.json` (broń liczona przed przedłużeniem uchwytów kołczanów).
 
 - **Pliki:** `swiat/postacie/koty_ras_v3_rasy.py` (uruchamianie), `koty_ras_v3_wspolne.py` (wspólne części), `koty_ras_v3_<rasa>.py`. Referencje: `assets/raw/RasyKoty/styl_v3/`, poza repozytorium; ork według arkusza Pawła z listopada.

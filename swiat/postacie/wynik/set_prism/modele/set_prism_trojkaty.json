@@ -1,0 +1,29 @@
+{
+ "prism_helm": {
+  "Helm": 4032,
+  "Swiec_Blysk": 48
+ },
+ "prism_zbroja": {
+  "Klata": 3086,
+  "Swiec_Blysk": 16,
+  "Naramiennik": 1226,
+  "Rekaw": 256,
+  "Mankiet": 252,
+  "Dol": 1072,
+  "Plaszcz": 356,
+  "Plaszcz_Dol": 716
+ },
+ "prism_rekawice": {
+  "Rekawica": 2340,
+  "Swiec_Blysk": 16
+ },
+ "prism_pas": {
+  "Pas": 2074,
+  "Swiec_Blysk": 16
+ },
+ "prism_buty": {
+  "But_Golen": 1230,
+  "But_Stopa": 1576,
+  "Swiec_Blysk": 16
+ }
+}

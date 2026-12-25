@@ -1,0 +1,12 @@
+{
+ "id": "kitsune_rekawice",
+ "nazwa": "Rękawiczki Lisich Łap",
+ "set": "Kitsune",
+ "klasa": "zwiadowca",
+ "rzadkosc": "legendary",
+ "kolor_efektu": "24C8BC",
+ "kolor_efektu2": "F46228",
+ "efekty": "aura",
+ "zaczepy": {},
+ "czesci": {}
+}

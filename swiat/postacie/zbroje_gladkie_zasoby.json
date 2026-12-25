@@ -5613,5 +5613,141 @@
     "asset": "117573851867807",
     "moderacja": "Approved",
     "use": true
+  },
+  "kitsune_helm": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/set_kitsune/modele/kitsune_helm_cien.glb",
+    "sha256": "c30594216cbdb956d15a984edaedfd80adf54d256317363a0f7b2b37615905a4",
+    "czas": "2026-12-25 00:34",
+    "operacja": "acb54ef4-7869-4a14-a281-28b24febcf63",
+    "asset": "114622173537073",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "kitsune_zbroja": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/set_kitsune/modele/kitsune_zbroja_cien.glb",
+    "sha256": "ca6657a8a06dc214a5b7dea2dc04e925f81385a47290ee062bd81e823e4b816f",
+    "czas": "2026-12-25 00:53",
+    "poprzednie": [
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/set_kitsune/modele/kitsune_zbroja_cien.glb",
+        "sha256": "58fbe37f61e4b190442e246f5401c086923674065e72ba310c69f4dde9c00521",
+        "czas": "2026-12-25 00:34",
+        "operacja": "31ecf1b4-deeb-410c-8b25-203875291c21",
+        "asset": "92875859909016",
+        "moderacja": "Approved",
+        "use": true
+      }
+    ],
+    "operacja": "f4836d8d-f536-413d-bade-0d2c447dc1f6",
+    "asset": "130974260193664",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "kitsune_rekawice": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/set_kitsune/modele/kitsune_rekawice_cien.glb",
+    "sha256": "6a5768921f06f0b3016b1acb9288b6cdc3ab0d15d036a5f04b30bf67845b360d",
+    "czas": "2026-12-25 00:53",
+    "poprzednie": [
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/set_kitsune/modele/kitsune_rekawice_cien.glb",
+        "sha256": "fbcb5af005ad13e6d6b26d8141049a757af3161e34456f2fe40b1229381720a9",
+        "czas": "2026-12-25 00:34",
+        "operacja": "b7016fe0-7444-49d3-ad1d-2d1710b75c7a",
+        "asset": "114263103986885",
+        "moderacja": "Approved",
+        "use": true
+      }
+    ],
+    "operacja": "3553b11a-ed21-4f7c-8dbc-f525904a74e1",
+    "asset": "93012346178694",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "kitsune_pas": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/set_kitsune/modele/kitsune_pas_cien.glb",
+    "sha256": "ec07714c065bf957d54058288c50bf77465f72f090059e52b7a6c9560001f68b",
+    "czas": "2026-12-25 00:34",
+    "operacja": "58501fbc-e010-458b-899c-1428ad1031de",
+    "asset": "126307673083646",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "kitsune_buty": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/set_kitsune/modele/kitsune_buty_cien.glb",
+    "sha256": "61660e0fe7715532b962f427951c11c2ab284040280dbd90a62f916822c18d5f",
+    "czas": "2026-12-25 00:53",
+    "poprzednie": [
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/set_kitsune/modele/kitsune_buty_cien.glb",
+        "sha256": "1d29386f145fb118f6b930940a4b6c622d30584edfdffa99c83d7d852e9919a4",
+        "czas": "2026-12-25 00:34",
+        "operacja": "806bafb3-4cd5-4e2c-aad2-5e987234b6e1",
+        "asset": "132329084907947",
+        "moderacja": "Approved",
+        "use": true
+      }
+    ],
+    "operacja": "508fdf12-a357-4fd3-9ba8-07272f0fc8f0",
+    "asset": "101492419973377",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "prism_helm": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/set_prism/modele/prism_helm_cien.glb",
+    "sha256": "a8d740bc97a32eadc26312986e89bde8d32b9663ecf60ea55b4d4ecdb44ffc7a",
+    "czas": "2026-12-25 00:35",
+    "operacja": "4d386d7c-0130-4ff3-a40c-957e6b6dca69",
+    "asset": "140445301766865",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "prism_zbroja": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/set_prism/modele/prism_zbroja_cien.glb",
+    "sha256": "e65ce2e7bc0f2b7e3233681f84844cf3d27f81efa7ed47aca908f2a615a9e592",
+    "czas": "2026-12-25 00:35",
+    "operacja": "defc8241-3522-40e5-90d3-781ddc84da22",
+    "asset": "102793874467094",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "prism_rekawice": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/set_prism/modele/prism_rekawice_cien.glb",
+    "sha256": "7f6be66268ce2ee96fbf2fbf9f3e171bf21a7dce22d4e4ece8e6113d255a9d63",
+    "czas": "2026-12-25 00:35",
+    "operacja": "59cced68-c3c6-4225-8635-1ed5958f95b1",
+    "asset": "110094603859894",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "prism_pas": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/set_prism/modele/prism_pas_cien.glb",
+    "sha256": "2f50f72c82ed231fdd79ef40436c1587ec91ef556fdde487d42c41a20b2a3bbd",
+    "czas": "2026-12-25 00:35",
+    "operacja": "3dd7d703-0361-48e4-a3fa-71e88ef97200",
+    "asset": "128247370714455",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "prism_buty": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/set_prism/modele/prism_buty_cien.glb",
+    "sha256": "3afa3fde6ff8f3a4a31ae92bed9463088ac335019a731a2b3fef99b98105d0e9",
+    "czas": "2026-12-25 00:35",
+    "operacja": "1905d7a8-f101-4df7-9f6f-45b054e6a16c",
+    "asset": "109967715025194",
+    "moderacja": "Approved",
+    "use": true
   }
 }

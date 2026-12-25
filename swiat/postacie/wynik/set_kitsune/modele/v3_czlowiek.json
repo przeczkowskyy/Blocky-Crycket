@@ -1,0 +1,22 @@
+{
+ "przebicia": [
+  [
+   "kitsune_helm/Helm",
+   "Wasy",
+   0.023,
+   [
+    1.02,
+    2.52,
+    0.77
+   ]
+  ]
+ ],
+ "gorzej": [],
+ "odslania": [],
+ "powlok": 20,
+ "luk": [
+  0.181,
+  0.101,
+  "chod_luk:15"
+ ]
+}
