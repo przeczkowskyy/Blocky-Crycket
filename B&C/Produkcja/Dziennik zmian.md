@@ -10,6 +10,7 @@ Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i n
 - **Po co:** gra ma być publiczna ok. 27.12, a gotowa zapowiedź kończy się napisem „COMING SOON”, więc w dniu premiery byłaby nieaktualna.
 - **Zrobione:** druga wersja zapowiedzi „In this town” z planszą „OUT NOW, PLAY FREE ON ROBLOX, SEARCH: CATCRAFTIA”. Reszta filmu bez zmian. Czeka na ocenę w zakładce Marketing; wrzucić dopiero po publikacji gry.
 - **Lista kroków (`propozycja`):** [[Dzień premiery — kroki marketingu (propozycja)]] zbiera bio, zapowiedź, promocję, twórców i odcinek 3 w jednej tabeli z godzinami. Agent poleca kupić promocję na zapowiedź, nie na odcinek serialu.
+- **Odcinek 1 po 7 godzinach:** 24 400 wyświetleń, ale 12 polubień i 2 obserwujących. Promocja z celem „więcej wyświetleń” niczego nie zostawia, więc przy odcinku 2 agent poleca cel „więcej obserwujących”. Szczegóły w [[Wyniki klipów]].
 - **Do sprawdzenia przez człowieka:** strona Roblox z zasadami używania nazwy i logo nie otwiera się narzędziom agenta.
 - **Pliki:** `swiat/zapowiedz_film/montuj.py` (napisy planszy nad cieniem), [[Zapowiedź gry — In this town (scenariusz, propozycja)]], [[00 Marketing]], [[Zadania]].
 

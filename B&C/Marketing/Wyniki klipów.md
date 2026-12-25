@@ -17,12 +17,12 @@ tags: [marketing, wyniki, metryki]
 ## Klipy
 | Data | Klip | Format | Postać | TikTok (wyśw.) | Instagram (wyśw.) | Uwagi |
 |---|---|---|---|---|---|---|
-| 2026-12-24 | Serial, odcinek 1: The Gate Took My Dad | historia w odcinkach | — | 4329 po 40 minutach (24.12, 22:07); 3 polubienia, 0 komentarzy, 0 udostępnień | — | [film](https://www.tiktok.com/@blocky.crycket.st/video/7722969644004429089), wgrany przez Karola 24.12 o 21:26; promocja TikToka za 6 €, więc nie wiadomo, ile wyświetleń jest kupionych; etykieta AI włączona (potwierdził Karol, 25.12); pierwszy komentarz 25.12 ok. 0:35, żart o kocie „Mittens”; liczby po 48 godzinach: 26.12 wieczorem |
+| 2026-12-24 | Serial, odcinek 1: The Gate Took My Dad | historia w odcinkach | — | 24 400 (25.12, 4:14); 12 polubień, 3 komentarze, 0 udostępnień, 1 zapis; na profilu 2 obserwujących. Po 40 minutach (24.12, 22:07): 4329 wyświetleń i 3 polubienia | — | [film](https://www.tiktok.com/@blocky.crycket.st/video/7722969644004429089), wgrany przez Karola 24.12 o 21:26; promocja TikToka za 6 €, więc nie wiadomo, ile wyświetleń jest kupionych; etykieta AI włączona (potwierdził Karol, 25.12); pierwszy komentarz 25.12 ok. 0:35, żart o kocie „Mittens”; liczby po 48 godzinach: 26.12 wieczorem |
 
 > **Promocja a progi:** wyświetlenia kupione nie liczą się do progów próby. Porównujemy tylko ruch zwykły (w statystykach filmu: źródła ruchu, „Dla Ciebie”) oraz to, ile osób ogląda do końca i zaczyna obserwować.
 
 ### Ustawienia płatnej promocji (propozycja agenta, 25.12.2026)
-- **Do premiery gry:** cel „więcej obserwujących”, a nie „więcej wyświetleń”. Serial żyje z tego, że widz zobaczy następny odcinek. Odcinek 1 zebrał 4329 wyświetleń, ale tylko 3 polubienia; część tych wyświetleń jest kupiona, więc same wyświetlenia mało mówią.
+- **Do premiery gry:** cel „więcej obserwujących”, a nie „więcej wyświetleń”. Serial żyje z tego, że widz zobaczy następny odcinek. Odcinek 1 miał 25.12 o 4:14 24 400 wyświetleń, ale tylko 12 polubień (0,05%) i 2 obserwujących. Większość wyświetleń pochodzi więc pewnie z promocji i niczego nam nie zostawia.
 - **Od dnia premiery:** cel „więcej wizyt na stronie” z linkiem do gry w Roblox. Wtedy płacimy za wejścia do gry, a nie za oglądanie.
 - **Odbiorcy ustawieni ręcznie:** kraje anglojęzyczne (USA, Wielka Brytania, Kanada, Australia), wiek 18–24 i 25–34, zainteresowanie grami. Film jest po angielsku, a nowa gra jest widoczna dopiero od 16 lat ze sprawdzonym wiekiem.
 - **Kwota:** 6 € na odcinek wystarcza do próby. Podbijać odcinek, który sam trzyma widza do końca; promocja nie naprawi słabego.
