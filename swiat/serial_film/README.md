@@ -36,7 +36,7 @@ Jedno ujęcie od nowa: usuń folder `uNN` i puść `render.sh` z numerem ujęcia
 | `sklej.sh` | łączy kawałki filmu (`montazN.py … --od … --do …`) klatka w klatkę i dokłada całą ścieżkę dźwiękową; dzięki temu montaż idzie już w trakcie renderu |
 | `odsluch.py`, `odsluch2.py`, `odsluch3.py` | film do odsłuchu: dźwięk i opis ujęcia na ekranie, zanim powstanie obraz; `odsluch.py` jest wspólny |
 | `czasy3.py`, `dzwiek3.py` | odcinek 3: chwile zdarzeń i ścieżka dźwiękowa; obraz w przygotowaniu |
-| `kontrola1.py`, `tablica.py`, `proby.sh`, `render.sh` | sprawdzanie i render |
+| `kontrola1.py`, `tablica.py`, `proby.sh`, `render.sh` | sprawdzanie i render; `kontrola1.py --film <gotowy.mp4>` pilnuje, żeby po sklejeniu kawałków każde cięcie wypadało w swojej klatce |
 | `kolizje1.py` | wykrywacz przenikania brył bez renderu (10–70 s na ujęcie): puścić przed pełnym renderem; `widać n/m` = w ilu klatkach miejsce jest w kadrze i niezasłonięte, `--kl 5,9` wybrane klatki, `--gdzie` punkt w scenie |
 | `skoki1.py` | wykrywacz szarpnięć bez renderu (3–25 s na ujęcie): skok części ciała, rekwizytu albo kamery w jednej klatce, ślizgająca się stopa, zamarła głowa, bryła pojawiająca się w kadrze |
 | `oczy1.py` | czy widać twarze, bez renderu (10–40 s na ujęcie): oko ucięte krawędzią, zasłonięte pyłkiem, bronią albo łapą, oczy i pyszczek pod napisem |

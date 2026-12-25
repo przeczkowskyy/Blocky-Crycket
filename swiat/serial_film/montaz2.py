@@ -181,7 +181,7 @@ def main():
         for s, p in zip(A[i + 1::2], A[i + 2::2]):
             Image.fromarray(klatka(int(round(float(s) * KL)))).save(p, quality=92)
         return
-    f0, f1 = int(float(opcja("--od", "0")) * KL), int(round(float(opcja("--do", str(CZAS))) * KL))
+    f0, f1 = int(round(float(opcja("--od", "0")) * KL)), int(round(float(opcja("--do", str(CZAS))) * KL))
     cmd = ["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", "%dx%d" % (SZ, WY), "-r", str(KL), "-i", "-",
            "-ss", "%.4f" % (f0 / KL), "-i", os.path.join(M, "muzyka", "s1e2", "sciezka.wav"), "-t", "%.4f" % ((f1 - f0) / KL),
            "-c:v", "libx264", "-preset", "medium", "-crf", opcja("--crf", "17"), "-pix_fmt", "yuv420p", "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709",

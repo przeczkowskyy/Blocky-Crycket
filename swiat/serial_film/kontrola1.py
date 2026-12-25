@@ -3,9 +3,12 @@
 """Kontrola klatek odcinka przed montażem (numer odcinka w ODC, domyślnie 1).
 
     python -B swiat/serial_film/kontrola1.py <katalog klatek> [--plansze <folder>] [ujęcia…]
+    python -B swiat/serial_film/kontrola1.py --film <gotowy.mp4>
 
 Sprawdza: komplet klatek, rozmiar pliku, czarne klatki, skoki jasności (piorun i cięcie światła są na liście oczekiwanych)
 i pojedyncze klatki odstające od sąsiadów. Z --plansze zapisuje arkusz 24 klatek na ujęcie do przejrzenia okiem.
+Z --film sprawdza gotowy film: czy każde cięcie wypada w swojej klatce (powtórzona klatka na złączu kawałków przesuwa resztę
+obrazu względem dźwięku), czy nie ma klatek powtórzonych i czarnych.
 """
 import glob
 import os
@@ -68,9 +71,33 @@ def ujecie(q):
     return " · ".join(w), len(jest) == N
 
 
+def film(p):
+    import cv2
+    c, m = cv2.VideoCapture(p), []
+    while True:
+        ok, f = c.read()
+        if not ok:
+            break
+        m.append(cv2.resize(f, (54, 96), interpolation=cv2.INTER_AREA).astype(np.int16))
+    d = [0.0] + [float(np.abs(a - b).mean()) for a, b in zip(m[1:], m)]
+    kon = int(round(UJECIA[-1][2] * KL))                                              # dalej tylko nieruchoma plansza końcowa
+    w = []
+    for nr, od, _, _ in UJECIA[1:]:
+        k = int(round(od * KL))
+        j = max(range(max(1, k - 4), min(len(d), k + 5)), key=lambda i: d[i])
+        if j != k:
+            w.append("ujęcie %d: %+d" % (nr, j - k))
+    po = [i for i in range(1, min(kon, len(d))) if d[i] < 0.02]
+    cz = [i for i in range(min(kon, len(m))) if m[i].mean() < 3]
+    print("klatek %d · cięcia nie na miejscu: %s · powtórzone klatki: %s · czarne: %s" % (len(m), ", ".join(w) or "brak", po[:12] or "brak", cz[:12] or "brak"))
+    return not w and not po and not cz
+
+
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
     A = sys.argv[1:]
+    if A[0] == "--film":
+        sys.exit(0 if film(A[1]) else 2)
     pls = A[A.index("--plansze") + 1] if "--plansze" in A else None
     if pls:
         os.makedirs(pls, exist_ok=True)

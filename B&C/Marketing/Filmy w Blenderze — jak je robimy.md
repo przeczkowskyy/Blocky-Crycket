@@ -93,6 +93,7 @@ tags: [marketing, film, blender, serial, know-how, pipeline]
 - **Kierunek patrzenia sprawdzić na klatce.** Gdy kamera stoi po drugiej stronie, znak kąta się odwraca: Blocky w dwóch ujęciach odwracał się od kota zamiast do niego.
 - **Twarze i napisy liczy `oczy1.py`:** oko ucięte krawędzią kadru, zasłonięte bronią albo łapą, pyszczek pod napisem.
 - **Jasność porównywać z poprzednim odcinkiem,** na klatkach po obróbce koloru (średnia i mediana środka kadru). Za ciemne ujęcia rozjaśniać światłem w scenie, a nie korekcją.
+- **Koniec pracy też przećwiczyć na sucho.** Skrypt, który skleja film, puścić na ośmiu małych sztucznych kawałkach, zanim powstanie obraz. Próba wykryła, że trzy złącza powtarzałyby klatkę i pod koniec filmu obraz spóźniałby się o 0,125 s. `kontrola1.py --film` sprawdza to teraz na gotowym pliku.
 
 ## Scenariusze: lekcje z pisania całego sezonu (25.12.2026)
 - **Czas liczy skrypt.** Liczba słów podzielona przez zmierzone tempo głosu plus pauzy: narrator 2,75 słowa na sekundę, Crycket 2,6, babcia i tata 2,3, Blocky 2,0, Strażnik 1,8. Kwestia, która nie mieści się w ujęciu, wychodzi od razu, a nie dopiero przy nagraniu.
