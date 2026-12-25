@@ -6,6 +6,14 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-25 11:58 · Claude Code u Karola (pomiar nowych graczy włączony, D-023; w Studio, gra nieopublikowana)
+- **Po co:** od premiery z płatną reklamą chcemy wiedzieć, na którym kroku nowi gracze odpadają. Karol zatwierdził pomiar 13.11, włączenie czekało na publikację.
+- **Zrobione:** skrypt startowy i lejek 23 kroków: wejście, koniec ładowania, wybór klasy i kota, wszystkie kroki samouczka, poziomy 5–50. Do tego średni czas ładowania.
+- **Gdzie to będzie widać:** Creator Hub → gra → Analytics → Funnel, z podziałem na telefon i komputer. Dane ruszą po wydaniu, wykresy odświeżają się do 24 godzin.
+- **Prywatność:** same liczby, bez nazw i identyfikatorów graczy.
+- **Sprawdzone w Studio:** test modułu 422/422, w próbie samouczka nowy gracz zaliczył kroki 1–16 po kolei.
+- **Pliki:** `src/server/TelemetriaStart.server.luau`, `src/client/TelemetriaKlient.client.luau`, [[Telemetria gry]], [[Zadania]].
+
 ## 2026-12-25 11:41 · Claude Code u Karola (marketing: premiera przesunięta na 26.12; nic w grze)
 - **Po co:** Karol 25.12 chce jutro wersję dla wszystkich, reklamę w Roblox i linki do twórców naraz.
 - **Zrobione:** lista kroków premiery ma datę 26.12, osobną część „Dziś” i wiersz o reklamie w Roblox. Odcinek 3 serialu idzie w sieć jutro między 21 a 23.

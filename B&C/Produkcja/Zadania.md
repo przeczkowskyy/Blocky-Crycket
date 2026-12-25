@@ -1054,7 +1054,7 @@ Karol 20.11: „większość jest już zupełnie nieaktualna”. Zadania Blocky 
 - [ ] Pomiar cutscenki i walki na tanim telefonie (≥ 30 klatek/s) — wymaga testowej publikacji albo urządzenia; na komputerze zmierzone · #średni
 - [ ] Usunąć prototyp `Workspace/TestWalki` przed publikacją miejsca: `python swiat/test_walki_roblox/zbuduj.py --usun` · #średni
 - [ ] Łańcuch narzędzi: `rokit.toml` jest w repo (Rojo 7.6.1); każda osoba instaluje Rokit u siebie (agent nie mógł — instalator zablokowany); potem wspólne podniesienie Rojo do 7.7.1 ([[Narzędzia i skille do Roblox]]) · #średni
-- [ ] Włączyć telemetrię gry (decyzja D-023): skrypt startowy z `Telemetria.start()`, publikacja, klucz Open Cloud tylko do odczytu wpisany lokalnie ([[Telemetria gry]]) · #średni
+- [ ] Włączyć telemetrię gry (decyzja D-023): ~~skrypt startowy z `Telemetria.start()`~~ (25.12.2026: gotowy, razem z lejkiem nowych graczy, sprawdzony w próbie samouczka), publikacja, a po niej kontrola w Creator Hub → Analytics → Funnel; klucz Open Cloud tylko do odczytu tylko wtedy, gdy liczby mają być też w panelu ([[Telemetria gry]]) · #średni
 - [x] Wpisać do skilla `/asset` model Nano Banana 2.1 i przepisać prompty [[Mapa teleportacji]] na Glossy Ink (2026-11-14; szablony przepiął Karol 13.11, D-027) · #średni
 - [ ] [[Panel zespołu|Panel]]: lustro tylko-do-odczytu na GitHub Pages (właściciel repo włącza Pages → Source: GitHub Actions, potem uruchamia workflow „Panel — lustro”) · #niski
 - [ ] [[Panel zespołu|Panel]]: podgląd tylko wybranej gry — po wyborze gry zakładka podglądu ma nie pokazywać starych gier; Karol na sesji 21.11 mówił o osobnym serwerze lokalnym na grę i dodał „nieistotne teraz” ([[Sesja główna 2026-11-21 — zapis ustaleń]]) · #niski
