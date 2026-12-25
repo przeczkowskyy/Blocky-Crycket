@@ -70,6 +70,11 @@ Przycisk „Skrót testera: Góry (poziom 65)” w zakładce zapisu; drugie dotk
 - W opublikowanej grze przycisk widzą tylko admini. **Tester potrzebuje wpisu UserId w `ustawienia.json` → `admini`** i ponownej budowy pakietu.
   Uwaga: to pełny panel admina, razem z przymierzalnią i „Nową grą”, ale zmienia tylko zapis tego, kto go używa.
 
+## Wydanie gry
+
+Od 25.12.2026 (Karol: „mamy nadzieję, że nie mają Admin panelu”) `python -B tools/publikacja_bc.py --wydanie` zdejmuje panel z miejsca,
+więc opublikowana gra go nie ma. `--proby` stawia go z powrotem. Wersja dla testerów z panelem: `--wydanie --z-panelem-admina`.
+
 ## Zapis
 
 - **Nowa gra** — wpisz `TAK` i dotknij. Serwer stanu (`swiat/stan_gracza`, `Sygnaly/ZapisAdmina`) najpierw kopiuje

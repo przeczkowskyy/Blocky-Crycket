@@ -17,8 +17,14 @@ end
 
 local last: { [Player]: number } = {}
 
+-- Karol 25.12.2026 (zadanie: najpierw zapis gracza): dopóki zapis się wczytuje (StanGraczaWczytany == false), wyboru nie
+-- przyjmujemy — zapis i tak ustawi klasę i rasę wracającego gracza, a wybór sprzed wczytania pokazałby mu grę „od zera”
+local function zapisWToku(player: Player): boolean
+	return player:GetAttribute("StanGraczaWczytany") == false
+end
+
 ev.OnServerEvent:Connect(function(player: Player, id: unknown)
-	if typeof(id) ~= "string" or not ClassData.byId(id) then
+	if typeof(id) ~= "string" or not ClassData.byId(id) or zapisWToku(player) then
 		return
 	end
 	local now = os.clock()
@@ -47,7 +53,7 @@ if not raceEv then
 end
 local lastRace: { [Player]: number } = {}
 raceEv.OnServerEvent:Connect(function(player: Player, id: unknown)
-	if typeof(id) ~= "string" or not player:GetAttribute("Class") then
+	if typeof(id) ~= "string" or not player:GetAttribute("Class") or zapisWToku(player) then
 		return
 	end
 	local race = RaceData.byId(id)

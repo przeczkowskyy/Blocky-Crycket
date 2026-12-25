@@ -12,7 +12,9 @@ Polecenia (lista i kolejność pakietów: tools/publikacja_bc.json — jedno mie
     python -B tools/publikacja_bc.py --wydanie          # Studio (Edit): wszystkie pakiety z --publikacja, znacznik Wydanie
     python -B tools/publikacja_bc.py --proby            # Studio (Edit): z powrotem wersja do prób (jak przed wydaniem)
     python -B tools/publikacja_bc.py --stan             # Studio: odczyt (Publikacja, strażniki, haczyki) — bez zmian
-    … [--studio <id>] [--tylko pakiet,pakiet]
+    … [--studio <id>] [--tylko pakiet,pakiet] [--z-panelem-admina]
+Od 25.12.2026 (Karol: „mamy nadzieję, że nie mają Admin panelu”) --wydanie zdejmuje z miejsca pakiety z polem
+usun_w_wydaniu (panel admina); --proby stawia je z powrotem. Wersja dla testerów z panelem: --wydanie --z-panelem-admina.
 
 Nic tu nie publikuje i nie zapisuje miejsca: publikację (Plik → Opublikuj) robi człowiek po decyzji, tuż po --wydanie,
 a zaraz po niej --proby. Znacznik `Wydanie` (data) na Workspace/StanGracza pozwala potwierdzić publikację
@@ -475,8 +477,11 @@ def _tryb_edit(studio):
         sys.exit("Studio nie jest w trybie Edit (ktoś gra?) — nic nie zmieniam.\n" + st)
 
 
-def buduj(publikacja, studio=None, tylko=""):
+def buduj(publikacja, studio=None, tylko="", z_panelem=False):
     """--wydanie / --proby: wszystkie pakiety po kolei; przy pierwszym błędzie stop."""
+    def usuwany(p):
+        return bool(publikacja and p.get("usun_w_wydaniu") and not z_panelem)
+
     P = _pakiety(tylko)
     _tryb_edit(studio)
     if publikacja:
@@ -493,7 +498,7 @@ def buduj(publikacja, studio=None, tylko=""):
     klucz = "wydanie" if publikacja else "proby"
     t0 = time.time()
     for p in P:
-        argumenty = list(p[klucz]) + (["--publikacja"] if publikacja else [])
+        argumenty = list(p["usun_w_wydaniu"]) if usuwany(p) else list(p[klucz]) + (["--publikacja"] if publikacja else [])
         kod, wyj, t = _uruchom(p, argumenty, studio, 1800)
         if kod != 0 and "placeId None" in wyj:  # lista okien Studio chwilowo bez placeId — jedna powtórka
             time.sleep(3)
@@ -531,6 +536,11 @@ def buduj(publikacja, studio=None, tylko=""):
     for p in P:
         for k in p["kontenery"]:
             x = w.get(k, {})
+            if usuwany(p):
+                print("%s: %s" % (k, "zdjęty na czas wydania" if x.get("brak") else "DALEJ W MIEJSCU"))
+                if not x.get("brak"):
+                    zle.append("%s: miał być zdjęty na czas wydania" % k)
+                continue
             testowe = [h.split("/")[-1] for h in p.get("haczyki_testowe", [])]
             if x.get("brak"):
                 zle.append("%s: brak kontenera" % k)
@@ -562,6 +572,8 @@ def main():
     g.add_argument("--stan", action="store_true", help="Studio: tylko odczyt")
     ap.add_argument("--studio", default=None, help="studio_id (gdy otwartych jest kilka okien Studio)")
     ap.add_argument("--tylko", default="", help="pakiety po przecinku (domyślnie wszystkie z publikacja_bc.json)")
+    ap.add_argument("--z-panelem-admina", action="store_true",
+                    help="--wydanie: zostaw też pakiety, które zwykle są zdejmowane na czas wydania (panel admina)")
     a = ap.parse_args()
     try:
         if a.sprawdz:
@@ -569,7 +581,7 @@ def main():
         if a.stan:
             stan(a.studio, a.tylko)
             return 0
-        return buduj(a.wydanie, a.studio, a.tylko)
+        return buduj(a.wydanie, a.studio, a.tylko, a.z_panelem_admina)
     except BladWydania as e:
         print("BŁĄD:", e)
         return 2

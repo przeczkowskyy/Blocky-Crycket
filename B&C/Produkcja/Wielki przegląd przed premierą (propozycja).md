@@ -21,10 +21,12 @@ tags: [produkcja, wydanie, optymalizacja, premiera]
 | Wejście do gry | czas ładowania, co wczytuje się na ekranie ładowania, ile danych dostaje każdy gracz | **zrobione 25.12:** ekran ładowania 4,2 s zamiast 13,1 s i zamyka się przy 100%, nie przy 46% ([[Ekran ładowania]]); zostaje pomiar na telefonach testerów |
 | Płynność i pamięć | klatki na sekundę, pamięć i liczba trójkątów w mieście, krainach i walce; po 24–25.12 doszło dużo nowych modeli | czeka na Studio |
 | Pierwsze 10 minut | nowy gracz od wyboru kota do pierwszego peta, na telefonie i komputerze | samouczek 22 na 22 w Studio (25.12); zostaje próba na telefonie |
-| Zapis | wyjście i powrót, szybki powrót, drugie urządzenie | wyjście, powrót i awaria zapisu sprawdzone w Studio (25.12); zostaje drugie urządzenie |
+| Zapis | wyjście i powrót, szybki powrót, drugie urządzenie | wyjście, powrót i awaria zapisu sprawdzone w Studio (25.12); szybki powrót poprawiony: gra czeka na zapis zamiast pokazywać wybór klasy ([[Ekran ładowania]]); zostaje drugie urządzenie |
 | Sklep za Robuxy | każdy produkt daje to, co obiecuje; losowania zgodne z zasadami Roblox | sprawdzone w kodzie: jajko za Robuxy nie ma ukrytej litości, a sklep pyta Roblox o zakaz losowań w kraju gracza; próba zakupów czeka na Studio |
 | Sześć krain | walki, Strażnicy, jajka, wykuwanie i sety każdej krainy | próba walk 111 na 111 i kuźnia 15 na 15 (25.12); pełna próba krain w dużej regresji |
-| Błędy | konsola serwera i gracza po całej regresji, próby oszukiwania serwera | czeka na Studio |
+| Oszukiwanie | czy gracz może wysłać serwerowi coś, za co dostanie nagrodę albo zepsuje grę innym | **przejrzane 25.12:** cały kod serwera, który przyjmuje polecenia od gracza. Dziura jedna: wyjście i powrót odnawiały darmowy rzut u Mistrza Gier — poprawione |
+| Panel admina | kto go widzi | **sprawdzone 25.12:** dwa konta (właściciel gry i konto z komputera Karola). Zalecenie agenta: wyciąć go z wersji na premierę |
+| Błędy | konsola serwera i gracza po całej regresji | czeka na Studio |
 | Tempo i ceny | czy nowe bronie, tarcze, pety i sety z 24–25.12 nie rozjechały balansu | w kolejce |
 
 ## Do załatwienia przez ludzi dziś

@@ -1,0 +1,17 @@
+{
+ "id": "r-20261225-124528-9b43",
+ "tytul": "Wersja 2284 dla testerów: święta, muzyka krain i szybsze wejście do gry",
+ "opis_md": "**Nowa wersja dla testerów jest w Roblox (wersja 2284, 25.12 o 12:38).** Gra dalej jest prywatna. Kto ma ją otwartą, musi wyjść i wejść jeszcze raz.\n\n## Co nowego dla gracza\n- **Święta do 7 stycznia:** śnieg, choinka, czapki i świąteczna wersja każdego utworu (janczary, dzwonki).\n- **Muzyka w Bagnie, Dżungli i Górach.** Wcześniej było tam cicho.\n- **Praca Pawła z 24 i 25 grudnia:** nowe koty, bronie, tarcze, 25 zwierzaków, sety, sklep premium (sprzedaż jeszcze wyłączona), nowe ciosy i uniki.\n- **Szybsze wejście do gry:** ekran ładowania trwa 4 s zamiast 13 s i zamyka się, gdy wszystko jest gotowe.\n\n## Co sprawdzić na telefonie\n- Ile trwa ekran ładowania i czy po wejściu nic nie jest puste ani rozmyte.\n- Czy słychać muzykę w każdej krainie.\n- Czy gra nie zwalnia i nie wyrzuca do pulpitu, zwłaszcza po kilku walkach.\n- Czy okna otwierają się od razu z grafikami.\n\n## Sprawdzone w Studio\n- Samouczek 22 z 22, walki 111 ze 111, kuźnia 15 z 15, zapis gry, event świąteczny 7 z 7, muzyka 8 z 8 i krótka próba całości: wszystko przeszło.\n- Pliki w Studio zgadzają się z GitHubem.\n- Panel admina widzą tylko dwa konta: właściciel gry i konto z komputera Karola. Testerzy go nie zobaczą.\n\n## Co poprawiam teraz, przed premierą\n- Gracz, który wyjdzie i od razu wróci, mógł zobaczyć wybór klasy i 1000 Diamentów, zanim wczytał się jego zapis. Gra poczeka na zapis.\n- Wyjście i powrót odnawiały darmowy rzut u Mistrza Gier. Licznik będzie zapisywany.\n\n## Czego jeszcze nie ma\n- **Zwykłej muzyki walki.** Świąteczna gra już teraz, ale po 7 stycznia walki wrócą do przyciszonej muzyki krainy. Utwory czekają na odsłuch w drugim nagraniu.\n- **Próby na prawdziwym telefonie i z kilkoma graczami naraz.** Po to jest ta wersja.\n\nW pierwszym nagraniu przy każdym utworze słychać najpierw zwykłą wersję, potem świąteczną.",
+ "kto": "Claude (Karol)",
+ "czas": "2026-12-25T12:45:28+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [],
+ "zrzuty": [
+  "zrzut_1.jpg"
+ ],
+ "filmy": [
+  "film_1.mp4",
+  "film_2.mp4"
+ ],
+ "gra": "bc"
+}

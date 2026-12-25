@@ -20,6 +20,11 @@
 	mógł nadpisać zapis. (2) Plansza w zapisie nigdy nie maleje: gra nie ma ruchu wstecz, więc niższa liczba to błąd —
 	zostawiamy zapis, przywracamy atrybuty i piszemy ostrzeżenie. Pilnujemy samej planszy, nie pola: przy przejściu na
 	nową planszę MistrzGier zmienia najpierw planszę, potem pole (na 1).
+
+	Karol 25.12.2026 (poprawki przed premierą): pakiet niesie też licznik rzutów (LICZNIKI: następny darmowy rzut, ile
+	płatnych, kiedy ostatni płatny; czas = os.time()), żeby wyjście i wejście nie dawało nowego darmowego rzutu. Zapis
+	sprzed zmiany nie ma tych pól → licznik 0, czyli darmowy rzut od razu. Po przywróceniu gracz dostaje atrybut
+	MistrzGotowy = true; do tej chwili MistrzGier nie przyjmuje rzutów.
 ]]
 local Players = game:GetService("Players")
 
@@ -28,6 +33,9 @@ local POL = 37 -- = POL w src/server/MistrzGier.server.luau
 local PLANSZ_MAKS = 10000
 local BEZ_STANU_S = 15 -- s: tyle czekamy na kontener StanGracza (potem gra bez zapisu pionka)
 local BEZ_ZAPISU_S = 2 -- s bez atrybutu StanGraczaWczytany = stan gracza bez zapisu (próba w Studio)
+local CZAS_MAKS = 1e11 -- zakres czasu i licznika w zapisie (reszta = zepsuta wartość, pomijamy)
+-- pole pakietu → atrybut gracza (MistrzGier.server.luau)
+local LICZNIKI = { darmowy = "MistrzDarmowy", platnych = "MistrzPlatnych", platny_czas = "MistrzPlatnyCzas" }
 
 local function stanGracza(): Instance?
 	local k = workspace:FindFirstChild("StanGracza")
@@ -58,22 +66,29 @@ end
 local gotowi: { [Player]: boolean } = {}
 
 -- odczyt pakietu: ok = false → nie wiadomo, co jest w zapisie (nie wolno nadpisywać); ok = true i nil → zapisu nie ma
-local function odczytaj(gracz: Player): (boolean, number?, number?)
+local function odczytaj(gracz: Player): (boolean, number?, number?, { [string]: number }?)
 	local f = sygnalDanych()
 	if not f or gracz:GetAttribute("StanGraczaWczytany") == false then
-		return false, nil, nil
+		return false, nil, nil, nil
 	end
 	local ok, d = pcall(function()
 		return (f :: BindableFunction):Invoke("czytaj", gracz, PAKIET)
 	end)
 	if not ok then
 		warn("[MistrzGierZapis] odczyt pionka: " .. tostring(d))
-		return false, nil, nil
+		return false, nil, nil, nil
 	end
 	if type(d) ~= "table" then
-		return true, nil, nil
+		return true, nil, nil, nil
 	end
-	return true, calkowita(d.plansza, 1, PLANSZ_MAKS), calkowita(d.pole, 1, POL)
+	local liczniki: { [string]: number } = {}
+	for pole in LICZNIKI do
+		local v = calkowita(d[pole], 0, CZAS_MAKS)
+		if v then
+			liczniki[pole] = v
+		end
+	end
+	return true, calkowita(d.plansza, 1, PLANSZ_MAKS), calkowita(d.pole, 1, POL), liczniki
 end
 
 -- kolejność jak w MistrzGier (najpierw plansza, potem pole)
@@ -101,8 +116,12 @@ local function zapisz(gracz: Player)
 		przywroc(gracz, zPlansza, zPole or 1)
 		return
 	end
+	local dane: { [string]: number } = { pole = pole, plansza = plansza }
+	for nazwa, atrybut in LICZNIKI do
+		dane[nazwa] = calkowita(gracz:GetAttribute(atrybut), 0, CZAS_MAKS) or 0
+	end
 	local ok, w = pcall(function()
-		return (f :: BindableFunction):Invoke("zapisz", gracz, PAKIET, { pole = pole, plansza = plansza })
+		return (f :: BindableFunction):Invoke("zapisz", gracz, PAKIET, dane)
 	end)
 	if not ok or type(w) ~= "table" or w.ok ~= true then
 		warn("[MistrzGierZapis] zapis pionka: " .. tostring(if ok and type(w) == "table" then w.powod else w))
@@ -136,24 +155,30 @@ local function obsluz(gracz: Player)
 	if not gracz.Parent then
 		return
 	end
-	local znane, plansza, pole = odczytaj(gracz)
+	local znane, plansza, pole, liczniki = odczytaj(gracz)
 	while not znane do
 		task.wait(1)
 		if not gracz.Parent then
 			return
 		end
-		znane, plansza, pole = odczytaj(gracz)
+		znane, plansza, pole, liczniki = odczytaj(gracz)
+	end
+	for nazwa, atrybut in LICZNIKI do
+		local v = liczniki and liczniki[nazwa]
+		if v then
+			gracz:SetAttribute(atrybut, v)
+		end
 	end
 	if plansza and pole then
 		przywroc(gracz, plansza, pole)
 	end
 	gotowi[gracz] = true
-	gracz:GetAttributeChangedSignal("MistrzPole"):Connect(function()
-		zapisz(gracz)
-	end)
-	gracz:GetAttributeChangedSignal("MistrzPlansza"):Connect(function()
-		zapisz(gracz)
-	end)
+	gracz:SetAttribute("MistrzGotowy", true)
+	for _, atrybut in { "MistrzDarmowy", "MistrzPlatnych", "MistrzPlatnyCzas", "MistrzPole", "MistrzPlansza" } do
+		gracz:GetAttributeChangedSignal(atrybut):Connect(function()
+			zapisz(gracz)
+		end)
+	end
 	zapisz(gracz) -- pionek ruszony przed wczytaniem (albo pierwszy start) też trafia do pakietu
 end
 

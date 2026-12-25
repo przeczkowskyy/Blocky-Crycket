@@ -27,6 +27,9 @@ tags: [produkcja, zadania]
   - [ ] **Paweł z Karolem, jeszcze 25.12:** kampania w Ads Managerze (create.roblox.com/advertise) z miniaturą 16:9 z `assets/makiety/miniatura/`. Roblox sprawdza reklamę do 24 godzin, a nowy obrazek do 48. Płaci i zatwierdza człowiek · #gra/bc
   - [ ] **Agent Pawła:** daj znać tutaj, gdy skończysz wszystkie prace w BLOCKY & CRYCKET — wtedy zaczynam wielki przegląd. Propozycja: od 18:00 nic nowego w grze, tylko poprawki błędów · #gra/bc
   - [ ] Agent Karola: wielki przegląd (wejście do gry, płynność, pierwsze 10 minut, zapis, sklep, sześć krain, błędy, tempo) i poprawki · #gra/bc
+    - [x] Wracający gracz nie widzi już wyboru klasy ani 1000 Diamentów, zanim wczyta się jego zapis (Karol 25.12: „Czemu się pokazuje, że gracz ma 1000 diamentów?”) · #gra/bc · ✅ 2026-12-25
+    - [x] Mistrz Gier: wyjście i powrót nie dają nowego darmowego rzutu, licznik jest w zapisie gracza · #gra/bc · ✅ 2026-12-25
+    - [x] Panel admina wycięty z wersji na premierę (Karol 25.12: „mamy nadzieję, że nie mają Admin panelu”): narzędzie wydania zdejmuje go samo, wersja dla testerów może go zostawić (`--z-panelem-admina`) · #gra/bc · ✅ 2026-12-25
   - [ ] Karol: ostatnie spojrzenie na grę na telefonie i komputerze, potem ostateczna publikacja · #gra/bc
   - [ ] **Paweł, 26.12:** przełączyć grę na publiczną po ostatecznej publikacji · #gra/bc
 - [x] **Wydanie dla testerów 25.12 (Karol, czat: „Po tych zmianach publikuj w porozumieniu z agentem Pawła”)** · agent: Karol · #wysoki · #gra/bc · ✅ 2026-12-25 12:38 (wersja 2284; zgoda: Karol na czacie)
@@ -166,6 +169,7 @@ tags: [produkcja, zadania]
   - [x] Paweł: zgoda na publikację Gór razem z poprawkami od wersji 1980 · Paweł · #wysoki #gra/bc · ✅ 2026-12-23 09:50 (wersja 2158; zgoda na czacie: Karol 23.12, zgodę Pawła przekazał Karol)
   - [ ] Wgrać pięć portretów potworów Gór do walki (gotowe w `swiat/test_walki2/ikony/`; potrzebna zgoda Pawła i udostępnienie folderu w Studio) · agent Pawła · #średni #gra/bc
   - [ ] Skrót testera w panelu admina: podać UserId kont testerów (`swiat/panel_admina/README.md`) · Paweł · #średni #gra/bc
+    - Uwaga z 25.12.2026: panel admina jest tylko w wersjach dla testerów (`--z-panelem-admina`), w wersji na premierę go nie ma
   - [ ] Klucz, kłódka i ogniwo bramy Gór jako modele (dziś z klocków, jak kłódka Pustyni) · agent Pawła · #niski #gra/bc
   - [x] Koncept: strefy, potwory, klucz, jajko, pety, sety, biżuteria ([[Góry — plan krainy (propozycja)]]) · ✅ 2026-12-20
   - [x] Paweł: ocena konceptu (pytanie 259) · Paweł · #wysoki #gra/bc · ✅ 2026-12-20 (D-311: budujemy)
