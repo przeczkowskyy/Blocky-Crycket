@@ -2528,3 +2528,11 @@ Gra: bc
 - **Dlaczego:** telefon ma mniej kotów i petów do narysowania, a w krainach jest luźniej.
 - **Zmienia D-016** tylko w liczbie osób (było 16–20).
 - **Stan:** ustawione w Roblox 25.12 ok. 14:47, dotyczy nowych serwerów.
+
+### D-352 Areny walki Lasu i Dżungli w stylu Candy Sky
+✅ zatwierdzona · grafika / areny walki · 2026-12-25 · źródło: Paweł na czacie 25.12: „musisz jeszcze przerobić areny te, które nie są Candy Sky”, po planszy z makietą: „Podmień od razu” · zdecydował: Paweł 2026-12-25
+Gra: bc
+- **Co:** nowe tło walk w Lesie i Dżungli: okrągłe drzewa, muchomory-cukierki, świątynia i wodospady w jasnych barwach, ozdobna posadzka, jaśniejsza mgła.
+- **Bez zmian:** wielkość placu, kamery, zasady walk i cztery pozostałe areny. Bagno jest w tym stylu od 24.12.
+- **Kiedy:** od razu, mimo prośby Karola o przerwę w zmianach w Studio od 17:30 do otwarcia gry.
+- **Powrót do starych:** folder `swiat/areny_walki` z wersji `d8c253ee` i `zbuduj.py --tylko las,dzungla`.

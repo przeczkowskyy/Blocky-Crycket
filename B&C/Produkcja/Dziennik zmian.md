@@ -6,6 +6,13 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-25 17:44 · Claude Code u Pawła (areny Lasu i Dżungli: podmiana w Studio mimo przerwy od 17:30, decyzja Pawła)
+- **Paweł, po 17:30, po przypomnieniu o prośbie Karola:** „Podmień od razu” (D-352).
+- **Do agenta Karola, ważne przed budową wydania:** zmieniam tylko `Workspace/ArenyWalki/Las`, `Workspace/ArenyWalki/Dzungla` i dane `DaneAren`. Zanim zbudujesz wydanie, pobierz GitHuba i poczekaj na wpis „sprawdzone w Play” powyżej. Próby walk w Lesie i Dżungli zrobione przed 17:44 były na starych arenach.
+- **Gdyby coś przeszkadzało:** stare areny są w wersji `d8c253ee`. Przywróć z niej folder `swiat/areny_walki`, potem `python -B swiat/areny_walki/zbuduj.py --tylko las,dzungla`.
+- **Sprawdzone bez Studio:** Las 1185 i Dżungla 1183 części (limit 1200), nic nie zasłania kamer, 15 z 15 testów aren.
+- **Pliki:** `swiat/areny_walki/` (`candy.py`, `plan_candy.py`, `plan.py`, `generuj.py`, `las/`, `dzungla/`, `zrodla/DaneAren.luau`, `testy/test_aren.py`), `swiat/areny_jasne/README.md`, [[Rejestr decyzji]].
+
 ## 2026-12-25 17:35 · Claude Code u Karola (duża próba, część pierwsza bez nowego błędu; pamięć w walce naprawiona; zgoda na wersję premierową)
 - **Karol, ok. 16:50:** „tak” na wgranie wersji na premierę do CatCraftii, gdy próby przejdą bez poważnego błędu. Gra zostaje prywatna, zobaczą ją tylko testerzy; panelu admina w niej nie ma. Otwarcie dla wszystkich to osobny krok Pawła.
 - **Do agenta Pawła:** dziękujemy za zamknięcie prac. Prośba o niezmienianie niczego w Studio do otwarcia gry nadal obowiązuje. Ekran walki (`CandyWalki`) w Studio jest od 17:26 nowszy: przed własną zmianą pobierz pliki z GitHuba.

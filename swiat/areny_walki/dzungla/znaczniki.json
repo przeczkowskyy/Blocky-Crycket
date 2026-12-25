@@ -36,68 +36,63 @@
    500.0
   ]
  },
- "czesci": 1198,
+ "czesci": 1183,
  "budzet": 1200,
  "budzet_twardy": 1500,
  "grupy": {
-  "Bliskie": 147,
-  "Dal": 296,
-  "Grunt": 13,
-  "Korony": 40,
+  "Bliskie": 183,
+  "Dal": 227,
+  "Grunt": 15,
+  "Korony": 21,
   "Kulisy": 96,
-  "Obrecz": 36,
-  "Plac": 19,
-  "Sciana": 432,
-  "Swiatynia": 96,
-  "Wodospad": 23
+  "Kwiaty": 54,
+  "Obrecz": 38,
+  "Plac": 54,
+  "Sciana": 338,
+  "Swiatynia": 113,
+  "Wodospad": 44
  },
  "zakres_swiat": {
   "min": [
-   -3236.7,
-   -1.2,
+   -3230.3,
+   -23.8,
    3168.0
   ],
   "max": [
-   -2768.0,
-   48.7,
+   -2769.7,
+   49.4,
    3632.0
   ]
  },
  "postawione": {
   "posag_dzungli": 4,
-  "kepa_parasoli": 18,
-  "kwiat_swiecacy": 11,
-  "swiatynia": 1,
-  "wodospad": 1,
+  "c_lisc": 19,
+  "c_kwiaty": 15,
+  "c_swiatynia": 1,
+  "c_wodospad": 2,
   "kolumna_stojaca": 2,
   "brama_ruin": 1,
-  "drzewo_dzungli": 24,
-  "figowiec": 4,
-  "palma": 5,
-  "lisc_parasol": 5,
-  "kolumna_zlamana": 3,
-  "kanciak_dzungli": 5,
-  "mech_plat": 6,
-  "krzew_dzungli": 2
+  "c_hibiskus": 6,
+  "c_krzak": 24,
+  "c_drzewo": 30,
+  "palma": 8
  },
  "pominiete": {
-  "kamien_obreczy": 3,
-  "kepa_parasoli": 5,
-  "drzewo_dzungli": 1,
-  "kwiat_swiecacy": 6,
-  "kolumna_zlamana": 5,
-  "kanciak_dzungli": 1,
-  "mech_plat": 2,
-  "krzew_dzungli": 5
+  "c_krzak": 28,
+  "c_drzewo": 3,
+  "c_lisc": 5,
+  "palma": 7,
+  "c_kwiaty": 2,
+  "kolumna_zlamana": 28
  },
- "dosuniete": 20,
+ "dosuniete": 40,
  "nastroj": {
-  "Density": 0.34,
+  "Density": 0.22,
   "Offset": 0.16,
-  "Haze": 1.5,
-  "Glare": 0.0,
-  "Color": "8FC79A",
-  "Decay": "4E8A5A"
+  "Haze": 1.0,
+  "Glare": 0.1,
+  "Color": "E2F5E4",
+  "Decay": "B2E0D0"
  },
  "detale": [
   {
@@ -114,13 +109,13 @@
    "kolory": [
     "FF8FB8",
     "FFD84A",
-    "E5392B",
+    "F4524A",
     "FFF6E0"
    ]
   },
   {
    "typ": "ogniki",
-   "n": 10,
+   "n": 8,
    "r": [
     30,
     80
@@ -129,13 +124,13 @@
     1.0,
     7.0
    ],
-   "kolor": "D8FF6A",
+   "kolor": "FFE27A",
    "swiatla": 2
   },
   {
    "typ": "pylki",
    "punkty": "Wodospad",
-   "kolor": "E8FBFF",
+   "kolor": "F4FFFC",
    "tempo": 6
   }
  ],
@@ -158,76 +153,76 @@
     "opcje": {}
    },
    {
-    "rodzina": "kepa_parasoli",
-    "x": 44.05,
-    "z": -6.19,
-    "h": 10.08,
-    "ry": 147.0,
+    "rodzina": "c_lisc",
+    "x": 45.01,
+    "z": -7.13,
+    "h": 10.8,
+    "ry": 338.8,
     "opcje": {}
    },
    {
-    "rodzina": "kepa_parasoli",
-    "x": 43.4,
-    "z": 6.87,
-    "h": 8.4,
+    "rodzina": "c_lisc",
+    "x": 43.37,
+    "z": 7.65,
+    "h": 9.0,
+    "ry": 240.3,
+    "opcje": {}
+   },
+   {
+    "rodzina": "c_lisc",
+    "x": -49.05,
+    "z": 8.65,
+    "h": 9.9,
     "ry": 157.5,
     "opcje": {}
    },
    {
-    "rodzina": "kepa_parasoli",
-    "x": -48.86,
-    "z": 7.74,
-    "h": 9.24,
-    "ry": 8.6,
+    "rodzina": "c_lisc",
+    "x": -47.93,
+    "z": -8.45,
+    "h": 10.8,
+    "ry": 301.4,
     "opcje": {}
    },
    {
-    "rodzina": "kepa_parasoli",
-    "x": -47.78,
-    "z": -7.57,
-    "h": 10.08,
-    "ry": 231.9,
-    "opcje": {}
-   },
-   {
-    "rodzina": "kwiat_swiecacy",
+    "rodzina": "c_kwiaty",
     "x": 25.86,
     "z": 2.72,
     "h": 3.08,
-    "ry": 26.7,
+    "ry": 82.6,
     "opcje": {}
    },
    {
-    "rodzina": "kwiat_swiecacy",
+    "rodzina": "c_kwiaty",
     "x": 26.85,
     "z": -2.82,
-    "h": 2.8,
-    "ry": 69.6,
+    "h": 2.86,
+    "ry": 274.0,
     "opcje": {}
    },
    {
-    "rodzina": "kwiat_swiecacy",
+    "rodzina": "c_kwiaty",
     "x": -25.86,
     "z": 2.72,
-    "h": 2.8,
-    "ry": 235.8,
+    "h": 2.86,
+    "ry": 317.2,
     "opcje": {}
    },
    {
-    "rodzina": "kwiat_swiecacy",
+    "rodzina": "c_kwiaty",
     "x": -26.85,
     "z": -2.82,
     "h": 3.08,
-    "ry": 206.9,
+    "ry": 188.8,
     "opcje": {}
    }
   ],
   "Swiatynia": [
    {
-    "rodzina": "swiatynia",
+    "rodzina": "c_swiatynia",
     "x": -0.0,
     "z": -96.0,
-    "h": 31.2,
+    "h": 36.0,
     "ry": 0.0,
     "opcje": {}
    },
@@ -249,18 +244,18 @@
    },
    {
     "rodzina": "kolumna_stojaca",
-    "x": -45.85,
-    "z": -47.48,
+    "x": -28.47,
+    "z": -63.95,
     "h": 10.23,
-    "ry": 6.6,
+    "ry": 129.1,
     "opcje": {}
    },
    {
     "rodzina": "kolumna_stojaca",
-    "x": -40.26,
-    "z": -59.69,
+    "x": 28.47,
+    "z": -63.95,
     "h": 9.3,
-    "ry": 276.1,
+    "ry": 227.8,
     "opcje": {}
    },
    {
@@ -274,11 +269,69 @@
   ],
   "Wodospad": [
    {
-    "rodzina": "wodospad",
-    "x": 66.88,
-    "z": -60.22,
-    "h": 34.0,
-    "ry": -48.0,
+    "rodzina": "c_wodospad",
+    "x": 66.18,
+    "z": -63.91,
+    "h": 37.0,
+    "ry": -46.0,
+    "opcje": {}
+   },
+   {
+    "rodzina": "c_wodospad",
+    "x": -70.5,
+    "z": -68.08,
+    "h": 27.75,
+    "ry": 46.0,
+    "opcje": {}
+   }
+  ],
+  "Kwiaty": [
+   {
+    "rodzina": "c_hibiskus",
+    "x": -18.97,
+    "z": -62.04,
+    "h": 9.9,
+    "ry": 312.6,
+    "opcje": {}
+   },
+   {
+    "rodzina": "c_hibiskus",
+    "x": 18.99,
+    "z": -62.12,
+    "h": 9.9,
+    "ry": 108.1,
+    "opcje": {}
+   },
+   {
+    "rodzina": "c_hibiskus",
+    "x": -31.92,
+    "z": -55.29,
+    "h": 8.1,
+    "ry": 72.8,
+    "opcje": {}
+   },
+   {
+    "rodzina": "c_hibiskus",
+    "x": 28.62,
+    "z": -45.79,
+    "h": 8.1,
+    "ry": 199.4,
+    "opcje": {}
+   },
+   {
+    "rodzina": "c_hibiskus",
+    "x": 34.98,
+    "z": -1.22,
+    "h": 7.2,
+    "ry": 117.8,
+    "opcje": {}
+   },
+   {
+    "rodzina": "c_hibiskus",
+    "x": -34.98,
+    "z": -1.22,
+    "h": 7.2,
+    "ry": 153.9,
     "opcje": {}
    }
   ]

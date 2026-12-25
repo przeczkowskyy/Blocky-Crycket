@@ -112,7 +112,7 @@ class Logika(unittest.TestCase):
         self.assertTrue(m, "nie znalazłem listy ZRODLA w SerwerWalki2")
         zrodla = ["TestWalki2"] + re.findall(r"([A-Za-z]+) = true", m.group(1))
         # 18.11: pakiet Dżungli dopisał DzunglaPasGra do SerwerWalki2.ZRODLA
-        oczek = {"TestWalki2": "proba", "LasPotwory": "las", "LasPasGra": "las", "BagnoPasGra": "bagno", "DzunglaPasGra": "dzungla",
+        oczek = {"TestWalki2": "proba", "LasPotwory": "las", "LasPasGra": "las", "BagnoPasGra": "bagno", "DzunglaPasGra": "dzungla", "GoryPasGra": "gory",
                  "PustyniaPasGra": "pustynia"}  # 21.12: Karol dopisał PustyniaPasGra (lista w dwóch wierszach)
         self.assertEqual(set(zrodla), set(oczek))
         for z, k in oczek.items():

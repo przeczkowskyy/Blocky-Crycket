@@ -530,4 +530,8 @@ ARENY = {
 }
 
 # źródło walki (nazwa kontenera) → arena; kontener może też mieć atrybut BiomAreny (np. "dzungla") — ma pierwszeństwo
+import plan_candy  # noqa: E402 — Las i Dżungla w stylu Candy Sky (D-352)
+
+plan_candy.nadpisz(ARENY)
+
 ZRODLA = {zrodlo: klucz for klucz, a in ARENY.items() for zrodlo in a["zrodla"]}

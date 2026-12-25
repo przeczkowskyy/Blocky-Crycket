@@ -836,6 +836,7 @@ def main():
     ap = argparse.ArgumentParser(description="Generator aren walki (plan.py → czesci.json, znaczniki.json, DaneAren.luau)")
     ap.add_argument("--tylko", default="", help="klucze aren po przecinku (domyślnie wszystkie)")
     a = ap.parse_args()
+    import candy  # Las i Dżungla: bryły Candy Sky (importuje ten plik, dlatego dopiero tutaj)
     t0 = time.time()
 
     tylko = [k for k in a.tylko.split(",") if k]
@@ -850,7 +851,7 @@ def main():
         t1 = time.time()
         prof = kamery.profil_areny(klucz)
         print("%s: profil kamer %d położeń, r_max %.1f, y_max %.1f" % (klucz, prof.kamer, prof.r_max_kamery, prof.y_max_kamery))
-        b = Budowa(klucz, A, prof).buduj()
+        b = (candy.Candy if klucz in candy.ARENY else Budowa)(klucz, A, prof).buduj()
         os.makedirs(os.path.join(TU, klucz), exist_ok=True)
         d = do_swiata_json(b)
         with open(os.path.join(TU, klucz, "czesci.json"), "w", encoding="utf-8", newline="\n") as f:

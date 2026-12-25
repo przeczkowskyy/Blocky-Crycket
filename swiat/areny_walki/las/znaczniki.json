@@ -37,65 +37,61 @@
    500.0
   ]
  },
- "czesci": 1126,
+ "czesci": 1185,
  "budzet": 1200,
  "budzet_twardy": 1500,
  "grupy": {
-  "Bliskie": 240,
-  "Dal": 296,
-  "Grunt": 13,
-  "Korony": 40,
-  "Kulisy": 47,
-  "Obrecz": 48,
-  "Olbrzymy": 90,
-  "Plac": 6,
-  "Sciana": 343,
-  "Swiatlo": 3
+  "Bliskie": 325,
+  "Dal": 227,
+  "Grunt": 15,
+  "Korony": 27,
+  "Kulisy": 82,
+  "Muchomory": 64,
+  "Obrecz": 44,
+  "Olbrzymy": 50,
+  "Plac": 45,
+  "Sciana": 306
  },
  "zakres_swiat": {
   "min": [
-   -3234.5,
-   -1.2,
-   761.0
+   -3230.3,
+   -22.5,
+   768.0
   ],
   "max": [
-   -2758.6,
-   53.1,
-   1238.8
+   -2769.7,
+   55.8,
+   1232.0
   ]
  },
  "postawione": {
-  "grzyb": 4,
-  "glaz": 2,
-  "krzak": 18,
-  "olbrzym": 6,
-  "promien_swiatla": 3,
-  "drzewo_lasu": 43,
-  "wysepka_lasu": 10,
-  "kepa_grzybow": 3,
-  "paproc": 10,
-  "mech_plat": 12
+  "c_muchomor": 12,
+  "c_glaz": 2,
+  "c_krzak": 31,
+  "c_olbrzym": 5,
+  "c_drzewo": 42,
+  "c_kwiaty": 22,
+  "c_kepa": 10
  },
  "pominiete": {
-  "drzewo_lasu": 36,
-  "wysepka_lasu": 3,
-  "kepa_grzybow": 1,
-  "paproc": 2,
-  "mech_plat": 4
+  "c_drzewo": 4,
+  "c_kwiaty": 11,
+  "c_kepa": 3,
+  "c_krzak": 38
  },
- "dosuniete": 36,
+ "dosuniete": 30,
  "nastroj": {
-  "Density": 0.34,
-  "Offset": 0.18,
-  "Haze": 1.3,
-  "Glare": 0.0,
-  "Color": "CFE3C9",
-  "Decay": "86A889"
+  "Density": 0.22,
+  "Offset": 0.2,
+  "Haze": 1.0,
+  "Glare": 0.1,
+  "Color": "E4F6E8",
+  "Decay": "BFE3D8"
  },
  "detale": [
   {
    "typ": "liscie",
-   "n": 14,
+   "n": 12,
    "r": [
     26,
     60
@@ -105,183 +101,169 @@
     26
    ],
    "kolory": [
-    "E8782A",
-    "F2B83A",
-    "A8D84E",
-    "72BF3A"
+    "FF8FC0",
+    "FFD94A",
+    "A9E86C",
+    "FFF8EA"
    ]
   },
   {
    "typ": "pylki",
-   "punkty": "Swiatlo",
-   "kolor": "FFE9A0",
-   "tempo": 4
+   "punkty": "Muchomory",
+   "kolor": "FFF2B0",
+   "tempo": 3
   }
  ],
  "kotwice": {
   "Kulisy": [
    {
-    "rodzina": "grzyb",
-    "x": 46.25,
-    "z": 1.62,
-    "h": 18.38,
+    "rodzina": "c_muchomor",
+    "x": 46.69,
+    "z": 1.63,
+    "h": 20.06,
     "ry": 200,
     "opcje": {}
    },
    {
-    "rodzina": "grzyb",
-    "x": 51.49,
-    "z": -7.24,
-    "h": 13.12,
+    "rodzina": "c_muchomor",
+    "x": 51.36,
+    "z": -8.13,
+    "h": 13.57,
     "ry": 40,
     "opcje": {}
    },
    {
-    "rodzina": "glaz",
-    "x": 32.28,
-    "z": 5.69,
-    "h": 3.91,
-    "ry": 15,
-    "opcje": {}
-   },
-   {
-    "rodzina": "krzak",
-    "x": 25.96,
-    "z": -1.36,
-    "h": 4.56,
-    "ry": 358.4,
-    "opcje": {}
-   },
-   {
-    "rodzina": "grzyb",
-    "x": -48.42,
-    "z": 1.69,
-    "h": 19.95,
+    "rodzina": "c_muchomor",
+    "x": -49.01,
+    "z": 1.71,
+    "h": 21.83,
     "ry": 20,
     "opcje": {}
    },
    {
-    "rodzina": "grzyb",
-    "x": -55.46,
-    "z": -7.79,
-    "h": 14.18,
+    "rodzina": "c_muchomor",
+    "x": -55.31,
+    "z": -8.76,
+    "h": 14.16,
     "ry": 110,
     "opcje": {}
    },
    {
-    "rodzina": "glaz",
-    "x": -29.54,
-    "z": 5.21,
-    "h": 4.37,
-    "ry": 200,
+    "rodzina": "c_glaz",
+    "x": 37.02,
+    "z": 6.53,
+    "h": 2.88,
+    "ry": 156.6,
     "opcje": {}
    },
    {
-    "rodzina": "krzak",
+    "rodzina": "c_glaz",
+    "x": -29.54,
+    "z": 5.21,
+    "h": 3.24,
+    "ry": 258.3,
+    "opcje": {}
+   },
+   {
+    "rodzina": "c_krzak",
+    "x": 25.96,
+    "z": -1.36,
+    "h": 3.4,
+    "ry": 165.0,
+    "opcje": {}
+   },
+   {
+    "rodzina": "c_krzak",
     "x": -25.94,
     "z": -1.81,
-    "h": 4.18,
-    "ry": 299.0,
+    "h": 3.4,
+    "ry": 103.1,
+    "opcje": {}
+   }
+  ],
+  "Muchomory": [
+   {
+    "rodzina": "c_muchomor",
+    "x": -19.55,
+    "z": -72.96,
+    "h": 23.6,
+    "ry": 20,
+    "opcje": {}
+   },
+   {
+    "rodzina": "c_muchomor",
+    "x": 22.8,
+    "z": -74.59,
+    "h": 29.5,
+    "ry": 70,
+    "opcje": {}
+   },
+   {
+    "rodzina": "c_muchomor",
+    "x": 3.42,
+    "z": -97.94,
+    "h": 17.7,
+    "ry": 0,
+    "opcje": {}
+   },
+   {
+    "rodzina": "c_muchomor",
+    "x": 0.0,
+    "z": 101.04,
+    "h": 25.96,
+    "ry": 0,
     "opcje": {}
    }
   ],
   "Olbrzymy": [
    {
-    "rodzina": "olbrzym",
-    "x": -38.96,
-    "z": -62.36,
-    "h": 36.0,
-    "ry": 20,
+    "rodzina": "c_olbrzym",
+    "x": -42.6,
+    "z": -58.64,
+    "h": 54.6,
+    "ry": 307.2,
     "opcje": {
-     "korona_ku": 58
+     "korona_ku": 60
     }
    },
    {
-    "rodzina": "olbrzym",
-    "x": 16.38,
-    "z": -70.94,
-    "h": 40.5,
-    "ry": 75,
+    "rodzina": "c_olbrzym",
+    "x": 45.0,
+    "z": -53.62,
+    "h": 54.6,
+    "ry": 87.5,
     "opcje": {
-     "korona_ku": 103
+     "korona_ku": 120
     }
    },
    {
-    "rodzina": "olbrzym",
-    "x": 54.05,
-    "z": -42.23,
-    "h": 34.5,
-    "ry": 140,
+    "rodzina": "c_olbrzym",
+    "x": 60.05,
+    "z": 14.97,
+    "h": 52.0,
+    "ry": 31.9,
     "opcje": {
-     "korona_ku": 142
+     "korona_ku": 190
     }
    },
    {
-    "rodzina": "olbrzym",
-    "x": 60.88,
-    "z": 12.94,
-    "h": 31.5,
-    "ry": 200,
+    "rodzina": "c_olbrzym",
+    "x": -56.28,
+    "z": 14.03,
+    "h": 52.0,
+    "ry": 325.6,
     "opcje": {
-     "korona_ku": 192
+     "korona_ku": 350
     }
    },
    {
-    "rodzina": "olbrzym",
-    "x": -54.78,
-    "z": 11.64,
-    "h": 33.0,
-    "ry": 300,
-    "opcje": {
-     "korona_ku": 348
-    }
-   },
-   {
-    "rodzina": "olbrzym",
-    "x": -17.14,
-    "z": 97.2,
-    "h": 39.0,
-    "ry": 10,
+    "rodzina": "c_olbrzym",
+    "x": -45.88,
+    "z": 86.29,
+    "h": 62.4,
+    "ry": 135.5,
     "opcje": {
      "korona_ku": 280
-    }
-   }
-  ],
-  "Swiatlo": [
-   {
-    "rodzina": "promien_swiatla",
-    "x": -48.72,
-    "z": -62.36,
-    "h": 30.0,
-    "ry": 10,
-    "opcje": {
-     "h": 36,
-     "szer": 4.5,
-     "pochyl": 16
-    }
-   },
-   {
-    "rodzina": "promien_swiatla",
-    "x": 42.48,
-    "z": -54.37,
-    "h": 30.0,
-    "ry": 40,
-    "opcje": {
-     "h": 34,
-     "szer": 3.2,
-     "pochyl": 18
-    }
-   },
-   {
-    "rodzina": "promien_swiatla",
-    "x": -54.72,
-    "z": -36.91,
-    "h": 30.0,
-    "ry": -20,
-    "opcje": {
-     "h": 38,
-     "szer": 3.8,
-     "pochyl": 14
     }
    }
   ]
