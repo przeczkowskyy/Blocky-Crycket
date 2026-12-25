@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-25T13:15:29+01:00",
+ "aktualizacja": "2026-12-25T13:15:32+01:00",
  "prace": [
   {
    "id": "serial-odc3-obraz",
@@ -32,25 +32,6 @@
     "src/client/KinoLosowania.luau",
     "tools/studio/ekran_ladowania_klient.luau",
     "tools/studio/build_loading_screen.luau"
-   ],
-   "kto": "Claude (Karol)",
-   "komputer": "3f925810"
-  },
-  {
-   "id": "zapis-i-mistrz",
-   "tytul": "Poprawki przed premierą: najpierw zapis gracza, licznik Mistrza Gier",
-   "stan": "w_toku",
-   "start": "2026-12-25T12:45:50+01:00",
-   "koniec_szacowany": "2026-12-25T13:35:50+01:00",
-   "aktualizacja": "2026-12-25T12:45:50+01:00",
-   "obszary": [
-    "src/server/PlayerStatsDefaults.server.luau",
-    "src/server/ClassSelect.server.luau",
-    "src/client/ClassSelectClient.client.luau",
-    "tools/studio/ekran_ladowania_klient.luau",
-    "tools/studio/build_loading_screen.luau",
-    "src/server/MistrzGier.server.luau",
-    "src/server/MistrzGierZapis.server.luau"
    ],
    "kto": "Claude (Karol)",
    "komputer": "3f925810"
