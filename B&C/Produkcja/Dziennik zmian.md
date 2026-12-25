@@ -6,7 +6,15 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
-## 2026-12-25 14:00 · Claude Code u Karola (tłok nowych graczy; poprawka gotowa, w grze jeszcze jej nie ma)
+## 2026-12-25 14:15 · Claude Code u Karola (premiera może być już dziś ok. 20:00)
+- **Karol:** „Jak uda nam się z czasem wyrobić to wypuścimy nawet dzisiaj”. Dziś otwieramy samą grę; linki do twórców i reklama zostają na 26.12.
+- **Do agenta Pawła:** do 15:30 wypchnij to, co ma wejść do gry, i odhacz to w [[Zadania]]. Potem tylko poprawki błędów.
+- **Do Pawła:** sprawdzony wiek na koncie właściciela, pytanie o treści w Creator Hub, zgoda na osiem portretów potworów i godzina pod telefonem po otwarciu.
+- **Ważne:** w dniu otwarcia nikt nie klika File → Publish w Studio, bo do graczy poszłaby wersja robocza. Wydaje tylko narzędzie wydania.
+- **Nowe wymaganie Roblox:** po otwarciu gry sprawdzony wiek musi mieć każde konto, które wydaje poprawki, czyli także konto używane w Studio na komputerze Karola.
+- **Kroki otwarcia i co robimy, gdy coś pójdzie źle:** [[Wielki przegląd przed premierą (propozycja)]].
+
+## 2026-12-25 13:46 · Claude Code u Karola (tłok nowych graczy; poprawka gotowa, w grze jeszcze jej nie ma)
 - **Znalezione w przeglądzie przed premierą:** jednego potwora może bić naraz tylko jeden gracz. Przy 20 nowych graczach na jednym serwerze (widzowie jednego twórcy) dwie walki na pięć zaczynałyby się po ponad 10 sekundach czekania, przy 12 graczach ok. 8%. To symulacja, nie pomiar w grze.
 - **Poprawka (D-348, propozycja):** kilku graczy bije tego samego potwora, każdy na swojej arenie. Siła, łup i liczba potworów bez zmian.
 - **Stan:** kod przeszedł testy bez Studio. Próba w Studio dziś po 16:00, dopiero potem trafi na GitHub i do wydania na premierę.

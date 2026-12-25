@@ -6,15 +6,47 @@ tags: [produkcja, wydanie, optymalizacja, premiera]
 # Wielki przegląd przed premierą (propozycja)
 
 > [!info] W skrócie
-> Jedna lista od dzisiejszej wersji dla testerów (25.12) do premiery dla wszystkich (26.12). Kolejność jest od Karola, zakres sprawdzania i godziny proponuje agent.
+> Jedna lista od dzisiejszej wersji dla testerów (25.12) do premiery dla wszystkich (26.12, a jeśli zdążymy, już 25.12 ok. 20:00). Kolejność jest od Karola, zakres sprawdzania i godziny proponuje agent.
+
+## Dziś czy jutro
+Karol, 25.12 ok. 14:08: „Jak uda nam się z czasem wyrobić to wypuścimy nawet dzisiaj”. Agent się zgadza pod jednym warunkiem: dziś otwieramy samą grę, a linki do twórców i reklama idą jutro. Noc pokaże pierwsze błędy przy małym ruchu.
+
+**Otwieramy dziś ok. 20:00, gdy wszystko jest odhaczone:**
+- [ ] Paweł: sprawdzony wiek na koncie właściciela gry i odpowiedź na pytanie o treści
+- [ ] Karol: sprawdzony wiek na koncie, którego używa Studio na komputerze Karola (po otwarciu gry Roblox wymaga tego od każdego konta, które wydaje poprawki)
+- [ ] agent Pawła: do 15:30 wypchnięte to, co ma wejść do gry; potem tylko poprawki błędów
+- [ ] agent Karola: przegląd w Studio i duża regresja bez poważnego błędu
+- [ ] Karol: gra obejrzana na telefonie
+- [ ] Paweł jest pod telefonem godzinę po otwarciu
+
+Jeśli o 21:00 czegoś brakuje, otwieramy jutro.
 
 ## Kolejność
 1. **Dziś:** wersja dla testerów. Bez niej nie zmierzymy gry na prawdziwym telefonie.
-2. **Koniec prac:** agent Pawła i agent Karola wypychają to, co skończone. Propozycja agenta: od 18:00 nic nowego w grze, tylko poprawki błędów.
-   - **Nowe areny Lasu, Bagna i Dżungli** (praca agenta Pawła, na razie makieta): propozycja agenta — do gry po premierze, chyba że będą w Studio do 18:00. Wszystko, co wejdzie później, nie przejdzie już dużej próby walk.
+2. **Koniec prac:** agent Pawła i agent Karola wypychają to, co skończone. Propozycja agenta: od 15:30 nic nowego w grze, tylko poprawki błędów (było 18:00, zanim pojawiła się szansa na premierę dziś).
+   - **Nowe areny Lasu, Bagna i Dżungli** (praca agenta Pawła, na razie makieta): propozycja agenta — do gry po premierze, chyba że będą w Studio do 15:30. Wszystko, co wejdzie później, nie przejdzie już dużej próby walk.
 3. **Wielki przegląd** (tabela niżej) i poprawki.
 4. **Karol ogląda grę** na telefonie i komputerze.
-5. **26.12:** ostateczna publikacja → gra publiczna → wejście z telefonu na koncie spoza zespołu → linki do twórców → po kilku godzinach bez poważnych błędów reklama.
+5. **Otwarcie (dziś albo 26.12):** ostateczna publikacja → gra publiczna → wejście z telefonu na koncie spoza zespołu. **26.12:** linki do twórców → po kilku godzinach bez poważnych błędów reklama.
+
+## Otwarcie krok po kroku
+| Kto | Co | Gdzie |
+|---|---|---|
+| agent Karola | wydaje wersję na premierę, bez panelu admina, po „tak” od Karola albo Pawła | `tools/publikacja_bc.py --wydanie`, potem kontrola numeru wersji |
+| Paweł | otwiera grę dla wszystkich | [Creator Hub](https://create.roblox.com/dashboard/creations) → CatCraftia → Publish settings → Manage Audience → Manage access → Public, „Friends” wyłączone → Save Changes |
+| ktoś spoza zespołu, 16+ ze sprawdzonym wiekiem | wchodzi z telefonu: samouczek, jedna walka, wyjście i powrót | link do gry |
+| agent Karola | przez pierwszą godzinę patrzy na wejścia, długość gry, błędy i to, gdzie nowi gracze odpadają | własna telemetria gry, czytana przez Studio |
+
+> [!warning] W dniu otwarcia nikt nie klika File → Publish w Studio
+> Miejsce robocze ma panel admina i narzędzia do prób. Takie kliknięcie wysłałoby je do graczy. Pytanie o treści da się zaznaczyć w Creator Hub: Publish settings → Content ratings → „Get a rating”.
+
+## Gdy coś pójdzie źle
+- **Poprawka:** nowe wydanie, potem Creator Hub → gra → Configurations → Server management → Restart Servers → „Restart only servers with outdated versions”. Gracze sami przechodzą do nowej wersji. Bez tego stary serwer działa dalej, dopóki ktoś na nim gra.
+- **Gra nie działa wcale:** Paweł zmienia ją z powrotem na prywatną, w tym samym miejscu co otwarcie. Może to zrobić tylko konto właściciela.
+- **Powrót do starszej wersji to ostateczność.** Configurations → Places → Version History → Restore nadpisuje też stan roboczy w Studio i sam nic nie publikuje.
+- **Raporty Roblox** (Monitoring: wydajność i błędy) widzi tylko Paweł, a wykresy pojawiają się dopiero od 100 graczy dziennie. Do tego czasu mamy własną telemetrię.
+
+Źródła: [wymagania wydania](https://create.roblox.com/docs/production/publishing/publish-games-and-places), [aktualizacja i restart serwerów](https://create.roblox.com/docs/projects/update-games), [historia wersji](https://create.roblox.com/docs/projects/version-history), [oceny treści](https://create.roblox.com/docs/production/promotion/content-ratings) (stan na 18.12.2026).
 
 ## Co sprawdzam
 | Obszar | Co | Stan |
@@ -29,7 +61,9 @@ tags: [produkcja, wydanie, optymalizacja, premiera]
 | Panel admina | kto go widzi | **sprawdzone 25.12:** dwa konta (właściciel gry i konto z komputera Karola). Zalecenie agenta: wyciąć go z wersji na premierę |
 | Błędy | konsola serwera i gracza po całej regresji | czeka na Studio |
 | Tempo i ceny | czy zmiany od 19.12 (Góry, nowe drzewko, kuźnia, pety, sety) nie rozjechały balansu | **policzone 25.12:** trzy krainy 7,0 h u gracza typowego i 5,2 h u pospiesznego (cel ok. 6 h; 19.12 było 6,9 h i 4,6 h), pięć krain 12,2 h i 8,4 h. W symulacji 30 na 30 graczy każdego stylu kończy grę, cen nie trzeba ruszać. Model nie zna nowego drzewka, więc prawdziwi gracze będą trochę szybsi |
-| Pełny serwer | ile kosztuje telefon rysowanie kotów i petów innych graczy w mieście | czeka na Studio |
+| Pełny serwer | ile kosztuje telefon rysowanie kotów i petów innych graczy w mieście | skrypt pomiaru gotowy, czeka na Studio; tańsze rysowanie dalekich kotów jest przygotowane i wejdzie tylko wtedy, gdy pomiar pokaże, że trzeba |
+| Krainy bez graczy | serwer liczy ruch potworów i wysyła go wszystkim także wtedy, gdy w krainie nikogo nie ma | **kod gotowy 25.12:** kraina bez graczy przez 30 s zasypia i budzi się, zanim gracz dojdzie. Próba i pomiar czekają na Studio |
+| Gracze na jednym teleporcie | kilka osób przeniesionych w to samo miejsce odpycha się nawzajem | **kod gotowy 25.12:** gracze przechodzą przez siebie. Próba czeka na Studio |
 | Tłok nowych graczy | czy widzowie twórcy, którzy wejdą razem na jeden serwer, mają z kim walczyć | **policzone 25.12:** dziś jednego potwora bije naraz tylko jeden gracz. Przy 12 nowych graczach 8% walk zaczyna się po ponad 10 s czekania, przy 20 graczach 41%. Poprawka jest gotowa: kilku graczy bije tego samego potwora, każdy na swojej arenie (D-348, propozycja). W symulacji czekanie spada do zera. Próba czeka na Studio |
 | Osiem nowych potworów | wygląd Dżungli oraz Logsnapa, Hut Toada i Croakleta (Paweł 25.12); są w Studio od 13:12, więc nie ma ich jeszcze w wersji dla testerów | wejdą dopiero z wersją na premierę: wszystkie walki i liczba trójkątów do sprawdzenia w Studio |
 

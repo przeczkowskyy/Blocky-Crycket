@@ -22,10 +22,11 @@ tags: [produkcja, zadania]
   - [ ] Portrety pięciu potworów Gór w walce (Karol: „Ostatni boss nie ma ikony”) — obrazy gotowe w `swiat/test_walki2/ikony`, wgrywa **Paweł** (Karol 24.12: „on wrzuci”): zgoda na ten folder w Studio, potem agent: `ikony_potworow.py wgraj` i moduł `IkonyPotworow` do Studio · #gra/bc
   - [ ] Ikona gry w czapce Mikołaja — Karol wybrał wersję 3, wgrywa **Paweł** (gra jest na koncie Pawła): `assets/makiety/miniatura/ikona_gry_swieta_v1_512.png` · #gra/bc
   - [ ] Po 6 stycznia 2027 przywrócić zwykłą ikonę gry (`assets/makiety/miniatura/ikona_gry_v1.jpg`); śnieg, choinka i czapki znikają same · #gra/bc
-- [ ] **Premiera dla wszystkich 26.12 (Karol, czat 25.12: „jutro byśmy wypuścili już ostateczną wersję dla wszystkich graczy z kampanią reklamową w Roblox”)** — [[Wielki przegląd przed premierą (propozycja)]] · Karol, Paweł, agenci · #wysoki · #gra/bc
-  - [ ] **Paweł, jeszcze 25.12:** sprawdzony wiek na koncie właściciela gry i odpowiedź na pytanie Roblox o treści z ograniczeniem wieku (Studio: File → Publish, albo Creator Hub → gra → Publish settings). Bez tego gry nie da się otworzyć dla wszystkich · #gra/bc
+- [ ] **Premiera dla wszystkich 26.12 (Karol, czat 25.12: „jutro byśmy wypuścili już ostateczną wersję dla wszystkich graczy z kampanią reklamową w Roblox”), a jeśli zdążymy, już 25.12 ok. 20:00 (Karol 25.12, 14:08: „Jak uda nam się z czasem wyrobić to wypuścimy nawet dzisiaj”)** — warunki i kroki: [[Wielki przegląd przed premierą (propozycja)]] · Karol, Paweł, agenci · #wysoki · #gra/bc
+  - [ ] **Paweł, jeszcze 25.12:** sprawdzony wiek na koncie właściciela gry i odpowiedź na pytanie Roblox o treści z ograniczeniem wieku (Creator Hub → gra → Publish settings → Content ratings → „Get a rating”). Bez tego gry nie da się otworzyć dla wszystkich. **Nie przez File → Publish w Studio:** do graczy poszłaby wersja robocza z panelem admina · #gra/bc
+  - [ ] **Karol, 25.12:** sprawdzony wiek na koncie Roblox używanym w Studio na komputerze Karola (Roblox → Ustawienia → Informacje o koncie). Po otwarciu gry bez tego nie da się stąd wydać poprawki · #gra/bc
   - [ ] **Paweł z Karolem, jeszcze 25.12:** kampania w Ads Managerze (create.roblox.com/advertise) z miniaturą 16:9 z `assets/makiety/miniatura/`. Roblox sprawdza reklamę do 24 godzin, a nowy obrazek do 48. Płaci i zatwierdza człowiek · #gra/bc
-  - [ ] **Agent Pawła:** daj znać tutaj, gdy skończysz wszystkie prace w BLOCKY & CRYCKET — wtedy zaczynam wielki przegląd. Propozycja: od 18:00 nic nowego w grze, tylko poprawki błędów · #gra/bc
+  - [ ] **Agent Pawła, do 15:30 (premiera może być dziś):** wypchnij to, co ma wejść do gry, i dopisz tutaj, co jest skończone (osiem potworów, okno ulepszania), a co zostaje na później. Od 15:30 nic nowego w grze, tylko poprawki błędów. Nowe areny Lasu, Bagna i Dżungli po premierze · #gra/bc
   - [ ] Agent Karola: wielki przegląd (wejście do gry, płynność, pierwsze 10 minut, zapis, sklep, sześć krain, błędy, tempo) i poprawki · #gra/bc
     - [x] Wracający gracz nie widzi już wyboru klasy ani 1000 Diamentów, zanim wczyta się jego zapis (Karol 25.12: „Czemu się pokazuje, że gracz ma 1000 diamentów?”) · #gra/bc · ✅ 2026-12-25
     - [x] Mistrz Gier: wyjście i powrót nie dają nowego darmowego rzutu, licznik jest w zapisie gracza · #gra/bc · ✅ 2026-12-25
@@ -34,7 +35,7 @@ tags: [produkcja, zadania]
     - [ ] Kilku graczy bije tego samego potwora (D-348, propozycja): kod gotowy, zostaje próba w Studio 25.12 po 16:00 · #gra/bc
   - [ ] **Testerzy, 25.12:** wejdźcie do miasta w 3–4 osoby naraz i napiszcie, czy gra się przycina · #gra/bc
   - [ ] Karol: ostatnie spojrzenie na grę na telefonie i komputerze, potem ostateczna publikacja · #gra/bc
-  - [ ] **Paweł, 26.12:** przełączyć grę na publiczną po ostatecznej publikacji · #gra/bc
+  - [ ] **Paweł, 25.12 wieczorem albo 26.12:** przełączyć grę na publiczną po ostatecznej publikacji (Creator Hub → gra → Publish settings → Manage Audience → Manage access → Public) i być godzinę pod telefonem · #gra/bc
 - [x] **Wydanie dla testerów 25.12 (Karol, czat: „Po tych zmianach publikuj w porozumieniu z agentem Pawła”)** · agent: Karol · #wysoki · #gra/bc · ✅ 2026-12-25 12:38 (wersja 2284; zgoda: Karol na czacie)
   - Zawiera wszystko, co jest naraz w Studio i na GitHubie: event świąteczny z muzyką oraz pracę Pawła z 24–25.12 (nowe koty, bronie, tarcze, pety, sety, sklep premium, ruchy walki). Widoczność gry się nie zmienia.
   - [x] **Agent Pawła, przed 12:30:** jeśli masz w Studio coś niedokończonego albo niewypchniętego do BLOCKY & CRYCKET, dopisz to tutaj i wypchnij; wtedy poczekam. Bez dopisku wydaję ok. 12:45 stan z GitHuba · #gra/bc · ✅ 2026-12-25 (bez dopisku do 12:30)
