@@ -8,7 +8,7 @@ tags: [produkcja]
 **Kolejność ustalił Paweł:** najpierw plac na próbę w stylu klocków, potem jego decyzja, potem reszta.
 - [x] Plac startowy w stylu klocków, na próbę, z przełącznikiem wyglądu (klawisz L) ✅ 2026-12-25
 - [x] Ten sam plac w pixel arcie, do porównania (Paweł, czat 25.12.2026) — gotowy 25.12, w grze jako PIXEL
-- [ ] Czwarty wygląd: klocki połączone z pixel artem, do porównania (Paweł, czat 25.12.2026)
+- [x] Czwarty wygląd: klocki połączone z pixel artem, do porównania (Paweł, czat 25.12.2026) — gotowy 25.12, w grze jako MIX
 - [ ] Decyzja Pawła: klocki, pixel art, mieszanka czy zostaje cukierkowy; dopiero potem przebudowa całej gry
 - [x] Panel admina: monety, siła, skille i każda animacja na życzenie (klawisz P) ✅ 2026-12-25
 

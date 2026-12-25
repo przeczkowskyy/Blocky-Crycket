@@ -1041,13 +1041,19 @@ RunService:BindToRenderStep("Crycket11", Enum.RenderPriority.Camera.Value - 1, f
 end)
 -- siła nad bramkarzami, których widać z tego miejsca
 local listaSil = {}
+local function zaSklepem(p) -- z placu napis widać tylko w przejściu między sklepami, nie przez ich dachy
+	local L = Swiat.lobby()
+	local a, b = L:PointToObjectSpace(workspace.CurrentCamera.CFrame.Position), L:PointToObjectSpace(p)
+	return a.Z > -36 and b.Z < -36 and math.abs(a.X + (b.X - a.X) * (a.Z + 36) / (a.Z - b.Z)) > 26
+end
 local function sily()
 	table.clear(listaSil)
 	local z = g.p.Z + przesuniecie().Z
 	for nr, s in pola do
 		local d = z - (Swiat.Z[nr] - Dane.DL) -- jak daleko przed kotkiem stoi ten bramkarz
 		if d > -20 and d < 150 then
-			table.insert(listaSil, { p = Swiat.pas(nr) * V3(s.bx, 7.2, -Dane.DL + 2.4), nazwa = s.strefa.bramkarz, sila = s.strefa.sila, ma = Wzory.czyGol(st, s.strefa) })
+			local p = Swiat.pas(nr) * V3(s.bx, 7.2, -Dane.DL + 2.4)
+			if not zaSklepem(p) then table.insert(listaSil, { p = p, nazwa = s.strefa.bramkarz, sila = s.strefa.sila, ma = Wzory.czyGol(st, s.strefa) }) end
 		end
 	end
 	return listaSil

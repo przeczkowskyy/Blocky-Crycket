@@ -6,6 +6,16 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze: data, kto, co się zmieniło.
 
+## 2026-12-25 · Claude Code u Pawła (plac z klocków w pixel arcie, na próbę)
+- **Polecenie Pawła:** „zrób jeszcze połączenie klocków i pixelartu”.
+- **Jest:** czwarty wygląd placu, w grze jako MIX i na razie widoczny po wejściu. Wszystko zbudowane z klocków, a każda ścianka klocka ma skórę z pikseli. Ziemia jest płaska, prawdziwe wypustki mają dachy, szyldy, bramy i pomnik. Miejsca i kolizje bez zmian. W Studio klawisz L przechodzi przez MIX, BRICKS, PIXEL i CANDY. Porównanie z tych samych miejsc: [[Styl i grafika]].
+- **Pliki:** `wspolne/Mieszanka.luau` (biblioteka), `wspolne/LobbyMieszany.luau` (plac), `wspolne/MieszankaAtlas.luau` i obraz C11AMix (robi je `narzedzia/mieszanka_atlas.py`), wiersz w `wspolne/Plac.luau`.
+- **Przy okazji:** siła bramkarza nie prześwituje już przez sklepy, widać ją z placu tylko w przejściu na łąkę (`klient/init.client.luau`).
+- **Pomiar:** ok. 178 tys. trójkątów (liczone poza Studio), w Play 276 części i 45 klatek na sekundę przy obciążonym komputerze, tyle samo co pozostałe wyglądy w tych warunkach.
+- **Sprawdzone w Play:** start, sklepy, pomnik, zagroda z 15 zwierzakami od małych po kolosalnego, trening, przezroczystość budynków zasłaniających kotka, powrót na plac po przesunięciu świata, najmniejszy telefon w symulatorze (667 × 375). Konsola bez błędów.
+- **Nie sprawdzone:** prawdziwy telefon, drugi gracz, zakupy w sklepach w tym wyglądzie (kod sklepów jest wspólny i się nie zmienił).
+- **Wady:** sprzedawcy, zwierzaki i boiska zostały gładkie. Na telefonie licznik monet zasłania część szyldu GOALS.
+
 ## 2026-12-25 · Claude Code u Pawła (głowa kotka na pierwszej arenie)
 - **Uwaga Pawła:** przed pierwszym strzałem na pierwszej arenie widać głowę kotka.
 - **Przyczyna:** bramkarze i obrońcy z drugiej i trzeciej areny byli za daleko, żeby gra ich ustawiła. Zostawali w środku świata, a to miejsce leży na murawie przed bramką pierwszej areny.

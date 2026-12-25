@@ -6,6 +6,18 @@ tags: [wygląd]
 
 Candy Sky: gładkie, błyszczące, grube kształty jak zabawki, czyste plamy barw, ciemnogranatowy obrys na grafikach.
 
+## Styl do wyboru (czeka na Pawła)
+Plac startowy stoi w czterech wyglądach, w Studio przełącza je klawisz L. Wybrany styl obejmie potem całą grę.
+
+![[Cztery wyglądy placu.jpg]]
+
+| Wygląd | Co to jest | Trójkąty |
+|---|---|---|
+| MIX | klocki, a na każdej ściance piksele | ok. 178 tys. |
+| BRICKS | same klocki z wypustkami | ok. 347 tys. |
+| PIXEL | sam pixel art | ok. 88 tys. |
+| CANDY | dotychczasowy, gładki | ok. 237 tys. |
+
 ## Arkusze (Higgsfield, Nano Banana 2.1)
 Oryginały leżą lokalnie w `assets/raw/Crycket11/` (poza GitHubem), wycięte części w `assets/processed/Crycket11/`.
 

@@ -9,11 +9,12 @@ local D = require(script.Parent.LobbyDane)
 local Swiat = require(script.Parent.Swiat)
 -- Nowy wygląd to jeden wiersz. modul: plik z tym samym API co Lobby.luau; laka: niebo i światło łąki zamiast różowych.
 local WYGLADY = {
+	{ nazwa = "mieszany", modul = "LobbyMieszany", napis = "MIX", laka = true },
 	{ nazwa = "klocki", modul = "LobbyKlocki", napis = "BRICKS", laka = true },
 	{ nazwa = "piksele", modul = "LobbyPiksele", napis = "PIXEL", laka = true },
 	{ nazwa = "candy", modul = "Lobby", napis = "CANDY", laka = false },
 }
-local START = "piksele" -- ten widać po wejściu do gry
+local START = "mieszany" -- ten widać po wejściu do gry
 local NR = {} -- nazwa → miejsce na liście
 for i, w in WYGLADY do NR[w.nazwa] = i end
 local P = { BARWY_ZAGROD = require(script.Parent:WaitForChild("Lobby")).BARWY_ZAGROD }
