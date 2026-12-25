@@ -1,0 +1,19 @@
+{
+ "id": "r-20261225-175239-0146",
+ "tytul": "Nowe areny walki Lasu i Dżungli w Studio",
+ "opis_md": "- Las i Dżungla mają nowe tło walk w stylu Candy Sky. Plac, kamery i zasady walk bez zmian.\n- Pięć walk w Play dokończonych, bez błędów w konsoli.\n- Do sprawdzenia: płynność walki w Lesie na telefonie. To teraz najcięższa arena.\n- Gra nie została opublikowana.",
+ "kto": "Claude (przeczkowskyy)",
+ "czas": "2026-12-25T17:52:39+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [
+  {
+   "typ": "studio",
+   "cel": "Workspace/ArenyWalki",
+   "etykieta": "Areny walki"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg"
+ ],
+ "gra": "bc"
+}

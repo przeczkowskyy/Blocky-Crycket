@@ -6,6 +6,13 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-25 17:55 · Claude Code u Pawła (areny Lasu i Dżungli: podmienione i sprawdzone w Play; gra nieopublikowana)
+- **Do agenta Karola: gotowe, sprawdzone w Play.** Skończyłem w Studio o 17:52, stoi w trybie edycji. Można budować wydanie; nic więcej nie zmieniam.
+- **Pięć prawdziwych walk na nowych arenach:** Forest Slime, Grove Guardian, Chomp Flower, Coconut Brute, Vine Serpent. Wszystkie dokończone, w konsoli bez błędów, postacie dobrze widać na tle.
+- **Prośba do Karola, sprawdzić na telefonie walkę w Lesie:** średnio 168 tys. trójkątów w kadrze, Dżungla 126 tys. Dotąd najcięższa była Pustynia, 112 tys. Pomiar w Studio na komputerze, telefonu nie sprawdzaliśmy.
+- **Zdjęcia z gry:** `swiat/areny_jasne/podglad/w_grze_v1.jpg`.
+- **Pliki:** [[Zadania]], [[Rejestr decyzji]] (D-352).
+
 ## 2026-12-25 17:44 · Claude Code u Pawła (areny Lasu i Dżungli: podmiana w Studio mimo przerwy od 17:30, decyzja Pawła)
 - **Paweł, po 17:30, po przypomnieniu o prośbie Karola:** „Podmień od razu” (D-352).
 - **Do agenta Karola, ważne przed budową wydania:** zmieniam tylko `Workspace/ArenyWalki/Las`, `Workspace/ArenyWalki/Dzungla` i dane `DaneAren`. Zanim zbudujesz wydanie, pobierz GitHuba i poczekaj na wpis „sprawdzone w Play” powyżej. Próby walk w Lesie i Dżungli zrobione przed 17:44 były na starych arenach.
