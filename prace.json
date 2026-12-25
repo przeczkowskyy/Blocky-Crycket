@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "pawel",
  "nazwa": "Paweł",
- "aktualizacja": "2026-12-25T12:44:41+01:00",
+ "aktualizacja": "2026-12-25T12:45:02+01:00",
  "prace": [
   {
    "id": "crycket11-klocki-proba",
@@ -31,20 +31,6 @@
     "swiat/postacie/kot_demon.py",
     "studio:KotRasyPodglad",
     "studio:KotDemonPodglad"
-   ],
-   "kto": "Claude (przeczkowskyy)",
-   "komputer": "0c03c4ec"
-  },
-  {
-   "id": "potwory-probka",
-   "tytul": "Potwory Bagna i Dzungli: probka w swietle gry",
-   "stan": "w_toku",
-   "start": "2026-12-25T11:58:04+01:00",
-   "koniec_szacowany": "2026-12-25T12:58:04+01:00",
-   "aktualizacja": "2026-12-25T11:58:04+01:00",
-   "obszary": [
-    "studio:ProbaPotworow",
-    "swiat/las_potwory_candy"
    ],
    "kto": "Claude (przeczkowskyy)",
    "komputer": "0c03c4ec"
