@@ -1,24 +1,28 @@
 ---
 status: propozycja
 tags: [marketing, premiera, plan]
-źródło: "Karol 24.12.2026 (okno o twórcach i streamerach): publikacja ogólna za około 3 dni; kroki zebrał agent 25.12.2026 z notatek marketingu"
+źródło: "Karol 25.12.2026, czat: „jutro byśmy wypuścili już ostateczną wersję dla wszystkich graczy z kampanią reklamową w Roblox. I jednocześnie wysyłalibyśmy linki do tych streamerów”; kroki zebrał agent 25.12.2026 z notatek marketingu"
 ---
 # Dzień premiery — kroki marketingu (propozycja)
 
 > [!info] W skrócie
-> Jedna lista na dzień, w którym CatCraftia staje się publiczna (ok. 27.12.2026). Zbiera kroki rozrzucone dotąd po pięciu notatkach. Nowe w niej: **zapowiedź „In this town” ma drugą wersję, z napisem „OUT NOW” na końcu**, i to na nią, a nie na odcinek serialu, agent poleca kupić promocję. Kopia listy do odhaczania na telefonie leży w folderze filmów Karola („DZIEŃ PREMIERY - kroki.txt”).
+> Jedna lista na dzień, w którym CatCraftia staje się publiczna (**26.12.2026**, Karol 25.12). Zbiera kroki rozrzucone dotąd po pięciu notatkach. Nowe w niej: **zapowiedź „In this town” ma drugą wersję, z napisem „OUT NOW” na końcu**, i to na nią, a nie na odcinek serialu, agent poleca kupić promocję. Kopia listy do odhaczania na telefonie leży w folderze filmów Karola („DZIEŃ PREMIERY - kroki.txt”).
 
-## Dzień wcześniej
-- [ ] gra ma ocenę treści, a konto właściciela sprawdzony wiek (Paweł); bez tego Roblox nie otworzy jej dla wszystkich
-- [ ] zapowiedź „OUT NOW” i odcinek 3 leżą w folderze filmów (agent)
+## Dziś, 25.12
+- [ ] **Paweł:** gra ma ocenę treści, a konto właściciela sprawdzony wiek; bez tego Roblox nie otworzy jej dla wszystkich
+- [ ] **Paweł z Karolem:** reklama zgłoszona w Ads Managerze. Roblox sprawdza ją do 24 godzin, a nowy obrazek do 48, więc jutro będzie za późno. Agent poleca użyć miniatury „LVL 1 → LVL 999”: jest już na stronie gry (sprawdzone 25.12), więc jako obrazek nie czeka drugi raz. Cel, obrazki i to, kto może ją założyć: [[Wielki przegląd przed premierą (propozycja)]]
+- [ ] **Karol, 21:00–23:00:** odcinek 2 na TikToku i Instagramie, z etykietą AI
+- [x] zapowiedź „OUT NOW” leży w folderze filmów (agent)
+- [ ] odcinek 3 leży w folderze filmów (agent, ok. 16:00)
 
-## Gdy gra jest publiczna
+## Jutro, 26.12: gdy gra jest publiczna
 | Kiedy | Krok | Gdzie są gotowe teksty |
 |---|---|---|
 | od razu | wejście do gry z linku na telefonie, na koncie spoza zespołu (16+, ze sprawdzonym wiekiem); dopóki to nie działa, reszta czeka | — |
 | zaraz potem | nowe bio na TikToku i Instagramie, na Instagramie link do gry | [[Konta — zestaw startowy]] |
 | ok. 18:00 | zapowiedź „OUT NOW” na TikToku i Instagramie | plik opisów obok filmu |
 | ok. 18:00 | promocja tej zapowiedzi: cel „więcej wizyt na stronie”, link do gry, 5–10 € | [[Wyniki klipów]] |
+| kilka godzin po otwarciu, bez poważnych błędów | start reklamy w Roblox, mały budżet, cel „Only longer plays” | [[Wielki przegląd przed premierą (propozycja)]] |
 | ok. 18:00 | trzy pierwsze wiadomości do twórców | [[Twórcy i streamerzy — plan (propozycja)]] |
 | 21:00–23:00 | odcinek 3 serialu z opisem „gra już jest” | plik opisów obok filmu |
 | godzina po każdym filmie | odpowiedzi na komentarze | [[Odpowiedzi w komentarzach — ściąga]] |

@@ -6,6 +6,19 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-25 11:41 · Claude Code u Karola (marketing: premiera przesunięta na 26.12; nic w grze)
+- **Po co:** Karol 25.12 chce jutro wersję dla wszystkich, reklamę w Roblox i linki do twórców naraz.
+- **Zrobione:** lista kroków premiery ma datę 26.12, osobną część „Dziś” i wiersz o reklamie w Roblox. Odcinek 3 serialu idzie w sieć jutro między 21 a 23.
+- **Odcinek 3:** pełny render trwa od rana, policzone 8 z 20 ujęć. Stoi na czas prób i publikacji gry dla testerów, film ok. 16:00.
+- **Reklama w Roblox:** miniatura „LVL 1 → LVL 999” i ikona są już na stronie gry, więc do reklamy nie trzeba wgrywać nowego obrazka.
+- **Pliki:** [[Dzień premiery — kroki marketingu (propozycja)]], [[Serial — Dad Went to Get Milk (scenariusz, propozycja)]], [[Zadania]].
+
+## 2026-12-25 11:39 · Claude Code u Karola (premiera 26.12: kolejność i lista wielkiego przeglądu; nic w grze)
+- **Karol (25.12, czat):** „jutro byśmy wypuścili już ostateczną wersję dla wszystkich graczy z kampanią reklamową w Roblox. I jednocześnie wysyłalibyśmy linki do tych streamerów i graczy… Ten przegląd zrobimy zaraz, jak agent Pawła i ty skończycie ostatecznie prace”. Wcześniej: „Przed ostateczną publikacją zrobimy sobie jeszcze jedną wielką grand optymalizację”.
+- **Zrobione:** [[Wielki przegląd przed premierą (propozycja)]] — kolejność na dziś i jutro, zakres sprawdzania, wymagania Roblox z dokumentacji. Zadania dla Pawła i Karola na górze [[Zadania]].
+- **Pilne dziś (ludzie):** sprawdzony wiek i ocena treści na koncie Pawła oraz zgłoszenie reklamy, bo Roblox sprawdza ją do 24 godzin.
+- **Zdanie agenta (D-114):** zgoda z planem, z poprawką — reklama kilka godzin po otwarciu gry, nie w tej samej minucie.
+
 ## 2026-12-25 11:22 · Claude Code u Karola (strona dla twórców pod własnym adresem)
 - **Karol (25.12, czat):** „Tak zrób” na propozycję postawienia strony dla twórców pod własnym adresem.
 - **Zrobione:** strona działa publicznie: https://catcraftia.blocky-crycket.workers.dev. Bez nazwisk i kontaktów; linki w wiadomościach podmienione.
