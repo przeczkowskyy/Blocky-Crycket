@@ -6,6 +6,12 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-25 11:22 · Claude Code u Karola (strona dla twórców pod własnym adresem)
+- **Karol (25.12, czat):** „Tak zrób” na propozycję postawienia strony dla twórców pod własnym adresem.
+- **Zrobione:** strona działa publicznie: https://catcraftia.blocky-crycket.workers.dev. Bez nazwisk i kontaktów; linki w wiadomościach podmienione.
+- **Sprawdzone:** strona i obrazy otwierają się bez logowania.
+- **Pliki:** [[Twórcy i streamerzy — plan (propozycja)]].
+
 ## 2026-12-25 11:20 · Claude Code u Karola (świąteczna muzyka w całej grze, muzyka Gór; w Studio, gra nieopublikowana)
 - **Po co:** Karol 25.12: „Nie ma muzyki na biomach naszych nowych. Dodaj do każdej muzyczki świąteczną jej wersję”, a po odsłuchu: „Ekstrą są - wgrywaj”. Dopisane do D-335.
 - **Dlaczego było cicho:** gra nie miała praw do plików Bagna i Dżungli, a Góry nie miały własnego utworu i 17 % miejsc, po których da się tam chodzić, leżało poza strefą muzyki.

@@ -52,14 +52,14 @@ Płacić warto dopiero, gdy co najmniej 30% graczy wraca następnego dnia ([[00 
 6. Jedno przypomnienie po 5–7 dniach i koniec.
 
 ## Co twórca może nagrać w 10 minut
-Walka toczy się sama, więc sama walka nie wystarczy na film. Proponowana kolejność: wybór kota i klasy → król i pierwszy slime → pierwsze kucie → koło ocen przy ulepszaniu → jajko → Strażnik Gaju, najpierw przegrany → werdykt. Strona dla twórców po angielsku jest gotowa w wersji na premierę; link jest prywatny, dopóki Karol go nie udostępni.
+Walka toczy się sama, więc sama walka nie wystarczy na film. Proponowana kolejność: wybór kota i klasy → król i pierwszy slime → pierwsze kucie → koło ocen przy ulepszaniu → jajko → Strażnik Gaju, najpierw przegrany → werdykt. Strona dla twórców po angielsku jest publiczna od 25.12: https://catcraftia.blocky-crycket.workers.dev (Karol: „Tak zrób”). Stoi na Cloudflare pod adresem studia, żeby twórcy nie dostawali linku z „claude.ai”.
 
 ## Co musi być gotowe przed wysłaniem
 - [ ] ocena treści gry w Creator Hub (Paweł): 25.12 w nocy publiczny adres Roblox pokazywał grę jako nieocenioną („Unrated”)
 - [ ] sprawdzony wiek na koncie właściciela gry (Paweł): bez tego Roblox nie pozwoli publikować dla wszystkich
 - [ ] gra jest publiczna i ktoś spoza zespołu, 16+ i ze sprawdzonym wiekiem, wchodzi do niej z linku na telefonie
 - [ ] próba z kilkoma graczami naraz
-- [ ] strona dla twórców udostępniona publicznie (Karol)
+- [x] strona dla twórców działa publicznie (25.12)
 - [ ] zgoda na zdanie o AI (Karol)
 - [ ] adres e-mail studia do odpowiedzi (Karol)
 - [ ] liczby i kontakty pierwszej dziesiątki sprawdzone jeszcze raz w dniu wysyłki (agent)
