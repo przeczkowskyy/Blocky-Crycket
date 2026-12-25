@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "pawel",
  "nazwa": "Paweł",
- "aktualizacja": "2026-12-25T11:51:17+01:00",
+ "aktualizacja": "2026-12-25T11:51:48+01:00",
  "prace": [
   {
    "id": "crycket11-klocki-proba",
@@ -62,21 +62,6 @@
    "obszary": [
     "swiat/dzungla_potwory_candy/waz_stu_lian.py",
     "swiat/dzungla_potwory_candy/pancernik_ruin.py"
-   ],
-   "kto": "Claude (przeczkowskyy)",
-   "komputer": "0c03c4ec"
-  },
-  {
-   "id": "potwory-dzungli-w-grze",
-   "tytul": "Podmiana potworow Dzungli i Bagna w Studio",
-   "stan": "w_toku",
-   "start": "2026-12-25T11:45:03+01:00",
-   "koniec_szacowany": "2026-12-25T13:45:03+01:00",
-   "aktualizacja": "2026-12-25T11:45:03+01:00",
-   "obszary": [
-    "studio:SiatkiPotworow",
-    "studio:TestWalki2",
-    "swiat/las_potwory_candy"
    ],
    "kto": "Claude (przeczkowskyy)",
    "komputer": "0c03c4ec"
