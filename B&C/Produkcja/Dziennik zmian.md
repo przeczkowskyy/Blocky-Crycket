@@ -6,7 +6,7 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
-## 2026-12-25 17:20 · Claude Code u Pawła (Crycket 11 wyprowadzony do osobnego folderu i repo)
+## 2026-12-25 17:08 · Claude Code u Pawła (Crycket 11 wyprowadzony do osobnego folderu i repo)
 - **Paweł:** „przerzuć wszystko, co robiliśmy dla Crycket 11, w osobny folder (…), żeby nie kolidowało z Blocky i Crycket”.
 - **Zniknęło z tego repo:** folder `Crycket11/`, jego grafiki (`assets/processed/Crycket11/`, 48 wpisów w `assets/manifest.json`) i dźwięki do gry. Wszystkie 315 plików jest w nowym repo razem z historią, sprawdzone po treści.
 - **Zostało:** szkice strzałów i pojedynków w `swiat/` oraz ich dźwięki.
