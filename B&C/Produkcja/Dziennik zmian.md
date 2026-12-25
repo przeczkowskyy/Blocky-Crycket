@@ -11,7 +11,8 @@ Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i n
 - **Jutro w tej kolejności:** telefon Karola i testerów rano → kroki Pawła → gra publiczna → wejście z telefonu spoza zespołu → twórcy i zapowiedź ok. 18:00 → reklama po kilku godzinach bez poważnych błędów. Kroki dla Pawła są w panelu, w raporcie o wersji 2359.
 - **Potwierdzone u Roblox:** gracze dostają wersję 2359 (jedyna z ostatnich z oznaczeniem „published”); nowsze numery to automatyczne zapisy Studio.
 - **Prośba obowiązuje do otwarcia gry:** nikt nic nie zmienia w Studio i nikt nie klika tam File → Publish.
-- **Pliki:** [[Wielki przegląd przed premierą (propozycja)]], [[Zadania]].
+- **Test Dżungli 6e znów zielony** (cały zestaw przechodzi): od 23.12 fałszywie świecił na czerwono, bo pilnował nazw wyglądów umiejętności. Teraz porównuje ozdoby statusu z danymi walki. W grze nic się nie zmieniło.
+- **Pliki:** [[Wielki przegląd przed premierą (propozycja)]], [[Zadania]], `swiat/dzungla_pas_gra/testy/test_dzungli.py`.
 
 ## 2026-12-25 20:30 · Claude Code u Karola (marketing: odcinek 3 serialu gotowy w pełnej jakości; w grze nic się nie zmieniło)
 - **Odcinek 3 „My First Boss Fight” jest gotowy:** 82 s, 20 ujęć, pion 1080 × 1920, 24 klatki/s, jakość jak w odcinku 2. Czeka na ocenę Karola. Plan: publikacja w dniu premiery gry, między 21 a 23.

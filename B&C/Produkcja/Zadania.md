@@ -43,7 +43,7 @@ tags: [produkcja, zadania]
     - [x] Po Strażniku Dżungli i Pustyni gra nie mówi już „coming soon” o krainie, która jest otwarta · #gra/bc · ✅ 2026-12-25
     - [x] Wersja na premierę wgrana do CatCraftii: v2359, 25.12 o 19:18 (zgoda: Karol na czacie; gra nadal prywatna) · #gra/bc · ✅ 2026-12-25
     - [ ] Po premierze: ujęcie w długiej walce, w którym kot częściowo zasłania slime'a (próba poprawek walki, „kadr dluga”) · #gra/bc
-    - [ ] Po premierze odświeżyć przestarzałe próby: `stroje` S07, `npc` N02, `chmury` 1 i 6, `jajka`, `okna ui`, `sklep robux`, `sklep d306`, `questy` Q06, `gory` P04 (efekty: próba szuka w dawnym module), `test_dzungli` 6e · #gra/bc
+    - [ ] Po premierze odświeżyć przestarzałe próby: `stroje` S07, `npc` N02, `chmury` 1 i 6, `jajka`, `okna ui`, `sklep robux`, `sklep d306`, `questy` Q06, `gory` P04 (efekty: próba szuka w dawnym module) · #gra/bc
   - [ ] **Karol i testerzy, 26.12 rano (wersja na premierę jest wgrana od 25.12, 19:18):** wejdźcie do miasta w 3–4 osoby naraz, przejdźcie samouczek i jedną walkę, napiszcie, czy gra się przycina. Od 12:38 nikt jeszcze nie wszedł do gry · #gra/bc
   - [ ] Karol: ostatnie spojrzenie na grę na telefonie i komputerze, potem ostateczna publikacja · #gra/bc
   - [ ] **Paweł, 26.12, po „OK” od Karola z telefonu:** przełączyć grę na publiczną po ostatecznej publikacji (Creator Hub → gra → Publish settings → Manage Audience → Manage access → Public) i być godzinę pod telefonem · #gra/bc

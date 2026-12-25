@@ -424,6 +424,8 @@ class TestWalki(unittest.TestCase):
         self.assertTrue(set(silnik) <= set(wa))   # od 22.12.2026 własne wpisy mają też Las i Bagno
         readme = czytaj(PAKIET, "README.md")
         proba = _modul("proba_play_dzungli_test", os.path.join(TU, "proba_play.py"))
+        with open(os.path.join(REPO, "tools", "walka", "dane_walki.json"), encoding="utf-8") as f:
+            dane_silnika = json.load(f)["umiejetnosci"]
         for gatunek, umiejetnosci in silnik.items():
             self.assertEqual(set(wa[gatunek]), set(umiejetnosci), gatunek)
             self.assertEqual(set(proba.EFEKTY[gatunek][2]), set(umiejetnosci), "próba J15: %s" % gatunek)
@@ -435,12 +437,11 @@ class TestWalki(unittest.TestCase):
                     self.assertIn("`%s`" % u, readme, "README: brak wiersza umiejętności")
                     if "nazwa" in w:
                         self.assertIn(w["nazwa"], readme, "README: brak napisu umiejętności")
-                    oczek_wyglad, _ = proba.EFEKTY[gatunek][2][u]
-                    for pole, wartosc in oczek_wyglad.items():
-                        if pole in ("kly",):
-                            self.assertEqual("kly" in w, wartosc)
-                        else:
-                            self.assertEqual(w.get(pole), wartosc, "próba J15 oczekuje innego %s" % pole)
+                    # od 23.12.2026 (D-326) J15 nie pilnuje nazw wyglądów, tylko ozdoby statusu „strona:efekt” — musi wynikać
+                    # z danych silnika: cel „sam” = status na potworze, inaczej na graczu; umiejętność bez efektu = None
+                    um = dane_silnika[u]
+                    oczek = "%s:%s" % ("wrog" if um["cel"] == "sam" else "gracz", um["efekty"][0]["efekt"]) if um["efekty"] else None
+                    self.assertEqual(proba.EFEKTY[gatunek][2][u], oczek, "próba J15 czeka na inną ozdobę statusu")
         # nazwy instancji efektów, których próba szuka po walce = nazwy w kodzie własnych efektów
         ef = czytaj(REPO, "swiat", "test_walki2", "zrodla", "Efekty3D.luau")
         nowe = (ef.split("--[[ Ukąszenie (Dżungla", 1)[1].split("-- wybuchy (rozbłysk przy trafieniu)", 1)[0]
