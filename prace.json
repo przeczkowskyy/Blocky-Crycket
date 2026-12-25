@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-25T12:05:47+01:00",
+ "aktualizacja": "2026-12-25T12:30:07+01:00",
  "prace": [
   {
    "id": "muzyka-swieta",
@@ -57,10 +57,10 @@
    "id": "wydanie-testerzy",
    "tytul": "Wydanie nowej wersji gry dla testerow (plan ok. 12:45)",
    "stan": "w_toku",
-   "etap": "Studio otwarte: próby i wydanie dla testerów",
+   "etap": "publikacja wersji dla testerow",
    "start": "2026-12-25T11:21:41+01:00",
-   "koniec_szacowany": "2026-12-25T12:45:11+01:00",
-   "aktualizacja": "2026-12-25T11:45:11+01:00",
+   "koniec_szacowany": "2026-12-25T12:50:06+01:00",
+   "aktualizacja": "2026-12-25T12:30:06+01:00",
    "obszary": [
     "studio:Wydanie"
    ],
