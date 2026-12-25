@@ -131,8 +131,7 @@ Znaleźć siostrę i znowu zacząć od 1. poziomu, razem z tatą. Pytanie sezonu
 | Kiedy | Co |
 |---|---|
 | 25.12 wieczorem | Karol publikuje odcinek 2 |
-| 26.12 wieczorem | liczby odcinka 1 po 48 godzinach |
-| ok. 27.12, dzień premiery gry | **odcinek 3**. Pokazuje dokładnie to, co gracz spotka w pierwszych minutach: Las, kamień na kiju i Strażnika. Render potrzebuje ok. 3–4 godzin karty; sesja Sagi szacuje, że zwolni ją 25.12 koło południa. Tego dnia Karol zmienia też bio na obu kontach ([[Konta — zestaw startowy]]) |
+| 26.12, dzień premiery gry | **odcinek 3** między 21 a 23. Pokazuje dokładnie to, co gracz spotka w pierwszych minutach: Las, kamień na kiju i Strażnika. Tego dnia Karol zmienia też bio na obu kontach, a wieczorem agent zbiera liczby odcinka 1 po 48 godzinach. Cała kolejność: [[Dzień premiery — kroki marketingu (propozycja)]] |
 | potem co 2–3 dni | odcinki 4–10, jeśli liczby na to zasługują; finał ok. połowy stycznia |
 
 - **Produkcja po jednym odcinku:** scenariusz → dźwięk do odsłuchu → obraz. Następny zaczynamy, gdy poprzedni jest gotowy.
