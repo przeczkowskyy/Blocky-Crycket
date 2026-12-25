@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-25T16:37:00+01:00",
+ "aktualizacja": "2026-12-25T16:38:59+01:00",
  "prace": [
   {
    "id": "serial-odc3-obraz",
@@ -33,6 +33,20 @@
     "src/client/KinoLosowania.luau",
     "tools/studio/ekran_ladowania_klient.luau",
     "tools/studio/build_loading_screen.luau"
+   ],
+   "kto": "Claude (Karol)",
+   "komputer": "3f925810"
+  },
+  {
+   "id": "wyciek-walki",
+   "tytul": "Pamiec: ekran walki zostaje po kazdej walce",
+   "stan": "w_toku",
+   "start": "2026-12-25T16:38:59+01:00",
+   "koniec_szacowany": "2026-12-25T18:10:00+01:00",
+   "aktualizacja": "2026-12-25T16:38:59+01:00",
+   "obszary": [
+    "studio:TestWalki2",
+    "swiat/test_walki2/zrodla/CandyWalki.luau"
    ],
    "kto": "Claude (Karol)",
    "komputer": "3f925810"
