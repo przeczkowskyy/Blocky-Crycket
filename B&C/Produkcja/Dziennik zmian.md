@@ -92,6 +92,7 @@ Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i n
 - **Zrobione:** lista kroków premiery ma datę 26.12, osobną część „Dziś” i wiersz o reklamie w Roblox. Odcinek 3 serialu idzie w sieć jutro między 21 a 23.
 - **Odcinek 3:** pełny render trwa od rana, policzone 8 z 20 ujęć. Stoi na czas prób i publikacji gry dla testerów, film ok. 16:00.
 - **Reklama w Roblox:** miniatura „LVL 1 → LVL 999” i ikona są już na stronie gry, więc do reklamy nie trzeba wgrywać nowego obrazka.
+- **14:13, premiera może być dziś (Karol, 14:08):** render odcinka 3 wstrzymany po 15 z 20 ujęć, żeby próby gry miały cały komputer; ostatnie ok. 50 minut liczenia wieczorem albo w nocy. Teksty z adresem gry są w folderze filmów Karola.
 - **Pliki:** [[Dzień premiery — kroki marketingu (propozycja)]], [[Serial — Dad Went to Get Milk (scenariusz, propozycja)]], [[Zadania]].
 
 ## 2026-12-25 11:39 · Claude Code u Karola (premiera 26.12: kolejność i lista wielkiego przeglądu; nic w grze)

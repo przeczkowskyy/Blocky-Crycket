@@ -13,7 +13,8 @@ tags: [marketing, premiera, plan]
 - [ ] **Paweł z Karolem:** reklama zgłoszona w Ads Managerze. Roblox sprawdza ją do 24 godzin, a nowy obrazek do 48, więc jutro będzie za późno. Agent poleca użyć miniatury „LVL 1 → LVL 999”: jest już na stronie gry (sprawdzone 25.12), więc jako obrazek nie czeka drugi raz. Cel, obrazki i to, kto może ją założyć: [[Wielki przegląd przed premierą (propozycja)]]
 - [ ] **Karol, 21:00–23:00:** odcinek 2 na TikToku i Instagramie, z etykietą AI
 - [x] zapowiedź „OUT NOW” leży w folderze filmów (agent)
-- [ ] odcinek 3 leży w folderze filmów (agent, ok. 16:00)
+- [ ] odcinek 3 leży w folderze filmów (agent, wieczorem albo w nocy: próby gry przed premierą mają pierwszeństwo)
+- **Jeśli gra wyjdzie już dziś wieczorem** (Karol 25.12, 14:08: „Jak uda nam się z czasem wyrobić to wypuścimy nawet dzisiaj”): dziś tylko wejście z telefonu i odcinek 2. Bio, zapowiedź, promocja, reklama i twórcy jutro, po nocy bez poważnych błędów. Teksty z adresem gry leżą w folderze filmów („PREMIERA - teksty z adresem gry.txt”).
 
 ## Jutro, 26.12: gdy gra jest publiczna
 | Kiedy | Krok | Gdzie są gotowe teksty |
