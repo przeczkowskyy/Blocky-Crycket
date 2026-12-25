@@ -6,10 +6,11 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
-## 2026-12-25 11:46 · Claude Code u Karola (marketing: premiera przesunięta na 26.12; nic w grze)
+## 2026-12-25 11:41 · Claude Code u Karola (marketing: premiera przesunięta na 26.12; nic w grze)
 - **Po co:** Karol 25.12 chce jutro wersję dla wszystkich, reklamę w Roblox i linki do twórców naraz.
 - **Zrobione:** lista kroków premiery ma datę 26.12, osobną część „Dziś” i wiersz o reklamie w Roblox. Odcinek 3 serialu idzie w sieć jutro między 21 a 23.
 - **Odcinek 3:** pełny render trwa od rana, policzone 8 z 20 ujęć. Stoi na czas prób i publikacji gry dla testerów, film ok. 16:00.
+- **Reklama w Roblox:** miniatura „LVL 1 → LVL 999” i ikona są już na stronie gry, więc do reklamy nie trzeba wgrywać nowego obrazka.
 - **Pliki:** [[Dzień premiery — kroki marketingu (propozycja)]], [[Serial — Dad Went to Get Milk (scenariusz, propozycja)]], [[Zadania]].
 
 ## 2026-12-25 11:39 · Claude Code u Karola (premiera 26.12: kolejność i lista wielkiego przeglądu; nic w grze)

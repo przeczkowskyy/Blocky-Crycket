@@ -10,7 +10,7 @@ tags: [marketing, premiera, plan]
 
 ## Dziś, 25.12
 - [ ] **Paweł:** gra ma ocenę treści, a konto właściciela sprawdzony wiek; bez tego Roblox nie otworzy jej dla wszystkich
-- [ ] **Paweł z Karolem:** reklama zgłoszona w Ads Managerze. Roblox sprawdza ją do 24 godzin, a nowy obrazek do 48, więc jutro będzie za późno. Cel, obrazki i to, kto może ją założyć: [[Wielki przegląd przed premierą (propozycja)]]
+- [ ] **Paweł z Karolem:** reklama zgłoszona w Ads Managerze. Roblox sprawdza ją do 24 godzin, a nowy obrazek do 48, więc jutro będzie za późno. Agent poleca użyć miniatury „LVL 1 → LVL 999”: jest już na stronie gry (sprawdzone 25.12), więc jako obrazek nie czeka drugi raz. Cel, obrazki i to, kto może ją założyć: [[Wielki przegląd przed premierą (propozycja)]]
 - [ ] **Karol, 21:00–23:00:** odcinek 2 na TikToku i Instagramie, z etykietą AI
 - [x] zapowiedź „OUT NOW” leży w folderze filmów (agent)
 - [ ] odcinek 3 leży w folderze filmów (agent, ok. 16:00)
