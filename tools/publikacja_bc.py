@@ -385,7 +385,10 @@ def _uruchom(p, argumenty, studio, limit):
     sk = os.path.join(REPO, "swiat", p["pakiet"], "zbuduj.py")
     cmd = [sys.executable, "-B", sk] + argumenty + (["--studio", studio] if studio and "--sucho" not in argumenty else [])
     t0 = time.time()
-    r = subprocess.run(cmd, cwd=REPO, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=limit)
+    # skrypty pakietów i ich podprocesy piszą polskie znaki i ⚙ — bez tego konsola Windows (cp1250) przerywa budowanie
+    srodowisko = dict(os.environ, PYTHONIOENCODING="utf-8")
+    r = subprocess.run(cmd, cwd=REPO, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=limit,
+                       env=srodowisko)
     return r.returncode, (r.stdout or "") + (r.stderr or ""), time.time() - t0
 
 

@@ -6,6 +6,11 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-25 01:52 · Claude Code u Pawła (sprawdzenie wersji do wydania; nic w Studio, gra nieopublikowana)
+- **Wynik:** wszystkie 27 pakietów buduje się do wydania bez błędów, już z nową pozą z łukiem i blokiem tarczą. To sprawdzenie na plikach; wersji do wydania w Studio jeszcze nie ma, czeka na zgodę Pawła.
+- **Poprawka narzędzia:** sprawdzenie biżuterii przerywało się w konsoli Windows na znaku „⚙” z ostrzeżenia i zgłaszało nieaktualne dane, choć były aktualne. Zatrzymałoby to też budowanie wydania. Dane biżuterii się nie zmieniły.
+- **Pliki:** `tools/publikacja_bc.py`, `swiat/bizuteria/dane.py`.
+
 ## 2026-12-25 01:48 · Claude Code u Pawła (łuk widoczny przez całą walkę i prawdziwy blok tarczą, w grze w Studio — gra nieopublikowana)
 - **Podstawa:** D-345 (Paweł: „zwrócić uwagę na trzymanie łuku”) i wcześniejsze polecenie Pawła, żeby poprawić animacje walki.
 - **Łuk:** Zwiadowca czeka na turę bokiem, z łukiem pionowo przed sobą. Z kamery walki widać teraz 77–102% tego, co przy pełnym naciągu (cztery zmierzone łuki); wcześniej 1–2%. Strzał, unik, trafienie i radość wychodzą z tej pozy bez skoku.

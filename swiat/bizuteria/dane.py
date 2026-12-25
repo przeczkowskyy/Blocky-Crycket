@@ -348,6 +348,9 @@ def tekst_ikon():
 
 
 def main(argv):
+    for strumien in (sys.stdout, sys.stderr):    # konsola Windows (cp1250) nie zna znaku ⚙ z ostrzeżeń
+        if hasattr(strumien, "reconfigure"):
+            strumien.reconfigure(encoding="utf-8")
     ti = None if "--bez-ikon" in argv else tekst_ikon()
     if ti is not None and "--sprawdz" not in argv:
         with open(PLIK_IKON, "w", encoding="utf-8", newline="\n") as f:
