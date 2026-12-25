@@ -6,6 +6,12 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-25 22:40 · Claude Code u Karola (ocena gry przed premierą; w grze nic się nie zmieniło)
+- **Karol poprosił o szczerą ocenę gry i szans.** Odpowiedź dostał na czacie, a karta gry w Wytwórni ma nową ocenę agenta: **19/30, „popraw”** (22.11 było 12/30 i „odrzuć”). Pola Karola i Pawła są puste, można je wypełnić w panelu.
+- **Najmocniejsze:** wygląd, kucie łupu z części potworów, pięć krain, gra działa płynnie. **Największe ryzyko:** gracz walkę tylko ogląda, a w grę nie grał jeszcze nikt spoza zespołu i testerów.
+- **Propozycje agenta, nic nie jest zdecydowane:** przed następną krainą poczekać na powroty z pierwszych dni; jeśli wyjdą słabe, dodać do walki jeden moment, w którym gracz coś robi; za dobry wynik uznać 20% powrotów następnego dnia zamiast 30%.
+- **Pliki:** [[Blocky & Crycket]].
+
 ## 2026-12-25 22:20 · Claude Code u Karola (marketing: nowy zwiastun na premierę i plan odcinka 4; w grze nic się nie zmieniło)
 - **Zwiastun „OUT NOW” powstaje od nowa** (Karol 25.12: „Dodatkowo trailer gry OUT NOW też zrobimy od nowa”). Pomysł agenta: na 1. poziomie boss kładzie kota jednym ciosem, na 999. kot kładzie bossa jednym ciosem. To miniatura gry „LVL 1 → LVL 999” w ruchu, zrobiona jakością serialu.
 - **Dźwięk zwiastuna jest gotowy** (33,5 s, 18 kredytów). Podgląd do odsłuchu dostał Karol. Obraz powstaje w nocy w Blenderze, bez kredytów.
