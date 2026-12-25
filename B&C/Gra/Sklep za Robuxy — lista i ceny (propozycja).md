@@ -232,7 +232,7 @@ Decyzje Pawła: jajko 99 / 449 / 799 R$, set 499 R$ za klasę z możliwością u
 | KITSUNE SET (karnet) | 499 | 2133078747 | wyłączony ze sprzedaży |
 | PRISM ARCHMAGE SET (karnet) | 499 | 2133376699 | wyłączony ze sprzedaży |
 
-Sprzedaż włącza się po publikacji gry, za zgodą Pawła: `python tools/produkty_roblox.py sprzedaz-wlacz`. Do tego czasu przyciski pokazują COMING SOON.
+Sprzedaż włącza się po publikacji gry: `python tools/produkty_roblox.py sprzedaz-wlacz`. Paweł zgodził się na wszystkie siedem produktów 25.12.2026 (D-336). Do tego czasu przyciski pokazują COMING SOON.
 
 > [!question] Dobrane przez agenta, nikt tego jeszcze nie zatwierdził
 > Liczby poniżej to propozycja.
