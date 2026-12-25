@@ -11,7 +11,8 @@ tags: [marketing, premiera, plan]
 ## Dziś, 25.12
 - [ ] **Paweł:** gra ma ocenę treści, a konto właściciela sprawdzony wiek; bez tego Roblox nie otworzy jej dla wszystkich
 - [ ] **Paweł z Karolem:** reklama zgłoszona w Ads Managerze. Roblox sprawdza ją do 24 godzin, a nowy obrazek do 48, więc jutro będzie za późno. Agent poleca użyć miniatury „LVL 1 → LVL 999”: jest już na stronie gry (sprawdzone 25.12), więc jako obrazek nie czeka drugi raz. Cel, obrazki i to, kto może ją założyć: [[Wielki przegląd przed premierą (propozycja)]]
-- [ ] **Karol, 21:00–23:00:** odcinek 2 na TikToku i Instagramie, z etykietą AI
+- [x] **Karol:** odcinek 2 na TikToku o 20:01, z etykietą AI ([film](https://www.tiktok.com/@blocky.crycket.st/video/7723318821871832353))
+- [ ] **Karol:** przypięty komentarz pod odcinkiem 2 i ten sam odcinek na Instagramie (agent nie widzi, czy już tam jest)
 - [x] zapowiedź „OUT NOW” leży w folderze filmów (agent)
 - [x] odcinek 3 leży w folderze filmów (agent)
 - **Jeśli gra wyjdzie już dziś wieczorem** (Karol 25.12, 14:08: „Jak uda nam się z czasem wyrobić to wypuścimy nawet dzisiaj”): dziś tylko wejście z telefonu i odcinek 2. Bio, zapowiedź, promocja, reklama i twórcy jutro, po nocy bez poważnych błędów. Teksty z adresem gry leżą w folderze filmów („PREMIERA - teksty z adresem gry.txt”).
@@ -21,6 +22,7 @@ tags: [marketing, premiera, plan]
 |---|---|---|
 | od razu | wejście do gry z linku na telefonie, na koncie spoza zespołu (16+, ze sprawdzonym wiekiem); dopóki to nie działa, reszta czeka | — |
 | zaraz potem | nowe bio na TikToku i Instagramie, na Instagramie link do gry | [[Konta — zestaw startowy]] |
+| przed 18:00 | stan konta na TikToku: Profil → Menu → TikTok Studio → Account check ([opis](https://www.shortimize.com/blog/how-to-tell-if-tiktok-is-suppressing-your-video)); stara zapowiedź „coming soon” do usunięcia, bo ma 3 wyświetlenia i od premiery wprowadza w błąd (propozycja agenta) | — |
 | ok. 18:00 | zapowiedź „OUT NOW” na TikToku i Instagramie | plik opisów obok filmu |
 | ok. 18:00 | promocja tej zapowiedzi: cel „więcej wizyt na stronie”, link do gry, 5–10 € | [[Wyniki klipów]] |
 | kilka godzin po otwarciu, bez poważnych błędów | start reklamy w Roblox, mały budżet, cel „Only longer plays” | [[Wielki przegląd przed premierą (propozycja)]] |
@@ -33,6 +35,7 @@ Publikuje, płaci i pisze do ludzi Karol. Agent przygotowuje pliki i teksty.
 
 ## Dlaczego tak
 - **Promocja na zapowiedź, nie na odcinek.** Zapowiedź pokazuje prawdziwą grę i mówi, jak ją znaleźć. Odcinek 3 kończy się pytaniem „co dalej”, więc lepiej zbiera obserwujących niż wejścia do gry.
+- **Wizyty, nie wyświetlenia.** Odcinek 1 po promocji za 6 € ma 29 100 wyświetleń, ale najwyżej 7 obserwujących ([[Wyniki klipów]]). Dlatego pakietu samych wyświetleń agent nie poleca przy żadnym filmie.
 - **„SEARCH: CATCRAFTIA” na końcu filmu.** TikTok daje link w bio dopiero od 1000 obserwujących. Do tego czasu widz musi zapamiętać nazwę i wpisać ją w Roblox.
 - **Przypięty komentarz o wieku.** Nową grę widzą najpierw tylko gracze 16+ ze sprawdzonym wiekiem ([[Algorytm Roblox 2026 — weryfikacja w źródłach]]). Bez tego zdania młodszy widz uzna, że gra nie istnieje.
 - **Zmienię zdanie, jeśli** wejście na stronę gry z promocji wyjdzie drożej niż nowy obserwujący z odcinka. Wtedy płacimy za odcinki, a zapowiedź zostaje bez promocji.

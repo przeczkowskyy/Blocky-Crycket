@@ -6,6 +6,12 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-25 21:48 · Claude Code u Karola (marketing: odcinek 2 na TikToku, opinia o promocji; w grze nic się nie zmieniło)
+- **Odcinek 2 jest na TikToku** od 20:01 ([film](https://www.tiktok.com/@blocky.crycket.st/video/7723318821871832353)). Etykieta AI jest, wszystkie hashtagi działają. Po niecałych dwóch godzinach bez promocji ma 202 wyświetlenia.
+- **Agent odradza pakiet samych wyświetleń** (oferta TikToka: 6 € za 12 594). Odcinek 1 po promocji za 6 € ma 29 100 wyświetleń, ale 19 polubień i najwyżej 7 obserwujących, a potem stanął. Propozycja: ta sama kwota w dniu premiery na zapowiedź „OUT NOW”, z celem „więcej wizyt na stronie”. Decyduje Karol.
+- **Do sprawdzenia przed promocją:** zapowiedź z 24.12 ma 3 wyświetlenia po 31 godzinach. Kroki dla Karola są na liście dnia premiery.
+- **Pliki:** [[Wyniki klipów]], [[Dzień premiery — kroki marketingu (propozycja)]], [[Zadania]].
+
 ## 2026-12-25 21:04 · Claude Code u Karola (otwarcie gry przechodzi na 26.12; wersja 2359 czeka gotowa)
 - **Dziś gry nie otwieramy.** O 21:00 (granica z planu) brakowało oględzin na telefonie i dwóch kroków Pawła: sprawdzonego wieku na koncie właściciela i odpowiedzi na pytanie o treści. Do 20:38 nikt nie wszedł do nowej wersji. Karol i Paweł mogą zdecydować inaczej.
 - **Jutro w tej kolejności:** telefon Karola i testerów rano → kroki Pawła → gra publiczna → wejście z telefonu spoza zespołu → twórcy i zapowiedź ok. 18:00 → reklama po kilku godzinach bez poważnych błędów. Kroki dla Pawła są w panelu, w raporcie o wersji 2359.
@@ -18,7 +24,7 @@ Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i n
 - **Odcinek 3 „My First Boss Fight” jest gotowy:** 82 s, 20 ujęć, pion 1080 × 1920, 24 klatki/s, jakość jak w odcinku 2. Czeka na ocenę Karola. Plan: publikacja w dniu premiery gry, między 21 a 23.
 - **Sprawdzone:** komplet 1932 klatek, żadnej czarnej ani skaczącej, każde cięcie w swojej klatce, dźwięk na poziomie TikToka. Okładka poprawiona po pierwszej próbie: kamień zasłaniał kotu oko.
 - **Czas:** 140 minut pracy karty (ok. 4,4 s na klatkę), rozłożone na cały dzień, bo pierwszeństwo miały próby gry.
-- **Odcinek 2 na TikToku:** Karol wrzucił go o 19:46. Agent nie znalazł na stronie filmu etykiety AI, a ostatni hashtag skleił się z poprzednim. Film jest już usunięty, nowy link do uzupełnienia.
+- **Odcinek 2 na TikToku:** Karol wrzucił go o 19:46. Agent nie znalazł na stronie filmu etykiety AI, a ostatni hashtag skleił się z poprzednim. Film został usunięty i wrzucony ponownie o 20:01 (wpis wyżej).
 - **Pliki:** `swiat/serial_film/` (`odcinek3.py`, `montaz3.py`, `rekwizyty3.py`, `okladka3_kadr.py`, `blender.py`, `README.md`), [[Serial — odcinek 3, My First Boss Fight (scenariusz, propozycja)]], [[Serial — Dad Went to Get Milk (scenariusz, propozycja)]], [[Dzień premiery — kroki marketingu (propozycja)]], [[Zadania]].
 
 ## 2026-12-25 19:24 · Claude Code u Karola (wersja na premierę wgrana: v2359; gra nadal prywatna)
