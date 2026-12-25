@@ -11,6 +11,7 @@ tags: [produkcja, wydanie, optymalizacja, premiera]
 ## Kolejność
 1. **Dziś:** wersja dla testerów. Bez niej nie zmierzymy gry na prawdziwym telefonie.
 2. **Koniec prac:** agent Pawła i agent Karola wypychają to, co skończone. Propozycja agenta: od 18:00 nic nowego w grze, tylko poprawki błędów.
+   - **Nowe areny Lasu, Bagna i Dżungli** (praca agenta Pawła, na razie makieta): propozycja agenta — do gry po premierze, chyba że będą w Studio do 18:00. Wszystko, co wejdzie później, nie przejdzie już dużej próby walk.
 3. **Wielki przegląd** (tabela niżej) i poprawki.
 4. **Karol ogląda grę** na telefonie i komputerze.
 5. **26.12:** ostateczna publikacja → gra publiczna → wejście z telefonu na koncie spoza zespołu → linki do twórców → po kilku godzinach bez poważnych błędów reklama.
@@ -22,17 +23,20 @@ tags: [produkcja, wydanie, optymalizacja, premiera]
 | Płynność i pamięć | klatki na sekundę, pamięć i liczba trójkątów w mieście, krainach i walce; po 24–25.12 doszło dużo nowych modeli | czeka na Studio |
 | Pierwsze 10 minut | nowy gracz od wyboru kota do pierwszego peta, na telefonie i komputerze | samouczek 22 na 22 w Studio (25.12); zostaje próba na telefonie |
 | Zapis | wyjście i powrót, szybki powrót, drugie urządzenie | wyjście, powrót i awaria zapisu sprawdzone w Studio (25.12); szybki powrót poprawiony: gra czeka na zapis zamiast pokazywać wybór klasy ([[Ekran ładowania]]); zostaje drugie urządzenie |
-| Sklep za Robuxy | każdy produkt daje to, co obiecuje; losowania zgodne z zasadami Roblox | sprawdzone w kodzie: jajko za Robuxy nie ma ukrytej litości, a sklep pyta Roblox o zakaz losowań w kraju gracza; próba zakupów czeka na Studio |
+| Sklep za Robuxy | każdy produkt daje to, co obiecuje; losowania zgodne z zasadami Roblox | **kod przejrzany 25.12:** zakup jest potwierdzany dopiero po zapisie gry, powtórzony paragon nic nie dolicza drugi raz, a przepustki kupione na stronie gry działają od wejścia. Jajko za Robuxy nie ma ukrytej litości, a sklep pyta Roblox o zakaz losowań w kraju gracza. Próba zakupów czeka na Studio |
 | Sześć krain | walki, Strażnicy, jajka, wykuwanie i sety każdej krainy | próba walk 111 na 111 i kuźnia 15 na 15 (25.12); pełna próba krain w dużej regresji |
 | Oszukiwanie | czy gracz może wysłać serwerowi coś, za co dostanie nagrodę albo zepsuje grę innym | **przejrzane 25.12:** cały kod serwera, który przyjmuje polecenia od gracza. Dziura jedna: wyjście i powrót odnawiały darmowy rzut u Mistrza Gier — poprawione |
 | Panel admina | kto go widzi | **sprawdzone 25.12:** dwa konta (właściciel gry i konto z komputera Karola). Zalecenie agenta: wyciąć go z wersji na premierę |
 | Błędy | konsola serwera i gracza po całej regresji | czeka na Studio |
-| Tempo i ceny | czy nowe bronie, tarcze, pety i sety z 24–25.12 nie rozjechały balansu | w kolejce |
+| Tempo i ceny | czy zmiany od 19.12 (Góry, nowe drzewko, kuźnia, pety, sety) nie rozjechały balansu | **policzone 25.12:** trzy krainy 7,0 h u gracza typowego i 5,2 h u pospiesznego (cel ok. 6 h; 19.12 było 6,9 h i 4,6 h), pięć krain 12,2 h i 8,4 h. W symulacji 30 na 30 graczy każdego stylu kończy grę, cen nie trzeba ruszać. Model nie zna nowego drzewka, więc prawdziwi gracze będą trochę szybsi |
+| Pełny serwer | ile kosztuje telefon rysowanie kotów i petów innych graczy w mieście | czeka na Studio |
+| Osiem nowych potworów | wygląd Dżungli oraz Logsnapa, Hut Toada i Croakleta (Paweł 25.12); są w Studio od 13:12, więc nie ma ich jeszcze w wersji dla testerów | wejdą dopiero z wersją na premierę: wszystkie walki i liczba trójkątów do sprawdzenia w Studio |
 
 ## Do załatwienia przez ludzi dziś
 Terminy i wymagania z dokumentacji Roblox, stan na 18.12.2026: [publikowanie gier](https://create.roblox.com/docs/production/publishing/publish-games-and-places), [Ads Manager](https://create.roblox.com/docs/production/promotion/ads-manager), [Kids i Select](https://create.roblox.com/docs/production/publishing/kids-and-select).
 
 - **Sprawdzony wiek i ocena treści (Paweł).** Konto właściciela musi mieć sprawdzony wiek. Przy publikacji Roblox pyta, czy gra ma treści z ograniczeniem wieku. Po odpowiedzi „No” gra otwiera się dla graczy 16+ ze sprawdzonym wiekiem.
+- **Osiem portretów nowych potworów (Paweł).** Są gotowe, czekają na zgodę Pawła. Bez nich tabliczka walki pokazuje starego potwora obok nowego, dlatego powinny wejść przed premierą.
 - **Kampania w Ads Managerze.** Roblox stara się sprawdzić reklamę w 24 godziny, a nowo wgrany obrazek w 48. Żeby reklama ruszyła 26.12, trzeba ją zgłosić dziś.
 - **Kto może założyć kampanię.** Gra jest na prywatnym koncie Pawła, więc najpewniej tylko Paweł. Niepotwierdzone: Karol może sprawdzić, czy CatCraftia jest na liście po kliknięciu „Create campaign”. Niesprawdzone jest też to, czy grę da się wybrać, zanim będzie publiczna.
 - **Obrazki do reklamy.** Są gotowe w formacie 16:9: `assets/makiety/miniatura/miniatura_*_1920.jpg`. Miniatury, które są już na stronie gry, nie czekają drugi raz na sprawdzenie.
