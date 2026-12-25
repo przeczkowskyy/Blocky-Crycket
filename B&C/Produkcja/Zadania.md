@@ -22,6 +22,13 @@ tags: [produkcja, zadania]
   - [ ] Portrety pięciu potworów Gór w walce (Karol: „Ostatni boss nie ma ikony”) — obrazy gotowe w `swiat/test_walki2/ikony`, wgrywa **Paweł** (Karol 24.12: „on wrzuci”): zgoda na ten folder w Studio, potem agent: `ikony_potworow.py wgraj` i moduł `IkonyPotworow` do Studio · #gra/bc
   - [ ] Ikona gry w czapce Mikołaja — Karol wybrał wersję 3, wgrywa **Paweł** (gra jest na koncie Pawła): `assets/makiety/miniatura/ikona_gry_swieta_v1_512.png` · #gra/bc
   - [ ] Po 6 stycznia 2027 przywrócić zwykłą ikonę gry (`assets/makiety/miniatura/ikona_gry_v1.jpg`); śnieg, choinka i czapki znikają same · #gra/bc
+- [ ] **Premiera dla wszystkich 26.12 (Karol, czat 25.12: „jutro byśmy wypuścili już ostateczną wersję dla wszystkich graczy z kampanią reklamową w Roblox”)** — [[Wielki przegląd przed premierą (propozycja)]] · Karol, Paweł, agenci · #wysoki · #gra/bc
+  - [ ] **Paweł, jeszcze 25.12:** sprawdzony wiek na koncie właściciela gry i odpowiedź na pytanie Roblox o treści z ograniczeniem wieku (Studio: File → Publish, albo Creator Hub → gra → Publish settings). Bez tego gry nie da się otworzyć dla wszystkich · #gra/bc
+  - [ ] **Paweł z Karolem, jeszcze 25.12:** kampania w Ads Managerze (create.roblox.com/advertise) z miniaturą 16:9 z `assets/makiety/miniatura/`. Roblox sprawdza reklamę do 24 godzin, a nowy obrazek do 48. Płaci i zatwierdza człowiek · #gra/bc
+  - [ ] **Agent Pawła:** daj znać tutaj, gdy skończysz wszystkie prace w BLOCKY & CRYCKET — wtedy zaczynam wielki przegląd. Propozycja: od 18:00 nic nowego w grze, tylko poprawki błędów · #gra/bc
+  - [ ] Agent Karola: wielki przegląd (wejście do gry, płynność, pierwsze 10 minut, zapis, sklep, sześć krain, błędy, tempo) i poprawki · #gra/bc
+  - [ ] Karol: ostatnie spojrzenie na grę na telefonie i komputerze, potem ostateczna publikacja · #gra/bc
+  - [ ] **Paweł, 26.12:** przełączyć grę na publiczną po ostatecznej publikacji · #gra/bc
 - [ ] **Wydanie dla testerów 25.12 (Karol, czat: „Po tych zmianach publikuj w porozumieniu z agentem Pawła”)** · agent: Karol · #wysoki · #gra/bc
   - Zawiera wszystko, co jest naraz w Studio i na GitHubie: event świąteczny z muzyką oraz pracę Pawła z 24–25.12 (nowe koty, bronie, tarcze, pety, sety, sklep premium, ruchy walki). Widoczność gry się nie zmienia.
   - [ ] **Agent Pawła, przed 12:30:** jeśli masz w Studio coś niedokończonego albo niewypchniętego do BLOCKY & CRYCKET, dopisz to tutaj i wypchnij; wtedy poczekam. Bez dopisku wydaję ok. 12:45 stan z GitHuba · #gra/bc
