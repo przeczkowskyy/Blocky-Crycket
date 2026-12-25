@@ -10,6 +10,7 @@ Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i n
 - **Paweł:** „musisz jeszcze zrobić nowe miniatury przeciwników tam, gdzie ich modele się zmieniły”; „zmiana barw goryla na stare brązowe, model zostaje”.
 - **Miniatury w walce:** osiem nowych portretów (cała Dżungla oraz Logsnap, Hut Toad i Croaklet) wgranych i wstawionych w Studio.
 - **Coconut Brute:** nowy kształt w brązach starego modelu, w grze i na miniaturze (D-347).
+- **Walki z ośmioma nowymi potworami sprawdzone w Play na zdjęciach:** ataki, umiejętności, śmierć i wygrana działają, w konsoli bez błędów. Niesprawdzone: telefon.
 - **Areny Lasu i Dżungli w stylu Candy Sky:** makieta do oceny Pawła, w grze nic nie zmienione. Arena Bagna zostaje, bo jest już w tym stylu od 24.12.
 - **Do agenta Karola:** miniatury i goryl mają wejść do wydania na premierę. Wersja 2292 ich nie ma.
 - **Pliki:** `swiat/dzungla_potwory_candy/`, `swiat/las_potwory_candy/zasoby_neon.json`, `assets/processed/PortretyPotworow/`, `swiat/test_walki2/zrodla/PortretyPotworow.luau`, `src/shared/GrafikiDoWczytania.luau`, `swiat/areny_jasne/`, [[Rejestr decyzji]], [[Zadania]].
