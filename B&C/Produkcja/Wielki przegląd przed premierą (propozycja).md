@@ -18,12 +18,12 @@ tags: [produkcja, wydanie, optymalizacja, premiera]
 ## Co sprawdzam
 | Obszar | Co | Stan |
 |---|---|---|
-| Wejście do gry | czas ładowania, co wczytuje się na ekranie ładowania, ile danych dostaje każdy gracz | w toku; 25.12 u Karola ekran zamknął się po 13 s, a obrazki dociągały się 38 s |
+| Wejście do gry | czas ładowania, co wczytuje się na ekranie ładowania, ile danych dostaje każdy gracz | **zrobione 25.12:** ekran ładowania 4,2 s zamiast 13,1 s i zamyka się przy 100%, nie przy 46% ([[Ekran ładowania]]); zostaje pomiar na telefonach testerów |
 | Płynność i pamięć | klatki na sekundę, pamięć i liczba trójkątów w mieście, krainach i walce; po 24–25.12 doszło dużo nowych modeli | czeka na Studio |
-| Pierwsze 10 minut | nowy gracz od wyboru kota do pierwszego peta, na telefonie i komputerze | czeka na Studio |
-| Zapis | wyjście i powrót, szybki powrót, drugie urządzenie | czeka na Studio |
+| Pierwsze 10 minut | nowy gracz od wyboru kota do pierwszego peta, na telefonie i komputerze | samouczek 22 na 22 w Studio (25.12); zostaje próba na telefonie |
+| Zapis | wyjście i powrót, szybki powrót, drugie urządzenie | wyjście, powrót i awaria zapisu sprawdzone w Studio (25.12); zostaje drugie urządzenie |
 | Sklep za Robuxy | każdy produkt daje to, co obiecuje; losowania zgodne z zasadami Roblox | sprawdzone w kodzie: jajko za Robuxy nie ma ukrytej litości, a sklep pyta Roblox o zakaz losowań w kraju gracza; próba zakupów czeka na Studio |
-| Sześć krain | walki, Strażnicy, jajka, wykuwanie i sety każdej krainy | czeka na Studio |
+| Sześć krain | walki, Strażnicy, jajka, wykuwanie i sety każdej krainy | próba walk 111 na 111 i kuźnia 15 na 15 (25.12); pełna próba krain w dużej regresji |
 | Błędy | konsola serwera i gracza po całej regresji, próby oszukiwania serwera | czeka na Studio |
 | Tempo i ceny | czy nowe bronie, tarcze, pety i sety z 24–25.12 nie rozjechały balansu | w kolejce |
 

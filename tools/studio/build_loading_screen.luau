@@ -376,10 +376,17 @@ local RS = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 
 -- === USTAWIENIA ===
-local MIN_DURATION = 4.5  -- s: pasek napełnia się co najmniej tyle (nawet gdy wszystko jest już załadowane)
+local MIN_DURATION = 3.5  -- s: pasek napełnia się co najmniej tyle (nawet gdy wszystko jest już załadowane)
 local TIP_INTERVAL = 3.2  -- s: co ile zmienia się tekst pod paskiem
 local HOLD_AT_100 = 0.6   -- s: pauza na 100% przed wygaszeniem
-local MAX_REAL = 12       -- s: najdłużej czekamy na prawdziwe wczytywanie; co nie zdążyło, dociąga się w tle w grze
+local MAX_REAL = 15       -- s: najdłużej czekamy na prawdziwe wczytywanie; co nie zdążyło, dociąga się w tle w grze
+local CZEKAJ_NA_PROFIL = 5 -- s: najdłużej czekamy na zapis gracza (od niego zależy, co zobaczy najpierw)
+local BEZ_PROFILU_S = 2   -- s: brak atrybutu StanGraczaWczytany po tylu sekundach = gra bez zapisu
+-- 25.12.2026 (Karol, wielki przegląd przed premierą): przed wejściem wczytujemy tylko PIERWSZY WIDOK tego gracza —
+-- nowy: sala wyboru kota (GUI ClassSelect, RS.WyborKlasyModele), wracający: HUD i kot jego rasy. Wcześniej szło całe
+-- ReplicatedStorage (ponad 2400 różnych siatek i tekstur, w tym zbroje wszystkich klas i krain): do 38 s, ekran
+-- zamykał się w połowie, a reszta zapychała łącze i pamięć telefonu już w grze. Rzeczy na później wczytuje po wejściu
+-- src/client/DoczytywanieZasobow (własna klasa, obecna kraina), pozostałe dociąga Roblox, gdy się pokażą.
 -- 9.12.2026 (Karol: „to ważne”): wczytujemy tylko obiekty z treścią do pobrania. Zwykłe klocki modeli (ok. 100 tys.
 -- w ReplicatedStorage: koty ras, modele sali wyboru) nie mają czego pobierać, a paczki po 25 z nich robiły minuty.
 local Z_TRESCIA = {
@@ -523,24 +530,56 @@ if kafle then
 	end)
 end
 
--- === Prawdziwe ładowanie (w tle) ===
+-- === Prawdziwe ładowanie: pierwszy widok gracza ===
 local real = 0
 local tStart = os.clock()
 task.spawn(function()
 	if not game:IsLoaded() then game.Loaded:Wait() end
 	local tk = os.clock()
 	while not kafleWczytane and os.clock() - tk < 3 do task.wait(0.05) end -- (Karol 17.12) najpierw ostre tło
-	local assets = {}
-	for _, d in RS:GetDescendants() do
-		if Z_TRESCIA[d.ClassName] then table.insert(assets, d) end
+	-- nowy czy wracający? Serwer ustawia StanGraczaWczytany: false = zapis się wczytuje, true = gotowy, brak = bez zapisu
+	local ja = Players.LocalPlayer
+	local tp = os.clock()
+	while os.clock() - tp < CZEKAJ_NA_PROFIL do
+		local w = ja:GetAttribute("StanGraczaWczytany")
+		if w == true or (w == nil and os.clock() - tp > BEZ_PROFILU_S) then break end
+		task.wait(0.05)
 	end
-	local total, BATCH = math.max(#assets, 1), 50
-	for s = 1, #assets, BATCH do
-		CP:PreloadAsync(table.move(assets, s, math.min(s + BATCH - 1, #assets), 1, {}))
-		real = math.min(s + BATCH - 1, #assets) / total
+	local rasa = ja:GetAttribute("Race")
+	local nowy = not (ja:GetAttribute("Class") and rasa)
+	local korzenie = {}
+	local function korzen(rodzic, nazwa)
+		local o = rodzic and rodzic:FindFirstChild(nazwa)
+		if o then table.insert(korzenie, o) end
+	end
+	local SG = game:GetService("StarterGui")
+	table.insert(korzenie, game:GetService("MaterialService")) -- deski, bruk i cegła miasta (36 tekstur)
+	if nowy then
+		korzen(SG, "ClassSelect")
+		korzen(RS, "WyborKlasyModele")
+	else
+		korzen(SG, "HUD")
+		korzen(RS:FindFirstChild("KotyRasSwiat"), "Race_" .. tostring(rasa))
+	end
+	local assets = {}
+	for _, k in korzenie do
+		for _, d in k:GetDescendants() do
+			if Z_TRESCIA[d.ClassName] then table.insert(assets, d) end
+		end
+	end
+	local profil, gotowych, tw = os.clock() - tStart, 0, os.clock()
+	if #assets > 0 then
+		-- jedna lista: Roblox pobiera wiele plików naraz, a pasek liczy każdy gotowy plik
+		pcall(function()
+			CP:PreloadAsync(assets, function()
+				gotowych += 1
+				real = math.min(gotowych / #assets, 0.99)
+			end)
+		end)
 	end
 	real = 1
-	print(("[Ladowanie] treści wczytane: %d obiektów w %.1f s"):format(#assets, os.clock() - tStart))
+	print(("[Ladowanie] pierwszy widok (%s): %d obiektów w %.1f s, zapis gracza po %.1f s"):format(
+		if nowy then "nowy gracz" else "powrót", #assets, os.clock() - tw, profil))
 end)
 
 -- === Krzywa "udawanego" postępu: kilka losowych przystanków, płynne zwalnianie między nimi ===

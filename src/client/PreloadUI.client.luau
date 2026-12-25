@@ -46,6 +46,8 @@ local PARTIA = 120 -- ile obrazków naraz rysujemy (czas partii prawie nie zale�
 local BEZ_POSTEPU = 1.5 -- s bez żadnego nowo wczytanego obrazka: partia ustępuje następnej
 local LIMIT_PARTII = 20 -- s: najdłuższe czekanie na jedną partię (wolna sieć — dopóki coś przybywa)
 local MARUDER = 10 -- s: tyle jeszcze zostaje na ekranie obrazek, który nie zdążył z partią
+local CZEKAJ_NA_EKRAN = 40 -- s: ikony czekają na koniec ekranu ładowania najwyżej tyle
+local PIERWSZY_WIDOK = { "ClassSelect", "HUD" } -- ekrany ze StarterGui, które gracz widzi zaraz po ładowaniu
 local MODULY_OKIEN = { "CandyKit", "CandyWybor" } -- części okien ustawiane z kodu: razem z oknami, przed ikonami
 local MODULY_IKON = { "Ikon", "Icon", "Asset", "Portrait", "Race", "Item" } -- tabele z ID (jak dotąd)
 
@@ -114,6 +116,17 @@ local function nastepnaPartia(): { string }?
 	if not zrodlo then
 		return nil
 	end
+	if zrodlo == reszta and not ikonyByly then
+		-- Karol 25.12 (wielki przegląd przed premierą): kilkaset ikon rusza dopiero po ekranie ładowania — do tego czasu
+		-- łącze jest dla pierwszego widoku gracza (sala wyboru albo miasto i HUD)
+		local od = os.clock()
+		while not player:GetAttribute("LoadingDone") and os.clock() - od < CZEKAJ_NA_EKRAN do
+			task.wait(0.2)
+		end
+		if #pilne > 0 then
+			zrodlo = pilne -- w tym czasie doszły obrazki okien: one pierwsze
+		end
+	end
 	if zrodlo == reszta then
 		ikonyByly = true
 	end
@@ -130,15 +143,22 @@ end
 local ekran: ScreenGui? = nil
 local function ekranPodgrzewania(): ScreenGui
 	local stary = ekran
-	if stary and stary.Parent == pg then
+	if stary and stary:IsDescendantOf(pg) then
 		return stary
 	end
+	-- Karol 25.12 (wielki przegląd przed premierą): ekran leży w folderze, nie wprost w PlayerGui. Sala wyboru kota i
+	-- scenki losowania wyłączają wszystkie ScreenGui gracza (pętla po dzieciach PlayerGui), a obrazek na wyłączonym
+	-- ekranie nigdy nie jest gotowy — po szybszym ładowaniu 1466 z 1890 obrazków przepadało właśnie w sali wyboru
+	-- (na wolnym telefonie działo się to już wcześniej).
+	local folder = Instance.new("Folder")
+	folder.Name = "PodgrzewanieGrafik"
 	local g = Instance.new("ScreenGui")
 	g.Name = "PodgrzewanieGrafik"
 	g.ResetOnSpawn = false
 	g.DisplayOrder = -1000
 	g.IgnoreGuiInset = true
-	g.Parent = pg
+	g.Parent = folder
+	folder.Parent = pg
 	ekran = g
 	return g
 end
@@ -259,6 +279,14 @@ pg.DescendantAdded:Connect(function(o)
 end)
 
 -- 2) okna i HUD: wzory ze StarterGui i to, co już jest w PlayerGui (także okna wyłączone)
+for _, nazwa in ipairs(PIERWSZY_WIDOK) do -- (Karol 25.12) pierwsza partia = to, co gracz zobaczy najpierw
+	local g = StarterGui:FindFirstChild(nazwa)
+	if g then
+		for _, o in ipairs(g:GetDescendants()) do
+			zObiektu(pilne, o)
+		end
+	end
+end
 for _, o in ipairs(StarterGui:GetDescendants()) do
 	zObiektu(pilne, o)
 end

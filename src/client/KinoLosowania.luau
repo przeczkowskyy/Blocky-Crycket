@@ -429,6 +429,23 @@ local function zakoncz(s: any, natychmiast: boolean)
 	end)
 end
 
+-- Karol 25.12 (zadanie: wielki przegląd przed premierą): siatka i tekstura wykutego przedmiotu pobierają się, gdy kowal
+-- jeszcze kuje — na telefonie model jest gotowy w chwili odsłonięcia (wcześniej pobieranie ruszało dopiero wtedy)
+local function wczytajWzor(id: any)
+	if type(id) ~= "string" then
+		return
+	end
+	local zbroje, bronie = RS:FindFirstChild("ZbrojeKota"), RS:FindFirstChild("BronieKlas")
+	local wzor = (zbroje and zbroje:FindFirstChild(id)) or (bronie and bronie:FindFirstChild(id))
+	if wzor then
+		task.spawn(function()
+			pcall(function()
+				game:GetService("ContentProvider"):PreloadAsync({ wzor })
+			end)
+		end)
+	end
+end
+
 ------------------------------------------------------------ START
 function K.start(rodzaj: string, dane: any)
 	if stan then -- poprzednia scenka jeszcze trwa: sprzątamy ją od razu
@@ -439,6 +456,9 @@ function K.start(rodzaj: string, dane: any)
 		stan = nil
 	end
 	local d = if type(dane) == "table" then dane else {}
+	if rodzaj == "kuznia" then
+		wczytajWzor(d.przedmiot)
+	end
 	if rodzaj == "bizuteria" and not SSak then
 		return -- okno gra wtedy scenkę 2D
 	end

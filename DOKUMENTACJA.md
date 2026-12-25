@@ -155,8 +155,8 @@ LoadingScreen (ScreenGui)
 ```
 
 **Zachowanie** (💡 wdrożone 11.11.2026, czeka na akceptację):
-- Wyłącza domyślny ekran Robloxa, wstawia kopię `LoadingScreen` do `PlayerGui`, najpierw ładuje tło, potem w tle zasoby z `ReplicatedStorage` (paczki po 25).
-- Pasek napełnia się **co najmniej 4,5 s** (`MIN_DURATION`), nawet gdy wszystko jest już załadowane. Przy wolnym ładowaniu czeka na prawdziwy postęp. Rośnie nierówno: kilka losowych „przystanków” z płynnym przyspieszaniem i zwalnianiem.
+- Wyłącza domyślny ekran Robloxa, wstawia kopię `LoadingScreen` do `PlayerGui`, najpierw ładuje tło, potem **pierwszy widok gracza** (od 25.12.2026): nowy gracz — sala wyboru kota, wracający — HUD i kot jego rasy. Rzeczy własnej klasy z obecnej krainy dochodzą w tle (`src/client/DoczytywanieZasobow`, lista w `Shared.ZasobyGracza`), pozostałe, gdy się pokażą.
+- Pasek napełnia się **co najmniej 3,5 s** (`MIN_DURATION`), nawet gdy wszystko jest już załadowane. Przy wolnym ładowaniu czeka na prawdziwy postęp. Rośnie nierówno: kilka losowych „przystanków” z płynnym przyspieszaniem i zwalnianiem.
 - Przy 100%: pauza 0,6 s (`HOLD_AT_100`), ustawienie atrybutu gracza `LoadingDone = true` (sygnał dla HUD), wygaszenie w 0,6 s, usunięcie GUI.
 - Tekst pod paskiem zmienia się co 2,6 s (`TIP_INTERVAL`) z płynnym przejściem. Pula 19 tekstów w 3 kategoriach: **WSKAZÓWKA** (tylko mechaniki z kanonu), **PLOTKA Z KARCZMY** i **CIEKAWOSTKA** (humor). Losowanie bez powtórek, dopóki pula się nie wyczerpie.
 - Wszystkie ustawienia i teksty są na górze `LoadingClient` (`MIN_DURATION`, `TIP_INTERVAL`, `HOLD_AT_100`, `TIPS`).

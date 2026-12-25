@@ -67,6 +67,16 @@ PROBY = [
     # 11.12.2026: okna UI (komplet grafik przy otwarciu, zakładanie przedmiotu bez zacięcia); wynik sklepu i drzewka
     # zależy od wolnej pamięci komputera (zapisana w ui_okna.json)
     ("okna ui", ["tools/studio/ui_okna_proba_play.py", "{w}/okna_ui"], 600),
+    # 25.12.2026 (wielki przegląd przed premierą): brakujące do pełnej gry — samouczek nowego gracza, Góry (szósta kraina,
+    # otwarte 24.12), muzyka każdej krainy, event świąteczny, oba sklepy za Robuxy, auto-walka i questy
+    ("poradnik", ["swiat/poradnik/testy/proba_play.py", "{w}/poradnik"], 900),
+    ("gory", ["swiat/gory_pas_gra/testy/proba_play.py", "{w}/gory", "--bez-zrzutow"], 1800),
+    ("muzyka krain", ["swiat/dzwiek_gra/testy/proba_swiat.py", "{w}/muzyka_krain"], 600),
+    ("swieta", ["tools/proba_swieta.py", "{w}/swieta"], 400),
+    ("sklep robux", ["tools/proba_sklepu_robux.py", "{w}/sklep_robux"], 900),
+    ("sklep d306", ["tools/proba_sklepu_d306.py", "{w}/sklep_d306"], 900),
+    ("auto walka", ["tools/proba_auto_walki.py", "{w}/auto_walka", "--bez-filmu"], 1200),
+    ("questy", ["tools/proba_questow.py", "{w}/questy"], 600),
 ]
 
 

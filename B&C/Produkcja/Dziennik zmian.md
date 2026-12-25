@@ -6,6 +6,15 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-25 12:28 · Claude Code u Karola (szybsze wejście do gry; w Studio, gra nieopublikowana)
+- **Po co:** Karol chce przed premierą „jedną wielką grand optymalizację”. Ekran ładowania kazał telefonowi pobrać wszystkie modele gry i zamykał się w połowie.
+- **Wynik na tym samym komputerze:** ekran ładowania trwa 4,2 s zamiast 13,1 s i zamyka się, gdy wszystko potrzebne jest gotowe. Przedtem gotowe było 46%.
+- **Jak jest teraz:** przed wejściem wczytuje się tylko to, co gracz zaraz zobaczy. Nowy gracz: sala wyboru kota. Wracający: jego kot i przyciski. Zwierzaki i rzeczy jego klasy z krainy, w której jest, dochodzą w tle. Reszta wtedy, gdy się pokaże.
+- **Błąd znaleziony po drodze:** ikony okien przygotowują się na niewidocznym ekranie, a sala wyboru kota wyłączała go razem z innymi. Komu gra ładowała się wolno, ten widział potem puste albo rozmyte ikony. Poprawione.
+- **Kuźnia:** model wykuwanego przedmiotu pobiera się w czasie kucia, żeby był gotowy w chwili odsłonięcia.
+- **Sprawdzone w Play:** samouczek nowego gracza 22/22, kuźnia 15/15, próba dymna całej drogi bez błędów, 60 klatek na sekundę w czasie wczytywania w tle. Czas na prawdziwym telefonie pokaże wydanie dla testerów.
+- **Pliki:** `src/shared/ZasobyGracza.luau`, `src/client/DoczytywanieZasobow.client.luau`, `src/client/PreloadUI.client.luau`, `src/client/KinoLosowania.luau`, `src/client/OknoKuzniClient.client.luau`, `tools/studio/ekran_ladowania_klient.luau`, `swiat/przejscie_gry/regresja_calosci.py` (osiem prób więcej), [[Ekran ładowania]], [[Wielki przegląd przed premierą (propozycja)]].
+
 ## 2026-12-25 11:58 · Claude Code u Karola (pomiar nowych graczy włączony, D-023; w Studio, gra nieopublikowana)
 - **Po co:** od premiery z płatną reklamą chcemy wiedzieć, na którym kroku nowi gracze odpadają. Karol zatwierdził pomiar 13.11, włączenie czekało na publikację.
 - **Zrobione:** skrypt startowy i lejek 23 kroków: wejście, koniec ładowania, wybór klasy i kota, wszystkie kroki samouczka, poziomy 5–50. Do tego średni czas ładowania.

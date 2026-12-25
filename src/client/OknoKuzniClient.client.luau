@@ -623,7 +623,8 @@ forgeBtn.Activated:Connect(function()
 			table.insert(kolory, rz.kolor)
 		end
 	end
-	L.scenka("start", "kuznia", { czas = L.CZAS_BEBNA, rodzaj = rodzaj, slot = w.przedmiot.slot, gui = gui, kolory = kolory })
+	-- Karol 25.12 (zadanie: wielki przegląd przed premierą): przedmiot = id, żeby model wczytał się w czasie kucia
+	L.scenka("start", "kuznia", { czas = L.CZAS_BEBNA, rodzaj = rodzaj, przedmiot = w.przedmiot.id, slot = w.przedmiot.slot, gui = gui, kolory = kolory })
 	local pula = {}
 	for _, rz in ipairs(Dane.RzadkosciKuzni) do -- D-283: z Unique (bęben może na nim stanąć)
 		table.insert(pula, { id = rz.id, tekst = rz.nazwa, kolor = rz.kolor, ikona = KZ.Rzadkosc and KZ.Rzadkosc[string.lower(rz.id)] or nil })
