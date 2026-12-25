@@ -1,0 +1,38 @@
+{
+ "status": "propozycja",
+ "arena": "las",
+ "Atmosphere": {
+  "Density": 0.22,
+  "Offset": 0.2,
+  "Haze": 1.0,
+  "Glare": 0.1,
+  "Color": "E4F6E8",
+  "Decay": "BFE3D8"
+ },
+ "detale": [
+  {
+   "typ": "liscie",
+   "n": 12,
+   "r": [
+    26,
+    60
+   ],
+   "y": [
+    6,
+    26
+   ],
+   "kolory": [
+    "FF8FC0",
+    "FFD94A",
+    "A9E86C",
+    "FFF8EA"
+   ]
+  },
+  {
+   "typ": "pylki",
+   "punkty": "Muchomory",
+   "kolor": "FFF2B0",
+   "tempo": 3
+  }
+ ]
+}

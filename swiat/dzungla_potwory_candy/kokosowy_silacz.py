@@ -8,9 +8,10 @@ from swiat.bagno_potwory_candy.groza import belka, blok, brew, pylon, slepia, za
 from swiat.las_potwory_candy.wspolne import STRONY, lu, z_oryginalu
 from swiat.postacie import kokosowy_silacz as O
 
-PALETA = {"futro": "6E68BA", "futro_ciemne": "5A5096", "futro_jasne": "C4C8F0", "skora": "B07E9E", "skora_jasna": "D4A2BA",
-          "dlon": "6C4A7C", "kokos": "E0862A", "kokos_wlokno": "FFDC84", "cien": "0E0814", "slep": "FFB400", "slep_jasny": "FFF07A",
-          "zab": "F8EBC0", "lisc": "34B85C", "liana": "22885A", "zloto": "D9940C", "paszcza": "5A0818"}
+# Barwy starego goryla (Paweł 25.12.2026: „zmiana barw goryla na stare brązowe, model zostaje”): wartości z `O.PALETA`.
+PALETA = {"futro": "5C3A22", "futro_ciemne": "432817", "futro_jasne": "70482A", "skora": "B07A44", "skora_jasna": "D9A066",
+          "dlon": "3B2618", "kokos": "A06A36", "kokos_wlokno": "D2A46A", "cien": "0E0814", "slep": "FFB400", "slep_jasny": "FFF07A",
+          "zab": "F4EEDC", "lisc": "2FA34A", "liana": "1F7A36", "zloto": "F2B030", "paszcza": "5A0818"}
 
 
 def zbuduj():

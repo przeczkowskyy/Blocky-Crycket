@@ -2492,6 +2492,7 @@ Gra: bc
 Gra: bc
 - **Dżungla:** wszystkie pięć potworów dostaje nowy wygląd (makieta v4).
 - **Bagno:** nowy wygląd dostają Logsnap, Hut Toad i Croaklet. Bubbler i Mire Guardian zostają starzy.
+- **Coconut Brute w starych brązach** (Paweł 25.12 po 16:00: „zmiana barw goryla na stare brązowe, model zostaje”): nowy kształt, futro, twarz, dłonie i kokosy w barwach starego modelu.
 - **Zmienia D-296** (Karol, 16.12: „stare moby były lepsze”) tylko dla tych ośmiu potworów. Las bez zmian.
 - **Statystyki, umiejętności i animacje** bez zmian. Powrót do starych modeli jest prosty: usunięcie wpisu z `SiatkiPotworow` i przebudowa szablonu.
 

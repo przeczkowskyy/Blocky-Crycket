@@ -47,7 +47,7 @@ Pozostałe przenikania (kontrola co 2 klatki):
 
 Plansza: `podglad/porownanie_v4.jpg` (TERAZ / POPRZEDNIO v3 / NOWY, pod spodem atak). Gębokwiat i Zwijogon bez zmian.
 
-- **Coconut Brute:** bez spiczastych trójkątów; grube tępe płaty futra, kopuła czaszki, płaski pysk i dwa kły, szerokie liście, jaśniejsze kokosy widoczne pod palcami. Futro niebieskofioletowe ze srebrnym grzbietem (w v3 rude) — paleta na górze pliku.
+- **Coconut Brute:** bez spiczastych trójkątów; grube tępe płaty futra, kopuła czaszki, płaski pysk i dwa kły, szerokie liście, jaśniejsze kokosy widoczne pod palcami. Futro od 25.12 (16:25) w brązach starego modelu, na polecenie Pawła; wcześniej w v4 było niebieskofioletowe. Paleta na górze pliku.
 - **Serpent i Armadillo:** kształt jak w v3, tylko jaśniejsze barwy (Serpent żywo zielony z jasnym brzuchem, Armadillo jaśniejsze płyty).
 
 | Potwór | Trójkąty | Wysokość (teraz → nowa) | Szerokość (teraz → nowa) |

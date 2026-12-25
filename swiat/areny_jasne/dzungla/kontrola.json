@@ -1,0 +1,79 @@
+{
+ "bledy": [],
+ "uwagi": [
+  "tło za postaciami (wojownik/zwijogon, przod): jasne 32 %, Neon 0 %",
+  "tło za postaciami (wojownik/zwijogon, tyl): jasne 30 %, Neon 0 %",
+  "tło za postaciami (wojownik/gebokwiat, przod): jasne 31 %, Neon 0 %",
+  "tło za postaciami (wojownik/gebokwiat, tyl): jasne 30 %, Neon 0 %",
+  "tło za postaciami (mag/waz_stu_lian, przod): jasne 37 %, Neon 0 %",
+  "tło za postaciami (mag/waz_stu_lian, tyl): jasne 43 %, Neon 0 %"
+ ],
+ "wyniki": {
+  "wolna_przestrzen": {
+   "naruszen": 0,
+   "przyklady": []
+  },
+  "czesci": 1183,
+  "horyzont": {
+   "najnizsze_domkniecie_st": 2.0,
+   "azymut": null,
+   "kamera": [
+    49.6,
+    22.7,
+    33.4
+   ],
+   "kamer": 27
+  },
+  "tlo": [
+   {
+    "para": "wojownik/zwijogon",
+    "strona": "przod",
+    "L_srednie": 79.6,
+    "jasne": 0.322,
+    "neon": 0.0,
+    "promieni": 6864
+   },
+   {
+    "para": "wojownik/zwijogon",
+    "strona": "tyl",
+    "L_srednie": 79.5,
+    "jasne": 0.301,
+    "neon": 0.001,
+    "promieni": 6864
+   },
+   {
+    "para": "wojownik/gebokwiat",
+    "strona": "przod",
+    "L_srednie": 79.5,
+    "jasne": 0.311,
+    "neon": 0.0,
+    "promieni": 6837
+   },
+   {
+    "para": "wojownik/gebokwiat",
+    "strona": "tyl",
+    "L_srednie": 79.4,
+    "jasne": 0.298,
+    "neon": 0.001,
+    "promieni": 6837
+   },
+   {
+    "para": "mag/waz_stu_lian",
+    "strona": "przod",
+    "L_srednie": 81.4,
+    "jasne": 0.365,
+    "neon": 0.002,
+    "promieni": 3732
+   },
+   {
+    "para": "mag/waz_stu_lian",
+    "strona": "tyl",
+    "L_srednie": 81.4,
+    "jasne": 0.427,
+    "neon": 0.001,
+    "promieni": 3585
+   }
+  ],
+  "czas_s": 44.5
+ }
+}

@@ -58,10 +58,13 @@
     "use": true
   },
   "kokosowy_silacz": {
+    "poprzednie": [
+      "82481571508717"
+    ],
     "etap": "zasob",
-    "sha256": "0df2df2e40d4299fae21faf18a0680e2097c423de1aba20d2ff712a2ceb51cb2",
-    "czas": "2026-12-25 11:59",
-    "asset": "82481571508717",
+    "sha256": "985e65fa580917918827016afff92c2b3e8bbe2b23974d6e050d60dfe511bc75",
+    "czas": "2026-12-25 16:27",
+    "asset": "113641712694746",
     "moderacja": "Approved",
     "use": true
   },

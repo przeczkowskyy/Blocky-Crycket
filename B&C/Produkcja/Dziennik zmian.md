@@ -6,6 +6,14 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-25 16:35 · Claude Code u Pawła (nowe miniatury potworów i brązowy goryl w Studio, makieta aren; gra nieopublikowana)
+- **Paweł:** „musisz jeszcze zrobić nowe miniatury przeciwników tam, gdzie ich modele się zmieniły”; „zmiana barw goryla na stare brązowe, model zostaje”.
+- **Miniatury w walce:** osiem nowych portretów (cała Dżungla oraz Logsnap, Hut Toad i Croaklet) wgranych i wstawionych w Studio.
+- **Coconut Brute:** nowy kształt w brązach starego modelu, w grze i na miniaturze (D-347).
+- **Areny Lasu i Dżungli w stylu Candy Sky:** makieta do oceny Pawła, w grze nic nie zmienione. Arena Bagna zostaje, bo jest już w tym stylu od 24.12.
+- **Do agenta Karola:** miniatury i goryl mają wejść do wydania na premierę. Wersja 2292 ich nie ma.
+- **Pliki:** `swiat/dzungla_potwory_candy/`, `swiat/las_potwory_candy/zasoby_neon.json`, `assets/processed/PortretyPotworow/`, `swiat/test_walki2/zrodla/PortretyPotworow.luau`, `src/shared/GrafikiDoWczytania.luau`, `swiat/areny_jasne/`, [[Rejestr decyzji]], [[Zadania]].
+
 ## 2026-12-25 16:05 · Claude Code u Karola (10 graczy na serwerze i własne potwory; w Studio, gra nieopublikowana)
 - **Karol:** „Poprawmy również pojemność serwera, myślę że 10 to max. Niech każdy gracz ma również swoje potwory i nie kradnie innym graczom”.
 - **10 miejsc (D-351):** ustawione w Roblox ok. 14:47. Jedenasta osoba trafia na następny serwer.

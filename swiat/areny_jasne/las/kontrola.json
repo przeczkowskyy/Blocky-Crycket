@@ -1,0 +1,79 @@
+{
+ "bledy": [],
+ "uwagi": [
+  "tło za postaciami (wojownik/rechotek, przod): jasne 41 %, Neon 0 %",
+  "tło za postaciami (wojownik/rechotek, tyl): jasne 35 %, Neon 0 %",
+  "tło za postaciami (wojownik/cierniowy_wilk, przod): jasne 39 %, Neon 0 %",
+  "tło za postaciami (wojownik/cierniowy_wilk, tyl): jasne 34 %, Neon 0 %",
+  "tło za postaciami (mag/straznik_topieli, przod): jasne 39 %, Neon 0 %",
+  "tło za postaciami (mag/straznik_topieli, tyl): jasne 39 %, Neon 0 %"
+ ],
+ "wyniki": {
+  "wolna_przestrzen": {
+   "naruszen": 0,
+   "przyklady": []
+  },
+  "czesci": 1185,
+  "horyzont": {
+   "najnizsze_domkniecie_st": 2.0,
+   "azymut": null,
+   "kamera": [
+    44.1,
+    20.4,
+    35.8
+   ],
+   "kamer": 27
+  },
+  "tlo": [
+   {
+    "para": "wojownik/rechotek",
+    "strona": "przod",
+    "L_srednie": 82.2,
+    "jasne": 0.408,
+    "neon": 0.0,
+    "promieni": 6943
+   },
+   {
+    "para": "wojownik/rechotek",
+    "strona": "tyl",
+    "L_srednie": 81.2,
+    "jasne": 0.349,
+    "neon": 0.0,
+    "promieni": 6943
+   },
+   {
+    "para": "wojownik/cierniowy_wilk",
+    "strona": "przod",
+    "L_srednie": 81.7,
+    "jasne": 0.394,
+    "neon": 0.0,
+    "promieni": 6909
+   },
+   {
+    "para": "wojownik/cierniowy_wilk",
+    "strona": "tyl",
+    "L_srednie": 80.9,
+    "jasne": 0.339,
+    "neon": 0.0,
+    "promieni": 6909
+   },
+   {
+    "para": "mag/straznik_topieli",
+    "strona": "przod",
+    "L_srednie": 81.6,
+    "jasne": 0.393,
+    "neon": 0.0,
+    "promieni": 3867
+   },
+   {
+    "para": "mag/straznik_topieli",
+    "strona": "tyl",
+    "L_srednie": 81.8,
+    "jasne": 0.394,
+    "neon": 0.0,
+    "promieni": 4044
+   }
+  ],
+  "czas_s": 32.5
+ }
+}
