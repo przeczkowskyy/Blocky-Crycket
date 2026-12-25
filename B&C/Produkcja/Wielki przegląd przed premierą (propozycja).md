@@ -22,6 +22,9 @@ Karol, 25.12 ok. 14:08: „Jak uda nam się z czasem wyrobić to wypuścimy nawe
 
 Jeśli o 21:00 czegoś brakuje, otwieramy jutro.
 
+> [!note] Stan 25.12 o 21:02: dziś nie otwieramy
+> Zapis agenta według granicy 21:00 z tego planu; Karol i Paweł mogą zdecydować inaczej. Wersja na premierę jest wgrana (v2359) i sprawdzona, ale nikt nie obejrzał jej jeszcze na telefonie i brakuje dwóch kroków Pawła (wiek konta, pytanie o treści). Otwarcie przechodzi na **26.12**, w tej samej kolejności: telefon Karola i testerów → kroki Pawła → gra publiczna → wejście z telefonu spoza zespołu → twórcy i zapowiedź ok. 18:00 → reklama po kilku godzinach bez poważnych błędów.
+
 ## Kolejność
 1. **Dziś:** wersja dla testerów. Bez niej nie zmierzymy gry na prawdziwym telefonie.
 2. **Koniec prac:** agent Pawła i agent Karola wypychają to, co skończone. Propozycja agenta: od 15:30 nic nowego w grze, tylko poprawki błędów (było 18:00, zanim pojawiła się szansa na premierę dziś).
