@@ -3044,7 +3044,7 @@ Rozstrzyga: D-342
 ## 286. Karol: kiedy piszemy do twórców gry?
 - Pierwsza dziesiątka i wiadomości są gotowe, nikt nic nie dostał.
 - (a) od dnia premiery, w dwóch falach: 3 twórców, a dwa dni później 7 — poleca agent; (b) cała dziesiątka w dniu premiery; (c) później.
-- Premiera: ok. 27.12 (Karol 24.12, czat: „za około 3 dni”).
+- Premiera: 26.12 (Karol 25.12, czat: „Gra jutro wychodzi na public”).
 Gra: bc
 
 Szczegóły: pytanie zmienione 25.12.2026, bo dawny wariant „7–10 dni przed premierą” już się nie zmieści. Mała pierwsza fala chroni przed pokazaniem poważnego błędu największym kanałom naraz. Plan: [[Twórcy i streamerzy — plan (propozycja)]].

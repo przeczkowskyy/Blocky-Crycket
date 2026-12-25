@@ -167,19 +167,54 @@ class TestMuzykiArkuszaIKontekstow(unittest.TestCase):
                 if "arkusz" in u:
                     znalezione[u["nazwa"]] = u
                 else:
-                    self.assertEqual(sorted(u), ["id", "nazwa"], u)                # osobny plik: bez odcinka
+                    self.assertEqual(sorted(set(u) - {"swieta"}), ["id", "nazwa"], u)   # osobny plik: bez odcinka
                     self.assertEqual(u["id"], IDENT["muzyka"][u["nazwa"]])
         self.assertEqual(sorted(n for n, u in znalezione.items() if u["arkusz"] == "muzyka_arkusz_b"), sorted(Z_ARKUSZA))
         # arkusz C: dwa utwory miasteczka wybrane przez Karola 26.11.2026
         self.assertEqual(sorted(n for n, u in znalezione.items() if u["arkusz"] == "muzyka_arkusz_c"),
                          ["muzyka_16_bazar_targ_kotow_petla", "muzyka_17_bazar_psotny_petla"])
         mapy = {"muzyka_arkusz_b": MAPA_M,
-                "muzyka_arkusz_c": json.loads(czytaj("assets", "audio", "arkusz", "muzyka_arkusz_c.json"))}
+                "muzyka_arkusz_c": json.loads(czytaj("assets", "audio", "arkusz", "muzyka_arkusz_c.json")),
+                "muzyka_arkusz_e": json.loads(czytaj("assets", "audio", "arkusz", "muzyka_arkusz_e.json"))}
+        self.assertEqual([n for n, u in znalezione.items() if u["arkusz"] == "muzyka_arkusz_e"],
+                         ["muzyka_09_gory_tundra_petla"])                          # własny utwór Gór (25.12.2026)
         for n, u in znalezione.items():
             self.assertIn(u["arkusz"], mapy, n)
             e = mapy[u["arkusz"]]["utwory"][n]
             self.assertEqual((u["poczatek"], u["koniec"], u["id"]),
                              (e["graj_od"], e["graj_do"], IDENT["arkusze_muzyki"][u["arkusz"]]), n)
+
+    def test_wersje_swiateczne(self):
+        # 25.12.2026 (Karol): każda kraina, miasteczko i obie walki mają wersję z dzwonkami; każda ma tę samą długość co
+        # zwykła, leży w arkuszu D albo E i nie trafia na listę zwykłych utworów
+        mapy = {a: json.loads(czytaj("assets", "audio", "arkusz", a + ".json")) for a in ("muzyka_arkusz_d", "muzyka_arkusz_e")}
+        k = ZB.katalog(UST, IDENT)["muzyka"]
+        for nazwa, zr in list(k["strefy"].items()) + list(k["konteksty"].items()):
+            sw = [u["swieta"] for u in zr["utwory"] if "swieta" in u]
+            if zr.get("podpiete", True):
+                self.assertTrue(sw, "%s bez wersji świątecznej" % nazwa)
+            for u in zr["utwory"] + (zr.get("zastepcze") or {}).get("utwory", []):
+                self.assertFalse(u["nazwa"].endswith("_swieta"), u)
+                if "swieta" not in u:
+                    continue
+                w = u["swieta"]
+                e = mapy[w["arkusz"]]["utwory"][w["nazwa"]]
+                self.assertEqual((w["nazwa"], w["poczatek"], w["koniec"], w["id"]),
+                                 (u["nazwa"] + "_swieta", e["graj_od"], e["graj_do"], IDENT["arkusze_muzyki"][w["arkusz"]]))
+        # skrypt: wersja świąteczna tylko w czasie wydarzenia i tylko z wczytanego pliku; próba z własnym plikiem ma pierwszeństwo
+        f = self._funkcja("swiateczne")
+        self.assertIn("saSwieta()", f)
+        self.assertIn("if wczytany(u.adres) then", f)
+        self.assertIn("pcall(Swieta.czynne)", self._funkcja("saSwieta"))
+        for nazwa in ("utworyStrefy", "utworyKontekstu"):
+            self.assertRegex(self._funkcja(nazwa), r"if probne\[nazwa\] == nil then\s+local sw = swiateczne\(")
+        # zmiana wersji = zmiana źródła, więc po wydarzeniu zwykła muzyka wchodzi płynnie
+        self.assertEqual(MUZ_KOD.count('(if swieta then "/swieta" else "")'), 2)
+
+    def _funkcja(self, nazwa):
+        m = re.search(r"\nlocal function %s\(.*?\n(.*?)\nend\n" % nazwa, MUZ_KOD, re.S)
+        self.assertIsNotNone(m, nazwa)
+        return m.group(1)
 
     def test_bagno_i_dzungla_wlasne_i_zastepcze(self):
         k = ZB.katalog(UST, IDENT)
@@ -219,7 +254,7 @@ class TestMuzykiArkuszaIKontekstow(unittest.TestCase):
         with self.assertRaises(SystemExit):
             ZB.katalog(zly, IDENT)
         zly = kopia(UST)
-        zly["muzyka"]["konteksty"]["walka"]["utwory"] = ["muzyka_09_gory_tundra_petla"]   # ani osobny plik, ani arkusz
+        zly["muzyka"]["konteksty"]["walka"]["utwory"] = ["muzyka_10_lodowiec_petla"]      # ani osobny plik, ani arkusz
         with self.assertRaises(SystemExit):
             ZB.katalog(zly, IDENT)
 
@@ -388,17 +423,20 @@ class TestZrodel(unittest.TestCase):
         self.assertRegex(self._funkcja("wczytany"), r"return s\.IsLoaded and s\.TimeLength > 0")
         f = self._funkcja("utworyStrefy")
         # strefa bez zastępczych: jak dotąd (własne z identyfikatorem, bez czekania na wczytanie)
-        self.assertRegex(f, r'if type\(s\.zastepcze\) ~= "table" then\s+return lista, false\s+end')
+        self.assertRegex(f, r'if type\(s\.zastepcze\) ~= "table" then\s+return lista, false, false\s+end')
         # strefa z zastępczymi: własne tylko wczytane; gdy żadnego — zastępcze; kolejność tych kroków ma znaczenie
-        kroki = ["if wczytany(u.adres) then", "table.insert(gotowe, u)", "if #gotowe > 0 then", "return gotowe, false",
-                 "listaUtworow(s.zastepcze.utwory,", "if #zastepcze > 0 then", "return zastepcze, true", "return lista, false"]
-        miejsca = [f.rindex(k) if k == "return lista, false" else f.index(k) for k in kroki]
+        kroki = ["if wczytany(u.adres) then", "table.insert(gotowe, u)", "if #gotowe > 0 then", "return gotowe, false, false",
+                 "listaUtworow(s.zastepcze.utwory,", "if #zastepcze > 0 then", "return zastepcze, true, false", "return lista, false, false"]
+        miejsca = [f.rindex(k) if k == "return lista, false, false" else f.index(k) for k in kroki]
         self.assertEqual(miejsca, sorted(miejsca), "kolejność kroków w utworyStrefy")
         # zastępcze to osobne źródło — po wczytaniu własnego pliku źródło się zmienia i skrypt przechodzi na własny utwór
-        self.assertIn('klucz = "strefa:" .. nowaStrefa .. (if zastepcze then "/zastepcze" else "")', MUZ_KOD)
-        # własne utwory stref z zastępczymi i utwory kontekstów zaczynają się wczytywać od startu skryptu
-        self.assertRegex(MUZ_KOD, r'if type\(s\) == "table" and s\.podpiete ~= false and type\(s\.zastepcze\) == "table" then\s+wczytajNaZapas\(s\.utwory\)')
-        self.assertRegex(MUZ_KOD, r'if type\(k\) == "table" then\s+wczytajNaZapas\(k\.utwory\)')
+        self.assertIn('klucz = "strefa:" .. nowaStrefa .. (if zastepcze then "/zastepcze" else "") .. (if swieta then "/swieta" else "")', MUZ_KOD)
+        # utwory walki wczytują się od startu, utwory stref dopiero w pobliżu (25.12.2026: pliki świąteczne mają po ok.
+        # 9,5 MB, a na telefonie łącze na starcie jest potrzebne teksturom); w święta wystarcza wersja świąteczna
+        self.assertRegex(MUZ_KOD, r'for _, k in KONTEKSTY do\s+naZapas\(k\)')
+        self.assertRegex(MUZ_KOD, r'<= ZAPAS then\s+zapasGotowy\[nazwa\] = true\s+naZapas\(s\)')
+        self.assertIn('contentId(u.swieta.id) else nil) or contentId(u.id)', MUZ_KOD)
+        self.assertLess(MUZ_KOD.index("if swietaWiadomo then"), MUZ_KOD.index("for _, k in KONTEKSTY do"))
         # w katalogu obie strefy z własnymi utworami mają czym je zastąpić
         k = ZB.katalog(UST, IDENT)
         for strefa in ("bagno", "dzungla"):
@@ -410,7 +448,7 @@ class TestZrodel(unittest.TestCase):
         self.assertIn("d.PlaybackRegionsEnabled = odcinek", MUZ_KOD)
         self.assertIn("d.PlaybackRegion = NumberRange.new(u.od, u.do_)", MUZ_KOD)
         self.assertIn("if wczytany(u.adres) then", self._funkcja("utworyKontekstu"))
-        self.assertRegex(MUZ_KOD, r'if k == "walka_straznik" then\s+lista = utworyKontekstu\(k\)\s+if #lista == 0 then\s+k = "walka"')
+        self.assertRegex(MUZ_KOD, r'if k == "walka_straznik" then\s+lista, swieta = utworyKontekstu\(k\)\s+if #lista == 0 then\s+k = "walka"')
         self.assertEqual(MUZ_KOD.count("Looped = false"), 1)       # bez pętli silnika: koniec utworu = przejście
         self.assertNotIn("Looped = true", MUZ_KOD)
 

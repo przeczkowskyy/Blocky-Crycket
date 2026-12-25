@@ -2386,6 +2386,7 @@ Gra: bc
 - **Czego event nie zmienia:** walut, nagród, szans i światła mapy.
 - **Miara dla efektów (agent):** w chwili ciosu ma być widać kota. Zmienione: Overhead Smash, Shield Bash, Wild Claws, Sky Blade i Bell Slam.
 - **Ikona gry:** wersja 3, kot w samej czapce Mikołaja z uszami na wierzchu (Karol 2026-12-24, czat: „Wzieliśmy wersję 3”). Wgrywa ją Paweł. Plik: `assets/makiety/miniatura/ikona_gry_swieta_v1_512.png`.
+- **Muzyka (Karol 2026-12-25, czat: „Dodaj do każdej muzyczki świąteczną jej wersję… takie lekkie dzwonienie i taki świąteczny styl”; po odsłuchu próbki: „Ekstrą są - wgrywaj”):** każdy utwór grany w grze ma wersję świąteczną z dzwonkami. Gra ona do końca eventu, potem wraca zwykła.
 - **Dla Pawła:** kolory, przedmioty i czasy z arkuszy (D-326) zostały; zmieniły się rozmiar, miejsce i liczba klocków.
 
 ### D-336 Sklep premium: wygląd z makiety 48, ceny jajka i sety do ulepszania

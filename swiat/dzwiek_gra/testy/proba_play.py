@@ -173,6 +173,8 @@ def main():
             WYNIKI[etykieta] = w
             return w
 
+        # ta próba dotyczy zwykłych utworów — w czasie świąt wersje z dzwonkami sprawdza osobno proba_swiat.py
+        js('D.Sygnaly.SterowanieMuzyki:Invoke("swieta", false) return H:JSONEncode({})')
         # D2 — arkusz z katalogu (id 0 / wczytany / niewczytany)
         ident = id_arkusza(kat_src)
         w2 = walka("D2")
@@ -338,7 +340,6 @@ def main():
         def d7():
             sb = KAT["strefy"]["bagno"]
             wlasne, zast = nazwy(sb["utwory"]), nazwy(sb["zastepcze"]["utwory"])
-            pliki = stan_plikow([u["id"] for u in sb["utwory"] if u["id"]])
 
             def wg_katalogu(st):
                 return ocen_strefe_z_zastepczymi(st, "bagno", pliki)
@@ -347,6 +348,7 @@ def main():
             muz('"wymus", "bagno"')
             time.sleep(4.0)
             a = stan_muzyki()
+            pliki = stan_plikow([u["id"] for u in sb["utwory"] if u["id"]])   # wczytują się dopiero po wejściu do strefy
             # własny utwór „bez identyfikatora” (próbny identyfikator 0) → grają zastępcze, także gdy katalog ma już własne
             muz('"probny", "bagno", 0')
             time.sleep(3.0)
@@ -482,8 +484,6 @@ def main():
             krainy, ok_d, opisy = {}, True, []
             for strefa in ("bagno", "dzungla"):
                 sk = KAT["strefy"][strefa]
-                pl = stan_plikow([u["id"] for u in sk["utwory"] if u["id"]])
-                pl_z = stan_plikow([u["id"] for u in sk["zastepcze"]["utwory"] if u["id"]])
                 r = sk["prostokaty"][0] if sk["prostokaty"] else None
                 stoi = bool(sk.get("kontener")) and js('return H:JSONEncode({ jest = workspace:FindFirstChild("%s") ~= nil })'
                                                        % sk.get("kontener")).get("jest")
@@ -505,6 +505,8 @@ def main():
                     muz('"wymus", "%s"' % strefa)
                 time.sleep(4.5)
                 st = stan_muzyki()
+                pl = stan_plikow([u["id"] for u in sk["utwory"] if u["id"]])
+                pl_z = stan_plikow([u["id"] for u in sk["zastepcze"]["utwory"] if u["id"]])
                 ok_s = ocen_strefe_z_zastepczymi(st, strefa, pl)
                 ok_d = ok_d and ok_s
                 krainy[strefa] = {"pliki_wlasne": pl, "pliki_zastepcze": pl_z, "na_miejscu": na_miejscu, "jak": jak, "stan": st, "ok": ok_s}

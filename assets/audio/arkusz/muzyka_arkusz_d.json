@@ -1,0 +1,79 @@
+{
+  "opis": "Arkusz muzyki: kilka pętli w jednym pliku, odcinki w sekundach. Buduje tools/audio_arkusz_muzyki.py. poczatek / koniec = dokładne granice utworu w pliku; graj_od / graj_do = odcinek do grania (zwężony o margines na przesunięcie po przekodowaniu w Roblox).",
+  "plik": "muzyka_arkusz_d.ogg",
+  "sha256": "cc33f793e15828099a1e8acfe3f925f2f2549cd714999dd79c94a1e7a54807e3",
+  "dlugosc_s": 416.018,
+  "rozmiar_bajtow": 9928732,
+  "odstep_s": 1.5,
+  "margines_s": 0.05,
+  "kolejnosc": [
+    "muzyka_16_bazar_targ_kotow_petla_swieta",
+    "muzyka_17_bazar_psotny_petla_swieta",
+    "muzyka_05_las_a_petla_swieta",
+    "muzyka_05_las_b_petla_swieta",
+    "muzyka_13_walka_petla_swieta",
+    "muzyka_14_walka_straznik_petla_swieta"
+  ],
+  "utwory": {
+    "muzyka_16_bazar_targ_kotow_petla_swieta": {
+      "poczatek": 0.5,
+      "koniec": 52.8602,
+      "graj_od": 0.55,
+      "graj_do": 52.8102,
+      "dlugosc": 52.3602,
+      "plik": "muzyka/muzyka_16_bazar_targ_kotow_petla_swieta.ogg",
+      "sha256_pliku": "f8f344b27d51675b789136a600ef20ac120ac52b4ac4c4e89bc097d0a5461e16",
+      "zrodlo": "flac"
+    },
+    "muzyka_17_bazar_psotny_petla_swieta": {
+      "poczatek": 54.3602,
+      "koniec": 107.1682,
+      "graj_od": 54.4102,
+      "graj_do": 107.1182,
+      "dlugosc": 52.808,
+      "plik": "muzyka/muzyka_17_bazar_psotny_petla_swieta.ogg",
+      "sha256_pliku": "8dae4026b87dd123fd71df039f5015cdc9cb584ba4b895541f242c459c9ba31b",
+      "zrodlo": "flac"
+    },
+    "muzyka_05_las_a_petla_swieta": {
+      "poczatek": 108.6682,
+      "koniec": 186.9168,
+      "graj_od": 108.7182,
+      "graj_do": 186.8668,
+      "dlugosc": 78.2486,
+      "plik": "muzyka/muzyka_05_las_a_petla_swieta.ogg",
+      "sha256_pliku": "6593214be276a711644797e9e65d0514762edb830df67a69be53084281e3e5f3",
+      "zrodlo": "flac"
+    },
+    "muzyka_05_las_b_petla_swieta": {
+      "poczatek": 188.4168,
+      "koniec": 266.7623,
+      "graj_od": 188.4668,
+      "graj_do": 266.7123,
+      "dlugosc": 78.3454,
+      "plik": "muzyka/muzyka_05_las_b_petla_swieta.ogg",
+      "sha256_pliku": "ad92dba2c8da2554c222ab25fab007a56322d455134e47ca2fbf43c1b838a502",
+      "zrodlo": "flac"
+    },
+    "muzyka_13_walka_petla_swieta": {
+      "poczatek": 268.2623,
+      "koniec": 337.8274,
+      "graj_od": 268.3123,
+      "graj_do": 337.7774,
+      "dlugosc": 69.5651,
+      "plik": "muzyka/muzyka_13_walka_petla_swieta.ogg",
+      "sha256_pliku": "ed177ea8b8e85059e5d4cfcbaed2603e022f8c78a093a62cbd320a4694483bbd",
+      "zrodlo": "flac"
+    },
+    "muzyka_14_walka_straznik_petla_swieta": {
+      "poczatek": 339.3274,
+      "koniec": 415.5177,
+      "graj_od": 339.3774,
+      "graj_do": 415.4677,
+      "dlugosc": 76.1903,
+      "plik": "muzyka/muzyka_14_walka_straznik_petla_swieta.ogg",
+      "sha256_pliku": "225be84ae12b99c38f09bfd7e42073a4c33a3089347623556e6bf53f931e9fd5",
+      "zrodlo": "flac"
+    }
+  }
+}

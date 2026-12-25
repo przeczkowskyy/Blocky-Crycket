@@ -137,6 +137,14 @@ Karol 25.11: dotychczasowa muzyka miasteczka jest „dosyć słaba”. Trzy pró
 - W grze (`swiat/dzwiek_gra/ustawienia.json`, strefa `bazar`): A i B to utwory miasteczka, trzy dotychczasowe zostają jako zastępcze — grają, dopóki nowy plik się nie wczyta (prawa gry do zasobu w Creator Hub nadaje człowiek, moderacja).
 - To próbki 60-sekundowe: pętla jest krótsza niż w pierwszej partii (ok. 80 s). Dłuższe wersje wymagają nowego generowania.
 
+## Świąteczne wersje muzyki (25.12.2026)
+Karol 25.12: „Dodaj do każdej muzyczki świąteczną jej wersję… takie lekkie dzwonienie i taki świąteczny styl”.
+- Narzędzie `tools/audio_swieta.py` (`analiza`, `zrob`) odczytuje tempo, pierwszą miarę i akordy pętli, a potem dokłada janczary (−16 LU względem muzyki), dzwonki z melodią na dźwiękach granego akordu (−10 LU) i cichy dzwon co cztery takty. Długość i miejsce zapętlenia zostają bez zmian.
+- Janczary to prawdziwe próbki z Higgsfield (Mirelo SFX): `dzwieki/swieta_janczary.wav`. Dzwonki są złożone kodem.
+- **Arkusz D** `arkusz/muzyka_arkusz_d.ogg` (416 s): miasto ×2, Las ×2, walka, Strażnik. **Arkusz E** `arkusz/muzyka_arkusz_e.ogg` (410 s): Bagno, Dżungla, Pustynia, Góry oraz zwykły utwór Gór.
+- Pomiary: −17,0 do −15,9 LUFS, szczyt najwyżej −1,4 dBTP, dzwonki najwyżej 12 ms obok rytmu; dźwięki spoza akordu 0–3 %, w Bagnie 12 %.
+- **Wgrane 25.12.2026** za zgodą Karola („Ekstrą są - wgrywaj”): 108320722386882 (D) i 104042871312916 (E), prawa gry nadane tego samego dnia.
+
 ## Zanim wgramy do Roblox
 
 **Zasady Roblox dla wgrywanego audio** (stan na 16.11.2026):

@@ -25,12 +25,16 @@
 		  Muzyka walki nie jest przyciszana w czasie walki; cichnie dopiero przy oknie wyniku. Po kontekście utwór
 		  strefy jest wznawiany od miejsca, w którym ucichł (gdy jego tor nie został w tym czasie zajęty);
 		• utwór bez identyfikatora (0 = jeszcze nie wgrany) jest pomijany; źródło bez żadnego utworu = cisza, bez
-		  komunikatów w konsoli. Menu główne (ekran Pawła) NIE jest tu podpięte — tylko pozycja w katalogu.
+		  komunikatów w konsoli. Menu główne (ekran Pawła) NIE jest tu podpięte — tylko pozycja w katalogu;
+		• ŚWIĘTA (Karol 25.12.2026): utwór z polem swieta ma wersję z dzwonkami. Gra ją strefa i kontekst, dopóki trwa
+		  wydarzenie (ReplicatedStorage/Shared/Swieta: czynne()) i plik jest wczytany; po wydarzeniu płynnie wraca
+		  zwykła wersja. Brak modułu, identyfikatora albo pliku = zwykła wersja, jak dotąd.
 	Uchwyt testowy: Sygnaly/SterowanieMuzyki (BindableFunction):
 		Invoke("stan") → { strefa, kontekst, zrodlo, zastepcze, utwor, id, glosnosc, gra, wczytany, pozycja, region,
 			przyciszenie, przyciszenieKontekstu, walka, walkaKontekst, walkaFaza, gotowy, bledy, zmiany, wznowienia, korekty }
 		Invoke("wymus", strefa | nil) → wymuszona strefa (nil = wg pozycji)
 		Invoke("wymus_kontekst", kontekst | "brak" | nil) → wymuszony kontekst ("brak" = żaden; nil = wg wykrywania)
+		Invoke("swieta", true | false | nil) → wymuszone wersje świąteczne (nil = wg wydarzenia)
 		Invoke("probny", strefa | kontekst, id | contentId | nil, { poczatek, koniec }?) → na czas sesji Play podstawia
 			identyfikator (i odcinek) pierwszego utworu strefy albo kontekstu; dopóki próba trwa, źródło gra tylko ten
 			utwór (próba bez wgranych plików). Identyfikator 0 = „źródło bez własnego utworu” (strefa gra zastępcze).
@@ -120,6 +124,32 @@ local function wczytany(adres: string): boolean
 	return s.IsLoaded and s.TimeLength > 0
 end
 
+------------------------------------------------------------------ święta: czy grać wersje z dzwonkami
+local Swieta: any = nil
+local swietaWiadomo = false -- true = moduł sprawdzony (jest albo go nie ma)
+task.spawn(function()
+	local wspolne = game:GetService("ReplicatedStorage"):WaitForChild("Shared", 30)
+	local m = wspolne and wspolne:WaitForChild("Swieta", 10)
+	if m then
+		local ok, w = pcall(require, m)
+		if ok and type(w) == "table" and type(w.czynne) == "function" then
+			Swieta = w
+		end
+	end
+	swietaWiadomo = true
+end)
+local wymuszoneSwieta: boolean? = nil -- tylko próby
+local function saSwieta(): boolean
+	if wymuszoneSwieta ~= nil then
+		return wymuszoneSwieta
+	end
+	if Swieta == nil then
+		return false
+	end
+	local ok, w = pcall(Swieta.czynne)
+	return ok and w == true
+end
+
 ------------------------------------------------------------------ utwory stref i kontekstów
 -- strefa albo kontekst → { id, od, do_ } (haczyk "probny"), tylko na czas sesji
 local probne: { [string]: any } = {}
@@ -156,14 +186,39 @@ end
 -- z identyfikatorem. Strefa z zastępczymi (Bagno, Dżungla) gra własne dopiero, gdy mają identyfikator I plik się
 -- wczytał; dopóki żaden własny nie jest wczytany (brak identyfikatora, gra bez prawa do zasobu, moderacja, brak
 -- sieci), grają zastępcze — strefa nie może przez to zamilknąć. Gdy własny plik się wczyta, strefa przechodzi na niego.
-local function utworyStrefy(nazwa: string): ({ any }, boolean)
+local function swiateczne(wpisy: any, glosnosc: number, kontekst: string?): { any }
+	-- wersje świąteczne utworów z listy, tylko te już wczytane (pusta = zostaje zwykła wersja)
+	local wersje, lista = {}, {}
+	if type(wpisy) == "table" and saSwieta() then
+		for _, u in wpisy do
+			if type(u.swieta) == "table" then
+				table.insert(wersje, u.swieta)
+			end
+		end
+		for _, u in listaUtworow(wersje, glosnosc, nil, kontekst) do
+			if wczytany(u.adres) then
+				table.insert(lista, u)
+			end
+		end
+	end
+	return lista
+end
+
+-- trzeci wynik: true = to wersje świąteczne
+local function utworyStrefy(nazwa: string): ({ any }, boolean, boolean)
 	local s = M.strefy[nazwa]
 	if not s or s.podpiete == false then
-		return {}, false
+		return {}, false, false
+	end
+	if probne[nazwa] == nil then
+		local sw = swiateczne(s.utwory, s.glosnosc or 0.35, nil)
+		if #sw > 0 then
+			return sw, false, true
+		end
 	end
 	local lista = listaUtworow(s.utwory, s.glosnosc or 0.35, probne[nazwa], nil)
 	if type(s.zastepcze) ~= "table" then
-		return lista, false
+		return lista, false, false
 	end
 	local gotowe = {}
 	for _, u in lista do
@@ -172,28 +227,39 @@ local function utworyStrefy(nazwa: string): ({ any }, boolean)
 		end
 	end
 	if #gotowe > 0 then
-		return gotowe, false
+		return gotowe, false, false
+	end
+	local swZast = swiateczne(s.zastepcze.utwory, s.zastepcze.glosnosc or s.glosnosc or 0.35, nil)
+	if #swZast > 0 then
+		return swZast, true, true
 	end
 	local zastepcze = listaUtworow(s.zastepcze.utwory, s.zastepcze.glosnosc or s.glosnosc or 0.35, nil, nil)
 	if #zastepcze > 0 then
-		return zastepcze, true
+		return zastepcze, true, false
 	end
-	return lista, false -- nie ma czym zastąpić: próbujemy własnych, jak w strefach bez zastępczych
+	return lista, false, false -- nie ma czym zastąpić: próbujemy własnych, jak w strefach bez zastępczych
 end
 
 -- utwory kontekstu: z identyfikatorem i już wczytane (pusta = kontekst nie gra, zostaje muzyka strefy)
-local function utworyKontekstu(nazwa: string): { any }
+-- (w święta najpierw wersja świąteczna; drugi wynik: true = to ona)
+local function utworyKontekstu(nazwa: string): ({ any }, boolean)
 	local k = KONTEKSTY[nazwa]
 	local lista = {}
 	if type(k) ~= "table" then
-		return lista
+		return lista, false
+	end
+	if probne[nazwa] == nil then
+		local sw = swiateczne(k.utwory, k.glosnosc or 0.35, nazwa)
+		if #sw > 0 then
+			return sw, true
+		end
 	end
 	for _, u in listaUtworow(k.utwory, k.glosnosc or 0.35, probne[nazwa], nazwa) do
 		if wczytany(u.adres) then
 			table.insert(lista, u)
 		end
 	end
-	return lista
+	return lista, false
 end
 
 local function strefaTeraz(): string?
@@ -392,25 +458,25 @@ local function sprawdz()
 	local k = kontekstTeraz()
 	local klucz: string? = nil
 	local lista: { any } = {}
-	local zastepcze = false
+	local zastepcze, swieta = false, false
 	if k == "walka_straznik" then
-		lista = utworyKontekstu(k)
+		lista, swieta = utworyKontekstu(k)
 		if #lista == 0 then
 			k = "walka" -- Strażnik bez własnego utworu: utwór zwykłej walki
 		end
 	end
 	if k and #lista == 0 then
-		lista = utworyKontekstu(k)
+		lista, swieta = utworyKontekstu(k)
 	end
 	if k and #lista > 0 then
-		klucz = "kontekst:" .. k
+		klucz = "kontekst:" .. k .. (if swieta then "/swieta" else "")
 	else
 		k = nil
 		if nowaStrefa then
-			lista, zastepcze = utworyStrefy(nowaStrefa)
+			lista, zastepcze, swieta = utworyStrefy(nowaStrefa)
 			if #lista > 0 then
 				-- zastępcze to osobne źródło: gdy własny plik się wczyta, strefa płynnie przechodzi na własny utwór
-				klucz = "strefa:" .. nowaStrefa .. (if zastepcze then "/zastepcze" else "")
+				klucz = "strefa:" .. nowaStrefa .. (if zastepcze then "/zastepcze" else "") .. (if swieta then "/swieta" else "")
 			end
 		end
 	end
@@ -488,33 +554,59 @@ RunService.Heartbeat:Connect(function(dt: number)
 	end
 end)
 
--- pliki kontekstów wczytujemy na zapas od razu (arkusz muzyki ma kilka MB — pierwsza walka nie powinna na niego czekać);
--- tak samo własne utwory stref z zastępczymi: zanim gracz dojdzie do strefy, wiadomo już, czy plik się wczytał
-local function wczytajNaZapas(utwory: any)
-	if type(utwory) ~= "table" then
+-- Wczytywanie na zapas. Walka od razu: pierwsza walka nie powinna czekać na swój plik. Utwory stref dopiero, gdy gracz
+-- jest blisko: pliki mają po kilka MB (świąteczne ok. 9,5 MB), a na telefonie łącze na starcie jest potrzebne teksturom.
+-- Kto przeniesie się od razu do dalekiej strefy, uruchomi wczytanie samym wejściem (utworyStrefy).
+local ZAPAS = 300 -- studów od strefy
+local function naZapas(zr: any)
+	if type(zr) ~= "table" or zr.podpiete == false or type(zr.utwory) ~= "table" then
 		return
 	end
-	for _, u in utwory do
-		local adres = contentId(u.id)
+	local swieta = saSwieta()
+	for _, u in zr.utwory do
+		-- w święta wystarczy wersja świąteczna; zwykłą wczyta strefa, gdyby świątecznej nie dało się wczytać
+		local adres = (if swieta and type(u.swieta) == "table" then contentId(u.swieta.id) else nil) or contentId(u.id)
 		if adres then
 			wczytany(adres)
 		end
 	end
 end
-for _, k in KONTEKSTY do
-	if type(k) == "table" then
-		wczytajNaZapas(k.utwory)
+local zapasGotowy: { [string]: boolean } = {}
+local function wczytajBliskie()
+	local postac = gracz.Character
+	local hrp = postac and postac:FindFirstChild("HumanoidRootPart")
+	if not hrp or not hrp:IsA("BasePart") then
+		return
 	end
-end
-for _, s in M.strefy do
-	if type(s) == "table" and s.podpiete ~= false and type(s.zastepcze) == "table" then
-		wczytajNaZapas(s.utwory)
+	local p = hrp.Position
+	for nazwa, s in M.strefy do
+		if not zapasGotowy[nazwa] and type(s) == "table" and type(s.prostokaty) == "table" then
+			for _, r in s.prostokaty do
+				if math.max(r[1] - p.X, p.X - r[2], r[3] - p.Z, p.Z - r[4]) <= ZAPAS then
+					zapasGotowy[nazwa] = true
+					naZapas(s)
+					break
+				end
+			end
+		end
 	end
 end
 
 task.spawn(function()
+	local kontekstyGotowe = false
 	while kontener.Parent do
-		local ok, blad = pcall(sprawdz)
+		local ok, blad = pcall(function()
+			sprawdz()
+			if swietaWiadomo then
+				if not kontekstyGotowe then
+					kontekstyGotowe = true
+					for _, k in KONTEKSTY do
+						naZapas(k)
+					end
+				end
+				wczytajBliskie()
+			end
+		end)
 		if not ok then
 			zglosBlad("strefa", blad)
 		end
@@ -534,7 +626,7 @@ if h and h:IsA("BindableFunction") then
 			local d = t and t.dzwiek
 			return {
 				strefa = strefa, kontekst = kontekst, zrodlo = zrodlo, zastepcze = t ~= nil and t.zastepcze == true,
-				utwor = t and t.nazwa, id = d and d.SoundId, glosnosc = d and d.Volume, gra = d ~= nil and d.IsPlaying,
+				swieta = saSwieta(), utwor = t and t.nazwa, id = d and d.SoundId, glosnosc = d and d.Volume, gra = d ~= nil and d.IsPlaying,
 				wczytany = d ~= nil and d.IsLoaded and d.TimeLength > 0, pozycja = d and d.TimePosition,
 				region = if t and t.od then { t.od, t.do_ } else nil,
 				przyciszenie = przyciszenie, przyciszenieKontekstu = przyciszenieK, walka = walkaTrwa(),
@@ -548,6 +640,9 @@ if h and h:IsA("BindableFunction") then
 		elseif polecenie == "wymus_kontekst" then
 			wymuszonyKontekst = if type(a) == "string" and (a == "brak" or KONTEKSTY[a]) then a else nil
 			return wymuszonyKontekst
+		elseif polecenie == "swieta" then
+			wymuszoneSwieta = if type(a) == "boolean" then a else nil
+			return saSwieta()
 		elseif polecenie == "probny" then
 			if type(a) ~= "string" or not (M.strefy[a] or KONTEKSTY[a]) then
 				return false

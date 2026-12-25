@@ -16,7 +16,7 @@ end
 
 return {
 	wersja = 1,
-	skrot = "28db59fa2257",
+	skrot = "73611aae143f",
 	arkusz = {
 		id = 93573204965127,
 		plik = "sfx_arkusz_a.ogg",
@@ -306,6 +306,18 @@ return {
 				sha256 = "477964b94f8f4f2c65af5eddfe5f12588efe1abab8f7fb6b93eaff6ae6a678eb",
 				dlugosc = 107.668,
 			},
+			muzyka_arkusz_d = {
+				id = 108320722386882,
+				plik = "muzyka_arkusz_d.ogg",
+				sha256 = "cc33f793e15828099a1e8acfe3f925f2f2549cd714999dd79c94a1e7a54807e3",
+				dlugosc = 416.018,
+			},
+			muzyka_arkusz_e = {
+				id = 104042871312916,
+				plik = "muzyka_arkusz_e.ogg",
+				sha256 = "1bbd528075b04a3e85e532c5d959f5a537ebbdf1e400dcff52e64b8570fb5705",
+				dlugosc = 409.966,
+			},
 		},
 		konteksty = {
 			walka = {
@@ -317,6 +329,13 @@ return {
 						arkusz = "muzyka_arkusz_b",
 						poczatek = 0.55,
 						koniec = 70.0151,
+						swieta = {
+							nazwa = "muzyka_13_walka_petla_swieta",
+							id = 108320722386882,
+							arkusz = "muzyka_arkusz_d",
+							poczatek = 268.3123,
+							koniec = 337.7774,
+						},
 					},
 				},
 			},
@@ -329,6 +348,13 @@ return {
 						arkusz = "muzyka_arkusz_b",
 						poczatek = 71.6151,
 						koniec = 147.7054,
+						swieta = {
+							nazwa = "muzyka_14_walka_straznik_petla_swieta",
+							id = 108320722386882,
+							arkusz = "muzyka_arkusz_d",
+							poczatek = 339.3774,
+							koniec = 415.4677,
+						},
 					},
 				},
 				gatunki = { "straznik_lasu", "straznik_topieli", "waz_stu_lian" },
@@ -345,6 +371,13 @@ return {
 						arkusz = "muzyka_arkusz_c",
 						poczatek = 0.55,
 						koniec = 52.8102,
+						swieta = {
+							nazwa = "muzyka_16_bazar_targ_kotow_petla_swieta",
+							id = 108320722386882,
+							arkusz = "muzyka_arkusz_d",
+							poczatek = 0.55,
+							koniec = 52.8102,
+						},
 					},
 					{
 						nazwa = "muzyka_17_bazar_psotny_petla",
@@ -352,6 +385,13 @@ return {
 						arkusz = "muzyka_arkusz_c",
 						poczatek = 54.4102,
 						koniec = 107.1182,
+						swieta = {
+							nazwa = "muzyka_17_bazar_psotny_petla_swieta",
+							id = 108320722386882,
+							arkusz = "muzyka_arkusz_d",
+							poczatek = 54.4102,
+							koniec = 107.1182,
+						},
 					},
 				},
 				zastepcze = {
@@ -383,10 +423,24 @@ return {
 					{
 						nazwa = "muzyka_05_las_a_petla",
 						id = 70497074484606,
+						swieta = {
+							nazwa = "muzyka_05_las_a_petla_swieta",
+							id = 108320722386882,
+							arkusz = "muzyka_arkusz_d",
+							poczatek = 108.7182,
+							koniec = 186.8668,
+						},
 					},
 					{
 						nazwa = "muzyka_05_las_b_petla",
 						id = 106582652985449,
+						swieta = {
+							nazwa = "muzyka_05_las_b_petla_swieta",
+							id = 108320722386882,
+							arkusz = "muzyka_arkusz_d",
+							poczatek = 188.4668,
+							koniec = 266.7123,
+						},
 					},
 				},
 				kontener = "LasPas",
@@ -401,6 +455,13 @@ return {
 					{
 						nazwa = "muzyka_06_bagno_petla",
 						id = 116759284253061,
+						swieta = {
+							nazwa = "muzyka_06_bagno_petla_swieta",
+							id = 104042871312916,
+							arkusz = "muzyka_arkusz_e",
+							poczatek = 0.55,
+							koniec = 69.0127,
+						},
 					},
 					{
 						nazwa = "muzyka_06_bagno_b_petla",
@@ -416,10 +477,24 @@ return {
 						{
 							nazwa = "muzyka_05_las_a_petla",
 							id = 70497074484606,
+							swieta = {
+								nazwa = "muzyka_05_las_a_petla_swieta",
+								id = 108320722386882,
+								arkusz = "muzyka_arkusz_d",
+								poczatek = 108.7182,
+								koniec = 186.8668,
+							},
 						},
 						{
 							nazwa = "muzyka_05_las_b_petla",
 							id = 106582652985449,
+							swieta = {
+								nazwa = "muzyka_05_las_b_petla_swieta",
+								id = 108320722386882,
+								arkusz = "muzyka_arkusz_d",
+								poczatek = 188.4668,
+								koniec = 266.7123,
+							},
 						},
 					},
 				},
@@ -435,6 +510,13 @@ return {
 					{
 						nazwa = "muzyka_07_dzungla_petla",
 						id = 78060184641141,
+						swieta = {
+							nazwa = "muzyka_07_dzungla_petla_swieta",
+							id = 104042871312916,
+							arkusz = "muzyka_arkusz_e",
+							poczatek = 70.6127,
+							koniec = 150.5215,
+						},
 					},
 					{
 						nazwa = "muzyka_07_dzungla_b_petla",
@@ -450,10 +532,24 @@ return {
 						{
 							nazwa = "muzyka_05_las_a_petla",
 							id = 70497074484606,
+							swieta = {
+								nazwa = "muzyka_05_las_a_petla_swieta",
+								id = 108320722386882,
+								arkusz = "muzyka_arkusz_d",
+								poczatek = 108.7182,
+								koniec = 186.8668,
+							},
 						},
 						{
 							nazwa = "muzyka_05_las_b_petla",
 							id = 106582652985449,
+							swieta = {
+								nazwa = "muzyka_05_las_b_petla_swieta",
+								id = 108320722386882,
+								arkusz = "muzyka_arkusz_d",
+								poczatek = 188.4668,
+								koniec = 266.7123,
+							},
 						},
 					},
 				},
@@ -469,6 +565,13 @@ return {
 					{
 						nazwa = "muzyka_08_pustynia_petla",
 						id = 114595036162855,
+						swieta = {
+							nazwa = "muzyka_08_pustynia_petla_swieta",
+							id = 104042871312916,
+							arkusz = "muzyka_arkusz_e",
+							poczatek = 152.1215,
+							koniec = 238.4156,
+						},
 					},
 				},
 				zastepcze = {
@@ -477,10 +580,24 @@ return {
 						{
 							nazwa = "muzyka_05_las_a_petla",
 							id = 70497074484606,
+							swieta = {
+								nazwa = "muzyka_05_las_a_petla_swieta",
+								id = 108320722386882,
+								arkusz = "muzyka_arkusz_d",
+								poczatek = 108.7182,
+								koniec = 186.8668,
+							},
 						},
 						{
 							nazwa = "muzyka_05_las_b_petla",
 							id = 106582652985449,
+							swieta = {
+								nazwa = "muzyka_05_las_b_petla_swieta",
+								id = 108320722386882,
+								arkusz = "muzyka_arkusz_d",
+								poczatek = 188.4668,
+								koniec = 266.7123,
+							},
 						},
 					},
 				},
@@ -490,21 +607,55 @@ return {
 				},
 			},
 			gory = {
-				glosnosc = 0.7,
+				glosnosc = 0.8,
 				podpiete = true,
 				utwory = {
 					{
-						nazwa = "muzyka_05_las_b_petla",
-						id = 106582652985449,
+						nazwa = "muzyka_09_gory_tundra_petla",
+						id = 104042871312916,
+						arkusz = "muzyka_arkusz_e",
+						poczatek = 325.516,
+						koniec = 409.4164,
+						swieta = {
+							nazwa = "muzyka_09_gory_tundra_petla_swieta",
+							id = 104042871312916,
+							arkusz = "muzyka_arkusz_e",
+							poczatek = 240.0156,
+							koniec = 323.916,
+						},
 					},
-					{
-						nazwa = "muzyka_08_pustynia_petla",
-						id = 114595036162855,
+				},
+				zastepcze = {
+					glosnosc = 0.7,
+					utwory = {
+						{
+							nazwa = "muzyka_05_las_b_petla",
+							id = 106582652985449,
+							swieta = {
+								nazwa = "muzyka_05_las_b_petla_swieta",
+								id = 108320722386882,
+								arkusz = "muzyka_arkusz_d",
+								poczatek = 188.4668,
+								koniec = 266.7123,
+							},
+						},
+						{
+							nazwa = "muzyka_08_pustynia_petla",
+							id = 114595036162855,
+							swieta = {
+								nazwa = "muzyka_08_pustynia_petla_swieta",
+								id = 104042871312916,
+								arkusz = "muzyka_arkusz_e",
+								poczatek = 152.1215,
+								koniec = 238.4156,
+							},
+						},
 					},
 				},
 				kontener = "GoryPas",
 				prostokaty = {
 					{ 2777.0, 3226.0, -738.0, -664.0 },
+					{ 2776.0, 3232.0, -784.0, -616.0 },
 				},
 			},
 			menu = {

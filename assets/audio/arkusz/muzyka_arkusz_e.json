@@ -1,0 +1,68 @@
+{
+  "opis": "Arkusz muzyki: kilka pętli w jednym pliku, odcinki w sekundach. Buduje tools/audio_arkusz_muzyki.py. poczatek / koniec = dokładne granice utworu w pliku; graj_od / graj_do = odcinek do grania (zwężony o margines na przesunięcie po przekodowaniu w Roblox).",
+  "plik": "muzyka_arkusz_e.ogg",
+  "sha256": "1bbd528075b04a3e85e532c5d959f5a537ebbdf1e400dcff52e64b8570fb5705",
+  "dlugosc_s": 409.966,
+  "rozmiar_bajtow": 9587257,
+  "odstep_s": 1.5,
+  "margines_s": 0.05,
+  "kolejnosc": [
+    "muzyka_06_bagno_petla_swieta",
+    "muzyka_07_dzungla_petla_swieta",
+    "muzyka_08_pustynia_petla_swieta",
+    "muzyka_09_gory_tundra_petla_swieta",
+    "muzyka_09_gory_tundra_petla"
+  ],
+  "utwory": {
+    "muzyka_06_bagno_petla_swieta": {
+      "poczatek": 0.5,
+      "koniec": 69.0627,
+      "graj_od": 0.55,
+      "graj_do": 69.0127,
+      "dlugosc": 68.5627,
+      "plik": "muzyka/muzyka_06_bagno_petla_swieta.ogg",
+      "sha256_pliku": "4d541a8428775dad0ea0f6d2c94b9bf80049e0d67e2ee583e6a7193ae6ba9840",
+      "zrodlo": "flac"
+    },
+    "muzyka_07_dzungla_petla_swieta": {
+      "poczatek": 70.5627,
+      "koniec": 150.5715,
+      "graj_od": 70.6127,
+      "graj_do": 150.5215,
+      "dlugosc": 80.0088,
+      "plik": "muzyka/muzyka_07_dzungla_petla_swieta.ogg",
+      "sha256_pliku": "ac04a5a94591ec3381fe8eb81917a7279af5c8868900a3f6586623dcca8e2fa9",
+      "zrodlo": "flac"
+    },
+    "muzyka_08_pustynia_petla_swieta": {
+      "poczatek": 152.0715,
+      "koniec": 238.4656,
+      "graj_od": 152.1215,
+      "graj_do": 238.4156,
+      "dlugosc": 86.3941,
+      "plik": "muzyka/muzyka_08_pustynia_petla_swieta.ogg",
+      "sha256_pliku": "059396ae5a9158011dddc40040c2340fe1eb7ffe1ad5b3f5e55c20b6332327d1",
+      "zrodlo": "flac"
+    },
+    "muzyka_09_gory_tundra_petla_swieta": {
+      "poczatek": 239.9656,
+      "koniec": 323.966,
+      "graj_od": 240.0156,
+      "graj_do": 323.916,
+      "dlugosc": 84.0004,
+      "plik": "muzyka/muzyka_09_gory_tundra_petla_swieta.ogg",
+      "sha256_pliku": "314fa1925566aaca5ed15051160e56bc67fcec49caed2ebb88176b07ac1dad7b",
+      "zrodlo": "flac"
+    },
+    "muzyka_09_gory_tundra_petla": {
+      "poczatek": 325.466,
+      "koniec": 409.4664,
+      "graj_od": 325.516,
+      "graj_do": 409.4164,
+      "dlugosc": 84.0004,
+      "plik": "muzyka/muzyka_09_gory_tundra_petla.ogg",
+      "sha256_pliku": "16484b4dafdfa010f480f9b05fd8c76cd826a6f00caadab3e300a7bff82479b2",
+      "zrodlo": "ogg"
+    }
+  }
+}

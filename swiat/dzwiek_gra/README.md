@@ -1,5 +1,18 @@
 # Dźwięk gry — własne efekty, muzyka stref i muzyka kontekstów
 
+> **25.12.2026 — święta, Góry i prawa do plików (Karol).**
+> - **Wersje świąteczne** (janczary, dzwonki, melodia jak kolęda) mają wszystkie grane utwory: miasto, sześć krain, walka
+>   i Strażnik. Leżą w dwóch arkuszach: `muzyka_arkusz_d` (miasto, Las, walka) i `muzyka_arkusz_e` (Bagno, Dżungla,
+>   Pustynia, Góry). Grają, dopóki trwa wydarzenie z `src/shared/Swieta.luau` (do 7.01.2027, 1:00), potem same wracają
+>   zwykłe. Robi je `tools/audio_swieta.py`; wersja utworu to odcinek arkusza o nazwie `<utwór>_swieta`.
+> - **Góry** mają własną muzykę (`muzyka_09_gory_tundra_petla`, w arkuszu E) i strefę na całą szerokość pasa. Wcześniej
+>   poza środkową ścieżką zapadała cisza (17 % miejsc, po których da się chodzić).
+> - **Bagno i Dżungla:** gra dostała prawa do obu plików, więc grają własne utwory, a nie zastępcze.
+> - **Wczytywanie:** pliki stref pobierają się dopiero 300 studów od strefy, żeby na telefonie nie zabierały łącza
+>   teksturom na starcie. Muzyka walki pobiera się od razu.
+> - **Dalej niewgrane:** `muzyka_arkusz_b` (zwykła muzyka walki i Strażnika, drugie utwory Bagna i Dżungli). Po świętach
+>   walki wrócą więc do przyciszonej muzyki krainy.
+
 > **30.11.2026 — bez kontekstu „trening”.** Muzyka mini-gier Training Center (`muzyka_15_trening_petla`, atrybut `TreningGra`) wypadła z katalogu i ze skryptu `MuzykaStref` (trening wypadł z gry); utwór zostaje w arkuszu muzyki B. Próba D10 — „nie dotyczy”.
 
 > **Sprzątanie mapy 26.11.2026 (zlecenie Karola):** strefy muzyki `start` (`DemoLesnaBaza`), `miasteczko` (`KrzyweMiasteczko`) i `bor` (`BiomLas`) usunięte z `ustawienia.json` i `KatalogDzwiekow.luau` — tych kontenerów nie ma już w miejscu. Zostają strefy bazar, las, Bagno, Dżungla (i pozycja menu).
@@ -51,7 +64,8 @@ Bagno B, Dżungla B) — po odsłuchu i zgodzie człowieka; potem wpisanie ident
 | `zrodla/KatalogDzwiekow.luau` | **wygenerowany** z mapy arkusza efektów (`assets/audio/arkusz/sfx_arkusz_a.json`), map arkuszy muzyki (`assets/audio/arkusz/muzyka_arkusz_*.json`), `ustawienia.json` i `identyfikatory.json` — nie edytować ręcznie |
 | `zrodla/MuzykaStref.client.luau` | klient: strefa z położenia postaci, kontekst (walka / Strażnik / mini-gra), utwory na zmianę, odcinki arkusza, przenikanie, przyciszenie |
 | `testy/test_dzwieku.py` | testy bez Studio (25): katalog = mapy i ustawienia, arkusz muzyki, utwory zastępcze (także przy niewczytanym pliku), konteksty i ich wykrywanie względem cudzych źródeł, wpisywanie identyfikatorów, strażniki, tylko odczyt cudzych kontenerów |
-| `testy/proba_play.py` | próba w Play (lista D1–D11 w nagłówku); wyniki zapisuje tylko do folderu podanego w poleceniu — poza repozytorium |
+| `testy/proba_play.py` | próba w Play zwykłych utworów (lista D1–D11 w nagłówku; wersje świąteczne na ten czas wyłącza); wyniki zapisuje tylko do folderu podanego w poleceniu — poza repozytorium |
+| `testy/proba_swiat.py` | próba w Play wersji świątecznych (lista G1–G8 w nagłówku), ok. 2 min; `--tylko G4,G6` robi wybrane punkty |
 
 Narzędzia audio: `tools/audio_petla.py` (wyrównanie głośności i pętla), `tools/audio_arkusz_muzyki.py` (arkusz muzyki
 i jego mapa), `tools/audio_arkusz.py` (arkusz efektów). Opis plików audio: `assets/audio/README.md`.
@@ -112,8 +126,8 @@ z innymi odcinkami.
 3. **Utwory zastępcze** (Bagno, Dżungla): strefa gra własny utwór dopiero wtedy, gdy ma on identyfikator **i jego
    plik się wczytał**. Dopóki żaden własny nie jest wczytany (brak identyfikatora, gra bez prawa do zasobu,
    moderacja, brak sieci), grają zastępcze — dwa utwory lasu z głośnością 0,7, czyli to, co grało do 18.11; strefa
-   nie milknie z powodu pliku, którego nie da się wczytać. Własne utwory tych stref skrypt wczytuje na zapas od
-   startu; gdy plik się wczyta (w tej albo w następnej sesji), strefa płynnie przechodzi na własny utwór. Gdy choć
+   nie milknie z powodu pliku, którego nie da się wczytać. Własne utwory stref skrypt wczytuje na zapas, gdy gracz
+   jest najwyżej 300 studów od strefy; gdy plik się wczyta, strefa płynnie przechodzi na własny utwór. Gdy choć
    jeden własny jest wczytany, grają tylko własne (te wczytane).
 4. **Konteksty** — po czym skrypt je poznaje (wszystko tylko odczytem, u klienta):
 
@@ -135,7 +149,8 @@ z innymi odcinkami.
 Utwór z identyfikatorem 0 jest pomijany; źródło bez utworów = cisza bez komunikatów w konsoli.
 
 **Haczyk testowy** `Sygnaly/SterowanieMuzyki` (tylko Play): `Invoke("stan")`, `("wymus", strefa | nil)`,
-`("wymus_kontekst", kontekst | "brak" | nil)`, `("probny", strefa | kontekst, id | nil, { poczatek, koniec }?)` —
+`("wymus_kontekst", kontekst | "brak" | nil)`, `("swieta", true | false | nil)` (wymusza albo wyłącza wersje
+świąteczne), `("probny", strefa | kontekst, id | nil, { poczatek, koniec }?)` —
 próbny identyfikator (np. `rbxasset://sounds/action_falling.mp3`, wbudowany w klienta) dostaje pierwszy utwór źródła
 i dopóki próba trwa, źródło gra tylko jego; identyfikator 0 udaje utwór bez identyfikatora, a adres bez pliku — plik,
 który się nie wczytuje. Efekty: lokalne atrybuty `TestArkuszId` i `TestArkuszSkala` jak dotąd.
