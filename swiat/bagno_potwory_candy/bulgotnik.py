@@ -1,30 +1,17 @@
 # -*- coding: utf-8 -*-
-"""BULGOTNIK w stylu Candy (D-294) — SZKIC. Kości, zaczepy i klipy z `swiat/postacie/bulgotnik.py` bez zmian.
+"""BULGOTNIK, runda 3 — błotny szaman, nie maskotka. Kości, zaczepy i klipy z `swiat/postacie/bulgotnik.py` bez zmian.
 
-Ten sam mały błotny szaman: schodkowy kopiec z błota na krótkich nóżkach, głowa = bańka gazu z oczami, krzywy kij
-ze świecącym ognikiem w szponie, bąble i dwie pałki trzciny na grzbiecie, naszyjnik z muszli. Zmiana: miękkie stopnie
-z zaciekami, duże oczy na bańce, spokojniejsze błoto; jedyny żywy akcent to ognik.
+Cięższy, przygarbiony kopiec błota z ostrymi soplami, bańka trującego gazu wysunięta w przód, wąskie skośne ślepia
+pod ciemnym wałem brwi, krzywy szczerbaty uśmiech, ognik jak główne światło.
 """
-from swiat.bagno_potwory_candy.cukier import oczy_wieksze, powieksz, przesun
-from swiat.las_potwory_candy.wspolne import BIEL, STRONY, TUSZ, kolec, lisc, na_el, oczy, tarcza, z_oryginalu
+from swiat.bagno_potwory_candy.groza import belka, blok, brew, pylon, slepia, zab
+from swiat.las_potwory_candy.wspolne import STRONY, z_oryginalu
 from swiat.postacie import bulgotnik as O
 
-PALETA = {"bloto": "C07A46", "bloto_ciemne": "8F5532", "bloto_jasne": "F0AE68", "banka": "7CF5D6", "banka_ciemna": "35C9B8",
-          "ognik": "C8FF2E", "mech": "86E03C", "trzcina": "F2C45A", "palka": "8A4526", "drewno": "B06A38",
-          "drewno_ciemne": "7A4428", "muszla": "FFF3D6", "teczowka": "8A3FE0", "usta": "17806E", "lilia": "FF5FA8", "lilia_srodek": "FFD83A"}
-
-
-def _cukier(p):
-    """Runda 2: bańka-głowa i oczy wyraźnie większe (czytelne z daleka), ognik mocniejszy, różowa lilia na barku."""
-    banka = ("Glowa", "BankaL", "BankaP", "BankaG")
-    powieksz(p, banka, (0.0, 3.86, -0.06), 1.2)
-    oczy_wieksze(p, "Glowa", 1.2)
-    przesun(p, ("Glowa",), (0.0, 0.05, 0.03), ("Brew",))
-    powieksz(p, ("Kij",), O.OGNIK, 1.18, ("Ognik", "Plomyk"))
-    with p.model("Cialo"):
-        for i in range(6):
-            lisc(p, "Lilia platek", (0.92, 2.22, 0.55), 0.46, 0.26, (48, 0, i * 60), "lilia", gr=0.3, segm=6)
-        p.kula("Lilia srodek", (0.92, 2.27, 0.68), (0.24, 0.24, 0.18), "lilia_srodek", segm=8)
+PALETA = {"bloto": "A04A20", "bloto_ciemne": "5E2624", "bloto_jasne": "D97A2C", "cien": "1C0B14", "banka": "10A890",
+          "banka_ciemna": "06554F", "banka_jasna": "2ED9A0", "slep": "EEFF2A", "slep_jasny": "FFFFD0", "ognik": "D9FF1F",
+          "ognik_jasny": "FBFFC0", "zab": "E8E4A8", "drewno": "6A2E16", "drewno_ciemne": "3A160E", "mech": "3C9E2C"}
+KZ = 0.28                                        # o ile bańka jest wysunięta w przód (przygarbienie)
 
 
 def zbuduj():
@@ -34,94 +21,83 @@ def zbuduj():
     _banka(p)
     _rece(p)
     _kij(p)
-    _cukier(p)
     return p
 
 
 def _nogi(p):
     for s, zn in STRONY:
         with p.model("Noga" + s):
-            p.miekki("Noga", (zn * 0.5, 0.4, 0.0), (0.46, 0.6, 0.48), "bloto_ciemne", kw=0.3, segm=2)
+            pylon(p, "Noga", (zn * 0.55, 0.45, 0.0), (0.56, 0.62, 0.58), (0.7, 0.7), "bloto_ciemne", f=0.05)
         with p.model("Stopa" + s):
-            p.miekki("Stopa", (zn * 0.52, 0.1, 0.12), (0.6, 0.2, 0.74), "bloto_ciemne", kw=0.45, segm=2)
-            for x, ry in ((0.36, -15), (0.68, 18)):
-                kolec(p, "Korzonek", (zn * x, 0.06, 0.4), 0.34, (90, zn * ry, 0), 0.13, "drewno", "matowy", segm=5, prosty=True)
-
-
-STOPNIE = (((0, 0.95, -0.05), (2.4, 0.74, 2.05), "bloto"), ((0.05, 1.53, -0.08), (2.12, 0.66, 1.84), "bloto"),
-           ((-0.04, 2.05, -0.1), (1.76, 0.56, 1.52), "bloto"), ((0.0, 2.42, -0.1), (1.3, 0.36, 1.16), "bloto_jasne"))
+            pylon(p, "Stopa", (zn * 0.58, 0.14, 0.14), (0.8, 0.28, 0.96), (0.6, 0.6), "bloto_ciemne", f=0.05)
+            for x in (0.3, 0.6, 0.9):
+                zab(p, "Pazur", (zn * x, 0.12, 0.52), 0.17, 0.4, "zab", rot=(92, zn * (x - 0.6) * 50, 0))
 
 
 def _kopiec(p):
     with p.model("Cialo"):
-        for i, (pos, sz, k) in enumerate(STOPNIE):
-            p.miekki("Kopiec %d" % i, pos, sz, k, kw=0.42, segm=3)
-        # zacieki: krople błota spływające z brzegów stopni
-        for x, y, z, h in ((-0.55, 1.3, 0.95, 0.4), (0.25, 1.28, 0.95, 0.3), (0.7, 1.84, 0.81, 0.34), (-0.3, 1.82, 0.82, 0.28)):
-            p.rura("Zaciek", [(x, y, z - 0.03), (x + 0.02, y - h * 0.6, z), (x, y - h, z - 0.01)], [0.06, 0.055, 0.085], "bloto_jasne", segm=6, gest=1)
-        for pos, sz in (((1.08, 1.0, 0.5), (0.56, 0.5, 0.56)), ((-1.12, 1.05, -0.4), (0.5, 0.54, 0.64)), ((0.88, 1.62, -0.6), (0.5, 0.44, 0.5)),
-                        ((-0.92, 1.52, 0.45), (0.44, 0.44, 0.44)), ((0.6, 2.12, 0.45), (0.42, 0.34, 0.42))):
-            p.miekki("Gruda", pos, sz, "bloto_ciemne", kw=0.2, segm=2)
-        # naszyjnik z muszli ślimaków (kremowe spiralki na brzuchu)
-        for x, y in ((-0.62, 1.74), (-0.31, 1.64), (0.0, 1.6), (0.31, 1.64), (0.62, 1.74)):
-            with p.uklad(pos=(x, y, 0.88 - abs(x) * 0.08)):
-                tarcza(p, "Muszla", (0, 0, 0), 0.24, 0.24, 0.1, "muszla", "polysk", 10)
-                tarcza(p, "Muszla zwoj", (0.02, 0.02, 0.06), 0.1, 0.1, 0.05, "drewno", "matowy", 8)
-        p.rura("Sznurek", [(-0.75, 1.82, 0.78), (-0.31, 1.66, 0.9), (0.0, 1.62, 0.92), (0.31, 1.66, 0.9), (0.75, 1.82, 0.78)], 0.025, "trzcina", segm=5)
-        for pos, sz in (((-0.55, 1.88, 0.2), (0.7, 0.16, 0.6)), ((0.6, 2.38, -0.3), (0.52, 0.14, 0.56)), ((0.7, 1.3, -0.52), (0.7, 0.16, 0.66))):
-            p.miekki("Mech", pos, sz, "mech", kw=0.25, segm=2)
-        # bąble gazu na grzbiecie (do połowy w błocie)
-        for pos, r in (((0.4, 2.0, -0.8), 0.44), ((-0.5, 1.62, -0.94), 0.52), ((0.1, 2.45, -0.62), 0.36), ((-0.25, 1.15, -1.02), 0.4), ((0.75, 1.42, -0.95), 0.36)):
-            p.kula("Babel", pos, r, "banka", "polysk", segm=10)
-            p.kula("Babel blysk", (pos[0] - r * 0.18, pos[1] + r * 0.26, pos[2] - r * 0.3), (r * 0.26, r * 0.18, r * 0.1), BIEL, "swiecacy", segm=6)
-        # dwie pałki trzciny wbite w grzbiet
-        for x, rz, rx, h in ((-0.45, 14, 22, 1.3), (-0.15, -6, 30, 1.05)):
-            with p.uklad(pos=(x, 2.0, -0.55), obrot=(-rx, 0, rz)):
-                p.rura("Trzcina", [(0, 0, 0), (0.02, h * 0.5, 0), (0, h - 0.2, 0)], 0.045, "trzcina", segm=5)
-                p.toczony("Palka", (0, h - 0.3, 0), [(0.06, 0), (0.1, 0.06), (0.1, 0.3), (0.05, 0.38)], "palka", segm=8)
-                lisc(p, "Lisc trzciny", (0, h * 0.35, 0), 0.5, 0.12, (0, 0, -30), "mech", gr=0.3, segm=5)
-
-
-BANKA = (O.RDZEN, (1.5, 1.5, 1.5))
+        pylon(p, "Kopiec dol", (0, 0.98, -0.05), (2.44, 0.8, 2.2), (2.24, 1.98), "bloto_ciemne", f=0.14)
+        pylon(p, "Kopiec", (0, 1.72, -0.12), (2.36, 0.78, 2.18), (1.82, 1.66), "bloto", rot=(0, 7, -3), f=0.14)
+        pylon(p, "Kopiec gora", (0.02, 2.34, -0.36), (1.9, 0.56, 1.6), (1.36, 1.0), "bloto", rot=(0, -6, 3), f=0.12)
+        # garb za głową i dwa ciężkie barki
+        pylon(p, "Garb", (0.05, 2.9, -0.82), (1.7, 0.8, 0.9), (0.8, 0.4), "bloto_jasne", przes=(0.1, -0.1), f=0.1)
+        for zn in (1, -1):
+            pylon(p, "Bark", (zn * 0.8, 2.44, -0.26), (0.72, 0.66, 1.2), (0.4, 0.6), "bloto_jasne", rot=(0, zn * 10, -zn * 18), f=0.09)
+            zab(p, "Kolec barku", (zn * 0.9, 2.68, -0.45), 0.34, 0.66, "drewno_ciemne", rot=(-24, 0, -zn * 38))
+        for x, h, k in ((-0.45, 0.48, -12), (0.15, 0.6, 6), (0.62, 0.38, 20)):
+            zab(p, "Kolec garbu", (x, 2.9, -1.02), 0.3, h, "drewno_ciemne", rot=(-46, 0, -k))
+        # ostre sople błota ściekające z krawędzi
+        for x, y, z, dl, g in ((-0.9, 2.16, 0.84, 0.7, 0.34), (-0.5, 2.1, 0.92, 0.42, 0.26), (0.55, 2.1, 0.92, 0.5, 0.28), (0.93, 2.16, 0.82, 0.78, 0.36),
+                               (-1.04, 1.36, 0.9, 0.55, 0.3), (-0.6, 1.36, 0.99, 0.36, 0.24), (0.1, 1.36, 1.02, 0.62, 0.32), (0.75, 1.36, 0.97, 0.4, 0.26),
+                               (1.1, 1.36, 0.86, 0.58, 0.32), (-1.08, 1.36, -0.05, 0.6, 0.3), (1.2, 1.36, -0.2, 0.5, 0.3), (-1.06, 1.36, -0.8, 0.4, 0.26)):
+            zab(p, "Sopel", (x, y, z), g, dl, "bloto_jasne", rot=(180, 0, 0), gl=g * 0.7)
+        for x, y, z, r in ((0.5, 2.05, -1.12, 0.46), (-0.55, 1.55, -1.18, 0.56), (-0.2, 2.6, -1.05, 0.34)):
+            p.kula("Babel", (x, y, z), r, "banka_jasna", "polysk", segm=8)
 
 
 def _banka(p):
     with p.model("Glowa"):
-        p.toczony("Kolnierz", (0, 2.52, -0.02), [(0.56, 0.0), (0.7, 0.08), (0.68, 0.2), (0.5, 0.26)], "bloto_ciemne", segm=14, sz=0.9)
-        p.el("Banka rdzen", BANKA, "banka", "polysk", segm=16)
-        oczy(p, BANKA, 22, 6, 0.22, "teczowka", spojrz=0.05)
-        for s, zn in STRONY:
-            pt, rot = na_el(BANKA, zn * 22, 30, 0.02)
-            p.miekki("Brew", pt, (0.38, 0.1, 0.12), "banka_ciemna", rot=(rot[0], rot[1], zn * -10), kw=0.4, segm=2)
-        p.rura("Usmiech", [na_el(BANKA, a, v, 0.01)[0] for a, v in ((-20, -20), (-6, -26), (10, -25), (22, -16))], [0.035, 0.05, 0.05, 0.03], "usta", segm=6)
-        pt, rot = na_el(BANKA, -30, 42, 0.0)
-        p.kula("Odblask", pt, (0.34, 0.14, 0.05), BIEL, "swiecacy", rot=(rot[0], rot[1], 25), segm=8)
+        p.toczony("Kolnierz", (0, 2.46, KZ - 0.05), [(0.7, 0.0), (0.88, 0.14), (0.7, 0.3)], "cien", segm=10, sz=0.9)
+        p.kula("Banka rdzen", (0, 3.3, KZ), (1.56, 1.5, 1.46), "banka", "polysk", segm=10, dokladnie=True)
+        # ciemny wał brwi w V i wąskie ślepia pod nim
+        slepia(p, 0.38, 3.34, KZ + 0.76, 0.46, 0.19, "slep", "slep_jasny", "cien", kat=22, ob=20)
+        brew(p, 0.41, 3.62, KZ + 0.7, (0.72, 0.24, 0.38), "banka_ciemna", kat=25, ob=20, f=0.03)
+        # krzywy szczerbaty uśmiech: ciemna szczelina w łamaną i nierówne zęby
+        usta = [(-0.6, 3.03, KZ + 0.56), (-0.33, 2.84, KZ + 0.73), (-0.02, 2.9, KZ + 0.76), (0.32, 2.8, KZ + 0.73), (0.62, 3.0, KZ + 0.54)]
+        p.rura("Usta", usta, [0.05, 0.13, 0.11, 0.14, 0.05], "cien", segm=6, gest=1)
+        for x, y, dl, dol in ((-0.38, 2.97, 0.17, True), (-0.12, 2.99, 0.12, True), (0.24, 2.92, 0.2, True), (0.46, 2.97, 0.11, True),
+                              (-0.25, 2.75, 0.14, False), (0.08, 2.79, 0.18, False), (0.38, 2.72, 0.12, False)):
+            zab(p, "Zab", (x, y, KZ + 0.86), 0.12, dl, "zab", rot=(180 if dol else 0, 0, 0), gl=0.07)
     for s, zn in STRONY:
         with p.model("Banka" + s):
-            p.kula("Plat", (zn * 0.5, 3.35, -0.06), (0.8, 1.2, 1.12), "banka", "polysk", segm=12)
-            p.kula("Wir", (zn * 0.86, 3.3, -0.06), (0.08, 0.36, 0.5), "banka_ciemna", "matowy", segm=8)
+            p.kula("Plat", (zn * 0.45, 3.32, KZ - 0.3), (0.72, 1.14, 1.0), "banka", "polysk", segm=8)
+            zab(p, "Narosl", (zn * 0.66, 3.66, KZ - 0.45), 0.34, 0.45, "banka_ciemna", rot=(-30, 0, -zn * 48))
     with p.model("BankaG"):
-        p.kula("Plat G", (0, 3.86, -0.06), (1.1, 0.64, 1.04), "banka", "polysk", segm=12)
-        p.kula("Babelek", (-0.32, 4.1, -0.15), 0.24, "banka_ciemna", "polysk", segm=8)
+        p.kula("Plat G", (0, 3.82, KZ - 0.2), (1.06, 0.6, 0.98), "banka", "polysk", segm=8)
+        for x, z, h in ((-0.18, -0.3, 0.3), (0.2, -0.45, 0.22)):
+            zab(p, "Narosl G", (x, 4.0, KZ + z), 0.26, h, "banka_ciemna", rot=(-30, 0, -x * 60))
 
 
 def _rece(p):
     for s, zn in STRONY:
         with p.model("Ramie" + s):
-            p.rura("Ramie", [(zn * 0.86, 2.1, 0.04), (zn * 1.08, 1.7, 0.12), (zn * 1.2, 1.32, 0.2)], [0.19, 0.17, 0.16], "bloto_ciemne", segm=8, gest=1)
-            p.miekki("Dlon", (zn * 1.22, 1.16, 0.22), (0.42, 0.38, 0.42), "bloto_ciemne", kw=0.2, segm=2)
-            kolec(p, "Palec", (zn * 1.12, 1.06, 0.38), 0.22, (150, 0, 0), 0.11, "drewno", "matowy", segm=5, prosty=True)
+            belka(p, "Ramie", (zn * 0.98, 2.14, 0.04), (zn * 1.22, 1.32, 0.22), 0.34, 0.5, "bloto_ciemne", f=0.05)
+            pylon(p, "Dlon", (zn * 1.24, 1.16, 0.26), (0.46, 0.44, 0.52), (0.58, 0.6), "bloto", f=0.06)
+            for dx in (-0.16, 0.02, 0.19):
+                zab(p, "Palec", (zn * 1.24 + dx, 1.0, 0.45), 0.14, 0.34, "zab", rot=(150, 0, 0))
 
 
 def _kij(p):
-    og = O.OGNIK
+    og = (-1.3, 3.55, 0.14)
     with p.model("Kij"):
-        p.rura("Kij", [(-1.25, 0.12, 0.3), (-1.2, 1.3, 0.22), (-1.29, 2.4, 0.2), (-1.12, 3.2, 0.12)], [0.09, 0.1, 0.1, 0.09], "drewno", segm=8)
-        p.kula("Sek", (-1.27, 1.85, 0.21), (0.27, 0.12, 0.27), "drewno_ciemne", segm=8)
-        p.toczony("Owijka", (-1.21, 1.35, 0.22), [(0.12, 0), (0.135, 0.07), (0.12, 0.15)], "mech", segm=8)
-        for dx, dz in ((0.26, 0.0), (-0.16, 0.2), (-0.14, -0.2)):
-            p.rura("Szpon", [(og[0] + dx * 0.3, 3.16, og[2] + dz * 0.3), (og[0] + dx, 3.5, og[2] + dz), (og[0] + dx * 0.55, 3.84, og[2] + dz * 0.55)],
-                   [0.05, 0.045, 0.025], "drewno_ciemne", segm=5)
-        p.kula("Ognik", og, (0.46, 0.46, 0.46), "ognik", "swiecacy", segm=12, dokladnie=True)
-        p.kula("Ognik blysk", (og[0] - 0.08, og[1] + 0.1, og[2] + 0.18), (0.12, 0.12, 0.06), BIEL, "swiecacy", segm=6)
-        kolec(p, "Plomyk", (og[0] + 0.03, og[1] + 0.18, og[2]), 0.34, (0, 0, 12), 0.18, "ognik", "swiecacy", segm=6)
+        for a, b, g in (((-1.3, 0.1, 0.34), (-1.4, 1.35, 0.24), 0.17), ((-1.4, 1.35, 0.24), (-1.28, 2.3, 0.22), 0.2), ((-1.28, 2.3, 0.22), (-1.38, 3.18, 0.14), 0.18)):
+            belka(p, "Kij", a, b, g, g * 0.95, "drewno", f=0.02)
+        blok(p, "Sek", (-1.36, 1.84, 0.24), (0.34, 0.2, 0.3), "drewno_ciemne", rot=(0, 30, 14), f=0.03)
+        zab(p, "Ciern", (-1.4, 2.6, 0.22), 0.14, 0.36, "drewno_ciemne", rot=(0, 0, 62))
+        for dx, dz in ((0.3, 0.0), (-0.22, 0.2), (-0.14, -0.24)):
+            belka(p, "Szpon", (og[0] + dx * 0.25, 3.1, og[2] + dz * 0.25), (og[0] + dx, 3.5, og[2] + dz), 0.14, 0.12, "drewno_ciemne", f=0.0)
+            belka(p, "Szpon czubek", (og[0] + dx, 3.5, og[2] + dz), (og[0] + dx * 0.4, 3.92, og[2] + dz * 0.4), 0.12, 0.0, "drewno_ciemne", f=0.0)
+        p.kula("Ognik", og, (0.52, 0.56, 0.52), "ognik", "swiecacy", segm=10, dokladnie=True)
+        p.kula("Ognik jadro", (og[0], og[1] - 0.02, og[2] + 0.22), (0.26, 0.3, 0.14), "ognik_jasny", "swiecacy", segm=8)
+        for dx, h, k in ((-0.14, 0.34, 24), (0.02, 0.56, -4), (0.16, 0.3, -30)):
+            zab(p, "Plomyk", (og[0] + dx, og[1] + 0.18, og[2]), 0.2, h, "ognik", rot=(0, 0, k), mat="swiecacy")
