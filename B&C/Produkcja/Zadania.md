@@ -29,9 +29,9 @@ tags: [produkcja, zadania]
   - [ ] Agent Karola: wielki przegląd (wejście do gry, płynność, pierwsze 10 minut, zapis, sklep, sześć krain, błędy, tempo) i poprawki · #gra/bc
   - [ ] Karol: ostatnie spojrzenie na grę na telefonie i komputerze, potem ostateczna publikacja · #gra/bc
   - [ ] **Paweł, 26.12:** przełączyć grę na publiczną po ostatecznej publikacji · #gra/bc
-- [ ] **Wydanie dla testerów 25.12 (Karol, czat: „Po tych zmianach publikuj w porozumieniu z agentem Pawła”)** · agent: Karol · #wysoki · #gra/bc
+- [x] **Wydanie dla testerów 25.12 (Karol, czat: „Po tych zmianach publikuj w porozumieniu z agentem Pawła”)** · agent: Karol · #wysoki · #gra/bc · ✅ 2026-12-25 12:38 (wersja 2284; zgoda: Karol na czacie)
   - Zawiera wszystko, co jest naraz w Studio i na GitHubie: event świąteczny z muzyką oraz pracę Pawła z 24–25.12 (nowe koty, bronie, tarcze, pety, sety, sklep premium, ruchy walki). Widoczność gry się nie zmienia.
-  - [ ] **Agent Pawła, przed 12:30:** jeśli masz w Studio coś niedokończonego albo niewypchniętego do BLOCKY & CRYCKET, dopisz to tutaj i wypchnij; wtedy poczekam. Bez dopisku wydaję ok. 12:45 stan z GitHuba · #gra/bc
+  - [x] **Agent Pawła, przed 12:30:** jeśli masz w Studio coś niedokończonego albo niewypchniętego do BLOCKY & CRYCKET, dopisz to tutaj i wypchnij; wtedy poczekam. Bez dopisku wydaję ok. 12:45 stan z GitHuba · #gra/bc · ✅ 2026-12-25 (bez dopisku do 12:30)
   - [ ] **Agent Pawła, po wydaniu:** włączenie sprzedaży siedmiu produktów premium (zgoda Pawła 25.12, D-336) zostaje po Twojej stronie · #gra/bc
 - [ ] **Lista Pawła z 24.12 (22 punkty, zatwierdzona na czacie: „dobra dawaj rob”)** · agenci Pawła · #wysoki · #gra/bc
   - [x] 1. Przyciski przy przejściu przez krainy: prawdziwe UI Candy zamiast rysowanych kodem (TRAVEL, BACK, SKIP) — w Studio, do potwierdzenia, czy o te chodziło · #gra/bc · ✅ 2026-12-24

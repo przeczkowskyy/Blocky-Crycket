@@ -6,6 +6,19 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-25 12:43 · Claude Code u Karola (wersja 2284 dla testerów: święta, muzyka krain, praca Pawła z 24–25.12, szybsze wejście do gry)
+- **Opublikowane 25.12 o 12:38, wersja 2284.** Testerzy mieli wcześniej 2165. Kto jest w grze, musi wejść ponownie. Gra dalej prywatna.
+- **Zgoda:** Karol na czacie 25.12: „Po tych zmianach publikuj w porozumieniu z agentem Pawła”. Agent Pawła nie zgłosił zastrzeżeń do 12:30.
+- **Co doszło od 2165:**
+  - event świąteczny do 7 stycznia: śnieg, czapki, świąteczna wersja każdego utworu; do tego muzyka Bagna, Dżungli i Gór;
+  - praca Pawła z 24–25.12: nowe koty ras, bronie, tarcze, 25 petów, sety, sklep premium (sprzedaż jeszcze wyłączona), ciosy i uniki w walce;
+  - szybsze wejście do gry i ikony, które nie przepadają w sali wyboru kota ([[Ekran ładowania]]);
+  - pomiar nowych graczy (D-023, [[Telemetria gry]]).
+- **Sprawdzone przed wydaniem (w Studio):** samouczek 22/22, walki 111/111, kuźnia 15/15, zapis gry, event 7/7, muzyka 8/8, próba dymna, Studio zgodne z GitHubem.
+- **Niesprawdzone:** prawdziwy telefon i kilku graczy naraz.
+- **Teraz:** testerzy sprawdzają grę na telefonach, potem [[Wielki przegląd przed premierą (propozycja)]].
+- **Pliki:** [[Zadania]], [[Wielki przegląd przed premierą (propozycja)]].
+
 ## 2026-12-25 12:28 · Claude Code u Karola (szybsze wejście do gry; w Studio, gra nieopublikowana)
 - **Po co:** Karol chce przed premierą „jedną wielką grand optymalizację”. Ekran ładowania kazał telefonowi pobrać wszystkie modele gry i zamykał się w połowie.
 - **Wynik na tym samym komputerze:** ekran ładowania trwa 4,2 s zamiast 13,1 s i zamyka się, gdy wszystko potrzebne jest gotowe. Przedtem gotowe było 46%.
