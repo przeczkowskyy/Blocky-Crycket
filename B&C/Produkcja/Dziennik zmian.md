@@ -6,6 +6,15 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-25 12:58 · Claude Code u Karola (poprawki przed premierą: zapis gracza, Mistrz Gier, panel admina)
+- **Najpierw zapis gracza.** Karol na czacie 25.12: „Czemu się pokazuje, że gracz ma 1000 diamentów?”. To była wartość na próby z 15.11 (Paweł), a widać ją było, bo gra nie czekała na wolny zapis, np. po szybkim wyjściu i powrocie. Teraz wartość startowa to 0, ekran ładowania czeka na zapis (napis „Loading your save...”), a serwer nie przyjmuje wyboru klasy i rasy, dopóki zapis się wczytuje.
+- **Mistrz Gier.** Wyjście i powrót dawały nowy darmowy rzut, więc nagrody dało się zbierać bez końca. Licznik darmowego rzutu i cena płatnych są teraz w zapisie gracza. Zasady i liczby bez zmian; plik Pawła zmieniony za D-275.
+- **Panel admina.** Karol 25.12: „mamy nadzieję, że nie mają Admin panelu”. W wersji 2284 widzą go tylko dwa konta: właściciel gry i konto z komputera Karola. Wydanie na premierę będzie bez panelu (`tools/publikacja_bc.py --wydanie` go zdejmuje), a wersja dla testerów może go zostawić (`--z-panelem-admina`).
+- **Pamięć telefonu.** Gdy gra zajmuje już ponad 1300 MB, telefon nie wczytuje na zapas ikon, których gracz jeszcze nie otworzył. Wczytają się przy otwarciu okna. Komputer bez zmian.
+- **Oszukiwanie.** Przejrzany cały kod serwera, który przyjmuje polecenia od gracza. Innych dziur nie znalazłem.
+- **Sprawdzone w Studio:** wolny zapis (9 s) u wracającego i nowego gracza, prawdziwy zapis z wyjściem i powrotem, rzuty u Mistrza Gier (darmowy, odmowa drugiego, płatny za 25, licznik po powrocie), samouczek 22 na 22, wejście nowego gracza 4,2 s.
+- **Pliki:** `src/server/PlayerStatsDefaults`, `ClassSelect`, `MistrzGier`, `MistrzGierZapis`, `src/client/ClassSelectClient`, `PreloadUI`, `DoczytywanieZasobow`, `src/shared/ZasobyGracza`, `tools/studio/ekran_ladowania_klient.luau`, `tools/publikacja_bc.py`, `swiat/stan_gracza/testy/proba_zapisu.py`. Notatki: [[Ekran ładowania]], [[Karczma (Questy)]], [[Wielki przegląd przed premierą (propozycja)]], [[Zadania]].
+
 ## 2026-12-25 12:50 · Claude Code u Pawła (nowe potwory Bagna i Dżungli w świetle gry; propozycja, w grze nadal stare)
 - **Po co:** Paweł przyjął plan „to dawaj tak”: najpierw stare modele z powrotem, potem zdjęcia nowych w świetle gry, podmiana dopiero po jego zgodzie.
 - **Makieta v4 według uwag Pawła:** goryl bez ostrych trójkątów, Mire Guardian w barwach bagna, Hut Toad, Logsnap i Bubbler z mniejszą liczbą kolców, Bubbler z łagodniejszą twarzą, jaśniejsze kolory Serpenta i Armadillo. Kolor futra goryla (niebieskofioletowy) to pomysł agenta, nie Pawła.

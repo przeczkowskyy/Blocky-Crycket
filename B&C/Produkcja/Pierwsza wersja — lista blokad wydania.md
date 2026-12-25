@@ -110,7 +110,7 @@ Potrzebne: wersja do wydania (`publikacja_bc.py --wydanie`), prywatna publikacja
 ### B8. Atrapy po testach
 - **Dlaczego blokuje:** (a) okno sklepu Robuxowego pokazuje ceny 49–999 Robuxów, ale każdy produkt ma `produkt = 0` i nie ma serwera paragonów (`ProcessReceipt`) — nic nie sprzedaje, więc to atrapa, którą zobaczą dzieci; (b) `PlayerStatsDefaults.server.luau` ma `Gems = 1000` z dopiskiem „przed premierą wrócić do 0” (stan gracza zwykle to nadpisuje, ale lepiej nie ryzykować).
 - **Kto i ile:** Paweł 30–45 min: schować przycisk i okno Robux do czasu prawdziwego sklepu (zrobienie go naprawdę to dzień+, zob. sekcja 3), `Gems = 0`.
-- **Stan dziś:** nie zrobione (sprawdzone w repo). **5.12:** bez zmian — 10 produktów z `produkt = 0` w `SklepRobuxDane.luau` i `Gems = 1000` w `PlayerStatsDefaults.server.luau` (sprawdzone w repo).
+- **Stan dziś:** nie zrobione (sprawdzone w repo). **5.12:** bez zmian — 10 produktów z `produkt = 0` w `SklepRobuxDane.luau` i `Gems = 1000` w `PlayerStatsDefaults.server.luau` (sprawdzone w repo). **25.12:** zamknięte — sklep ma prawdziwe produkty i paragony, a `Gems = 0`.
 
 ### B9. Publikacja, strona gry i próba na telefonie
 - **Co:** (a) `python -B tools/publikacja_bc.py --wydanie` w Studio i kontrola znaczników; (b) Plik → Opublikuj klika człowiek (uprawnienie Open Cloud do publikacji miejsca nie jest nadane) i sprawdzenie `Updated`; (c) wejście z telefonu i z drugiego konta: zapis, animacje, muzyka, jajko, kuźnia, okna; (d) strona gry: ikona, miniatury, opis, ocena wieku (kwestionariusz w Creator Hub — sprawdzić aktualne wymagania) i zmiana prywatnej na publiczną; (e) `--proby`, żeby wrócić do wersji do prób.

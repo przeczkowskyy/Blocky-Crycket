@@ -380,7 +380,12 @@ local MIN_DURATION = 3.5  -- s: pasek napełnia się co najmniej tyle (nawet gdy
 local TIP_INTERVAL = 3.2  -- s: co ile zmienia się tekst pod paskiem
 local HOLD_AT_100 = 0.6   -- s: pauza na 100% przed wygaszeniem
 local MAX_REAL = 15       -- s: najdłużej czekamy na prawdziwe wczytywanie; co nie zdążyło, dociąga się w tle w grze
-local CZEKAJ_NA_PROFIL = 5 -- s: najdłużej czekamy na zapis gracza (od niego zależy, co zobaczy najpierw)
+local CZEKAJ_NA_PROFIL = 60 -- s: najdłużej czekamy na zapis gracza (od niego zależy, co zobaczy najpierw). Zwykle 1–3 s;
+-- dłużej, gdy zapis trzyma jeszcze poprzedni serwer (szybkie wyjście i wejście: serwer próbuje do 45 s, potem prosi
+-- o ponowne wejście). Karol 25.12.2026: bez tego wracający gracz widział wybór klasy i licznik „od zera”.
+local NAPIS_ZAPISU_S = 4  -- s: po tylu sekundach czekania zamiast wskazówek stoi napis o wczytywaniu zapisu
+local NAPIS_ZAPISU = "Loading your save..."
+local NAJDLUZEJ = 90      -- s: ekran nigdy nie stoi dłużej
 local BEZ_PROFILU_S = 2   -- s: brak atrybutu StanGraczaWczytany po tylu sekundach = gra bez zapisu
 -- 25.12.2026 (Karol, wielki przegląd przed premierą): przed wejściem wczytujemy tylko PIERWSZY WIDOK tego gracza —
 -- nowy: sala wyboru kota (GUI ClassSelect, RS.WyborKlasyModele), wracający: HUD i kot jego rasy. Wcześniej szło całe
@@ -501,11 +506,14 @@ local function showTip(text, instant)
 	TS:Create(tip, fadeInfo, { TextTransparency = 0 }):Play()
 end
 
+local czekaZapis = false -- true: zamiast wskazówek stoi NAPIS_ZAPISU
 showTip(nextTip(), true)
 task.spawn(function()
 	while gui.Parent do
 		task.wait(TIP_INTERVAL)
-		if gui.Parent then showTip(nextTip()) end
+		if gui.Parent and not (czekaZapis and tip.Text == NAPIS_ZAPISU) then
+			showTip(if czekaZapis then NAPIS_ZAPISU else nextTip())
+		end
 	end
 end)
 
@@ -532,6 +540,7 @@ end
 
 -- === Prawdziwe ładowanie: pierwszy widok gracza ===
 local real = 0
+local tProfil: number? = nil -- chwila, w której wiadomo, kto wchodzi (nowy czy wracający)
 local tStart = os.clock()
 task.spawn(function()
 	if not game:IsLoaded() then game.Loaded:Wait() end
@@ -543,8 +552,11 @@ task.spawn(function()
 	while os.clock() - tp < CZEKAJ_NA_PROFIL do
 		local w = ja:GetAttribute("StanGraczaWczytany")
 		if w == true or (w == nil and os.clock() - tp > BEZ_PROFILU_S) then break end
+		czekaZapis = w == false and os.clock() - tp > NAPIS_ZAPISU_S
 		task.wait(0.05)
 	end
+	czekaZapis = false
+	tProfil = os.clock()
 	local rasa = ja:GetAttribute("Race")
 	local nowy = not (ja:GetAttribute("Class") and rasa)
 	local korzenie = {}
@@ -607,7 +619,10 @@ end
 local t0, shown = os.clock(), 0
 while shown < 1 do
 	local dt = RunService.RenderStepped:Wait()
-	local gotowe = if os.clock() - t0 > MAX_REAL then 1 else real
+	-- limit MAX_REAL dopiero, gdy wiadomo, kto wchodzi (a po późnym zapisie jeszcze 6 s na pierwszy widok)
+	local teraz = os.clock()
+	local po = teraz - t0 > NAJDLUZEJ or (tProfil ~= nil and teraz > math.max(t0 + MAX_REAL, tProfil + 6))
+	local gotowe = if po then 1 else real
 	local target = math.min(gotowe, fake((os.clock() - t0) / MIN_DURATION))
 	shown += (target - shown) * math.min(1, dt * 10)
 	if target >= 1 and shown > 0.995 then shown = 1 end

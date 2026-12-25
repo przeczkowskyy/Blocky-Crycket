@@ -1,5 +1,5 @@
 {
-  "opis": "Pakiety gry B&C (swiat/) w wersji do wydania — lista i kolejność dla tools/publikacja_bc.py. Pakiet = katalog swiat/<pakiet> z zbuduj.py; kontenery = to, co pakiet stawia w Workspace; wydanie/proby = argumenty zbuduj.py (do wydania narzędzie dokłada --publikacja); haczyki_testowe = BindableFunction tylko dla prób (w wydaniu ich nie ma, a kod w źródle stoi między -- @proby i -- @/proby); haczyki_gry = Sygnaly/Sterowanie*, z których korzysta kod gry (src/ Pawła albo inne pakiety) — zostają w wydaniu. BindableFunction nie przechodzi przez sieć: klient nie wywoła haczyka serwera.",
+  "opis": "Pakiety gry B&C (swiat/) w wersji do wydania — lista i kolejność dla tools/publikacja_bc.py. Pakiet = katalog swiat/<pakiet> z zbuduj.py; kontenery = to, co pakiet stawia w Workspace; wydanie/proby = argumenty zbuduj.py (do wydania narzędzie dokłada --publikacja); haczyki_testowe = BindableFunction tylko dla prób (w wydaniu ich nie ma, a kod w źródle stoi między -- @proby i -- @/proby); haczyki_gry = Sygnaly/Sterowanie*, z których korzysta kod gry (src/ Pawła albo inne pakiety) — zostają w wydaniu. BindableFunction nie przechodzi przez sieć: klient nie wywoła haczyka serwera. usun_w_wydaniu = argumenty zbuduj.py, które zdejmują pakiet z miejsca na czas wydania (25.12.2026: panel admina — gracze go nie dostają; --proby stawia go z powrotem; wydanie z panelem, np. dla testerów: --z-panelem-admina).",
   "stan_na": "2026-12-18",
   "pakiety": [
     {"pakiet": "stan_gracza", "kontenery": ["StanGracza"], "wydanie": ["--skrypty"], "proby": ["--skrypty"],
@@ -78,6 +78,7 @@
      "haczyki_testowe": ["Sygnaly/SterowanieKlienta"], "haczyki_gry": {},
      "uwagi": "chmury w ruchu (3.12.2026): klient obraca Lighting.NieboKreskowka przez SkyboxOrientation; bez części; pełna budowa (mały kontener)"},
     {"pakiet": "panel_admina", "kontenery": ["PanelAdmina"], "wydanie": ["--skrypty"], "proby": ["--skrypty"],
+     "usun_w_wydaniu": ["--usun"],
      "haczyki_testowe": ["Sygnaly/SterowanieKlienta"], "haczyki_gry": {},
      "uwagi": "panel admina (5.12.2026, Karol): przymierzalnia na kocie (atrybut gracza PrzymiarkaAdmina, czyta go src/client/KotRasySwiatClient) i nowa gra / przywrócenie zapisu (swiat/stan_gracza, Sygnaly/ZapisAdmina); w wydaniu działa tylko dla adminów — atrybut Admini kontenera i właściciel miejsca, sprawdza serwer"},
     {"pakiet": "efekty_broni", "kontenery": ["EfektyBroni"], "wydanie": [], "proby": [],

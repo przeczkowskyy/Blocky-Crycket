@@ -18,14 +18,11 @@
 local Players = game:GetService("Players")
 local RS = game:GetService("ReplicatedStorage")
 local CP = game:GetService("ContentProvider")
-local UIS = game:GetService("UserInputService")
-local Stats = game:GetService("Stats")
 
 local PORCJA = 12 -- obiektów naraz
 local PRZERWA_S = 0.15 -- s między porcjami
 local KOLEJKA_MAKS = 40 -- tyle pobrań Roblox ma w kolejce → czekamy
 local CZEKAJ_KOLEJKA_S = 10 -- s: najdłużej na jedną porcję
-local PAMIEC_TELEFONU_MB = 1300 -- od tylu MB zajętych przez grę telefon nie wczytuje na zapas
 local CO_ILE_S = 3 -- s: jak często sprawdzamy rasę, klasę i krainę
 
 local gracz = Players.LocalPlayer
@@ -34,17 +31,6 @@ local Z = require(RS:WaitForChild("Shared"):WaitForChild("ZasobyGracza"))
 local t0 = os.clock()
 while not gracz:GetAttribute("LoadingDone") and os.clock() - t0 < 60 do
 	task.wait(0.25)
-end
-
-local telefon = UIS.TouchEnabled and not UIS.KeyboardEnabled
-local function brakMiejsca(): boolean
-	if not telefon then
-		return false
-	end
-	local ok, mb = pcall(function()
-		return Stats:GetTotalMemoryUsageMb()
-	end)
-	return ok and type(mb) == "number" and mb > PAMIEC_TELEFONU_MB
 end
 
 local zrobione: { [string]: boolean } = {}
@@ -58,7 +44,7 @@ local function grupa(nazwa: string, korzenie: { Instance }): boolean
 	local lista = Z.zTrescia(korzenie)
 	local start = os.clock()
 	for i = 1, #lista, PORCJA do
-		if brakMiejsca() then
+		if Z.brakMiejsca() then
 			script:SetAttribute("Przerwane", nazwa)
 			return false
 		end

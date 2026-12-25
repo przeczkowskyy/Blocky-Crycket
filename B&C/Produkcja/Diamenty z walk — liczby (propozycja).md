@@ -24,7 +24,7 @@ gra: bc
 | Questy dzienne | 3 (500 Rybek) + 2 (zakup w drzewku) = 5 na dzień | jw. |
 | Mistrz gier | ok. 1,8 Diamentu na rzut na planszy 1 (× numer planszy) + gwiazda 10 × plansza. Pierwszy rzut darmowy co 4 h, potem 50 → ×1,6 → najwyżej 2 000 Rybek | `src/server/MistrzGier.server.luau`. W praktyce wymiana Rybek na Diamenty (ok. 350–550 Rybek za Diament). Stan planszy trwa tylko do końca sesji |
 | Poradnik (prototyp u Karola) | jednorazowo tyle, ile kosztuje pierwszy węzeł | `swiat/poradnik` |
-| Start | 0 (zapis włączony; 1 000 z `PlayerStatsDefaults` to wartość testowa, którą zapis nadpisuje u nowego gracza) | `D.zapis.start.gemy` |
+| Start | 0 (zapis włączony; od 25.12.2026 także `PlayerStatsDefaults` = 0, wcześniej 1 000 na próby) | `D.zapis.start.gemy` |
 
 **Na co się je wydaje:** wyłącznie na drzewko umiejętności. Innego miejsca na Diamenty dziś nie ma, więc każdy darmowy Diament zastępuje dokładnie jeden kupiony.
 

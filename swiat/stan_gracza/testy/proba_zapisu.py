@@ -19,11 +19,13 @@ LISTA KONTROLNA (OK / BŁĄD / ?):
   Z02 gra: klasa (ChooseClass), łup z walki haczykiem „przyznaj” (awans), „+” ×2, kupno w sklepie, ulepszenie u kowala,
       przymierzalnia (zdjęty slot), jajko peta, Strażnik (łup strażnika + brama), przelot (oznacz),
       pionek Mistrza Gier (17.12.2026: plansza 2, pole 5 — pakiet „mistrz”, src/server/MistrzGierZapis.server.luau),
+      rzuty u Mistrza Gier (25.12.2026: darmowy, odmowa drugiego darmowego, płatny za 25),
       (30.11.2026: bez mini-gry i sklepu trenera — trening wypadł z gry; Z04 porównuje całe pakiety, także stare
       pakiety.TreningAFK / trening z zapisów sprzed 30.11, jeśli są)
   Z03 Stop → rekord w magazynie próby: poziom, Złoto, Gemy i klasa jak przed Stop
   Z04 Play 2: wszystko wróciło co do wartości (atrybuty gracza, profil: pakiety kowala i treningu, pety, punkty,
       strażnicy…); czas wczytania (StanGraczaWczytanieMs)
+  Z04m Mistrz Gier po ponownym wejściu: darmowy rzut dalej zajęty, cena i pionek jak przed wyjściem (25.12.2026)
   Z05 błąd usługi przy zapisie wyjścia (2 wywołania padają) → ponowienie w BindToClose, rekord ma nowe Złoto
   Z06 Play 3 z usługą padającą cały czas → „bez_zapisu”, gra w pamięci (łup dochodzi), po Stop rekord NIETKNIĘTY
   Z07 sprzątanie: rekord próby skasowany, znaczniki zdjęte
@@ -134,6 +136,19 @@ KOD = {
                    'end) end local k = workspace:FindFirstChild("KowalProba") if k then k.AttributeChanged:Connect(function(n) '
                    'table.insert(_G.__probaStroju, string.format("%%.2f kowal.%%s=%%s", os.clock() - t0, n, tostring(k:GetAttribute(n)))) '
                    'end) end return "ok"'),
+    # 25.12.2026: prawdziwe rzuty u Mistrza Gier (darmowy; drugi darmowy = odmowa; płatny) i licznik po ponownym wejściu —
+    # do 25.12 wyjście i wejście dawało nowy darmowy rzut (licznik żył tylko w pamięci serwera)
+    "do_mistrza": GR + ('local g = workspace:FindFirstChild("MiasteczkoBazarGra") '
+                        'local e = g and g:FindFirstChild("Punkty") and g.Punkty:FindFirstChild("E mistrz_gier") '
+                        'if not e then return "brak punktu E" end '
+                        'gracz.Character:PivotTo(CFrame.new(e.Position + Vector3.new(2, 3, 2))) return "ok"'),
+    "rzuty": H + ('local F = game:GetService("ReplicatedStorage"):WaitForChild("MistrzGier", 10) local o = {} '
+                  'for i, platny in { false, false, true } do task.wait(0.8) local w = F:InvokeServer("rzut", platny) '
+                  'o[i] = { ok = w.ok == true, tekst = w.tekst or "", darmowyZa = w.darmowyZa or -1, cena = w.cena or -1, '
+                  'zaplacono = w.zaplacono or -1 } end return H:JSONEncode(o)'),
+    "mistrz_stan": H + ('local F = game:GetService("ReplicatedStorage"):WaitForChild("MistrzGier", 10) task.wait(0.8) '
+                        'local w = F:InvokeServer("stan") return H:JSONEncode({ ok = w.ok == true, darmowyZa = w.darmowyZa or -1, '
+                        'cena = w.cena or -1, pole = w.pole or -1, plansza = w.plansza or -1 })'),
     "znacznik": ('if _G.__probaStroju then table.insert(_G.__probaStroju, string.format("%%.2f KROK %%s", '
                  'os.clock() - (_G.__probaT0 or 0), "%s")) end return "ok"'),
     "historia": H + 'return H:JSONEncode(_G.__probaStroju or {})',
@@ -382,6 +397,9 @@ def main():
             krok("straznik", lambda: js(KOD["straznik"] % D["gemy"]["prefiks_straznika"]))
             krok("przelot", lambda: luau(KOD["przelot"], "Server"))
             # 17.12.2026: pionek Mistrza Gier (atrybuty jak po rzutach) — po ponownym wejściu ma wrócić z pakietu „mistrz”
+            krok("mistrz_dojscie", lambda: luau(KOD["do_mistrza"], "Server"))
+            time.sleep(0.8)
+            krok("rzuty", lambda: js(KOD["rzuty"], "Client"))
             krok("mistrz", lambda: luau(GR + 'gracz:SetAttribute("MistrzPlansza", 2) gracz:SetAttribute("MistrzPole", 5) '
                                          'return "plansza 2, pole 5"', "Server"))
             # 7.12.2026: Questy piszą postęp do profilu co ZAPIS_CO s w pętli co WYSYLKA_CO s (razem do ~2 s) — migawka
@@ -395,7 +413,10 @@ def main():
                                                       "StrojProba_" + KLASA_STROJU)}
             pak = przed.get("p", {}).get("pakiety") or {}
             stroj = a.get("StrojProba_" + KLASA_STROJU) or ""
+            rz = kroki.get("rzuty") if isinstance(kroki.get("rzuty"), list) else [{}, {}, {}]
             braki = [n for n, ok in (
+                ("darmowy rzut u Mistrza Gier", rz[0].get("ok") and rz[0].get("darmowyZa", 0) > 14000),
+                ("odmowa drugiego darmowego", rz[1].get("ok") is False), ("płatny rzut", rz[2].get("ok") and rz[2].get("zaplacono") == 25),
                 ("klasa", kroki.get("klasa") is True), ("łup", kroki["lup"].get("ok")), ("awans", (a.get("Level") or 1) > 1),
                 ("sklep", kroki["sklep"].get("ok") and kroki["sklep"].get("stopien") not in (None, "start")),
                 ("ulepszenie", (kroki.get("ulepsz") or {}).get("ok")), ("strój", (kroki.get("stroj") or {}).get("ok")),
@@ -425,6 +446,13 @@ def main():
               "wróciło %s; wczytanie %s ms; różnice trwałe: %s; inne: %s" % ("WSZYSTKO" if not zle else "NIE WSZYSTKO", w4.get("ms"),
                                                                           zle[:8] or "brak", inne[:6] or "brak"))
         zapisz("Z04", {"wczytany": w4, "po": po, "zle": zle, "inne": inne})
+        # licznik Mistrza Gier po ponownym wejściu: bez nowego darmowego rzutu, cena po jednym płatnym na planszy 2 = 51
+        try:
+            mg4 = js(KOD["mistrz_stan"], "Client")
+        except Exception as e:  # noqa: BLE001
+            mg4 = {"blad": str(e)[-200:]}
+        punkt("Z04m", 13000 < mg4.get("darmowyZa", 0) <= 14400 and mg4.get("cena") == 51 and mg4.get("pole") == 5 and mg4.get("plansza") == 2,
+              "Mistrz Gier po ponownym wejściu: %s" % json.dumps(mg4, ensure_ascii=False))
         if item:
             of4 = js(KOD["oferta"] % (item, ""))
             kow = ((po.get("p", {}).get("pakiety") or {}).get("kowal") or {}).get("przedmioty") or {}

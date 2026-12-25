@@ -31,7 +31,9 @@
 	- PreloadAsync z samymi adresami („rbxassetid://…”) zgłasza w Studio Failure dla każdego obrazka, choć ten sam
 	  obrazek narysowany w etykiecie wczytuje się normalnie — dlatego o gotowości decyduje wyłącznie IsLoaded etykiety,
 	  a PreloadAsync dostaje same etykiety i służy tylko do przyspieszenia kolejki (jego wyniku nie czytamy).
-	Stan dla prób: atrybuty tego skryptu Podgrzane, Maruderzy, Partie, Kolejka, Pracuje.
+	Karol 25.12.2026 (wielki przegląd przed premierą): telefon z zapełnioną pamięcią (Shared.ZasobyGracza.brakMiejsca) nie
+	rozgrzewa ikon na zapas ani drugiej rundy okien — wczytają się przy otwarciu okna. Okna i HUD z pierwszej rundy zawsze.
+	Stan dla prób: atrybuty tego skryptu Podgrzane, Maruderzy, Partie, Kolejka, Pracuje, Pominiete (ile ikon pominięto).
 ]]
 
 local Players = game:GetService("Players")
@@ -41,6 +43,7 @@ local StarterGui = game:GetService("StarterGui")
 
 local player = Players.LocalPlayer
 local pg = player:WaitForChild("PlayerGui")
+local Zasoby = require(RS:WaitForChild("Shared"):WaitForChild("ZasobyGracza"))
 
 local PARTIA = 120 -- ile obrazków naraz rysujemy (czas partii prawie nie zależy od liczby sztuk — pomiar 11.12)
 local BEZ_POSTEPU = 1.5 -- s bez żadnego nowo wczytanego obrazka: partia ustępuje następnej
@@ -104,7 +107,15 @@ local function zTabeli(lista: { string }, t: any, glebokosc: number)
 end
 
 ------------------------------------------------------------ kolejka: partiami, okna przed ikonami
+local pominiete = 0
 local function nastepnaPartia(): { string }?
+	if #pilne == 0 and (#reszta > 0 or (ikonyByly and not powtorzone)) and Zasoby.brakMiejsca() then
+		-- telefon ma już pełno: bez ikon na zapas i bez drugiej rundy okien
+		pominiete += #reszta
+		script:SetAttribute("Pominiete", pominiete)
+		table.clear(reszta)
+		powtorzone = true
+	end
 	local zrodlo = if #pilne > 0 then pilne elseif #reszta > 0 then reszta else nil
 	if not zrodlo and ikonyByly and not powtorzone then
 		-- druga runda okien po ikonach (Karol 17.12, opis przy dodaj)

@@ -62,6 +62,7 @@ D-034 nie odwołuje tego wprost. Nie mówi też, czy zadanie na czas kończy si�
 
 ## Zmieniło się
 - 16.12.2026 (D-292, Karol: „mistrz gier jest bardzo drogi”): płatny rzut kosztuje 25 Rybek × 1,35 za każdy kolejny (25, 34, 46, 62, 83, 112 …; było 50 × 1,6 do 2000), licznik płatnych rzutów spada o jeden co 15 min bez płatnego rzutu (dawniej zerował go dopiero darmowy rzut co 4 h), a cena rośnie z planszą tak jak nagrody (× 1,5 na planszę, górna granica 1000 × to samo). Uwaga agenta: pierwsze 3–4 rzuty po przerwie są na plusie (rzut daje średnio ok. 100 Rybek i 2 Diamenty), więc plansza staje się małym stałym źródłem Rybek i Diamentów; jeśli za dużo — podnieść cenę startową albo czas spadku (`src/server/MistrzGier.server.luau`).
+- 25.12.2026 (agent Karola, przed premierą): licznik darmowego rzutu i cena płatnych rzutów są w zapisie gracza. Wcześniej wyjście z gry i powrót dawały nowy darmowy rzut, więc nagrody dało się zbierać bez końca. Zasady i liczby bez zmian.
 - Energia i napitek w kuflu, który ją odnawiał, odpadły (D-048; wcześniejsza propozycja D-009 odrzucona).
 - Poziomy „Łatwa / Średnia / Epicki Boss” z wcześniejszej specyfikacji zastąpiły poziomy łatwy / średni / trudny, lokalne dla biomu (D-032, podpis Karola, czeka na potwierdzenie Pawła).
 - Zasada „bez biernego czekania”: czekanie zostaje, ale równolegle z aktywną grą (D-034).

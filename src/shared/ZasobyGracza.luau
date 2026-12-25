@@ -9,12 +9,33 @@
 	  2. w tle — rzeczy własnej klasy z krainy, w której gracz jest (src/client/DoczytywanieZasobow);
 	  3. reszta — wtedy, gdy się pokaże (Roblox dociąga ją sam).
 
-	Moduł tylko czyta: zwraca listy obiektów, niczego nie wczytuje i nie zmienia.
+	Moduł tylko czyta: zwraca listy obiektów, niczego nie wczytuje i nie zmienia. brakMiejsca() mówi, czy telefon ma już
+	za mało pamięci na wczytywanie na zapas (używają: DoczytywanieZasobow i PreloadUI).
 ]]
 
 local RS = game:GetService("ReplicatedStorage")
+local UIS = game:GetService("UserInputService")
+local Stats = game:GetService("Stats")
+
+local PAMIEC_TELEFONU_MB = 1300 -- od tylu MB zajętych przez grę telefon nie wczytuje niczego na zapas
 
 local M = {}
+
+-- true = nie wczytuj na zapas: lepiej pokazać coś chwilę później, niż żeby telefon wyrzucił grę z pamięci. Komputer nie ma
+-- limitu. Atrybut PamiecMaksMB na tym module ustawia inny limit na każdym urządzeniu (próby i strojenie).
+function M.brakMiejsca(): boolean
+	local limit: any = script:GetAttribute("PamiecMaksMB")
+	if type(limit) ~= "number" then
+		if not UIS.TouchEnabled or UIS.KeyboardEnabled then
+			return false
+		end
+		limit = PAMIEC_TELEFONU_MB
+	end
+	local ok, mb = pcall(function()
+		return Stats:GetTotalMemoryUsageMb()
+	end)
+	return ok and type(mb) == "number" and mb > limit
+end
 
 -- klasy obiektów, które mają coś do pobrania (zwykłe klocki nie mają)
 local Z_TRESCIA: { [string]: boolean } = {

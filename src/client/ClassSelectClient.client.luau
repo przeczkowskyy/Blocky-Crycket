@@ -116,6 +116,19 @@ obrysy()
 -- Klasę może przywrócić zapis (StanGracza Karola wczytuje atrybut "Class"), a rasy zapis nie zna — wtedy ekran
 -- otwiera się od razu na wyborze rasy, z zapisaną klasą. Bez tego HUD czeka na "Race" w nieskończoność (Paweł 23.11).
 local maEkranRas = RS:WaitForChild("ChooseRace", 10) ~= nil -- zdarzenie tworzy serwer w trakcie gry
+-- Karol 25.12.2026 (zadanie: najpierw zapis gracza): czekamy, aż serwer wczyta zapis (StanGraczaWczytany: false = w toku,
+-- true = gotowy, brak = gra bez zapisu). Bez tego wracający gracz z wolnym zapisem (np. wyjście i wejście od razu: zapis
+-- trzyma jeszcze poprzedni serwer, do 45 s) dostawał wybór klasy jak nowy. Ekran ładowania czeka tak samo.
+do
+	local tz = os.clock()
+	while os.clock() - tz < 60 do
+		local w = player:GetAttribute("StanGraczaWczytany")
+		if w == true or (w == nil and os.clock() - tz > 2) then
+			break
+		end
+		task.wait(0.05)
+	end
+end
 if player:GetAttribute("Class") and (player:GetAttribute("Race") or not maEkranRas) then
 	return -- klasa (i rasa) już wybrane (np. po odrodzeniu skryptu)
 end
