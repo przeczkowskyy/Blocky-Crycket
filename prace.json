@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-25T14:49:10+01:00",
+ "aktualizacja": "2026-12-25T15:43:21+01:00",
  "prace": [
   {
    "id": "serial-odc3-obraz",
@@ -41,9 +41,10 @@
    "id": "wspolny-potwor",
    "tytul": "Własne potwory każdego gracza, 10 miejsc na serwer",
    "stan": "w_toku",
+   "etap": "Próba z dwoma graczami od zera, potem próba wspólna",
    "start": "2026-12-25T14:49:10+01:00",
-   "koniec_szacowany": "2026-12-25T16:40:00+01:00",
-   "aktualizacja": "2026-12-25T14:49:10+01:00",
+   "koniec_szacowany": "2026-12-25T16:30:00+01:00",
+   "aktualizacja": "2026-12-25T15:43:20+01:00",
    "obszary": [
     "swiat/las_potwory/zrodla/**",
     "studio:LasPasGra",
