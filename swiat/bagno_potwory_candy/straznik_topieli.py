@@ -9,15 +9,46 @@ nad wąskimi świecącymi szparkami oczu, zielona poświata w gardle; żywy akce
 """
 import math
 
+from swiat.bagno_potwory_candy.cukier import oczy_wieksze, oszczedz, powieksz, przesun
 from swiat.las_potwory_candy.wspolne import BIEL, STRONY, TUSZ, kepa_mchu, kolec, lisc, lu, slepia, tarcza, z_oryginalu
 from swiat.postacie import straznik_topieli as O
 
-PALETA = {"bloto": "5E4D3A", "bloto_jasne": "76634A", "bloto_ciemne": "463A2D", "mokre": "3B3329", "korzen": "4C3A28",
-          "korzen_jasny": "6A543A", "mech": "9DB07E", "mech_ciemny": "76875C", "wodorost": "425C42", "wodorost_jasny": "5F7A4E",
-          "lodz": "8C7252", "lodz_ciemna": "5E4B35", "lodz_jasna": "A88B62", "farba": "4F7C76", "latarnia": "C8F05A",
-          "latarnia_jasna": "F0FFB0", "mosiadz": "7A6644", "gardlo": "1E2A20", "trzcina": "B59A5E", "palka": "5E4130",
-          "lisc": "5C8A44", "kwiat": "9A6AB0", "kwiat_srodek": "EED98A"}
+PALETA = {"bloto": "BC7642", "bloto_jasne": "E49E58", "bloto_ciemne": "925236", "mokre": "1E7F78", "korzen": "87482A",
+          "korzen_jasny": "CD8848", "mech": "93EA36", "mech_ciemny": "33B04C", "wodorost": "12996F", "wodorost_jasny": "3AD69A",
+          "lodz": "E6A04E", "lodz_ciemna": "A45C30", "lodz_jasna": "FFD182", "farba": "17C9CE", "latarnia": "9CFF2E",
+          "latarnia_jasna": "F4FFB0", "mosiadz": "FFB92E", "gardlo": "122B30", "trzcina": "F5C552", "palka": "7C3A22",
+          "lisc": "4CC93C", "kwiat": "F25ACB", "kwiat_srodek": "FFE45A"}
 KW = 0.72                                       # ciosane: twardsze rogi niż u zwykłych potworów
+
+
+def _cukier(p):
+    """Runda 2: latarnia w piersi i ślepia jako główny akcent, groźniej: łeb wysunięty i niżej, większe bary,
+    sęki-kolce na barkach, cięższe pięści; mniej trójkątów (≤ 9000)."""
+    x, y, z = O.SWIATLO
+    powieksz(p, ("Latarnia",), (x, y, z - 0.35), 1.42)
+    powieksz(p, ("Tulow",), (x, y, z - 0.35), 1.22, ("Wneka", "Zebro"))
+    oczy_wieksze(p, "Glowa", 1.55)
+    przesun(p, ("Glowa",), (0.0, 0.14, 0.12), ("Brew", "Luk brwiowy"))
+    przesun(p, ("Glowa", "Broda"), (0.0, -0.22, 0.3))
+    for zn, kosc in ((1, "DlonL"), (-1, "DlonP")):
+        c = (zn * O.PIESC[0], O.PIESC[1], O.PIESC[2])
+        powieksz(p, (kosc,), (c[0], c[1] + 0.6, c[2]), 1.08)
+    with p.model("Tulow"):
+        for zn in (1, -1):
+            for dx, dz, dl, rz in ((0.9, 0.5, 2.0, 46), (1.35, -0.4, 1.5, 66), (0.2, -0.9, 1.6, 22)):
+                kolec(p, "Sek kolec", (zn * (3.0 + dx), 11.0, 0.35 + dz), dl * 1.35, (0, 0, -zn * rz), 0.8, "korzen_jasny", "matowy", segm=6)
+        for zn in (1, -1):
+            p.rura("Zyla", [(zn * 1.75, 9.9, 2.2), (zn * 2.5, 10.4, 2.05), (zn * 2.7, 11.2, 1.9)], [0.13, 0.1, 0.05], "latarnia", "swiecacy", segm=5, gest=1)
+    for zn in (1, -1):
+        powieksz(p, ("Tulow",), (zn * 3.0, 11.6, 0.3), 1.08, ("Mech bark",))
+    for c in p.czesci:                                  # krótsza broda, żeby latarnia była widoczna w całości
+        if c["n"].startswith("Kosmyk"):
+            c["s"] = (c["s"][0], c["s"][1] * 0.6, c["s"][2])
+            c["p"] = (c["p"][0], c["p"][1] + 0.25, c["p"][2])
+            c["pkt"] = [[r, y * 0.6] for r, y in c["pkt"]]
+    przesun(p, ("Latarnia",), (0.0, -0.42, 0.22))
+    przesun(p, ("Tulow",), (0.0, -0.32, 0.0), ("Wneka", "Zebro"))
+    oszczedz(p, miekkie=2, kule=7, rury=5)
 
 
 def zbuduj():
@@ -29,6 +60,7 @@ def zbuduj():
     _glowa(p)
     _lodz(p)
     _rece(p)
+    _cukier(p)
     return p
 
 
@@ -57,7 +89,7 @@ def _biodra(p):
     with p.model("Biodra"):
         p.miekki("Miednica", (0, 5.0, 0.1), (4.7, 2.1, 3.2), "bloto", kw=0.6, segm=3)
         p.rura("Pas korzeni", [(-2.4, 5.85, 0.3), (-1.2, 5.95, 1.6), (0, 5.85, 1.95), (1.2, 5.95, 1.6), (2.4, 5.85, 0.3)], 0.26, "korzen", segm=8)
-        n = 14
+        n = 8
         for i in range(n):
             a = 2 * math.pi * (i + 0.3) / n
             x, z = 2.4 * math.sin(a), 0.2 + 1.62 * math.cos(a)
@@ -119,10 +151,10 @@ def _glowa(p):
         # ciężki łuk brwiowy z korzenia i wąskie świecące szparki pod nim
         p.miekki("Luk brwiowy", (0, 13.1, 2.82), (3.4, 0.56, 0.86), "korzen", rot=(-8, 0, 0), kw=0.6, segm=2)
         for s, zn in STRONY:
-            p.miekki("Brew", (zn * 0.82, 13.12, 3.08), (1.3, 0.38, 0.5), "korzen_jasny", rot=(-8, 0, zn * -12), kw=0.6, segm=2)
+            p.miekki("Brew", (zn * 0.82, 13.12, 3.08), (1.3, 0.38, 0.5), "korzen_jasny", rot=(-8, 0, zn * -22), kw=0.6, segm=2)
             p.miekki("Oczodol", (zn * 0.76, 12.7, 2.86), (1.0, 0.56, 0.2), "gardlo", kw=0.6, segm=2)
-            slepia(p, (zn * 0.76, 12.68, 2.94), (0, 0, 0), 0.72, 0.24, zn, "latarnia", zrenica="2A4A16", jasny="latarnia_jasna",
-                   obwodka="gardlo", s=s, zr=(0.14, 0.75), obrot=zn * 10)
+            slepia(p, (zn * 0.76, 12.68, 2.94), (0, 0, 0), 0.82, 0.24, zn, "latarnia", zrenica="2A4A16", jasny="latarnia_jasna",
+                   obwodka="gardlo", s=s, zr=(0.14, 0.75), obrot=zn * 17)
             _korzen(p, "Korzen policzka", (zn * 1.42, 13.0, 2.45), (zn * 1.56, 11.6, 2.55), 0.3)
         p.miekki("Nos", (0.05, 12.2, 3.0), (0.7, 0.85, 0.56), "bloto_ciemne", rot=(0, 0, 6), kw=0.5, segm=2)
         p.miekki("Paszcza", (0, 11.62, 2.4), (2.0, 0.5, 0.7), "gardlo", kw=0.5, segm=2)

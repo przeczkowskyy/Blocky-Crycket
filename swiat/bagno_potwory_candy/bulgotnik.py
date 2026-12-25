@@ -5,12 +5,26 @@ Ten sam mały błotny szaman: schodkowy kopiec z błota na krótkich nóżkach, 
 ze świecącym ognikiem w szponie, bąble i dwie pałki trzciny na grzbiecie, naszyjnik z muszli. Zmiana: miękkie stopnie
 z zaciekami, duże oczy na bańce, spokojniejsze błoto; jedyny żywy akcent to ognik.
 """
+from swiat.bagno_potwory_candy.cukier import oczy_wieksze, powieksz, przesun
 from swiat.las_potwory_candy.wspolne import BIEL, STRONY, TUSZ, kolec, lisc, na_el, oczy, tarcza, z_oryginalu
 from swiat.postacie import bulgotnik as O
 
-PALETA = {"bloto": "6E5A44", "bloto_ciemne": "4E4033", "bloto_jasne": "8C7556", "banka": "A9D9A2", "banka_ciemna": "7DB57E",
-          "ognik": "D4F25A", "mech": "9DB07E", "trzcina": "B59A5E", "palka": "5E4130", "drewno": "7A5A3C",
-          "drewno_ciemne": "513B29", "muszla": "EFE4C8", "teczowka": "8A6BC4", "usta": "3F7A4A"}
+PALETA = {"bloto": "C07A46", "bloto_ciemne": "8F5532", "bloto_jasne": "F0AE68", "banka": "7CF5D6", "banka_ciemna": "35C9B8",
+          "ognik": "C8FF2E", "mech": "86E03C", "trzcina": "F2C45A", "palka": "8A4526", "drewno": "B06A38",
+          "drewno_ciemne": "7A4428", "muszla": "FFF3D6", "teczowka": "8A3FE0", "usta": "17806E", "lilia": "FF5FA8", "lilia_srodek": "FFD83A"}
+
+
+def _cukier(p):
+    """Runda 2: bańka-głowa i oczy wyraźnie większe (czytelne z daleka), ognik mocniejszy, różowa lilia na barku."""
+    banka = ("Glowa", "BankaL", "BankaP", "BankaG")
+    powieksz(p, banka, (0.0, 3.86, -0.06), 1.2)
+    oczy_wieksze(p, "Glowa", 1.2)
+    przesun(p, ("Glowa",), (0.0, 0.05, 0.03), ("Brew",))
+    powieksz(p, ("Kij",), O.OGNIK, 1.18, ("Ognik", "Plomyk"))
+    with p.model("Cialo"):
+        for i in range(6):
+            lisc(p, "Lilia platek", (0.92, 2.22, 0.55), 0.46, 0.26, (48, 0, i * 60), "lilia", gr=0.3, segm=6)
+        p.kula("Lilia srodek", (0.92, 2.27, 0.68), (0.24, 0.24, 0.18), "lilia_srodek", segm=8)
 
 
 def zbuduj():
@@ -20,6 +34,7 @@ def zbuduj():
     _banka(p)
     _rece(p)
     _kij(p)
+    _cukier(p)
     return p
 
 

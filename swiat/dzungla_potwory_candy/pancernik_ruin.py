@@ -8,14 +8,28 @@ spirale, oczy z błyskiem; żywy akcent = turkusowe świecące szwy, pęknięcia
 """
 import math
 
+from swiat.bagno_potwory_candy.cukier import oczy_wieksze, oszczedz, powieksz, przesun
 from swiat.las_potwory_candy.wspolne import BIEL, STRONY, TUSZ, kepa_mchu, kolec, lisc, lu, oczy, z_oryginalu
 from swiat.postacie import pancernik_ruin as O
 
-PALETA = {"kamien": "8E8A7E", "kamien_jasny": "A8A496", "kamien_ciemny": "6A665C", "ryt": "45423B", "mech": "6CBF54",
-          "mech_ciemny": "3E9A4E", "skora": "B88456", "skora_ciemna": "8A5E3A", "pazur": "5E3E28", "swiatlo": "4FD0C4",
-          "kwiat": "E5402F", "kwiat_srodek": "F2B442", "paszcza": "6E1E24", "teczowka": "45301E"}
+PALETA = {"kamien": "9FB4E0", "kamien_jasny": "CFDCF8", "kamien_ciemny": "7282BC", "ryt": "22E8DC", "mech": "9AEC3C",
+          "mech_ciemny": "27B858", "skora": "FFA656", "skora_ciemna": "D2663A", "pazur": "FFF0D2", "swiatlo": "2EF5E4",
+          "kwiat": "FF2C72", "kwiat_srodek": "FFD426", "paszcza": "8E1E48", "teczowka": "7A3FD0"}
 CY = O.CY_LUKU
 LEB = ((0, 1.9, 2.5), (1.18, 0.98, 1.08))
+
+
+def _cukier(p):
+    """Runda 2: większa głowa z dużymi oczami, kamień w chłodnym lawendowym błękicie, świecące ryty, duży hibiskus."""
+    powieksz(p, ("Glowa", "Szczeka"), (0.0, 1.95, 2.2), 1.12)
+    oczy_wieksze(p, "Glowa", 1.9)
+    przesun(p, ("Glowa",), (0.0, 0.0, 0.07), ("Oko",))
+    przesun(p, ("Glowa",), (0.0, 0.17, -0.04), ("Helm", "Znak", "Mech helmu"))
+    powieksz(p, ("Tyl",), (0.3, 3.45, -1.1), 2.0, ("Kwiatek",))
+    for c in p.czesci:
+        if c["n"] == "Ryt":
+            c["m"] = "swiecacy"
+    oszczedz(p, miekkie=2, kule=7, rury=5, gesto=("Ryt", "Paproc"))
 
 
 def zbuduj():
@@ -25,6 +39,7 @@ def zbuduj():
     _glowa(p)
     _ogon(p)
     _lapy(p)
+    _cukier(p)
     return p
 
 

@@ -8,13 +8,14 @@ ciężkie brwi i wąskie świecące ślepia (groźny jak Strażnik Gaju); żywy 
 """
 import math
 
+from swiat.bagno_potwory_candy.cukier import oczy_wieksze, powieksz, przesun
 from swiat.las_potwory_candy.wspolne import STRONY, TUSZ, kolec, lisc, slepia, z_oryginalu
 from swiat.postacie import waz_stu_lian as O
 
-PALETA = {"liana": "3E9A4E", "liana_ciemna": "2A7038", "liana_jasna": "6CBF54", "drewno": "5E3E28", "luska": "B9DE94",
-          "lisc": "4CA85A", "platek": "E5402F", "platek_ciemny": "B32A28", "platek_nasada": "F2B442", "kwiat": "E5402F",
-          "kwiat_zolty": "F2B442", "rosa": "4FD0C4", "oko": "F5C542", "oko_jasne": "FFF0A0", "kiel": "F4EEDC",
-          "paszcza": "6E1420", "jezyk": "D9334A"}
+PALETA = {"liana": "13C873", "liana_ciemna": "07926A", "liana_jasna": "95F23E", "drewno": "C06A2C", "luska": "F2FF9A",
+          "lisc": "2CD45E", "platek": "FF2A66", "platek_ciemny": "BE0E58", "platek_nasada": "FFC71E", "kwiat": "FF2C72",
+          "kwiat_zolty": "FFD426", "rosa": "34EAF0", "oko": "FFD514", "oko_jasne": "FFFBC0", "kiel": "FFFAEA",
+          "paszcza": "7C1240", "jezyk": "FF3D6A"}
 KW = 0.72
 S = O.SKALA_LBA
 
@@ -27,12 +28,21 @@ def R(sz):
     return tuple(S * x for x in sz)
 
 
+def _cukier(p):
+    """Runda 2: większy łeb i wielkie świecące ślepia względem kaptura, jaskrawa liana i różowo-czerwony kwiat."""
+    powieksz(p, ("Glowa", "Szczeka", "Jezyk"), L((0, 13.0, 2.0)), 1.08, ("Kark", "Leb", "Pysk", "Czubek", "Grzbiet", "Pasmo glowy",
+             "Luk", "Oko", "Nozdrze", "Kiel", "Liscie", "Podniebienie", "Zuchwa", "Podgardle", "Wnetrze", "Jezyk", "Widelec"))
+    oczy_wieksze(p, "Glowa", 1.45, srodek_y=-0.05)
+    przesun(p, ("Glowa",), (0.0, 0.2, 0.02), ("Luk",))
+
+
 def zbuduj():
     p = z_oryginalu(O, "Wąż Stu Lian", PALETA)
     _cialo(p)
     _szyja(p)
     _glowa(p)
     _kaptur(p)
+    _cukier(p)
     return p
 
 
@@ -130,8 +140,8 @@ def _glowa(p):
         p.rura("Pasmo glowy", [L((0.15, 13.68, 1.4)), L((0.28, 13.7, 2.4)), L((0.12, 13.66, 3.5))], 0.12, "drewno", segm=6, gest=1)
         for s, zn in STRONY:
             p.miekki("Luk brwiowy", L((zn * 0.82, 13.64, 3.42)), R((1.0, 0.42, 1.0)), "liana_ciemna", rot=(0, zn * 12, zn * 16), kw=KW, segm=2)
-            slepia(p, L((zn * 1.13, 13.3, 3.5)), (0, zn * 42, 0), 1.15, 0.4, zn, "oko", zrenica="2A1A10", jasny="oko_jasne", s=s,
-                   zr=(0.18, 0.8), obrot=zn * 8)
+            slepia(p, L((zn * 1.13, 13.3, 3.5)), (0, zn * 42, 0), 1.15, 0.52, zn, "oko", zrenica="2A1A10", jasny="oko_jasne", s=s,
+                   zr=(0.2, 0.82), obrot=zn * 8)
             p.kula("Nozdrze", L((zn * 0.32, 13.15, 4.86)), (0.22, 0.13, 0.08), TUSZ, segm=5)
             kolec(p, "Kiel", L((zn * 0.5, 12.6, 4.5)), 0.8, (190, 0, 0), 0.24, "kiel", "polysk", segm=6)
             lisc(p, "Liscie policzka", L((zn * 1.2, 12.6, 2.1)), 0.9, 0.5, (-15, zn * 90, zn * 20), "lisc", gr=0.2, segm=6)

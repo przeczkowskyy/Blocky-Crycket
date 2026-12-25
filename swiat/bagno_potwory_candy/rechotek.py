@@ -5,11 +5,25 @@ Ta sama przysadzista ropucha: płaski szeroki łeb, dwie wielkie pomarańczowe k
 od boku do boku, kremowy brzuch i broda, kremowy pasek wzdłuż grzbietu, ciemne plamy, grube „szynki” tylnych łap.
 Zmiana: miękkie bryły, poziome źrenice z błyskiem, palce z poduszeczkami; oliwka spokojniejsza, żywy akcent = oczy.
 """
-from swiat.las_potwory_candy.wspolne import BIEL, STRONY, TUSZ, lu, na_el, tarcza, z_oryginalu
+from swiat.bagno_potwory_candy.cukier import oczy_wieksze
+from swiat.las_potwory_candy.wspolne import BIEL, STRONY, TUSZ, lisc, lu, na_el, tarcza, z_oryginalu
 from swiat.postacie import rechotek as O
 
-PALETA = {"oliwka": "77874A", "oliwka_jasna": "8C9C58", "plama": "52603A", "brzuch": "EEDC9A", "brzuch_cien": "D2BE7A",
-          "oko": "FF9A2E", "oko_cien": "D9701E", "paszcza": "7A3A38", "jezyk": "E07A8C", "palce": "B9C27A"}
+PALETA = {"oliwka": "6FD62E", "oliwka_jasna": "B4F24E", "plama": "22A04A", "brzuch": "FFE766", "brzuch_cien": "F7B52E",
+          "oko": "FF9D0A", "oko_cien": "FFD51F", "paszcza": "A12454", "jezyk": "FF6FA8", "palce": "FFC23D", "roz": "FF6F9C",
+          "lilia": "FF5FA8", "lilia_srodek": "FFF06A"}
+
+
+def _cukier(p):
+    """Runda 2: wielkie pomarańczowe oczy, rumieńce i lilia wodna na grzbiecie."""
+    oczy_wieksze(p, "Glowa", 1.2, ("Oko", "Zrenica", "Blysk"), srodek_y=0.14)
+    with p.model("Glowa"):
+        for zn in (1, -1):
+            p.kula("Rumieniec", (zn * 0.93, 1.52, 1.8), (0.42, 0.22, 0.1), "roz", segm=8)
+    with p.model("Cialo"):
+        for i in range(6):
+            lisc(p, "Lilia platek", (-0.34, 1.74, -0.72), 0.5, 0.3, (-62, i * 60, 0), "lilia", gr=0.3, segm=6)
+        p.kula("Lilia srodek", (-0.34, 1.9, -0.72), (0.26, 0.2, 0.26), "lilia_srodek", segm=8)
 
 
 def zbuduj():
@@ -18,6 +32,7 @@ def zbuduj():
     _glowa(p)
     _paszcza(p)
     _lapy(p)
+    _cukier(p)
     return p
 
 
@@ -62,7 +77,7 @@ def _glowa(p):
             pt, rot = na_el(((x, 2.54, 1.0), (0.74, 0.72, 0.74)), zn * -8, 14, -0.02)
             with p.uklad(pos=pt, obrot=rot):
                 tarcza(p, "Oko teczowka", (0, 0, -0.02), 0.6, 0.5, 0.06, "oko_cien", "polysk", 12)
-                tarcza(p, "Zrenica", (0, 0, 0.0), 0.5, 0.17, 0.08, TUSZ, "polysk", 10)
+                tarcza(p, "Zrenica", (0, 0, 0.0), 0.44, 0.32, 0.08, TUSZ, "polysk", 10)
                 p.kula("Blysk", (-0.1, 0.12, 0.08), (0.15, 0.15, 0.08), BIEL, "swiecacy", segm=6)
                 p.kula("Blysk maly", (0.12, -0.13, 0.07), (0.07, 0.07, 0.04), BIEL, "swiecacy", segm=6)
         p.miekki("Podniebienie", (0, 1.3, 1.1), (2.3, 0.05, 1.25), "paszcza", kw=0.5, segm=2)

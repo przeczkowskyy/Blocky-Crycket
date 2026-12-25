@@ -6,15 +6,18 @@ kamienny komin z dymem, ciepło świecące okienko i latarenka; małe oczy pod c
 pyskiem, worek pod gardłem. Zmiana: miękkie bryły (ten sam rodzaj co u Rechotka), deski i kamienie z zaokrągleniem;
 ciemna oliwka spokojniejsza, żywy akcent = ciepłe okienko. Model w „jednostkach ropuchy”, skala 2,9 jak w oryginale.
 """
+import math
+
+from swiat.bagno_potwory_candy.cukier import oszczedz, powieksz
 from swiat.bagno_potwory_candy.rechotek import _plama
 from swiat.las_potwory_candy.wspolne import BIEL, STRONY, TUSZ, kepa_mchu, lu, na_el, tarcza, z_oryginalu
 from swiat.postacie import ropucha_z_chatka as O
 
-PALETA = {"oliwka": "66743E", "oliwka_jasna": "7E8C48", "plama": "434F2C", "brzuch": "CFC08A", "brzuch_cien": "AFA06A",
-          "oko": "E2923E", "powieka": "56632F", "paszcza": "6A3430", "palce": "929C5C", "deska": "9C7C52",
-          "deska_jasna": "B89A68", "deska_ciemna": "6E5438", "belka": "56432E", "dach": "625040", "mech": "9DB07E",
-          "mech_ciemny": "76875C", "kamien": "8A867C", "kamien_ciemny": "625F57", "sadza": "26221E", "okno": "FFB84A",
-          "dym": "BCC2AE", "dym_jasny": "DADECF", "sznur": "4F3F2E"}
+PALETA = {"oliwka": "2FB865", "oliwka_jasna": "8FE66A", "plama": "167A55", "brzuch": "FFE58A", "brzuch_cien": "F7B93A",
+          "oko": "FF9D0A", "teczowka": "FFC81F", "powieka": "1F9A5A", "paszcza": "A12454", "palce": "FFC23D", "deska": "FFE0A8",
+          "deska_jasna": "FFF3D2", "deska_ciemna": "C9813F", "belka": "8E4A2E", "dach": "F2466A", "dach_cien": "C92A58",
+          "mech": "A2EE3E", "mech_ciemny": "3DB544", "kamien": "C9BAF0", "kamien_ciemny": "9A86D0", "sadza": "3A2A48",
+          "okno": "FFD22E", "dym": "F6EEFF", "dym_jasny": "FFFFFF", "sznur": "9A5A30", "biel": "FFF8EA", "brew": "FFF3D2", "roz": "FF6F9C"}
 
 
 def zbuduj():
@@ -28,6 +31,8 @@ def zbuduj():
         with p.na("Dym%d" % i):
             for j, (pos, r) in enumerate((((0.0, -0.3, 0.0), 0.44), ((0.08, -0.15, 0.05), 0.3), ((-0.08, -0.4, -0.06), 0.32), ((0.05, -0.55, -0.04), 0.34))):
                 p.kula("Klab", pos, r, "dym" if j else "dym_jasny", segm=10)
+    powieksz(p, ("Chata",), tuple(O.CHATA[i] + (1.0 if i == 1 else 0.0) for i in range(3)), 1.1)
+    oszczedz(p, miekkie=2, kule=6, rury=5, gesto=("Deski", "Palec", "Dach", "Usta", "Sznur", "Falda", "Slup", "Brew", "Okno"))
     # `pg` (spłaszczenie bryły toczonej w Z) jest w bibliotece skalowane razem z modelem jak przesunięcie czubka
     # ostrosłupa — przy skali 2,9 bryły toczone wychodziły 2,9 raza za głębokie; tu skalę odejmujemy z góry
     for c in p.czesci:
@@ -65,17 +70,20 @@ def _glowa(p):
                [0.03, 0.045, 0.05, 0.05, 0.05, 0.045, 0.03], TUSZ, segm=6)
         for s, zn in STRONY:
             p.kula("Nozdrze", (zn * 0.34, 1.86, 1.8), (0.14, 0.08, 0.07), TUSZ, segm=6)
-            # małe oczy z ciężkimi, opadającymi powiekami (stara, znudzona)
-            x = zn * 0.78
-            p.toczony("Oko kopula", (x, 2.02, 0.95), [(0.34, 0.0), (0.35, 0.16), (0.31, 0.3)], "oliwka", segm=12)
-            el = ((x, 2.38, 1.0), (0.56, 0.54, 0.56))
-            p.el("Oko", el, "oko", "polysk", segm=14)
-            pt, rot = na_el(el, zn * -6, -8, -0.02)
+            # pełne, żywe oczy z krzaczastymi brwiami (stara, ale bystra „babcia ropucha”)
+            x = zn * 0.76
+            p.toczony("Oko kopula", (x, 2.04, 0.95), [(0.4, 0.0), (0.42, 0.18), (0.36, 0.32)], "oliwka", segm=12)
+            el = ((x, 2.46, 1.02), (0.68, 0.68, 0.66))
+            p.el("Oko", el, "biel", "polysk", segm=14)
+            pt, rot = na_el(el, zn * -8, 0, -0.03)
             with p.uklad(pos=pt, obrot=rot):
-                tarcza(p, "Zrenica", (0, 0, 0), 0.3, 0.1, 0.06, TUSZ, "polysk", 10)
-                p.kula("Blysk", (-0.07, 0.06, 0.05), (0.08, 0.08, 0.05), BIEL, "swiecacy", segm=6)
-            p.kula("Powieka", (x, 2.47, 1.0), (0.64, 0.42, 0.64), "powieka", rot=(-12, 0, -zn * 6), segm=12, dokladnie=True)
-            p.rura("Powieka brzeg", [(x - 0.28, 2.38, 1.12), (x, 2.33, 1.27), (x + 0.28, 2.38, 1.12)], 0.045, "plama", segm=5)
+                tarcza(p, "Teczowka", (0, 0, -0.01), 0.5, 0.52, 0.07, "teczowka", "polysk", 12)
+                tarcza(p, "Zrenica", (0, 0, 0.02), 0.32, 0.36, 0.08, TUSZ, "polysk", 10)
+                p.kula("Blysk", (-0.09, 0.11, 0.11), (0.14, 0.14, 0.06), BIEL, "swiecacy", segm=6)
+                p.kula("Blysk maly", (0.09, -0.1, 0.11), (0.07, 0.07, 0.04), BIEL, "swiecacy", segm=6)
+            p.rura("Brew", [(x - zn * 0.3, 2.8, 1.18), (x, 2.89, 1.24), (x + zn * 0.34, 2.82, 1.1), (x + zn * 0.48, 2.68, 1.0)],
+                   [0.07, 0.11, 0.09, 0.04], "brew", segm=6)
+            p.kula("Rumieniec", (zn * 0.98, 1.5, 1.82), (0.44, 0.22, 0.1), "roz", segm=8)
         p.miekki("Podniebienie", (0, 1.29, 1.1), (2.4, 0.05, 1.25), "paszcza", kw=0.5, segm=2)
 
 
@@ -127,10 +135,10 @@ def _chata(p):
     with p.model("Chata"), p.uklad(pos=O.CHATA, obrot=O.CHATA_OBROT):
         p.miekki("Podloga", (0, 0.0, 0), (1.8, 0.1, 1.6), "deska_ciemna", kw=0.85, segm=2)
         p.miekki("Sciany", (0, 0.52, 0), (1.45, 0.98, 1.25), "deska", kw=0.9, segm=2)
-        for x in (-0.72, 0.72):
+        for x in (-0.73, 0.73):
             for z in (-0.62, 0.62):
                 p.rura("Slup", [(x, 0.02, z), (x + 0.01, 0.52, z), (x, 1.02, z)], 0.06, "belka", segm=6, gest=1)
-        for y in (0.22, 0.46, 0.7):
+        for y in (0.3, 0.62):
             for zn in (1, -1):
                 p.rura("Deski", [(-0.68, y, zn * 0.632), (0.68, y + 0.01, zn * 0.632)], 0.014, "deska_ciemna", segm=4, gest=1)
                 p.rura("Deski", [(zn * 0.732, y, -0.58), (zn * 0.732, y + 0.01, 0.58)], 0.014, "deska_ciemna", segm=4, gest=1)
@@ -141,12 +149,28 @@ def _chata(p):
         p.miekki("Drzwi", (-0.74, 0.36, -0.1), (0.05, 0.66, 0.44), "deska_ciemna", kw=0.85, segm=2)
         p.kula("Klamka", (-0.77, 0.36, 0.05), (0.06, 0.06, 0.06), "kamien", "metal", segm=6)
         for zn in (1, -1):
-            p.miekki("Dach", (zn * 0.43, 1.2, 0), (1.06, 0.12, 1.7), "dach", rot=(0, 0, -zn * 33), kw=0.85, segm=2)
-            kepa_mchu(p, "Mech dach", (zn * 0.42, 1.3, 0.25 * zn), (0.5, 0.1, 0.6), rot=(0, 0, -zn * 33), ciemny="mech_ciemny", jasny="mech", kepy=1)
+            with p.uklad(pos=(0, 1.62, 0), obrot=(0, 0, -zn * 36)):
+                # trzy rzędy zaokrąglonych dachówek od kalenicy w dół; lokalnie +X idzie w stronę okapu lewej połaci
+                for k, (d, kol) in enumerate(((0.18, "dach"), (0.52, "dach_cien"), (0.88, "dach"))):
+                    p.miekki("Dach", (zn * d, -0.02 + 0.035 * k, 0), (0.44, 0.14, 1.78), kol, kw=0.6, segm=2)
+                p.rura("Dach okap", [(zn * 1.11, 0.05, -0.92), (zn * 1.11, 0.05, 0.92)], 0.07, "biel", segm=6, gest=1)
+                for xx, zz in ((0.25, 0.45), (0.55, -0.2), (0.86, 0.35), (0.8, -0.6)):
+                    p.kula("Groszek", (zn * xx, 0.12 + 0.02 * int(xx > 0.4), zz), (0.2, 0.06, 0.2), "biel", segm=8)
+                for zz in (0.9, -0.9):
+                    p.rura("Dach brzeg", [(zn * 0.02, 0.04, zz), (zn * 1.11, 0.04, zz)], 0.06, "biel", segm=6, gest=1)
+        for z in (0.66,):
+            with p.uklad(pos=(0, 1.2, z)):
+                tarcza(p, "Okienko rama", (0, 0, 0), 0.34, 0.34, 0.05, "belka", "matowy", 12)
+                tarcza(p, "Okienko", (0, 0, 0.03), 0.25, 0.25, 0.05, "okno", "swiecacy", 12)
+        kepa_mchu(p, "Mech prog", (-0.62, 0.1, 0.68), (0.5, 0.16, 0.34), ciemny="mech_ciemny", jasny="mech", kepy=1)
+        for i in range(5):
+            a = i * 1.2566
+            p.kula("Kwiatek", (-0.62 + 0.09 * math.cos(a), 0.24 + 0.09 * math.sin(a), 0.86), (0.13, 0.13, 0.06), "roz", segm=6)
+        p.kula("Kwiatek srodek", (-0.62, 0.24, 0.89), (0.08, 0.08, 0.05), "okno", segm=6)
         for z in (0.62, -0.62):
-            p.klin("Szczyt", (0.36, 1.2, z), (0.72, 0.44, 0.05), "deska", "matowy", rot=(0, -90, 0) if z > 0 else (0, 90, 0))
-            p.klin("Szczyt", (-0.36, 1.2, z), (0.72, 0.44, 0.05), "deska", "matowy", rot=(0, 90, 0) if z > 0 else (0, -90, 0))
-        p.rura("Kalenica", [(0, 1.5, -0.86), (0, 1.5, 0.86)], 0.07, "belka", segm=6, gest=1)
+            p.klin("Szczyt", (0.36, 1.2, z), (0.74, 0.5, 0.05), "deska", "matowy", rot=(0, -90, 0) if z > 0 else (0, 90, 0))
+            p.klin("Szczyt", (-0.36, 1.2, z), (0.74, 0.5, 0.05), "deska", "matowy", rot=(0, 90, 0) if z > 0 else (0, -90, 0))
+        p.rura("Kalenica", [(0, 1.64, -0.95), (0, 1.64, 0.95)], 0.1, "biel", segm=6, gest=1)
         for i, (dx, y, w) in enumerate(((0.0, 0.95, 0.56), (-0.02, 1.25, 0.54), (-0.04, 1.53, 0.52), (-0.07, 1.78, 0.52))):
             p.miekki("Komin", (K[0] + dx + 0.07, y, K[2]), (w, 0.32, w), "kamien" if i % 2 == 0 else "kamien_ciemny", rot=(0, 12 * i, 0), kw=0.7, segm=2)
         p.toczony("Komin wieniec", (K[0], 1.9, K[2]), [(0.3, 0.0), (0.33, 0.05), (0.3, 0.1), (0.2, 0.1)], "kamien_ciemny", segm=10)

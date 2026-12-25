@@ -1,32 +1,25 @@
-# Potwory Dżungli w stylu Candy — szkic (D-294)
+# Potwory Dżungli w naszym stylu — runda 2 (25.12.2026)
 
-Status: propozycja, czeka na akceptację Pawła albo Karola (raport w panelu z 16.12.2026). Wdrożenie dopiero po akceptacji, tą samą drogą co Las (`swiat/las_potwory_candy/README.md`, „Eksport i wdrożenie do gry”).
+Status: **propozycja**, czeka na akceptację Pawła. W grze i w Studio nic się nie zmieniło. Runda 1 (16.12, D-294) została odrzucona (D-296); ta runda powstała na zlecenie Pawła z 25.12 na bazie tamtych szkiców.
 
-## Co jest
+Plansza: `podglad/porownanie_v2.jpg` („TERAZ” obok „NOWY”, ta sama kamera, skala i światło; pod spodem atak). `podglad/przed_po.jpg` to stara plansza rundy 1.
 
-Pięć modułów na kościach, zaczepach i klipach obecnych modeli z `swiat/postacie/` (bez zmian w tamtych plikach):
-
-| Moduł | Potwór | Wysokość obecny → nowy | Trójkąty |
+| Potwór | Wysokość teraz → nowy | Trójkąty (budżet) | Co się zmieniło |
 |---|---|---|---|
-| `gebokwiat.py` | Gębokwiat — kwiat z paszczą, miękkie płatki, cebulka, nóżki z korzeni | 5,18 → 5,15 | 5048 |
-| `zwijogon.py` | Zwijogon — kameleon, ogon w spirali jako rura w pasy, oczy na wieżyczkach | 3,51 → 3,35 | 5584 |
-| `kokosowy_silacz.py` | Kokosowy Siłacz — małpa z kokosami, karwasze z liści, kwiat za uchem | 7,12 → 7,02 | 5870 |
-| `pancernik_ruin.py` | Pancernik Ruin — obłe kamienne płyty, turkusowe szwy, ryty-spirale | 4,47 → 4,44 | 7580 |
-| `waz_stu_lian.py` | Wąż Stu Lian (strażnik) — splecione pasma liany, ciosany łeb, świecące ślepia | 17,15 → 17,13 | 8586 |
+| Snapbloom · Gębokwiat | 5,18 → 5,15 | 5108 (6000) | liście-ręce przed płatkami i większe, duże oczy, soczyste kolory |
+| Curltail · Zwijogon | 3,51 → 3,50 | 5632 (6000) | turkusowa zieleń, płaskie cętki zamiast sterczących łusek, obły grzebień, wielkie oczy |
+| Coconut Brute · Kokosowy Siłacz | 7,12 → 7,32 | 5512 (6000) | karmelowe futro, większy łeb i oczy, naramiennik z kokosa z hibiskusem |
+| Ruin Armadillo · Pancernik Ruin | 4,47 → 4,44 | 7388 (7500) | lawendowo-błękitny kamień, świecące ryty, większa głowa i oczy |
+| Hundred-Vine Serpent · Wąż Stu Lian | 17,15 → 17,13 | 8586 (9000) | jaskrawa liana, różowo-czerwony kaptur, większy łeb i ślepia |
 
-Akcent na potwora: czerwone płatki (Gębokwiat), czerwona krawędź hełmu (Zwijogon), czerwony kwiat (Siłacz), turkusowe świecenie (Pancernik), czerwony kwiat-kaptur (Wąż).
+Kości, zaczepy, klipy i wagi skóry są identyczne z `swiat/postacie/` (kontrola: `python -B swiat/bagno_potwory_candy/karty.py kontrola dzungla`).
+
+## Uwagi przed wdrożeniem
+- Gębokwiat jest szerszy (3,55 → 4,63) przez liście.
+- Kokosowy Siłacz: kokos w pięści zachodzi na przedramię (schowane w dłoni).
+- Pancernik w umiejętności i Wąż w upadku schodzą głową lekko pod ziemię (0,22 i 0,47; teraz 0 i 0,23).
+- Zaczepy zostały w dawnych miejscach, więc efekty przy głowie trzeba sprawdzić w Play.
 
 ## Jak odtworzyć
-
-```
-python -B swiat/dzungla_potwory_candy/render.py robocze <id> [<id> …]
-python -B swiat/dzungla_potwory_candy/render.py plansza               # podglad/przed_po.jpg
-```
-
-Funkcje renderu są wspólne z Bagnem (`swiat/bagno_potwory_candy/render.py`).
-
-## Do poprawy przed wdrożeniem
-
-- Gębokwiat: liście-ręce chowają się za płatkami od przodu; przesunąć je do przodu.
-- Zwijogon: liście-łuski na bokach sterczą jak kolce; położyć bliżej ciała.
-- Wąż: ślepia nadal małe względem kaptura; ewentualnie większe.
+    python -B swiat/bagno_potwory_candy/karty.py robocze dzungla <id,id>
+    python -B swiat/bagno_potwory_candy/karty.py plansza dzungla

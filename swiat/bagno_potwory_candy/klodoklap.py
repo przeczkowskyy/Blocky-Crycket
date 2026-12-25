@@ -7,14 +7,35 @@ miękkie szczęki, pulchne korzenie; kora i mech spokojniejsze, żywy akcent = b
 """
 import math
 
-from swiat.las_potwory_candy.wspolne import BIEL, STRONY, TUSZ, grzyb, kepa_mchu, kolec, slepia, tarcza, z_oryginalu
+from swiat.bagno_potwory_candy.cukier import oczy_wieksze, oszczedz, przesun
+from swiat.las_potwory_candy.wspolne import BIEL, STRONY, TUSZ, grzyb, kepa_mchu, kolec, lisc, slepia, tarcza, z_oryginalu
 from swiat.postacie import klodoklap as O
 
-PALETA = {"kora": "6E5440", "kora_ciemna": "4F3D2C", "kora_jasna": "8C6E4C", "drewno": "E6CFA2", "drewno_cien": "C7AA7A",
-          "sloj": "A98A5C", "prochno": "4A3628", "mech": "9DB07E", "mech_ciemny": "76875C", "grzyb": "C8784A",
-          "kosc": "EFE4CC", "oko": "FFB23A", "oko_jasne": "FFE08A", "zab": "F6EDD6"}
+PALETA = {"kora": "C97C36", "kora_ciemna": "94501F", "kora_jasna": "EBA552", "drewno": "FFE6AE", "drewno_cien": "F7C266",
+          "sloj": "C77F35", "prochno": "8E2446", "mech": "8DEB35", "mech_ciemny": "2FAE46", "grzyb": "FF3D6E",
+          "kosc": "FFF4DC", "oko": "FFC30F", "oko_jasne": "FFF27A", "zab": "FFFBEA", "swiatlo": "3CF5E0"}
 Y = O.Y_OS
 R = 0.97
+
+
+def _cukier(p):
+    """Runda 2: miodowe drewno, soczysty mech, większe ślepia, słoje także na sękach i turkusowe grzybki-lampki —
+    ma się czytać jako żywa kłoda, nie krokodyl."""
+    oczy_wieksze(p, "Glowa", 1.45, srodek_y=-0.03)
+    oszczedz(p, miekkie=2, kule=7, rury=5, gesto=("Palec", "Kosmyk", "Korzen", "Warga", "Lampka"))
+    przesun(p, ("Glowa",), (0.0, 0.1, -0.02), ("Brew",))
+    przesun(p, ("Grzyb",), (0.0, -0.1, 0.0))
+    with p.model("Cialo"):
+        for zn, z in ((1, -2.75), (1, -0.95), (-1, -2.3), (-1, -0.75)):
+            with p.uklad(pos=(zn * 0.93, 1.62, z), obrot=(0, zn * 90, 0)):
+                tarcza(p, "Sek", (0, 0, 0), 0.62, 0.62, 0.1, "kora_ciemna", "matowy", 8)
+                tarcza(p, "Sek sloj", (0, 0, 0.05), 0.44, 0.44, 0.08, "drewno", "matowy", 8)
+                tarcza(p, "Sek srodek", (0, 0, 0.09), 0.18, 0.18, 0.07, "sloj", "matowy", 6)
+        for x, z, h, r in ((-0.72, 0.6, 0.22, 0.2), (-0.86, 0.25, 0.14, 0.13), (0.8, -3.0, 0.2, 0.18)):
+            p.rura("Lampka nozka", [(x, 2.2, z), (x * 1.08, 2.3 + h, z)], 0.05, "kosc", segm=5, gest=1)
+            p.kula("Lampka", (x * 1.08, 2.36 + h, z), (r * 2, r * 1.3, r * 2), "swiatlo", "swiecacy", segm=8)
+        for rz in (-35, 30):
+            lisc(p, "Pednik", (0.0, 2.7, -0.15), 0.55, 0.34, (-10, 0, rz), "mech", zylka="mech_ciemny", gr=0.22, segm=6)
 
 
 def zbuduj():
@@ -25,6 +46,7 @@ def zbuduj():
         grzyb(p, "Grzyb", (0.35, 2.66, -1.6), 0.26, 0.42, czapka="grzyb", noga="kosc", kropki=3)
         grzyb(p, "Grzybek", (0.0, 2.68, -2.05), 0.16, 0.22, rot=(0, 0, -12), czapka="grzyb", noga="kosc", kropki=1)
     _lapy(p)
+    _cukier(p)
     return p
 
 

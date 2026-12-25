@@ -8,14 +8,33 @@ kwiat za uchem i w klamrze.
 """
 import math
 
+from swiat.bagno_potwory_candy.cukier import oczy_wieksze, oszczedz, powieksz, przesun
 from swiat.las_potwory_candy.wspolne import BIEL, STRONY, TUSZ, kolec, lisc, lu, na_el, oczy, z_oryginalu
 from swiat.postacie import kokosowy_silacz as O
 
-PALETA = {"futro": "5E3E28", "futro_ciemne": "45301E", "futro_jasne": "7A5434", "skora": "B88456", "twarz": "D9A874",
-          "dlon": "3E2A1C", "kokos": "8E5E34", "kokos_wlokno": "C9A06C", "kokos_oko": "2A1A10", "lisc": "3E9A4E",
-          "lisc_jasny": "6CBF54", "liana": "2A7038", "kwiat": "E5402F", "zloto": "F2B442", "turkus": "4FD0C4", "zab": "F4EEDC",
-          "teczowka": "7A5434"}
+PALETA = {"futro": "C4692A", "futro_ciemne": "8E421C", "futro_jasne": "EE9440", "skora": "FFB870", "twarz": "FFD8A0",
+          "dlon": "7C3A24", "kokos": "B0702E", "kokos_wlokno": "FFD98A", "kokos_oko": "33180A", "lisc": "1FC05C",
+          "lisc_jasny": "93EC3A", "liana": "0E9460", "kwiat": "FF2C72", "zloto": "FFC71E", "turkus": "30E0E8", "zab": "FFFAEA",
+          "teczowka": "8A4A20", "miazsz": "FFFBEA"}
 TWARZ = ((0, 6.0, 1.15), (1.3, 1.1, 0.9))
+
+
+def _cukier(p):
+    """Runda 2: większy łeb z dużymi oczami, większe kokosy w pięściach, naramiennik z połówki kokosa z kwiatem."""
+    powieksz(p, ("Glowa", "Szczeka"), (0.0, 6.02, 0.95), 1.3)
+    oczy_wieksze(p, "Glowa", 1.45)
+    przesun(p, ("Glowa",), (0.0, 0.07, 0.02), ("Brew",))
+    for s, zn in STRONY:
+        powieksz(p, ("Kokos" + s, "Dlon" + s), lu(O.KOKOS, zn), 1.07)
+    with p.model("Tulow"):
+        with p.uklad(pos=(1.85, 5.82, 0.15), obrot=(0, 0, -28)):
+            p.toczony("Naramiennik", (0, 0, 0), [(0.82, 0.0), (0.76, 0.28), (0.56, 0.5), (0.0, 0.6)], "kokos", segm=12)
+            p.toczony("Naramiennik miazsz", (0, -0.1, 0), [(0.9, 0.0), (0.9, 0.12)], "miazsz", segm=14)
+        for i in range(5):
+            a = math.radians(90 + i * 72)
+            p.kula("Hibiskus", (1.9 + 0.3 * math.cos(a), 6.05 + 0.3 * math.sin(a), 0.9), (0.46, 0.46, 0.2), "kwiat", segm=8)
+        p.kula("Hibiskus srodek", (1.9, 6.05, 1.02), (0.26, 0.26, 0.18), "zloto", segm=8)
+    oszczedz(p, miekkie=2, kule=7, rury=6)
 
 
 def zbuduj():
@@ -26,6 +45,7 @@ def zbuduj():
     _glowa(p)
     _rece(p)
     _kokosy(p)
+    _cukier(p)
     return p
 
 

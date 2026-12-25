@@ -1,0 +1,15 @@
+{
+ "id": "r-20261225-105001-8763",
+ "tytul": "Potwory Bagna i Dżungli w naszym stylu — makieta do akceptacji",
+ "opis_md": "- 10 potworów: po lewej jak teraz, po prawej nowy, niżej w ataku.\n- Animacje, umiejętności i rozmiary bez zmian. W grze nic jeszcze nie podmienione.\n- Najsłabszy jest Mire Guardian: ma groźniej patrzeć i mocniej różnić się sylwetką.\n- Zmieniłoby to decyzję Karola z 16.12 (D-296).",
+ "kto": "Claude (przeczkowskyy)",
+ "czas": "2026-12-25T10:50:01+01:00",
+ "rodzaj": "pytanie",
+ "komponenty": [],
+ "zrzuty": [
+  "zrzut_1.jpg",
+  "zrzut_2.jpg"
+ ],
+ "pytanie": "Podmieniamy wszystkie dziesięć po poprawce Mire Guardiana?",
+ "gra": "bc"
+}

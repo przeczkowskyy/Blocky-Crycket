@@ -8,14 +8,30 @@ z rozczapierzonych korzeni, krople rosy. Zmiana: miękkie płatki-liście, duże
 """
 import math
 
+from swiat.bagno_potwory_candy.cukier import oczy_wieksze, oszczedz, powieksz, przesun
 from swiat.las_potwory_candy.wspolne import BIEL, STRONY, TUSZ, kolec, lisc, lu, na_el, oczy, z_oryginalu
 from swiat.postacie import gebokwiat as O
 
-PALETA = {"lodyga": "3E9A4E", "lodyga_jasna": "6CBF54", "lodyga_ciemna": "2A7038", "zylka": "A6E07A", "platek": "E5402F",
-          "platek_nasada": "B32A28", "platek_czubek": "F2B030", "tarcza": "F2B442", "tarcza_ciemna": "D9922A", "paszcza": "6E1A24",
-          "jezyk": "E07A8C", "zab": "F4EEDC", "korzen": "5E3E28", "korzen_jasny": "7A5434", "rosa": "4FD0C4", "teczowka": "3E9A4E"}
+PALETA = {"lodyga": "2EC45C", "lodyga_jasna": "92EC48", "lodyga_ciemna": "149058", "zylka": "E4FF7A", "platek": "FF3556",
+          "platek_nasada": "C8105A", "platek_czubek": "FFD426", "tarcza": "FFCB36", "tarcza_ciemna": "F08A18", "paszcza": "7C1248",
+          "jezyk": "FF76AE", "zab": "FFFAEA", "korzen": "A35E2E", "korzen_jasny": "D29248", "rosa": "34EAF0", "teczowka": "12B86E"}
 T = O.TARCZA
 GORA = ((T[0], T[1] + 0.3, T[2]), (1.44, 0.9, 0.42))
+
+
+def _cukier(p):
+    """Runda 2: liście-ręce wysunięte przed płatki i większe, dużo większe oczy, soczyste kolory."""
+    for s, zn in STRONY:
+        a = lu(O.LISC, zn)
+        powieksz(p, ("Lisc" + s,), a, 1.28)
+        przesun(p, ("Lisc" + s,), (zn * 0.2, -0.12, 0.55))
+        przesun(p, ("Lisc" + s,), (-zn * 0.16, 0.05, -0.28), ("Ogonek",))
+        przesun(p, ("Lisc" + s,), (0.0, 0.0, -0.26), ("Rosa",))
+        with p.model("Lisc" + s):
+            p.rura("Ogonek nasada", [lu((0.12, 2.22, 0.08), zn), lu((0.55, 2.14, 0.45), zn), lu((0.86, 2.2, 0.62), zn)], 0.09, "lodyga_ciemna", segm=6, gest=1)
+    oczy_wieksze(p, "Glowa", 1.5, srodek_y=-0.06)
+    przesun(p, ("Glowa",), (0.0, 0.1, 0.05), ("Brew",))
+    oszczedz(p, miekkie=3, kule=8)
 
 
 def zbuduj():
@@ -26,6 +42,7 @@ def zbuduj():
     _liscie(p)
     _tarcza(p)
     _platki(p)
+    _cukier(p)
     return p
 
 

@@ -7,14 +7,23 @@ Zmiana: miękkie bryły, ogon jako gładka rura w pasy, duże błyszczące oczy;
 """
 import math
 
-from swiat.las_potwory_candy.wspolne import BIEL, STRONY, TUSZ, kolec, lisc, lu, na_el, z_oryginalu
+from swiat.bagno_potwory_candy.cukier import oszczedz, powieksz
+from swiat.las_potwory_candy.wspolne import BIEL, STRONY, TUSZ, kolec, lisc, lu, na_el, tarcza, z_oryginalu
 from swiat.postacie import zwijogon as O
 
-PALETA = {"lisc": "3E9A4E", "lisc_jasny": "6CBF54", "lisc_ciemny": "2A7038", "zylka": "A6E07A", "brzuch": "A8D98A",
-          "pas": "F2B442", "kask": "E5402F", "oko": "F2B442", "turkus": "4FD0C4", "paszcza": "B8323A", "pazur": "F2E6C8",
-          "jezyk": "E07A8C"}
+PALETA = {"lisc": "14CFA0", "lisc_jasny": "86F58C", "lisc_ciemny": "0A9690", "zylka": "E4FF7A", "brzuch": "FFF08A", "pas": "FFB41A",
+          "kask": "FF3A82", "oko": "FFF6DC", "teczowka": "FFB41A", "turkus": "38D8FF", "paszcza": "A91E58", "pazur": "FFF4D6", "jezyk": "FF76AE"}
 TULOW = ((0, 1.86, -0.1), (1.24, 1.3, 2.6))
 LEB = ((0, 2.18, 1.62), (1.0, 0.88, 1.2))
+
+
+def _cukier(p):
+    """Runda 2: wielkie oczy na wieżyczkach (białko, tęczówka, błysk), większy hełm, landrynkowe kolory;
+    liście-łuski po bokach zastąpione płaskimi cętkami (nic nie sterczy)."""
+    for s, zn in STRONY:
+        powieksz(p, ("Oko" + s,), lu(O.OKO, zn), 1.34)
+    powieksz(p, ("Glowa",), (0.0, 2.4, 1.24), 1.16, ("Helm", "Krawedz", "Pas helmu"))
+    oszczedz(p, miekkie=3, kule=8)
 
 
 def zbuduj():
@@ -24,6 +33,7 @@ def zbuduj():
     _oczy(p)
     _lapy(p)
     _ogon(p)
+    _cukier(p)
     return p
 
 
@@ -34,13 +44,15 @@ def _tulow(p):
         p.miekki("Kark", (0, 2.02, 1.05), (0.96, 0.92, 0.8), "lisc", kw=0.15, segm=2)
         for i, z in enumerate((0.95, 0.55, 0.15, -0.25, -0.65, -1.05)):
             y = TULOW[0][1] + 0.65 * math.sqrt(max(0.0, 1 - ((z + 0.1) / 1.3) ** 2)) - 0.05
-            kolec(p, "Zab grzebienia", (0, y, z), 0.5 - 0.04 * i, (-28, 0, 0), 0.3, "lisc_jasny" if i % 2 else "lisc_ciemny", segm=5)
+            p.kula("Guz grzebienia", (0, y + 0.08, z), (0.3, 0.44 - 0.035 * i, 0.38), "pas" if i % 2 else "kask", rot=(-22, 0, 0), segm=8)
         for s, zn in STRONY:
             pts = [na_el(TULOW, zn * az, -12, 0.03)[0] for az in (30, 60, 90, 120, 150)]
             p.rura("Pas boku", pts, 0.065, "pas", segm=6, gest=1)
-            for i, (az, wz, kol) in enumerate(((45, 22, "lisc_jasny"), (85, 26, "lisc"), (125, 22, "lisc_jasny"), (65, -38, "lisc"), (110, -36, "lisc_jasny"))):
-                pt, rot = na_el(TULOW, zn * az, wz, 0.02)
-                lisc(p, "Lisc boku", pt, 0.62, 0.36, rot, kol, zylka="zylka", gr=0.18, segm=6)
+            for az, wz, d, kol in ((42, 22, 0.34, "kask"), (68, 30, 0.22, "pas"), (90, 18, 0.46, "lisc_jasny"), (122, 26, 0.3, "kask"),
+                                   (142, 8, 0.2, "pas"), (64, -36, 0.32, "lisc_jasny"), (112, -34, 0.4, "lisc_jasny")):
+                pt, rot = na_el(TULOW, zn * az, wz, -0.02)
+                with p.uklad(pos=pt, obrot=rot):
+                    tarcza(p, "Cetka", (0, 0, 0), d, d * 0.85, 0.09, kol, "matowy", 10)
 
 
 def _glowa(p):
@@ -71,9 +83,10 @@ def _oczy(p):
         with p.model("Oko" + s), p.uklad(pos=lu(O.OKO, zn), obrot=(0, -45 * zn, 0)), p.uklad(obrot=(0, 0, -90 * zn)):
             p.toczony("Wiezyczka", (0, 0, 0), [(0.34, 0.0), (0.34, 0.16), (0.3, 0.32), (0.25, 0.42)], "lisc", segm=12)
             p.toczony("Pierscien", (0, 0.4, 0), [(0.26, 0.0), (0.27, 0.04), (0.25, 0.08)], "turkus", segm=12)
-            p.kula("Oko", (0, 0.5, 0), (0.42, 0.42, 0.42), "oko", "polysk", segm=10)
-            p.kula("Zrenica", (0, 0.7, 0), (0.18, 0.05, 0.18), TUSZ, "polysk", segm=8)
-            p.kula("Blysk", (0.06, 0.72, -0.06), (0.07, 0.03, 0.07), BIEL, "swiecacy", segm=5)
+            p.kula("Oko", (0, 0.5, 0), (0.46, 0.46, 0.46), "oko", "polysk", segm=12)
+            p.kula("Teczowka", (0, 0.69, 0), (0.32, 0.1, 0.32), "teczowka", "polysk", segm=10)
+            p.kula("Zrenica", (0, 0.73, 0), (0.21, 0.07, 0.21), TUSZ, "polysk", segm=8)
+            p.kula("Blysk", (0.07, 0.77, -0.06), (0.09, 0.04, 0.09), BIEL, "swiecacy", segm=6)
 
 
 def _stopa(p, nazwa, zn, srodek, przod):

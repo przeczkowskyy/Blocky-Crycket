@@ -48,6 +48,14 @@ Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i n
 - **Promocja (propozycja agenta, po pytaniach Karola o promocję odcinka 1):** przed premierą gry cel „więcej obserwujących”, od dnia premiery „więcej wizyt na stronie” z linkiem do gry; odbiorcy z krajów anglojęzycznych, 18–34 lata, zainteresowani grami. Szczegóły w [[Wyniki klipów]].
 - **Lekcje zapisane:** [[Filmy w Blenderze — jak je robimy]] (przygotowanie filmu bez karty, wykrywacz podający, co widać w kadrze) i `swiat/serial_film/README.md`.
 
+## 2026-12-25 11:05 · Claude Code u Pawła (makieta 10 potworów Bagna i Dżungli w naszym stylu; nic w grze)
+- **Polecenie Pawła (25.12, czat):** przerobić przeciwników Dżungli i Bagna pod nasz styl i pokazać porównanie; podmiana w grze po jego akceptacji. Status: `propozycja`.
+- **Co nowe:** jasne, nasycone kolory, duże oczy, miękkie bryły. Kości, zaczepy, klipy i wysokości (±3%) jak w grze, więc animacje i umiejętności zostają.
+- **Najsłabszy:** Mire Guardian — sylwetka prawie jak dziś i zmęczone spojrzenie zamiast groźnego.
+- **Niesprawdzone:** Studio, Play, światło gry, telefon, filmy ruchu.
+- **D-296 (Karol, 16.12: „stare były lepsze”)** obowiązuje, dopóki Paweł nie zaakceptuje makiety.
+- **Pliki:** `swiat/bagno_potwory_candy/`, `swiat/dzungla_potwory_candy/` (plansze `podglad/porownanie_v2.jpg`), [[Zadania]].
+
 ## 2026-12-25 10:45 · Claude Code u Pawła (kapelusze widoczne na elfach, wiersz statystyki nie wychodzi za ramkę; w grze w Studio, gra nieopublikowana)
 - **Paweł (25.12, czat):** na elfie i mrocznym elfie czasem nie widać założonego kapelusza. Przyczyna: bujne włosy nowych kotów v3 zakrywały cztery nakrycia głowy — Dragonfly Goggles, Banana Leaf Headband, Apprentice Hat i Tracker Hood.
 - **Poprawka:** te nakrycia chowają włosy na czaszce, jak pozostałe hełmy. Przy goglach i opasce zostają kucyk i warkocze.
