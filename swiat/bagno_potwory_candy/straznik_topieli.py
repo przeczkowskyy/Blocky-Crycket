@@ -9,9 +9,9 @@ from swiat.bagno_potwory_candy.groza import belka, blok, brew, pylon, slepia, za
 from swiat.las_potwory_candy.wspolne import STRONY, lu, z_oryginalu
 from swiat.postacie import straznik_topieli as O
 
-PALETA = {"kora": "8C3C14", "kora_jasna": "BE5E1C", "kora_ciemna": "4A1C14", "cien": "170A10", "mokre": "0E5A52", "mokre_jasne": "17867A",
-          "mech": "22A04A", "mech_ciemny": "0F6A3C", "glon": "0C5040", "glon_jasny": "128060", "lodz": "A8541A", "lodz_ciemna": "5A2410",
-          "farba": "0FB8B0", "zar": "B4FF14", "zar_jasny": "E4FF5A", "zab": "F0D894", "trzcina": "C89A3C", "palka": "5A2616"}
+PALETA = {"kora": "8A7A2E", "kora_jasna": "B4A242", "kora_ciemna": "746228", "cien": "0A130C", "mokre": "1C8E6C", "mokre_jasne": "2AB89A",
+          "mech": "6ED038", "mech_ciemny": "3E9E3A", "glon": "1C7E4C", "glon_jasny": "36B466", "lodz": "96802E", "lodz_ciemna": "766030",
+          "farba": "1CDCD0", "zar": "B4FF14", "zar_jasny": "E4FF5A", "zab": "D6DC9A", "trzcina": "C89A3C", "palka": "5A2616"}
 
 
 def zbuduj():
@@ -62,7 +62,7 @@ def _tulow(p):
         for y, w in ((6.5, 2.7), (7.35, 3.3)):
             blok(p, "Plyta brzucha", (0, y, 1.85 + (y - 6.5) * 0.3), (w, 0.62, 0.5), "kora", rot=(10, 0, 0), f=0.1)
         pylon(p, "Piers", (0, 9.6, 0.25), (5.2, 3.2, 3.5), (8.0, 3.8), "kora", f=0.36)
-        pylon(p, "Garb", (0, 11.8, -0.55), (7.0, 1.6, 2.9), (4.4, 1.6), "kora_ciemna", przes=(0, -0.35), f=0.3)
+        pylon(p, "Garb", (0, 11.45, -0.4), (7.0, 1.6, 2.9), (4.4, 1.6), "kora_ciemna", przes=(0, -0.35), f=0.3)
         # serce: ciemna jama, piersiowe płyty i żebra z korzeni na latarni
         blok(p, "Wneka", (0, 9.05, 1.92), (2.9, 3.0, 0.3), "cien", f=0.1)
         for zn in (1, -1):
@@ -71,16 +71,16 @@ def _tulow(p):
                 _korzen(p, (zn * 1.95, y0, 1.95), (zn * 1.2, y1, 2.95), (zn * 0.55, y2, 2.9), 0.42, "kora_jasna")
             zyla(p, [(zn * 1.7, 9.0, 2.15), (zn * 2.4, 8.55, 2.15), (zn * 2.3, 8.1, 2.1), (zn * 2.85, 7.6, 1.85)], 0.11, "zar")
             zyla(p, [(zn * 1.9, 10.6, 2.35), (zn * 2.6, 10.25, 2.4), (zn * 3.0, 10.7, 2.3), (zn * 3.6, 10.45, 2.1)], 0.1, "zar")
-            # korzenie-rogi nad barkami
-            _korzen(p, (zn * 2.6, 11.6, -0.7), (zn * 4.0, 13.3, -1.2), (zn * 4.2, 15.0, -0.7), 0.95, "kora")
-            zab(p, "Rog", (zn * 4.2, 14.8, -0.72), 0.6, 1.0, "zab", rot=(16, 0, -zn * 8))
-            _korzen(p, (zn * 3.0, 11.3, -0.4), (zn * 4.9, 12.6, -0.9), (zn * 5.8, 14.0, -0.6), 0.66, "kora")
-            zab(p, "Rog", (zn * 5.75, 13.85, -0.62), 0.42, 0.85, "zab", rot=(10, 0, -zn * 28))
-            pylon(p, "Mech bary", (zn * 2.5, 12.45, -0.25), (2.2, 0.55, 2.0), (1.4, 1.2), "mech_ciemny", rot=(0, 0, -zn * 14), f=0.14)
+            # dwa tępe, omszałe konary nad barkami
+            _korzen(p, (zn * 2.6, 11.6, -0.7), (zn * 4.0, 13.2, -1.1), (zn * 4.2, 14.6, -0.75), 1.15, "kora")
+            blok(p, "Mech konara", (zn * 4.21, 14.66, -0.74), (0.94, 0.5, 0.94), "mech", rot=(8, 0, -zn * 8), f=0.2)
+            belka(p, "Konar boczny", (zn * 3.2, 11.4, -0.45), (zn * 5.2, 12.9, -0.8), 1.0, 0.82, "kora", f=0.1)
+            blok(p, "Mech konara", (zn * 5.24, 12.96, -0.8), (0.96, 0.5, 0.96), "mech_ciemny", rot=(0, 0, -zn * 40), f=0.2)
+            pylon(p, "Mech bary", (zn * 2.5, 12.45, -0.25), (2.6, 0.62, 2.3), (1.6, 1.4), "mech", rot=(0, 0, -zn * 14), f=0.2)
             for dx, dl in ((-0.5, 1.4), (0.3, 1.9), (0.95, 1.1)):
                 zab(p, "Glon barku", (zn * (3.0 + dx), 12.3, 0.95), 0.6, dl, "glon_jasny", rot=(180, 0, 0), gl=0.22)
-        for x, y, z, k in ((0.0, 12.3, -1.25, 0), (-1.4, 12.1, -1.35, 22), (1.4, 12.1, -1.35, -22), (0.0, 10.6, -1.3, 0)):
-            zab(p, "Kolec grzbietu", (x, y, z), 0.9, 1.15, "kora_jasna", rot=(-52, 0, k))
+        for x, y, z, k in ((0.0, 11.7, -1.35, 0), (-1.4, 11.55, -1.4, 22), (1.4, 11.55, -1.4, -22), (0.0, 10.6, -1.3, 0)):
+            zab(p, "Kolec grzbietu", (x, y, z), 0.85, 0.75, "kora_jasna", rot=(-62, 0, k))
         for x, y, w, h in ((1.4, 9.6, 2.0, 1.4), (-1.6, 8.0, 1.6, 1.2), (0.3, 11.0, 2.6, 1.0)):
             blok(p, "Mech plecy", (x, y, -1.62), (w, h, 0.4), "mech_ciemny", rot=(0, 0, x * 8), f=0.12)
 
@@ -120,7 +120,7 @@ def _glowa(p):
 
 def _lodz(p):
     """Łódź do góry dnem, dziobem w przód nad oczami — zamiast kapelusza długi, ostry kaptur z kilem."""
-    with p.model("Lodz"), p.uklad(pos=(0, 13.25, 1.3), obrot=(9, 0, 0)):
+    with p.model("Lodz"), p.uklad(pos=(0, 13.85, 1.6), obrot=(3, 0, 0)):
         for zn in (1, -1):
             # burty jako dwie pochyłe deski zbiegające się w dziób
             p.warstwy("Burta", (zn * 1.2, 0.0, 0.0), [(-0.16, -2.6), (0.16, -2.6), (0.16, 0.9), (-zn * 1.1, 3.2), (-zn * 1.34, 3.05), (-0.16, 0.9)],
@@ -143,9 +143,7 @@ def _rece(p):
     for s, zn in STRONY:
         with p.model("Ramie" + s):
             pylon(p, "Bark", lu((4.15, 10.7, 0.25), zn), (2.4, 2.5, 3.0), (3.3, 3.4), "kora", rot=(0, 0, -zn * 16), f=0.34)
-            pylon(p, "Bark plyta", lu((4.6, 12.2, 0.2), zn), (2.8, 0.8, 3.0), (1.6, 2.0), "kora_jasna", rot=(0, 0, -zn * 22), f=0.18)
-            for x, y, z, dl, g, k in ((5.0, 12.5, 0.9, 1.5, 0.9, 30), (5.5, 12.2, -0.5, 1.2, 0.75, 52), (3.9, 12.6, -0.6, 1.1, 0.7, 6)):
-                zab(p, "Kolec barku", lu((x, y, z), zn), g, dl, "zab", rot=(z * 14, 0, -zn * k))
+            pylon(p, "Bark plyta", lu((4.6, 12.2, 0.2), zn), (2.8, 0.8, 3.0), (1.6, 2.0), "mech_ciemny", rot=(0, 0, -zn * 22), f=0.26)
             belka(p, "Ramie", lu((4.05, 10.0, 0.4), zn), lu(O.LOKIEC, zn), 1.5, 1.35, "kora_ciemna", f=0.2)
         with p.model("Przedramie" + s):
             blok(p, "Lokiec", lu(O.LOKIEC, zn), (1.8, 1.4, 1.8), "kora", rot=(0, 25, 0), f=0.2)

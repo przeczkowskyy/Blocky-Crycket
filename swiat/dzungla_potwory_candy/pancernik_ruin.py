@@ -10,9 +10,9 @@ from swiat.bagno_potwory_candy.groza import belka, blok, brew, pylon, slepia, za
 from swiat.las_potwory_candy.wspolne import STRONY, lu, z_oryginalu
 from swiat.postacie import pancernik_ruin as O
 
-PALETA = {"kamien": "465690", "kamien_jasny": "6E82C0", "kamien_ciemny": "2A3058", "krawedz": "A8B8E8", "cien": "0E0C20",
-          "swiatlo": "14F5E0", "swiatlo_jasne": "C8FFF8", "skora": "A8442A", "skora_ciemna": "5E2024", "pazur": "F2E2B0",
-          "mech": "2EA040", "mech_ciemny": "16643C", "paszcza": "6E0E2E"}
+PALETA = {"kamien": "7A8ECC", "kamien_jasny": "A0B2E6", "kamien_ciemny": "58649E", "krawedz": "D2DCFF", "cien": "0E0C20",
+          "swiatlo": "14F5E0", "swiatlo_jasne": "C8FFF8", "skora": "CC623A", "skora_ciemna": "9A3C32", "pazur": "F2E2B0",
+          "mech": "3CBC50", "mech_ciemny": "24905A", "paszcza": "6E0E2E"}
 CY = O.CY_LUKU
 KATY = (0, 40, 90, 140, 180)
 

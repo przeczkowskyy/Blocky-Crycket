@@ -45,3 +45,23 @@ Kości, zaczepy, klipy i wagi: identyczne z obecnymi.
 Pozostałe drobne przenikania (kontrola co 2 klatki):
 - Guardian: łódź na łbie wchodzi tyłem w garb w chodzie, a w umiejętności i ryku zahacza o ręce; glony brody częściej niż dziś stykają się z latarnią.
 - Bubbler: kostur dotyka kopca w kilku klatkach umiejętności i radości; w upadku schodzi pod ziemię 0,8 (dziś 0,54). `OgnikAttachment` został w starym miejscu, a kula ognika jest o ok. 0,2–0,3 obok niego (do poprawienia przy podmianie).
+
+
+## Runda 4 (25.12.2026): mniej kolców, jaśniejsze barwy (status: propozycja, czeka na Pawła)
+
+Plansza: `podglad/porownanie_v4.jpg` (TERAZ / POPRZEDNIO v3 / NOWY, pod spodem atak). Liczby z tej sekcji zastępują wcześniejsze. Rechotek bez zmian.
+
+- **Bubbler:** bez kolców na głowie i garbie, zamiast ostrych sopli okrągłe zacieki; większe oczy ze źrenicą, luźniejsza brew, psotny uśmiech z trzema zębami. Ognik dokładnie w `OgnikAttachment`.
+- **Logsnap:** bez szpikulców na korze, nogach i ogonie; trzy tępe ułamane konary.
+- **Hut Toad:** cztery duże tępe guzy, bez kolców na pysku, powiekach i dachu, mniej zębów.
+- **Mire Guardian:** barwy bagienne (oliwkowobrązowa kora, mech, butelkowa zieleń, turkus, limonkowe świecenia), tępe omszałe konary zamiast kolców na barkach, łódź wyżej — nie wchodzi w garb w chodzie.
+- **Wszystkie:** duże powierzchnie jaśniejsze (żeby w grze nie wychodziły czarne). Świecenia mają materiał `swiecacy` (przy eksporcie Neon).
+
+| Potwór | Trójkąty | Wysokość (teraz → nowa) | Szerokość (teraz → nowa) |
+|---|---|---|---|
+| Bubbler | 2778 | 4,25 → 4,33 | 2,99 → 3,42 |
+| Logsnap | 4014 | 3,29 → 3,40 | 4,30 → 4,44 |
+| Hut Toad | 3730 | 12,68 → 12,82 | 12,10 → 11,92 |
+| Mire Guardian | 5390 | 15,54 → 15,72 | 10,86 → 11,93 |
+
+Uwaga do renderów: kilka wariantów jednego potwora w jednej scenie Blendera musi mieć różne `id`, inaczej ich tekstury palet się nadpisują.

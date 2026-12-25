@@ -9,10 +9,10 @@ from swiat.bagno_potwory_candy.groza import belka, blok, brew, pylon, slepia, za
 from swiat.las_potwory_candy.wspolne import STRONY, lu, z_oryginalu
 from swiat.postacie import ropucha_z_chatka as O
 
-PALETA = {"skora": "14804A", "skora_ciemna": "0A4A34", "skora_jasna": "34B05A", "brzuch": "D8A21E", "brzuch_cien": "9A6410",
-          "cien": "0A1A14", "paszcza": "7A0E2A", "slep": "FFC400", "slep_jasny": "FFF07A", "zab": "F4E9B8", "guz": "0E5E44",
-          "deska": "5A2C44", "deska_jasna": "7E3E58", "belka": "2E1426", "dach": "46207A", "dach_jasny": "6A34A8",
-          "kamien": "625A86", "kamien_ciemny": "3C3458", "okno": "9CFF1E", "dym": "8A78B8", "dym_jasny": "B4A4E0", "mech": "4CB01E"}
+PALETA = {"skora": "26AC60", "skora_ciemna": "1A805A", "skora_jasna": "52D070", "brzuch": "D8A21E", "brzuch_cien": "BC8018",
+          "cien": "0A1A14", "paszcza": "7A0E2A", "slep": "FFC400", "slep_jasny": "FFF07A", "zab": "F4E9B8", "guz": "1E8C66",
+          "deska": "8C4668", "deska_jasna": "B05C80", "belka": "784670", "dach": "5E2EA4", "dach_jasny": "8C4ACC",
+          "kamien": "8A80B4", "kamien_ciemny": "655A8E", "okno": "9CFF1E", "dym": "8A78B8", "dym_jasny": "B4A4E0", "mech": "62C82A"}
 
 
 def zbuduj():
@@ -29,12 +29,10 @@ def zbuduj():
     return p
 
 
-def _guz(p, pos, sz, rot=(0, 0, 0), kolec=0.0, kolor="guz"):
-    """Pancerny guz: ścięty kamieniowaty nagniotek, opcjonalnie z kolcem."""
+def _guz(p, pos, sz, rot=(0, 0, 0), kolor="guz"):
+    """Pancerny guz: duży, tępy, ścięty nagniotek."""
     with p.uklad(pos=pos, obrot=rot):
-        pylon(p, "Guz", (0, sz * 0.22, 0), (sz, sz * 0.44, sz), (sz * 0.5, sz * 0.5), kolor, f=0.03)
-        if kolec:
-            zab(p, "Guz kolec", (0, sz * 0.36, 0), sz * 0.46, kolec, "zab", rot=(-22, 0, 0))
+        pylon(p, "Guz", (0, sz * 0.22, 0), (sz, sz * 0.44, sz), (sz * 0.6, sz * 0.6), kolor, f=0.07)
 
 
 def _tulow(p):
@@ -44,12 +42,8 @@ def _tulow(p):
             pylon(p, "Zad", (0, -0.06, -1.12), (2.26, 1.06, 0.72), (1.5, 0.4), "skora_ciemna", przes=(0, 0.14), f=0.14)
             for zn in (1, -1):
                 pylon(p, "Plyta barku", (zn * 1.04, 0.55, 0.52), (0.8, 0.62, 1.0), (0.42, 0.56), "skora_jasna", rot=(0, 0, -zn * 30), f=0.08)
-                _guz(p, (zn * 1.2, 0.84, 0.55), 0.42, (0, 0, -zn * 38), 0.42)
-                _guz(p, (zn * 1.22, 0.42, -0.35), 0.4, (0, 0, -zn * 66), 0.3)
-                _guz(p, (zn * 1.16, 0.4, -1.0), 0.36, (-20, 0, -zn * 62), 0.34)
-                _guz(p, (zn * 0.82, 0.72, -1.28), 0.4, (-42, 0, -zn * 28), 0.4)
-                for y, z, s in ((0.05, 0.3, 0.3), (-0.2, -0.75, 0.26)):
-                    _guz(p, (zn * 1.22, y, z), s, (0, 0, -zn * 92))
+                _guz(p, (zn * 1.14, 0.84, 0.45), 0.66, (0, 0, -zn * 38))
+                _guz(p, (zn * 0.86, 0.72, -1.2), 0.58, (-38, 0, -zn * 30))
         pylon(p, "Brzuch", (0, 0.55, 0.05), (1.9, 0.62, 1.6), (2.2, 1.8), "brzuch", f=0.1)
         for y, w in ((0.36, 1.96), (0.58, 2.08)):
             blok(p, "Luska brzucha", (0, y, 0.9), (w * 0.8, 0.08, 0.1), "brzuch_cien", f=0.0)
@@ -63,16 +57,10 @@ def _glowa(p):
             blok(p, "Nozdrze", (zn * 0.28, 2.02, 1.8), (0.16, 0.07, 0.1), "cien", rot=(0, 0, zn * 20), f=0.0)
             pylon(p, "Oczny wal", (zn * 0.82, 2.14, 0.98), (1.02, 0.6, 0.92), (0.7, 0.5), "skora_ciemna", rot=(0, zn * 8, -zn * 6), f=0.1)
             pylon(p, "Policzek", (zn * 1.36, 1.56, 0.86), (0.42, 0.56, 1.0), (0.24, 0.5), "skora_jasna", rot=(0, 0, -zn * 16), f=0.05)
-            for x, y, z, k in ((1.56, 1.6, 1.0, 76), (1.5, 1.72, 0.55, 62)):
-                zab(p, "Kolec policzka", (zn * x, y, z), 0.24, 0.46, "zab", rot=(-14, 0, -zn * k))
         slepia(p, 0.74, 2.22, 1.54, 0.64, 0.34, "slep", "slep_jasny", "cien", kat=15, ob=10, zrenica="cien")
         brew(p, 0.79, 2.49, 1.46, (1.12, 0.28, 0.56), "skora_ciemna", kat=19, ob=10, f=0.06, nazwa="Powieka")
-        for zn in (1, -1):
-            zab(p, "Rog", (zn * 1.14, 2.56, 1.14), 0.3, 0.62, "zab", rot=(-34, 0, -zn * 42))
-        _guz(p, (0, 2.0, 0.85), 0.5, (0, 0, 0), 0.36)
-        _guz(p, (0, 1.98, 0.35), 0.4, (-20, 0, 0), 0.3)
         blok(p, "Podniebienie", (0, 1.31, 1.1), (2.6, 0.05, 1.45), "paszcza", f=0.0)
-        for x, dl in ((-1.3, 0.34), (-1.0, 0.2), (-0.7, 0.26), (-0.4, 0.17), (-0.13, 0.22), (0.15, 0.16), (0.42, 0.24), (0.72, 0.18), (1.02, 0.28), (1.3, 0.36)):
+        for x, dl in ((-1.26, 0.34), (-0.78, 0.24), (-0.28, 0.19), (0.24, 0.18), (0.76, 0.22), (1.26, 0.36)):
             zab(p, "Zab", (x, 1.36, 1.88 - 0.07 * abs(x)), 0.2, dl, "zab", rot=(180, 0, 0), gl=0.14)
 
 
@@ -82,10 +70,8 @@ def _paszcza(p):
         blok(p, "Warga", (0, 1.22, 1.87), (2.7, 0.1, 0.1), "skora_ciemna", f=0.02)
         pylon(p, "Gardlo", (0, 0.86, 1.0), (1.9, 0.18, 1.1), (2.3, 1.3), "brzuch", f=0.04)
         blok(p, "Wnetrze", (0, 1.27, 1.1), (2.6, 0.04, 1.45), "paszcza", f=0.0)
-        for x, dl in ((-1.14, 0.46), (-0.55, 0.2), (0.0, 0.14), (0.55, 0.2), (1.14, 0.46)):
+        for x, dl in ((-1.14, 0.46), (0.0, 0.16), (1.14, 0.46)):
             zab(p, "Kiel", (x, 1.2, 1.9 - 0.06 * abs(x)), 0.24, dl, "zab", rot=(6, 0, -x * 9), gl=0.18)
-        for zn in (1, -1):
-            zab(p, "Kolec brody", (zn * 0.9, 0.96, 1.7), 0.24, 0.2, "guz", rot=(150, 0, zn * 20))
     with p.model("Wole"):
         pylon(p, "Wole", (0, 0.76, 0.98), (1.3, 0.46, 0.8), (1.8, 1.06), "brzuch", f=0.12)
         blok(p, "Wole falda", (0, 0.72, 1.44), (1.2, 0.07, 0.12), "brzuch_cien", f=0.0)
@@ -96,7 +82,6 @@ def _lapy(p):
         with p.model("LapaP" + s):
             belka(p, "Ramie", lu((0.95, 1.12, 0.55), zn), lu((1.2, 0.56, 0.82), zn), 0.66, 0.46, "skora", f=0.08)
             belka(p, "Przedramie", lu((1.2, 0.62, 0.8), zn), lu((1.16, 0.18, 0.92), zn), 0.44, 0.5, "skora_jasna", f=0.06)
-            _guz(p, lu((1.42, 0.9, 0.66), zn), 0.34, (0, 0, -zn * 55), 0.24)
         with p.model("DlonP" + s):
             pylon(p, "Dlon", lu((1.2, 0.12, 1.02), zn), (0.74, 0.24, 0.62), (0.52, 0.4), "skora", f=0.05)
             for x, z in ((0.92, 1.38), (1.22, 1.46), (1.52, 1.34)):
@@ -104,10 +89,8 @@ def _lapy(p):
                 zab(p, "Pazur", lu((x, 0.09, z - 0.02), zn), 0.15, 0.3, "zab", rot=(92, (x - 1.22) * 50 * zn, 0))
         with p.model("Udo" + s):
             belka(p, "Udo", lu(O.BIODRO, zn), lu((1.45, 0.78, 0.2), zn), 0.92, 0.6, "skora", f=0.14)
-            _guz(p, lu((1.74, 1.0, -0.6), zn), 0.4, (0, 0, -zn * 70), 0.24)
         with p.model("Golen" + s):
             belka(p, "Golen", lu(O.KOLANO, zn), lu(O.PIETA, zn), 0.52, 0.4, "skora_jasna", f=0.07)
-            zab(p, "Kolec kolana", lu((1.6, 0.78, 0.22), zn), 0.26, 0.36, "zab", rot=(50, 0, -zn * 40))
         with p.model("Stopa" + s):
             blok(p, "Pieta", lu((1.56, 0.2, -1.0), zn), (0.5, 0.38, 0.46), "skora", f=0.08)
             pylon(p, "Stopa", lu((1.66, 0.09, -0.42), zn), (0.6, 0.18, 1.26), (0.4, 1.0), "skora", rot=(0, zn * 8, 0), f=0.04)
@@ -143,8 +126,6 @@ def _chata(p):
         pylon(p, "Dach", (0, 1.34, 0), (2.06, 0.5, 1.84), (1.24, 1.1), "dach", f=0.04)
         pylon(p, "Dach", (0.03, 1.76, -0.02), (1.3, 0.42, 1.16), (0.62, 0.56), "dach_jasny", rot=(0, 7, -3), f=0.03)
         pylon(p, "Dach czubek", (0.1, 2.18, -0.04), (0.68, 0.56, 0.6), (0.06, 0.06), "dach", rot=(0, -6, -9), przes=(0.22, -0.06), f=0.02)
-        for x, z in ((1.0, 0.9), (-1.0, 0.9), (1.0, -0.9), (-1.0, -0.9)):
-            zab(p, "Rog dachu", (x * 0.94, 1.12, z * 0.94), 0.2, 0.44, "belka", rot=(z * 34, 0, -x * 46))
         for i, (dx, y, w) in enumerate(((0.0, 1.2, 0.46), (-0.05, 1.54, 0.42), (-0.1, 1.85, 0.44))):
             blok(p, "Komin", (K[0] + dx - 0.06, y, K[2]), (w, 0.34, w), "kamien" if i % 2 == 0 else "kamien_ciemny", rot=(0, 12 * i, 6 * (i % 2) - 3), f=0.04)
         blok(p, "Komin wieniec", (K[0] - 0.16, 2.03, K[2]), (0.56, 0.1, 0.56), "kamien_ciemny", rot=(0, 10, 7), f=0.02)

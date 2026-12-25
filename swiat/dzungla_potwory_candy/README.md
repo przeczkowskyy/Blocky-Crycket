@@ -41,3 +41,17 @@ Pozostałe przenikania (kontrola co 2 klatki):
 - Armadillo: nasady przednich łap chowają się w pancerzu; w umiejętności róg nosa schodzi pod ziemię 0,23, w upadku bok 0,32.
 - Brute: szersze bary stykają się z przedramionami w umiejętności, radości i upadku.
 - Serpent: płatki kaptura wchodzą w szyję (z zewnątrz niewidoczne).
+
+
+## Runda 4 (25.12.2026): Brute przerobiony, kolory całej trójki (status: propozycja, czeka na Pawła)
+
+Plansza: `podglad/porownanie_v4.jpg` (TERAZ / POPRZEDNIO v3 / NOWY, pod spodem atak). Gębokwiat i Zwijogon bez zmian.
+
+- **Coconut Brute:** bez spiczastych trójkątów; grube tępe płaty futra, kopuła czaszki, płaski pysk i dwa kły, szerokie liście, jaśniejsze kokosy widoczne pod palcami. Futro niebieskofioletowe ze srebrnym grzbietem (w v3 rude) — paleta na górze pliku.
+- **Serpent i Armadillo:** kształt jak w v3, tylko jaśniejsze barwy (Serpent żywo zielony z jasnym brzuchem, Armadillo jaśniejsze płyty).
+
+| Potwór | Trójkąty | Wysokość (teraz → nowa) | Szerokość (teraz → nowa) |
+|---|---|---|---|
+| Coconut Brute | 3836 | 7,12 → 7,01 | 6,44 → 6,64 |
+
+Kości, zaczepy, klipy i wagi: identyczne z obecnymi.

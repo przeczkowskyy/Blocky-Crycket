@@ -2,7 +2,7 @@
 """Runda 2 (25.12.2026): arkusze robocze i plansze „TERAZ / NOWY” (Blender w tle, 0 kredytów).
 
     python -B swiat/bagno_potwory_candy/karty.py robocze <bagno|dzungla> <id,id>   # przód, bok, tył, atak, chód, ciemna arena
-    python -B swiat/bagno_potwory_candy/karty.py plansza <bagno|dzungla>           # podglad/porownanie_v3.jpg
+    python -B swiat/bagno_potwory_candy/karty.py plansza <bagno|dzungla> <v3_json>  # podglad/porownanie_v4.jpg
     python -B swiat/bagno_potwory_candy/karty.py kontrola <bagno|dzungla>          # kości, zaczepy, klipy, trójkąty, wysokości
 """
 import importlib
@@ -26,6 +26,10 @@ KRAINY = {
 
 RUNDA3 = {"bagno": ["bulgotnik", "klodoklap", "ropucha_z_chatka", "straznik_topieli"],
           "dzungla": ["pancernik_ruin", "kokosowy_silacz", "waz_stu_lian"]}
+
+
+RUNDA4 = {"bagno": ["bulgotnik", "klodoklap", "ropucha_z_chatka", "straznik_topieli"],
+          "dzungla": ["kokosowy_silacz", "waz_stu_lian", "pancernik_ruin"]}
 
 
 def postac(kraina, n, stary):
@@ -96,23 +100,27 @@ def robocze(kraina, ids, ciemne=True):
     print(cel)
 
 
-def plansza(kraina):
-    """Plansza rundy 3 (tylko przerobione w niej potwory); plansza v2 zostaje nietknięta."""
+def plansza(kraina, v3_dir):
+    """Plansza rundy 4: TERAZ / POPRZEDNIO (v3) / NOWY i atak; v3_dir ma JSON-y modeli v3 zapisane przed zmianami."""
     from PIL import Image, ImageDraw, ImageFont
-    ids = RUNDA3[kraina]
+    ids = RUNDA4[kraina]
     M = modele(kraina, ids)
+    for n in ids:
+        M["v3:" + n] = json.load(open(os.path.join(v3_dir, n + ".json"), encoding="utf-8"))
+        M["v3:" + n]["id"] += "_v3"          # inaczej tekstury palety v3 i nowego mają tę samą nazwę i się mieszają
     W, H = 1180, 1000
     uj = []
     for n in ids:
-        # ta sama kamera, skala i światło: skalę wyznacza rząd obu modeli, potem każdy renderowany z nią osobno
-        uj.append({"t": "rzad", "ids": [n], "plik": "p_n_%s.png" % n, "wym": [W, H], "obrot": -30, "margines": 1.1, "kier": [0, 0.2, 1]})
-        uj.append({"t": "rzad", "ids": ["stary:" + n], "plik": "p_s_%s.png" % n, "wym": [W, H], "obrot": -30, "kier": [0, 0.2, 1], "skala_z": "p_n_%s.png" % n})
+        # ta sama kamera, skala i światło: skalę wyznacza nowy model, pozostałe renderowane z nią
+        uj.append({"t": "rzad", "ids": [n], "plik": "p_n_%s.png" % n, "wym": [W, H], "obrot": -30, "margines": 1.14, "kier": [0, 0.2, 1]})
+        for k, pref in (("stary:", "s"), ("v3:", "v")):
+            uj.append({"t": "rzad", "ids": [k + n], "plik": "p_%s_%s.png" % (pref, n), "wym": [W, H], "obrot": -30, "kier": [0, 0.2, 1], "skala_z": "p_n_%s.png" % n})
         uj.append({"t": "portret", "ids": [n], "plik": "p_at_%s.png" % n, "kier": [0.62, 0.22, 1.0], "wym": [W, 820], "klip": klip(M[n], "atak"),
                    "klatki": {n: 12}, "margines": 1.1})
     blender({"modele": M, "ujecia": uj})
     f = lambda r: ImageFont.truetype("arialbd.ttf", r)  # noqa: E731
     blok = 150 + H + 820
-    S = Image.new("RGB", (2 * W + 40, blok * len(ids) + 20), "#FFF6E3")
+    S = Image.new("RGB", (3 * W + 60, blok * len(ids) + 20), "#FFF6E3")
     d = ImageDraw.Draw(S)
 
     def etykieta(x, y, t, tlo, r=56):
@@ -123,13 +131,13 @@ def plansza(kraina):
     for i, (n, nazwa) in enumerate((n, dict(KRAINY[kraina])[n]) for n in ids):
         y = 20 + blok * i
         d.text((30, y + 26), nazwa, font=f(96), fill="#2D1B3D")
-        S.paste(obraz("p_s_%s.png" % n), (10, y + 140))
-        S.paste(obraz("p_n_%s.png" % n), (30 + W, y + 140))
-        etykieta(30, y + 160, "TERAZ", "#6B6272")
-        etykieta(50 + W, y + 160, "NOWY", "#E8417A")
+        for j, (pref, t, tlo) in enumerate((("s", "TERAZ", "#6B6272"), ("v", "POPRZEDNIO (v3)", "#7A5CC0"), ("n", "NOWY", "#E8417A"))):
+            x = 10 + j * (W + 20)
+            S.paste(obraz("p_%s_%s.png" % (pref, n)), (x, y + 140))
+            etykieta(x + 20, y + 160, t, tlo)
         S.paste(obraz("p_at_%s.png" % n), ((S.width - W) // 2, y + 150 + H))
         etykieta((S.width - W) // 2 + 20, y + 170 + H, "NOWY — ATAK", "#E8417A", 48)
-    cel = os.path.join(REPO, "swiat", "%s_potwory_candy" % kraina, "podglad", "porownanie_v3.jpg")
+    cel = os.path.join(REPO, "swiat", "%s_potwory_candy" % kraina, "podglad", "porownanie_v4.jpg")
     S.save(cel, quality=86)
     print(cel, S.size)
 
@@ -149,6 +157,6 @@ if __name__ == "__main__":
     if tryb == "robocze":
         robocze(kraina, sys.argv[3].split(","))
     elif tryb == "plansza":
-        plansza(kraina)
+        plansza(kraina, sys.argv[3])
     else:
         kontrola(kraina)

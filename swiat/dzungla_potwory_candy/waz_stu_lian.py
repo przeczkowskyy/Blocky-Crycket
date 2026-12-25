@@ -11,8 +11,8 @@ from swiat.bagno_potwory_candy.groza import belka, blok, brew, pylon, slepia, za
 from swiat.las_potwory_candy.wspolne import STRONY, z_oryginalu
 from swiat.postacie import waz_stu_lian as O
 
-PALETA = {"liana": "0C7A44", "liana_ciemna": "064A36", "liana_jasna": "3CB428", "drewno": "8A3410", "brzuch": "D8C41E",
-          "brzuch_cien": "A8860E", "platek": "B80A2C", "platek_ciemny": "5E0620", "platek_jasny": "F0302E", "zar": "FFB014",
+PALETA = {"liana": "32B04C", "liana_ciemna": "24883E", "liana_jasna": "74D84C", "drewno": "B0561E", "brzuch": "DCF27C",
+          "brzuch_cien": "B0D85C", "platek": "E42838", "platek_ciemny": "B02030", "platek_jasny": "FF5C3A", "zar": "FFB014",
           "oko": "FFE414", "oko_jasne": "FFFBC0", "cien": "041A14", "kiel": "F6ECC0", "paszcza": "5E0820", "jezyk": "FF2A4A"}
 L = O._lb
 
