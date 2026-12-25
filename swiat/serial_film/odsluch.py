@@ -20,7 +20,11 @@ W, H = 720, 1280
 
 
 def srodek(d, y, tekst, f, kolor, szer, odstep=1.18, obrys=0):
-    for w in textwrap.wrap(tekst, szer):
+    linie = textwrap.wrap(tekst, szer)
+    naj = max((d.textbbox((0, 0), w, font=f)[2] for w in linie), default=0)
+    if naj > W - 50:                                                             # za szeroki napis: ta sama czcionka, mniejszy rozmiar
+        f = ImageFont.truetype(f.path, int(f.size * (W - 50) / naj))
+    for w in linie:
         b = d.textbbox((0, 0), w, font=f)
         d.text(((W - b[2]) / 2, y), w, font=f, fill=kolor, stroke_width=obrys, stroke_fill=(0, 0, 0))
         y += int(f.size * odstep)

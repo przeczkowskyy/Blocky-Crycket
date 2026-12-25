@@ -51,7 +51,7 @@ tags: [marketing, serial, scenariusz, tiktok, instagram, brainrot, blender]
 | **1. The Gate Took My Dad** · film opublikowany | świeczki, babcia w burzy, łapa z pręgami | tata żyje, a babcia o tym wie | WHY IS HE HIDING? |
 | **2. My Dad Knocks Three Times** · film gotowy | babcia zabija dziurę gwoździami, w nocy puka slime, który powtarza wszystko, co usłyszy | „He can never know I have a son.” | WHO HEARD THAT? |
 | **3. My First Boss Fight** · dźwięk gotowy, obraz czeka na kartę | druga strona bramy, siedem świeczek taty, walka przegrana w sekundę | „He is hiding **you**.” | WHO IS GRANDMA? |
-| **4. My Grandma Is Level 99** · scenariusz | babcia robi z trzech wilków jeden sweter; skrzynia, medal i zdjęcie | babcia wyszkoliła tatę, największego bohatera królestwa | WHERE IS MY MOM? |
+| **4. My Grandma Is Level 99** · scenariusz i dźwięk do odsłuchu | babcia robi z trzech wilków jeden sweter; skrzynia, medal i zdjęcie | babcia wyszkoliła tatę, największego bohatera królestwa | WHERE IS MY MOM? |
 | **5. My Sword Is Made of the Gate** · scenariusz | miecz z deski, losowanie w kuźni, rewanż ze Strażnikiem wygrany jednym palcem | Strażnik pilnował nie bramy, tylko drzwiczek | WHAT'S BEHIND THE DOOR? |
 | **6. Ten Steps Away** · scenariusz | puste drzewo pełne rysunków, po jednym na każdy dzień | tata przez siedem lat był dziesięć kroków stąd | DID YOU SEE HIM? |
 | **7. It Called Me Dad** · scenariusz | z jajka wychodzi wydra i mówi do Crycketa „Dada” | jak można odejść od kogoś, kogo się kocha | WOULD YOU GO? |

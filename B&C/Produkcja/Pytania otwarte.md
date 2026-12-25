@@ -3082,4 +3082,5 @@ Rozstrzyga: D-345
 Gra: wspolne
 
 Szczegóły: tabela sezonu, prawda o postaciach i plan są w [[Serial — Dad Went to Get Milk (scenariusz, propozycja)]], a każdy odcinek ma własną notatkę z ujęciami. Przyjęcie historii nie uruchamia produkcji: przed każdym filmem i tak jest dźwięk do odsłuchu. Koszt całej siódemki to ok. 200–230 kredytów na dźwięk, ok. 40 godzin pracy agenta i 21–27 godzin karty graficznej nocami. Nie mamy jeszcze liczb ze zwykłego ruchu, dlatego agent radzi robić po jednym filmie.
+**Dopisek 2026-12-25 04:45 (noc, bez odpowiedzi Karola, w duchu D-301):** agent przygotował sam dźwięk odcinka 4 do odsłuchu, bo jest potrzebny i w (a), i w (b); mieści się w stałej zgodzie na dźwięk. Historii sezonu nie przyjmuje za Karola, pytanie zostaje otwarte.
 **Odpowiedź:**

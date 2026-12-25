@@ -6,6 +6,13 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-25 04:50 · Claude Code u Karola (serial: dźwięk odcinka 4 do odsłuchu; nic w grze)
+- **Po co:** karta graficzna i większość pamięci należą do rana do Sagi, a dźwięk powstaje bez nich. Karol może rano od razu posłuchać następnego odcinka.
+- **Zrobione:** ścieżka „My Grandma Is Level 99” (82 s): te same głosy lektora, babci, Strażnika, Blocky'ego i taty, walka w rytmie maszyny do szycia, duma, która potyka się na „milkman”, i kołysanka przy zdjęciu mamy. Dwa zdania uproszczone, żeby były zrozumiałe na telefonie.
+- **Sprawdzone bez uszu:** każde zdanie jest co najmniej 8 dB głośniejsze od tła, głosy różnią się głośnością najwyżej o 3 dB, a rozpoznawanie mowy zrozumiało w miksie wszystkie kwestie. Brzmienie i aktorstwo ocenia Karol.
+- **Koszt:** ok. 39 kredytów na dźwięk (stała zgoda). Historia odcinków 4–10 dalej czeka na decyzję Karola ([[Pytania otwarte]], pytanie 290).
+- **Pliki:** `swiat/serial_film/` (`czasy4.py`, `dzwiek4.py`, `odsluch4.py`, `odsluch.py`, `README.md`), [[Serial — odcinek 4, My Grandma Is Level 99 (scenariusz, propozycja)]], [[Zadania]].
+
 ## 2026-12-25 04:12 · Claude Code u Karola (marketing: zapowiedź „OUT NOW” i jedna lista na dzień premiery; nic w grze)
 - **Po co:** gra ma być publiczna ok. 27.12, a gotowa zapowiedź kończy się napisem „COMING SOON”, więc w dniu premiery byłaby nieaktualna.
 - **Zrobione:** druga wersja zapowiedzi „In this town” z planszą „OUT NOW, PLAY FREE ON ROBLOX, SEARCH: CATCRAFTIA”. Reszta filmu bez zmian. Czeka na ocenę w zakładce Marketing; wrzucić dopiero po publikacji gry.
