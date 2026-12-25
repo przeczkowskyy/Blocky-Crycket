@@ -86,6 +86,13 @@ tags: [marketing, film, blender, serial, know-how, pipeline]
 - **Łapa, która nie sięga, staje w pół drogi.** W ujęciu 2 miała zakryć Blocky'emu buzię, a zakryła oko. Zanim poprawi się punkt celu, sprawdzić zasięg: skręcić tułów barkiem do przodu i podsunąć postać.
 - **W zbliżeniu policzyć położenie oczu w kadrze** na początku, w środku i na końcu ujęcia. Głowa rusza się, a jedno oko potrafi wyjść za krawędź tylko na sekundę.
 - **Zero włosów na małej bryle wyłącza cały Blender bez komunikatu.** `film.py` pomija teraz taką bryłę.
+- **Szarpnięcia wyłapuje test, nie oko.** `skoki1.py` porównuje ruch każdej części w jednej klatce z klatkami obok. Znalazł szalik, który przeskakiwał w 32. klatce pierwszego ujęcia, i łapę, która zasłaniała buzię w dwie klatki. Uderzenia i kłapnięcia też wypisuje, więc wynik trzeba przeczytać, a nie poprawiać wszystko.
+- **Dwa ruchy łączyć wagą, nie warunkiem.** „Do tej chwili jedna krzywa, potem druga” daje skok. Płynne przejście z wagą od 0 do 1 daje jeden ruch.
+- **Hak ma być widoczny, nie tylko zapisany w scenariuszu.** Blocky wiszący na szaliku był w pierwszym ujęciu cały schowany za głową kota. Teraz fruwa nad uchem jak latawiec. Przy każdym ujęciu zapytać: co tu jest żartem i czy widać to na miniaturze pierwszej klatki.
+- **Pyłki i świetliki tylko za aktorem.** Jasna kropka między oczami wygląda jak trzecie oko i psuje najbardziej wzruszające ujęcie.
+- **Kierunek patrzenia sprawdzić na klatce.** Gdy kamera stoi po drugiej stronie, znak kąta się odwraca: Blocky w dwóch ujęciach odwracał się od kota zamiast do niego.
+- **Twarze i napisy liczy `oczy1.py`:** oko ucięte krawędzią kadru, zasłonięte bronią albo łapą, pyszczek pod napisem.
+- **Jasność porównywać z poprzednim odcinkiem,** na klatkach po obróbce koloru (średnia i mediana środka kadru). Za ciemne ujęcia rozjaśniać światłem w scenie, a nie korekcją.
 
 ## Scenariusze: lekcje z pisania całego sezonu (25.12.2026)
 - **Czas liczy skrypt.** Liczba słów podzielona przez zmierzone tempo głosu plus pauzy: narrator 2,75 słowa na sekundę, Crycket 2,6, babcia i tata 2,3, Blocky 2,0, Strażnik 1,8. Kwestia, która nie mieści się w ujęciu, wychodzi od razu, a nie dopiero przy nagraniu.

@@ -1279,8 +1279,8 @@ def main():
     kd = os.path.join(kat, "u%02d" % kn)
     os.makedirs(kd, exist_ok=True)
     sc = bpy.context.scene
-    t0, ile = time.time(), 0
-    for k in kl or range(1, N + 1):
+    t0, ile, co = time.time(), 0, int(opcja("--co", "1"))                                            # --co 3: szybki podgląd ruchu (podglad1.py)
+    for k in kl or sorted({*range(1, N + 1, co), N}):
         plik = os.path.join(kd, "%04d.png" % (k + przes))
         if not kl and os.path.exists(plik) and os.path.getsize(plik) > 5000:
             continue

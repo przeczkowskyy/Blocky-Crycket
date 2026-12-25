@@ -6,6 +6,13 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-25 04:05 · Claude Code u Karola (serial: trzy testy filmu bez renderu i poprawki odcinka 3; nic w grze)
+- **Po co:** karta graficzna wciąż liczy film Sagi, a odcinek 3 ma być gotowy zaraz po jej zwolnieniu. Błędy ruchu i kadru znajdują teraz trzy nowe testy na procesorze, zanim ruszy dwugodzinny render.
+- **Poprawione w odcinku 3:** slime Blocky w pierwszym ujęciu lata za kotem jak latawiec (wcześniej w ogóle nie było go widać), szalik nie przeskakuje, twarz Strażnika zostaje w kadrze przy „Run, little one”, Blocky nie wchodzi w nogę ani w łapę kota i patrzy na niego, a nie w bok, oczy kota nie są ucięte krawędzią, a pyłki nie zasłaniają twarzy.
+- **Nowe narzędzia (działają też dla następnych odcinków):** `skoki1.py` (szarpnięcia ruchu i kamery), `oczy1.py` (twarze ucięte, zasłonięte albo pod napisem), `podglad1.py` (małe klatki co kilka sztuk, arkusz ruchu na ujęcie). Kolejność testów opisana w `swiat/serial_film/README.md`.
+- **Zostało:** podgląd całego odcinka w małych klatkach po 7:00 (do tej godziny komputer oddany sesji Sagi), potem właściwy render na karcie.
+- **Pliki:** `swiat/serial_film/` (`skoki1.py`, `oczy1.py`, `podglad1.py`, `README.md`, `odcinek2.py`), [[Filmy w Blenderze — jak je robimy]].
+
 ## 2026-12-25 02:40 · Claude Code u Pawła (Crycket 11: cała pętla gry działa w Studio; nic w BLOCKY & CRYCKET)
 - Osobna gra [[Crycket 11]] ma lobby, sklepy, trening, trzy strefy, skille i zwierzaki; szczegóły w jej własnym sejfie `Crycket11/Sejf`. Gra nieopublikowana.
 
