@@ -2,16 +2,16 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-25T10:45:11+01:00",
+ "aktualizacja": "2026-12-25T11:17:44+01:00",
  "prace": [
   {
    "id": "muzyka-swieta",
    "tytul": "Muzyka krain: naprawa ciszy i świąteczne wersje",
    "stan": "w_toku",
-   "etap": "Muzyka gotowa, czeka na odsłuch Karola",
+   "etap": "polowa proby w grze gotowa, reszta po zwolnieniu komputera",
    "start": "2026-12-25T10:38:58+01:00",
-   "koniec_szacowany": "2026-12-25T14:30:00+01:00",
-   "aktualizacja": "2026-12-25T10:45:11+01:00",
+   "koniec_szacowany": "2026-12-25T13:30:00+01:00",
+   "aktualizacja": "2026-12-25T11:17:44+01:00",
    "obszary": [
     "swiat/dzwiek_gra/**",
     "assets/audio/**",
