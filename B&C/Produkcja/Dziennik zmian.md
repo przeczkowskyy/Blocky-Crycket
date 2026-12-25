@@ -94,6 +94,14 @@ Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i n
 - **Promocja (propozycja agenta, po pytaniach Karola o promocję odcinka 1):** przed premierą gry cel „więcej obserwujących”, od dnia premiery „więcej wizyt na stronie” z linkiem do gry; odbiorcy z krajów anglojęzycznych, 18–34 lata, zainteresowani grami. Szczegóły w [[Wyniki klipów]].
 - **Lekcje zapisane:** [[Filmy w Blenderze — jak je robimy]] (przygotowanie filmu bez karty, wykrywacz podający, co widać w kadrze) i `swiat/serial_film/README.md`.
 
+## 2026-12-25 11:55 · Claude Code u Pawła (nowy Serpent i Armadillo na chwilę w Studio, cofnięte; gra nieopublikowana)
+- **Co się stało:** agent podmienił dwa potwory w Studio za wcześnie, przed wyraźną zgodą Pawła na podmianę. Paweł: „czemu podmieniłeś przeciwników już”, „serpent jest czarny, a nie zielony, jak był”.
+- **Cofnięte na polecenie Pawła:** oba mają w Studio stare modele, sprawdzone w Play. Zasoby 126282807612626 i 136692755005751 zostały na koncie, gra ich nie używa.
+- **Przyczyna czerni:** eksport z `swiat/las_potwory_candy/` miesza kolory palety z daleka i nie robi świecących części jako Neon. Prawdopodobnie dlatego nowe potwory Lasu też wyszły 16.12 prawie czarne (D-296).
+- **Na przyszłość:** potwory Bagna i Dżungli eksportować drogą Pustyni i Gór (`swiat/pustynia_potwory/do_gry/eksport_blender.py`), a kolory pokazać Pawłowi w świetle gry przed podmianą.
+- **Uwagi Pawła do makiety v3:** Armadillo i Serpent dobre; goryl do przerobienia (za dużo ostrych trójkątów); Mire Guardian lekko, barwy bardziej bagienne; Hut Toad, Logsnap i Bubbler mniej kolców; Bubbler łagodniejsza twarz. Agent robi wersję 4.
+- **Pliki:** `swiat/las_potwory_candy/zasoby.json`, [[Zadania]].
+
 ## 2026-12-25 11:40 · Claude Code u Pawła (siedem potworów Bagna i Dżungli groźniejszych — makieta v3; nic w grze)
 - **Paweł (25.12, czat):** pancernik, goryl i wąż mają być „bardziej epickie, groźniejsze”, tak samo Bubbler, Logsnap, Hut Toad i Mire Guardian; „nie dodawaj niczego”. Status: `propozycja`, czeka na jego akceptację.
 - **Zrobione:** nowe sylwetki, wąskie świecące oczy, kły i kolce; ozdoby z wersji 2 zdjęte. Croaklet, Snapbloom i Curltail zostają z wersji 2.

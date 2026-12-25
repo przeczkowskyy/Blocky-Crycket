@@ -9,7 +9,7 @@
     "moderacja": "Approved",
     "use": true
   },
-  "opis": "Zasoby Model z siatkami nowych potworów Lasu (D-294; GLB z swiat/postacie/wynik/candy_<id>/) wgrane przez Studio. Pisze swiat/las_potwory_candy/wdroz.py — nie edytować ręcznie.",
+  "opis": "Zasoby Model z siatkami nowych potworów Lasu, Bagna i Dżungli (D-294; GLB z swiat/postacie/wynik/candy_<id>/) wgrane przez Studio. Pisze swiat/las_potwory_candy/wdroz.py — nie edytować ręcznie.",
   "zgoda": "Karol 2026-11-14: modele i materiały do gry B&C bez pytania, póki gra jest w testach",
   "muchomornik": {
     "etap": "zasob",
@@ -48,6 +48,26 @@
     "czas": "2026-12-16 21:49",
     "operacja": "67642063-6fc3-48f5-9e08-3c27e4749859",
     "asset": "100880096176877",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "pancernik_ruin": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/candy_pancernik_ruin/pancernik_ruin_candy_kawalki.glb",
+    "sha256": "c40fcb14e23f2d0c3855370906b2bf73e073d9dba3c08b2e086accb79a105c12",
+    "czas": "2026-12-25 11:45",
+    "operacja": "a531b07c-385d-4177-b368-f50b0ae0c4ff",
+    "asset": "126282807612626",
+    "moderacja": "Approved",
+    "use": true
+  },
+  "waz_stu_lian": {
+    "etap": "zasob",
+    "plik": "swiat/postacie/wynik/candy_waz_stu_lian/waz_stu_lian_candy_kawalki.glb",
+    "sha256": "e2d74585c7e7de646f432fb735da43d55583e53889e7892f96fffb2d3697fd8e",
+    "czas": "2026-12-25 11:45",
+    "operacja": "8fdbdcc3-aa06-4c84-bd1b-c990c02f335f",
+    "asset": "136692755005751",
     "moderacja": "Approved",
     "use": true
   }

@@ -62,6 +62,8 @@ Kolejność: najpierw Forest Slime i próba walki w Play (`swiat/test_walki2/tes
 
 **Stan 16.12.2026:** Forest Slime wdrożony i sprawdzony w dwóch walkach w Play (mag, poziom 10): tekstury, miny (oczy zamknięte, uśmiech), trafienie, blok i upadek działają. W trybie Edit szablon stoi w pozie spoczynku, więc widać naraz wszystkie warianty oczu i ust; klipy chowają je dopiero w grze. Błąd konsoli „Failed to upload TexturePack… Asset 5” pojawia się w Play niezależnie od potworów (w `TestWalki2` i `ReplicatedStorage` nie ma żadnego `SurfaceAppearance`).
 
+**Pułapka (25.12.2026):** ten eksport daje w grze modele prawie czarne. Paleta 32 × 32 px miesza się z daleka (UV nie stoi w środku komórki), a świecenia nie są siatkami Neon. Nowe potwory eksportuj drogą `swiat/pustynia_potwory/do_gry/eksport_blender.py` (jak Pustynia i Góry).
+
 ## Jak przerobić kolejną krainę
 
 Na przykładzie Bagna i Dżungli. Nowy folder `swiat/<kraina>_potwory_candy/`, obecne pliki w `swiat/postacie/` tylko do czytania.
