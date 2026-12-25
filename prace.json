@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-25T16:31:52+01:00",
+ "aktualizacja": "2026-12-25T16:35:52+01:00",
  "prace": [
   {
    "id": "serial-odc3-obraz",
@@ -22,10 +22,10 @@
    "id": "wielki-przeglad",
    "tytul": "Przegląd przed premierą: szybsze wczytywanie gry",
    "stan": "w_toku",
-   "etap": "Porównanie Studio z GitHubem, potem płynność i tłok w mieście",
+   "etap": "Duza proba gry: czesc bez walk, walki po zamrozeniu",
    "start": "2026-12-25T12:05:47+01:00",
-   "koniec_szacowany": "2026-12-25T19:30:00+01:00",
-   "aktualizacja": "2026-12-25T16:01:56+01:00",
+   "koniec_szacowany": "2026-12-25T20:00:00+01:00",
+   "aktualizacja": "2026-12-25T16:35:52+01:00",
    "obszary": [
     "src/client/PreloadUI.client.luau",
     "src/client/DoczytywanieZasobow.client.luau",
