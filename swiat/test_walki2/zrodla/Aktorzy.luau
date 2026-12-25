@@ -1018,6 +1018,11 @@ function Aktorzy.nowy(klucz: string, cfZiemi: CFrame, opcje: any?)
 end
 
 function Aktor:maKlip(akcja: string): string?
+	-- 25.12.2026 (D-342, D-345): z tarczą w łapie blok gra klip tarczy (aktorzy.py „tarcza”), bez niej paradę bronią
+	local kt = self.wpis.klipyTarczy
+	if kt and type(kt[akcja]) == "string" and self.model:GetAttribute("TarczaKowala") then
+		return kt[akcja]
+	end
 	return Aktorzy.klip(self.klucz, akcja, self.rodzajBroni)
 end
 

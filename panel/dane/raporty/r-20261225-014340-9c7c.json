@@ -1,0 +1,23 @@
+{
+ "id": "r-20261225-014340-9c7c",
+ "tytul": "Sześć tarcz, blok tarczą i łuk widoczny w walce",
+ "opis_md": "Bronie i tarcze z zamówienia są już wszystkie w Studio. Doszło sześć nowych tarcz i dwa nowe ruchy w walce.\n\n- **Łuk:** gdy Zwiadowca czeka na turę, trzyma łuk przed sobą. Wcześniej ciało zasłaniało go prawie całkiem.\n- **Blok:** Wojownik podnosi tarczę i odpycha cios. Wcześniej machał bronią, a tarcza zostawała przy kolanie.\n- **Tarcze:** Muszla, Pancernik, Zegar, Mur Kopczyków, Skrzydło Smoka i Ster Okrętu.\n- **Bez zmian:** statystyki, szanse i czas walki.\n- **Słabsze miejsce:** tarcza LIONHEART w bloku stoi trochę bokiem. Jest na liście zadań.\n- **Na telefonie nikt tego nie sprawdzał.** Warto to zrobić przed publikacją gry.",
+ "kto": "Claude (Paweł)",
+ "czas": "2026-12-25T01:43:40+01:00",
+ "rodzaj": "informacja",
+ "komponenty": [
+  {
+   "typ": "studio",
+   "cel": "Workspace/TestWalki2",
+   "etykieta": "Walka"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg",
+  "zrzut_2.jpg",
+  "zrzut_3.jpg",
+  "zrzut_4.jpg",
+  "zrzut_5.jpg"
+ ],
+ "gra": "bc"
+}

@@ -494,6 +494,8 @@ def moduly_danych():
             # D-222: klipy i punkty według rodzaju broni w łapie (aktorzy.py „bronie”; rodzaj: kot_bronie.py)
             "klipyBroni": {r: {a: k for a, k in v.items() if a != "punkty"} for r, v in bronie_aktora(w).items()},
             "punktyBroni": {r: dict(v["punkty"]) for r, v in bronie_aktora(w).items() if v.get("punkty")},
+            # 25.12.2026 (D-342): klipy z tarczą w łapie (aktorzy.py „tarcza”)
+            "klipyTarczy": dict(w.get("tarcza") or {}),
         }
         geo = geometria_ciosu(d)
         tabela["aktorzy"][w["klucz"]].update(geo)

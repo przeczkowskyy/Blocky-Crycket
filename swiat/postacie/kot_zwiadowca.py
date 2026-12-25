@@ -23,8 +23,8 @@ pocisk leci z broni (odtwarzacz walki, choreografia „pocisk”):
                     sięga po cięciwę (kl. 8) i naciąga ją do policzka (kl. 12), przytrzymanie z drżeniem (kl. 12–17),
                     WYPUSZCZENIE strzały kl. 18: prawa łapa odskakuje do tyłu, łuk drga; powrót (kl. 22–30)
   strzal_luk        „Zatruta strzała” z łuku 1,4 s: to samo dłużej, z drżeniem naciągu, WYPUSZCZENIE kl. 27
-  idle_luk, chod_luk  łuk pionowo w lewej łapie z boku ciała, na wysokości pasa i biodra, lekko przed bokiem, cięciwa
-                    od strony ciała, ogon za kotem; w chodzie łuk kołysze się z krokiem (bez przechyłu w nogi i ogon)
+  idle_luk, chod_luk  poza gotowości (25.12.2026): kot stoi bokiem, głowa do celu, lewa łapa trzyma łuk pionowo przed sobą na
+                    wysokości piersi, po stronie kamery walki, cięciwa od strony ciała; w chodzie łuk lekko kołysze się z krokiem
   atak_ciecie       nóż — cięcie (klip cięcia Kota-Wojownika, kot_wojownik.atak)
 
     python -B swiat/postacie/kot_zwiadowca.py --kontrola [--rasy czlowiek,elf]
@@ -67,18 +67,18 @@ def poza_bazowa(p, nogi_proste=False):
 # mamy problem z postawą łucznika” — łuk wisiał nisko z tyłu przy nodze i ogonie, w ataku był przed brzuchem, a kot nie
 # naciągał cięciwy). Łuk w LEWEJ łapie prowadzi środek chwytu (KW.luk_w_chwycie), nie nadgarstek: korekta chwytu
 # „luk” odsuwa łuk o 0,33 studa od nadgarstka. Prawa łapa pusta (z łukiem nie ma procy).
-# Spoczynek: łuk pionowo z boku ciała, środek chwytu na wysokości pasa i biodra (y 1,33; bark 1,70), lekko przed bokiem
-# (z 0,3), lico na zewnątrz i do przodu, cięciwa od strony ciała; ogon odsunięty do tyłu (dawniej wznosił się przy
-# lewym boku — tam, gdzie wisi łuk). Łapy kota sięgają 0,62 studa, więc chwyt nie może być niżej i dalej z przodu.
-# Od 3.12.2026 (pięść na majdanie — chwyty.py „luk”: przedramię prostopadle do łuku, lico od wnętrza łapki) łapa
-# trzyma łuk z przedramieniem do przodu i łokciem przy boku; łuk z boku ciała, cięciwa od strony ciała.
-# (dobrane przeszukaniem 3.12.2026: cięciwa ≥ +0,10 od głowy, łuk ≥ +0,03 od przedramienia, nadgarstek zgięty ≤ 25°)
-# 24.12.2026 (D-345, Paweł: „zwrócić uwagę na trzymanie łuku”): poza dobrana razem z chwytem modelu chwyty.LUK_W_LAPIE
-# (jeden dla wszystkich łuków). `os` i `przod` opisują dalej chwyt RODZAJU (z niego liczą się klipy), a model łuku jest
-# względem niego obrócony, dlatego liczby wyglądają na skos, choć łuk w łapie stoi: 14° od pionu w spoczynku i 15°
-# w chodzie. Przeszukanie i bramki (głowa, tułów, zbroja, ziemia; 30 łuków, 3 rasy): swiat/postacie/luki_trzymanie.py.
-# Dawna poza (3.12.2026): chwyt (1.2, 1.42, 0.47), os (0.32, 1, 0.1), przod (0.25, 0, -0.18), biegun (1.35, -1, -1).
-LUK_SPOCZYNEK = dict(chwyt=(1.24, 1.53, 0.5), os=(0.48, 0.84, -0.26), przod=(0.8, -0.54, -0.28), biegun=(1.2, -0.8, -1.3))
+# Spoczynek i chód od 25.12.2026 = POZA GOTOWOŚCI: łuk z boku ciała (3.12 i 24.12.2026) zasłaniał kot, bo kamera walki stoi
+# za nim po jego prawej stronie. Teraz kot stoi bokiem jak w naciągu (LUK_GOTOWOSC: biodra i tułów razem −100°, głowa z powrotem
+# do celu), a lewa łapa trzyma łuk pionowo przed sobą na wysokości piersi: z obu kamer walki widać co najmniej 60% tego, co
+# przy pełnym naciągu. Mniejszy obrót nie wystarcza: łapa sięga 0,62 studa, więc przy −65° łuk wystaje przed głowę i zbroję
+# w ok. 1/3, a z przodu zasłania pysk. Tułów w spoczynku nie jest pochylony (pochyl 0), bo przy obróconych biodrach pochylenie
+# przesuwa głowę w stronę łuku. `os` i `przod` opisują chwyt RODZAJU (z niego liczą się klipy), a model łuku jest względem niego
+# obrócony (chwyty.LUK_W_LAPIE, D-345), dlatego liczby wyglądają na skos: łuk w łapie stoi 14° od pionu w spoczynku i 15° w chodzie.
+# Przeszukanie, bramki (głowa, tułów, zbroja, ziemia, widoczność; wszystkie łuki, 3 rasy) i dawne pozy: luki_trzymanie.py.
+LUK_SPOCZYNEK = dict(chwyt=(-0.816, 1.539, 1.069), os=(0.065, 0.944, 0.322), przod=(0.366, -0.323, 0.873), biegun=(0.364, -1.907, 0.674))
+# obrót ciała w pozie gotowości (stopnie wokół pionu; pochyl = pochylenie tułowia do przodu); dodawany też do póz wariantów
+# (_z_ogon_luku), a w upadku wygaszany (UPADEK_LUK_OBROT)
+LUK_GOTOWOSC = dict(biodra=-43.0, tulow=-57.0, pochyl=0.0)
 PRAWA_LUZEM = dict(cel=(-0.4, -0.43, 0.18), palce=(-0.1, -1, 0.15), wnetrze=(1, 0, 0.2))
 OGON_LUK = dict(Tail=(24, 50, 0), TailTip=(-10, 0, 0))
 # dawne ułożenie łuku przy boku (D-222, 2.12.2026) — zostaje w środku wariantów klipów wspólnych (_warianty_z_lukiem)
@@ -89,15 +89,37 @@ LEWA_LAPA = ("LeftUpperArm", "LeftLowerArm", "LeftHand")
 ODDECH_LUK = tuple(("Tail", "obrot", (0, 8, 3), 1, 0.0, None) if c[0] == "Tail" else
                    ("TailTip", "obrot", (0, 8, 6), 1, 0.3, None) if c[0] == "TailTip" else c
                    for c in KW.ODDECH if c[0] not in LEWA_LAPA)
-KROKI_LUK = tuple(c for c in KW.KROKI if c[0] not in LEWA_LAPA + ("Tail", "TailTip")) + (
+KROKI_LUK = tuple(c for c in KW.KROKI if c[0] not in LEWA_LAPA + ("Tail", "TailTip") and c[:4] != ("UpperTorso", "obrot", (4, 0, 0), 2)) + (
     ("Tail", "obrot", (0, 10, 3), 1, 0.2, None), ("TailTip", "obrot", (0, 12, 6), 1, 0.05, None))
+
+
+def _z_gotowoscia(zmiany, ile=1.0):
+    """Zmiany pozy (KM._z) z obrotem gotowości LUK_GOTOWOSC (razy `ile`) dodanym do bioder, tułowia i (z powrotem) głowy."""
+    g, d = LUK_GOTOWOSC, dict(zmiany)
+    for n, kat in (("LowerTorso", g["biodra"]), ("UpperTorso", g["tulow"]), ("Head", -g["biodra"] - g["tulow"])):
+        if n in d:
+            v = d[n]
+            o = v.get("obrot", (0, 0, 0)) if isinstance(v, dict) else v
+            o = (o[0], o[1] + ile * kat, o[2])
+            d[n] = dict(v, obrot=o) if isinstance(v, dict) else o
+    return d
+
+
+def _prawa_luzem(**zmiany):
+    """PRAWA_LUZEM (osie kota patrzącego prosto) obrócona z tułowiem gotowości."""
+    a = math.radians(LUK_GOTOWOSC["biodra"] + LUK_GOTOWOSC["tulow"])
+    return {k: (v[0] * math.cos(a) + v[2] * math.sin(a), v[1], v[2] * math.cos(a) - v[0] * math.sin(a)) for k, v in dict(PRAWA_LUZEM, **zmiany).items()}
+
+
+KROK_TULOW = (2.0, 1.0)                 # pochylenie tułowia w chodzie z łukiem: kołysanie i stałe (stopnie)
+KROK_LUKU = (0.04, 4.0)                 # kołysanie łuku w chodzie: do przodu (studa) i pochylenie (stopnie)
 
 
 def poza_bazowa_luk(p, nogi_proste=False):
     nogi = {} if nogi_proste else dict(LeftUpperLeg=(-6, 0, 4), RightUpperLeg=(-6, 0, -4), LeftLowerLeg=(10, 0, 0),
                                        RightLowerLeg=(10, 0, 0))
-    pz = _poza(p, dict(UpperTorso=(3, 0, 0), Head=(-2, 0, 0), **dict(OGON_LUK, **nogi)))
-    KW.prawa_lapka(p, pz, **PRAWA_LUZEM)
+    pz = _poza(p, _z_gotowoscia(dict(LowerTorso=(0, 0, 0), UpperTorso=(LUK_GOTOWOSC["pochyl"], 0, 0), Head=(-2, 0, 0), **dict(OGON_LUK, **nogi))))
+    KW.prawa_lapka(p, pz, **_prawa_luzem())
     KW.luk_w_chwycie(p, pz, **LUK_SPOCZYNEK)
     return pz
 
@@ -115,14 +137,15 @@ def _klatka_luku(p, ruch):
 
 
 def spoczynek_i_chod_luk(p):
-    """idle_luk (oddech: chwyt unosi się o 0,012) i chod_luk (łuk pionowo z boku kołysze się z krokiem: ±0,08 do
-    przodu, ±6°, podskok 0–0,06 dwa razy na cykl)."""
-    KW.spoczynek_i_chod(p, poza_bazowa_luk, nazwy=("idle_luk", "chod_luk"), oddech=ODDECH_LUK, kroki=KROKI_LUK,
+    """idle_luk (oddech: chwyt unosi się o 0,012) i chod_luk (łuk pionowo przed kotem kołysze się z krokiem:
+    KROK_LUKU, podskok 0–0,06 dwa razy na cykl)."""
+    KW.spoczynek_i_chod(p, poza_bazowa_luk, nazwy=("idle_luk", "chod_luk"), oddech=ODDECH_LUK,
+                        kroki=KROKI_LUK + (("UpperTorso", "obrot", (KROK_TULOW[0], 0, 0), 2, 0.1, (KROK_TULOW[1], 0, 0)),),
                         klatka_idle=_klatka_luku(p, lambda t: (0.0, 0.012 * math.sin(2 * math.pi * (t + 0.25)), 0.0,
                                                                0.0)),
                         klatka_chodu=_klatka_luku(p, lambda t: (0.0, 0.03 + 0.03 * math.sin(4 * math.pi * t),
-                                                                0.08 * math.sin(2 * math.pi * t),
-                                                                6.0 * math.sin(2 * math.pi * t))))
+                                                                KROK_LUKU[0] * math.sin(2 * math.pi * t),
+                                                                KROK_LUKU[1] * math.sin(2 * math.pi * t))))
 
 
 def atak(p, dl=20):
@@ -326,8 +349,9 @@ LUK_V3_PO = dict(cel=(-0.15, 1.35, -1.08), palce=(0.0, -1.0, 0.1), wnetrze=(1.0,
 LUK_V3_ODSKOK = (-0.12, 0.06, -0.12)
 LUK_V3_DRGA = dict(chwyt=(0.0, 0.02, 0.04), alfa=5.0)
 LUK_V3_SIEGA = 0.05                 # przy sięgnięciu nock 0,05 bliżej łuku (cięciwa dochodzi do łapy, potem naciąg)
-# klatka pośrednia obrotu (wejście i powrót): kot obraca się bokiem RAZEM z łukiem ze spoczynku
-LUK_V3_OBROT = dict(th=-50.0, glowa=(-6.0, 50.0, -8.0), prawa=(-0.5, -0.4, 0.1), mieszaj=0.0, luk_przes=(0.0, 0.0, 0.0))
+# klatka pośrednia (wejście i powrót), w połowie drogi z pozy gotowości do naciągu: biodra th, tułów ut, łuk zmieszany
+# z obu ułożeń (mieszaj); `prawa` w osiach kota patrzącego prosto, jak PRAWA_LUZEM
+LUK_V3_OBROT = dict(th=-65.0, ut=(3.0, -28.0, 0.0), glowa=(-11.0, 96.0, -14.0), prawa=(-0.4, -0.4, 0.1), mieszaj=0.5, luk_przes=(0.0, 0.0, 0.0))
 # dawne nazwy (testy, plansze): linia strzały
 LINIA_X, LINIA_Y = LUK_V3["AX"], LUK_V3["AY"]
 
@@ -377,10 +401,10 @@ def prawa_na_cieciwie(p, pz, dz=0.0, przes=(0.0, 0.0, 0.0)):
 
 
 def luk_obrot(p, pz):
-    """Łuk w klatce pośredniej obrotu: ułożenie ze spoczynku obrócone z tułowiem, zmieszane z ułożeniem v3 (mieszaj)
-    i przesunięte (luk_przes) — łuk mija tułów w drodze z boku przed pierś."""
+    """Łuk w klatce pośredniej: ułożenie z pozy gotowości obrócone z tułowiem, zmieszane z ułożeniem v3 (mieszaj)
+    i przesunięte (luk_przes)."""
     wo, v = LUK_V3_OBROT, LUK_V3
-    r = _obrocone(LUK_SPOCZYNEK, wo["th"])
+    r = _obrocone(LUK_SPOCZYNEK, wo["th"] + wo["ut"][1] - LUK_GOTOWOSC["biodra"] - LUK_GOTOWOSC["tulow"])
     o3 = _os_luku_v3(v["alfa"], v["beta"])
     F = _lico_v3(o3)
     c3 = (v["AX"] - 0.5 * F[0], v["AY"] - 0.5 * F[1], v["GZ"])
@@ -400,11 +424,11 @@ def strzal_luk(p, dl=42, nazwa="strzal_luk", czasy=(0, 5, 11, 17, 26, 27, 33, 37
     k = p.klip(nazwa, dl, petla=False)
     c = czasy
     B = KW.baza(p, "idle_luk")             # zaczyna się i kończy w spoczynku z łukiem
-    # wejście: kot obraca się bokiem RAZEM z łukiem (klatka pośrednia: łuk ze spoczynku obrócony z tułowiem o −43°,
-    # wciąż z boku ciała), potem łuk przed pierś przed tułowiem — łuk i cięciwa nie przecinają tułowia
+    # wejście z pozy gotowości: biodra dochodzą do postawy v3, łuk przechodzi do linii strzału (klatka pośrednia:
+    # luk_obrot) cały czas przed ciałem — łuk i cięciwa nie przecinają tułowia
     wo = LUK_V3_OBROT
-    obrot = _z(B, LowerTorso={"obrot": (0, wo["th"], 0)}, UpperTorso=(0, 0, 0), Head=wo["glowa"])
-    prawa_obrot = dict(PRAWA_LUZEM, cel=wo["prawa"])
+    obrot = _z(B, LowerTorso={"obrot": (0, wo["th"], 0)}, UpperTorso=wo["ut"], Head=wo["glowa"])
+    prawa_obrot = _prawa_luzem(cel=wo["prawa"])
     wysuwa = _poza(p, obrot)
     luk_obrot(p, wysuwa)
     KW.prawa_lapka(p, wysuwa, **prawa_obrot)
@@ -506,9 +530,10 @@ OGON_WARIANTOW_RY = OGON_LUK["Tail"][1]
 # (chwyt RODZAJU, jak LUK_SPOCZYNEK); 0 = spoczynek z łukiem, 1 — łuk odsunięty od głowy, 2 — w połowie przewrotu, 3 — leży;
 # UPADEK_LUK_DROGA = (klatka, ułożenie), między klatkami liniowo. Dobrane przeszukaniem (głowa, tułów, zbroja, ziemia,
 # prosty nadgarstek) i sprawdzone na 30 łukach: luki_trzymanie.py, klip upadek_luk.
-UPADEK_LUK = (dict(chwyt=(1.266, 0.559, 0.455), os=(0.568, 0.758, -0.322), przod=(0.701, -0.65, -0.293), biegun=(1.2, -0.8, -1.3)),
-              dict(chwyt=(0.968, 0.623, 0.618), os=(0.289, 0.802, -0.522), przod=(0.301, -0.594, -0.746), biegun=(0.0, -1.0, -0.5)),
+UPADEK_LUK = (dict(chwyt=(1.33, 0.559, 0.52), os=(0.568, 0.758, -0.322), przod=(0.701, -0.65, -0.293), biegun=(1.2, -0.8, -1.3)),
+              dict(chwyt=(1.018, 0.623, 0.618), os=(0.289, 0.802, -0.522), przod=(0.301, -0.594, -0.746), biegun=(0.0, -1.0, -0.5)),
               dict(chwyt=(0.64, 0.69, 0.77), os=(0.14, 0.964, -0.219), przod=(0.965, -0.132, -0.226), biegun=(0.0, -1.0, -0.5)))
+UPADEK_LUK_OBROT = (2, 17)             # klatki, między którymi tułów wraca z obrotu gotowości (LUK_GOTOWOSC) do pozy upadku
 UPADEK_LUK_DROGA = ((0, 0.0), (2, 0.0), (10, 1.0), (24, 1.0), (26, 1.32), (27, 1.4), (30, 2.0), (31, 2.4), (32, 3.0), (60, 3.0))
 
 
@@ -519,16 +544,49 @@ def _luk_w_upadku(p, k):
     do_tulowia = lambda v: KM.razy_wektor(KM._tr(R), v)                                                      # noqa: E731
     ulozenia = (dict(chwyt=do_tulowia(tuple(L["chwyt"][i] - t[i] for i in range(3))), os=KM._n(do_tulowia(L["os"])),
                      przod=KM._n(do_tulowia(L["przod"])), biegun=do_tulowia(L["biegun"])),) + UPADEK_LUK
-    poprz = {}
+    poprz, obrot = {}, {}
     for f in range(k.dlugosc + 1):
         (f0, s0), (f1, s1) = next((a, b) for a, b in zip(UPADEK_LUK_DROGA, UPADEK_LUK_DROGA[1:]) if f <= b[0])
         s = s0 + (s1 - s0) * (f - f0) / float(f1 - f0)
         i = min(int(s), len(ulozenia) - 2)
         pz = KM._poza_klatki(p, k, f)
+        u = min(1.0, max(0.0, (f - UPADEK_LUK_OBROT[0]) / float(UPADEK_LUK_OBROT[1] - UPADEK_LUK_OBROT[0])))
+        pz = _z_gotowoscia(pz, 1.0 - u * u * (3 - 2 * u))
+        for n in ("LowerTorso", "UpperTorso", "Head"):
+            obrot[f, n] = tuple(round(v, 3) for v in pz[n]["obrot"])
         R, t = KM._fk(p, pz)["UpperTorso"]
         m = {q: KM.razy_wektor(R, tuple(a + (b - a) * (s - i) for a, b in zip(ulozenia[i][q], ulozenia[i + 1][q])))
              for q in ("chwyt", "os", "przod", "biegun")}
         KW.luk_w_chwycie(p, pz, **dict(m, chwyt=tuple(m["chwyt"][j] + t[j] for j in range(3))))
+        for n in LEWA_LAPA:
+            poprz[n] = KM._ciaglosc(pz[n]["obrot"], poprz.get(n))
+            k.klucz(f, n, obrot=tuple(round(v, 3) for v in poprz[n]), wyg="liniowo")
+    for (f, n), v in obrot.items():
+        k.klucz(f, n, obrot=v, wyg="liniowo")
+
+
+# Uderzenie z góry z łukiem (25.12.2026): w pozie gotowości lewy bark jest z przodu, więc przy pochyleniu tułowia łapa sztywno
+# niesiona przez tułów wbijała dół długich łuków w ziemię (do 0,18). Łuk przechyla się o połowę tego, co tułów, a chwyt nie
+# schodzi poniżej LUK_NAJNIZEJ (połowa najdłuższego łuku): łapa unosi się w barku, wyprostowana tak samo.
+LUK_NAJNIZEJ = 1.27
+
+
+def _luk_nad_ziemia(p, k):
+    """Lewa łapa w każdej klatce klipu k: chwyt łuku tam, gdzie niesie go tułów (nie niżej niż LUK_NAJNIZEJ), oś i lico w połowie
+    między spoczynkiem a tym, co daje tułów."""
+    poprz, g = {}, KW.chwyt_luku_w_dloni(p)
+    pol = lambda a, b: KM._n(tuple(u + v for u, v in zip(KM._n(a), KM._n(b))))                               # noqa: E731
+    for f in range(k.dlugosc + 1):
+        pz = KM._poza_klatki(p, k, f)
+        W = KM._fk(p, pz)
+        (R, t), bark = W["LeftHand"], W["LeftUpperArm"][1]
+        x, y, z = (t[i] + KM.razy_wektor(R, g)[i] - bark[i] for i in range(3))
+        os_, lico, _nadgarstek = KW.os_luku(p, k, f)
+        d = y + bark[1] - LUK_NAJNIZEJ
+        wys = LUK_NAJNIZEJ + 0.5 * (d + math.sqrt(d * d + 0.003))
+        s = math.sqrt(max(0.0, x * x + y * y + z * z - (wys - bark[1]) ** 2) / (x * x + z * z))
+        KW.luk_w_chwycie(p, pz, **dict(LUK_SPOCZYNEK, os=pol(os_, LUK_SPOCZYNEK["os"]), przod=pol(lico, LUK_SPOCZYNEK["przod"]),
+                                       chwyt=(bark[0] + s * x, wys, bark[2] + s * z)))
         for n in LEWA_LAPA:
             poprz[n] = KM._ciaglosc(pz[n]["obrot"], poprz.get(n))
             k.klucz(f, n, obrot=tuple(round(v, 3) for v in poprz[n]), wyg="liniowo")
@@ -540,7 +598,7 @@ def _z_ogon_luku(baza, **zmiany):
     if "Tail" in zmiany:
         t = zmiany["Tail"]
         zmiany = dict(zmiany, Tail=(t[0], t[1] + OGON_WARIANTOW_RY, t[2]))
-    d.update(zmiany)
+    d.update(_z_gotowoscia(zmiany))
     return d
 
 
@@ -567,6 +625,12 @@ def _warianty_z_lukiem(p):
     def lapka_z_lukiem(q, pz, cel, palce=(0, -1, 0), wnetrze=KM.PRZOD, biegun=(1, -1, 0)):
         return KW.luk(q, pz, cel=cel, os=LUK_WARIANTOW["os"], przod=LUK_WARIANTOW["przod"], biegun=biegun)
 
+    def baza_upadku(q):
+        return _z_gotowoscia(B_mieszana, -1.0)        # tułów prosto; obrót gotowości dodaje i wygasza _luk_w_upadku
+
+    def koniec_upadku(q, B):
+        return _poza(q, _z_gotowoscia(B_idle, -1.0))
+
     def baza_spoczynku(q):
         return dict(B_idle)
 
@@ -582,6 +646,8 @@ def _warianty_z_lukiem(p):
         KM._lapka = ja["_lapka"] = lapka_jak_w_spoczynku if jak_spoczynek else lapka_z_lukiem
         if jak_spoczynek:
             KM._z = ja["_z"] = _z_ogon_luku
+        elif nazwa == "upadek":
+            KM._baza, KM._koniec = baza_upadku, koniec_upadku
         KW._ODCHYL[0] = KW.ODCHYL_WSPOLNYCH if nazwa in ("wiwat", "unik", "trafienie", "upadek") else (0.0, 0.0, 0.0)
         try:
             funkcje[nazwa](p)
@@ -592,6 +658,8 @@ def _warianty_z_lukiem(p):
         nowy = next(k for k in p.klipy if k.nazwa == nazwa)
         if nazwa == "upadek":
             _luk_w_upadku(p, nowy)
+        elif nazwa == "uderzenie_z_gory":
+            _luk_nad_ziemia(p, nowy)
         nowy.nazwa = nazwa + "_luk"
         stary.nazwa = nazwa
 

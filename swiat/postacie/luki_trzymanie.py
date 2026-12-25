@@ -9,11 +9,15 @@ goły kot i zbroja las_legenda_straznik. Metoda klatki (ugięcie, cięciwa, strz
     python -B swiat/postacie/luki_trzymanie.py dokladnie                   # bramki dokładną geometrią → luki_wszystkie.json
     python -B swiat/postacie/luki_trzymanie.py plansza                     # wynik/bronie_v4/luki_wszystkie.jpg (Blender)
 
+    python -B swiat/postacie/luki_trzymanie.py gotowosc [id …]         # widoczność łuku z kamer walki i skoki łapy: dziś i po
+    python -B swiat/postacie/luki_trzymanie.py plansza_gotowosc   # wynik/bronie_v4/luk_gotowosc.jpg (Blender)
+
     LUKI_V4=1 python -B swiat/postacie/luki_trzymanie.py szybko        # to samo dla nowych modeli z wynik/bronie_v4
 
 „Dziś” = chwyty (wynik/bronie_v4/luki_chwyt_dzis.json), LUK_SPOCZYNEK (DZIS_SPOCZYNEK) i upadek z łukiem sprzed zmiany, żeby
 porównanie zostało powtarzalne po wdrożeniu. „Nowe” = chwyty.LUK_W_LAPIE i pozy z kot_zwiadowca.py. Klip upadek_luk mierzy tylko
-„szybko” (każda klatka); „dokladnie” mierzy pozostałe dziewięć klipów.
+„szybko” (każda klatka); „dokladnie” mierzy pozostałe dziewięć klipów. Od 25.12.2026 spoczynek i chód to poza gotowości (łuk widać z kamery walki):
+w „gotowosc” i „plansza_gotowosc” „dziś” = POPRZEDNI_SPOCZYNEK (łuk z boku ciała, commit 93958e70).
 """
 import json
 import math
@@ -38,6 +42,13 @@ KAT_SPOCZYNEK, KAT_STRZAL = 18.0, 12.0          # odchylenie łuku od pionu (sto
 KROK = 0.03                                    # siatka głębokości (studa)
 # stan sprzed zmiany (24.12.2026)
 DZIS_SPOCZYNEK = dict(chwyt=(1.2, 1.42, 0.47), os=(0.32, 1, 0.1), przod=(0.25, 0, -0.18), biegun=(1.35, -1, -1))
+# stan z 25.12.2026 rano (D-345, łuk z boku ciała) — przed pozą gotowości; „dziś” na planszy luk_gotowosc.jpg
+POPRZEDNI_SPOCZYNEK = dict(chwyt=(1.24, 1.53, 0.5), os=(0.48, 0.84, -0.26), przod=(0.8, -0.54, -0.28), biegun=(1.2, -0.8, -1.3))
+Z_BOKU = dict(LUK_GOTOWOSC=dict(biodra=0.0, tulow=0.0, pochyl=3.0), KROK_LUKU=(0.08, 6.0), KROK_TULOW=(4.0, 5.0),       # reszta liczb klipów obu tych stanów
+              UPADEK_LUK=(dict(chwyt=(1.266, 0.559, 0.455), os=(0.568, 0.758, -0.322), przod=(0.701, -0.65, -0.293), biegun=(1.2, -0.8, -1.3)),
+                          dict(chwyt=(0.968, 0.623, 0.618), os=(0.289, 0.802, -0.522), przod=(0.301, -0.594, -0.746), biegun=(0.0, -1.0, -0.5)),
+                          dict(chwyt=(0.64, 0.69, 0.77), os=(0.14, 0.964, -0.219), przod=(0.965, -0.132, -0.226), biegun=(0.0, -1.0, -0.5))),
+              LUK_V3_OBROT=dict(th=-50.0, ut=(0.0, 0.0, 0.0), glowa=(-6.0, 50.0, -8.0), prawa=(-0.5, -0.4, 0.1), mieszaj=0.0, luk_przes=(0.0, 0.0, 0.0)))
 DZIS_PLIK = os.path.join(TU, "wynik", "bronie_v4", "luki_chwyt_dzis.json")
 WYNIK = os.path.join(TU, "wynik", "bronie_v4", "luki_wszystkie.json")
 KITSUNE = os.path.join(TU, "wynik", "set_kitsune", "modele", "kitsune_bron")
@@ -82,18 +93,25 @@ def _cieciwa(rdzen):
 def klipy(spoczynek=None, obrot=None):
     """Klipy Zwiadowcy policzone w pamięci dla pozy LUK_SPOCZYNEK (i ewentualnie LUK_V3_OBROT); None = jak w pliku."""
     from swiat.postacie import kot_zwiadowca as KZ
-    st, so, odn, up = KZ.LUK_SPOCZYNEK, KZ.LUK_V3_OBROT, list(KZ._ODN), KZ._luk_w_upadku
+    st, so, odn, up, pi = KZ.LUK_SPOCZYNEK, KZ.LUK_V3_OBROT, list(KZ._ODN), KZ._luk_w_upadku, KZ._luk_nad_ziemia
+    stale = {k: getattr(KZ, k) for k in Z_BOKU}
     try:
         if spoczynek and dict(spoczynek) == DZIS_SPOCZYNEK:
             KZ._luk_w_upadku = lambda *_a: None                  # „dziś”: upadek z łukiem sprzed 25.12.2026
+        if spoczynek and dict(spoczynek) in (DZIS_SPOCZYNEK, POPRZEDNI_SPOCZYNEK):
+            KZ._luk_nad_ziemia = lambda *_a: None
+            for k, v in Z_BOKU.items():
+                setattr(KZ, k, v)
         if spoczynek:
             KZ.LUK_SPOCZYNEK = dict(spoczynek)
         if obrot:
-            KZ.LUK_V3_OBROT = dict(so, **obrot)
+            KZ.LUK_V3_OBROT = dict(KZ.LUK_V3_OBROT, **obrot)
         KZ._ODN.clear()
         return list(KZ.odniesienie().klipy)
     finally:
-        KZ.LUK_SPOCZYNEK, KZ.LUK_V3_OBROT, KZ._luk_w_upadku = st, so, up
+        for k, v in stale.items():
+            setattr(KZ, k, v)
+        KZ.LUK_SPOCZYNEK, KZ.LUK_V3_OBROT, KZ._luk_w_upadku, KZ._luk_nad_ziemia = st, so, up, pi
         KZ._ODN[:] = odn
 
 
@@ -247,19 +265,24 @@ def klatki(K, gesto=False):
 
 
 def mierz_szybko(K, luk, chwyt_, rasy=RASY, kl=None, ile=1100, cieciwa=True):
-    """{(rasa, co, grupa): (głębokość, „klip:klatka”)} dla jednego łuku; K = kot (szkielet i klipy wspólne dla ras)."""
+    """({(rasa, co, grupa): (głębokość, „klip:klatka”)}, najniższy punkt poza upadkiem) dla jednego łuku; K = kot (szkielet i klipy wspólne dla ras)."""
     id_, dane = luk
     P, c = punkty(id_, dane, ile)
     cc = dane["cc"]
     wyn = {(r, co, g): (0.0, "") for r in rasy for co in ("luk", "cieciwa") for g in GRUPY}
+    wyn["", "luk", "pod ziemią"] = (0.0, "")
     ziemia = (9.0, "")
     u = np.linspace(0, 1, 20)[:, None]
     for klip, f in kl or klatki(K):
         st = K.stan(chwyt_, cc, klip, f, c)
         W, gdzie = st["W"], "%s:%d" % (klip, f)
         X = {"luk": ((P - c) * st["skala"] + c) @ st["R"].T + st["t"]}
-        if X["luk"][:, 1].min() < ziemia[0]:
-            ziemia = (round(float(X["luk"][:, 1].min()), 3), gdzie)
+        dno = round(float(X["luk"][:, 1].min()), 3)
+        if klip == "upadek_luk":                               # osobno: dawny upadek wbijał łuk w ziemię i zasłaniał resztę klipów
+            if -dno > wyn["", "luk", "pod ziemią"][0]:
+                wyn["", "luk", "pod ziemią"] = (-dno, gdzie)
+        elif dno < ziemia[0]:
+            ziemia = (dno, gdzie)
         if cieciwa:
             Q = np.concatenate([st["gora"] + (st["naciag"] - st["gora"]) * u, st["naciag"] + (st["dol"] - st["naciag"]) * u])
             if st["strzala"] is not None and st["waga"] >= 1:
@@ -628,6 +651,185 @@ def plansza(ids=PLANSZA, rasa="czlowiek", S=250, probki=16, poza_=None, nazwa="l
     print(cel, flush=True)
 
 
+# =========================================================================== widoczność łuku z kamer walki (poza gotowości)
+# kamery z OdtwarzaczWalki2.ujecieSurowe (początek ujęcia) w układzie kota-gracza (+Z do przeciwnika, −X strona kamery), walka
+# z Leśnym Slime’em: wymiary z test_walki2/dane, odstęp S 9,5; kadry zgodne ze zrzutem z gry (kot 200 i 160 px w kadrze 360 px)
+_HA, _WA, _HD, _S = 4.007, 2.95, 3.412, 9.5
+KAMERY_WALKI = {
+    "za atakującym": ((-(3.0 + 0.65 * _HA + 0.3 * _HD + 0.4 * _WA), 0.5 * _HA + 0.25 * _HD + 1.0, -(2.4 + 0.4 * _HA)), (0.0, 0.5 * _HD, _S - 0.5), 50.0),
+    "pocisk": ((-(3.2 + 0.55 * _HA + 0.5 * _WA), 0.72 * _HA + 1.4, -(4.5 + 0.6 * _HA + 0.3 * _WA)), (0.0, 0.42 * _HD + 0.3, _S - 0.3), 48.0),
+    "przód": ((0.0, 2.6, 14.0), (0.0, 1.95, 0.0), 24.0)}
+CZTERY = ("unique_kosmokot", "las_legenda_jelen", "zwiad_luk_tropiciela", "gory_legenda_yeti")
+_CIALO, _GESTE = {}, {}
+
+
+def _probki(V, F, krok):
+    A, B, C = (np.asarray(V, float)[np.asarray(F)[:, i]] for i in range(3))
+    i = np.repeat(np.arange(len(A)), np.maximum(1, np.ceil(0.8 * np.linalg.norm(np.cross(B - A, C - A), axis=1) / krok ** 2)).astype(int))
+    rng = np.random.default_rng(1)
+    u, v = rng.random(len(i)), rng.random(len(i))
+    m = u + v > 1
+    u[m], v[m] = 1 - u[m], 1 - v[m]
+    return A[i] + (B[i] - A[i]) * u[:, None] + (C[i] - A[i]) * v[:, None]
+
+
+def _cialo(rasa, zbroja, krok=0.02):
+    """[(kość, grupa, punkty)]: grupa „glowa” (bryła głowy), „twarz” (oczy, nos i pysk), „” (reszta); układ modelu w spoczynku."""
+    if (rasa, zbroja) not in _CIALO:
+        from swiat.postacie import koty_ras_v3 as B, zbroje_gladkie as Z
+        w = {}
+        for q in B.siatki(rasa).values():
+            w.setdefault((q["kosc"], {"Glowa": "glowa", "Twarz": "twarz"}.get(q["nazwa"], "")), []).append(_probki(q["V"], q["F"], krok))
+        if zbroja:
+            sr = {a: np.array(v, float) for a, v in Z.srodki().items()}
+            for O in (O for q in Z.opis_zestawu(ZBROJA)["przedmioty"] for O in Z.powloki(Z._uzupelnij(q))):
+                for *_x, T in O.bryly:
+                    T = np.asarray(T, float)
+                    w.setdefault((O.kosc, ""), []).append(_probki(T.reshape(-1, 3), np.arange(len(T) * 3).reshape(-1, 3), krok) + sr[O.kosc])
+        _CIALO[rasa, zbroja] = [(a, g, np.concatenate(v)) for (a, g), v in w.items()]
+    return _CIALO[rasa, zbroja]
+
+
+def _glebia(kam, chmury, wys=720):
+    """Najbliższa odległość na piksel kadru o wysokości `wys` (kropki 2×2)."""
+    poz, cel, kat = np.array(kam[0]), np.array(kam[1]), kam[2]
+    f = LK._norm(cel - poz)
+    r = LK._norm(np.cross(f, (0, 1.0, 0)))
+    g, s, n = np.cross(r, f), wys / 2 / math.tan(math.radians(kat / 2)), int(1.1 * wys)
+    D = np.full((2 * n, 2 * n), 1e9)
+    for X in chmury:
+        d = np.asarray(X) - poz
+        z = d @ f
+        a, b = np.round(-(d @ g) / z * s).astype(int) + n, np.round(d @ r / z * s).astype(int) + n
+        for i, j in ((0, 0), (0, 1), (1, 0), (1, 1)):
+            m = (a + i >= 0) & (a + i < 2 * n) & (b + j >= 0) & (b + j < 2 * n)
+            np.minimum.at(D, (a[m] + i, b[m] + j), z[m])
+    return D
+
+
+def widac(K, rasa, id_, klip, f, kamera, zbroja=False, chwyt_=None):
+    """Piksele łuku widoczne w kadrze 720 px; dla „przód”: (% głowy, % oczu i pyska) zasłonięte łukiem. K = kot tej rasy."""
+    dane = luki_pam()[id_]
+    if id_ not in _GESTE:
+        from swiat.postacie import bronie_v3_kontrola as KO
+        P, cc = KO._punkty(dane["glb"], 40000), dane["cc"]
+        c = (P.min(0) + P.max(0)) / 2
+        _GESTE[id_] = P[~((np.abs(P[:, 0]) < 0.05) & (np.abs(P[:, 2] - cc["srodek"][2]) < 0.05) & (np.abs(P[:, 1]) < 0.93 * abs(cc["gora"][1])))], c
+    P, c = _GESTE[id_]
+    st = K.stan(chwyt_ or LK.CHWYT_LUKU, dane["cc"], klip, f, c)
+    L = _glebia(KAMERY_WALKI[kamera], [((P - c) * st["skala"] + c) @ st["R"].T + st["t"]])
+    B = {"glowa": [], "twarz": [], "": []}
+    for k, g, X in _cialo(rasa, zbroja):
+        (R0, t0), (R1, t1) = K.W0[k], st["W"][k]
+        B[g].append((X - t0) @ (R1 @ R0.T).T + t1)
+    if kamera != "przód":
+        return int(((L < 1e8) & (L < _glebia(KAMERY_WALKI[kamera], sum(B.values(), [])) + 0.01)).sum())
+    G, T = (_glebia(KAMERY_WALKI[kamera], B[g]) for g in ("glowa", "twarz"))
+    g, t = np.minimum(G, T) < 1e8, (T < 1e8) & (T < G + 0.02)
+    return round(100.0 * (g & (L < np.minimum(G, T))).sum() / g.sum(), 1), round(100.0 * (t & (L < T)).sum() / t.sum(), 1)
+
+
+CHOD_KLATKI = (0, 5, 10, 15)
+
+
+def _zad_widac(arg):
+    rasa, id_, poza_, zbroja = arg
+    klucz = (rasa, json.dumps(poza_, sort_keys=True), "widac")
+    if klucz not in _KOTY:
+        _KOTY[klucz] = kot(rasa, klipy(poza_))
+    K = _KOTY[klucz]
+    w = {}
+    for kam in ("za atakującym", "pocisk"):
+        n = widac(K, rasa, id_, "atak_luk", 17, kam, zbroja)
+        w[kam] = {"naciag": n, "spoczynek": widac(K, rasa, id_, "idle_luk", 0, kam, zbroja),
+                  "chod": min(widac(K, rasa, id_, "chod_luk", f, kam, zbroja) for f in CHOD_KLATKI)}
+        w[kam].update({k + "_proc": round(100.0 * w[kam][k] / n) for k in ("spoczynek", "chod")})
+    w["przod"] = widac(K, rasa, id_, "idle_luk", 0, "przód", zbroja)
+    return w
+
+
+def skoki(K):
+    """{klip: (największy ruch lewej łapy między klatkami w studach, klatka, największy obrót łuku w stopniach)}."""
+    w = {}
+    for n in KLIPY:
+        S = [(W["LeftHand"][1], K.rama(LK.CHWYT_LUKU, W)[0]) for W in (K.poza(n, f) for f in range(K.kl[n].dlugosc + 1))]
+        d = max((float(np.linalg.norm(b[0] - a[0])), f + 1) for f, (a, b) in enumerate(zip(S, S[1:])))
+        o = max(math.degrees(math.acos(max(-1.0, min(1.0, (float(np.trace(a[1].T @ b[1])) - 1) / 2)))) for a, b in zip(S, S[1:]))
+        w[n] = (round(d[0], 3), d[1], round(o, 1))
+    return w
+
+
+def gotowosc(ex, ids=None):
+    """Widoczność w spoczynku i chodzie względem pełnego naciągu: stan poprzedni (łuk z boku ciała) i dzisiejsza poza."""
+    from swiat.postacie import luki_trzymanie as Ja
+    ids = [i for i in (ids or luki_pam()) if i in luki_pam()]
+    war = {"dziś": POPRZEDNI_SPOCZYNEK, "PO": nowa_poza()}
+    zad = [(r, i, pz, zb) for pz in war.values() for i in ids for r in RASY for zb in (False, True)]
+    it = iter(list(ex.map(Ja._zad_widac, zad)))
+    w = {(n, i, r, zb): next(it) for n in war for i in ids for r in RASY for zb in (False, True)}
+    for i in ids:
+        for n in war:
+            e = [w[n, i, r, zb] for r in RASY for zb in (False, True)]
+            c = w[n, i, "czlowiek", False]
+            print("%-28s %-5s %s | najmniej z 3 ras, goły i w zbroi: %s | przód: głowa %.1f%%, oczy i pysk %.1f%%" % (
+                i if n == "dziś" else "", n, "  ".join("%s sp %d (%d%%) ch %d (%d%%) nac %d" % (k, c[k]["spoczynek"], c[k]["spoczynek_proc"], c[k]["chod"], c[k]["chod_proc"], c[k]["naciag"])
+                                                       for k in ("za atakującym", "pocisk")),
+                "  ".join("sp %d%% ch %d%%" % (min(q[k]["spoczynek_proc"] for q in e), min(q[k]["chod_proc"] for q in e)) for k in ("za atakującym", "pocisk")),
+                max(q["przod"][0] for q in e), max(q["przod"][1] for q in e)), flush=True)
+    a, b = (skoki(kot("czlowiek", klipy(pz))) for pz in war.values())
+    for k in KLIPY:
+        print("%-22s łapa %.3f (kl. %d) → %.3f (kl. %d), obrót łuku %.1f° → %.1f°" % (k, *a[k][:2], *b[k][:2], a[k][2], b[k][2]))
+    return w
+
+
+def plansza_gotowosc(rasa="czlowiek", S=330, probki=16, nazwa="luk_gotowosc.jpg"):
+    """Cztery łuki, dziś i PO: spoczynek „za atakującym”, „pocisk”, od przodu i chód z kamery walki (Blender)."""
+    import copy
+    from PIL import Image, ImageDraw
+    stan, zestaw = os.environ.pop("LUKI_V4", None), luki()
+    os.environ["LUKI_V4"] = "1"                               # nowe modele tam, gdzie są, reszta z gry
+    zestaw.update(luki())
+    os.environ.pop("LUKI_V4")
+    if stan:
+        os.environ["LUKI_V4"] = stan
+    _LUKI.clear()
+    _LUKI.update(zestaw)
+    kam = {n: LK.kamera_walki(k[0], 5.4) for n, k in KAMERY_WALKI.items() if n != "przód"}
+    uj = [("spoczynek, kamera „za atakującym”", "idle_luk", 0, kam["za atakującym"]), ("spoczynek, kamera „pocisk”", "idle_luk", 0, kam["pocisk"]),
+          ("spoczynek od przodu", "idle_luk", 0, LK.kamera_walki((0.0, 2.6, 14.0), 5.0)), ("chód, kamera „za atakującym”", "chod_luk", 5, kam["za atakującym"])]
+    war, gr, opis = (("dzis", POPRZEDNI_SPOCZYNEK), ("nowe", nowa_poza())), [], {}
+    for p, pz in war:
+        K, kl = kot(rasa, klipy(pz)), []
+        for k in K.p.klipy:
+            if k.nazwa in ("idle_luk", "chod_luk", "atak_luk"):
+                k = copy.deepcopy(k)
+                k.nazwa = p + ":" + k.nazwa
+                kl.append(k)
+        for j, i in enumerate(CZTERY):
+            d = luki_pam()[i]
+            opis[p, i] = _zad_widac((rasa, i, pz, False))
+            gr.append(dict(klucz=p + "_" + i, id=i, glb=d["glb"], kot=dict(LK.CHWYT_LUKU), cc=d["cc"], K=K, klipy=kl if j == 0 else (), przedrostek=p + ":", ujecia=uj))
+    r = LK.renderuj(rasa, gr, 2 * S, probki)
+    im = Image.new("RGB", (8 * S, 64 + len(CZTERY) * (S + 26)), "white")
+    d = ImageDraw.Draw(im)
+    LK._podpis(d, (8, 4), "Poza gotowości z łukiem: dziś i PO (procent = widoczne piksele łuku względem pełnego naciągu)", 23, (40, 20, 90))
+    for x, u in enumerate(uj):
+        for y, n in enumerate(("dziś", "PO")):
+            LK._podpis(d, ((2 * x + y) * S + 6, 36), n + (": " + u[0] if y == 0 else ""), 16, (40, 20, 90))
+    for w, i in enumerate(CZTERY):
+        y = 64 + w * (S + 26)
+        a, b = opis["dzis", i], opis["nowe", i]
+        LK._podpis(d, (6, y + 2), "%s   za atakującym %d%% → %d%%, pocisk %d%% → %d%%, chód %d%% → %d%%; głowa zasłonięta z przodu %.1f%%, oczy i pysk %.1f%%" % (
+            luki_pam()[i]["nazwa"], a["za atakującym"]["spoczynek_proc"], b["za atakującym"]["spoczynek_proc"], a["pocisk"]["spoczynek_proc"], b["pocisk"]["spoczynek_proc"],
+            a["za atakującym"]["chod_proc"], b["za atakującym"]["chod_proc"], *b["przod"]), 16)
+        for x, u in enumerate(uj):
+            for z, p in enumerate(("dzis", "nowe")):
+                im.paste(Image.open(r[p + "_" + i, u[0]]).convert("RGB").resize((S - 3, S - 3), Image.LANCZOS), ((2 * x + z) * S, y + 24))
+    cel = os.path.join(J.WYNIK, nazwa)
+    im.save(cel, quality=88)
+    print(cel, flush=True)
+
+
 def main(argv):
     from swiat.postacie import koty_ras_v3_rasy as R
     co = argv[0] if argv else "lista"
@@ -644,6 +846,11 @@ def main(argv):
             return len(dokladnie(ex, json.loads(argv[1]) if len(argv) > 1 else None))
     elif co == "plansza":
         plansza(poza_=json.loads(argv[1]) if len(argv) > 1 else None)
+    elif co == "gotowosc":
+        with R._Pula() as ex:
+            gotowosc(ex, argv[1:] or None)
+    elif co == "plansza_gotowosc":
+        plansza_gotowosc()
     elif co == "szukaj":
         with R._Pula() as ex:
             przygotuj(ex)

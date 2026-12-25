@@ -57,7 +57,9 @@ tags: [produkcja, zadania]
 - [x] Bronie w mocniejszym stylu: pierwsza partia 12 sztuk, styl przyjęty przez Pawła (D-340) · agent Pawła · #gra/bc · ✅ 2026-12-24
 - [x] Bronie w mocniejszym stylu: trzy poprawki i Las do oceny (25 z 30 broni) · agent Pawła · #gra/bc · ✅ 2026-12-24
 - [x] Paweł: ocenić styl trzech nowych broni z pilota — przyjęty (D-345) · Paweł · #gra/bc · ✅ 2026-12-24
-- [ ] Bronie od nowa według ikon (D-342): pilot przyjęty (D-345); w grze w Studio są trzy bronie startowe, siedem broni Wojownika, siedem Maga, siedem łuków i sześć tarcz, a wszystkie łuki mają nowe trzymanie (25.12); w toku ruch bloku tarczą i poza z łukiem w czasie czekania na turę; gotowe bronie wchodzą do gry w Studio od razu (D-346) · agent Pawła · #gra/bc
+- [x] Bronie od nowa według ikon (D-342, D-345, D-346): w grze w Studio są trzy bronie startowe, siedem broni Wojownika, siedem Maga, siedem łuków i sześć tarcz; wszystkie łuki mają nowe trzymanie, a Wojownik blokuje tarczą; gra nieopublikowana · agent Pawła · #gra/bc · ✅ 2026-12-25
+- [ ] Paweł: obejrzeć nowe bronie i tarcze, trzymanie łuku i blok tarczą w Studio, najlepiej na telefonie · Paweł · #gra/bc
+- [ ] Tarcza LIONHEART w bloku stoi bokiem do przeciwnika (57–60°, inne tarcze do 24°): poprawić jej chwyt · agent Pawła · #mały #gra/bc
 - [x] Paweł: ocenić styl pięciu gładkich petów Lasu — przyjęty (D-341) · Paweł · #gra/bc · ✅ 2026-12-24
 - [x] Pety w gładkim stylu (D-341): 25 petów z pięciu krain jest w grze w Studio (D-346), gra nieopublikowana · agent Pawła · #gra/bc · ✅ 2026-12-24
 - [ ] Pety Lodowca (D-341): pięć modeli gotowych w plikach, wejdą do gry razem z krainą · agent Pawła · #gra/bc

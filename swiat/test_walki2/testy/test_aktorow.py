@@ -470,7 +470,8 @@ class KlipyWedlugBroni(unittest.TestCase):
 
     def test_postawa_lucznika(self):
         """Postawa łucznika v2 (3.12.2026, Karol: „postawa strzały jest do zmiany… ręka, która trzyma łuk, jest
-        zbugowana”): pięść na majdanie (środek chwytu łuku w łapce); w spoczynku i chodzie łuk z boku ciała; w naciągu
+        zbugowana”): pięść na majdanie (środek chwytu łuku w łapce); w spoczynku i chodzie (od 25.12.2026 poza gotowości,
+        łuk widać z kamery walki) kot stoi bokiem, łuk przed nim po stronie kamery na wysokości piersi; w naciągu
         kot stoi bokiem, łuk daleko przed piersią, prawa łapa na linii strzału za łukiem, strzała równoległa do celu
         (≤ 10°), cięciwa i strzała co najmniej +0,05 od ciała w naciągu; strzała startuje z łuku (PociskLuk)."""
         from swiat.postacie import bronie_gladkie as BG
@@ -495,8 +496,9 @@ class KlipyWedlugBroni(unittest.TestCase):
         for nazwa in ("idle_luk", "chod_luk"):
             for f in range(kl[nazwa].dlugosc + 1):
                 c, W = stan(nazwa, f)
-                self.assertGreater(c[0], 0.95, "%s kl. %d: łuk nie z boku ciała %s" % (nazwa, f, c))
-                self.assertGreater(c[2], 0.1, "%s kl. %d: łuk z tyłu %s" % (nazwa, f, c))
+                self.assertLess(c[0], -0.5, "%s kl. %d: łuk nie po stronie kamery walki %s" % (nazwa, f, c))
+                self.assertGreater(c[2], 0.9, "%s kl. %d: łuk nie przed kotem %s" % (nazwa, f, c))
+                self.assertTrue(1.2 < c[1] < 1.9, "%s kl. %d: łuk nie na wysokości piersi %s" % (nazwa, f, c))
         p = KZ.odniesienie()
         p.zalozone = []
         p._bryly = None
@@ -588,6 +590,71 @@ class KlipyWedlugBroni(unittest.TestCase):
                 if prog == 18:
                     self.assertGreater(float(B[0, 2] * g[0] + B[2, 2] * g[2]), 0.0, "%s kl. %d: cięciwa nie od strony kota"
                                        % (nazwa, f))
+
+
+class BlokTarcza(unittest.TestCase):
+    """25.12.2026 (D-342, D-345): aktor z tarczą w łapie gra „blok_tarcza”, bez tarczy dalej „blok” (parada bronią)."""
+
+    @staticmethod
+    def _klip(wpis, akcja, tarcza):
+        """Wybór klipu jak Aktor:maKlip (zrodla/Aktorzy.luau): z tarczą najpierw „tarcza”, potem zwykłe klipy."""
+        return ((wpis.get("tarcza") or {}).get(akcja) if tarcza else None) or wpis["klipy"].get(akcja)
+
+    def test_z_tarcza_blok_tarcza_bez_tarczy_blok(self):
+        import re
+        # zbuduj.py dopisuje do sys.path katalogi z innym „zbuduj” (przymierzalnia) — po teście ścieżki wracają
+        self.addCleanup(sys.path.__setitem__, slice(None), list(sys.path))
+        from swiat.test_walki2 import zbuduj as Z
+        w = A.PO_KLUCZU_GRY["wojownik"]
+        d = A.wczytaj_wpis(w)
+        self.assertEqual(self._klip(w, "blok", True), "blok_tarcza")
+        self.assertEqual(self._klip(w, "blok", False), "blok")
+        for akcja in A.AKCJE:                          # tarcza zmienia tylko blok
+            if akcja != "blok":
+                self.assertEqual(self._klip(w, akcja, True), w["klipy"][akcja], akcja)
+        kl = {k["n"]: k for k in d["klipy"]}
+        self.assertEqual((kl["blok_tarcza"]["dl"], kl["blok_tarcza"]["fps"]), (kl["blok"]["dl"], kl["blok"]["fps"]))
+        self.assertEqual(d["chwile"]["blok_tarcza"], d["chwile"]["blok"], "cios w tarczę w innej chwili niż w broń")
+        self.assertIn("blok_tarcza", w["ruch_w_klipie"])
+        self.assertEqual(kl["blok_tarcza"]["klatki"][0], kl["blok"]["klatki"][0], "początek w pozie spoczynku")
+        # tabela gry i wybór w Aktorzy.luau: klipyTarczy tylko przy atrybucie TarczaKowala, przed klipem rodzaju broni
+        moduly = dict(Z.moduly_danych()[0])
+        self.assertIn("Moduly/DaneAktorow/wojownik/blok_tarcza", moduly)
+        self.assertRegex(moduly["Moduly/TabelaAktorow"], r'klipyTarczy\W+blok\W+"blok_tarcza"')
+        with open(os.path.join(KATALOG, "zrodla", "Aktorzy.luau"), encoding="utf-8") as f:
+            luau = f.read()
+        f_klip = re.search(r"function Aktor:maKlip.*?\nend\n", luau, re.S).group(0)
+        self.assertLess(0, f_klip.index("klipyTarczy"))
+        self.assertLess(f_klip.index('GetAttribute("TarczaKowala")'), f_klip.index("return Aktorzy.klip("))
+        self.assertRegex(luau, r'if tarcza then\s+maTarcze = true\s+model:SetAttribute\("TarczaKowala", id\)')
+
+    def test_tarcza_licem_do_przeciwnika_i_bez_skokow(self):
+        """Każda tarcza z katalogów gry w klatkach 6–15 patrzy na przeciwnika (≤ 25°), a łapy nie ruszają się szybciej
+        niż w dotychczasowym bloku. Wyjątek: tarcza Lionheart ma chwyt obrócony o 50° (tarcze_gra.POCHYLENIE_W_LAPIE,
+        lew patrzy do przodu w spoczynku), więc w bloku stoi bokiem: ok. 60° (w dawnym „blok” 94°)."""
+        import glob
+        import numpy as np
+        from swiat.postacie import kot_wojownik as W
+        from swiat.postacie.biblioteka.postac import macierz_obrotu
+        KM, p = W.KM, W.odniesienie()
+        kl = {k.nazwa: k for k in p.klipy}
+        poza = {n: [KM._fk(p, KM._poza_klatki(p, kl[n], f)) for f in range(kl[n].dlugosc + 1)] for n in ("blok", "blok_tarcza")}
+        tarcze = []
+        for s in glob.glob(os.path.join(REPO, "swiat", "postacie", "bronie_*_sklep.json")):
+            with open(s, encoding="utf-8") as plik:
+                tarcze += [w for w in json.load(plik)["przedmioty"] if w.get("slot") == "OffHand" and w.get("kot")]
+        self.assertGreater(len(tarcze), 20)
+        for w in tarcze:
+            kot = w["kot"]
+            lico = (np.array(macierz_obrotu(*p.zaczepy[kot["zaczep"]]["r"])) @ np.array(macierz_obrotu(*kot["rot"])))[:, 2]
+            for f in range(6, 16):
+                z = float((np.array(poza["blok_tarcza"][f]["LeftHand"][0]) @ lico)[2])
+                prog = 62 if w["id"] == "lionheart_tarcza" else 25
+                self.assertGreater(z, math.cos(math.radians(prog)), "%s kl. %d: lico %.0f° od przeciwnika"
+                                   % (w["id"], f, math.degrees(math.acos(z))))
+        ruch = {n: max(math.dist(a[k][1], b[k][1]) for a, b in zip(q, q[1:]) for k in ("LeftHand", "RightHand"))
+                for n, q in poza.items()}
+        self.assertLessEqual(ruch["blok_tarcza"], ruch["blok"])
 
 
 class CieciwaLuku(unittest.TestCase):

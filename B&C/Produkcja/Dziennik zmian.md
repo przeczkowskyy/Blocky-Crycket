@@ -6,6 +6,16 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-25 01:48 · Claude Code u Pawła (łuk widoczny przez całą walkę i prawdziwy blok tarczą, w grze w Studio — gra nieopublikowana)
+- **Podstawa:** D-345 (Paweł: „zwrócić uwagę na trzymanie łuku”) i wcześniejsze polecenie Pawła, żeby poprawić animacje walki.
+- **Łuk:** Zwiadowca czeka na turę bokiem, z łukiem pionowo przed sobą. Z kamery walki widać teraz 77–102% tego, co przy pełnym naciągu (cztery zmierzone łuki); wcześniej 1–2%. Strzał, unik, trafienie i radość wychodzą z tej pozy bez skoku.
+- **Blok:** Wojownik z tarczą podnosi ją przed siebie i odpycha cios. Wcześniej parował bronią, a tarcza zostawała przy kolanie. Od strony przeciwnika widać ją o 72% lepiej. Bez tarczy blok jest jak dotąd. Czas i liczby walki bez zmian.
+- **Zmienia wcześniejsze ustawienie:** 3.12, po uwadze Karola o ręce z łukiem, łuk w spoczynku stał z boku ciała. Teraz stoi przed kotem; pięść dalej jest na środku łuku. Test postawy łucznika pilnuje nowej pozy.
+- **Sprawdzone w Play na kotach w pełnych zbrojach z rękawicami:** dwa łuki i dwie tarcze na zdjęciach z walki, pełne walki do wyniku, konsola czysta. Test postaci walki 31 z 31.
+- **Słabe miejsca:** tarcza LIONHEART w bloku stoi 57–60° od przeciwnika (inne do 24°), bo ma własny, obrócony chwyt. Od strony gracza broń częściowo zasłania tarczę.
+- **Niesprawdzone:** telefon; chód z łukiem w ruchu na żywo, bo nogi idą skosem.
+- **Pliki:** `swiat/postacie/kot_zwiadowca.py`, `kot_wojownik.py`, `luki_trzymanie.py`, `swiat/test_walki2/` (`aktorzy.py`, `zbuduj.py`, `zrodla/Aktorzy.luau`, `dane/`, testy), `swiat/postacie/wynik/bronie_v4/` (`luk_gotowosc.jpg`, `blok_tarcza.jpg`, `play_ruchy.jpg`), [[Zadania]].
+
 ## 2026-12-25 01:27 · Claude Code u Pawła (Crycket 11 dostaje własny sejf)
 - **Polecenie Pawła (25.12, czat):** osobny sejf Obsidian dla tej gry. Leży w `Crycket11/Sejf`; dalsze wpisy o Crycket 11 będą tam.
 - **Pliki:** `Crycket11/Sejf/`, `Crycket11/CLAUDE.md`, [[Crycket 11]], [[Zadania]].

@@ -3,8 +3,8 @@
 Status: propozycja. Wspólne zasady i kontrola: swiat/postacie/kot_walka.py.
 
 Broń: kij z kamieniem (broń startowa Wojownika w proporcjach kota, jak w świecie) w prawej łapie, na zaczepie
-kostura. Tarczy nie ma (kot w świecie jej nie nosi) — blok to parada kijem (odtwarzacz bez punktu Tarcza pokazuje
-paradę bronią). Klipy (klucz w każdej klatce; kl./s 30):
+kostura. Szablon nie ma tarczy — bez niej blok to parada kijem (odtwarzacz bez punktu Tarcza pokazuje
+paradę bronią), z tarczą od kowala gra „blok_tarcza”. Klipy (klucz w każdej klatce; kl./s 30):
   idle            spoczynek 2 s: lekki przysiad, kij uniesiony skosem przed sobą, lewa łapa w gardzie, oddech
   idle_miecz      spoczynek z mieczem 2 s (rodzaj „miecz”, 3.12.2026): łapa z boku ciała, ostrze w dół i do przodu
   chod            chód 0,67 s: kroki Kota-Maga, kij jak w spoczynku
@@ -14,6 +14,9 @@ paradę bronią). Klipy (klucz w każdej klatce; kl./s 30):
                   (TRAFIENIE kl. 24), przytrzymanie
   kamienna_skora  „Kamienna skóra” 1,2 s: uniesienie łapy i kija, TUPNIĘCIE w kl. 14, okrzyk z kijem w górze
   blok            parada 0,8 s: kij poziomo przed głową, CIOS W KIJ kl. 9 z odepchnięciem w tył
+  blok_tarcza     blok z tarczą w lewej łapie 0,8 s (25.12.2026; gra zamiast „blok”, gdy aktor ma tarczę: aktorzy.py
+                  „tarcza”): tarcza przed klatką piersiową licem do przeciwnika od kl. 6, CIOS W TARCZĘ kl. 9,
+                  odepchnięcie w tył, opór do kl. 15; broń cofnięta przy prawym barku
 Zwykły atak WEDŁUG RODZAJU BRONI W ŁAPIE (D-222, 2.12.2026; rodzaje: swiat/postacie/kot_bronie.py, tabela klipów
 rodzaju: swiat/test_walki2/aktorzy.py „bronie”):
   atak            miecz — cięcie (jak wyżej)
@@ -27,6 +30,7 @@ rodzaju: swiat/test_walki2/aktorzy.py „bronie”):
 
     python -B swiat/postacie/kot_wojownik.py --kontrola
 """
+import math
 import os
 import sys
 
@@ -41,7 +45,7 @@ ID = "kot_wojownik"
 NAZWA = "Kot-Wojownik (walka)"
 KLASA = "wojownik"
 # chwile trafienia (klatki): cios w cel, tupnięcie, cios w kij przy bloku, szarpnięcie przy trafieniu
-CHWILE = {"atak": 10, "ciecie": 15, "miazdzacy_cios": 24, "kamienna_skora": 14, "blok": 9, "trafienie": 4,
+CHWILE = {"atak": 10, "ciecie": 15, "miazdzacy_cios": 24, "kamienna_skora": 14, "blok": 9, "blok_tarcza": 9, "trafienie": 4,
           "atak_mlot": 12, "atak_topor": 15, "atak_pchniecie": 11}
 P, G, D = KW.PRZOD, KW.GORA, KW.DOL
 _z, _poza, _kostur, _lapka = KM._z, KM._poza, KM._kostur, KM._lapka
@@ -331,6 +335,77 @@ def blok(p, dl=24):
     return k
 
 
+
+
+
+
+
+
+
+
+
+# ------------------------------------------------------------------ blok z tarczą w lewej łapie (D-342, D-345, 25.12.2026)
+# Lico i góra tarczy w układzie kości LeftHand: środek chwytów tarcz gry (tarcze_gra.kot_tarczy: pochylenie i obrót tarczy
+# w łapie różnią się o najwyżej 13° od tej osi), więc jedno ułożenie dłoni ustawia licem do przeciwnika każdą tarczę.
+TARCZA_W_DLONI = dict(lico=(0.27, -0.30, -0.91), gora=(0.12, 0.95, -0.28))
+
+
+def _tarcza(p, pz, cel, obrot=14, wznos=8, przechyl=30, biegun=(1, -0.6, 0)):
+    """Lewa łapa z tarczą: nadgarstek w `cel` (od lewego barku, osie modelu), lico tarczy do przeciwnika (+Z) z
+    odchyleniem `obrot` w lewo kota i `wznos` w górę, góra tarczy przechylona o `przechyl` ku lewej łapie (stopnie)."""
+    def osie(lico, gora):
+        L = KM._n(lico)
+        U = KM._n(tuple(gora[i] - KM._sk(gora, L) * L[i] for i in range(3)))
+        return KM._kolumny(KM._kr(U, L), U, L)
+    a, b, c = (math.radians(v) for v in (obrot, wznos, przechyl))
+    lico = (math.sin(a) * math.cos(b), math.sin(b), math.cos(a) * math.cos(b))
+    bok = KM._n(KM._kr(G, lico))
+    pion = KM._kr(lico, bok)
+    gora = tuple(pion[i] * math.cos(c) + bok[i] * math.sin(c) for i in range(3))
+    Rh = KM.mnoz(osie(lico, gora), KM._tr(osie(**TARCZA_W_DLONI)))
+    return KM._reka(p, pz, "Left", cel=cel, biegun=biegun, os=tuple(r[1] for r in Rh), przod=tuple(r[2] for r in Rh))
+
+
+def blok_tarcza(p, dl=24):
+    """Blok tarczą: lewy bark do przodu, tarcza przed klatką piersiową licem do przeciwnika (kl. 6), CIOS W TARCZĘ kl. 9,
+    odepchnięcie w tył (kl. 12), opór (do kl. 15), powrót. Broń cofnięta przy prawym barku, gotowa do kontry."""
+    k = p.klip("blok_tarcza", dl, petla=False)
+    B = KM._baza(p)
+    bron = dict(cel=(-0.58, -0.22, 0.06), os=(-0.56, 0.82, 0.08))
+    garda = _poza(p, _z(B, LowerTorso={"obrot": (0, -15, 0), "przes": (0, 0, 0.02)}, UpperTorso=(3, -22, 0),
+                        Head=(-3, 30, 0), Tail=(14, 10, 0), LeftEar=(-20, 0, -8), RightEar=(-20, 0, 8),
+                        LeftUpperLeg=(-18, 0, 4), LeftLowerLeg=(26, 0, 0), RightUpperLeg=(-4, 0, -6),
+                        RightLowerLeg=(18, 0, 0)))
+    _tarcza(p, garda, cel=(0.15, -0.22, 0.52))
+    _kostur(p, garda, **bron)
+    # łapa z tarczą wychodzi na spotkanie ciosu, ciało napiera za nią
+    cios = _poza(p, KM._bez_stop(garda, LowerTorso={"obrot": (2, -15, 0), "przes": (0, 0, 0.08)},
+                                 UpperTorso=(5, -22, 0), Head=(-6, 30, 0)))
+    _tarcza(p, cios, cel=(0.05, -0.2, 0.65))
+    _kostur(p, cios, **bron)
+    odrzut = _poza(p, KM._bez_stop(garda, LowerTorso={"obrot": (-2, -15, 0), "przes": (0, 0, -0.19)},
+                                   UpperTorso=(1, -20, 0), Head=(-2, 28, 0), Tail=(34, 10, 0), LeftEar=(-28, 0, -12),
+                                   RightEar=(-28, 0, 12), LeftUpperLeg=(-26, 0, 4), LeftLowerLeg=(34, 0, 0),
+                                   RightUpperLeg=(-10, 0, -6), RightLowerLeg=(30, 0, 0)))
+    _tarcza(p, odrzut, cel=(0.08, -0.17, 0.56), obrot=12, wznos=10)
+    _kostur(p, odrzut, **bron)
+    opor = _poza(p, KM._bez_stop(odrzut, LowerTorso={"obrot": (0, -15, 0), "przes": (0, 0, -0.14)},
+                                 UpperTorso=(4, -18, 0), Head=(-5, 26, 0), Tail=(20, 10, 0)))
+    _tarcza(p, opor, cel=(0.06, -0.19, 0.6))
+    _kostur(p, opor, **bron)
+
+    def zycie(f):
+        w = KM._okno(f, 9, 16, 1)
+        obok = max(KM._okno(f, 0, 7, 2), KM._okno(f, 15, 24, 3))       # broń w drodze mija naramiennik szerszym łukiem
+        return {"RightHand": (7 * obok, 0, 0),
+                "LeftHand": (2 * w * KM._fala(f, 3), 0, 0), "UpperTorso": (0.5 * w * KM._fala(f, 3), 0, 0),
+                "TailTip": (0, 10 * KM._fala(f, 24), 0)}
+    KM._sekwencja(k, (0, 6, 9, 12, 15, dl),
+                  (KM._koniec(p, B), garda, cios, odrzut, opor, KM._koniec(p, B)),
+                  wyg={0: "liniowo", 2: "liniowo"}, zycie=zycie)
+    return k
+
+
 def klipy(p):
     KW.spoczynek_i_chod(p, poza_bazowa)
     KW.wspolne(p)
@@ -343,6 +418,7 @@ def klipy(p):
     miazdzacy_cios(p)
     kamienna_skora(p)
     blok(p)
+    blok_tarcza(p)
     return p
 
 

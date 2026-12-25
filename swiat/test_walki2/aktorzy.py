@@ -264,7 +264,10 @@ AKTORZY_KOTY = [
      "chwile": {"unik": round(11 / 30.0, 3)},  # największy odskok w kocim uniku (kl. 11), jak u Maga
      # klipy z własnym ruchem całej postaci: unik (odskok i powrót), blok (odepchnięcie 0,28 w tył), miażdżący cios
      # (wyskok 0,65 i wypad 0,35), kamienna skóra (przysiad przy tupnięciu)
-     "ruch_w_klipie": ["unik", "blok", "miazdzacy_cios", "kamienna_skora"],
+     "ruch_w_klipie": ["unik", "blok", "blok_tarcza", "miazdzacy_cios", "kamienna_skora"],
+     # 25.12.2026 (D-342, D-345): klipy, gdy w lewej łapie jest tarcza (atrybut TarczaKowala modelu) — ważniejsze niż
+     # „bronie” i „klipy”; bez tarczy blok to dalej parada bronią
+     "tarcza": {"blok": "blok_tarcza"},
      # D-222 (2.12.2026): klipy według RODZAJU BRONI w łapie (swiat/postacie/kot_bronie.py) — akcja albo id
      # umiejętności -> klip; czego tu nie ma, gra jak w „klipy” / „umiejetnosci”. Miecz = cięcie (domyślny „atak”).
      # miecz: spoczynek z boku ciała, ostrzem w dół (idle_miecz, 3.12.2026 — długie miecze w gardzie przecinały brzuch)
@@ -470,7 +473,7 @@ def przygotuj(wpisy, liniowo=False):
         nazwy_klipow = {k["n"] for k in d["klipy"]}
         brak = [v for v in list(w["klipy"].values()) + list(w["umiejetnosci"].values()) + w.get("ruch_w_klipie", [])
                 + w.get("celowanie", []) + [k for r in (w.get("bronie") or {}).values() for a, k in r.items()
-                                            if a != "punkty"]
+                                            if a != "punkty"] + list((w.get("tarcza") or {}).values())
                 if v and v not in nazwy_klipow]
         if brak:
             sys.exit("%s: tabela wskazuje klipy, których nie ma: %s (są: %s)"
