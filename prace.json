@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-25T11:17:44+01:00",
+ "aktualizacja": "2026-12-25T11:21:41+01:00",
  "prace": [
   {
    "id": "muzyka-swieta",
@@ -31,6 +31,20 @@
    "aktualizacja": "2026-12-25T09:34:55+01:00",
    "obszary": [
     "swiat/serial_film/*3.py"
+   ],
+   "kto": "Claude (Karol)",
+   "komputer": "3f925810"
+  },
+  {
+   "id": "wydanie-testerzy",
+   "tytul": "Wydanie nowej wersji gry dla testerow (plan ok. 12:45)",
+   "stan": "w_toku",
+   "etap": "Uzgodnienie",
+   "start": "2026-12-25T11:21:41+01:00",
+   "koniec_szacowany": "2026-12-25T13:30:00+01:00",
+   "aktualizacja": "2026-12-25T11:21:41+01:00",
+   "obszary": [
+    "studio:Wydanie"
    ],
    "kto": "Claude (Karol)",
    "komputer": "3f925810"
