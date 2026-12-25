@@ -338,7 +338,7 @@ def main():
             for _ in range(20):
                 wybor = js('local p = game:GetService("Players").LocalPlayer local g = p.PlayerGui:FindFirstChild("ClassSelect") '
                            'local c = workspace.CurrentCamera return H:JSONEncode({ ekran = g ~= nil and g.Enabled, kamera = c.CameraType.Name, '
-                           'podpowiedzi = game:GetService("ProximityPromptService").Enabled })', "Client")
+                           'podpowiedzi = game:GetService("ProximityPromptService").Enabled and p:GetAttribute("Class") ~= nil and p:GetAttribute("Race") ~= nil })', "Client")
                 if not wybor["ekran"] and wybor["kamera"] == "Custom" and wybor["podpowiedzi"]:
                     break
                 nacisnij("Return")

@@ -37,8 +37,10 @@ tags: [produkcja, zadania]
     - [x] Gracze przechodzą przez siebie, więc nie blokują się przy teleporcie (D-349, propozycja): w Studio · #gra/bc · ✅ 2026-12-25
     - [x] Opis gry na stronie Roblox (Karol 25.12: „Tak wpisz taki opis”) · #gra/bc · ✅ 2026-12-25
     - [x] Płynność w mieście, krainach i walce oraz tłok 10 graczy zmierzone w Studio: 60 klatek na komputerze, nic nie trzeba odchudzać · #gra/bc · ✅ 2026-12-25
-    - [ ] Pamięć gracza rosła po każdej walce i przy zmianie krain: okna naprawione (`CandyMale`), ekran walki (`CandyWalki`) gotowy, wgranie po zamknięciu pracy agenta Pawła na `TestWalki2` · #gra/bc
-  - [ ] **Testerzy, 25.12:** wejdźcie do miasta w 3–4 osoby naraz i napiszcie, czy gra się przycina · #gra/bc
+    - [x] Pamięć gracza nie rośnie już po każdej walce i przy zmianie krain (`CandyMale`, `CandyWalki`): w Studio, zmierzone · #gra/bc · ✅ 2026-12-25
+    - [x] Duża próba, część pierwsza (24 próby, wszystko oprócz walk i krain): bez nowego błędu w grze · #gra/bc · ✅ 2026-12-25
+    - [ ] Po premierze odświeżyć przestarzałe próby: `stroje` S07, `npc` N02, `chmury` 1 i 6, `jajka`, `okna ui`, `sklep robux`, `sklep d306`, `questy` Q06 · #gra/bc
+  - [ ] **Testerzy, 25.12 po wgraniu wersji na premierę (ok. 19:00):** wejdźcie do miasta w 3–4 osoby naraz, przejdźcie samouczek i jedną walkę, napiszcie, czy gra się przycina. Od 12:38 nikt jeszcze nie wszedł do gry · #gra/bc
   - [ ] Karol: ostatnie spojrzenie na grę na telefonie i komputerze, potem ostateczna publikacja · #gra/bc
   - [ ] **Paweł, 25.12 wieczorem albo 26.12:** przełączyć grę na publiczną po ostatecznej publikacji (Creator Hub → gra → Publish settings → Manage Audience → Manage access → Public) i być godzinę pod telefonem · #gra/bc
 - [x] **Wydanie dla testerów 25.12 (Karol, czat: „Po tych zmianach publikuj w porozumieniu z agentem Pawła”)** · agent: Karol · #wysoki · #gra/bc · ✅ 2026-12-25 12:38 (wersja 2284; zgoda: Karol na czacie)

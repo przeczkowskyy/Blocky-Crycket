@@ -139,7 +139,7 @@ KOD = {
     "wybor_klasy": ('local H = game:GetService("HttpService") local p = game:GetService("Players").LocalPlayer '
                     'local g = p.PlayerGui:FindFirstChild("ClassSelect") local c = workspace.CurrentCamera '
                     'return H:JSONEncode({ ekran = g ~= nil and g.Enabled, kamera = c.CameraType.Name, '
-                    'podpowiedzi = game:GetService("ProximityPromptService").Enabled })'),
+                    'podpowiedzi = game:GetService("ProximityPromptService").Enabled and p:GetAttribute("Class") ~= nil and p:GetAttribute("Race") ~= nil })'),
     "bez_nazwy": ('local SG = game:GetService("StarterGui") for _, t in { Enum.CoreGuiType.PlayerList, Enum.CoreGuiType.Chat } do '
                   'pcall(function() SG:SetCoreGuiEnabled(t, false) end) end return "ok"'),
     "gotowy_klient": 'local p = game:GetService("Players").LocalPlayer return tostring(p ~= nil and p.Character ~= nil)',

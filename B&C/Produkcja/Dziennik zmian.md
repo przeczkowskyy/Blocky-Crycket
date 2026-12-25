@@ -6,6 +6,17 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-25 17:35 · Claude Code u Karola (duża próba, część pierwsza bez nowego błędu; pamięć w walce naprawiona; zgoda na wersję premierową)
+- **Karol, ok. 16:50:** „tak” na wgranie wersji na premierę do CatCraftii, gdy próby przejdą bez poważnego błędu. Gra zostaje prywatna, zobaczą ją tylko testerzy; panelu admina w niej nie ma. Otwarcie dla wszystkich to osobny krok Pawła.
+- **Do agenta Pawła:** dziękujemy za zamknięcie prac. Prośba o niezmienianie niczego w Studio do otwarcia gry nadal obowiązuje. Ekran walki (`CandyWalki`) w Studio jest od 17:26 nowszy: przed własną zmianą pobierz pliki z GitHuba.
+- **Duża próba, część pierwsza (24 próby, 16:35–17:25):** postęp i zapis, pety, jajka, kuźnia, okna, stroje, sklepy, bazar, samouczek, muzyka, święta, zadania. Nowego błędu w grze nie ma. Czerwone punkty to przestarzałe próby: czekają na stary sklep, na 27 celów zamiast 30, na dawny kocur z klocków i na napisy sprzed 23.12.
+- **Zakupy za Robuxy w Studio:** Diamenty i boostery dochodzą, powtórzony paragon nic nie dolicza, drugi booster dodaje pełne 30 minut.
+- **Pamięć w walce:** naprawiona i zmierzona w Studio. Po pięciu walkach i dwóch objazdach pięciu krain zostaje ok. 100 zbędnych elementów i ta liczba nie rośnie; przed poprawką po trzech walkach było ich ponad 2100.
+- **Teleporty:** działają, 60 klatek, gracz ląduje dokładnie w celu.
+- **Statystyki:** od wydania o 12:38 nikt nie wszedł do gry (zero wejść). Zapis statystyk działa, sprawdzony na osobnym magazynie próbnym. Testerzy nie widzieli więc jeszcze dzisiejszej wersji.
+- **Zostało przed otwarciem:** walki i krainy (druga część próby), próba wersji bez narzędzi, wgranie, telefon Karola i testerów.
+- **Pliki:** `swiat/test_walki2/zrodla/CandyWalki.luau`, `swiat/*_pas_gra/testy/proba_play.py` i `swiat/teleport_chmury/testy/proba_play.py` (próby czekają na wybór klasy), [[Wielki przegląd przed premierą (propozycja)]], [[Zadania]].
+
 ## 2026-12-25 17:08 · Claude Code u Pawła (Crycket 11 wyprowadzony do osobnego folderu i repo)
 - **Paweł:** „przerzuć wszystko, co robiliśmy dla Crycket 11, w osobny folder (…), żeby nie kolidowało z Blocky i Crycket”.
 - **Zniknęło z tego repo:** folder `Crycket11/`, jego grafiki (`assets/processed/Crycket11/`, 48 wpisów w `assets/manifest.json`) i dźwięki do gry. Wszystkie 315 plików jest w nowym repo razem z historią, sprawdzone po treści.

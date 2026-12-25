@@ -14,9 +14,10 @@ Karol, 25.12 ok. 14:08: „Jak uda nam się z czasem wyrobić to wypuścimy nawe
 **Otwieramy dziś ok. 20:00, gdy wszystko jest odhaczone:**
 - [ ] Paweł: sprawdzony wiek na koncie właściciela gry i odpowiedź na pytanie o treści
 - [ ] Karol: sprawdzony wiek na koncie, którego używa Studio na komputerze Karola (po otwarciu gry Roblox wymaga tego od każdego konta, które wydaje poprawki)
-- [ ] agent Pawła: goryl z Dżungli, osiem potworów i ich portrety są w Studio i na GitHubie (16:35); zostaje zamknięcie prac w `praca.py`. Od 17:30 do otwarcia nikt nic nie zmienia w Studio, bo testujemy całość
+- [x] agent Pawła: goryl z Dżungli, osiem potworów i ich portrety są w Studio i na GitHubie (16:35), prace zamknięte (16:41). Od 17:30 do otwarcia nikt nic nie zmienia w Studio, bo testujemy całość
 - [ ] agent Karola: przegląd w Studio i duża regresja bez poważnego błędu
-- [ ] Karol: gra obejrzana na telefonie
+- [x] zgoda na wgranie wersji na premierę, gdy próby przejdą (Karol na czacie, 25.12 ok. 16:50: „tak”); gra zostaje prywatna do kroku Pawła
+- [ ] Karol i 2–3 testerów: gra obejrzana na telefonie. Od 12:38 nikt do niej nie wszedł, więc dzisiejszej wersji nie widział jeszcze żaden telefon
 - [ ] Paweł jest pod telefonem godzinę po otwarciu
 
 Jeśli o 21:00 czegoś brakuje, otwieramy jutro.
@@ -52,14 +53,14 @@ Jeśli o 21:00 czegoś brakuje, otwieramy jutro.
 | Obszar | Co | Stan |
 |---|---|---|
 | Wejście do gry | czas ładowania, co wczytuje się na ekranie ładowania, ile danych dostaje każdy gracz | **zrobione 25.12:** ekran ładowania 4,2 s zamiast 13,1 s i zamyka się przy 100%, nie przy 46% ([[Ekran ładowania]]); zostaje pomiar na telefonach testerów |
-| Płynność i pamięć | klatki na sekundę, pamięć i liczba trójkątów w mieście, krainach i walce; po 24–25.12 doszło dużo nowych modeli | **zmierzone 25.12 na komputerze, z ekranem telefonu w symulatorze:** 60 klatek w mieście, w pięciu krainach i w walce. Najcięższa jest Dżungla (ok. 760 tys. trójkątów, granica ok. 800 tys.). Znaleziona usterka: ekran każdej skończonej walki i tabliczki potworów z opuszczonych krain zostawały w pamięci gracza do końca gry. W oknach naprawiona, w walce poprawka gotowa, czeka na wgranie. Zostaje pomiar na prawdziwym telefonie |
+| Płynność i pamięć | klatki na sekundę, pamięć i liczba trójkątów w mieście, krainach i walce; po 24–25.12 doszło dużo nowych modeli | **zmierzone 25.12 na komputerze, z ekranem telefonu w symulatorze:** 60 klatek w mieście, w pięciu krainach i w walce. Najcięższa jest Dżungla (ok. 760 tys. trójkątów, granica ok. 800 tys.). Znaleziona i naprawiona usterka: ekran każdej skończonej walki i tabliczki potworów z opuszczonych krain zostawały w pamięci gracza do końca gry; po poprawce, po pięciu walkach i dwóch objazdach krain, zostaje ok. 100 zbędnych elementów i ta liczba nie rośnie (było ponad 2100 po trzech walkach). Zostaje pomiar na prawdziwym telefonie |
 | Pierwsze 10 minut | nowy gracz od wyboru kota do pierwszego peta, na telefonie i komputerze | samouczek 22 na 22 w Studio (25.12); zostaje próba na telefonie |
 | Zapis | wyjście i powrót, szybki powrót, drugie urządzenie | wyjście, powrót i awaria zapisu sprawdzone w Studio (25.12); szybki powrót poprawiony: gra czeka na zapis zamiast pokazywać wybór klasy ([[Ekran ładowania]]); zostaje drugie urządzenie |
-| Sklep za Robuxy | każdy produkt daje to, co obiecuje; losowania zgodne z zasadami Roblox | **kod przejrzany 25.12:** zakup jest potwierdzany dopiero po zapisie gry, powtórzony paragon nic nie dolicza drugi raz, a przepustki kupione na stronie gry działają od wejścia. Jajko za Robuxy nie ma ukrytej litości, a sklep pyta Roblox o zakaz losowań w kraju gracza. Próba zakupów czeka na Studio |
+| Sklep za Robuxy | każdy produkt daje to, co obiecuje; losowania zgodne z zasadami Roblox | **kod przejrzany 25.12:** zakup jest potwierdzany dopiero po zapisie gry, powtórzony paragon nic nie dolicza drugi raz, a przepustki kupione na stronie gry działają od wejścia. Jajko za Robuxy nie ma ukrytej litości, a sklep pyta Roblox o zakaz losowań w kraju gracza. **Próba zakupów w Studio 25.12:** Diamenty, przepustki i boostery dochodzą, a powtórzony paragon nic nie dodaje. Zostaje jeden prawdziwy zakup w opublikowanej grze |
 | Sześć krain | walki, Strażnicy, jajka, wykuwanie i sety każdej krainy | próba walk 111 na 111 i kuźnia 15 na 15 (25.12); pełna próba krain w dużej regresji |
 | Oszukiwanie | czy gracz może wysłać serwerowi coś, za co dostanie nagrodę albo zepsuje grę innym | **przejrzane 25.12:** cały kod serwera, który przyjmuje polecenia od gracza. Dziura jedna: wyjście i powrót odnawiały darmowy rzut u Mistrza Gier — poprawione |
 | Panel admina | kto go widzi | **sprawdzone 25.12:** dwa konta (właściciel gry i konto z komputera Karola). Zalecenie agenta: wyciąć go z wersji na premierę |
-| Błędy | konsola serwera i gracza po całej regresji | czeka na Studio |
+| Błędy | konsola serwera i gracza po całej regresji | **pierwsza część (24 próby) 25.12, 17:25:** konsola czysta, nowego błędu w grze nie ma; zostają walki i krainy |
 | Tempo i ceny | czy zmiany od 19.12 (Góry, nowe drzewko, kuźnia, pety, sety) nie rozjechały balansu | **policzone 25.12:** trzy krainy 7,0 h u gracza typowego i 5,2 h u pospiesznego (cel ok. 6 h; 19.12 było 6,9 h i 4,6 h), pięć krain 12,2 h i 8,4 h. W symulacji 30 na 30 graczy każdego stylu kończy grę, cen nie trzeba ruszać. Model nie zna nowego drzewka, więc prawdziwi gracze będą trochę szybsi |
 | Pełny serwer | ile kosztuje telefon rysowanie kotów i petów innych graczy w mieście | **od 25.12 najwyżej 10 graczy na serwerze** (Karol, D-351). **Zmierzone 25.12:** dziesięć kotów w strojach i z petami w jednym miejscu to ok. 725 tys. trójkątów i nadal 60 klatek na komputerze. Tańsze rysowanie dalekich kotów nie jest potrzebne |
 | Krainy bez graczy | serwer liczy ruch potworów i wysyła go wszystkim także wtedy, gdy w krainie nikogo nie ma | **zmierzone 25.12:** gracz w mieście pobiera 7,7 KB/s, a usypianie pustych krain oszczędza z tego ok. 6 KB/s. To za mały zysk na ryzyko w dniu premiery, więc odłożone na później |

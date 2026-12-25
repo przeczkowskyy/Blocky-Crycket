@@ -147,7 +147,11 @@ class Sesja:
         # ekran wyboru klasy trzyma kamerę — Enter wybiera klasę (ClassSelectClient), potem kamera wraca do gracza
         for proba in range(20):
             st = self.stan()
-            if st["kamera"] == "Custom" and st["podmiotHumanoid"]:
+            # 25.12.2026: ekran wyboru czeka na zapis gracza, więc tuż po starcie kamera jest jeszcze „Custom” — wybór
+            # skończony dopiero wtedy, gdy gracz ma klasę i rasę
+            wybrany = self.luau('local p = game:GetService("Players").LocalPlayer '
+                                'return tostring(p:GetAttribute("Class") ~= nil and p:GetAttribute("Race") ~= nil)').strip() == "true"
+            if wybrany and st["kamera"] == "Custom" and st["podmiotHumanoid"]:
                 log("kamera gracza gotowa (próba %d)" % proba)
                 # las-pas (swiat/las_pas_gra), gdy stoi w Studio: jego przelot kamery przy pierwszym wejściu do lasu
                 # zakotwiczyłby postać w teście 1 (ruch klawiszem W) — na czas tych testów wstrzymany haczykiem
