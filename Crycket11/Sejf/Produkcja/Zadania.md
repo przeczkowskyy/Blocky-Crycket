@@ -7,8 +7,9 @@ tags: [produkcja]
 ## Teraz: uwagi po drugim graniu ([[Uwagi Pawła po drugim graniu 25.12.2026]])
 **Kolejność ustalił Paweł:** najpierw plac na próbę w stylu klocków, potem jego decyzja, potem reszta.
 - [x] Plac startowy w stylu klocków, na próbę, z przełącznikiem wyglądu (klawisz L) ✅ 2026-12-25
-- [ ] Ten sam plac w pixel arcie, do porównania (Paweł, czat 25.12.2026)
-- [ ] Decyzja Pawła: klocki, pixel art czy zostaje cukierkowy; dopiero potem przebudowa całej gry
+- [x] Ten sam plac w pixel arcie, do porównania (Paweł, czat 25.12.2026) — gotowy 25.12, w grze jako PIXEL
+- [ ] Czwarty wygląd: klocki połączone z pixel artem, do porównania (Paweł, czat 25.12.2026)
+- [ ] Decyzja Pawła: klocki, pixel art, mieszanka czy zostaje cukierkowy; dopiero potem przebudowa całej gry
 - [x] Panel admina: monety, siła, skille i każda animacja na życzenie (klawisz P) ✅ 2026-12-25
 
 Po decyzji, niezależnie od niej:
