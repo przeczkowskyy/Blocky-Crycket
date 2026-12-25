@@ -28,7 +28,7 @@ S.E = E
 S.TUSZ, S.SREDNI, S.SZARY, S.CYNOBER, S.ZLOTO = RGB(20, 18, 23), RGB(58, 54, 62), RGB(120, 114, 118), RGB(222, 54, 34), RGB(255, 190, 66)
 
 local function nowa(r)
-	local em = AssetService:CreateEditableMesh()
+	local em = L.siatka()
 	L.naroza(em, r)
 	return em
 end
@@ -63,7 +63,7 @@ for i = 1, 12 do
 end
 -- 1 zwykła, 2 z tuszu, 3 same świecące szwy (nakładka na drugą)
 function S.pilka(wersja)
-	local em = AssetService:CreateEditableMesh()
+	local em = L.siatka()
 	local srodki = {}
 	for _, p in IKO do table.insert(srodki, { p, 2.327, true }) end
 	for _, f in IKO_SC do table.insert(srodki, { (IKO[f[1]] + IKO[f[2]] + IKO[f[3]]).Unit, 2.267, false }) end

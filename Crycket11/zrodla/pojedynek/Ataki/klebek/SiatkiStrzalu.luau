@@ -30,7 +30,7 @@ Przedza.__index = Przedza
 local Nitka = {}
 Nitka.__index = Nitka
 function Przedza.nowa(polowa, gdzie)
-	local em = AssetService:CreateEditableMesh()
+	local em = L.siatka()
 	L.naroza(em, polowa)
 	return setmetatable({ em = em, lista = {}, gdzie = gdzie or GDZIE }, Przedza)
 end
@@ -130,7 +130,7 @@ local function sznur(em, pkt, n, prom, barwa, widac, naObrot, zamkn)
 	end
 end
 local function siatka(r)
-	local em = AssetService:CreateEditableMesh()
+	local em = L.siatka()
 	L.naroza(em, r)
 	return em
 end

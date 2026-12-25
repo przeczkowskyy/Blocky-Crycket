@@ -29,7 +29,7 @@ local function krople(n) -- luźna woda (krople, jęzory, wiadro): jaśniejsza o
 end
 W.piana, W.woda = piana, woda
 
-local function siatka(r) local em = AssetService:CreateEditableMesh() L.naroza(em, r) return em end
+local function siatka(r) local em = L.siatka() L.naroza(em, r) return em end
 local function gotowa(em) return L.czesc(em, Enum.Material.SmoothPlastic, 0) end
 local function moc(x, p) return if x < 0 then -((-x) ^ p) else x ^ p end
 -- obła bryła: promienie r, p = 2 kula, więcej = zaokrąglona kostka; barwa(normalna, położenie); fald(kierunek) → mnożnik promienia
@@ -230,7 +230,7 @@ local N, M = 30, 40
 local Cialo = {}
 Cialo.__index = Cialo
 function W.cialo(dom)
-	local em = AssetService:CreateEditableMesh()
+	local em = L.siatka()
 	L.naroza(em, 100)
 	local v = {}
 	local k = {}

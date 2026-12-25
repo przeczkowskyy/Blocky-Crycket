@@ -10,7 +10,7 @@ local function czworo(em, a, b, c, d, ka, kb, kc, kd)
 	troj(em, a, c, d, ka, kc, kd)
 end
 local function skrawek(ziarno) -- skrawek tektury: wygięta płytka z ciemnym rantem, widoczna z obu stron
-	local em = AssetService:CreateEditableMesh()
+	local em = L.siatka()
 	L.naroza(em, 1)
 	local jas, sre, rant = em:AddColor(E(RGB(222, 172, 114)), 1), em:AddColor(E(RGB(186, 134, 82)), 1), em:AddColor(E(RGB(112, 70, 40)), 1)
 	local function p(x, y, z) return V3(x * (0.8 + 0.1 * los(ziarno, y > 0 and 5 or 6)), y * 0.55, 0.22 * (1 - x * x) + z) end

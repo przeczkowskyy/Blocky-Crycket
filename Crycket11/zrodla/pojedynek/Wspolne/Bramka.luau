@@ -32,7 +32,7 @@ function B.nowa(dom, cf)
 	rura(V3(-SZER, 0, -GL_D), V3(SZER, 0, -GL_D), 0.11, SZ)
 
 	-- siatka: każda nitka to łamana, której punkty odsuwa uderzenie
-	local em = AssetService:CreateEditableMesh()
+	local em = L.siatka()
 	L.naroza(em, 9)
 	local kol = em:AddColor(RGB(214, 226, 255), 0.80)
 	s.nitki = {}

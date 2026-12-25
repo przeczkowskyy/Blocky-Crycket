@@ -24,22 +24,30 @@ local SZER = 4.3
 local DN = 1.3 -- odległość napisów
 local GOL, S1, S2, ZD, WALKA, LICZ, BOJ, PEK = Czas.GOL, Czas.S1, Czas.S2, Czas.ZD, Czas.WALKA, Czas.LICZ, Czas.BOJ, Czas.PEK
 local PRZ = if GOL then 1 else -1 -- strona przegranego
-local KON, KR0 = PEK - 0.30, 1.15 -- od tej chwili przegrany ma zero; gdzie wtedy stoi krawędź
+local KON, KR0 = PEK - 0.30 * (PEK - BOJ) / 3, 1.15 -- od tej chwili przegrany ma zero; gdzie wtedy stoi krawędź
 
 -- barwy stron: pasy planszy (od krawędzi w głąb, ostatni sięga SZER), linie, słońce, kręgi, napisy (lico góra i dół, obwódka góra i dół, tło)
 local STYL = { [-1] = require(script.Parent.StylAtaku), [1] = require(script.Parent.StylObrony) }
 
----------------------------------------------------------------- siły: czas od BOJ → wartość; spadają zrywami, ostatni zryw kończy
-local MA, MB = STYL[-1].moc, STYL[1].moc
-local function skaluj(m, tab) -- udziały siły początkowej, więc słabszy skill spada tak samo jak mocny
-	for _, k in tab do k[2] *= m end
-	return tab
+---------------------------------------------------------------- siły: start to prawdziwa siła gracza i bramkarza; spadają zrywami, ostatni zryw kończy
+-- Przegrany schodzi do zera, a zwycięzcy zostaje to, o ile był silniejszy. Kolumny: czas od BOJ, ile zostało przegranemu (1 → 0), ile drogi zrobił zwycięzca (0 → 1).
+local PRZEGRYWA = { { 0, 1 }, { 0.35, 0.988 }, { 0.85, 0.949 }, { 1.30, 0.92 }, { 1.72, 0.638 }, { 2.08, 0.447 }, { 2.26, 0.418 }, { 2.46, 0.199 }, { 2.62, 0 } }
+local WYGRYWA = { { 0, 0 }, { 0.35, 0.138 }, { 0.85, 0.590 }, { 1.30, 0.705 }, { 1.72, 0.752 }, { 2.08, 0.784 }, { 2.38, 0.915 }, { 2.71, 0.973 }, { 3.0, 1 } }
+local TS = 3.0 / (PEK - BOJ) -- zwykły strzał kontra zwykły bramkarz: te same krzywe w ułamku sekundy
+local START, KONIEC, SZERTXT = { [-1] = 0, [1] = 0 }, { [-1] = 0, [1] = 0 }, nil
+function W.sily(a, o) -- bez liczb: moc ze stylu (podgląd)
+	START[-1], START[1] = max(1, a or STYL[-1].moc), max(1, o or STYL[1].moc)
+	local wy, prz = START[-PRZ], START[PRZ]
+	KONIEC[PRZ], KONIEC[-PRZ] = 0, if wy >= prz then max(1, wy - prz) else 0.339 * wy
+	SZERTXT = nil
 end
-local function przegrywa(m) return skaluj(m, { { 0, 1 }, { 0.35, 0.988 }, { 0.85, 0.949 }, { 1.30, 0.92 }, { 1.72, 0.638 }, { 2.08, 0.447 }, { 2.26, 0.418 }, { 2.46, 0.199 }, { 2.62, 0 } }) end
-local function wygrywa(m) return skaluj(m, { { 0, 1 }, { 0.35, 0.909 }, { 0.85, 0.61 }, { 1.30, 0.534 }, { 1.72, 0.503 }, { 2.08, 0.482 }, { 2.38, 0.395 }, { 2.71, 0.357 }, { 3.0, 0.339 } }) end
-local SILA = if GOL then { [1] = przegrywa(MB), [-1] = wygrywa(MA) } else { [-1] = przegrywa(MA), [1] = wygrywa(MB) }
-W.ZRYWY = { BOJ + 0.55, BOJ + 1.52, BOJ + 2.45 } -- chwile, w których ktoś pcha najmocniej
-local function sila(s, t) return max(0, klucze(SILA[s], t - BOJ, 2)) end
+W.sily()
+W.ZRYWY = { BOJ + 0.55 / TS, BOJ + 1.52 / TS, BOJ + 2.45 / TS } -- chwile, w których ktoś pcha najmocniej
+local function sila(s, t)
+	local e = (t - BOJ) * TS
+	if s == PRZ then return max(0, START[s] * klucze(PRZEGRYWA, e, 2)) end
+	return mix(START[s], KONIEC[s], math.clamp(klucze(WYGRYWA, e, 2), 0, 1))
+end
 W.sila = sila
 
 local function ekran()
@@ -84,6 +92,7 @@ W.GRA = true
 local BL = 0.5 -- plansze i portrety stoją dwa razy bliżej kamery i są dwa razy mniejsze: wyglądają tak samo, a nic z boiska przed nie nie wchodzi
 local WEJ = { [-1] = { 0.62, 2.70 }, [1] = { 3.20, 4.80 } } -- zapowiedź: wjazd i zjazd
 local WALKA_OD = { [-1] = 5.20, [1] = 5.34 } -- wjazd na starcie
+if Czas.SZYBKO then WEJ, WALKA_OD = { [-1] = { 99, 99 }, [1] = { 99, 99 } }, { [-1] = 0.08, [1] = 0.55 } end -- bez zapowiedzi: od razu plansze z liczbami
 local SZW, PRZERWA, ZASIEG = 0.70, 0.40, 0.17 -- szerokość zapowiedzi, pół przerwy w starciu i jej największe przesunięcie (w połowach szerokości kadru)
 -- krawędź i czas od wjazdu; nil, gdy planszy nie ma
 local function naBoisku(s, t, asp)
@@ -98,7 +107,7 @@ local function naBoisku(s, t, asp)
 	if t > PEK + 0.60 then return nil end
 	local a, b = sila(-1, t), sila(1, t)
 	local r = (a - b) / max(1, a + b)
-	local e = ZASIEG * asp * math.tanh(3 * r) / math.tanh(3) * gladko(BOJ - 0.1, BOJ + 0.25, t)
+	local e = ZASIEG * asp * math.tanh(3 * r) / math.tanh(3) * gladko(BOJ - 0.1, BOJ + 0.25 / TS, t)
 	e += gladko(BOJ - 0.4, BOJ, t) * (0.010 * sin(t * 41) + 0.007 * sin(t * 67 + 1))
 	for i, zr in W.ZRYWY do
 		local q = t - zr
@@ -114,7 +123,7 @@ end
 
 ---------------------------------------------------------------- siatki
 local function siatka(r, f)
-	local em = AssetService:CreateEditableMesh()
+	local em = L.siatka()
 	L.naroza(em, r)
 	f(em)
 	local m = L.czesc(em, Enum.Material.Neon, 0.02)
@@ -207,13 +216,28 @@ local function pas(s)
 	end)
 end
 
-local ZNAKI = { "0", "1", "2", "3", "4", "5", "6", "7", "8", "9", ".", "K" }
+local ZNAKI = { "0", "1", "2", "3", "4", "5", "6", "7", "8", "9", ".", "K", "M", "B", "T" }
+local ILE = { ["."] = 1, K = 1, M = 1, B = 1, T = 1 } -- cyfra może się powtórzyć cztery razy
 local function idZnaku(z) return if z == "." then "CKROPKA" else "C" .. z end
--- D-252: od 10 000 skrót z literą (jak src/shared/Liczby.luau), zawsze z jedną cyfrą po kropce, żeby liczba nie skakała na boki
-local function tekst(n)
-	n = math.floor(n)
+-- D-252: ten sam zapis co wspolne/Liczby.luau (od 10 000 litera i najwyżej cztery cyfry, ucięte w dół), więc plansza i ekran gry pokazują to samo.
+-- W czasie odliczania zera na końcu zostają („12.00K”), żeby liczba nie skakała na boki.
+local LITERY = { "K", "M", "B", "T" }
+local function tekst(n, stoi)
+	n = math.floor(n + 1e-6)
 	if n < 10000 then return tostring(n) end
-	return string.format("%d.%dK", n // 1000, n % 1000 // 100)
+	local r = 1
+	while r < 4 and n >= 10 ^ ((r + 1) * 3) do r += 1 end
+	local v = n / 10 ^ (r * 3)
+	local m = if v >= 1000 then 0 elseif v >= 100 then 1 elseif v >= 10 then 2 else 3
+	local w = string.format("%." .. m .. "f", min(math.floor(v * 10 ^ m + 1e-9) / 10 ^ m, if m > 0 then 10 ^ (4 - m) - 10 ^ -m else math.huge))
+	if stoi and m > 0 then w = (w:gsub("0+$", "")):gsub("%.$", "") end
+	return w .. LITERY[r]
+end
+W.tekst = tekst
+local function szerokosc(txt)
+	local w = 0
+	for i = 1, #txt do w += Napisy[idZnaku(txt:sub(i, i))].kr end
+	return w
 end
 
 function W.nowe(dom, kotA, kotB, kam)
@@ -250,23 +274,21 @@ function W.nowe(dom, kotA, kotB, kam)
 		f.Name, f.Parent = "Portret" .. kto, g
 		b.portret, b.fp = Kot.nowy(f, if W.GRA then BL else 1, if z < 0 then kotA else kotB), f
 		local l = if z < 0 then "A" else "B"
-		b.znaki = {}
-		for i = 1, 4 do b.znaki[i] = daj(napis(l .. i, z), "Znak" .. l .. i) end
-		b.kana, b.n1, b.n2 = daj(napis(l .. "KANA", z), "Kana" .. l), daj(napis(l .. "_N1", z), "Nazwa1" .. l), daj(napis(l .. "_N2", z), "Nazwa2" .. l)
-		b.sz = { Napisy[l .. "KANA"].szer, Napisy[l .. "_N1"].szer, Napisy[l .. "_N2"].szer }
+		b.znaki = {} -- zwykła gra nie ma pionowych znaków ani czytania
+		for i = 1, if Napisy[l .. 1] then 4 else 0 do b.znaki[i] = daj(napis(l .. i, z), "Znak" .. l .. i) end
+		b.kana = if Napisy[l .. "KANA"] then daj(napis(l .. "KANA", z), "Kana" .. l) else nil
+		b.n1, b.n2 = daj(napis(l .. "_N1", z), "Nazwa1" .. l), daj(napis(l .. "_N2", z), "Nazwa2" .. l)
+		b.sz = { if b.kana then Napisy[l .. "KANA"].szer else 1, Napisy[l .. "_N1"].szer, Napisy[l .. "_N2"].szer }
 		b.podpis = daj(napis(if z < 0 then "ATAK" else "OBRONA", z), "Podpis" .. l)
-		-- cyfry: 5 miejsc, na każdym wszystkie znaki, które mogą się tam pojawić
-		b.cyfry = {}
-		local wz = {}
-		for _, zn in ZNAKI do wz[zn] = napis(idZnaku(zn), z) end
-		for p = 1, 5 do
-			b.cyfry[p] = {}
-			for _, zn in ZNAKI do
-				if (zn == "." and p ~= 3) or (zn == "K" and p ~= 5) or (p == 5 and zn ~= "K") then continue end
-				b.cyfry[p][zn] = daj(wz[zn]:Clone(), "Cyfra" .. l .. p .. "_" .. zn)
-			end
+		b.cyfry = {} -- tyle sztuk każdego znaku, ile może stać w jednej liczbie
+		for _, zn in ZNAKI do
+			local wz = napis(idZnaku(zn), z)
+			b.cyfry[zn] = {}
+			for p = 1, ILE[zn] or 4 do b.cyfry[zn][p] = daj(if p == 1 then wz else wz:Clone(), "Cyfra" .. l .. p .. "_" .. zn) end
 		end
-		for _, m in wz do m:Destroy() end
+		b.znikaja = { b.ped[1], b.ped[2], b.slonce, b.enso[1], b.enso[2], b.n1, b.n2, b.podpis } -- gaszone razem z planszą
+		if b.kana then table.insert(b.znikaja, b.kana) end
+		for _, n in b.znaki do table.insert(b.znikaja, n) end
 		b.blysk = {}
 		for i = 1, 5 do b.blysk[i] = Smuga.nowa(o, b.styl.sw, b.styl.sw, 0, true, 1.2) end -- znaki i liczba
 		b.oczy = { Smuga.nowa(o, b.styl.sw, b.styl.sw, 0.1, false, 1.4), Smuga.nowa(o, b.styl.sw, b.styl.sw, 0.1, false, 1.4), Smuga.nowa(o, RGB(255, 246, 220), b.styl.sw, 0.12, false, 1.5), Smuga.nowa(o, RGB(255, 246, 220), b.styl.sw, 0.12, false, 1.5) }
@@ -282,7 +304,7 @@ function W.nowe(dom, kotA, kotB, kam)
 	local oz = o:Clone()
 	oz.Name, oz.Parent = "KotwicaZapowiedzi", zp
 	s.zp, s.zap = zp, {}
-	for _, z in { -1, 1 } do
+	for _, z in if W.GRA then {} else { -1, 1 } do -- na boisku zapowiedzią jest cała plansza
 		local b, l = s.st[z], if z < 0 then "A" else "B"
 		local function kopia(x, nazwa) return daj(x.m:Clone(), nazwa .. l, zp) end
 		s.zap[z] = {
@@ -296,23 +318,22 @@ function W.nowe(dom, kotA, kotB, kam)
 	s.kraw = { Smuga.nowa(o, ka[1], ka[2], 0, false, 1.3), Smuga.nowa(o, kb[1], kb[2], 0.1, false, 1.4), Smuga.nowa(o, RGB(255, 250, 246), RGB(255, 250, 246), 0.2, false, 2) }
 	s.gora = { Smuga.nowa(o, kb[1]:Lerp(BIEL, 0.4), kb[2], 0.2, true, 1.4), Smuga.nowa(o, ka[1], ka[1], 0.1, true, 1.2) }
 	s.calosc = Smuga.nowa(o, RGB(255, 236, 200), RGB(255, 236, 200), 0.3, true, 1.6)
+	s.luki, s.iskry, s.odpr, s.para = {}, {}, {}, {}
+	if not W.GRA then -- osobna scena (dawny układ): łuki, iskry i kłęby na wspólnej krawędzi; na boisku plansze się nie stykają
 	local siec = L.Siec.nowa(60, (kam * CF(0, 0, -3)).Position)
-	s.luki = {}
 	for i = 1, 6 do s.luki[i] = siec:piorun(14, E(if i % 2 == 0 then STYL[-1].luk else STYL[1].luk), E(RGB(255, 252, 236)), false) end
 	siec:gotowe("LukiKrawedzi", g)
 	local da, db = STYL[-1].krople, STYL[1].krople
 	local wz = { S.kropla(db[1], db[2]), S.kropla(da[1], da[2]), S.kropla(db[3], db[4]), S.kropla(da[3], da[4]) } -- parzyste iskry lecą w prawo
-	s.iskry = {}
 	for i = 1, 44 do s.iskry[i] = daj(wz[i % 4 + 1]:Clone(), "Iskra" .. i) end
-	s.odpr = {}
 	for i = 1, 30 do s.odpr[i] = daj(wz[i % 4 + 1]:Clone(), "Odprysk" .. i) end
 	for _, w in wz do w:Destroy() end
-	s.para = {}
 	-- drobiny wypychane z krawędzi (skrawki tektury, kłęby pary…): parzyste lecą w prawo, więc należą do obrony
 	local fa, fb = STYL[-1].drobina or STYL[1].drobina, STYL[1].drobina or STYL[-1].drobina
 	local kl = if fa then { fa(3), fb(8) } else {}
 	for i = 1, if fa then 14 else 0 do s.para[i] = daj(kl[2 - i % 2]:Clone(), "Drobina" .. i) end
 	for _, w in kl do w:Destroy() end
+	end
 
 	-- plansza przegranego: najpierw zalewa ją światło, potem pęka na kawałki razem z zerem
 	local z = Instance.new("Folder")
@@ -507,7 +528,7 @@ function W:ustaw(t, C, tg)
 		b.plansza.m.Transparency = if jest then 0 else 1
 		b.fp.Parent = if jest then self.g else nil
 		if not jest then
-			for _, l in { b.ped[1], b.ped[2], b.slonce, b.enso[1], b.enso[2], b.kana, b.n1, b.n2, b.podpis, b.znaki[1], b.znaki[2], b.znaki[3], b.znaki[4] } do l.m.Transparency = 1 end
+			for _, l in b.znikaja do l.m.Transparency = 1 end
 			for _, p in b.cyfry do for _, c in p do c.m.Transparency = 1 end end
 			for _, q in { b.blysk, b.oczy, b.podkr } do for _, x in q do x:schowaj() end end
 			b.sw.Brightness = 0
@@ -594,7 +615,7 @@ function W:ustaw(t, C, tg)
 			poloz(b.n2, N(lewy + (b.sz[2] + 0.40 + b.sz[3] / 2) * h, -0.845), h * u, h * u, kr)
 			local xk = wyjscie(udzial(nazT + 0.12, nazT + 0.32, t), 4)
 			local hk = min(0.090, 1.25 / b.sz[1])
-			poloz(b.kana, N(nx, -0.690), hk * u * max(0.01, xk), hk * u, if xk <= 0 or faza == 2 then 0 else 1 - gladko(LICZ - 0.22, LICZ - 0.10, t)) -- ustępuje miejsca liczbie
+			if b.kana then poloz(b.kana, N(nx, -0.690), hk * u * max(0.01, xk), hk * u, if xk <= 0 or faza == 2 then 0 else 1 - gladko(LICZ - 0.22, LICZ - 0.10, t)) end -- ustępuje miejsca liczbie
 			local pk = wyjscie(udzial(nazT + 0.10, nazT + 0.36, t), 3)
 			for i, p in b.podkr do
 				local a = -s * caly * h / 2
@@ -603,31 +624,31 @@ function W:ustaw(t, C, tg)
 		end
 		do -- SIŁA: wielka liczba na środku swojej części
 			local tl = if s < 0 then LICZ else LICZ + 0.15
-			if W.GRA then tl -= 1.05 end -- na boisku nie ma zderzenia plansz, więc liczby wchodzą od razu
+			if Czas.SZYBKO then tl = WALKA_OD[s] + 0.26 elseif W.GRA then tl -= 1.05 end -- na boisku nie ma zderzenia plansz, więc liczby wchodzą od razu
 			local sk, kr = wbicie(tl, t)
 			local tk = math.floor(t * 24) / 24
 			local n = sila(s, tk)
-			local txt = tekst(n)
-			local caly = 0
-			for i = 1, #txt do caly += Napisy[idZnaku(txt:sub(i, i))].kr end
+			local txt = tekst(n, tk <= BOJ or (tk - BOJ) * TS >= 3)
+			local caly = szerokosc(txt)
+			SZERTXT = SZERTXT or { [-1] = szerokosc(tekst(START[-1])), [1] = szerokosc(tekst(START[1])) } -- krótsza liczba nie rośnie w trakcie odliczania
 			local krN = e - 0.42 * SKOS -- krawędź na wysokości liczby
 			local miejsce = max(0.2, asp - s * krN - (if W.GRA then 0.10 else 0.14))
-			local h = min(0.47 * (1 + 0.12 * wygr), miejsce / max(caly, 1.1))
+			local h = min(0.47 * (1 + 0.12 * wygr), miejsce / max(caly, SZERTXT[s], 1.1))
 			local sp = sila(s, t - 0.06) - sila(s, t + 0.02) -- jak szybko spada: liczba dygocze i robi się czerwona
-			local dyg = min(1, sp / 7000)
+			local dyg = min(1, sp / (0.105 * START[s] * max(1, TS / 2)))
 			local zero = if n <= 0 then 1 else 0
 			local puls = 1 + 0.05 * dyg + zero * 0.10 * abs(sin((t - KON) * 16))
 			local sr = (krN + s * asp) / 2 + 0.010 * dyg * sin(t * 83 + s)
 			local y0 = -0.43 + 0.012 * dyg * sin(t * 71)
 			local x = sr - caly * h * puls * sk / 2
 			local barwa = Color3.new(1, 1, 1):Lerp(RGB(255, 96, 70), max(0.75 * dyg, 0.9 * zero))
-			local uzyte = {}
+			local uzyte, ile = {}, {}
 			if kr > 0 then
 				for i = 1, #txt do
 					local zn = txt:sub(i, i)
 					local krok = Napisy[idZnaku(zn)].kr * h * puls * sk
-					-- w skróconym zapisie („9.9K” nie występuje poniżej 10 000) miejsca zawsze się zgadzają
-					local c = b.cyfry[i][zn]
+					ile[zn] = (ile[zn] or 0) + 1
+					local c = b.cyfry[zn][ile[zn]]
 					uzyte[c] = true
 					poloz(c, N(x + krok / 2, y0, -2 * s), h * puls * sk * u, h * puls * sk * u, kr)
 					c.m.Color = barwa

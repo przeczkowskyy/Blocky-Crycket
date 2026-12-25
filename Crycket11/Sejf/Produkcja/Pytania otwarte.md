@@ -18,3 +18,10 @@ tags: [produkcja]
 - (Na razie prywatna, a innych widać w lobby.)
 
 **Odpowiedź:**
+
+### 3. Co ma robić siła po pokonaniu bramkarza candy?
+- Czwarta strefa: obrona Tidal Claw jest już gotowa.
+- Odrodzenie: siła od zera, ale stały mnożnik.
+- (Na razie nic; w symulacji dochodzi się tam po ok. 2 godzinach.)
+
+**Odpowiedź:**

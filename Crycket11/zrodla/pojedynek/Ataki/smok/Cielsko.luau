@@ -18,7 +18,7 @@ local PRZ = V3(0, 0, 3) -- środek siatki łusek bliżej kamery, żeby rysowały
 function C.nowe(dom)
 	local s = setmetatable({ P = {}, B = {}, K = {}, W = {}, wl = true, lw = true }, C)
 	-- 1. wstęga
-	local em = AssetService:CreateEditableMesh()
+	local em = L.siatka()
 	L.naroza(em, 100)
 	local v, k = {}, {}
 	local czarny, szary, sredni = S.E(S.TUSZ), S.E(S.SZARY), S.E(S.SREDNI)
@@ -52,7 +52,7 @@ function C.nowe(dom)
 	s.m.Name, s.m.DoubleSided, s.m.Parent = "Cielsko", true, dom
 
 	-- 2. złote łuski na grzbiecie: rzędy łuków, co drugi przesunięty
-	local el = AssetService:CreateEditableMesh()
+	local el = L.siatka()
 	L.naroza(el, 100)
 	s.lv = {}
 	local zl, zj = S.E(S.ZLOTO), S.E(Color3.fromRGB(255, 224, 130))

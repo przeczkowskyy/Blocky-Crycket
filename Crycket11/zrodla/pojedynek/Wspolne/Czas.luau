@@ -35,4 +35,22 @@ else
 	Z.RZUT, Z.WRACA = 14.35, 15.20 -- wyrzut i piłka z powrotem przy strzelcu
 	Z.ROZKLAD = 14.55 -- pudło rozkłada się na arkusze i odlatuje (koniec najpóźniej 15.70)
 end
+Z.KAMERA = { 1.6, 2.95, 3.55, 4.45, 5.7, 13.2 } -- ruch kamery (init.luau): za kotkiem, kopnięcie, szczyt przelotu, bramka, siłowanie, spokojny koniec
+-- ZWYKŁY STRZAŁ KONTRA ZWYKŁY BRAMKARZ (oba style mają PROSTY = true): cały pojedynek w ok. 4,5 s i bez siłowania.
+-- Plansze pokazują siłę obu stron od kopnięcia do uderzenia, potem plansza przegranego od razu pęka.
+if require(script.Parent.StylAtaku).PROSTY and require(script.Parent.StylObrony).PROSTY then
+	Z.SZYBKO = true
+	Z.KL, Z.U1, Z.KON = 0.62, 0.95, 2.35
+	Z.WALKA, Z.LICZ, Z.BOJ, Z.PEK = 2.15, 1.50, 2.35, 2.67
+	Z.KAMERA = { 0.30, 0.85, 1.30, 1.95, 2.45, 4.60 }
+	if gol then
+		Z.KR, Z.U2, Z.NAPIS = 2.35, 2.62, 2.88 -- piłka nie zatrzymuje się na rękawicach
+		Z.WRACA = 90 -- po golu piłka zostaje przed bramką: zmienia się w kapsułę
+		Z.KONIEC = 4.40
+	else
+		Z.SM, Z.LAP, Z.NAPIS = 2.35, 2.40, 2.85
+		Z.RZUT, Z.WRACA = 4.00, 4.70
+		Z.KONIEC = 4.90
+	end
+end
 return Z

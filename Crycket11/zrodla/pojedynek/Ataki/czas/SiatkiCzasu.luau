@@ -26,7 +26,7 @@ S.E = E
 S.ZLOTO, S.JASNE, S.BRAZ, S.KREM = RGB(255, 200, 92), RGB(255, 240, 196), RGB(150, 92, 30), RGB(250, 238, 214)
 
 local function nowa(r)
-	local em = AssetService:CreateEditableMesh()
+	local em = L.siatka()
 	L.naroza(em, r)
 	return em
 end
@@ -75,7 +75,7 @@ for i = 1, 12 do
 	end
 end
 function S.szwy() -- świecąca nakładka na szwach wspólnej piłki (ten sam układ pól)
-	local em = AssetService:CreateEditableMesh()
+	local em = L.siatka()
 	local srodki = {}
 	for _, p in IKO do table.insert(srodki, { p, 2.327 }) end
 	for _, f in IKO_SC do table.insert(srodki, { (IKO[f[1]] + IKO[f[2]] + IKO[f[3]]).Unit, 2.267 }) end

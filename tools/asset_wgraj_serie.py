@@ -6,7 +6,7 @@ serwer HTTP na 127.0.0.1 wystawia `assets/processed/`, Studio pobiera stamtąd p
 w Studio; odpowiedź to od razu `rbxassetid://…` obrazu (bez zamiany decal → image).
 Manifest: `approve` (zgoda + sha256), potem `roblox_image` i `status=in_roblox`. Już wgrane są pomijane.
 
-Użycie: python tools/asset_wgraj_serie.py HexTile HexFill ...        (Studio w trybie Edit)
+Użycie: python tools/asset_wgraj_serie.py [--studio <id okna>] HexTile HexFill ...        (Studio w trybie Edit)
 """
 import functools
 import http.server
@@ -32,6 +32,11 @@ def run(*args):
 
 def main():
     nazwy = sys.argv[1:]
+    wskazane = None
+    if "--studio" in nazwy:    # wybrane okno Studio (np. osobna gra Crycket 11), żeby nie wgrywać przez okno CatCraftii
+        i = nazwy.index("--studio")
+        wskazane = nazwy[i + 1]
+        del nazwy[i:i + 2]
     assets = json.loads(MAN.read_text(encoding="utf-8"))["assets"]
     kolejka = []
     for n in nazwy:
@@ -60,6 +65,11 @@ def main():
             studio = (gra or edit)[0].get("id")
     except (ValueError, KeyError):
         pass
+    if wskazane:
+        studio = wskazane if wskazane in out else None
+        if not studio:
+            print("Nie ma otwartego okna Studio o numerze", wskazane)
+            return
     if not studio:
         m = re.search(r"([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})", out)
         if not m:

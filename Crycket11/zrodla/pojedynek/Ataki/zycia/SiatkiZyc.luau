@@ -12,7 +12,7 @@ local TAU, ZERO = 2 * pi, Vector3.zero
 local M = {}
 
 local function nowa(r)
-	local em = AssetService:CreateEditableMesh()
+	local em = L.siatka()
 	L.naroza(em, r)
 	return em
 end

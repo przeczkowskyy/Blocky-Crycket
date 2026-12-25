@@ -14,7 +14,7 @@ Każdy strzał ma działać z każdą obroną i z obydwoma wynikami. `Skladanka.
 - `Strzal.luau` — `nowy(dom, sc)`, `ustaw(t, r)`, `schowaj()`, `plansza(t, uk, kcf)`, `sila(t)`; funkcje modułu `pilka(t)`, `obrot(t)`, tabela `WSTRZASY`.
 - `Kot.luau`, `DaneKota.luau` — strzelec: pozy, strój. Metody budowy i portretu muszą zostać takie jak w `klebek/Kot.luau`, bo korzysta z nich `Bramkarz.luau` i `Starcie.luau`. Po golu kot się cieszy, po obronie jest zawiedziony.
 - `StylAtaku.luau` — barwy planszy, `moc` (siła na planszy i na karcie skilla; im więcej gwiazdek, tym większa), `godlo`, krople, błysk. Opcjonalnie `obrecz(nr)`, `drobina(ziarno)`.
-- Wpis w `zrodla/wspolne/Skille.luau`: `poziom` (gwiazdki 1–3, decyduje o gnieździe i szansie na gola), `ikona`, `nastroj`. Krzywe siły w starciu same skalują się do `moc`.
+- Wpis w `zrodla/wspolne/Skille.luau` (`jp`, `ikona`, `nastroj`, barwy pasów) i w `Katalog.luau` (rzadkość, siła, szczęście). `jp` to te same cztery znaki co `Z1`–`Z4` w `NapisyAtaku.luau`. Liczby na planszach podaje gra (`Skladanka.sily`), a `moc` służy tylko podglądowi.
 - `NapisyAtaku.luau` — gotowe, nie ruszać.
 - Własne siatki w plikach o niepowtarzalnych nazwach (np. `SiatkiStrzalu.luau`, `DaneSmoka.luau`).
 - Duża rzecz przy bramce staje po stronie, którą zostawia obrona: pyta o `StylObrony.odjazd` (zegar Zero Hour: poniżej 0,5 po prawej, inaczej po lewej).
@@ -48,3 +48,8 @@ Każdy strzał ma działać z każdą obroną i z obydwoma wynikami. `Skladanka.
 LUAU=<ścieżka do luau.exe> PYTHONUTF8=1 python -B Crycket11/narzedzia/podglad/podglad_gry.py klebek tytan Gol <folder poza repo> -7,13 1.8 2.9 3.4 4.2 5.0 7.6 11.6 12.6 --roz 640x296 --kol 3
 ```
 `-7,13` to miejsce gracza na boisku. Sprawdź kilka: `16,4`, `0,28`, `20,-6`.
+
+## Tempo w grze
+Scena trwa 15,7 s, a w grze ok. 8,7 s: `Wspolne/Tempo.luau` przelicza czas gry na czas sceny. Zwykły strzał kontra zwykły bramkarz ma własną krótką oś (`Czas.SZYBKO`). Ten sam zbudowany skill gra wiele razy, więc `ustaw(t)` musi zależeć tylko od `t`, bez pamięci poprzednich klatek.
+
+Siatki bierz z `L.siatka()`: u gracza mieści się naraz tylko 8 edytowalnych.

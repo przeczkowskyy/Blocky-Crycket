@@ -28,7 +28,7 @@ function P.nowa(dane, rodzic, szalik)
 	local s = setmetatable({ dom = dom, k = P.SKALA, cz = {}, st = {}, oczy = {}, konce = {}, mrug = 2 }, P)
 	for _, d in dane.kosci do s.st[d[1]] = V3(d[3], d[4], d[5]) end
 	for _, d in dane.siatki do
-		local em = AssetService:CreateEditableMesh()
+		local em = L.siatka()
 		local r = 0
 		for _, x in d.v do r = max(r, abs(x) / 1000) end
 		L.naroza(em, r + 0.02)
@@ -94,12 +94,12 @@ end
 
 -- s.t czas (s), s.dt; s.bieg 0–1 siła biegu; s.faza faza kroku (rad); s.stopa 0–1 dreptanie przy piłce w miejscu;
 -- s.skret −1…1 pochylenie w zakręcie; s.bok −1…1 krok w bok (bramkarz); s.skok wysokość; s.zamach 0–1 zamach prawą nogą, s.kop 0–1 kopnięcie;
--- s.radosc, s.smutek, s.broni 0–1 pozy; s.wzrok kąt głowy w poziomie (rad); s.ped wektor prędkości w świecie (szalik)
+-- s.radosc, s.smutek, s.broni, s.trzyma 0–1 pozy; s.wzrok kąt głowy w poziomie (rad); s.ped wektor prędkości w świecie (szalik)
 function P:ustaw(cf, s)
 	local K, t = self.k, s.t
 	local b, a, br = s.bieg or 0, s.faza or 0, s.broni or 0
 	local ra, sm, dr, sk = s.radosc or 0, s.smutek or 0, s.stopa or 0, s.skok or 0
-	local za, ko = s.zamach or 0, s.kop or 0
+	local za, ko, tr = s.zamach or 0, s.kop or 0, s.trzyma or 0
 	local bok = s.bok or 0
 	local spok = 1 - max(b, ra)
 	local od = sin(t * 2.6)
@@ -124,6 +124,7 @@ function P:ustaw(cf, s)
 		p, q, l = mix(p, 160 + 8 * sin(t * 13), ra), mix(q, 40, ra), mix(l, 8, ra)
 		p, q, l = mix(p, 6, sm), mix(q, 8, sm), mix(l, 10, sm)
 		p, q = mix(p, if i == 1 then -46 else 40, max(za, ko)), mix(q, 60, max(za, ko))
+		p, q, l = mix(p, 34 + 2 * od, tr), mix(q, -10, tr), mix(l, 58, tr) -- trzyma coś przed sobą
 		self:_reka(R, n, p, q, l, 0)
 	end
 	-- uszy i ogon

@@ -23,7 +23,7 @@ end
 local function E(c) return Color3.new(skladowa(c.R), skladowa(c.G), skladowa(c.B)) end
 S.E = E
 local function nowa(r)
-	local em = AssetService:CreateEditableMesh()
+	local em = L.siatka()
 	L.naroza(em, r)
 	return em
 end
@@ -71,7 +71,7 @@ for i = 1, 12 do
 end
 S.IKO_KRAWEDZIE = IKO_KR
 function S.pilka()
-	local em = AssetService:CreateEditableMesh()
+	local em = L.siatka()
 	local srodki = {}
 	for _, p in IKO do table.insert(srodki, { p, 2.327, true }) end
 	for _, f in IKO_SC do table.insert(srodki, { (IKO[f[1]] + IKO[f[2]] + IKO[f[3]]).Unit, 2.267, false }) end

@@ -229,6 +229,27 @@ function Smuga:dysk(p, prawo, r, k)
 end
 function Smuga:naBoisku(p, prawo, r, k) self:_pokaz(p - prawo * r, p + prawo * r, 2 * r, 2 * r, k, k) end -- punkt już przełożony
 
+-- Edytowalnych siatek może być u gracza naraz tylko kilka (pomiar w Play: 8), dlatego wszyscy biorą je z tej kolejki.
+-- Miejsce zwalnia czesc() albo zywa(). Po 4 s czekania siatka i tak powstaje, żeby dwie budowy nie zablokowały się nawzajem.
+shared.C11Siatki = shared.C11Siatki or {} -- wspólne także dla kopii modułów, które robi Skladanka
+local otwarte, ILE_NARAZ = shared.C11Siatki, 5
+local function wolne()
+	local n = 0
+	for em, od in otwarte do if os.clock() - od > 6 then otwarte[em] = nil else n += 1 end end
+	return n < ILE_NARAZ
+end
+function Klocki.siatka()
+	local od = os.clock()
+	while not wolne() and os.clock() - od < 4 do task.wait() end
+	local em = AssetService:CreateEditableMesh()
+	while not em and os.clock() - od < 12 do -- pamięć zwalnia się przy sprzątaniu
+		task.wait(0.1)
+		em = AssetService:CreateEditableMesh()
+	end
+	assert(em, "za mało pamięci na siatkę")
+	otwarte[em] = os.clock()
+	return em
+end
 -- Niewidoczne naroża: środek siatki zostaje w zerze, a rozmiar jest stały.
 function Klocki.naroza(em, r)
 	local k = em:AddColor(Color3.new(), 0)
@@ -240,6 +261,7 @@ end
 -- Siatka, której wierzchołki ruszamy w trakcie: kopia o stałym rozmiarze (te same numery, dużo mniej pamięci).
 function Klocki.zywa(em)
 	local kopia = AssetService:CreateEditableMeshAsync(Content.fromObject(em), { FixedSize = true })
+	otwarte[em] = nil
 	assert(kopia, "za mało pamięci na żywą siatkę")
 	em:Destroy()
 	return kopia
@@ -252,6 +274,7 @@ function Klocki.czesc(em, material, przezr, zywa)
 		-- Limit pamięci EditableMesh u gracza jest mały (w Studio w Edit nie działa, więc błąd widać dopiero w Play).
 		-- Siatka, która się nie zmienia, przechodzi na zwykłą zawartość, a edytowalna kopia jest zwalniana.
 		local wynik, zawartosc = AssetService:CreateDataModelContentAsync(Content.fromObject(em))
+		otwarte[em] = nil
 		assert(wynik == Enum.CreateContentResult.Success, "siatka: " .. tostring(wynik))
 		em:Destroy()
 		zrodlo = zawartosc

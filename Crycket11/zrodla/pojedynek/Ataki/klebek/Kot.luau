@@ -120,7 +120,7 @@ function P.nowy(dom, skala, wzor, dane) -- wzor: gotowy kotek, z którego plansz
 		end
 	else
 		for _, d in Dane.siatki do
-			local em = AssetService:CreateEditableMesh()
+			local em = L.siatka()
 			local r = 0
 			for _, x in d.v do r = max(r, math.abs(x) / 1000) end
 			L.naroza(em, r + 0.02)

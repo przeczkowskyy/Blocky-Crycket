@@ -34,7 +34,7 @@ function ODWR:AddColor(k, a) return self.em:AddColor(k, a) end
 function ODWR:AddTriangle(a, b, c) return self.em:AddTriangle(a, c, b) end
 function ODWR:SetFaceColors(f, k) self.em:SetFaceColors(f, { k[1], k[3], k[2] }) end
 local function siatka(r)
-	local em = AssetService:CreateEditableMesh()
+	local em = L.siatka()
 	L.naroza(em, r)
 	return if NA_OPAK then setmetatable({ em = em }, ODWR) else em
 end

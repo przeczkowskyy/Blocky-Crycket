@@ -26,7 +26,7 @@ end
 local function ton(c, x) return Color3.new(math.clamp(c.R * x, 0, 1), math.clamp(c.G * x, 0, 1), math.clamp(c.B * x, 0, 1)) end
 local B = {}
 B.__index = B
-local function nowa() return setmetatable({ em = AssetService:CreateEditableMesh(), r = 0.01 }, B) end
+local function nowa() return setmetatable({ em = L.siatka(), r = 0.01 }, B) end
 function B:w(p) self.r = max(self.r, abs(p.X), abs(p.Y), abs(p.Z)) return self.em:AddVertex(p) end
 function B:k(c) return self.em:AddColor(c, 1) end
 function B:troj(ku, a, b, c, ka, kb, kc) -- trójkąt zwrócony ku `ku`
@@ -281,7 +281,7 @@ end
 
 ---------------------------------------------------------------- twarz
 function S.oko() -- świecący krążek o promieniu 1 w XY, z jaśniejszym środkiem i niską kopułką
-	local em = AssetService:CreateEditableMesh()
+	local em = L.siatka()
 	L.naroza(em, 1.02)
 	local n = 28
 	local pr, wy = { 0, 0.55, 0.86, 1 }, { 0.10, 0.09, 0.05, 0 }

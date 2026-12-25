@@ -23,6 +23,7 @@ local GOL = Czas.GOL
 Atak.DLUGOSC = Czas.D
 Atak.NAZWA, Atak.KOLEJNOSC = StylAtaku.NAZWA .. " / " .. StylObrony.NAZWA .. (if GOL then ": GOL" else ": OBRONA"), 1
 Atak.KAMERA, Atak.PK, Atak.NAPIS = U.KAMERA, U.PK, Czas.NAPIS
+Atak.sily = Starcie.sily -- prawdziwe liczby na planszach: sily(siła strzału, siła bramkarza); wolno zmieniać także po zbudowaniu
 
 local V3, CF = Vector3.new, CFrame.new
 local sin, max, min, exp = math.sin, math.max, math.min, math.exp
@@ -126,6 +127,7 @@ function Atak:naBoisku(m)
 	local bok = U.B0 - U.O
 	local A
 	local kier = ((U.PK - G) * V3(1, 0, 1)).Unit
+	if Czas.SZYBKO then G += kier * 2.4 end -- krótki rozbieg: piłka czeka krok przed graczem, więc kotek nie musi się cofać
 	for _ = 1, 3 do -- piłka leży trochę z boku kotka, więc kierunek strzału ustala się w kilku krokach
 		local obr = CFrame.lookAlong(ZERO, kier) * CFrame.lookAlong(ZERO, U.F):Inverse()
 		A = CF(G) * obr * CF(-U.O)
@@ -220,8 +222,8 @@ local function drgania(t)
 end
 -- Kamera skilla na boisku: jeden ciągły ruch. Najpierw za kotkiem (plansza strzelca zasłania lewy bok, więc kotek stoi trochę w prawo),
 -- potem za piłką do bramki (plansza bramkarza jest po prawej), siłowanie w przerwie między planszami, wynik z bliska.
-function Atak:ujecie(t)
-	local g = self.gra
+local K1, K2, KW, K3, K4, K5 = table.unpack(Czas.KAMERA)
+local function sciezka(g, t) -- bez drgań i bez patrzenia za piłką
 	local G, K, d = g.G, U.PK * V3(1, 0, 1), g.kier
 	local n = V3(-d.Z, 0, d.X)
 	-- pod bramką kamera staje z boku toru piłki, bo smuga strzału ciągnie się aż do strzelca i zasłoniłaby widok
@@ -234,13 +236,13 @@ function Atak:ujecie(t)
 	local w = StylObrony.odjazd or 0.6 -- wysoka obrona potrzebuje więcej nieba
 	local ujecia = {
 		{ -9, G - d * 17.0 - n * 7.5 * X + V3(0, 9.0, 0), G + d * 7 - n * 2.6 * X + V3(0, 1.8, 0) },
-		{ 1.6, G - d * 14.5 - n * 8.5 * X + V3(0, 7.6, 0), G + d * 6 - n * 2.4 * X + V3(0, 2.2, 0) },
-		{ 2.95, G - d * 14.0 - n * 6.0 * X + V3(0, 7.0, 0), G + d * 7 + n * 1.0 * X + V3(0, 2.6, 0) },
-		{ 4.45, K - do_ * (19.5 + 5 * w) + m * 3.6 * X + V3(0, 7.4, 0), K + m * 2.4 * X + V3(0, 4.0 + 1.7 * w, 0) },
-		{ 5.7, K - do_ * (19.0 + 5 * w) + V3(0, 6.4, 0), K + V3(0, 4.2 + 1.8 * w, 0) },
-		{ PEK, K - do_ * (17.0 + 5 * w) + V3(0, 6.0, 0), K + V3(0, 4.0 + 1.8 * w, 0) },
-		{ PCHA + 1.1, K - do_ * 16.5 - m * 1.5 + V3(0, 5.8, 0), K + V3(0, 4.1, 0) },
-		{ 13.2, K - do_ * 16.0 - m * 1.5 + V3(0, 5.6, 0), K + V3(0, 3.9, 0) },
+		{ K1, G - d * 14.5 - n * 8.5 * X + V3(0, 7.6, 0), G + d * 6 - n * 2.4 * X + V3(0, 2.2, 0) },
+		{ K2, G - d * 14.0 - n * 6.0 * X + V3(0, 7.0, 0), G + d * 7 + n * 1.0 * X + V3(0, 2.6, 0) },
+		{ K3, K - do_ * (19.5 + 5 * w) + m * 3.6 * X + V3(0, 7.4, 0), K + m * 2.4 * X + V3(0, 4.0 + 1.7 * w, 0) },
+		{ K4, K - do_ * (19.0 + 5 * w) + V3(0, 6.4, 0), K + V3(0, 4.2 + 1.8 * w, 0) },
+		{ max(PEK, K4 + 0.05), K - do_ * (17.0 + 5 * w) + V3(0, 6.0, 0), K + V3(0, 4.0 + 1.8 * w, 0) },
+		{ max(PEK, PCHA) + (if Czas.SZYBKO then 0.7 else 1.1), K - do_ * 16.5 - m * 1.5 + V3(0, 5.8, 0), K + V3(0, 4.1, 0) },
+		{ K5, K - do_ * 16.0 - m * 1.5 + V3(0, 5.6, 0), K + V3(0, 3.9, 0) },
 	}
 	local a, b = ujecia[1][2], ujecia[1][3]
 	for i = 2, #ujecia do
@@ -248,9 +250,43 @@ function Atak:ujecie(t)
 		if ujecia[i - 1][1] < -1 then x = gladko(-0.3, ujecia[i][1], t) end
 		a, b = a:Lerp(ujecia[i][2], x), b:Lerp(ujecia[i][3], x)
 	end
-	a += V3(0, 4.5 * gladko(2.95, 3.55, t) * (1 - gladko(3.55, 4.45, t)), 0) -- w drodze do bramki kamera przelatuje nad kotkiem
+	a += V3(0, 4.5 * gladko(K2, KW, t) * (1 - gladko(KW, K3, t)), 0) -- w drodze do bramki kamera przelatuje nad kotkiem
+	return CFrame.lookAt(a, b), X
+end
+local function odPilki(self, cf, t) -- gdzie piłka jest względem kamery
+	L.przeloz(self.gra)
+	local q = cf:PointToObjectSpace(L.P(pilka(t, self) or U.B0))
+	L.przeloz(nil)
+	return q
+end
+function Atak:ujecie(t)
+	local g = self.gra
+	local cf, X = sciezka(g, t)
+	-- w locie kamera pilnuje piłki: odsuwa się, gdy ją dogania, i obraca się, żeby nie schowała się pod planszą bramkarza
+	-- (przy strzale z daleka piłka znikała na pół sekundy). Gdy strzał zatacza pętlę za kamerą (smok), kamera patrzy na bramkę.
+	local sledzi = gladko(Czas.U1 + 0.05, Czas.U1 + 0.40, t) * (1 - gladko(K3 - 0.25, K3 + 0.45, t))
+	if sledzi > 0 then
+		if g.petla == nil then
+			g.petla = false
+			for i = 0, 20 do
+				local s = Czas.U1 + (Czas.KON - Czas.U1) * i / 20
+				if odPilki(self, sciezka(g, s), s).Z > -2 then g.petla = true end
+			end
+		end
+		local q = odPilki(self, cf, t)
+		if not g.petla then
+			local c = 12.5 + q.Z -- ile brakuje do 12,5 kroku od piłki
+			c = 0.5 * (c + math.sqrt(c * c + 1)) * sledzi
+			cf *= CF(0, 0, c)
+			q -= V3(0, 0, c)
+		end
+		local pol = U.TG * 1.78 * X -- połowa szerokości kadru na jednostkę głębi
+		local za = q.X / max(1, -q.Z) / pol - 0.10 -- 0,10: tu ma być piłka, plansza zaczyna się przy ok. 0,30
+		za = 0.5 * (za + math.sqrt(za * za + 0.01)) * gladko(3, 9, -q.Z) -- miękko od zera; piłki tuż przy kamerze i za nią nie goni
+		cf *= CFrame.Angles(0, -math.atan(min(za, 1.2) * pol) * sledzi, 0)
+	end
 	local x, y = drgania(t)
-	return CFrame.lookAt(a, b) * CF(x, y, 0) * CFrame.Angles(0, 0, 0.012 * x)
+	return cf * CF(x, y, 0) * CFrame.Angles(0, 0, 0.012 * x)
 end
 
 -- Setki części dołożone do świata albo usunięte naraz zatrzymują grę na ułamek sekundy. Dlatego skill wchodzi do świata po kawałku jeszcze

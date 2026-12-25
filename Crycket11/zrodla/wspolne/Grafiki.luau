@@ -1,5 +1,13 @@
 -- Grafiki UI wgrane do Roblox (arkusze z 25.12.2026, części: assets/processed/Crycket11, rejestr: assets/manifest.json).
 return {
+	-- wspólne obrazy pełnej gry (co gdzie leży: Atlas.luau)
+	ABoots = "rbxassetid://73601318896985",
+	ACards = "rbxassetid://130442078906394",
+	AGoals = "rbxassetid://86089783825428",
+	AIcons = "rbxassetid://73293702549810",
+	AParts = "rbxassetid://105488827458019",
+	APets = "rbxassetid://95656274430132",
+	AWindow = "rbxassetid://80900026483217",
 	BtnClose = "rbxassetid://115438632565262",
 	BtnHome = "rbxassetid://92510260145605",
 	BtnSkills = "rbxassetid://123963164997890",

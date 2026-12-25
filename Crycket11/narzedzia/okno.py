@@ -7,6 +7,9 @@ python -B Crycket11/narzedzia/okno.py graj | stop
 python -B Crycket11/narzedzia/okno.py luau <Client|Server|Edit> "<kod>"
 python -B Crycket11/narzedzia/okno.py zrzut <plik.jpg>         # widok gracza w Play
 python -B Crycket11/narzedzia/okno.py konsola [ile]            # ostatnie wiersze konsoli
+python -B Crycket11/narzedzia/okno.py swieze "<kod>"           # Edit: świeże kopie modułów (bez pamięci starych wersji), potem kod
+python -B Crycket11/narzedzia/okno.py zrzut_edit <plik.jpg> x,y,z x,y,z   # Edit: kamera w pierwszym punkcie patrzy na drugi
+Gdy ktoś trzyma zamek studio (zamek.py), polecenia innych są odrzucane: ustaw zmienną C11_KTO=<KTO>.
 Nowy plik .rbxl ze źródeł: rojo build Crycket11 -o Crycket11/Crycket11.rbxl (przy zamkniętym oknie).
 """
 import hashlib, json, os, sys
@@ -116,9 +119,26 @@ def main():
     a = sys.argv[1:]
     if not a:
         sys.exit(__doc__)
+    import zamek
+    z = zamek.czytaj("studio")
+    if z and z["kto"] != os.environ.get("C11_KTO", ""):
+        print("Okna używa teraz %s (zamek.py). Spróbuj później." % z["kto"])
+        sys.exit(3)
     with SM.StudioMCP(timeout=90) as s:
         o = Okno(s)
-        if a[0] == "wgraj":
+        if a[0] == "swieze":
+            if o.tryb == "Play":
+                sys.exit("Okno jest w Play: najpierw stop.")
+            print(o.luau("""for _,n in {'Pojedynek','Crycket'} do local x=game.ReplicatedStorage[n] local k=x:Clone() x:Destroy() k.Parent=game.ReplicatedStorage end
+do local r=game.StarterPlayer.StarterPlayerScripts local x=r.Gra local k=x:Clone() x:Destroy() k.Parent=r end
+""" + a[1], "Edit", 80))
+        elif a[0] == "zrzut_edit":
+            p = [[float(x) for x in q.split(",")] for q in a[2:4]]
+            r = o.s.call("screen_capture", dict(capture_id="k", datamodel_type="Edit", studio_id=o.id, camera_position=p[0], look_at_position=p[1]))
+            if not r["images"]:
+                sys.exit("Brak zrzutu: " + r["text"][:300])
+            open(a[1], "wb").write(r["images"][0])
+        elif a[0] == "wgraj":
             wgraj(o)
         elif a[0] in ("graj", "stop"):
             print(o.gra(a[0] == "graj")[:300])
