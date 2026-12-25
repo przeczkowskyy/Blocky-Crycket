@@ -79,6 +79,14 @@ tags: [marketing, film, blender, serial, know-how, pipeline]
 - **Po przerwaniu zadania w Windows Blender działa dalej** i zajmuje kartę. Trzeba zatrzymać go osobno, po wierszu poleceń.
 - **Dwa pliki:** wersja do wgrania ok. 70 MB i lekka na telefon ok. 25 MB. Oryginał w pełnej jakości zostaje poza repozytorium.
 
+## Przygotowanie bez karty: lekcje z odcinka 3 (25.12.2026)
+- **Zajęta karta nie zatrzymuje pracy.** Na samym procesorze (`BC_PROCESOR=1`, najniższy priorytet, dwa Blendery naraz) da się sprawdzić cały odcinek: przenikanie brył (10–70 s na ujęcie), małe klatki 216×384 (ok. 1 min na ujęcie) i podpisy na tych klatkach. Na kartę czeka tylko właściwy render.
+- **Wykrywacz mówi teraz, co widać.** Przy każdej parze podaje, w ilu klatkach miejsce jest w kadrze i nie jest zasłonięte (`widać n/m`). Najpierw poprawiać widoczne. Z `--gdzie` podaje też punkt w scenie.
+- **Bryła „wywinięta na lewą stronę”** (spódnica, chusta z profilu podanego z góry na dół) dawała fałszywe alarmy i ukrywała prawdziwe. Wykrywacz rozpoznaje ją po znaku objętości.
+- **Łapa, która nie sięga, staje w pół drogi.** W ujęciu 2 miała zakryć Blocky'emu buzię, a zakryła oko. Zanim poprawi się punkt celu, sprawdzić zasięg: skręcić tułów barkiem do przodu i podsunąć postać.
+- **W zbliżeniu policzyć położenie oczu w kadrze** na początku, w środku i na końcu ujęcia. Głowa rusza się, a jedno oko potrafi wyjść za krawędź tylko na sekundę.
+- **Zero włosów na małej bryle wyłącza cały Blender bez komunikatu.** `film.py` pomija teraz taką bryłę.
+
 ## Scenariusze: lekcje z pisania całego sezonu (25.12.2026)
 - **Czas liczy skrypt.** Liczba słów podzielona przez zmierzone tempo głosu plus pauzy: narrator 2,75 słowa na sekundę, Crycket 2,6, babcia i tata 2,3, Blocky 2,0, Strażnik 1,8. Kwestia, która nie mieści się w ujęciu, wychodzi od razu, a nie dopiero przy nagraniu.
 - **Przy każdym odcinku tabela „pytania widza”.** Brak odpowiedzi oznacza dziurę w fabule.

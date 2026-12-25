@@ -1,9 +1,11 @@
 # -*- coding: utf-8 -*-
 """Wykrywacz przenikania brył w ujęciu, bez renderu: części postaci kontra dekoracje, rekwizyty i inne postacie.
 
-    blender -b --factory-startup -t 2 --python swiat/serial_film/kolizje1.py -- <ujęcie> [--co 8] [--prog 0.06]
+    blender -b --factory-startup -t 2 --python swiat/serial_film/kolizje1.py -- <ujęcie> [--co 8] [--prog 0.06] [--ile 14] [--kl 5,9,13] [--gdzie]
 Wierzchołek postaci jest „w środku”, gdy najbliższa ściana obcej bryły patrzy od niego, a do ściany jest ponad --prog (metry świata).
 Wypisuje pary z największą głębokością i klatki. Styk stóp z brukiem i łapa na skrzyni mieszczą się pod progiem.
+„widać n/m” = w ilu z tych klatek miejsce jest w kadrze i nic innego go nie zasłania: poprawiać przede wszystkim to, co widać.
+Bryła o ścianach odwróconych do środka (profil obrotowy podany z góry na dół) jest rozpoznawana po znaku objętości.
 """
 import os
 import sys
@@ -14,9 +16,13 @@ import numpy as np  # noqa: E402
 A = sys.argv[sys.argv.index("--") + 1:]
 CO = int(A[A.index("--co") + 1]) if "--co" in A else 8
 PROG = float(A[A.index("--prog") + 1]) if "--prog" in A else 0.06
+ILE = int(A[A.index("--ile") + 1]) if "--ile" in A else 14
+KLATKI = [int(q) for q in A[A.index("--kl") + 1].split(",")] if "--kl" in A else None
+GDZIE = "--gdzie" in A
 sys.argv = sys.argv[:sys.argv.index("--")] + ["--", A[0], "x", "--gest", "0.01"]
 import bpy  # noqa: E402
 from mathutils import Vector  # noqa: E402
+from bpy_extras.object_utils import world_to_camera_view  # noqa: E402
 from mathutils.bvhtree import BVHTree  # noqa: E402
 
 import importlib  # noqa: E402
@@ -34,6 +40,7 @@ else:                                                                     # odci
 AKTORZY = ("crycket", "babcia", "tata", "lapa", "slime", "bron", "mlotek", "talerzN", "latarnia", "straznik", "drutM")
 POMIN = ("deszcz", "mgla", "rozbryzg", "pyl", "dym", "plomien", "bruk", "kaluz", "ziemia", "tlo", "krop", "podloz", "trawa", "paproc", "liana", "lisc", "wior", "szmata", "skarpeta")
 o.R.nowa_scena()
+bpy.context.scene.render.resolution_x, bpy.context.scene.render.resolution_y = 810, 1440        # pion: od proporcji zależy „widać”
 getattr(o, "u%d" % nr)(N, od)
 
 
@@ -57,8 +64,23 @@ for x in bpy.data.objects:
 def drzewo(x):
     if x.data.name not in drzewo.pam:
         me = x.data
-        drzewo.pam[me.name] = BVHTree.FromPolygons([v.co for v in me.vertices], [tuple(p.vertices) for p in me.polygons])
+        v, f = [v.co for v in me.vertices], [tuple(p.vertices) for p in me.polygons]
+        s = sum(v, Vector()) / len(v)
+        obj = sum((v[q[0]] - s).dot((v[q[i]] - s).cross(v[q[i + 1]] - s)) for q in f for i in range(1, len(q) - 1))
+        drzewo.pam[me.name] = BVHTree.FromPolygons(v, f), (1 if obj >= 0 else -1)
     return drzewo.pam[x.data.name]
+
+
+def widac(q, y, x):
+    """Czy miejsce styku jest w kadrze i nie zasłania go nic poza tymi dwiema bryłami."""
+    sc = bpy.context.scene
+    k = world_to_camera_view(sc, sc.camera, q)
+    if not (0 <= k.x <= 1 and 0 <= k.y <= 1 and k.z > 0):
+        return False
+    c = sc.camera.matrix_world.translation
+    d = q - c
+    ok, m, _, _, ob, _ = sc.ray_cast(bpy.context.evaluated_depsgraph_get(), c, d.normalized())
+    return not ok or ob.name in (x.name, y.name) or (m - c).length > d.length - 0.30
 
 
 drzewo.pam = {}
@@ -82,7 +104,7 @@ def pudlo(x):
 
 
 wyn = {}
-for kl in list(range(1, N + 1, CO)) + [N]:
+for kl in KLATKI or list(range(1, N + 1, CO)) + [N]:
     bpy.context.scene.frame_set(kl)
     po = {x.name: pudlo(x) for x in obce if not x.hide_render}
     for g, lista in grupy.items():
@@ -101,17 +123,24 @@ for kl in list(range(1, N + 1, CO)) + [N]:
                 if not len(w):
                     continue
                 inv, mw = x.matrix_world.inverted(), x.matrix_world
-                gl = 0.0
+                gl, gd = 0.0, None
+                tr, zn = drzewo(x)
                 for q in w:
                     l = inv @ Vector(q)
-                    r = drzewo(x).find_nearest(l)
-                    if r[0] is not None and (l - r[0]).dot(r[1]) < 0:
-                        gl = max(gl, (Vector(q) - mw @ r[0]).length)
+                    r = tr.find_nearest(l)
+                    if r[0] is not None and (l - r[0]).dot(r[1]) * zn < 0:
+                        e = (Vector(q) - mw @ r[0]).length
+                        if e > gl:
+                            gl, gd = e, Vector(q)
                 if gl > PROG:
-                    e = wyn.setdefault((y.name.split(".")[0], x.name.split(".")[0]), [0, 0, []])
-                    e[0] = max(e[0], gl)
+                    e = wyn.setdefault((y.name.split(".")[0], x.name.split(".")[0]), [0, set(), [], None])
+                    if gl > e[0]:
+                        e[0], e[3] = gl, (kl, gd)
                     e[2].append(kl)
+                    if kl not in e[1] and widac(gd, y, x):
+                        e[1].add(kl)
 print("ujęcie %d „%s”: %d części postaci, %d obcych brył, próg %.2f" % (nr, nazwa, sum(map(len, grupy.values())), len(obce), PROG))
-for (y, x), (gl, _, kk) in sorted(wyn.items(), key=lambda q: -q[1][0])[:14]:
+for (y, x), (gl, wi, kk, gd) in sorted(wyn.items(), key=lambda q: (not q[1][1], -q[1][0]))[:ILE]:
     kk = sorted(set(kk))
-    print("   %.2f  %s w %s  klatki %s" % (gl, y, x, ",".join(map(str, kk[:12])) + ("…" if len(kk) > 12 else "")))
+    print("   %.2f  %s w %s  widać %d/%d  klatki %s%s" % (gl, y, x, len(wi), len(kk), ",".join(map(str, kk[:12])) + ("…" if len(kk) > 12 else ""),
+                                                         "  [kl. %d: %.2f %.2f %.2f]" % (gd[0], *gd[1]) if GDZIE else ""))

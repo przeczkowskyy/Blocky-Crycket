@@ -472,6 +472,8 @@ def futro(nazwa, v, f, rodzic, kolor, dl=0.1, gest=3000, czes=(0, 0.35, -0.6), m
         ok = maska(p)
         p, n = p[ok], n[ok]
     ile = len(p)
+    if not ile:                                                                # rozrzedzona próba albo maska bez reszty: pusta lista krzywych wywraca Blendera
+        return o
     n /= np.linalg.norm(n, axis=1, keepdims=True) + 1e-9
     cz = czes(p) if callable(czes) else np.tile(np.asarray(czes, float), (ile, 1))
     cz = cz - n * (cz * n).sum(1, keepdims=True)

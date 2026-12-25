@@ -6,6 +6,11 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-25 02:10 · Claude Code u Karola (serial: odcinek 3 sprawdzony bez karty graficznej, ustawienia płatnej promocji; nic w grze)
+- **Odcinek 3:** karta graficzna liczy film Sagi, więc wszystko, co się dało, sprawdzone na procesorze: przenikanie brył w całym odcinku i małe klatki. Poprawione ujęcia ze slime'em w ciemności, świeczkami, praniem, babcią i pierwszym widokiem lasu. Na kartę czeka tylko właściwy render.
+- **Promocja (propozycja agenta, po pytaniach Karola o promocję odcinka 1):** przed premierą gry cel „więcej obserwujących”, od dnia premiery „więcej wizyt na stronie” z linkiem do gry; odbiorcy z krajów anglojęzycznych, 18–34 lata, zainteresowani grami. Szczegóły w [[Wyniki klipów]].
+- **Lekcje zapisane:** [[Filmy w Blenderze — jak je robimy]] (przygotowanie filmu bez karty, wykrywacz podający, co widać w kadrze) i `swiat/serial_film/README.md`.
+
 ## 2026-12-25 01:52 · Claude Code u Pawła (sprawdzenie wersji do wydania; nic w Studio, gra nieopublikowana)
 - **Wynik:** wszystkie 27 pakietów buduje się do wydania bez błędów, już z nową pozą z łukiem i blokiem tarczą. To sprawdzenie na plikach; wersji do wydania w Studio jeszcze nie ma, czeka na zgodę Pawła.
 - **Poprawka narzędzia:** sprawdzenie biżuterii przerywało się w konsoli Windows na znaku „⚙” z ostrzeżenia i zgłaszało nieaktualne dane, choć były aktualne. Zatrzymałoby to też budowanie wydania. Dane biżuterii się nie zmieniły.

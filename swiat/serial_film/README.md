@@ -37,7 +37,7 @@ Jedno ujęcie od nowa: usuń folder `uNN` i puść `render.sh` z numerem ujęcia
 | `odsluch.py`, `odsluch2.py`, `odsluch3.py` | film do odsłuchu: dźwięk i opis ujęcia na ekranie, zanim powstanie obraz; `odsluch.py` jest wspólny |
 | `czasy3.py`, `dzwiek3.py` | odcinek 3: chwile zdarzeń i ścieżka dźwiękowa; obraz w przygotowaniu |
 | `kontrola1.py`, `tablica.py`, `proby.sh`, `render.sh` | sprawdzanie i render |
-| `kolizje1.py` | wykrywacz przenikania brył bez renderu (ok. 20 s na ujęcie): puścić przed pełnym renderem |
+| `kolizje1.py` | wykrywacz przenikania brył bez renderu (10–70 s na ujęcie): puścić przed pełnym renderem; `widać n/m` = w ilu klatkach miejsce jest w kadrze i niezasłonięte, `--kl 5,9` wybrane klatki, `--gdzie` punkt w scenie |
 | `okladka1_kadr.py`, `okladka1.py` | osobny kadr na okładkę (Blender) i tytuł na nim (Python) |
 
 ## Pułapki
@@ -47,4 +47,7 @@ Jedno ujęcie od nowa: usuń folder `uNN` i puść `render.sh` z numerem ujęcia
 - Klęcząca babcia i kłódka, ogon taty i zamknięte wrota, Crycket i beczka przenikały się, choć na małym podglądzie nie było tego widać. Najpierw `kolizje1.py`, potem render.
 - Gdy odsuwasz postać od ściany, sprawdź, czy łapa nadal jej dosięga; skręt tułowia o 30° daje ok. 30 cm zasięgu.
 - Testy na procesorze w trakcie renderu spowalniają kartę nawet o połowę. Robić je przed renderem.
+- Karta zajęta przez inną pracę: `BC_PROCESOR=1` pozwala puścić wykrywacz i małe klatki próbne (216×384) na samym procesorze.
+- Bryła z profilu obrotowego podanego z góry na dół ma ściany odwrócone do środka; `kolizje1.py` rozpoznaje to po znaku objętości.
+- Pusta lista włosów (mała bryła przy małej gęstości) wyłączała Blendera; `film.futro` pomija taką bryłę.
 - Kamera pod sufitem potrafi wejść w belkę: czarne klatki wyłapuje `kontrola1.py`.
