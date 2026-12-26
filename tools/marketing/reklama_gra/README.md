@@ -60,6 +60,13 @@ python -B klip_beben.py dzwiek ; python -B klip_beben.py dzwiek --muzyka    # dw
 BC_EDL=klip_beben python -B montaz_gra.py film.mp4      # ok. 100 s; drugą ścieżkę podmienia ffmpeg z -c:v copy
 ```
 
+Drugi film: „LV 7 vs LV 999, same boss...” (11 s, `klip_poziomy.py`): dwa okna naraz. Górne okno to zwykłe ujęcie montażu, dolne czyta własne nagranie
+w `nakladki()`; czasy obu nagrań są związane jednym wspólnym ciosem (`T["cios"]`), więc wystarczy przesunąć jedną liczbę, żeby zgrać je od nowa.
+```
+python -B klip_poziomy.py dzwiek ; python -B klip_poziomy.py dzwiek --muzyka
+BC_EDL=klip_poziomy python -B montaz_gra.py film.mp4 --procesy 1      # ok. 3 min na jednym rdzeniu, obok renderu w Blenderze
+```
+
 ## Na czym łatwo się potknąć
 - **Kolory.** Studio zapisuje obraz w BT.709 bez oznaczenia w pliku, a ffmpeg bez oznaczenia czyta go jak BT.601: rudy kot robi się
   oliwkowy, a trawa żółta. Odczyt wymusza `montaz_gra.BARWY`. Sprawdzian: wstążka „VICTORY!” ma w kodzie barwę 200, 132, 24.

@@ -6,6 +6,13 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-27 00:55 · Claude Code u Karola (marketing: drugi krótki film z gry gotowy, odcinek 4 serialu się liczy; w grze nic się nie zmieniło)
+- **Drugi krótki film:** „LV 7 vs LV 999, same boss...” (11 s). Dwa okna naraz: u góry kot LV 7 walczy ze Strażnikiem i przegrywa, na dole kot LV 999 kończy tę samą walkę jednym ciosem i już tańczy. Prawdziwe nagrania i liczby z gry, poziomy ustawione do nagrania, 0 kredytów.
+- **Gdzie:** folder filmów Karola (`Gameplay/Krotkie filmy`) i zakładka Marketing, wersja z muzyką i bez, okładka i opisy.
+- **Nic nie jest opublikowane.** Film czeka razem z pierwszym na odpowiedź Karola, czy krótkie filmy z gry wchodzą codziennie (pytanie 295).
+- **W toku:** obraz odcinka 4 serialu „My Grandma Is Level 99” liczy się przez noc.
+- **Pliki:** `tools/marketing/reklama_gra/klip_poziomy.py`, `tools/marketing/reklama_gra/README.md`, [[Krótkie filmy z gry — jedno pytanie, jeden wynik (propozycja)]], [[Zadania]].
+
 ## 2026-12-27 00:30 · Claude Code u Karola (nowa wersja CatCraftii wgrana: 2424, gra nadal prywatna)
 - **Karol na czacie (26.12, 22:57):** „Tak wgrywaj” — zgoda na wgranie wersji i na dwa utwory do walki.
 - **Wersja 2424 (27.12, 0:24)** ma wszystkie poprawki z 26.12: pokaz po każdym zakupie za Robuxy, paczki jajek, blokadę setu innej klasy, telefon Mistrza Gier i zwykłą muzykę zamiast świątecznej.
