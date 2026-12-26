@@ -56,3 +56,11 @@ Karol: „To nie tak, że spędzony czas i tokeny na BONK-a i Blocky & Crycket b
 
 ## Powiązane
 - [[00 Wytwórnia pomysłów]] · [[BONK]] · [[Karta oceny pomysłu]]
+
+## 2026-12-26 · Kocia armia — pierwszy plan odrzucony, pokaz zamiast drugiego opisu
+**Co się stało (słowa Karola, skrót):** „Brakuje mi też takiego ekscytującego openingu i takiego slopy pokazania szans z nowych kotów i przedmiotów. […] Gra musi mieć hook w pierszych paru sekundach. Popisujmy się animacjami bo to mażmy bardzo dobrze opanowane.”
+
+**Wniosek agenta (także wobec siebie):**
+- Plan opisywał rynek, etapy i testy, a nie to, co gracz widzi i czuje. Nowy pomysł zaczynać od pierwszej minuty, otwierania i powodu powrotu, a harmonogram dopisać na końcu.
+- Zamiast drugiego opisu powstał grywalny pokaz w przeglądarce: ok. godziny pracy, bez Studio i bez kredytów. Tak można pokazać każdy następny pomysł, zanim zaczniemy budować.
+- **Do sprawdzenia:** czy to, co podoba się w pokazie, podoba się potem w Roblox. Wynik dopiszemy po próbce.

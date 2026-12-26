@@ -6,6 +6,16 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-26 23:00 · Claude Code u Karola (Kocia armia: nowa gra Karola, badanie rynku i pokaz pierwszej minuty; w Blocky & Crycket nic się nie zmieniło)
+- **Karol na czacie:** każdy z was prowadzi swoją grę, razem jako studio. Karol wybrał kierunek „Kocia armia”, czyli odwróconą obronę wież (D-357).
+- **Pierwszy plan odrzucił,** bo brakowało w nim ekscytującego otwierania, głośnego pokazania szans, głębi, haka na początku i powodu powrotu. Poprosił też, żeby z poprzedniej gry wziąć samego kota, a całą grafikę zrobić od nowa.
+- **Zamiast drugiego opisu jest pokaz w przeglądarce,** działa na telefonie: szarża stu kotów, Król Odkurzacz wciąga wszystkich, potem dziesięć kotów z pudeł i siedem przedmiotów z półki, każdy z własnym wejściem i szansą na pół ekranu.
+- **Rynek:** obrona wież zarabia przy małym tłumie i dobrze trzyma graczy, a kopie listopadowych hitów straciły 85–99% graczy.
+- **Sprawdzone:** szanse kotów i przedmiotów sumują się do 100%, cały przebieg w pionie i w poziomie, dotyk, płynność na sześć razy zwolnionym procesorze (typowo 75 klatek na sekundę).
+- **Nie sprawdzone:** prawdziwy telefon i brzmienie dźwięków. Samej walki o bazy w pokazie nie ma. W Roblox Studio nie powstało nic.
+- **Czeka na Karola:** uwagi po zagraniu i zgoda na próbkę w Roblox (pytanie 296).
+- **Pliki:** [[Kocia armia]], [[Trend 2026-12-26 — co zarabia i co przeżyło]], [[Radar trendów]], [[Lekcje z prototypów]], [[00 Wytwórnia pomysłów]], [[Rejestr decyzji]], [[Pytania otwarte]], [[Zadania]], `swiat/armia/`, `panel/konfiguracja.json`, `DOKUMENTACJA.md`.
+
 ## 2026-12-26 22:50 · Claude Code u Pawła (26 kapeluszy według ikon gotowych do oceny; w grze nic się nie zmieniło)
 - **Zlecenie Pawła (czat):** „to przerob te 26 kapeluszy na nowe”: 20 nakryć z rondem i 6 nakryć głowy z Pustyni.
 - **Gotowe:** 25 modeli zbudował agent, Kapelusz Kosmicznego Arcykota (Unique) mocniejszy model. Plansza: `swiat/postacie/wynik/_zgodnosc_z_ikonami/kapelusze_26.jpg` (ikona, dziś w grze, nowy z przodu, nowy z boku).

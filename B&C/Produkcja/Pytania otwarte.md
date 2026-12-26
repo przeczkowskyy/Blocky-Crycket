@@ -3137,3 +3137,12 @@ Gra: wspolne
 Szczegóły: liczby, przepis i lista filmów są w [[Krótkie filmy z gry — jedno pytanie, jeden wynik (propozycja)]]. Pierwszy film, „What does 0.5% look like...”, jest gotowy w zakładce Marketing i w folderze `Roblox filmy/Gameplay/Krotkie filmy`. Koszt jednego filmu to ok. godziny pracy agenta i 0 kredytów; odcinek serialu to ok. 10 godzin, w tym noc renderu. Publikuje człowiek.
 
 **Odpowiedź:**
+
+## 296. Karol: budujemy próbkę Kociej armii w Roblox?
+- Pokaz pierwszej minuty działa w przeglądarce. Nie ma w nim walki o bazy, a to ona zdecyduje, czy gra bawi.
+- (a) próbka w osobnym, prywatnym miejscu: początek, pudła, półka i trzy bazy w kuchni — poleca agent; (b) najpierw poprawki pokazu po uwagach Karola; (c) na razie nie budujemy.
+Gra: armia
+
+Szczegóły: opis pomysłu i warunki, po których przerywamy, są w [[Kocia armia]], liczby z rynku w [[Trend 2026-12-26 — co zarabia i co przeżyło]]. Próbka nie dotyka gry Blocky & Crycket i nie jest publikowana.
+
+**Odpowiedź:**

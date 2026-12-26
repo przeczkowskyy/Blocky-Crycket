@@ -25,11 +25,12 @@ Gra Roblox, która **zarabia i ma realną szansę na viral**: prosta i logiczna 
 
 ## Zasady wytwórni (propozycja agenta)
 - **Nasze koty w każdej grze (D-318, Karol 21.12.2026 — obowiązuje):** koty z klocków są marką studia Blocky Crycket Studio; każdy nowy pomysł na grę ma je w roli głównej.
-- **Jedna gra w budowie naraz**; pomysłów może być wiele, ale buduje się ten z najlepszą oceną i najtańszym testem.
+- **Jedna gra w budowie naraz**; pomysłów może być wiele, ale buduje się ten z najlepszą oceną i najtańszym testem. Od 26.12.2026 Karol i Paweł prowadzą osobne gry (D-357), więc „jedna naraz” dotyczy każdego z osobna.
 - **Prawdziwi gracze rozstrzygają spory.** Opinia (także agenta) to hipoteza; każdy pomysł ma w notatce „Najtańszy test”.
 - **Wytwórnia ma skracać drogę do testu, a nie ją wydłużać** — narzędzia (panel, mózg) robimy tylko w takim zakresie, w jakim przyspieszają decyzję, co budować.
 
 ## Notatki
+- **W pracy od 26.12 (Karol):** [[Kocia armia]] — odwrócona obrona wież, w której odbijasz dom z łap Króla Odkurzacza. Jest pokaz pierwszej minuty w przeglądarce, próbka w Roblox czeka na „tak” (pytanie 296). Pomiar rynku: [[Trend 2026-12-26 — co zarabia i co przeżyło]].
 - **Nowy pomysł Pawła (22.11, czat w panelu):** [[Slide a Ragdoll]] — kukła zjeżdża po torze, który gracz rozbudowuje; ocena wstępna agenta 17/30 („popraw”), rynek po mechanice jeszcze niesprawdzony.
 - **Ocena całego lejka (22.11, wieczór):** [[Lejek pomysłów — ocena 2026-11-22]] — żadnego „buduj”; smok 21/30 czeka na graczy; rezerwa: Smash Tower, Sleeping Giant Heist, Baseball for treasure.
 - **Do oceny (22.11 wieczór):** [[Baseball for treasure]] (pomysł Pawła) i rozbudowa gry o smoku od ameby (pomysł Karola) — omówione na sesji: [[Sesja główna 2026-11-22 — zapis ustaleń]]; pełna ocena agenta jest zadaniem, wybór w pytaniu 86. Druga sesja (19:39, Karol): [[Sesja główna 2026-11-22 (2) — zapis ustaleń]] — odmiany baseballu łatające słabe punkty (np. potworek zamiast skarbu, D-136) i kryterium „Inni gracze” w karcie (D-135).

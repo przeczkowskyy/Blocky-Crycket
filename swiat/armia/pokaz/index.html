@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Kocia armia: pierwsza minuta</title>
+<meta name="claude:search" content="Grywalne demo 3D pierwszej minuty gry o kociej armii. Szarża na twierdzę, Król Odkurzacz wciąga wszystkie koty, a potem otwieranie kartonów z dziesięcioma kotami i zrzucanie wazonów z siedmioma przedmiotami, z szansą od 1 na 2 do 1 na 1 000 000. Stuka się w jeden duży przycisk, a w menu jest lista wszystkich wejść i opis pomysłu. Zabawkowa kuchnia oczami kota. Inne nazwy: cat army, reverse tower defense, box opening, gacha, prototyp gry Roblox.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>
+@font-face{font-family:"Luckiest Guy";src:url(luckiest-guy.woff2) format("woff2");font-display:block}
+@font-face{font-family:Nunito;font-weight:800;src:url(nunito-800.woff2) format("woff2");unicode-range:U+0000-00FF,U+2010-2026,U+2212}
+@font-face{font-family:Nunito;font-weight:800;src:url(nunito-800-ext.woff2) format("woff2");unicode-range:U+0100-02FF}
+:root{--ink:#2B1A24;--paper:#FFF6E6;--red:#F2384C;--red2:#B81D35;--gold:#FFC42E;--gold2:#C97F0B;--teal:#0E9AA0;--c:#FFC42E;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden;background:#F2CDA0;color:var(--ink);font:800 16px/1.45 Nunito,"Trebuchet MS",sans-serif;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block}
+.hud{position:fixed;inset:0;pointer-events:none;padding:max(12px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(18px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));overflow:hidden}
+.g{font-family:"Luckiest Guy","Arial Black",sans-serif;font-weight:400;letter-spacing:.01em;line-height:.95}
+.out{color:#fff;-webkit-text-stroke:.16em var(--ink);paint-order:stroke fill;text-shadow:0 .1em 0 var(--ink)}
+/* przycisk główny */
+#go{position:absolute;left:50%;bottom:max(30px,calc(env(safe-area-inset-bottom) + 18px));translate:-50% 0;pointer-events:auto;border:0;cursor:pointer;padding:.42em .85em .3em;font-size:clamp(38px,11vmin,74px);color:#fff;background:var(--red);border-radius:.42em;box-shadow:0 0 0 .09em #fff,0 .17em 0 .09em var(--red2),0 .3em .5em .05em rgba(43,26,36,.45);-webkit-text-stroke:.13em var(--ink);paint-order:stroke fill;animation:beat .9s infinite ease-in-out;white-space:nowrap}
+#go.gold{background:var(--gold);box-shadow:0 0 0 .09em #fff,0 .17em 0 .09em var(--gold2),0 .3em .5em .05em rgba(43,26,36,.45)}
+#go.teal{background:#13B5AE;box-shadow:0 0 0 .09em #fff,0 .17em 0 .09em #0A6A78,0 .3em .5em .05em rgba(43,26,36,.45)}
+#go.off{visibility:hidden}
+#go:active,#go.hit{animation:none;transform:translateY(.12em) scale(.96);filter:brightness(1.12)}
+#go:focus-visible,button:focus-visible{outline:4px solid #fff;outline-offset:8px}
+@keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+/* tytuł */
+#logo{position:absolute;left:0;right:0;top:calc(max(14px,env(safe-area-inset-top)) + 5vh);text-align:center;font-size:clamp(46px,15vmin,120px);transition:transform .35s cubic-bezier(.6,-.3,.7,0),opacity .3s;transform:rotate(-2deg)}
+#logo b{display:block;font-weight:400;color:var(--gold)}
+#logo.off{transform:translateY(-60vh) rotate(-6deg);opacity:0}
+/* licznik i boss */
+#cnt{position:absolute;left:max(14px,env(safe-area-inset-left));top:max(12px,env(safe-area-inset-top));font-size:clamp(24px,6.4vmin,40px)}
+#boss{position:absolute;left:50%;top:max(10px,env(safe-area-inset-top));width:min(420px,46vw);transform:translate(-50%,0);text-align:center;transition:transform .4s cubic-bezier(.2,1.6,.4,1),opacity .25s}
+#boss.off{transform:translate(-50%,-190px);opacity:0}
+#boss p{margin:0 0 5px;font-size:clamp(22px,6.4vmin,46px)}
+#boss i{display:block;height:15px;border-radius:12px;background:linear-gradient(#FF6B5E,#E22341);box-shadow:0 0 0 4px var(--ink),0 0 0 7px #fff}
+#hold{position:absolute;left:50%;bottom:calc(max(30px,env(safe-area-inset-bottom)) + clamp(84px,23vmin,150px));width:min(380px,70vw);height:22px;margin-left:calc(min(380px,70vw)/-2);border-radius:14px;background:var(--ink);box-shadow:0 0 0 4px #fff;padding:4px;transition:opacity .2s}
+#hold i{display:block;height:100%;border-radius:10px;background:var(--gold);width:80%}
+.off0{opacity:0}
+/* duży napis */
+#big{position:absolute;left:0;right:0;top:17%;text-align:center;font-size:clamp(46px,14.5vmin,122px);padding:0 10px}
+#big b{display:block;font-weight:400;font-size:1.55em;color:#FF5D6C}
+.in{animation:slam .38s cubic-bezier(.2,1.5,.4,1) both}
+@keyframes slam{0%{transform:scale(2.6) rotate(-7deg);opacity:0}100%{transform:none;opacity:1}}
+.pop{position:absolute;font-size:clamp(22px,6vmin,42px);transform:translate(-50%,-50%);animation:pop .8s ease-out both}
+@keyframes pop{0%{opacity:0;margin-top:14px;scale:.4}18%{opacity:1;scale:1.15}100%{opacity:0;margin-top:-70px;scale:1}}
+/* wynik losowania */
+#res{position:absolute;left:0;right:0;top:calc(max(12px,env(safe-area-inset-top)) + 44px);text-align:center;color:#fff}
+#res p{margin:0}
+#res .odds{font-size:clamp(56px,20vmin,170px);line-height:.88;color:var(--o,#fff);white-space:nowrap}
+#res.long .odds{font-size:clamp(44px,14.6vmin,150px)}
+#res .odds span{display:inline-block;animation:slam .34s cubic-bezier(.2,1.7,.4,1) both}
+#res .name{font-size:clamp(34px,10.5vmin,84px);margin-top:.08em}
+#res .chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px;font-size:clamp(15px,3.9vmin,22px)}
+#res .chips span{background:var(--ink);border-radius:99px;padding:.18em .8em;box-shadow:0 0 0 3px #fff}
+#res .chips .r{background:var(--c);color:var(--ink)}
+#res .say{margin:10px auto 0;font-size:clamp(15px,3.7vmin,21px);max-width:24em;color:#fff;text-shadow:0 2px 0 var(--ink),0 0 10px rgba(43,26,36,.9);text-wrap:balance}
+#shout{position:absolute;left:50%;top:max(10px,env(safe-area-inset-top));translate:-50% 0;max-width:calc(100vw - 150px);overflow:hidden;text-overflow:ellipsis;background:var(--ink);color:#fff;border-radius:12px;padding:6px 14px;font-size:clamp(13px,3.4vmin,18px);white-space:nowrap;box-shadow:0 0 0 3px var(--c);animation:slam .4s both}
+@media (max-aspect-ratio:1/1){#shout{left:14px;translate:0 0;max-width:calc(100vw - 142px);white-space:normal;line-height:1.25}#boss{width:min(560px,86vw);top:calc(max(12px,env(safe-area-inset-top)) + 52px)}}
+@media (min-aspect-ratio:1/1){#res{right:auto;left:max(24px,env(safe-area-inset-left));top:max(46px,13vh);width:46vw;text-align:left}#go{left:auto;right:max(5vw,env(safe-area-inset-right));bottom:max(26px,8vh);translate:0 0}#go.left{right:auto;left:max(30px,env(safe-area-inset-left))}#hold{left:auto;right:max(4vw,env(safe-area-inset-right));margin:0;width:min(300px,32vw)}#logo b{display:inline;margin-left:.25em}#logo{font-size:clamp(40px,min(15vmin,8.4vw),104px);top:max(14px,4vh)}#res .chips{justify-content:flex-start}#res .say{margin-left:0}#res .odds{font-size:min(20vmin,8.6vw)}#res.long .odds{font-size:min(17vmin,6.6vw)}}
+/* błysk i winieta */
+#fl,#vi,#ink{position:fixed;inset:0;pointer-events:none;opacity:0}
+#vi{background:radial-gradient(ellipse at 50% 52%,rgba(43,20,40,0) 42%,rgba(43,20,40,.72) 100%)}
+#ink{background:#000}
+#crack{position:fixed;left:50%;top:50%;width:90vmin;height:90vmin;transform:translate(-50%,-50%);opacity:0;pointer-events:none}
+/* drobne sterowanie */
+.top{position:absolute;right:max(12px,env(safe-area-inset-right));top:max(10px,env(safe-area-inset-top));display:flex;gap:8px;pointer-events:auto}
+.top button{width:46px;height:46px;padding:0!important;display:grid;place-items:center}.top svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.top .no .fala{display:none}.top button:not(.no) .iks{display:none}
+.top button,.row button{font:inherit;border:0;cursor:pointer;background:var(--paper);color:var(--ink);border-radius:14px;min-height:44px;padding:6px 14px;box-shadow:0 3px 0 rgba(43,26,36,.5)}
+#pull{position:absolute;left:50%;bottom:max(6px,env(safe-area-inset-bottom));transform:translateX(-50%);font-size:14px;color:#fff;text-shadow:0 1px 3px var(--ink),0 0 6px var(--ink);white-space:nowrap}
+/* arkusz „O pomyśle” */
+dialog{border:0;padding:0;background:var(--paper);color:var(--ink);width:min(760px,100vw);max-width:none;max-height:none;height:100dvh;margin:0 0 0 auto;-webkit-user-select:text;user-select:text;overscroll-behavior:contain}
+dialog::backdrop{background:rgba(43,20,40,.55)}
+dialog .pad{padding:0 max(20px,env(safe-area-inset-right)) 60px max(20px,env(safe-area-inset-left))}
+.bar{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:14px;background:var(--paper);margin:0 -20px 14px;padding:max(12px,env(safe-area-inset-top)) 20px 10px;box-shadow:0 2px 0 rgba(43,26,36,.1)}
+dialog h1{font:400 clamp(30px,8vw,44px)/.95 "Luckiest Guy","Arial Black",sans-serif;margin:.12em 0 0}
+dialog h2{font:800 23px/1.2 Nunito,sans-serif;margin:32px 0 10px}
+dialog p,dialog li{font-weight:800;margin:0 0 10px;max-width:62ch}
+dialog ul{padding-left:20px;margin:0}
+.lead{font-size:19px}
+.x{flex:none;font:inherit;border:0;background:var(--ink);color:#fff;border-radius:14px;min-height:44px;padding:6px 16px;cursor:pointer}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}.row button{background:var(--gold);box-shadow:0 3px 0 var(--gold2)}
+.cats{display:grid;gap:8px;list-style:none;padding:0}
+.cats button{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;text-align:left;font:inherit;border:0;border-radius:14px;padding:11px 16px;cursor:pointer;background:#fff;color:var(--ink);box-shadow:inset 9px 0 0 var(--c),0 2px 0 rgba(43,26,36,.18);min-height:44px;padding-left:24px}
+.cats b{font:400 21px/1.1 "Luckiest Guy","Arial Black",sans-serif}
+.cats small{font-size:14px;grid-column:1/-1;opacity:.82}
+.cats .o{font-variant-numeric:tabular-nums;white-space:nowrap;font-size:14px;align-self:center}
+.two{display:grid;gap:0;margin:0}
+.two div{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr);gap:14px;padding:9px 0;border-top:2px solid rgba(43,26,36,.12)}
+.two dt,.two dd{margin:0}
+#load{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:18px;background:#1E1018;transition:opacity .4s}
+#load .eyes{display:flex;gap:34px;animation:blink 3s infinite}
+#load .eyes i{width:52px;height:66px;border-radius:50%;background:radial-gradient(ellipse 20% 62% at 50% 50%,#1E1018 98%,transparent),#FFC42E}
+@keyframes blink{0%,90%,100%{transform:scaleY(1)}95%{transform:scaleY(.06)}}
+#load p{margin:0;color:#FFE9B8}
+@media (prefers-reduced-motion:reduce){#go,.pop,.in,#load .eyes,#res .odds span{animation-duration:.01s;animation-iteration-count:1}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-label="Scena gry: koty w kuchni"></canvas>
+<div id="vi"></div>
+<svg id="crack" viewBox="-100 -100 200 200" aria-hidden="true"></svg>
+<div class="hud">
+  <div id="logo" class="g out off">Raise a<b>Cat Army</b></div>
+  <div id="cnt" class="g out" hidden></div>
+  <div id="boss" class="off"><p class="g out">Vacuum King</p><i></i></div>
+  <div id="big" class="g out" hidden></div>
+  <div id="res" hidden></div>
+  <div id="pops"></div>
+  <div id="hold" class="off0"><i></i></div>
+  <button id="go" class="g off" type="button">Charge!</button>
+  <div id="pull" hidden></div>
+  <div class="top"><button id="mute" type="button" aria-label="Dźwięk"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.500 9.500z" fill="currentColor"/><path class="fala" d="M15.500 9a4.500 4.500 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/><path class="iks" d="M16 9.500l5 5M21 9.500l-5 5"/></svg></button><button id="info" type="button" aria-label="O pomyśle i lista kotów"><svg viewBox="0 0 24 24"><path d="M5 6h14M5 12h14M5 18h9"/></svg></button></div>
+</div>
+<div id="ink"></div>
+<div id="fl"></div>
+<dialog id="sheet" aria-labelledby="sh"><div class="pad" id="shin"></div></dialog>
+<div id="load"><div class="eyes"><i></i><i></i></div><p>Budzę koty…</p></div>
+<script type="module" src="main.js"></script>
+</body>
+</html>

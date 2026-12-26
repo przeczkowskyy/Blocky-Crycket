@@ -11,6 +11,8 @@
     "lista": [
       { "id": "bc", "nazwa": "Blocky & Crycket", "stan": "aktywna",
         "slowa": ["Blocky", "Crycket", "B&C"] },
+      { "id": "armia", "nazwa": "Kocia armia", "stan": "aktywna",
+        "slowa": ["Kocia armi", "Kociej armi", "Kocią armi", "Cat Army", "Król Odkurzacz"] },
       { "id": "smok", "nazwa": "Gra o smoku", "stan": "wstrzymana",
         "slowa": ["o smok", "ze smok", "Monster Evolution", "Dragon Lair", "o ewolucji"] },
       { "id": "pet-arena", "nazwa": "Pet Arena", "stan": "wstrzymana",

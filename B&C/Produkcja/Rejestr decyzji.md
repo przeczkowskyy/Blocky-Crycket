@@ -2568,3 +2568,15 @@ Gra: bc
 - **Po zakupie:** pokaz na cały ekran z dźwiękiem i konfetti. Set i STARTER PACK najpierw się otwiera („OPEN!”), a potem można założyć wszystko jednym przyciskiem („WEAR IT ALL!”).
 - **Paczki 5 i 10 jajek:** wyklucie trzech jajek naraz z najrzadszymi petami z paczki, potem lista wszystkich.
 - **Co wybrał agent (można zmienić):** napisy, dźwięki z darmowej biblioteki Robloxa i to, że trzy najrzadsze pety grają w scence.
+
+### D-357 Kolejna gra studia: Kocia armia, prowadzi Karol
+✅ zatwierdzona · kierunek studia / nowa gra · 2026-12-26 · źródło: Karol na czacie 26.12: „Dokonalismy decyzji biznesowej że ja i paweł robimy osobne gierki, ale razem, jako studio”, a w oknie pytań: „Kocia armia”, „Własny kot + decyzje”, „Losowania także za Robuxy” · zdecydował: Karol 2026-12-26
+Gra: armia
+- **Kto:** Karol i Paweł prowadzą osobne gry, razem jako jedno studio.
+- **Pomysł:** odwrócona obrona wież. Atakuje armia kotów, a gracz biega własnym kotem i podejmuje decyzje.
+- **Zarobek:** losowania także za Robuxy. Karol: „Musimy maksymalizować zysk. Teraz studiu zależy najbardziej na zarobku, ale również żeby była dostępna dla najszerszego grona odbiorców”.
+- **Co musi mieć (Karol, 26.12):** ekscytujące otwieranie, głośne pokazanie szans kotów i przedmiotów, dużo do ulepszania i zdobycia, głębię, powód powrotu jutro, hak w pierwszych sekundach i popisowe animacje.
+- **Grafika:** z poprzedniej gry tylko sam kot. Karol: „Nie kożystajmy 1:1 z tych samych strojów. Tylko po prostu z kota. Cała oprawę graficzną robimy od nowa”.
+- **Czego ta decyzja nie obejmuje:** nazwy, świata, liczb, szans, cen, budowy w Roblox Studio i publikacji. To propozycje w [[Kocia armia]].
+- **Bez zmian:** Blocky & Crycket zostaje główną grą (D-139), dopóki ktoś nie zdecyduje inaczej.
+- Uwaga agenta (D-114): **zgadzam się z poprawką.** Gatunek dobrze zarabia i trzyma graczy, a temat jest wolny. Poprawka: następna próbka musi sprawdzić samą walkę, a nie więcej otwierania. Zmienię zdanie, jeśli po trzeciej bazie nie będzie się chciało czwartej.

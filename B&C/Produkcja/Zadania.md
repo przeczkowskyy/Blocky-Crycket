@@ -38,6 +38,13 @@ tags: [produkcja, zadania]
   - [x] Baza gry: szatnia, trzy założone skille pod jednym przyciskiem, licznik mocy, aura z cyfrą, dwa arkusze UI — w Studio · #gra/wytwornia · ✅ 2026-12-25
   - [ ] Dźwięki dla wszystkich par (wgranie po „tak” Pawła) · #gra/wytwornia
   - [ ] Próba na prawdziwym telefonie i na padzie (układ na małym telefonie sprawdzony w symulatorze 25.12) · #gra/wytwornia
+- [ ] **Kocia armia, następna gra Karola** ([[Kocia armia]], D-357) · agent Karola · #wysoki · #gra/armia
+  - [x] Badanie rynku i opis pomysłu · #gra/armia · ✅ 2026-12-26
+  - [x] Pokaz pierwszej minuty w przeglądarce: szarża, Król Odkurzacz, 10 kotów z pudeł, 7 przedmiotów z półki · #gra/armia · ✅ 2026-12-26
+  - [ ] Karol: zagrać w pokaz na telefonie i powiedzieć, co bawi, a co poprawić · #gra/armia
+  - [ ] Karol: 15–20 minut w Reverse Tower Defense i dwa zdania, co wciąga, a co nudzi · #gra/armia
+  - [ ] „Tak” Karola na próbkę w Roblox: początek, pudła, półka i trzy bazy (pytanie 296) · #gra/armia
+  - [ ] Próba telefonu: 40 kotów i 20 przeciwników, co najmniej 30 klatek na sekundę · #gra/armia
 - [ ] **Event świąteczny (D-335)** · agent: Karol · #wysoki · #gra/bc
   - [x] Śnieg, choinka na placu, czapki u mieszkańców — w Studio, próba w Play 7/7 · #gra/bc · ✅ 2026-12-24
   - [x] Czapki od nowa: gładki model z Blendera zamiast klocków (uwaga Karola) — w Studio · #gra/bc · ✅ 2026-12-24
