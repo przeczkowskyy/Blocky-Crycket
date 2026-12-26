@@ -2,22 +2,8 @@
  "wersja": 1,
  "osoba": "pawel",
  "nazwa": "Paweł",
- "aktualizacja": "2026-12-26T10:54:12+01:00",
+ "aktualizacja": "2026-12-26T11:07:04+01:00",
  "prace": [
-  {
-   "id": "helmy-zgodnosc-ikony",
-   "tytul": "Modele przedmiotow zgodne z ikonami",
-   "stan": "w_toku",
-   "etap": "10 helmow: budowa runda 1",
-   "start": "2026-12-26T10:33:44+01:00",
-   "koniec_szacowany": "2026-12-26T13:33:44+01:00",
-   "aktualizacja": "2026-12-26T10:41:10+01:00",
-   "obszary": [
-    "swiat/postacie/wynik/_zgodnosc_z_ikonami/**"
-   ],
-   "kto": "Claude (przeczkowskyy)",
-   "komputer": "0c03c4ec"
-  },
   {
    "id": "koty-rasy-dopracowanie",
    "tytul": "Koty ras: dopracowanie modeli do referencji",
