@@ -10,6 +10,7 @@ tags: [produkcja, zadania]
 - [ ] 26 kapeluszy według ikon od nowa: 20 z rondem i 6 nakryć głowy z Pustyni (Paweł 26.12); modele gotowe 26.12, plansza czeka na ocenę Pawła, w grze nic bez „tak” · agent Pawła · #gra/bc
 - [ ] 33 hełmy ze starą formą („wiadro” albo klocki; w tym 2 Unique, 6 legendarnych, 6 epickich) od nowa według ikon, po 26 kapeluszach (Paweł 26.12); najpierw plansza do oceny · agent Pawła · #gra/bc
 - [x] Ulepszarka pokazuje te same liczby co karta przedmiotu (zgłoszenie Pawła) · agent Pawła · #gra/bc · ✅ 2026-12-26
+- [ ] **Wspólna grupa Roblox i przeniesienie gry (27.12 rano, przed otwarciem)** · Paweł i Karol, prowadzi agent Karola · #wysoki · #gra/bc · [[Wspólna grupa Roblox — instrukcja krok po kroku]]
 - [ ] **Ostatnie poprawki przed premierą (Karol 26.12, 20:45)** · agent Karola · #wysoki · #gra/bc
   - [x] Pokaz z dźwiękiem po każdym zakupie, „WEAR IT ALL!” przy secie i STARTER PACK (D-356) — w Studio · #gra/bc · ✅ 2026-12-26
   - [x] Paczki 5 i 10 jajek: scenka trzech jajek i lista z dźwiękiem — w Studio · #gra/bc · ✅ 2026-12-26
@@ -960,7 +961,7 @@ tags: [produkcja, zadania]
 - [x] 2026-12-01: Marketing: osobna sesja (`/marketing`) — wersja konta: jawna (D-126); wycena: reakcja 8 s z głosem 12 kr., portret 2 kr.; obsada przeszła do zadania o puli postaci ([[Studio marketingowe — plan]]) · Karol · #średni
 - [ ] Paweł: potwierdzić albo zmienić D-114 (prawo agenta do sprzeciwu) i D-115 (Wytwórnia pomysłów) · Paweł · #średni
 - [ ] Paweł: przełączyć repozytorium na prywatne w ustawieniach GitHub (D-044) — działanie właściciela, po zatwierdzeniu decyzji; wtedy lustro panelu na GitHub Pages odpada · #gra/wspolne · #wysoki
-- [ ] Kroki założenia grupy Roblox, publikacji gry jako gry grupy i ponownego wgrania animacji — po odpowiedzi na pytanie 31 (D-044) · #średni
+- [x] Kroki założenia grupy Roblox i przeniesienia gry spisane: [[Wspólna grupa Roblox — instrukcja krok po kroku]] (D-044) · #średni · ✅ 2026-12-26
 
 ## ⏸️ Wstrzymane: gra o smoku, Pet Arena i pomysły z Wytwórni (od 2026-11-25, D-139)
 Karol 25.11: „Okej, wracamy do pracy. Ostateczną decyzją jest powrót do B&C na 100%. Dokańczamy tę grę, zwracając uwagę na nasze błędy.” Gra o smoku zostaje prywatna, bez wydania. Pomysły z Wytwórni czekają.

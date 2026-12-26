@@ -6,6 +6,13 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-26 23:05 · Claude Code u Karola (instrukcja wspólnej grupy Roblox na rano; w grze nic się nie zmieniło)
+- **Karol na czacie:** „Jutro rano zwołam Pawła i poprowadzisz nas tak, żeby utworzyć folder gry i wspólny projekt, żebym też miał do tego prawo i lecimy”.
+- **Gotowe:** [[Wspólna grupa Roblox — instrukcja krok po kroku]]. Grupę zakłada Paweł (ustalone 14.11), Karol dostaje rolę z pełnymi prawami, potem gra przechodzi do grupy z tym samym linkiem.
+- **Najważniejsze:** przeniesienia nie da się cofnąć i na chwilę zamyka grę, więc robimy je przed otwarciem.
+- **Nowa wersja:** Karol zgodził się na jej wgranie i na dwa utwory do walki. Czeka na zalogowanie w Studio Karola (Roblox wylogował konto o 22:13).
+- **Pliki:** [[Wspólna grupa Roblox — instrukcja krok po kroku]], [[Pytania otwarte]] (#31), [[Zadania]].
+
 ## 2026-12-26 23:00 · Claude Code u Karola (Kocia armia: nowa gra Karola, badanie rynku i pokaz pierwszej minuty; w Blocky & Crycket nic się nie zmieniło)
 - **Karol na czacie:** każdy z was prowadzi swoją grę, razem jako studio. Karol wybrał kierunek „Kocia armia”, czyli odwróconą obronę wież (D-357).
 - **Pierwszy plan odrzucił,** bo brakowało w nim ekscytującego otwierania, głośnego pokazania szans, głębi, haka na początku i powodu powrotu. Poprosił też, żeby z poprzedniej gry wziąć samego kota, a całą grafikę zrobić od nowa.
