@@ -190,6 +190,11 @@ function CandyRama.zbuduj(gui: ScreenGui, opcje: { tytul: string, przyZamknieciu
 		Size = UDim2.fromOffset(PW, PH), BackgroundTransparency = 1, Active = true }, holder)
 	new("UIScale", {}, panel)
 	CandyOkno.dopasuj(panel)
+	-- Karol 26.12.2026 (zadanie: zakupy przed premierą): dotknięcie tła albo obrazka w oknie nie może go zamknąć. Sam
+	-- panel.Active nie zatrzymuje kliknięcia przed przyciskiem Backdrop pod spodem (próba 26.12), przycisk zatrzymuje
+	-- (tak samo mają okna ekwipunku i petów).
+	new("TextButton", { Name = "InputBlocker", BackgroundTransparency = 1, Text = "", AutoButtonColor = false, Selectable = false,
+		Size = UDim2.fromScale(1, 1), ZIndex = 0 }, panel):SetAttribute("BezDzwieku", true)
 	for i = 1, 4 do
 		local cx, cy = (i - 1) % 2, (i - 1) // 2
 		new("ImageLabel", { Name = "Art" .. i, BackgroundTransparency = 1, Image = O.Plyta[i], Position = UDim2.fromScale(cx * 0.5, cy * 0.5),

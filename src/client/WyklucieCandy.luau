@@ -1551,7 +1551,7 @@ local function karta(sc: any, w: any, nr: number, ile: number): any
 	-- i rzadkość, większymi literami — premia i „CHANCE” miały 8–13 pkt (Galaxy A06, iPhone 14); premia jest w oknie petów
 	local telMala = not duza and sc.gui.AbsoluteSize.Y < 600
 	local f = ramka(sc.gui, { Name = "KartaPeta", BackgroundColor3 = Color3.fromRGB(150, 208, 250), AnchorPoint = Vector2.new(0.5, 0),
-		Position = UDim2.fromScale(0.5 + (nr - (ile + 1) / 2) * (if duza then 0 else 0.9 / math.max(ile, 2.4)), 0.05),
+		Position = UDim2.fromScale(0.5 + (nr - (ile + 1) / 2) * (if duza then 0 else 0.9 / math.max(ile, 2.4)), if telMala then 0.16 else 0.05), -- Karol 26.12 (zadanie: zakupy): niżej niż przyciski Robloxa
 		Size = if tel then UDim2.fromScale(0.62, 0.36) else UDim2.fromScale(if duza then 0.46 else 0.285, if duza then 0.27 else 0.24),
 		ZIndex = 5, Rog = UDim.new(0.14, 0), Obrys = gr(sc, 0.007) })
 	local ar = Instance.new("UIAspectRatioConstraint")
@@ -1758,7 +1758,7 @@ local function hasloEtapu(sc: any, nr: number)
 	if #sc.jajka > 1 then
 		local T = { "CRACK!", napis[2], napis[3], "WHAT'S INSIDE?!" }
 		if nr == 1 then
-			sc.zgasHaslo = haslo(sc, (if #sc.jajka == 2 then "DOUBLE" else "TRIPLE") .. " HATCH!", 0.5, 0.15, 0.12, Color3.fromRGB(255, 214, 74), { szer = 0.7 })
+			sc.zgasHaslo = haslo(sc, sc.N.tytulWielu or (if #sc.jajka == 2 then "DOUBLE" else "TRIPLE") .. " HATCH!", 0.5, 0.15, 0.12, Color3.fromRGB(255, 214, 74), { szer = 0.7 })
 		else
 			sc.zgasHaslo = haslo(sc, T[nr], 0.5, 0.15, 0.11, if nr == 4 and naj.ranga > 0 then naj.kol else jasniej(e, 0.3), { szer = 0.7, obrot = -2,
 				puls = if nr == 4 then 0.05 else 0 })

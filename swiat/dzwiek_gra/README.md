@@ -1,5 +1,10 @@
 # Dźwięk gry — własne efekty, muzyka stref i muzyka kontekstów
 
+> **26.12.2026 — wersje świąteczne wyłączone (Karol: „nie zgrywa się idealnie z obecną muzyką, na dłuższą metę jest
+> przytłaczająca”).** `swieta_czynne: false` w `ustawienia.json` → `muzyka.wersjeSwiateczne = false` w katalogu. Miasto i
+> wszystkie krainy grają zwykłe utwory; śnieg, choinka i czapki zostają. W walce gra przyciszona muzyka krainy, dopóki
+> `muzyka_arkusz_b` (zwykła muzyka walki i Strażnika) nie jest wgrana. Powrót dzwonków: `true` i `zbuduj.py --skrypty`.
+
 > **25.12.2026 — święta, Góry i prawa do plików (Karol).**
 > - **Wersje świąteczne** (janczary, dzwonki, melodia jak kolęda) mają wszystkie grane utwory: miasto, sześć krain, walka
 >   i Strażnik. Leżą w dwóch arkuszach: `muzyka_arkusz_d` (miasto, Las, walka) i `muzyka_arkusz_e` (Bagno, Dżungla,

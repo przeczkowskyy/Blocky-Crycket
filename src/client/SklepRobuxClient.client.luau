@@ -38,6 +38,7 @@ local Rama = require(script.Parent:WaitForChild("CandyRama")) :: any
 local CandyOkno = require(Shared:WaitForChild("CandyOkno")) :: any -- Karol 17.12 (zadanie: napisy na telefonie)
 local OknoTelefon = require(script.Parent:WaitForChild("OknoTelefon")) :: any -- Karol 18.12 (zadanie: sklep Robux na telefonie)
 local Premium = require(script.Parent:WaitForChild("SklepPremium")) :: any -- duże karty: jajko, sety, Demigod
+local Odslona = require(script.Parent:WaitForChild("OdslonaZakupu")) :: any -- Karol 26.12: pokaz z dźwiękiem po zakupie
 
 local player = Players.LocalPlayer
 -- Okna z StarterGui trafiają do PlayerGui dopiero z pierwszą postacią gracza, a ta czeka na ekran ładowania i wybór klasy.
@@ -114,6 +115,7 @@ end
 -- Karol 18.12 (zadanie: sklep Robux — prawdziwe zakupy): odpowiedzi handlarza na prośbę o zakup i po zakupie
 local ODMOWY = {
 	masz_juz = "YOU ALREADY HAVE IT!",
+	klasa = "FOR ANOTHER CLASS!",
 	region = "SORRY... DIAMONDS ARE NOT SOLD IN YOUR REGION",
 	profil = "WAIT A MOMENT... YOUR BAG IS STILL LOADING",
 	za_szybko = "EASY, EASY... ONE AT A TIME!",
@@ -170,6 +172,10 @@ end)
 local function kup(pozycja: any)
 	if pozycja.rodzaj == "pass" and pozycja.atrybut and player:GetAttribute(pozycja.atrybut) == true then
 		powiedz(ODMOWY.masz_juz)
+		return
+	end
+	if type(pozycja.klasa) == "string" and player:GetAttribute("Class") ~= pozycja.klasa then
+		powiedz(ODMOWY.klasa) -- Karol 26.12: set innej klasy nic nie daje temu kotu; serwer też odmawia
 		return
 	end
 	if not wSprzedazy(pozycja) then
@@ -268,7 +274,8 @@ local function odswiezPlakietki()
 			if reszta > 0 then
 				local s = math.ceil(reszta)
 				local h, m, sek = s // 3600, (s % 3600) // 60, s % 60
-				p.tekst.Text = Dane.BOOSTY[rodzaj].napis .. " "
+				-- Karol 26.12.2026 (zadanie: zakupy): na telefonie sam czas — z nazwą się nie mieścił i było widać tylko nazwę
+				p.tekst.Text = (if CandyOkno.telefon() then "" else Dane.BOOSTY[rodzaj].napis .. " ")
 					.. (if h > 0 then string.format("%d:%02d:%02d", h, m, sek) else string.format("%d:%02d", m, sek))
 				-- kolejna w lewo od poprzedniej, o jej prawdziwą szerokość (na telefonie rządzi MinSize)
 				p.tlo.Position = UDim2.new(0.98, -miejsce, 0, -4)
@@ -365,6 +372,7 @@ local function guzikCeny(rodzic: Instance, p: any, x: number, y: number, w: numb
 		local l = napis(srodek, t, { Name = nazwa, LayoutOrder = kolejnosc, Size = UDim2.fromScale(0, 1), AutomaticSize = Enum.AutomaticSize.X,
 			ZIndex = z + 1 }, px, math.max(2.5, px * 0.085))
 		l.TextScaled = false
+		l.TextWrapped = false -- Karol 26.12: z zawijaniem „5 EGGS” w polu o szerokości 0 pokazywało samo „5”
 		return l
 	end
 	local lPrzed: TextLabel? = nil
@@ -448,17 +456,7 @@ task.spawn(function()
 		e.OnClientEvent:Connect(function(rodzaj: any, id: any, ile: any)
 			-- Karol 19.12 (zadanie: D-306): podziękowania za boost 2X EXP, STARTER PACK i dzienne Diamenty VIP
 			if rodzaj == "starter" then
-				local czesci = {}
-				if type(id) == "string" then
-					table.insert(czesci, string.upper(id))
-				end
-				if type(ile) == "number" then
-					table.insert(czesci, "+" .. Liczby.skrot(ile) .. " DIAMONDS")
-				end
-				if #czesci > 0 then
-					komunikat("STARTER PACK: " .. table.concat(czesci, " & "))
-				end
-				pokazBronStartera()
+				Odslona.starter(id, ile, r.zamknij) -- wczytuje też broń do ekwipunku
 				return
 			elseif rodzaj == "starter_pelno" then
 				komunikat("STARTER PACK: FREE A SLOT IN YOUR BAG FOR YOUR RARE WEAPON")
@@ -488,15 +486,14 @@ task.spawn(function()
 			local p = Dane.pozycja(id)
 			if p and p.jajek then
 				komunikat("THANK YOU! " .. p.nazwa .. (if p.jajek == 1 then " IS YOURS" else " ARE YOURS"))
-			elseif p and p.przedmioty then
-				komunikat("THANK YOU! THE " .. p.nazwa .. " SET IS YOURS")
-				pokazBronStartera() -- części setu dopisuje serwer kuźni, jak broń ze STARTER PACK
-			elseif p and type(p.boostS) == "number" then
-				komunikat("THANK YOU! +" .. tostring(math.floor((tonumber(ile) or p.boostS) / 60)) .. " MIN OF " .. Dane.BOOSTY[p.boost].napis)
-			elseif p and p.rodzaj == "produkt" and type(ile) == "number" then
-				komunikat("THANK YOU! +" .. Liczby.skrot(ile) .. " DIAMONDS", "diamenty")
-			elseif p then
-				komunikat("THANK YOU! " .. p.nazwa .. " IS YOURS")
+			elseif p and p.id == "starter" then
+				powiedz("GOOD CHOICE! OPEN IT!") -- zawartość przychodzi osobno: zdarzenie „starter”
+			elseif p then -- Karol 26.12: pokaz na cały ekran z dźwiękiem (OdslonaZakupu); handlarz dziękuje w otwartym oknie
+				if p.przedmioty then
+					pokazBronStartera() -- części setu dopisuje serwer kuźni, jak broń ze STARTER PACK
+				end
+				powiedz("THANK YOU!")
+				Odslona.zakup(p, ile, r.zamknij)
 			end
 			if p then
 				odswiezGuzik(p.id)

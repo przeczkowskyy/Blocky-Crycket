@@ -3,7 +3,7 @@
 	można było w nim kupić”; agent Karola). Oferta: src/shared/SklepRobuxDane.
 
 	• Prośba o zakup: ReplicatedStorage/SklepRobuxZdalna (RemoteFunction) — klient podaje TYLKO `id` pozycji:
-	    "kup", id → { ok = true } | { ok = false, powod = "nieznana" | "za_szybko" | "masz_juz" | "region" | "profil" }
+	    "kup", id → { ok = true } | { ok = false, powod = "nieznana" | "za_szybko" | "masz_juz" | "klasa" | "region" | "profil" }
 	  Numer produktu, cenę i to, co gracz dostanie, bierze serwer z SklepRobuxDane; okno zakupu otwiera serwer
 	  (PromptGamePassPurchase / PromptProductPurchase).
 	    "region" — Diamenty kupują węzły drzewka, wśród nich LUCKY FIND (szansa na dodatkowy składnik = „probability
@@ -305,6 +305,10 @@ zdalna.OnServerInvoke = function(gracz: Player, polecenie: any, id: any)
 	if p.rodzaj == "pass" then
 		if type(p.atrybut) == "string" and gracz:GetAttribute(p.atrybut) == true then
 			return { ok = false, powod = "masz_juz" }
+		end
+		-- Karol 26.12.2026: „gra nie powinna mnie puścić do zakupu zestawu maga, jak jestem zwiadowcą” — set tylko swojej klasy
+		if type(p.klasa) == "string" and gracz:GetAttribute("Class") ~= p.klasa then
+			return { ok = false, powod = "klasa" }
 		end
 		if p.losowanie == true and not wolnoDiamenty(gracz) then
 			return { ok = false, powod = "region" }

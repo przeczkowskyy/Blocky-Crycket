@@ -341,6 +341,12 @@ local function slotPrzedmiotu(id: string): string
 	return if p and type(p.slot) == "string" then p.slot else SLOT_KONCOWKI[string.match(id, "([^_]+)$") or ""] or "Weapon"
 end
 
+-- napis pod kaflem części („HELMET”); używa go też pokaz po zakupie (OdslonaZakupu)
+function M.napisSlotu(id: string): string
+	local slot = slotPrzedmiotu(id)
+	return NAPIS_SLOTU[slot] or string.upper(slot)
+end
+
 -- opis przedmiotu setu dla karty z ekwipunku (ten sam kształt co EkwipunekStan.definicja)
 function M.definicjaCzesci(zestaw: any, id: string): any
 	local p, slot = katalog[id], slotPrzedmiotu(id)
@@ -400,6 +406,19 @@ function M.set(rodzic: Instance, x: number, y: number, w: number, K: any): numbe
 		end
 	end
 
+	-- Karol 26.12.2026: setu innej klasy nie da się kupić (nic by nie dał) — zamiast ceny szary guzik „MAGE ONLY”
+	local function guzikSetu(b: Instance, s: any, obca: boolean, gx: number, gy: number, gw: number, gh: number, pxCeny: number, pxKlasy: number)
+		if not obca or K.gracz:GetAttribute(s.atrybut) == true then
+			K.guzikCeny(b, s, gx, gy, gw, gh, pxCeny, "BUY", 7)
+			return
+		end
+		local g = guzik(b, "Szara", nazwaKlasy(s.klasa) .. " ONLY", gx, gy, gw, gh, pxKlasy)
+		g.Name = "InnaKlasa"
+		g.Activated:Connect(function()
+			K.powiedz(nazwaKlasy(s.klasa) .. "S ONLY!") -- krótko: dymek handlarza na telefonie mieści ok. 16 liter
+		end)
+	end
+
 	local function rysuj()
 		local stara = k:FindFirstChild("Tresc")
 		if stara then
@@ -445,13 +464,13 @@ function M.set(rodzic: Instance, x: number, y: number, w: number, K: any): numbe
 			napis(b, s.nazwa, 36, 186, 650, 98, 96, { nazwa = "Nazwa", obrys = 6, min = 60 })
 			napis(b, s.opis, 40, 288, 760, 50, 42, { nazwa = "Opis", tresc = true, obrys = 3, min = 36 })
 			napis(b, uwaga, 40, 338, 800, 50, 42, { nazwa = "Uwaga", tresc = true, kolor = kolorUwagi, obrys = 3, min = 36 })
-			K.guzikCeny(b, s, 36, 398, 420, 108, 60, "BUY", 7)
+			guzikSetu(b, s, obca, 36, 398, 420, 108, 60, 46)
 		else
 			napis(b, "LEGENDARY SET", 38, 124, 700, 44, 36, { nazwa = "Nad", kolor = ZLOTY, obrys = 3 })
 			napis(b, s.nazwa, 36, 160, 720, 96, 92, { nazwa = "Nazwa", obrys = 6 })
 			napis(b, s.opis, 40, 256, 760, 38, 31, { nazwa = "Opis", tresc = true, obrys = 2.5 })
 			napis(b, uwaga, 40, 294, 760, 38, 31, { nazwa = "Uwaga", tresc = true, kolor = kolorUwagi, obrys = 2.5 })
-			K.guzikCeny(b, s, 36, 342, 356, 88, 47, "BUY", 7)
+			guzikSetu(b, s, obca, 36, 342, 356, 88, 47, 40)
 		end
 
 		local n = #s.przedmioty

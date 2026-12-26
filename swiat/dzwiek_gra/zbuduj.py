@@ -326,7 +326,8 @@ def katalog(ustawienia, ident):
     k["zdarzenia"] = zdarzenia
     k["glosyPotworow"] = KolejnySlownik(sorted(ustawienia["glosy_potworow"].items()))
     k["muzyka"] = KolejnySlownik(przejscie=float(m["przejscie_s"]), przyciszenieWalki=float(m["przyciszenie_walki"]),
-                                 przyciszenieCzas=float(m["przyciszenie_s"]), arkusze=arkusze, konteksty=konteksty,
+                                 przyciszenieCzas=float(m["przyciszenie_s"]),
+                                 wersjeSwiateczne=bool(m.get("swieta_czynne", True)), arkusze=arkusze, konteksty=konteksty,
                                  strefy=strefy)
     return k
 

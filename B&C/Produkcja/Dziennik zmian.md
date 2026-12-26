@@ -6,6 +6,21 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-26 22:10 · Claude Code u Karola (ostatnie poprawki przed premierą: zakupy za Robuxy, muzyka, telefon; w Studio i na GitHubie, wersja 2399 u graczy bez zmian)
+- **Karol przejrzał grę na telefonie** i podał ostatnie uwagi: „To są ostatnie prawie poprawki przed puszczeniem — zakupy muszą działać perfekcyjnie”. Wszystkie są zrobione w Studio. Gracze dostaną je z następną wersją, na jej wgranie czekamy na zgodę Karola.
+- **Pokaz po każdym zakupie:** pełny ekran, ikona, dźwięk i konfetti. Set i STARTER PACK najpierw się otwierają („OPEN!”), potem jednym przyciskiem zakłada się wszystko („WEAR IT ALL!”).
+- **Paczki 5 i 10 jajek:** pękają trzy jajka naraz, z najrzadszymi petami z paczki, potem jest lista wszystkich.
+- **Set innej klasy:** zamiast ceny szary przycisk (na przykład „MAGE ONLY”). Serwer też odmawia (D-356).
+- **Muzyka świąteczna wyłączona** na prośbę Karola („na dłuższą metę jest przytłaczająca”). Grają zwykłe utwory, śnieg i czapki zostają.
+- **Mistrz Gier na telefonie:** nowa plansza zamiast starej, tytuł nie chowa się pod przyciskami Robloxa.
+- **Przyciski klas i ras:** DEMIGOD, WARRIOR i MAGE mają równe brzegi, napis „5 EGGS” mieści się w całości.
+- **Znalezione przy okazji:** dotknięcie wnętrza okna zamykało okno (sklep, INDEX i pozostałe okna tej ramy). Już nie zamyka. Na telefonie pigułki mikstur u góry ekranu pokazywały samą nazwę bez czasu, teraz pokazują czas.
+- **Sprawdzone w Play:** wszystkie pozycje sklepu na próbnych zakupach, na symulowanym iPhonie (Wojownik) i na komputerze (Zwiadowca, a jajka i set także Magiem). Każda trafiła do gracza i pokazała się na ekranie. Jajka kupowane jedno po drugim, także w trakcie scenki, pokazują się po kolei i kamera zawsze wraca. Konsola bez błędów, testy sklepu i dźwięku przechodzą.
+- **Próba walk: 110 ze 111.** Raz po odrodzeniu postać przeszła za mały odcinek. W osobnej próbie przeszła dobrze 5 razy na 5. Pełną próbę walk trzeba jeszcze powtórzyć, bo o 22:13 Roblox wylogował konto w Studio Karola i przerwał drugie podejście.
+- **Nie sprawdzone:** prawdziwy zakup za Robuxy w opublikowanej grze.
+- **Uwaga, Paweł:** w `src/client/WyklucieCandy.luau` są dwie małe zmiany (tytuł przy trzech jajkach i niższe karty na telefonie), oznaczone komentarzem.
+- **Pliki:** `src/client/OdslonaZakupu.luau` (nowy), `src/client/WynikiJajkaPremiumClient.client.luau`, `src/client/ScenaJajkaPremium.luau`, `src/client/JajkoKoroweClient.client.luau`, `src/client/WyklucieCandy.luau`, `src/client/SklepPremium.luau`, `src/client/SklepRobuxClient.client.luau`, `src/client/CandyRama.luau`, `src/client/CandyMale.luau`, `src/client/MistrzGier3DClient.client.luau`, `src/client/OknoQuestowClient.client.luau`, `src/client/Wykrzykniki.client.luau`, `src/server/SklepRobux.server.luau`, `swiat/dzwiek_gra/`, [[Okno sklepu Robux (propozycja)]], [[Rejestr decyzji]], [[Zadania]].
+
 ## 2026-12-26 21:20 · Claude Code u Pawła (ulepszarka pokazuje te same liczby co karta przedmiotu; w Studio, wersja 2399 bez zmian)
 - **Zgłoszenie Pawła (czat):** broń ma na karcie ok. 8K DMG, a w ulepszarce 163.
 - **Przyczyna:** karta liczy pełny cios (poziom gracza + premia broni, razy ocena), a wiersz w UPGRADE pokazywał samą premię. Obrażenia w walce bez zmian, zły był tylko napis.

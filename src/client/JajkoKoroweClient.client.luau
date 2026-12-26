@@ -1801,8 +1801,8 @@ end
 do
 	local haczyk = Instance.new("BindableFunction")
 	haczyk.Name = "WyklucieJajkaPremium"
-	haczyk.OnInvoke = function(wynik: any, szanse: any): boolean
-		return (require(script.Parent:WaitForChild("ScenaJajkaPremium")) :: any).graj(wynik, NARZEDZIA, WyklucieCandy, szanse)
+	haczyk.OnInvoke = function(wynik: any, szanse: any, ile: number?): boolean -- Karol 26.12: także paczka jajek (lista wyników)
+		return (require(script.Parent:WaitForChild("ScenaJajkaPremium")) :: any).graj(wynik, NARZEDZIA, WyklucieCandy, szanse, ile)
 	end
 	haczyk.Parent = script.Parent
 end

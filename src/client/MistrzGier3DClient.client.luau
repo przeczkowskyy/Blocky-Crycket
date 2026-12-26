@@ -77,11 +77,20 @@ end
 local okna = bindable("OknoMiejsca")
 
 ------------------------------------------------------------ układ stołu
-local karczma = workspace:WaitForChild("MiasteczkoBazar", 120)
-karczma = karczma and karczma:WaitForChild("Karczma", 60)
-local blat = karczma and karczma:WaitForChild("Stół blat", 60)
-if not (karczma and blat and blat:IsA("BasePart")) then
-	warn("[MistrzGier3D] brak stołu mistrza gier (MiasteczkoBazar/Karczma/Stół blat) — zostaje płaskie okno")
+-- Karol 26.12.2026 (zadanie: na telefonie stary mistrz gier): mapa jest strumieniowana, więc stół jest u gracza dopiero
+-- blisko karczmy (telefon: mniejszy zasięg; sala wyboru klasy i dalekie krainy stoją poza nim). Dawniej skrypt poddawał
+-- się po 60 s i do końca sesji zostawała stara plansza z brył i płaskie okno. Teraz czeka tak długo, jak trzeba.
+local function doczekaj(rodzic: Instance, nazwa: string): Instance
+	local o = rodzic:WaitForChild(nazwa, 30)
+	while not o do
+		o = rodzic:WaitForChild(nazwa, 30)
+	end
+	return o :: Instance
+end
+local karczma = doczekaj(doczekaj(workspace, "MiasteczkoBazar"), "Karczma")
+local blat = doczekaj(karczma, "Stół blat")
+if not blat:IsA("BasePart") then
+	warn("[MistrzGier3D] „Stół blat” nie jest częścią — zostaje płaskie okno")
 	return
 end
 
@@ -98,7 +107,12 @@ do
 		punkt = p and p:FindFirstChild("E mistrz_gier")
 	end
 	local mistrz = karczma:FindFirstChild("MistrzGier")
-	if mistrz and mistrz:IsA("Model") then
+	-- model bez części u gracza ma środek w punkcie (0, 0, 0) i obróciłby planszę: czekamy na pierwszą część figury
+	local t0 = os.clock()
+	while mistrz and not mistrz:FindFirstChildWhichIsA("BasePart", true) and os.clock() - t0 < 10 do
+		task.wait(0.1)
+	end
+	if mistrz and mistrz:IsA("Model") and mistrz:FindFirstChildWhichIsA("BasePart", true) then
 		local d = mistrz:GetPivot().Position - srodekBlatu
 		d = Vector3.new(d.X, 0, d.Z)
 		if d.Magnitude > 0.5 then
@@ -1234,6 +1248,8 @@ gui:GetPropertyChangedSignal("Enabled"):Connect(function()
 		return
 	end
 	local tel = CandyOkno.telefon()
+	-- Karol 26.12.2026 (zadanie: zakupy i telefon): tytuł obok przycisków Robloxa (logo, menu, czat), nie pod nimi
+	tytulRama.Position = UDim2.fromScale(if tel then 0.3 else 0.022, if tel then 0.04 else 0.05)
 	planszaRama.Position, planszaRama.Size = UDim2.fromScale(0.037, if tel then 0.155 else 0.137), UDim2.fromScale(if tel then 0.15 else 0.113, 1)
 	planszaL.Position, planszaL.Size = UDim2.fromScale(0.1, if tel then 0.14 else 0.2), UDim2.fromScale(0.8, if tel then 0.64 else 0.52)
 	leaveBtn.Position = UDim2.fromScale(if tel then 0.803 else 0.838, if tel then 0.04 else 0.05)

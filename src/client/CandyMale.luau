@@ -30,14 +30,48 @@ M.sprezyna = Rama.sprezyna
 	ImageRect (puste pomijane), końce idą za wysokością elementu na ekranie — tak samo jak w podglądzie
 	tools/male_candy_podglad.py. Układ w ułamkach rodzica, więc UIScale go nie psuje. Element-gospodarz ma
 	Image = "", a ImageColor3 i ImageTransparency gospodarza przechodzą na kawałki. ]]
-type Plastry = { o: GuiObject, tlo: Frame, cz: any, l: number, t: number, p: number, b: number, kawalki: { ImageLabel } }
+type Plastry = { o: GuiObject, tlo: Frame, cz: any, l: number, t: number, p: number, b: number, kawalki: { ImageLabel }, podklad: Frame? }
 local plastry: { [Instance]: Plastry } = setmetatable({}, { __mode = "k" }) :: any
+
+-- Karol 26.12.2026 (zadanie: przycisk DEMIGOD źle wycięty): grafiki pigułek Granatowa i Szara mają przy obrysie i połysku
+-- drobne przezroczyste dziurki, przez które prześwitywało tło spod przycisku. Pod kawałkami leży więc jednolity kolor
+-- pigułki, z brzegiem schowanym pod jej ciemnym obrysem.
+local PODKLADY: { [string]: Color3 } = {
+	[Kit.Male.Pigulka.Granatowa[1]] = Color3.fromRGB(40, 47, 91),
+	[Kit.Male.Pigulka.Szara[1]] = Color3.fromRGB(193, 199, 211),
+}
+local function ulozPodklad(s: Plastry, W: number, H: number)
+	local kolor = PODKLADY[s.cz[1]]
+	local f = s.podklad
+	if kolor and not f then
+		local n = Instance.new("Frame")
+		n.Name = "Podklad"
+		n.BorderSizePixel, n.Active = 0, false
+		n.AnchorPoint, n.Position = Vector2.new(0.5, 0.5), UDim2.fromScale(0.5, 0.5)
+		local rog = Instance.new("UICorner")
+		rog.CornerRadius = UDim.new(0.5, 0)
+		rog.Parent = n
+		n.Parent = s.tlo
+		s.podklad, f = n, n
+	end
+	if not f then
+		return
+	end
+	f.Visible = kolor ~= nil
+	if kolor then
+		local m = (s.o :: any).ImageColor3 :: Color3
+		f.Size = UDim2.fromScale(1 - 0.09 * H / W, 0.91)
+		f.BackgroundColor3 = Color3.new(kolor.R * m.R, kolor.G * m.G, kolor.B * m.B)
+		f.BackgroundTransparency, f.ZIndex = (s.o :: any).ImageTransparency, s.o.ZIndex - 1
+	end
+end
 
 local function uloz(s: Plastry)
 	local W, H = s.o.AbsoluteSize.X, s.o.AbsoluteSize.Y
 	if W <= 0 or H <= 0 then
 		return
 	end
+	ulozPodklad(s, W, H)
 	local w, h = s.cz[2], s.cz[3]
 	local k = H / h
 	local fl, fp = math.min(s.l * k / W, 0.5), math.min(s.p * k / W, 0.5)
@@ -109,6 +143,9 @@ local function pokroj(o: any, cz: any, l: number, t: number, p: number, b: numbe
 			tlo.ZIndex = o.ZIndex
 			for _, im in ipairs(s.kawalki) do
 				im.ImageColor3, im.ImageTransparency, im.ZIndex = o.ImageColor3, o.ImageTransparency, o.ZIndex
+			end
+			if o.AbsoluteSize.X > 0 then
+				ulozPodklad(s, o.AbsoluteSize.X, math.max(1, o.AbsoluteSize.Y))
 			end
 		end)
 	end

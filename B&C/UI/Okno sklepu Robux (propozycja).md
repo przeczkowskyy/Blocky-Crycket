@@ -72,7 +72,16 @@ Polecenie Pawła z 8.12 (czat z agentem): ostatnie okno z lewych przycisków HUD
 - [x] 2026-12-26: jajka, Demigod i trzy sety są w sprzedaży (zgoda Pawła 25.12, prośba Karola 26.12). Trzy nowe mikstury czekają na wydanie nowej wersji.
 - [x] Produkty w Roblox: jajko x1 / x5 / x10 i karnet Demigod (24.12, zgoda Pawła), do 26.12 wyłączone ze sprzedaży. Zakłada je i przełącza sprzedaż `tools/produkty_roblox.py`, numery są w `src/shared/SklepRobuxDane.luau`.
 - [x] Karnety trzech setów i ikony wszystkich siedmiu produktów (24.12, zgoda Pawła). Ikony składa `tools/ikony_produktow.py`.
-- [ ] Włączenie sprzedaży — po publikacji gry, na polecenie Pawła.
+- [x] Włączenie sprzedaży — 26.12.2026 (jajka, Demigod, sety, trzy mikstury).
+- [x] 2026-12-26 wieczór (agent Karola, D-356): **pokaz po zakupie i set tylko dla swojej klasy.**
+  - Każdy zakup ma pokaz na cały ekran: „THANK YOU!”, ikona, dźwięk, konfetti (`src/client/OdslonaZakupu.luau`). Czeka, aż ekran będzie wolny; w walce się chowa.
+  - Set i STARTER PACK: „OPEN!”, części wyskakują po kolei, potem „WEAR IT ALL!” albo „LATER”.
+  - Rasa Demigod: „USE IT NOW!” od razu zmienia rasę.
+  - Paczki 5 i 10 jajek: na wyspie pękają trzy jajka z najrzadszymi petami paczki, potem lista „YOUR NEW PETS”.
+  - Cudza klasa: szary przycisk „MAGE ONLY” zamiast ceny; serwer odmawia z powodem `klasa`.
+  - Pokaz wychodzi także przy otwartym sklepie; gdy zajęta jest tylko kamera, czeka najwyżej 8 sekund.
+  - Dotknięcie wnętrza okna już go nie zamyka (dotyczyło wszystkich okien na `CandyRama`), zamyka X i dotknięcie obok.
+  - Na telefonie pigułki mikstur u góry ekranu pokazują sam czas, bo z nazwą się nie mieścił.
 
 ## Powiązane
 - [[Okno drzewka umiejętności]] · [[HUD]] · [[Retencja i monetyzacja — co wolno i co działa]] · [[Rejestr decyzji]] · [[Pipeline assetów]] · [[00 Start]]

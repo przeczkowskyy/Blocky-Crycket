@@ -10,6 +10,17 @@ tags: [produkcja, zadania]
 - [ ] 26 kapeluszy według ikon od nowa: 20 z rondem i 6 nakryć głowy z Pustyni (Paweł 26.12); najpierw plansza do oceny, w grze nic bez „tak” · agent Pawła · #gra/bc
 - [ ] 33 hełmy ze starą formą („wiadro” albo klocki; w tym 2 Unique, 6 legendarnych, 6 epickich) od nowa według ikon, po 26 kapeluszach (Paweł 26.12); najpierw plansza do oceny · agent Pawła · #gra/bc
 - [x] Ulepszarka pokazuje te same liczby co karta przedmiotu (zgłoszenie Pawła) · agent Pawła · #gra/bc · ✅ 2026-12-26
+- [ ] **Ostatnie poprawki przed premierą (Karol 26.12, 20:45)** · agent Karola · #wysoki · #gra/bc
+  - [x] Pokaz z dźwiękiem po każdym zakupie, „WEAR IT ALL!” przy secie i STARTER PACK (D-356) — w Studio · #gra/bc · ✅ 2026-12-26
+  - [x] Paczki 5 i 10 jajek: scenka trzech jajek i lista z dźwiękiem — w Studio · #gra/bc · ✅ 2026-12-26
+  - [x] Setu innej klasy nie da się kupić (okno i serwer) — w Studio · #gra/bc · ✅ 2026-12-26
+  - [x] Mistrz Gier na telefonie: nowa plansza i „!” także po późnym wczytaniu karczmy — w Studio · #gra/bc · ✅ 2026-12-26
+  - [x] Pigułki DEMIGOD, WARRIOR i MAGE bez dziur, napis „5 EGGS” w całości — w Studio · #gra/bc · ✅ 2026-12-26
+  - [x] Dotknięcie wnętrza okna już go nie zamyka (sklep, INDEX i pozostałe okna tej ramy) — w Studio · #gra/bc · ✅ 2026-12-26
+  - [x] Muzyka świąteczna wyłączona — w Studio · #gra/bc · ✅ 2026-12-26
+  - [ ] Powtórka próby walk (raz 110 ze 111; Studio Karola wylogowane 26.12 o 22:13) · #gra/bc
+  - [ ] „Tak” Karola na wgranie tej wersji do Roblox · #gra/bc
+  - [ ] „Tak” Karola na wgranie zwykłej muzyki walki i Strażnika (bez niej w walce gra przyciszona muzyka krainy) · #gra/bc
 - [ ] **Sklep: trzy mikstury i mocniejszy VIP (D-353), nagrody dzienne (D-354)** · agent Pawła · #wysoki · #gra/bc
   - [x] Makieta, ikony, kod i testy bez Studio — kod czeka na komputerze Pawła · #gra/bc · ✅ 2026-12-26
   - [x] Wersja bez 2X FISH (Paweł: „A”, pytanie 292) · #gra/bc · ✅ 2026-12-26

@@ -204,9 +204,13 @@ end)
 task.spawn(function()
 	local gra = workspace:WaitForChild("MiasteczkoBazarGra", 120)
 	local punkty = gra and gra:WaitForChild("Punkty", 30)
-	local e = punkty and punkty:WaitForChild("E mistrz_gier", 60)
-	if not (e and e:IsA("BasePart")) then
+	if not punkty then
 		return
+	end
+	-- Karol 26.12.2026 (zadanie: poprawki przed premierą): punkt E jest strumieniowany, więc czekamy bez limitu
+	local e = punkty:WaitForChild("E mistrz_gier", 30)
+	while not e do
+		e = punkty:WaitForChild("E mistrz_gier", 30)
 	end
 	-- ten sam znak co nad karczmarzem (OknoQuestowClient); podczas gry w kości kamerą steruje skrypt — wtedy schowany
 	-- bez AlwaysOnTop (z nim znaku nie było widać); PRZOD studów bliżej ulicy, bo przed postacią wisi lampa
@@ -219,7 +223,12 @@ task.spawn(function()
 	bb.AlwaysOnTop = false
 	bb.ResetOnSpawn = false
 	bb.Enabled = false
-	bb.Adornee = e
+	bb.Adornee = e :: BasePart
+	punkty.ChildAdded:Connect(function(c) -- po powrocie z dalekiej krainy punkt jest nową częścią
+		if c.Name == "E mistrz_gier" and c:IsA("BasePart") then
+			bb.Adornee = c
+		end
+	end)
 	bb.StudsOffsetWorldSpace = Vector3.new(0, GORA, PRZOD)
 	local kolo = Instance.new("Frame")
 	kolo.Size = UDim2.fromScale(1, 1)

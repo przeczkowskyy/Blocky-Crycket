@@ -2387,7 +2387,7 @@ Gra: bc
 - **Czego event nie zmienia:** walut, nagród, szans i światła mapy.
 - **Miara dla efektów (agent):** w chwili ciosu ma być widać kota. Zmienione: Overhead Smash, Shield Bash, Wild Claws, Sky Blade i Bell Slam.
 - **Ikona gry:** wersja 3, kot w samej czapce Mikołaja z uszami na wierzchu (Karol 2026-12-24, czat: „Wzieliśmy wersję 3”). Wgrywa ją Paweł. Plik: `assets/makiety/miniatura/ikona_gry_swieta_v1_512.png`.
-- **Muzyka (Karol 2026-12-25, czat: „Dodaj do każdej muzyczki świąteczną jej wersję… takie lekkie dzwonienie i taki świąteczny styl”; po odsłuchu próbki: „Ekstrą są - wgrywaj”):** każdy utwór grany w grze ma wersję świąteczną z dzwonkami. Gra ona do końca eventu, potem wraca zwykła.
+- **Muzyka (Karol 2026-12-25, czat: „Dodaj do każdej muzyczki świąteczną jej wersję… takie lekkie dzwonienie i taki świąteczny styl”; po odsłuchu próbki: „Ekstrą są - wgrywaj”):** każdy utwór grany w grze ma wersję świąteczną z dzwonkami. Gra ona do końca eventu, potem wraca zwykła. **Wyłączona 26.12:** Karol na czacie: „Muzyka świąteczna też nie zgrywa się idealnie z obecną muzyką. Na dłuższą metę jest przytłaczająca”. Grają zwykłe utwory, śnieg i czapki zostają.
 - **Dla Pawła:** kolory, przedmioty i czasy z arkuszy (D-326) zostały; zmieniły się rozmiar, miejsce i liczba klocków.
 
 ### D-336 Sklep premium: wygląd z makiety 48, ceny jajka i sety do ulepszania
@@ -2560,3 +2560,11 @@ Gra: bc
 - **Klawisz:** Tab otwiera i zamyka ekwipunek; na przycisku EQUIPMENT jest mały klawisz „TAB”, tylko na komputerze.
 - **Skutek:** lista graczy Robloxa (też pod Tab) jest na komputerze ukryta. Gra nie ma na niej wyników, a gracze są w menu Esc.
 - **Kiedy nie działa:** podczas pisania, gdy HUD jest ukryty i gdy inne okno zasłania przycisk.
+
+### D-356 Set za Robuxy tylko dla swojej klasy, a po zakupie pokaz z dźwiękiem
+✅ zatwierdzona · monetyzacja / sklep · 2026-12-26 · źródło: Karol na czacie 26.12: „Powinny być zrobione animacje otwierania jajka i dźwięki po zakupie bundli. Gra nie powinna mnie puścić do zakupu zestawu maga, jak jestem zwiadowcą, bo to mi nie daje korzyści” · zdecydował: Karol 2026-12-26
+Gra: bc
+- **Set innej klasy:** gracz widzi go w sklepie, ale zamiast ceny jest szary przycisk (na przykład „MAGE ONLY”). Serwer też odmawia.
+- **Po zakupie:** pokaz na cały ekran z dźwiękiem i konfetti. Set i STARTER PACK najpierw się otwiera („OPEN!”), a potem można założyć wszystko jednym przyciskiem („WEAR IT ALL!”).
+- **Paczki 5 i 10 jajek:** wyklucie trzech jajek naraz z najrzadszymi petami z paczki, potem lista wszystkich.
+- **Co wybrał agent (można zmienić):** napisy, dźwięki z darmowej biblioteki Robloxa i to, że trzy najrzadsze pety grają w scence.

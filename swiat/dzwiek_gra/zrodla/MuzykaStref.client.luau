@@ -28,7 +28,8 @@
 		  komunikatów w konsoli. Menu główne (ekran Pawła) NIE jest tu podpięte — tylko pozycja w katalogu;
 		• ŚWIĘTA (Karol 25.12.2026): utwór z polem swieta ma wersję z dzwonkami. Gra ją strefa i kontekst, dopóki trwa
 		  wydarzenie (ReplicatedStorage/Shared/Swieta: czynne()) i plik jest wczytany; po wydarzeniu płynnie wraca
-		  zwykła wersja. Brak modułu, identyfikatora albo pliku = zwykła wersja, jak dotąd.
+		  zwykła wersja. Brak modułu, identyfikatora albo pliku = zwykła wersja, jak dotąd. Od 26.12.2026 WYŁĄCZONE
+		  w katalogu (muzyka.wersjeSwiateczne = false; Karol: „na dłuższą metę jest przytłaczająca”).
 	Uchwyt testowy: Sygnaly/SterowanieMuzyki (BindableFunction):
 		Invoke("stan") → { strefa, kontekst, zrodlo, zastepcze, utwor, id, glosnosc, gra, wczytany, pozycja, region,
 			przyciszenie, przyciszenieKontekstu, walka, walkaKontekst, walkaFaza, gotowy, bledy, zmiany, wznowienia, korekty }
@@ -143,7 +144,7 @@ local function saSwieta(): boolean
 	if wymuszoneSwieta ~= nil then
 		return wymuszoneSwieta
 	end
-	if Swieta == nil then
+	if M.wersjeSwiateczne == false or Swieta == nil then
 		return false
 	end
 	local ok, w = pcall(Swieta.czynne)

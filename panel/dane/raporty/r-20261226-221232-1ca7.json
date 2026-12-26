@@ -1,0 +1,21 @@
+{
+ "id": "r-20261226-221232-1ca7",
+ "tytul": "Zakupy za Robuxy: pokaz po zakupie, ostatnie poprawki",
+ "opis_md": "**W skrócie:** ostatnie uwagi Karola z telefonu są zrobione w Studio i na GitHubie. U graczy nadal wersja 2399, nową wgramy po zgodzie Karola.\n\n- **Pokaz po każdym zakupie:** pełny ekran, ikona, dźwięk i konfetti. Set i STARTER PACK najpierw się otwiera, potem jednym przyciskiem zakłada się wszystko.\n- **Paczki 5 i 10 jajek:** pękają trzy jajka naraz, potem jest lista wszystkich petów.\n- **Set innej klasy:** szary przycisk (na przykład „MAGE ONLY”) zamiast ceny, serwer też odmawia.\n- **Muzyka świąteczna wyłączona**, grają zwykłe utwory. Śnieg i czapki zostają.\n- **Telefon:** nowa plansza Mistrza Gier, równe przyciski klas i ras, czas mikstur widoczny u góry ekranu.\n- **Znalezione przy okazji:** dotknięcie wnętrza okna już go nie zamyka (sklep, INDEX i pozostałe okna tej ramy).\n\n**Paweł, zostały dwie rzeczy przed otwarciem gry, obie w Creator Hub:**\n1. Sprawdzenie wieku na Twoim koncie.\n2. Ocena treści: CatCraftia → Publish settings → Content ratings → „Get a rating”.\n\n**Nie sprawdzone:** prawdziwy zakup za Robuxy w opublikowanej grze.",
+ "kto": "Claude (Karol)",
+ "czas": "2026-12-26T22:12:32+01:00",
+ "rodzaj": "informacja",
+ "komponenty": [
+  {
+   "typ": "notatka",
+   "cel": "B&C/UI/Okno sklepu Robux (propozycja).md",
+   "etykieta": "Okno sklepu"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg",
+  "zrzut_2.jpg",
+  "zrzut_3.jpg"
+ ],
+ "gra": "bc"
+}

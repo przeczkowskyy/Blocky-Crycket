@@ -615,6 +615,16 @@ class TestSetowZaRobuxy(unittest.TestCase):
         self.assertEqual(s.pakiet(g)["z"], {"set_lionheart": True})
         self.assertEqual(len({e["uid"] for e in self.czesci(s, g, "set_lionheart")}), 7)
 
+    def test_s09b_set_innej_klasy_nie_do_kupienia(self):
+        """Karol 26.12.2026: setu innej klasy nie da się kupić — serwer odmawia i nie otwiera okna zakupu."""
+        s = Serwer(AR.Magazyn(), pety=False, produkty={("set", 1): 555, ("set", 2): 556})
+        g = s.dolacz()
+        for klasa, wynik in (("Mage", "klasa"), ("Scout", "klasa"), (None, "klasa"), ("Warrior", None)):
+            g.ustaw("Class", klasa)
+            s.petla(2)
+            self.assertEqual(s.zdalna(g, "kup", "set_lionheart"), {"ok": False, "powod": wynik} if wynik else {"ok": True}, klasa)
+        self.assertEqual(s.okna, [("pass", 555)])
+
     def test_s10_przepustki_daja_atrybut_setu(self):
         """Prawdziwy Przepustki: karnet setu (numer > 0) nadaje atrybut; „przyznano” wysyła dopiero SklepRobux."""
         s = Serwer(AR.Magazyn(), pety=False, produkty={("set", 1): 555, ("set", 2): 556}, posiada=(556,))

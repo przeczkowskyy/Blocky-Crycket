@@ -586,6 +586,9 @@ task.spawn(function()
 	end
 	local tablica = gra:WaitForChild("Tablica", 30)
 	local ekran = tablica and tablica:WaitForChild("Ekran", 30)
+	while tablica and not ekran do -- część strumieniowana: dochodzi dopiero w miasteczku (Karol 26.12.2026)
+		ekran = tablica:WaitForChild("Ekran", 30)
+	end
 	if ekran and ekran:IsA("BasePart") then
 		local ranking = ekran:FindFirstChildWhichIsA("SurfaceGui")
 		local sg = Instance.new("SurfaceGui")
@@ -632,9 +635,14 @@ end)
 task.spawn(function()
 	local gra = workspace:WaitForChild("MiasteczkoBazarGra", 120)
 	local punkty = gra and gra:WaitForChild("Punkty", 30)
-	local e = punkty and punkty:WaitForChild("E karczma", 60)
-	if not (e and e:IsA("BasePart")) then
+	if not punkty then
 		return
+	end
+	-- Karol 26.12.2026 (zadanie: poprawki przed premierą): punkt E jest strumieniowany — na telefonie dochodzi dopiero blisko
+	-- karczmy, a po dalekiej krainie znika i wraca jako nowa część (przypięcie niżej)
+	local e = punkty:WaitForChild("E karczma", 30)
+	while not e do
+		e = punkty:WaitForChild("E karczma", 30)
 	end
 	local bb = Instance.new("BillboardGui")
 	bb.Name = "WykrzyknikQuestow"
@@ -660,7 +668,12 @@ task.spawn(function()
 	znak.FontFace = Font.new("rbxasset://fonts/families/LuckiestGuy.json")
 	znak.Parent = kolo
 	kolo.Parent = bb
-	bb.Adornee = e
+	bb.Adornee = e :: BasePart
+	punkty.ChildAdded:Connect(function(c)
+		if c.Name == "E karczma" and c:IsA("BasePart") then
+			bb.Adornee = c
+		end
+	end)
 	local GORA, PRZOD = 6.2, 5 -- studów nad punktem E (nad głową karczmarza) i przed nim, w stronę ulicy
 	bb.StudsOffsetWorldSpace = Vector3.new(0, GORA, PRZOD)
 	local function pokazZnak()

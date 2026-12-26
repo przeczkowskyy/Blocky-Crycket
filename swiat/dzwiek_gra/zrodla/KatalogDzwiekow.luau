@@ -16,7 +16,7 @@ end
 
 return {
 	wersja = 1,
-	skrot = "73611aae143f",
+	skrot = "2d65a0fcce31",
 	arkusz = {
 		id = 93573204965127,
 		plik = "sfx_arkusz_a.ogg",
@@ -293,6 +293,7 @@ return {
 		przejscie = 2.5,
 		przyciszenieWalki = 0.6,
 		przyciszenieCzas = 0.8,
+		wersjeSwiateczne = false,
 		arkusze = {
 			muzyka_arkusz_b = {
 				id = 0,
