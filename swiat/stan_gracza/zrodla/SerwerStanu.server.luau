@@ -776,6 +776,12 @@ local function przyjmijLup(gracz: any, info: any)
 		if type(ps) == "number" and ps == ps and ps > 0 then
 			lup.doswiadczenie += math.floor(bazaXp * math.min(ps, 5) + 0.5)
 		end
+		-- D-353 (Paweł 26.12.2026): mikstura Diamentów — atrybut PremiaGemowSklep (pisze go ten sam serwer sklepu) =
+		-- Diamenty za każdą wygraną walkę w krainie
+		local pg = gracz:GetAttribute("PremiaGemowSklep")
+		if info.wynik == "wygrana" and ZRODLA_KARY[info.zrodlo] and type(pg) == "number" and pg == pg and pg > 0 then
+			lup.gemy += math.floor(math.min(pg, 10))
+		end
 	end
 	local t = teraz()
 	-- kara za przegraną (D-098): tylko walki lasu-pasa, starego lasu i Bagna; ułamek ustalony przy przyjęciu, Złoto

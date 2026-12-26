@@ -2542,12 +2542,13 @@ Gra: bc
 Gra: bc
 - **VIP, dalej 249 R$:** +20% EXP (było +10%), 50 Diamentów dziennie (było 30), codziennie 15 minut 2X EXP za darmo; 6. miejsce w zagrodzie i napis VIP bez zmian.
 - **POTIONS, każda na 15 minut gry:** 2X EXP (49 R$), mikstura na Diamenty i mikstura +10% do sześciu statystyk. Mikstury 30-minutowej już nie sprzedajemy.
-- **Do potwierdzenia (pytanie 293):** nazwy i ceny dwóch nowych mikstur oraz to, że miksturą na Diamenty jest +3 Diamenty za wygraną walkę.
+- **DIAMOND RUSH, 39 R$:** +3 Diamenty za wygraną walkę. **POWER UP, 29 R$:** +10% statystyk. Paweł zgodził się 26.12 („dodaj jeszcze wcześniej to, co zrobiliśmy, daily rewards oraz ten sklep poprawiony”, pytanie 293).
+- **Stan:** w Studio od 26.12; produkty w Roblox są założone i zdjęte ze sprzedaży do wydania nowej wersji gry.
 - **Bez 2X FISH** — D-307 zostaje.
 - **Zabezpieczenie:** mikstury na Diamenty nie widzą i nie kupią gracze, którym Roblox zabrania płatnych losowań.
 
 ### D-354 Nagrody dzienne: siedem dni
-💡 propozycja · powroty / nagrody · 2026-12-26 · źródło: Paweł na czacie 26.12: „zróbmy też system daily reward jakiś, gdzie gracz dostaje za dzienne logowania nagrody do maks 7 dni, diamenty, rybki itp.” · czeka na „tak” Pawła do liczb (pytanie 294)
+✅ zatwierdzona · powroty / nagrody · 2026-12-26 · źródło: Paweł na czacie 26.12: „zróbmy też system daily reward jakiś, gdzie gracz dostaje za dzienne logowania nagrody do maks 7 dni, diamenty, rybki itp.”, a po makiecie z liczbami: „dodaj jeszcze wcześniej to, co zrobiliśmy, daily rewards oraz ten sklep poprawiony” · zdecydował: Paweł 2026-12-26
 Gra: bc
 - **Dni:** 1 Rybki za 5 walk, 2 15 Diamentów, 3 Rybki za 10 walk, 4 25 Diamentów, 5 Rybki za 15 walk, 6 mikstura 2X EXP na 15 minut, 7 75 Diamentów i Rybki za 30 walk. Rybki rosną z poziomem gracza.
 - **Zasady:** jedna nagroda na dobę UTC, po siódmej od nowa. Opuszczony dzień niczego nie kasuje. Nic nie jest losowe. W poradniku nagród nie ma.

@@ -9,6 +9,17 @@
 ]]
 return {
 	{
+		id = "2026-12-26-daily",
+		tytul = "DAILY REWARDS",
+		data = "Dec 26",
+		punkty = {
+			"Come back every day for Fish, Diamonds and a potion",
+			"Day 7 is a big chest, and missed days cost nothing",
+			"New 15 min potions in the shop",
+			"VIP got better: more EXP and more Diamonds every day",
+		},
+	},
+	{
 		id = "2026-12-24-holidays",
 		tytul = "HAPPY HOLIDAYS!",
 		data = "Dec 24",

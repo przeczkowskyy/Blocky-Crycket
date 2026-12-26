@@ -272,7 +272,8 @@ def podstawa():
         # węzeł drzewka (drzewko Pawła płaci Gems wprost z atrybutu, bon stanu gracza go nie obejmuje)
         # 20.12.2026 (agent Pawła, D-312 i D-275): + "Kody" — nagrody za kody z okna sklepu (src/server/Opcje.server.luau;
         # lista kodów na razie pusta, w Studio kod próbny PROBA)
-        "nagrody": {"zrodla": ["Questy", "MistrzGier", "Poradnik", "Kody"]},
+        # 26.12.2026 (agent Pawła, D-354): + "NagrodyDzienne" — nagroda za wejście każdego dnia (src/server/NagrodyDzienne)
+        "nagrody": {"zrodla": ["Questy", "MistrzGier", "Poradnik", "Kody", "NagrodyDzienne"]},
         # wydawanie Złota (Sygnaly/WydajZloto i Sygnaly/Pety "kup", 17.11.2026): kto może wydawać (nazwy kontenerów
         # pakietów) i największa jedna kwota; licznik wydatków na cel (np. kupione jajka) jest w profilu
         "wydatki": {"zrodla": list(PAKIETY_WYDATKOW), "kwota_maks": 1000000},

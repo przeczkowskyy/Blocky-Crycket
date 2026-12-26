@@ -25,6 +25,9 @@ IKONY = {
     "set_lionheart": ("SklepPremium/KotLionheart.png", 1.28, 0.52, 0.10, "FFD27A", "9E2A1C", ""),
     "set_kitsune": ("SklepPremium/KotKitsune.png", 1.20, 0.50, 0.08, "8FF3F0", "1E2A6E", ""),
     "set_prism": ("SklepPremium/KotPrism.png", 1.28, 0.50, 0.08, "F2B8FF", "4A1E8C", ""),
+    "exp15": ("SklepRobux/ShopIconPotionExp.png", 0.76, 0.50, 0.12, "FFE9A8", "7A3FD0", ""),
+    "gems15": ("SklepRobux/ShopIconPotionGems.png", 0.76, 0.50, 0.12, "D9F6FF", "C23C86", ""),
+    "stats15": ("SklepRobux/ShopIconPotionStats.png", 0.76, 0.50, 0.12, "FFF0B8", "D9601C", ""),
 }
 
 
@@ -68,7 +71,7 @@ def main():
     if len(sys.argv) > 1:                     # podgląd: tak, jak pokaże je Roblox (koło)
         kolo = Image.new("L", (512, 512), 0)
         ImageDraw.Draw(kolo).ellipse((0, 0, 511, 511), fill=255)
-        p = Image.new("RGB", (4 * 330, 2 * 330), "#23262d")
+        p = Image.new("RGB", (4 * 330, (len(gotowe) + 3) // 4 * 330), "#23262d")
         for n, m in enumerate(gotowe):
             p.paste(m.resize((310, 310)), ((n % 4) * 330 + 10, (n // 4) * 330 + 10), kolo.resize((310, 310)))
         p.save(sys.argv[1], quality=90)

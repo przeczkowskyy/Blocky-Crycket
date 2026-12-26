@@ -52,6 +52,11 @@ PRODUKTY = {
                                                        "+15% Dexterity and +10% Luck")),
     "set_prism": ("pass", "PRISM ARCHMAGE SET", 499, SET % ("6", "Mage", "staff, hat, robe, gloves, belt and boots",
                                                             "+15% Intelligence and +10% Constitution")),
+    # mikstury na 15 minut gry (D-353)
+    "exp15": ("produkt", "2X EXP 15 MIN", 49, "Double EXP from fights for 15 minutes of play time. Buy again to add more time."),
+    "gems15": ("produkt", "DIAMOND RUSH 15 MIN", 39, "+3 Diamonds for every fight you win, for 15 minutes of play time. "
+                                                    "Buy again to add more time. Not available in every region."),
+    "stats15": ("produkt", "POWER UP 15 MIN", 29, "+10% to all six stats for 15 minutes of play time. Buy again to add more time."),
 }
 KONCOWKI = {
     "produkt": ("/developer-products/v2/universes/%d/developer-products" % UNIWERSUM, "developerProducts", "productId",

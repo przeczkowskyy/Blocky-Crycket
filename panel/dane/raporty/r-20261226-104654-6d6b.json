@@ -1,0 +1,20 @@
+{
+ "id": "r-20261226-104654-6d6b",
+ "tytul": "Sklep z miksturami i nagrody dzienne są w Studio",
+ "opis_md": "Decyzje Pawła D-353 i D-354. Wersja 2359 u Roblox bez zmian: gracze dostaną to dopiero po wydaniu nowej wersji.\n\n- DAILY REWARDS: siedem dni, okno otwiera się samo, przycisk z kalendarzem obok zębatki.\n- POTIONS po 15 minut: 2X EXP 49 R$, DIAMOND RUSH 39 R$, POWER UP 29 R$. Do wydania zdjęte ze sprzedaży.\n- WELCOME BACK: ikony petów mieszczą się w ramkach.\n- Próba w Play 7/7.",
+ "kto": "Claude (Paweł)",
+ "czas": "2026-12-26T10:46:54+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [
+  {
+   "typ": "notatka",
+   "cel": "Rejestr decyzji",
+   "etykieta": "Rejestr decyzji"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg",
+  "zrzut_2.jpg"
+ ],
+ "gra": "bc"
+}

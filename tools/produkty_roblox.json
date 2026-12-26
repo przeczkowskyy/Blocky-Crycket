@@ -68,5 +68,35 @@
   "sprzedaz": false,
   "cena": 499,
   "ikona": 74068820556147
+ },
+ "exp15": {
+  "etap": "jest",
+  "nazwa": "2X EXP 15 MIN",
+  "rodzaj": "produkt",
+  "czas": "2026-12-26 10:26",
+  "numer": 3752745311,
+  "sprzedaz": false,
+  "cena": 49,
+  "ikona": 89840694370997
+ },
+ "gems15": {
+  "etap": "jest",
+  "nazwa": "DIAMOND RUSH 15 MIN",
+  "rodzaj": "produkt",
+  "czas": "2026-12-26 10:26",
+  "numer": 3752745314,
+  "sprzedaz": false,
+  "cena": 39,
+  "ikona": 127174608746693
+ },
+ "stats15": {
+  "etap": "jest",
+  "nazwa": "POWER UP 15 MIN",
+  "rodzaj": "produkt",
+  "czas": "2026-12-26 10:26",
+  "numer": 3752745316,
+  "sprzedaz": false,
+  "cena": 29,
+  "ikona": 105571343713287
  }
 }

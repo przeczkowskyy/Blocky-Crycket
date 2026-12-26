@@ -3111,17 +3111,19 @@ Szczegóły: za Rybki kupuje się jajka, kuźnię, koło, sakwy, enchanter i gr�
 - **POWER UP, 29 R$:** +10% do sześciu statystyk przez 15 minut gry.
 - **(a)** Tak, zakładamy oba produkty w Roblox. **(b)** Inne liczby (jakie?).
 Gra: bc
+Rozstrzyga: D-353
 
 Szczegóły: decyzja D-353. Podwojenie Diamentów z walk dałoby prawie nic, bo zwykła walka daje 2 Diamenty tylko raz na dziesięć razy. +3 za wygraną to u typowego gracza (ok. 36 walk w 15 minut) około 100 Diamentów; paczka 150 Diamentów kosztuje 49 R$. Przy AUTO i SKIP walk jest więcej. Wpływu obu mikstur na tempo gry nie policzyliśmy w modelu przejścia. Produktu w Roblox nie da się skasować, można go tylko zdjąć ze sprzedaży.
 
-**Odpowiedź:**
+**Odpowiedź:** (Paweł, 26.12.2026, czat) „dodaj jeszcze wcześniej to, co zrobiliśmy, daily rewards oraz ten sklep poprawiony” — czyli (a).
 
 ## 294. Nagrody dzienne: czy liczby są dobre?
 - Dni 1–7: Rybki za 5 walk, 15 Diamentów, Rybki za 10 walk, 25 Diamentów, Rybki za 15 walk, 2X EXP na 15 minut, 75 Diamentów i Rybki za 30 walk.
 - Po siódmym dniu od nowa, opuszczony dzień niczego nie kasuje.
 - **(a)** Tak. **(b)** Inne liczby albo zasady (jakie?).
 Gra: bc
+Rozstrzyga: D-354
 
 Szczegóły: decyzja D-354. Razem 115 Diamentów na tydzień, mniej niż paczka za 49 R$ (150). Rybki rosną z poziomem: na poziomie 12 dzień 1 daje 610, a dzień 7 3600.
 
-**Odpowiedź:**
+**Odpowiedź:** (Paweł, 26.12.2026, czat) „dodaj jeszcze wcześniej to, co zrobiliśmy, daily rewards oraz ten sklep poprawiony” — czyli (a).

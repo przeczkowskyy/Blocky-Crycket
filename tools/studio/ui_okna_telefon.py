@@ -91,6 +91,8 @@ PLAN = [
     ("Teleport", ("hud", "Teleport"), None, None),
     # Karol 22.12 (zadanie: przegląd gry na telefonie): okno opcji z 20.12 (dźwięk, auto-sprzedaż)
     ("Opcje", ("hud", "Options"), ("hud", "Options"), None),
+    # 26.12.2026 (agent Pawła, D-354): nagrody dzienne; „Daily” otwiera, każdy inny przycisk HUD zamyka
+    ("NagrodyDzienne", ("hud", "Daily"), ("hud", "Daily"), None),
 ]
 POMIJANE = ("_UiProba", "Poradnik", "Freecam", "BubbleChat", "TouchGui")
 

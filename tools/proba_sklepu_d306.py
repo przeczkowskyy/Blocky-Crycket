@@ -14,12 +14,12 @@ PokazWszystko na ScreenGui SklepRobux u klienta (D13 sprawdza też, że bez nieg
   D01 karnety po wejściu (konto twórcy ma je z urzędu, inaczej haczyk zakupu): StarterPack, Vip, Exp2x; STARTER: broń
       w kuźni (uid STARTER, Rare, wszystkie oceny B, broń poziomu 1 klasy) i flagi s.b, s.g w pakiecie; VIP: dzień v
   D02 STARTER drugi raz (korzyści od razu): bez drugiej broni i bez Diamentów
-  D03 VIP: ten sam dzień — nic; następny dzień UTC — +30 Diamentów raz
+  D03 VIP: ten sam dzień — nic; następny dzień UTC — +50 Diamentów i +900 s 2X EXP raz (D-353)
   D04 region bez Diamentów: DiamentyZakazane, VIP następnego dnia bez Diamentów
-  D05 premia EXP: PremiaXPSklep 1,1 (2X EXP + VIP); łup z walki 100 EXP → +110; nagroda questu bez premii
+  D05 premia EXP: PremiaXPSklep 1,2 (2X EXP + VIP, bez dziennej mikstury); łup z walki 100 EXP → +120; nagroda questu bez premii
   D06 paragon 2X EXP 30 MIN: PurchaseGranted, BoostXPDo ≈ +1800 s, pole b w profilu; ten sam paragon drugi raz — bez
-      dodania; drugi zakup — +1800 s (razem ≈ 3600 s); premia 2,1
-  D07 łup z walki przy boostcie: +210 (o 100 więcej niż bez boostu = ×3,1)
+      dodania; drugi zakup — +1800 s (razem ≈ 3600 s); premia 2,2
+  D07 łup z walki przy boostcie: +220 (o 100 więcej niż bez boostu = ×3,2)
   D08 plakietka HUD „2X EXP mm:ss” nad paskiem EXP, napis ≥ 12 px (zrzut d1)
   D09 czas boostu płynie w grze: zapis reszty do profilu maleje
   D10 zagroda: 6 miejsc z VIP, 5 bez (atrybut na chwilę zdjęty)
@@ -91,7 +91,7 @@ KOD = {
     "ustaw": GR + 'g:SetAttribute("%s", %s) return "ok"',
     "nazwa": GR + 'local h = g.Character and g.Character:FindFirstChildOfClass("Humanoid") return tostring(h and h.DisplayName)',
     "plakietka": (H + LP + 'local hud = lp.PlayerGui:FindFirstChild("HUD") local xp = hud and hud:FindFirstChild("XPPanel") '
-                  'local b = xp and xp:FindFirstChild("BoostXP") local t = b and b:FindFirstChild("Czas") '
+                  'local b = xp and xp:FindFirstChild("Boost_xp") local t = b and b:FindFirstChild("Czas") '
                   'return H:JSONEncode({ jest = b ~= nil, widac = b ~= nil and b.Visible, tekst = t and t.Text, '
                   'px = t and math.floor(t.TextBounds.Y), h = b and math.floor(b.AbsoluteSize.Y), w = b and math.floor(b.AbsoluteSize.X), '
                   'xp_y = xp and math.floor(xp.AbsolutePosition.Y), b_y = b and math.floor(b.AbsolutePosition.Y + b.AbsoluteSize.Y) })'),
@@ -108,6 +108,13 @@ KOD = {
               'w.handlarz = t and t.Text w.otwarte = g.Enabled end return H:JSONEncode(w)'),
     "kup": H + 'local w = game.ReplicatedStorage.SklepRobuxZdalna:InvokeServer("kup", %s) return H:JSONEncode(w)',
 }
+
+
+def mikstury():
+    """D-353: mikstury w oknie = te z numerem w Roblox; DIAMOND RUSH w tym punkcie zakrywa zakaz z D04"""
+    with io.open(os.path.join(REPO, "src", "shared", "SklepRobuxDane.luau"), encoding="utf-8") as f:
+        t = f.read()
+    return {i for i in ("exp15", "stats15") if re.search(r'id = "%s"[^\n]*?produkt = [1-9]' % i, t)}
 
 
 def main():
@@ -269,7 +276,7 @@ def main():
             g3c = atr().get("Gems")
             st3 = js(KOD["stan"], "Server")
             zapisz("D03", {"dzien": dz, "gemy": [g2, g3, g3b, g3c], "v": (st3.get("pakiet") or {}).get("v")})
-            punkt("D03", a2.get("Gems") == g2 and g3b == g3 + 30 and g3c == g3b and (st3.get("pakiet") or {}).get("v") == dz.get("dzien"),
+            punkt("D03", a2.get("Gems") == g2 and g3b == g3 + 50 and (st3.get("pakiet") or {}).get("vb") == dz.get("dzien") and g3c == g3b and (st3.get("pakiet") or {}).get("v") == dz.get("dzien"),
                   "ten sam dzień: bez zmian (%s); następny dzień %s: %s → %s, drugi raz %s; dzień w profilu %s" % (
                       g2, dz.get("dzien"), g3, g3b, g3c, (st3.get("pakiet") or {}).get("v")))
 
@@ -284,14 +291,15 @@ def main():
                   "VIP następnego dnia bez Diamentów: %s → %s; DiamentyZakazane %s" % (g4, a4.get("Gems"), a4.get("DiamentyZakazane")))
 
             # D05 premia EXP bez boostu
-            time.sleep(1.2)
+            luau(KOD["ustaw"] % ("BoostXPDo", "nil"), "Server")       # D-353: bez dziennej mikstury VIP
+            time.sleep(1.5)
             a5 = atr()
             ok5, xp5 = exp_lupu("LasPasGra", "wygrana")
             ok5b, xp5b = exp_lupu("Questy", "nagroda")
             zapisz("D05", {"premia": a5.get("PremiaXPSklep"), "walka": [ok5, xp5], "nagroda": [ok5b, xp5b]})
-            punkt("D05", abs((a5.get("PremiaXPSklep") or 0) - 1.1) < 1e-6 and ok5 and xp5 is not None and xp5 >= 210
+            punkt("D05", abs((a5.get("PremiaXPSklep") or 0) - 1.2) < 1e-6 and ok5 and xp5 is not None and xp5 >= 220
                   and ok5b and xp5b == 100,
-                  "PremiaXPSklep %s; łup walki 100 → %s EXP (w tym +110 ze sklepu i premie petów/drzewka); nagroda questu 100 → %s" % (
+                  "PremiaXPSklep %s; łup walki 100 → %s EXP (w tym +120 ze sklepu i premie petów/drzewka); nagroda questu 100 → %s" % (
                       a5.get("PremiaXPSklep"), xp5, xp5b))
 
             # D06 paragon boostu
@@ -312,12 +320,14 @@ def main():
             # 19.12 (pierwsza próba): zapis „teraz” po paragonie trwa kilka sekund, a czas boostu w tym czasie płynie — drugi
             # zakup przesuwa KONIEC boostu o 1800 s (nie daje „3600 od teraz”)
             przesuw = (a6c.get("BoostXPDo") or 0) - (a6.get("BoostXPDo") or 0)
+            # 26.12: profil trzyma resztę z chwili zakupu, a „teraz” czytamy po zapisie (kilka sekund później) — stąd ta sama
+            # tolerancja 20 s co przy r1; reszta w profilu nie może być mniejsza niż w grze
             b6, b6c = (st6.get("pakiet") or {}).get("b"), (st6c.get("pakiet") or {}).get("b")
             zapisz("D06", {"decyzje": [d6, d6b, d6c], "reszta": [r1, r2, r3], "przesuw": przesuw, "b": [b6, b6c],
                            "premia": a6d.get("PremiaXPSklep")})
             punkt("D06", d6.endswith("PurchaseGranted") and d6b.endswith("PurchaseGranted") and d6c.endswith("PurchaseGranted")
                   and 1780 <= r1 <= 1801 and abs(r2) < 0.01 and abs(przesuw - 1800) <= 1.5 and b6 == 1800
-                  and isinstance(b6c, (int, float)) and abs(b6c - r3) <= 2 and abs((a6d.get("PremiaXPSklep") or 0) - 2.1) < 1e-6,
+                  and isinstance(b6c, (int, float)) and -2 <= b6c - r3 <= 20 and abs((a6d.get("PremiaXPSklep") or 0) - 2.2) < 1e-6,
                   "paragony %s / ten sam %s / drugi %s; reszta po 1. %.0f s, po powtórce +%.2f s, drugi zakup przesuwa koniec o "
                   "%.1f s (reszta %.0f s); w profilu %s → %s; premia %s" % (d6, d6b, d6c, r1, r2, przesuw, r3, b6, b6c,
                                                                            a6d.get("PremiaXPSklep")))
@@ -372,7 +382,8 @@ def main():
             k12 = js(KOD["karty"], "Client")
             zrzut("d2_sklep_komputer")
             karty = k12.get("karty") or {}
-            oczek = {"starter", "exp30", "vip", "exp2x", "autopass", "skippass", "gems_s", "gems_m", "gems_l"}
+            oczek = {"starter", "vip", "exp2x", "autopass", "skippass", "gems_s", "gems_m", "gems_l",
+                     "jajko_premium", "set", "demigod"} | mikstury()
             opis_st = (k12.get("opisy") or {}).get("starter") or ""
             js(KOD["polityka"] % "true", "Server")
             time.sleep(1.5)
@@ -380,7 +391,7 @@ def main():
             opis_st2 = (k12b.get("opisy") or {}).get("starter") or ""
             zapisz("D12", {"okno": k12, "po_regionie": k12b})
             punkt("D12", set(karty) == oczek and karty.get("starter") == "OWNED" and karty.get("vip") == "OWNED"
-                  and karty.get("exp2x") == "OWNED" and karty.get("exp30") not in ("OWNED", "?", "", "0")
+                  and karty.get("exp2x") == "OWNED" and "exp30" not in karty
                   and k12.get("sekcje", [])[:1] == ["Bundles"] and "Diamonds" not in opis_st and "Diamonds" in opis_st2,
                   "karty %s; sekcje %s; opis STARTER bez Diamentów „%s”, z nimi „%s”" % (
                       karty, k12.get("sekcje"), opis_st, opis_st2))
@@ -389,7 +400,7 @@ def main():
             luau(KOD["pokaz_wszystko"] % "nil", "Client")
             time.sleep(1.5)
             k13 = js(KOD["karty"], "Client")
-            nowe = {"starter", "exp30", "vip", "exp2x"}
+            nowe = {"exp15", "gems15", "stats15"}      # póki zdjęte ze sprzedaży (karnety są w sprzedaży od 25.12)
             zapisz("D13", k13)
             punkt("D13", not (set(k13.get("karty") or {}) & nowe) and {"autopass", "gems_s"} <= set(k13.get("karty") or {}),
                   "karty bez PokazWszystko: %s" % sorted(k13.get("karty") or {}))
@@ -399,10 +410,10 @@ def main():
             # D14 prośby klienta (na końcu: okno zakupu Roblox zostaje na ekranie)
             w14 = js(KOD["kup"] % '"starter"', "Client")
             time.sleep(1.1)
-            w14b = js(KOD["kup"] % '"exp30"', "Client")
-            zapisz("D14", {"starter": w14, "exp30": w14b})
+            w14b = js(KOD["kup"] % '"exp15"', "Client")
+            zapisz("D14", {"starter": w14, "exp15": w14b})
             punkt("D14", w14.get("powod") == "masz_juz" and w14b.get("ok") is True,
-                  "STARTER → %s; 2X EXP 30 MIN → %s" % (w14, w14b))
+                  "STARTER → %s; 2X EXP 15 MIN → %s" % (w14, w14b))
 
             # D15 konsola
             r = call("get_console_output", {})

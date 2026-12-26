@@ -83,7 +83,7 @@ local function rysuj(d: any)
 		new("ImageLabel", { Name = "Frame", BackgroundTransparency = 1, Image = Kit.Ramka[RZADKOSC[p.rzadkosc] or "common"], Size = UDim2.fromScale(1, 1),
 			ScaleType = Enum.ScaleType.Fit, ZIndex = 3 }, kafel)
 		new("ImageLabel", { Name = "Icon", BackgroundTransparency = 1, Image = IkonyPetow[p.pet] or "", AnchorPoint = SRODEK, Position = UDim2.fromScale(0.5, 0.5),
-			Size = UDim2.fromScale(0.78, 0.78), ScaleType = Enum.ScaleType.Fit, ZIndex = 4 }, kafel)
+			Size = UDim2.fromScale(0.68, 0.68), ScaleType = Enum.ScaleType.Fit, ZIndex = 4 }, kafel)
 		if okG and type(Gwiazdki) == "table" then
 			(Gwiazdki :: any).kafel(kafel, p.gwiazdki)
 		end

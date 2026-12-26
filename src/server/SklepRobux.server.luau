@@ -38,13 +38,21 @@
 	  wejściu (karnet kupiony na stronie gry) i ponownie co 30 s, póki się nie uda (np. pełny plecak).
 	• VIP (atrybut Vip): Dane.VIP.gemyDziennie Diamentów raz na dzień UTC (pole v), na tych samych zasadach PolicyService;
 	  napis „[VIP]” przed nazwą (Humanoid.DisplayName); 6. miejsce w zagrodzie daje swiat/pety_proba (atrybut Vip);
-	  +10% EXP — niżej.
+	  premia EXP — niżej.
 	• 2X EXP 30 MIN (Developer Product, pole boostS): paragon dokłada boostS sekund do boostu; koniec boostu =
 	  atrybut gracza BoostXPDo (czas serwera, workspace:GetServerTimeNow()); w profilu (pole b) zostaje reszta czasu —
 	  zapis co 30 s i przy wyjściu, więc czas płynie tylko w grze.
-	• Premie EXP (Dane.PREMIE_XP) się dodają: karnet 2X EXP +1, boost +1, VIP +0,1 → atrybut gracza PremiaXPSklep (np.
-	  2,1 = ×3,1); dolicza ją swiat/stan_gracza przy łupie z walki (nie przy nagrodach questów). Atrybut pisze tylko ten
+	• Premie EXP (Dane.PREMIE_XP) się dodają: karnet 2X EXP +1, boost +1, VIP +0,2 → atrybut gracza PremiaXPSklep (np.
+	  2,2 = ×3,2); dolicza ją swiat/stan_gracza przy łupie z walki (nie przy nagrodach questów). Atrybut pisze tylko ten
 	  skrypt (pętla co sekundę), klient go nie zmieni.
+	• D-353 (Paweł 26.12.2026): mikstury — Dane.BOOSTY { xp, gemy, staty }, pole `boost` pozycji mówi, który boost dokłada
+	  paragon; reszta czasu w polach b, bg, bs pakietu, koniec w atrybutach BoostXPDo, BoostGemyDo, BoostStatyDo.
+	    gemy  — atrybut PremiaGemowSklep = Diamenty za wygraną walkę; dolicza je swiat/stan_gracza przy łupie
+	    staty — źródło „sklep_mikstura” w StanGracza/Modyfikatory (+10% sześciu statystyk w walce)
+	  Pozycje z `losowanie = true` sprzedajemy tylko graczom, którym pozwala PolicyService. VIP dokłada raz na dzień UTC
+	  Dane.VIP.boostDziennieS sekund 2X EXP (pole vb = dzień, niezależnie od Diamentów).
+	  ServerStorage.SklepBoosty:Invoke(gracz, rodzaj, sekundy) → true / false: mikstura z innego miejsca niż zakup
+	  (src/server/NagrodyDzienne).
 	• Atrybut DiamentyZakazane (true / false, gdy PolicyService odpowie) — okno pokazuje wtedy opis bez Diamentów.
 	• Próba w Studio: ServerStorage/SklepRobux/ProbaD306 (BindableFunction, tylko Studio) — "stan", gracz · "korzysci",
 	  gracz (STARTER, VIP i sety od razu) · "zapisz_boost", gracz · "polityka", gracz, true/false/nil · "dzien_plus", n.
@@ -99,10 +107,12 @@ end
 local ATR_STARTER = atrybutPozycji("starter")
 local ATR_VIP = atrybutPozycji("vip")
 local ATR_EXP2X = atrybutPozycji("exp2x")
-local ATR_BOOST: string = Dane.BOOST_ATRYBUT or "BoostXPDo"
+local BOOSTY: { [string]: any } = Dane.BOOSTY
 local ATR_PREMII = "PremiaXPSklep"
+local ATR_PREMII_GEMOW = "PremiaGemowSklep"
+local ZRODLO_MIKSTURY = "sklep_mikstura"
 local ATR_BEZ_DIAMENTOW = "DiamentyZakazane"
-local PREMIE = Dane.PREMIE_XP or { Exp2x = 1, Vip = 0.1, boost = 1 }
+local PREMIE = Dane.PREMIE_XP
 local STARTER = Dane.STARTER or { gemy = 150 }
 local VIP = Dane.VIP or { gemyDziennie = 30 }
 local BOOST_MAKS_S = 7 * 24 * 3600 -- zapas przeciw zepsutej liczbie w profilu (tydzień gry = ok. 336 zakupów)
@@ -127,15 +137,18 @@ end
 local zdalna: RemoteFunction = obiekt(RS, "RemoteFunction", "SklepRobuxZdalna")
 local zdarzenie: RemoteEvent = obiekt(RS, "RemoteEvent", "SklepRobuxZdarzenie")
 
--- { [numer Developer Product] = pozycja } — Diamenty (gemy) albo boost 2X EXP (boostS, D-306)
+-- { [numer Developer Product] = pozycja } — Diamenty (gemy) albo mikstura (boostS + boost, D-306, D-353)
 local PRODUKTY: { [number]: any } = {}
 for _, s in Dane.Sekcje do
 	for _, p in s.pozycje do
 		if p.rodzaj == "produkt" and type(p.produkt) == "number" and p.produkt > 0
-			and (type(p.gemy) == "number" or type(p.boostS) == "number") then
+			and (type(p.gemy) == "number" or (type(p.boostS) == "number" and BOOSTY[p.boost] ~= nil)) then
 			PRODUKTY[p.produkt] = p
 		end
 	end
+end
+for _, p in Dane.WYCOFANE do -- już nie w oknie, ale zapłacony paragon trzeba oddać
+	PRODUKTY[p.produkt] = p
 end
 for _, p in JAJKO.zakupy do -- D-332: jajka premium; bez numeru (0) nie ma sprzedaży, w Studio numer próby = −jajek
 	if p.rodzaj == "produkt" and type(p.produkt) == "number" and type(p.jajek) == "number" then
@@ -293,12 +306,16 @@ zdalna.OnServerInvoke = function(gracz: Player, polecenie: any, id: any)
 		if type(p.atrybut) == "string" and gracz:GetAttribute(p.atrybut) == true then
 			return { ok = false, powod = "masz_juz" }
 		end
+		if p.losowanie == true and not wolnoDiamenty(gracz) then
+			return { ok = false, powod = "region" }
+		end
 		MarketplaceService:PromptGamePassPurchase(gracz, p.produkt)
 		return { ok = true }
 	elseif p.rodzaj == "produkt" then
 		-- Karol 19.12 (zadanie: D-306): PolicyService tylko przy Diamentach (boost 2X EXP to nie losowanie)
 		-- D-332: jajko premium to płatne losowanie — ten sam zakaz
-		if (type(p.gemy) == "number" or type(p.jajek) == "number") and not wolnoDiamenty(gracz) then
+		-- D-353: mikstura Diamentów (`losowanie`) tak samo
+		if (type(p.gemy) == "number" or type(p.jajek) == "number" or p.losowanie == true) and not wolnoDiamenty(gracz) then
 			return { ok = false, powod = "region" }
 		end
 		if not profilPrzyjmie(gracz) then
@@ -324,30 +341,32 @@ local function zablokuj(gracz: Player, czekajS: number): boolean
 	return true
 end
 
------------------------------------------------------------- boost 2X EXP 30 MIN (D-306): czas gry w profilu
+------------------------------------------------------------ mikstury (D-306, D-353): czas gry w profilu
 local boostWczytany: { [Player]: boolean } = {}
 
-local function resztaBoostu(gracz: Player): number
-	local d = gracz:GetAttribute(ATR_BOOST)
+local function resztaBoostu(gracz: Player, rodzaj: string): number
+	local d = gracz:GetAttribute(BOOSTY[rodzaj].atrybut)
 	if type(d) ~= "number" or d ~= d then
 		return 0
 	end
 	return math.max(0, d - workspace:GetServerTimeNow())
 end
 
--- reszta boostu z profilu → atrybut BoostXPDo (raz po wczytaniu profilu; woła się pod blokadą)
+-- reszta boostów z profilu → atrybuty z końcem (raz po wczytaniu profilu; woła się pod blokadą)
 local function wczytajBoost(gracz: Player, pakiet: any)
 	if boostWczytany[gracz] then
 		return
 	end
-	local b = if type(pakiet) == "table" then pakiet.b else nil
-	if type(b) == "number" and b == b and b > 0 then
-		gracz:SetAttribute(ATR_BOOST, workspace:GetServerTimeNow() + math.min(b, BOOST_MAKS_S))
+	for _, B in BOOSTY do
+		local b = if type(pakiet) == "table" then pakiet[B.pole] else nil
+		if type(b) == "number" and b == b and b > 0 then
+			gracz:SetAttribute(B.atrybut, workspace:GetServerTimeNow() + math.min(b, BOOST_MAKS_S))
+		end
 	end
 	boostWczytany[gracz] = true
 end
 
--- reszta boostu (w sekundach, w górę) → pole b profilu; czekajS = ile czekać na blokadę
+-- reszta boostów (w sekundach, w górę) → pola b, bg, bs profilu; czekajS = ile czekać na blokadę
 local function zapiszBoost(gracz: Player, czekajS: number): boolean
 	if not boostWczytany[gracz] or not profilPrzyjmie(gracz) then
 		return false
@@ -360,13 +379,16 @@ local function zapiszBoost(gracz: Player, czekajS: number): boolean
 		if not pakiet then
 			return false
 		end
-		local reszta = math.ceil(resztaBoostu(gracz))
-		local nowe = if reszta > 0 then reszta else nil
-		if pakiet.b == nowe then
-			return true
+		local zmiana = false
+		for rodzaj, B in BOOSTY do
+			local reszta = math.ceil(resztaBoostu(gracz, rodzaj))
+			local nowe = if reszta > 0 then reszta else nil
+			if pakiet[B.pole] ~= nowe then
+				pakiet[B.pole] = nowe
+				zmiana = true
+			end
 		end
-		pakiet.b = nowe
-		return zapiszPakiet(gracz, pakiet)
+		return if zmiana then zapiszPakiet(gracz, pakiet) else true
 	end)
 	zajety[gracz] = nil
 	if not ok then
@@ -536,8 +558,8 @@ local function przetworz(info: any): Enum.ProductPurchaseDecision
 			end
 			if type(p.boostS) == "number" then
 				wczytajBoost(gracz, pakiet) -- reszta z profilu, jeśli pętla jeszcze jej nie wczytała
-				doBoostu = math.min(math.ceil(resztaBoostu(gracz)) + p.boostS, BOOST_MAKS_S)
-				nowyPakiet.b = doBoostu
+				doBoostu = math.min(math.ceil(resztaBoostu(gracz, p.boost)) + p.boostS, BOOST_MAKS_S)
+				nowyPakiet[BOOSTY[p.boost].pole] = doBoostu
 			end
 			if wylosowane then
 				local czeka = {}
@@ -557,8 +579,8 @@ local function przetworz(info: any): Enum.ProductPurchaseDecision
 				print(string.format("%s+%d Diamentów (%s)", P, p.gemy, p.id))
 			end
 			if doBoostu then
-				gracz:SetAttribute(ATR_BOOST, workspace:GetServerTimeNow() + doBoostu)
-				print(string.format("%s+%d s boostu 2X EXP (%s), razem %d s", P, p.boostS, p.id, doBoostu))
+				gracz:SetAttribute(BOOSTY[p.boost].atrybut, workspace:GetServerTimeNow() + doBoostu)
+				print(string.format("%s+%d s boostu %s (%s), razem %d s", P, p.boostS, BOOSTY[p.boost].napis, p.id, doBoostu))
 			end
 			if wylosowane then
 				local nowe = rozdajJajka(gracz, nowyPakiet)
@@ -688,8 +710,41 @@ local function korzysciStartera(gracz: Player): any
 	return nil
 end
 
--- VIP: Diamenty raz na dzień UTC (pole v)
-local function korzysciVip(gracz: Player): number?
+-- D-353: mikstura z nagród dziennych (src/server/NagrodyDzienne) — ta sama blokada i to samo pole profilu co paragon
+local function dolozBoost(gracz: any, rodzaj: any, sekundy: any): boolean
+	if typeof(gracz) ~= "Instance" or not gracz:IsA("Player") or BOOSTY[rodzaj] == nil
+		or type(sekundy) ~= "number" or sekundy ~= sekundy or sekundy <= 0 then
+		return false
+	end
+	if not profilPrzyjmie(gracz) or not zablokuj(gracz, 5) then
+		return false
+	end
+	local ok, w = pcall(function(): boolean
+		local pakiet = czytajPakiet(gracz)
+		if not pakiet then
+			return false
+		end
+		wczytajBoost(gracz, pakiet)
+		local razem = math.min(math.ceil(resztaBoostu(gracz, rodzaj)) + sekundy, BOOST_MAKS_S)
+		local nowy = table.clone(pakiet)
+		nowy[BOOSTY[rodzaj].pole] = razem
+		if not zapiszPakiet(gracz, nowy) then
+			return false
+		end
+		gracz:SetAttribute(BOOSTY[rodzaj].atrybut, workspace:GetServerTimeNow() + razem)
+		return true
+	end)
+	zajety[gracz] = nil
+	if not ok then
+		warn(P .. "mikstura z nagrody: " .. tostring(w))
+	end
+	return ok and w == true
+end
+obiekt(game:GetService("ServerStorage"), "BindableFunction", "SklepBoosty").OnInvoke = dolozBoost
+
+-- VIP, raz na dzień UTC: Diamenty (pole v; tylko gdy PolicyService pozwala) i mikstura 2X EXP (pole vb; D-353).
+-- Zwraca { gemy = n?, boostS = n? } — to, co doszło teraz.
+local function korzysciVip(gracz: Player): any
 	if ATR_VIP == "" or gracz:GetAttribute(ATR_VIP) ~= true then
 		return nil
 	end
@@ -698,18 +753,34 @@ local function korzysciVip(gracz: Player): number?
 		return nil
 	end
 	local dzis = dzienUTC()
-	if pakiet.v == dzis or politykaDiamentow(gracz) ~= "tak" then
+	local gemy = if pakiet.v ~= dzis and politykaDiamentow(gracz) == "tak" then VIP.gemyDziennie else nil
+	local boostS = if pakiet.vb ~= dzis then VIP.boostDziennieS else nil
+	if not gemy and not boostS then
 		return nil
 	end
 	local nowy = table.clone(pakiet)
-	nowy.v = dzis
-	doliczKupione(nowy, VIP.gemyDziennie)
+	local koniec = 0
+	if gemy then
+		nowy.v = dzis
+		doliczKupione(nowy, gemy)
+	end
+	if boostS then
+		wczytajBoost(gracz, pakiet) -- reszta z profilu, jeśli pętla jeszcze jej nie wczytała
+		koniec = math.min(math.ceil(resztaBoostu(gracz, "xp")) + boostS, BOOST_MAKS_S)
+		nowy.vb = dzis
+		nowy[BOOSTY.xp.pole] = koniec
+	end
 	if not zapiszPakiet(gracz, nowy) then
 		return nil
 	end
-	dodajGemy(gracz, VIP.gemyDziennie)
-	print(string.format("%sVIP: +%d Diamentów (dzień %d)", P, VIP.gemyDziennie, dzis))
-	return VIP.gemyDziennie
+	if gemy then
+		dodajGemy(gracz, gemy)
+	end
+	if boostS then
+		gracz:SetAttribute(BOOSTY.xp.atrybut, workspace:GetServerTimeNow() + koniec)
+	end
+	print(string.format("%sVIP: +%d Diamentów, +%d s 2X EXP (dzień %d)", P, gemy or 0, boostS or 0, dzis))
+	return { gemy = gemy, boostS = boostS }
 end
 
 -- SETY KLAS (D-333): części z kuźni, flaga w polu z po całym secie; zwraca { { id, nowe, brak } } do pokazania
@@ -812,7 +883,7 @@ local function korzysci(gracz: Player, czekajS: number): boolean
 			zdarzenie:FireClient(gracz, "starter", st.bron, st.gemy)
 		end
 		if vip then
-			zdarzenie:FireClient(gracz, "vip_dzienne", vip)
+			zdarzenie:FireClient(gracz, "vip_dzienne", vip.gemy, vip.boostS)
 		end
 	end)
 	korzysciTrwaja[gracz] = nil
@@ -822,7 +893,7 @@ local function korzysci(gracz: Player, czekajS: number): boolean
 	return ok
 end
 
------------------------------------------------------------- premia EXP, napis VIP, pętla
+------------------------------------------------------------ premie EXP i Diamentów, statystyki, napis VIP, pętla
 local function premiaGracza(gracz: Player): number
 	local p = 0
 	if ATR_EXP2X ~= "" and gracz:GetAttribute(ATR_EXP2X) == true then
@@ -831,10 +902,32 @@ local function premiaGracza(gracz: Player): number
 	if ATR_VIP ~= "" and gracz:GetAttribute(ATR_VIP) == true then
 		p += PREMIE.Vip
 	end
-	if resztaBoostu(gracz) > 0 then
+	if resztaBoostu(gracz, "xp") > 0 then
 		p += PREMIE.boost
 	end
 	return p
+end
+
+-- D-353: mikstura statystyk — jedno źródło modyfikatorów w stanie gracza; ustawiane i zdejmowane raz, przy zmianie
+local MOD_STATOW = { procent = {} }
+for _, a in { "Strength", "Constitution", "Intelligence", "Dexterity", "Luck", "Armor" } do
+	MOD_STATOW.procent[a] = BOOSTY.staty.procent
+end
+local statyWzmocnione: { [Player]: boolean } = {}
+local function ustawStaty(gracz: Player)
+	local chce = resztaBoostu(gracz, "staty") > 0
+	if (statyWzmocnione[gracz] == true) == chce then
+		return
+	end
+	local ok, w
+	if chce then
+		ok, w = wolaj("Modyfikatory", "ustaw", gracz, ZRODLO_MIKSTURY, MOD_STATOW)
+	else
+		ok, w = wolaj("Modyfikatory", "usun", gracz, ZRODLO_MIKSTURY)
+	end
+	if ok and type(w) == "table" and w.ok == true then
+		statyWzmocnione[gracz] = chce -- odmowa (profil się wczytuje) → następna próba za sekundę
+	end
 end
 
 local function tagVip(gracz: Player)
@@ -857,16 +950,22 @@ local function tik(gracz: Player, licznik: number)
 		return
 	end
 	-- boost skończony: atrybut znika, reszta 0 idzie do profilu
-	local d = gracz:GetAttribute(ATR_BOOST)
-	if type(d) == "number" and d <= workspace:GetServerTimeNow() then
-		gracz:SetAttribute(ATR_BOOST, nil)
-		task.spawn(zapiszBoost, gracz, 5)
+	for _, B in BOOSTY do
+		local d = gracz:GetAttribute(B.atrybut)
+		if type(d) == "number" and d <= workspace:GetServerTimeNow() then
+			gracz:SetAttribute(B.atrybut, nil)
+			task.spawn(zapiszBoost, gracz, 5)
+		end
 	end
-	local p = premiaGracza(gracz)
-	local chce = if p > 0 then p else nil
-	if gracz:GetAttribute(ATR_PREMII) ~= chce then
-		gracz:SetAttribute(ATR_PREMII, chce)
+	local premie = { [ATR_PREMII] = premiaGracza(gracz),
+		[ATR_PREMII_GEMOW] = if resztaBoostu(gracz, "gemy") > 0 then BOOSTY.gemy.zaWygrana else 0 }
+	for atrybut, p in premie do
+		local chce = if p > 0 then p else nil
+		if gracz:GetAttribute(atrybut) ~= chce then
+			gracz:SetAttribute(atrybut, chce)
+		end
 	end
+	ustawStaty(gracz)
 	tagVip(gracz)
 	if not profilPrzyjmie(gracz) then
 		return
@@ -892,8 +991,13 @@ local function tik(gracz: Player, licznik: number)
 		pilne[gracz] = nil
 		task.spawn(korzysci, gracz, 5)
 	end
-	if licznik % CO_ILE_KORZYSCI == 15 and resztaBoostu(gracz) > 0 then
-		task.spawn(zapiszBoost, gracz, 5)
+	if licznik % CO_ILE_KORZYSCI == 15 then
+		for rodzaj in BOOSTY do
+			if resztaBoostu(gracz, rodzaj) > 0 then
+				task.spawn(zapiszBoost, gracz, 5)
+				break
+			end
+		end
 	end
 end
 
@@ -939,6 +1043,7 @@ Players.PlayerRemoving:Connect(function(g)
 	if boostWczytany[g] then
 		pcall(zapiszBoost, g, 2)
 	end
+	statyWzmocnione[g] = nil
 	polityka[g] = nil
 	ostatnio[g] = nil
 	boostWczytany[g] = nil
@@ -971,7 +1076,8 @@ if STUDIO then
 		if polecenie == "stan" then
 			local h = gracz.Character and gracz.Character:FindFirstChildOfClass("Humanoid")
 			return { ok = true, pakiet = czytajPakiet(gracz), premia = gracz:GetAttribute(ATR_PREMII),
-				resztaBoostu = resztaBoostu(gracz), boostWczytany = boostWczytany[gracz] == true,
+				premiaGemow = gracz:GetAttribute(ATR_PREMII_GEMOW), resztaGemow = resztaBoostu(gracz, "gemy"), resztaStatow = resztaBoostu(gracz, "staty"),
+				resztaBoostu = resztaBoostu(gracz, "xp"), boostWczytany = boostWczytany[gracz] == true,
 				bezDiamentow = gracz:GetAttribute(ATR_BEZ_DIAMENTOW), gemy = gracz:GetAttribute("Gems"),
 				nazwa = if h then h.DisplayName else nil, profil = stanProfilu(gracz), dzien = dzienUTC() }
 		elseif polecenie == "korzysci" then

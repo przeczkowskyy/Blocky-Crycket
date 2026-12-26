@@ -7,7 +7,7 @@ PRAWDZIWE skrypty serwera w luau_mini na jednej atrapie Roblox: src/server/Sklep
 zapisem (atrapa DataStore wspólna dla kilku serwerów), SerwerPetow i SerwerKuzni. Sprawdzane: odpowiedź "stan" i odmowy
 "kup" (PolicyService: zakaz, błąd), paragon jajka (jeden zapis, potem PurchaseGranted; powtórzony paragon; błąd zapisu;
 padnięcie serwera; brak serwera petów; magazyn petów odmawia), części setu (raz na konto, pełny plecak, sprzedaż),
-zdarzenia dla okna.
+zdarzenia dla okna. TestMikstur (D-353): mikstury EXP, Diamentów i statystyk, dzienne korzyści VIP.
 """
 import functools
 import importlib.util
@@ -82,6 +82,10 @@ class Serwer:
         sw.modul(self.shared, "ClassData", wartosc=LM.do_luau({"Classes": [{"id": i, "stats": s} for i, s in T.klasy_pawla()]}))
         oferta = LT.wykonaj(sw.it, OFERTA, "SklepRobuxDane")[0]
         for (sekcja, i), numer in (produkty or {}).items():         # numery produktów jak po utworzeniu ich w Roblox
+            if sekcja == "poz":                                      # pozycja z Dane.Sekcje po id
+                next(p for s in oferta.get("Sekcje").d.values() for p in s.get("pozycje").d.values()
+                     if p.get("id") == i).set("produkt", float(numer))
+                continue
             lista_ = oferta.get("Jajko").get("zakupy") if sekcja == "jajko" else oferta.get("Sety")
             lista_.get(float(i)).set("produkt", float(numer))
         sw.modul(self.shared, "SklepRobuxDane", wartosc=oferta)
@@ -625,6 +629,149 @@ class TestSetowZaRobuxy(unittest.TestCase):
         self.assertEqual(s.od_sklepu(), [], "części jeszcze nie ma w plecaku")
         s.petla(2)
         self.assertEqual(sorted(s.od_sklepu()), [["przyznano", "set_kitsune", 6], ["przyznano", "set_lionheart", 7]])
+
+
+@unittest.skipIf(LM is None, "brak tools/walka/luau_mini.py")
+class TestMikstur(unittest.TestCase):
+    """D-353 (Paweł 26.12.2026): mikstury na 15 minut gry (EXP, Diamenty, statystyki), mocniejszy VIP."""
+    NUMERY = {("poz", "exp15"): 7015, ("poz", "gems15"): 7115, ("poz", "stats15"): 7215}
+
+    def serwer(self, m=None, **k):
+        return Serwer(m or AR.Magazyn(), pety=False, kuznia=False, produkty=self.NUMERY, **k)
+
+    def reszta(self, s, g, atrybut):
+        k = g.atrybuty.get(atrybut)
+        return 0 if k is None else k - LM.z_luau(s.sw.wolaj(s.sw.workspace.t.get("GetServerTimeNow"), s.sw.workspace.t)[0])
+
+    def walka(self, s, g, wynik="wygrana", gemy=0):
+        """przyrost Diamentów po jednej walce"""
+        a = g.atrybuty.get("Gems") or 0
+        lup = {"zloto": 100, "doswiadczenie": 0, "tokeny_krainy": 0, "gemy": gemy, "shard_ewolucji": 0, "kraina": "las"}
+        w = s.sygnal("StanGracza", "PrzyznajLup", g.t, {"lup": lup, "wynik": wynik, "czas": 0.0, "zrodlo": "LasPasGra",
+                                                        "gatunek": "lesny_slime", "poziom": 1})
+        self.assertTrue(w and w.get("ok", True), w)
+        s.sw.krok(D["publikacja"]["zapas_s"] + 0.5)
+        return (g.atrybuty.get("Gems") or 0) - a
+
+    def modyfikator(self, s, g):
+        w = s.sygnal("StanGracza", "SterowanieSerwera", "stan", g.t)
+        return "sklep_mikstura" in str(w["zrodlaModyfikatorow"]), w["modyfikatory"]["procent"].get("Strength", 0)
+
+    def test_m1_oferta(self):
+        poz = {p["id"]: (s["id"], p) for s in DANE["Sekcje"] for p in s["pozycje"]}
+        self.assertEqual([s["id"] for s in DANE["Sekcje"]][-2:], ["Potions", "Gems"])
+        self.assertEqual({i for i, (s, _p) in poz.items() if s == "Potions"}, {"exp15", "gems15", "stats15"})
+        self.assertEqual({i for i, (s, _p) in poz.items() if s == "Passes"}, {"vip", "exp2x", "autopass", "skippass"})
+        self.assertEqual({p["boost"] for _s, p in poz.values() if "boost" in p}, set(DANE["BOOSTY"]))
+        self.assertEqual(sorted(DANE["BOOSTY_KOLEJNOSC"]), sorted(DANE["BOOSTY"]))
+        for i in ("exp15", "gems15", "stats15"):
+            p = poz[i][1]
+            self.assertEqual(p["boostS"], 900)
+            self.assertIn("15 min", p["opis"])
+            self.assertEqual(p.get("losowanie", False), i == "gems15", i + ": Diamenty kupują losowania — zakaz PolicyService")
+        self.assertIn("+%d Diamonds" % DANE["BOOSTY"]["gemy"]["zaWygrana"], poz["gems15"][1]["opis"])
+        self.assertIn("+%d%%" % round(DANE["BOOSTY"]["staty"]["procent"] * 100), poz["stats15"][1]["opis"])
+        # opisy VIP mówią to, co daje serwer
+        for napis in ("opis", "opisBezDiamentow"):
+            self.assertIn("+%d%% EXP" % round(DANE["PREMIE_XP"]["Vip"] * 100), poz["vip"][1][napis])
+            self.assertIn("%d min of 2X EXP" % (DANE["VIP"]["boostDziennieS"] // 60), poz["vip"][1][napis])
+        self.assertIn("%d Diamonds" % DANE["VIP"]["gemyDziennie"], poz["vip"][1]["opis"])
+        self.assertNotIn("Diamond", poz["vip"][1]["opisBezDiamentow"])
+
+    def test_m2_mikstury_naraz_i_zapis(self):
+        m = AR.Magazyn()
+        s = self.serwer(m)
+        g = s.dolacz()
+        s.petla(2)
+        self.assertEqual(s.paragon(g, 7015, "A"), "PurchaseGranted")
+        self.assertEqual(s.paragon(g, 7115, "B"), "PurchaseGranted")
+        self.assertAlmostEqual(self.reszta(s, g, "BoostXPDo"), 900, delta=12)
+        self.assertAlmostEqual(self.reszta(s, g, "BoostGemyDo"), 900, delta=12)
+        self.assertEqual(s.paragon(g, 7015, "A"), "PurchaseGranted", "powtórzony paragon")
+        self.assertLess(self.reszta(s, g, "BoostXPDo"), 901, "bez drugiego doliczenia")
+        self.assertEqual(s.paragon(g, 7115, "C"), "PurchaseGranted")
+        self.assertAlmostEqual(self.reszta(s, g, "BoostGemyDo"), 1800, delta=25)
+        # wycofana mikstura 30 min: paragon sprzed zmiany sklepu nadal działa, w sklepie jej nie ma
+        self.assertEqual(s.paragon(g, 3748111936, "D"), "PurchaseGranted")
+        self.assertAlmostEqual(self.reszta(s, g, "BoostXPDo"), 2700, delta=35)
+        self.assertFalse(s.zdalna(g, "kup", "exp30")["ok"])
+        s.petla(2)
+        self.assertEqual((g.atrybuty.get("PremiaXPSklep"), g.atrybuty.get("PremiaGemowSklep")), (1, 3))
+        s.petla(65)
+        rx, rg = self.reszta(s, g, "BoostXPDo"), self.reszta(s, g, "BoostGemyDo")
+        s.wyjdz(g)
+        b = self.serwer(m)                                            # czas liczy się tylko w grze
+        g2 = b.dolacz()
+        b.petla(2)
+        self.assertAlmostEqual(self.reszta(b, g2, "BoostXPDo"), rx, delta=35)
+        self.assertAlmostEqual(self.reszta(b, g2, "BoostGemyDo"), rg, delta=35)
+        # Diamenty kończą się pierwsze, EXP trwa dalej, pole bg znika z profilu
+        b.petla(int(self.reszta(b, g2, "BoostGemyDo")) + 8)
+        self.assertEqual((g2.atrybuty.get("BoostGemyDo"), g2.atrybuty.get("PremiaGemowSklep"), g2.atrybuty.get("PremiaXPSklep")),
+                         (None, None, 1))
+        pak = b.pakiet(g2)
+        self.assertNotIn("bg", pak)
+        self.assertGreater(pak["b"], 0)
+
+    def test_m3_diamenty_za_wygrana(self):
+        s = self.serwer()
+        g = s.dolacz()
+        s.petla(2)
+        self.assertEqual(self.walka(s, g), 0)
+        s.paragon(g, 7115, "A")
+        s.petla(2)
+        self.assertEqual(self.walka(s, g), 3)
+        self.assertEqual(self.walka(s, g, gemy=2), 5, "Diamenty z łupu zostają")
+        self.assertEqual(self.walka(s, g, wynik="przegrana"), 0, "tylko wygrane walki")
+
+    def test_m4_statystyki(self):
+        s = self.serwer()
+        g = s.dolacz()
+        s.petla(2)
+        self.assertEqual(self.modyfikator(s, g), (False, 0))
+        s.paragon(g, 7215, "A")
+        s.petla(3)
+        self.assertEqual(self.modyfikator(s, g), (True, 0.1))
+        s.petla(int(self.reszta(s, g, "BoostStatyDo")) + 5)
+        self.assertEqual(self.modyfikator(s, g), (False, 0), "po 15 minutach premia znika")
+
+    def test_m6_zakaz_losowan(self):
+        for polityka in (False, "blad"):
+            s = self.serwer(polityka=polityka)
+            g = s.dolacz()
+            self.assertEqual(s.zdalna(g, "kup", "gems15"), {"ok": False, "powod": "region"}, polityka)
+            for i in ("exp15", "stats15"):
+                self.assertEqual(s.zdalna(g, "kup", i), {"ok": True}, (polityka, i))
+        s = self.serwer()
+        g = s.dolacz()
+        self.assertEqual(s.zdalna(g, "kup", "gems15"), {"ok": True})
+        self.assertEqual(s.okna, [("produkt", 7115)])
+
+    def test_m5_vip_raz_na_dzien(self):
+        V = DANE["VIP"]
+        for polityka in (True, False):
+            m = AR.Magazyn()
+            s = self.serwer(m, polityka=polityka)
+            g = s.dolacz()
+            gemy = g.atrybuty.get("Gems") or 0
+            g.ustaw("Vip", True)
+            s.petla(3)
+            dostal = V["gemyDziennie"] if polityka else 0
+            self.assertEqual((g.atrybuty.get("Gems") or 0) - gemy, dostal, polityka)
+            self.assertAlmostEqual(self.reszta(s, g, "BoostXPDo"), V["boostDziennieS"], delta=5)
+            self.assertAlmostEqual(g.atrybuty.get("PremiaXPSklep"), 1 + DANE["PREMIE_XP"]["Vip"])
+            self.assertEqual([x[0] for x in s.od_sklepu()], ["vip_dzienne"])
+            r = self.reszta(s, g, "BoostXPDo")
+            s.petla(65)
+            self.assertLess(self.reszta(s, g, "BoostXPDo"), r, "tego samego dnia drugiej mikstury nie ma")
+            self.assertEqual(len(s.od_sklepu()), 1)
+            s.wyjdz(g)
+            b = self.serwer(m, polityka=polityka)                     # powrót tego samego dnia
+            g2 = b.dolacz()
+            g2.ustaw("Vip", True)
+            b.petla(35)
+            self.assertEqual(b.od_sklepu(), [], polityka)
+            self.assertLess(self.reszta(b, g2, "BoostXPDo"), V["boostDziennieS"])
 
 
 if __name__ == "__main__":

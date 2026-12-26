@@ -245,7 +245,7 @@ def main():
             oczek = {"autopass", "skippass", "gems_s", "gems_m", "gems_l"}
             # Karol 19.12 (zadanie: D-306): nowe produkty (STARTER PACK, 2X EXP 30 MIN, VIP, 2X EXP) są w oknie, gdy Roblox
             # ma je w sprzedaży — próba ich nie wymaga (sprawdza je tools/proba_sklepu_d306.py)
-            d306 = {"starter", "exp30", "vip", "exp2x"}
+            d306 = {"starter", "vip", "exp2x", "exp15", "gems15", "stats15"}      # i D-353
             zapisz("S02", k2)
             punkt("S02", set(karty) - d306 == oczek and all(v not in ("?", "", "0") for v in karty.values()),
                   "karty %s (oczekiwane %s); ceny %s" % (sorted(karty), sorted(oczek), karty))

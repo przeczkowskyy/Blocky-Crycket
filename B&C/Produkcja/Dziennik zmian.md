@@ -6,6 +6,14 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-26 11:00 · Claude Code u Pawła (nowy sklep i nagrody dzienne są w Studio; wersja 2359 u Roblox bez zmian)
+- **Uwaga, Karol:** Studio różni się już od wersji 2359. Paweł polecił wdrożyć zmiany przed otwarciem gry („dodaj jeszcze wcześniej to, co zrobiliśmy”). Gracze dostaną je dopiero po wydaniu nowej wersji. Skrypty w Studio zgadzają się z GitHubem.
+- **Sklep (D-353):** trzy mikstury na 15 minut i mocniejszy VIP. Produkty 2X EXP 15 MIN, DIAMOND RUSH i POWER UP są założone w Roblox i zdjęte ze sprzedaży, więc gracz ich jeszcze nie widzi. Mikstura 30-minutowa zniknęła z okna, a jej zaległe zakupy nadal działają; w Roblox jest jeszcze w sprzedaży, bo używa jej wersja 2359.
+- **Nagrody dzienne (D-354):** okno DAILY REWARDS i przycisk z kalendarzem obok zębatki.
+- **WELCOME BACK:** ikony petów zmniejszone, nie wychodzą już z ramek.
+- **Sprawdzone:** 123 testy bez Studio, próba w Play 7/7 (odbiór kliknięciem, zapis, trzy mikstury, konsola bez błędów), okno na symulowanym telefonie. Starsza próba sklepu 15/15, po poprawieniu w niej listy produktów (D12, D13) i tolerancji czasu zapisu (D06).
+- **Pliki:** `src/server/NagrodyDzienne.server.luau`, `src/client/NagrodyDzienneClient.client.luau`, `src/shared/NagrodyDzienneDane.luau`, `src/shared/SklepRobuxDane.luau`, `src/server/SklepRobux.server.luau`, `swiat/stan_gracza/`, `tools/proba_nagrod_dziennych.py`, [[Rejestr decyzji]], [[Pytania otwarte]] (293, 294), [[Zadania]].
+
 ## 2026-12-26 07:06 · Claude Code u Karola (marketing: reklama na premierę i film na stronę gry są gotowe; w grze nic się nie zmieniło)
 - **Reklama „OUT NOW — One Hit”** (37 s, pion) powstała z prawdziwych nagrań gry, jak chciał Karol. Kot przegrywa ze Strażnikiem Lasu, trenuje i wraca na 999. poziomie. Czeka na ocenę Karola. Publikacja ok. 18:00, gdy gra jest już publiczna.
 - **Film na stronę gry w Roblox** (28,6 s, poziom) powstał z tych samych nagrań. Musi go wgrać ktoś z dostępem do gry, najlepiej rano, bo Roblox ogląda film przed pokazaniem. Reklamy z lektorem tam nie wgrywamy: zasady Roblox tego zabraniają.

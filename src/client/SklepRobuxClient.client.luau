@@ -19,7 +19,9 @@
 	  z szansami, legendarne sety klas, rasa Demigod (rysuje je SklepPremium), niżej dotychczasowe pakiety, karnety
 	  i Diamenty. Jajko widać tylko, gdy serwer odpowie `jajkoDozwolone = true` (SklepRobuxZdalna „stan”; PolicyService
 	  sprawdza serwer). `produkt = 0` w danych = guzik „COMING SOON” bez prośby o zakup.
-	- Karol 19.12 (zadanie: D-306): sekcja BUNDLES (STARTER PACK, 2X EXP 30 MIN), karnety VIP i 2X EXP; pozycje zdjęte
+	- Paweł 26.12.2026 (D-353): sekcja POTIONS (mikstury na 15 minut: 2X EXP, Diamenty, statystyki); plakietka w HUD
+	  osobna dla każdej trwającej mikstury. Mikstura Diamentów znika graczom z zakazem płatnych losowań.
+	- Karol 19.12 (zadanie: D-306): sekcja BUNDLES (STARTER PACK), karnety VIP i 2X EXP; pozycje zdjęte
 	  ze sprzedaży w Roblox nie pokazują się; opisy bez Diamentów, gdy serwer ustawi DiamentyZakazane; nad paskiem EXP
 	  w HUD plakietka „2X EXP mm:ss” trwającego boostu i krótkie komunikaty (STARTER PACK, VIP, boost).
 ]]
@@ -121,6 +123,9 @@ local ODMOWY = {
 -- PokazWszystko = true pokazuje i takie. Duże karty (jajko, set, Demigod) zostają z guzikiem „COMING SOON”.
 local niedostepne: { [string]: boolean } = {}
 local function wSprzedazy(p: any): boolean
+	if p.losowanie == true and player:GetAttribute("DiamentyZakazane") == true then
+		return false -- D-353: jak paczki Diamentów; serwer i tak odmówi
+	end
 	return type(p.produkt) == "number" and p.produkt > 0 and (niedostepne[p.id] ~= true or gui:GetAttribute("PokazWszystko") == true)
 end
 local przebudujKarty: () -> () = function() end
@@ -183,21 +188,21 @@ local function kup(pozycja: any)
 			powiedz("HMM... TRY AGAIN IN A MOMENT")
 		elseif w.ok ~= true then
 			powiedz(if w.powod == "region" and pozycja.jajek then "SORRY... EGGS ARE NOT SOLD IN YOUR REGION"
+				elseif w.powod == "region" and pozycja.losowanie then "SORRY... NOT SOLD IN YOUR REGION"
 				else ODMOWY[w.powod] or "HMM... TRY AGAIN IN A MOMENT")
 		end
 	end)
 end
 
------------------------------------------------------------- HUD: plakietka boostu 2X EXP i krótkie komunikaty (D-306)
+------------------------------------------------------------ HUD: plakietki mikstur i krótkie komunikaty (D-306, D-353)
+-- D-353: po jednej plakietce na miksturę (Dane.BOOSTY); kilka naraz stoi obok siebie, od prawej.
 -- Karol 19.12 (zadanie: D-306 — 2X EXP 30 MIN): nad paskiem doświadczenia (HUD/XPPanel — skaluje się razem z nim,
 -- na telefonie też) plakietka „2X EXP mm:ss”, póki trwa boost (atrybut gracza BoostXPDo = koniec w czasie serwera,
 -- workspace:GetServerTimeNow()); wiadomości (STARTER PACK, VIP, boost) pokazuje CandyKomunikaty. Napisy ≥ 12 px
 -- (UITextSizeConstraint.MinTextSize). Czas liczy serwer — plakietka tylko go pokazuje.
-local ATR_BOOST: string = Dane.BOOST_ATRYBUT or "BoostXPDo"
 local Male = require(script.Parent:WaitForChild("CandyMale")) :: any
 local MIN_PX_HUD = 12
-local plakietka: GuiObject? = nil
-local plakietkaTekst: TextLabel? = nil
+local plakietki: { [string]: { tlo: GuiObject, tekst: TextLabel } } = {}
 
 local function napisHud(rodzic: Instance, nazwa: string, wlasciwosci: { [string]: any }): TextLabel
 	local t = Instance.new("TextLabel")
@@ -215,45 +220,66 @@ local function napisHud(rodzic: Instance, nazwa: string, wlasciwosci: { [string]
 	return t
 end
 
-local function zbudujHud(): boolean
-	if plakietka and plakietka.Parent then
-		return true
+-- skala z UIScale nad plakietką: AbsoluteSize jest w pikselach ekranu, a przesunięcie w pikselach HUD
+local function skalaHud(o: Instance): number
+	local s = 1
+	local r2: Instance? = o
+	while r2 and not r2:IsA("LayerCollector") do
+		local u = r2:FindFirstChildOfClass("UIScale")
+		if u then
+			s *= u.Scale
+		end
+		r2 = r2.Parent
+	end
+	return s
+end
+
+local function plakietkaBoostu(rodzaj: string): { tlo: GuiObject, tekst: TextLabel }?
+	local jest = plakietki[rodzaj]
+	if jest and jest.tlo.Parent then
+		return jest
 	end
 	local hud = player:WaitForChild("PlayerGui"):FindFirstChild("HUD")
 	local xp = hud and hud:FindFirstChild("XPPanel")
 	if not xp or not xp:IsA("GuiObject") then
-		return false
+		return nil
 	end
-	local f = Male.pigulka(xp, "Biala", { Name = "BoostXP", AnchorPoint = Vector2.new(1, 1), Position = UDim2.new(0.98, 0, 0, -4),
-		Size = UDim2.fromScale(0.36, 0.9), ImageColor3 = Color3.fromHex("A65BF0"), Visible = false, ZIndex = 8 })
+	local f = Male.pigulka(xp, "Biala", { Name = "Boost_" .. rodzaj, AnchorPoint = Vector2.new(1, 1), Position = UDim2.new(0.98, 0, 0, -4),
+		Size = UDim2.fromScale(0.36, 0.9), ImageColor3 = Color3.fromHex(Dane.BOOSTY[rodzaj].kolor), Visible = false, ZIndex = 8 })
 	new("UISizeConstraint", { MinSize = Vector2.new(96, 26) }, f)
-	new("ImageLabel", { Name = "Ikona", BackgroundTransparency = 1, Image = Icons.ShopIconExp30 or "", ScaleType = Enum.ScaleType.Fit,
+	new("ImageLabel", { Name = "Ikona", BackgroundTransparency = 1, Image = Icons[Dane.BOOSTY[rodzaj].ikona] or "", ScaleType = Enum.ScaleType.Fit,
 		AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.new(0, -6, 0.5, 0), Size = UDim2.fromScale(1.3, 1.3), SizeConstraint = Enum.SizeConstraint.RelativeYY,
 		ZIndex = 9 }, f)
-	plakietkaTekst = napisHud(f, "Czas", { AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.new(1, -6, 0.5, 0),
-		Size = UDim2.new(0.68, 0, 0.78, 0), TextXAlignment = Enum.TextXAlignment.Right, Text = "2X EXP", ZIndex = 9 })
-	plakietka = f
-	return true
+	local tekst = napisHud(f, "Czas", { AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.new(1, -6, 0.5, 0),
+		Size = UDim2.new(0.68, 0, 0.78, 0), TextXAlignment = Enum.TextXAlignment.Right, Text = Dane.BOOSTY[rodzaj].napis, ZIndex = 9 })
+	local nowa = { tlo = f :: GuiObject, tekst = tekst }
+	plakietki[rodzaj] = nowa
+	return nowa
 end
 
-local function odswiezPlakietke()
-	if not zbudujHud() or not plakietka or not plakietkaTekst then
-		return
+local function odswiezPlakietki()
+	local miejsce = 0
+	for _, rodzaj in Dane.BOOSTY_KOLEJNOSC do
+		local p = plakietkaBoostu(rodzaj)
+		if p then
+			local d = player:GetAttribute(Dane.BOOSTY[rodzaj].atrybut)
+			local reszta = if type(d) == "number" then d - workspace:GetServerTimeNow() else 0
+			p.tlo.Visible = reszta > 0
+			if reszta > 0 then
+				local s = math.ceil(reszta)
+				local h, m, sek = s // 3600, (s % 3600) // 60, s % 60
+				p.tekst.Text = Dane.BOOSTY[rodzaj].napis .. " "
+					.. (if h > 0 then string.format("%d:%02d:%02d", h, m, sek) else string.format("%d:%02d", m, sek))
+				-- kolejna w lewo od poprzedniej, o jej prawdziwą szerokość (na telefonie rządzi MinSize)
+				p.tlo.Position = UDim2.new(0.98, -miejsce, 0, -4)
+				miejsce += p.tlo.AbsoluteSize.X / math.max(0.01, skalaHud(p.tlo)) + 10
+			end
+		end
 	end
-	local d = player:GetAttribute(ATR_BOOST)
-	local reszta = if type(d) == "number" then d - workspace:GetServerTimeNow() else 0
-	if reszta <= 0 then
-		plakietka.Visible = false
-		return
-	end
-	local s = math.ceil(reszta)
-	local h, m, sek = s // 3600, (s % 3600) // 60, s % 60
-	plakietkaTekst.Text = "2X EXP " .. (if h > 0 then string.format("%d:%02d:%02d", h, m, sek) else string.format("%d:%02d", m, sek))
-	plakietka.Visible = true
 end
 task.spawn(function()
 	while true do
-		local ok, blad = pcall(odswiezPlakietke)
+		local ok, blad = pcall(odswiezPlakietki)
 		if not ok then
 			warn("[SklepRobuxClient] plakietka boostu: " .. tostring(blad))
 			task.wait(5)
@@ -445,8 +471,15 @@ task.spawn(function()
 				pokazBronStartera() -- część setu mogła się już zmieścić
 				return
 			elseif rodzaj == "vip_dzienne" then
+				local czesci = {}
 				if type(id) == "number" then
-					komunikat("VIP: +" .. Liczby.skrot(id) .. " DIAMONDS TODAY")
+					table.insert(czesci, "+" .. Liczby.skrot(id) .. " DIAMONDS")
+				end
+				if type(ile) == "number" then -- D-353: codzienna mikstura
+					table.insert(czesci, "+" .. tostring(math.floor(ile / 60)) .. " MIN OF 2X EXP")
+				end
+				if #czesci > 0 then
+					komunikat("VIP TODAY: " .. table.concat(czesci, " & "))
 				end
 				return
 			elseif rodzaj ~= "przyznano" then
@@ -459,7 +492,7 @@ task.spawn(function()
 				komunikat("THANK YOU! THE " .. p.nazwa .. " SET IS YOURS")
 				pokazBronStartera() -- części setu dopisuje serwer kuźni, jak broń ze STARTER PACK
 			elseif p and type(p.boostS) == "number" then
-				komunikat("THANK YOU! +" .. tostring(math.floor((tonumber(ile) or p.boostS) / 60)) .. " MIN OF 2X EXP")
+				komunikat("THANK YOU! +" .. tostring(math.floor((tonumber(ile) or p.boostS) / 60)) .. " MIN OF " .. Dane.BOOSTY[p.boost].napis)
 			elseif p and p.rodzaj == "produkt" and type(ile) == "number" then
 				komunikat("THANK YOU! +" .. Liczby.skrot(ile) .. " DIAMONDS", "diamenty")
 			elseif p then
@@ -633,16 +666,26 @@ local function zbudujKarty(wymus: boolean?)
 		end
 		if #pozycje > 0 then
 			local gemy = sekcja.id == "Gems"
-			local pig = S["Sekcja" .. sekcja.kolor] or S.SekcjaNiebieska
+			local trojki = gemy or sekcja.id == "Potions" -- trzy małe karty w rzędzie (telefon: dwie)
 			local sw = szerNapisu(sekcja.tytul, U.sekcjaPx) + U.sekcjaH * 1.4
-			local e = plytka(l, pig, { Name = "Sekcja_" .. sekcja.id, Position = UDim2.fromOffset(U.x0, y), Size = UDim2.fromOffset(sw, U.sekcjaH), ZIndex = 4 },
-				nil, U.sekcjaH / pig[3])
+			local miejsce: { [string]: any } = { Name = "Sekcja_" .. sekcja.id, Position = UDim2.fromOffset(U.x0, y), Size = UDim2.fromOffset(sw, U.sekcjaH), ZIndex = 4 }
+			local e: GuiObject
+			if sekcja.kolor == "Rozowa" then -- POTIONS: biała pigułka w różu zakładki CODES (bez nowej grafiki)
+				miejsce.ImageColor3 = Color3.fromHex("F0569E")
+				e = Male.pigulka(l, "Biala", miejsce)
+			else
+				local pig = S["Sekcja" .. sekcja.kolor] or S.SekcjaNiebieska
+				e = plytka(l, pig, miejsce, nil, U.sekcjaH / pig[3])
+			end
 			Premium.napis(e, sekcja.tytul, 0, 0, sw, U.sekcjaH * 0.94, U.sekcjaPx, { wyr = Enum.TextXAlignment.Center, obrys = 3, z = 5 })
 			if gemy then
 				yDiamentow = y
 			end
 			y += U.sekcjaH + 12
-			local kol, kh = if gemy then U.kolumnGemow else U.kolumn, if gemy then U.gemH else U.kartaH
+			local kol, kh = if trojki then U.kolumnGemow else U.kolumn, if trojki then U.gemH else U.kartaH
+			if #pozycje == 1 then
+				kol = 1 -- samotna karta (STARTER PACK) na całą szerokość zamiast pustego miejsca obok
+			end
 			local w = (U.szer - (kol - 1) * U.odst) / kol
 			for i, p in ipairs(pozycje) do
 				karta(p, l, U.x0 + ((i - 1) % kol) * (w + U.odst), y + ((i - 1) // kol) * (kh + U.odst), w, kh, U, gemy)

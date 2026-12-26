@@ -24,18 +24,30 @@
 -- bez 2× Rybek): doszły
 --   • STARTER PACK (Game Pass, 99, raz na konto) — broń Rare klasy gracza z każdą statystyką na B (kuźnia,
 --     Workspace/Kuznia/Sygnaly/Sklep) + 150 Diamentów; przyznaje src/server/SklepRobux (flaga w pakiecie profilu);
---   • VIP (Game Pass, 249) — +10% EXP z walk, 6. miejsce w zagrodzie petów, 30 Diamentów raz na dzień UTC, napis [VIP]
---     przy nazwie;
+--   • VIP (Game Pass, 249) — premia EXP z walk, 6. miejsce w zagrodzie petów, Diamenty raz na dzień UTC, napis [VIP]
+--     przy nazwie (liczby niżej: Dane.VIP, Dane.PREMIE_XP);
 --   • 2X EXP (Game Pass, 499) — EXP z walk ×2 na zawsze;
 --   • 2X EXP 30 MIN (Developer Product, 79, do kupowania wiele razy) — +100% EXP z walk przez 30 minut GRY (czas
 --     liczy się tylko w grze; reszta w profilu), każdy zakup dokłada 30 minut.
--- Premie EXP się dodają (ułamki doświadczenia z walki): 2X EXP +100%, boost +100%, VIP +10% → razem ×3,1
+-- Premie EXP się dodają (ułamki doświadczenia z walki): 2X EXP +100%, boost +100%, VIP +20% → razem ×3,2
 -- (Dane.PREMIE_XP; liczy src/server/SklepRobux → atrybut PremiaXPSklep, dolicza swiat/stan_gracza przy łupie).
 -- Diamenty ze STARTER PACK i VIP tylko graczom, którym wolno je dać (PolicyService — jak paczki Diamentów); inni
 -- dostają resztę, a karta pokazuje `opisBezDiamentow`.
 
+--
+-- Paweł 26.12.2026 (D-353: „usunąć 2x exp na czas z passów”, „ulepszenie VIP passa”, „zakładka potions”; potem wariant A
+-- bez 2X Rybek, „usuń mikstury 30 min, dodaj miksturę na diamenty 15 min oraz 10% stat buff 15 min”):
+--   • sekcja POTIONS: mikstury na 15 minut gry (Developer Products, do kupowania wiele razy): 2X EXP, +3 Diamenty za
+--     każdą wygraną walkę i +10% do sześciu statystyk;
+--   • VIP mocniejszy: +20% EXP, 50 Diamentów dziennie i codziennie darmowe 15 minut 2X EXP;
+--   • 2X EXP 30 MIN wycofane z okna; paragon kupionego wcześniej dalej działa (Dane.WYCOFANE).
+-- `losowanie = true`: Diamentów (także z mikstury) nie sprzedajemy graczom, którym PolicyService zabrania płatnych
+-- losowań — te same zasady co paczki DIAMONDS; okno takiej pozycji nie pokazuje.
+-- produkt = 0 → pozycji nie ma jeszcze w Roblox i okno jej nie pokazuje.
+
 export type Pozycja = { id: string, nazwa: string, opis: string, ikona: string, cena: number, produkt: number,
-	rodzaj: string, naklejka: string?, atrybut: string?, gemy: number?, boostS: number?, opisBezDiamentow: string?, jajek: number? }
+	rodzaj: string, naklejka: string?, atrybut: string?, gemy: number?, boostS: number?, boost: string?, losowanie: boolean?,
+	opisBezDiamentow: string?, jajek: number? }
 export type Zestaw = Pozycja & { klasa: string, baner: string, banerPrawa: string, przedmioty: { string },
 	oceny: string, silnyDo: number?, poziom: number, rozrzut: number }
 export type Sekcja = { id: string, tytul: string, kolor: string, pozycje: { Pozycja } }
@@ -46,9 +58,20 @@ Dane.UNIWERSUM = 10776202722
 
 -- Karol 19.12 (zadanie: D-306): korzyści nowych produktów (czyta serwer src/server/SklepRobux)
 Dane.STARTER = { gemy = 150, rzadkosc = "rare", ocena = "B" } -- broń daje kuźnia (Sygnaly/Sklep "starter")
-Dane.VIP = { gemyDziennie = 30, miejscZagrody = 1 } -- dzień = dzień UTC (os.time() // 86400)
-Dane.PREMIE_XP = { Exp2x = 1, Vip = 0.1, boost = 1 } -- ułamki EXP z walki; atrybut gracza / boost czasowy
-Dane.BOOST_ATRYBUT = "BoostXPDo" -- atrybut gracza: koniec boostu w czasie serwera (workspace:GetServerTimeNow())
+Dane.VIP = { gemyDziennie = 50, miejscZagrody = 1, boostDziennieS = 900 } -- dzień = dzień UTC (os.time() // 86400)
+Dane.PREMIE_XP = { Exp2x = 1, Vip = 0.2, boost = 1 } -- ułamki EXP z walki; atrybut gracza / boost czasowy
+-- D-353: rodzaje mikstur (pole `boost` pozycji): atrybut gracza z końcem działania w czasie serwera
+-- (workspace:GetServerTimeNow()), `pole` = reszta sekund w pakiecie profilu, `napis` = plakietka w HUD
+Dane.BOOSTY = {
+	xp = { atrybut = "BoostXPDo", pole = "b", napis = "2X EXP", ikona = "ShopIconPotionExp", kolor = "A65BF0" },
+	gemy = { atrybut = "BoostGemyDo", pole = "bg", napis = "DIAMONDS", ikona = "ShopIconPotionGems", kolor = "F0569E", zaWygrana = 3 },
+	staty = { atrybut = "BoostStatyDo", pole = "bs", napis = "+10% STATS", ikona = "ShopIconPotionStats", kolor = "F07A2E", procent = 0.1 },
+}
+Dane.BOOSTY_KOLEJNOSC = { "xp", "gemy", "staty" }
+-- produkty, których już nie sprzedajemy, a paragon mógł jeszcze nie dojść (kupione tuż przed zmianą sklepu)
+Dane.WYCOFANE = {
+	{ id = "exp30", nazwa = "2X EXP 30 MIN", rodzaj = "produkt", produkt = 3748111936, cena = 79, boostS = 1800, boost = "xp" },
+}
 
 Dane.Sekcje = {
 	{
@@ -58,9 +81,6 @@ Dane.Sekcje = {
 				ikona = "ShopIconStarter", naklejka = "ONE TIME",
 				opis = "Rare weapon for your class, all stats grade B, + 150 Diamonds. Once per account.",
 				opisBezDiamentow = "Rare weapon for your class, all stats grade B. Once per account." },
-			{ id = "exp30", nazwa = "2X EXP 30 MIN", rodzaj = "produkt", produkt = 3748111936, cena = 79, boostS = 1800,
-				ikona = "ShopIconExp30",
-				opis = "Double EXP from fights for 30 min of play time. Buy again to add 30 min." },
 		},
 	},
 	{
@@ -68,11 +88,11 @@ Dane.Sekcje = {
 		pozycje = {
 			{ id = "vip", nazwa = "VIP", rodzaj = "pass", produkt = 2129033695, cena = 249, atrybut = "Vip",
 				ikona = "ShopIconVip",
-				opis = "+10% EXP, a 6th pet pen slot, 30 Diamonds every day and a VIP tag.",
-				opisBezDiamentow = "+10% EXP, a 6th slot in your pet pen and a VIP tag by your name." },
+				opis = "+20% EXP, 6th pet pen slot, VIP tag. Every day: 50 Diamonds and 15 min of 2X EXP.",
+				opisBezDiamentow = "+20% EXP, 6th pet pen slot, VIP tag. Every day: 15 min of 2X EXP." },
 			{ id = "exp2x", nazwa = "2X EXP", rodzaj = "pass", produkt = 2129925709, cena = 499, atrybut = "Exp2x",
 				ikona = "ShopIconExp2x",
-				opis = "Double EXP from every fight, forever. Adds up with VIP and 30 min boosts." },
+				opis = "Double EXP from every fight, forever. Adds up with VIP and potions." },
 			{ id = "autopass", nazwa = "AUTO PASS", rodzaj = "pass", produkt = 2130740975, cena = 249, atrybut = "AutoPass",
 				ikona = "HexAutoFight", naklejka = "POPULAR",
 				-- Karol 19.12 (zadanie: opis po D-303 — auto-walka od pierwszej walki, bez 5 własnych wygranych)
@@ -81,6 +101,20 @@ Dane.Sekcje = {
 			{ id = "skippass", nazwa = "SKIP PASS", rodzaj = "pass", produkt = 2128976976, cena = 399, atrybut = "SkipPass",
 				ikona = "HexSkipFight",
 				opis = "SKIP button in biome fights: see the result at once instead of watching the fight. Forever." },
+		},
+	},
+	{
+		id = "Potions", tytul = "POTIONS", kolor = "Rozowa",
+		pozycje = {
+			{ id = "exp15", nazwa = "2X EXP", rodzaj = "produkt", produkt = 3752745311, cena = 49, boostS = 900, boost = "xp",
+				ikona = "ShopIconPotionExp", naklejka = "15 MIN",
+				opis = "Double EXP from fights for 15 min of play time." },
+			{ id = "gems15", nazwa = "DIAMOND RUSH", rodzaj = "produkt", produkt = 3752745314, cena = 39, boostS = 900, boost = "gemy", losowanie = true,
+				ikona = "ShopIconPotionGems", naklejka = "15 MIN",
+				opis = "+3 Diamonds per win for 15 min of play time." },
+			{ id = "stats15", nazwa = "POWER UP", rodzaj = "produkt", produkt = 3752745316, cena = 29, boostS = 900, boost = "staty",
+				ikona = "ShopIconPotionStats", naklejka = "15 MIN",
+				opis = "+10% to all six stats for 15 min of play time." },
 		},
 	},
 	{

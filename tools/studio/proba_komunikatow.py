@@ -24,7 +24,7 @@ local p,s=o.AbsolutePosition,o.AbsoluteSize if o.Name~="Karta" and (p.X<0 or p.X
 if o.Name=="Komunikat" then table.insert(w.pig,o.Tekst.Text) if not o.Tekst.TextFits then w.miesci=false end
 elseif o.Name=="Baner" then local t=o.Tablica.Tytul table.insert(w.baner,t.Text) if not t.TextFits then w.miesci=false end
 elseif o.Name=="Karta" then table.insert(w.karta,o.Nazwa.Tekst.Text) end end end end end
-local b=pg:FindFirstChild("BoostXP",true) w.boost=b and b.Visible or false return H:JSONEncode(w)'''
+local b=pg:FindFirstChild("Boost_xp",true) w.boost=b and b.Visible or false return H:JSONEncode(w)'''
 CZYSC = PG + 'for _,g in pg:GetChildren() do if g.Name=="Komunikaty" then for _,o in g:GetChildren() do o:Destroy() end end end return "ok"'
 POKAZ = '''local K=require(game:GetService("Players").LocalPlayer.PlayerScripts.Client.CandyKomunikaty) %s return "ok"'''
 WYSLIJ = 'local g=game:GetService("Players"):GetPlayers()[1] local R=game:GetService("ReplicatedStorage") %s return "ok"'

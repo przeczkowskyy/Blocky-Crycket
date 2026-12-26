@@ -111,9 +111,11 @@ local function odPrawej(): number
 	end
 	local prawa = hud.AbsolutePosition.X + hud.AbsoluteSize.X
 	local x = 14
-	local zebatka = hud:FindFirstChild("OptionsButton")
-	if zebatka and zebatka:IsA("GuiObject") and zebatka.Visible and zebatka.AbsoluteSize.X > 2 then
-		x = math.max(x, prawa - zebatka.AbsolutePosition.X + 12)
+	for _, nazwa in { "OptionsButton", "DailyButton" } do -- DailyButton: nagrody dzienne, na lewo od zębatki (D-354)
+		local b = hud:FindFirstChild(nazwa)
+		if b and b:IsA("GuiObject") and b.Visible and b.AbsoluteSize.X > 2 then
+			x = math.max(x, prawa - b.AbsolutePosition.X + 12)
+		end
 	end
 	local szuflada = hud:FindFirstChild("QuestDrawer")
 	if CandyOkno.telefon() and szuflada and szuflada:IsA("GuiObject") and szuflada:GetAttribute("Otwarta") == true then
