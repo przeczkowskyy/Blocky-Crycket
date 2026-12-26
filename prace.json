@@ -2,22 +2,8 @@
  "wersja": 1,
  "osoba": "pawel",
  "nazwa": "Paweł",
- "aktualizacja": "2026-12-26T11:08:09+01:00",
+ "aktualizacja": "2026-12-26T11:24:28+01:00",
  "prace": [
-  {
-   "id": "helmy-zgodnosc-ikony-2",
-   "tytul": "Helmy i tarcza wedlug ikon, runda 2",
-   "stan": "w_toku",
-   "start": "2026-12-26T11:08:09+01:00",
-   "koniec_szacowany": "2026-12-26T12:38:09+01:00",
-   "aktualizacja": "2026-12-26T11:08:09+01:00",
-   "obszary": [
-    "swiat/postacie/wynik/_zgodnosc_z_ikonami/**",
-    "swiat/postacie/helmy_ikony.py"
-   ],
-   "kto": "Claude (przeczkowskyy)",
-   "komputer": "0c03c4ec"
-  },
   {
    "id": "koty-rasy-dopracowanie",
    "tytul": "Koty ras: dopracowanie modeli do referencji",
