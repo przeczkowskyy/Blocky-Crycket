@@ -11,8 +11,9 @@ tags: [marketing, premiera, plan]
 ## Przed otwarciem gry
 - [ ] **Paweł:** gra ma ocenę treści, a konto właściciela sprawdzony wiek; bez tego Roblox nie otworzy jej dla wszystkich
 - [ ] **Paweł z Karolem:** reklama zgłoszona w Ads Managerze. Roblox sprawdza ją do 24 godzin, a nowy obrazek do 48, więc zgłoszona 26.12 ruszy zapewne dzień później. Agent poleca użyć miniatury „LVL 1 → LVL 999”: jest już na stronie gry (sprawdzone 25.12), więc jako obrazek nie czeka drugi raz. Cel, obrazki i to, kto może ją założyć: [[Wielki przegląd przed premierą (propozycja)]]
-- [x] **Karol:** odcinek 2 na TikToku o 20:01, z etykietą AI ([film](https://www.tiktok.com/@blocky.crycket.st/video/7723318821871832353))
-- [ ] **Karol:** przypięty komentarz pod odcinkiem 2 i ten sam odcinek na Instagramie (agent nie widzi, czy już tam jest)
+- [x] **Karol:** odcinek 2 na TikToku, z etykietą AI ([film](https://www.tiktok.com/@blocky.crycket.st/video/7723354906844826919), wgrany ponownie 25.12 o 22:21)
+- [ ] **Karol:** przypięty komentarz pod nowym wgraniem odcinka 2 (26.12 rano było tam 0 komentarzy) i ten sam odcinek na Instagramie (agent nie widzi, czy już tam jest)
+- [x] stara zapowiedź „coming soon” usunięta z TikToka (sprawdzone 26.12 rano)
 - [x] reklama „OUT NOW — One Hit” z okładką i opisami leży w folderze filmów (agent, 26.12 rano)
 - [x] film na stronę gry leży w folderze filmów, podfolder „Gameplay” (agent, 26.12 rano)
 - [ ] **Karol albo Paweł:** film na stronę gry wgrany w Creator Dashboard. Roblox ogląda go przed pokazaniem i nie podaje, ile to trwa, więc im wcześniej, tym lepiej. Droga i zasady: [[Zwiastun premierowy — One Hit (scenariusz, propozycja)]]
@@ -24,7 +25,7 @@ tags: [marketing, premiera, plan]
 |---|---|---|
 | od razu | wejście do gry z linku na telefonie, na koncie spoza zespołu (16+, ze sprawdzonym wiekiem); dopóki to nie działa, reszta czeka | — |
 | zaraz potem | nowe bio na TikToku i Instagramie, na Instagramie link do gry | [[Konta — zestaw startowy]] |
-| przed 18:00 | stan konta na TikToku: Profil → Menu → TikTok Studio → Account check ([opis](https://www.shortimize.com/blog/how-to-tell-if-tiktok-is-suppressing-your-video)); stara zapowiedź „coming soon” do usunięcia, bo ma 3 wyświetlenia i od premiery wprowadza w błąd (propozycja agenta) | — |
+| przed 18:00 | stan konta na TikToku: Profil → Menu → TikTok Studio → Account check ([opis](https://www.shortimize.com/blog/how-to-tell-if-tiktok-is-suppressing-your-video)) | — |
 | ok. 18:00 | reklama „OUT NOW — One Hit” na TikToku i Instagramie ([[Zwiastun premierowy — One Hit (scenariusz, propozycja)]]) | plik opisów obok filmu |
 | ok. 18:00 | promocja tej reklamy: cel „więcej wizyt na stronie”, link do gry, 5–10 € | [[Wyniki klipów]] |
 | kilka godzin po otwarciu, bez poważnych błędów | start reklamy w Roblox, mały budżet, cel „Only longer plays” | [[Wielki przegląd przed premierą (propozycja)]] |
