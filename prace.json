@@ -2,6 +2,22 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-26T07:06:40+01:00",
- "prace": []
+ "aktualizacja": "2026-12-26T11:31:47+01:00",
+ "prace": [
+  {
+   "id": "reklama-wersja-2",
+   "tytul": "Reklama One Hit, wersja 2",
+   "stan": "w_toku",
+   "start": "2026-12-26T11:31:47+01:00",
+   "koniec_szacowany": "2026-12-26T18:00:00+01:00",
+   "aktualizacja": "2026-12-26T11:31:47+01:00",
+   "obszary": [
+    "studio:Nagrania",
+    "tools/marketing/reklama_gra/**",
+    "B&C/Marketing/**"
+   ],
+   "kto": "Claude (Karol)",
+   "komputer": "3f925810"
+  }
+ ]
 }
