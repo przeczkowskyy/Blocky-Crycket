@@ -1,0 +1,21 @@
+{
+ "id": "r-20261226-205411-deed",
+ "tytul": "Pierwszy krótki film z gry: „What does 0.5% look like...”",
+ "opis_md": "13 sekund, prosto z gry, 0 kredytów. Kuźnia losuje od pierwszej klatki, wypada hełm z szansą 0,5%, kot jednym ciosem rozbija Strażnika. Koniec płynnie przechodzi w początek.\n\n- **Dlaczego taki:** profil „Fishing Deeper!” zebrał 4,85 mln wyświetleń czterema filmami w tym stylu. Nasz serial bez promocji ma na odcinek 57–624.\n- **Szanse na ekranie są prawdziwe.** Sam wynik był ustawiony na potrzeby nagrania, dlatego film pyta, a nie chwali się szczęściem.\n- **Plik do wgrania i opisy:** folder filmów Karola, podfolder Gameplay → Krotkie filmy.",
+ "kto": "Claude (Karol)",
+ "czas": "2026-12-26T20:54:11+01:00",
+ "rodzaj": "pytanie",
+ "komponenty": [
+  {
+   "typ": "notatka",
+   "cel": "Krótkie filmy z gry — jedno pytanie, jeden wynik (propozycja)",
+   "etykieta": "Przepis i lista filmów"
+  }
+ ],
+ "zrzuty": [],
+ "filmy": [
+  "film_1.mp4"
+ ],
+ "pytanie": "Czy od jutra wrzucamy codziennie jeden taki krótki film z gry, a serial raz w tygodniu?",
+ "gra": "wspolne"
+}

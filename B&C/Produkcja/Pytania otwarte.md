@@ -3127,3 +3127,13 @@ Rozstrzyga: D-354
 Szczegóły: decyzja D-354. Razem 115 Diamentów na tydzień, mniej niż paczka za 49 R$ (150). Rybki rosną z poziomem: na poziomie 12 dzień 1 daje 610, a dzień 7 3600.
 
 **Odpowiedź:** (Paweł, 26.12.2026, czat) „dodaj jeszcze wcześniej to, co zrobiliśmy, daily rewards oraz ten sklep poprawiony” — czyli (a).
+
+## 295. Karol: krótkie filmy prosto z gry — codziennie?
+- 14.12 ustaliliśmy (D-273), że rolki są generowane i filmowe, a czystej gry nie wrzucamy.
+- Profil „Fishing Deeper!” zebrał 4,85 mln wyświetleń filmami prosto z gry. Nasz serial bez promocji ma na odcinek 57–624.
+- (a) codziennie jeden krótki film z gry, serial raz w tygodniu — poleca agent; (b) próba: pięć filmów w pięć dni, potem decyzja po liczbach; (c) zostaje zasada z 14.12.
+Gra: wspolne
+
+Szczegóły: liczby, przepis i lista filmów są w [[Krótkie filmy z gry — jedno pytanie, jeden wynik (propozycja)]]. Pierwszy film, „What does 0.5% look like...”, jest gotowy w zakładce Marketing i w folderze `Roblox filmy/Gameplay/Krotkie filmy`. Koszt jednego filmu to ok. godziny pracy agenta i 0 kredytów; odcinek serialu to ok. 10 godzin, w tym noc renderu. Publikuje człowiek.
+
+**Odpowiedź:**

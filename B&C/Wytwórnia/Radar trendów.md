@@ -65,4 +65,5 @@ Nie sprawdziłem mechaniki gry **100 Miles Down the River** (39–66 tys., +50% 
 Wersja z 19.11.2026: rozdział „Rynek 19.11.2026 i decyzja biznesowa” w [[Diagnoza 2026-11-19 — prostota i szansa na hit]].
 
 ## Powiązane
+- [[Krótkie filmy z gry — jedno pytanie, jeden wynik (propozycja)]] (26.12: gra „Fishing Deeper!” po 8 dniach ma 1730 osób naraz dzięki filmom na TikToku)
 - [[00 Wytwórnia pomysłów]] · [[Mózg — zasady hitu Roblox]] · [[Rozbiór hitów — listopad 2026]] · [[Rynek Roblox i konkurencja]]

@@ -6,6 +6,15 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-26 20:55 · Claude Code u Karola (marketing: pierwszy krótki film z gry i porównanie z profilem, który łapie zasięg; w grze nic się nie zmieniło)
+- **Karol na czacie (ok. 20:35):** „Coś nam nie idzie dobrze kontent i Viral. Inny profil robi losowe filmiki i idzie w viral”.
+- **Co pokazały liczby:** profil gry „Fishing Deeper!” zebrał w 5 dni 4,85 mln wyświetleń czterema filmami, które powtarzają jeden pomysł („jakie mam szczęście?”). Nasz serial bez promocji ma na odcinek 57–624.
+- **Rada agenta:** codziennie jeden krótki film z gry, serial raz w tygodniu. Wymaga to zmiany zasady z 14.12 (D-273), więc czeka na odpowiedź Karola (pytanie 295).
+- **Pierwszy film gotowy:** „What does 0.5% look like...” (13 s): kuźnia losuje, wypada hełm z szansą 0,5%, kot jednym ciosem rozbija Strażnika. Prawdziwe nagrania i prawdziwe szanse, 0 kredytów. Jest w folderze filmów Karola i w zakładce Marketing.
+- **Odcinek 3 serialu** jest na TikToku od 19:54 (wgrał Karol).
+- **Odcinek 4:** Karol zlecił obraz na jutro (20:26). Agent buduje postacie i ujęcia, render w nocy.
+- **Pliki:** [[Krótkie filmy z gry — jedno pytanie, jeden wynik (propozycja)]], [[Wyniki klipów]], [[Pytania otwarte]], [[Filmy z Roblox Studio — jak je robimy]], [[00 Marketing]], [[Radar trendów]], [[Zadania]], `tools/marketing/reklama_gra/`.
+
 ## 2026-12-26 17:00 · Claude Code u Karola (nowa wersja 2399 wgrana do Roblox; gra zostaje prywatna)
 - **Karol na czacie (ok. 16:06):** „Tak wgrywaj. Potem przepatrzymy sobie z testerami nowe rzeczy i będziemy pewnie publikować cała parą”. Wersja 2399 jest w Roblox od 16:48 i zastępuje 2359.
 - **Co jest nowe dla testerów:** sklep z trzema miksturami i mocniejszy VIP (D-353), nagrody dzienne (D-354), pięć poprawek z telefonu Karola, 13 hełmów według ikon i ekwipunek pod Tab (D-355).

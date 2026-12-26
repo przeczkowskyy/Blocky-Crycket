@@ -92,4 +92,5 @@ Zapowiedź gry, ok. 18 s, pion, ten sam lektor („Arthur”), wygląd z odcinka
 - Zapowiedzi i premiera: https://www.tubefilter.com/?p=187705 (sierpień 2025), https://rowatcher.com/news/how-to-launch-a-roblox-game-in-2026-the-pre-launch-playbook (bez źródeł), https://create.roblox.com/docs/production/promotion/experience-events
 
 ## Powiązane
+- [[Krótkie filmy z gry — jedno pytanie, jeden wynik (propozycja)]] (dopisane 26.12: przykład profilu, który w 5 dni zebrał 4,85 mln wyświetleń)
 - [[00 Marketing]] · [[Formaty klipów]] · [[Seria z historią — Zamknięte bramy (propozycja)]] · [[Radar trendów]] · [[Algorytm Roblox 2026 — weryfikacja w źródłach]]

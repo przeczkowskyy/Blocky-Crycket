@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Montaż reklamy z nagrań gry (60 kl./s, 1080 × 1920). Lista cięć i napisy: moduł edl.py (UJECIA, PLAN, CZAS, SCIEZKA).
+"""Montaż reklamy z nagrań gry (60 kl./s, 1080 × 1920). Lista cięć i napisy: moduł edl.py (UJECIA, PLAN, CZAS, SCIEZKA),
+a dla innego filmu moduł ze zmiennej BC_EDL (np. BC_EDL=klip_beben).
 
     python -B montaz_gra.py <wyjscie.mp4> [--klatka s plik.jpg …] [--od s] [--do s] [--procesy 3] [--bez-dzwieku]
 Czas źródła liczy się z paska czasu u dołu nagrania (24 pola: biel, 22 bity ms zegara gry, czerń), więc cięcia trafiają
 w zdarzenia z dziennika niezależnie od opóźnienia nagrywarki.
 """
+import importlib
 import json
 import math
 import os
@@ -25,6 +27,7 @@ NAGR = os.path.join(M, "nagrania", "outnow")
 ROB = os.path.join(M, "robocze", "reklama_gra")       # kawałki filmu i tabele barw: poza repozytorium
 os.makedirs(ROB, exist_ok=True)
 KL, SZ, WY = 60, 1080, 1920
+EDL = os.environ.get("BC_EDL", "edl")
 CZ = os.path.join(REPO, "assets", "fonts", "LuckiestGuy-Regular.ttf")
 LOGO = os.path.join(REPO, "assets", "processed", "LogoCatcraftia.png")
 BIALY, ZOLTY, CZERW, NIEB = (255, 250, 240), (255, 214, 64), (255, 84, 66), (140, 226, 255)
@@ -347,7 +350,7 @@ def zrodlo(u, t):
 
 def kawalek(arg):
     f0, f1, cel = arg
-    import edl as e
+    e = importlib.import_module(EDL)
     cmd = ["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", "%dx%d" % (SZ, WY), "-r", str(KL), "-i", "-",
            "-c:v", "libx264", "-preset", "fast", "-crf", "16", "-pix_fmt", "yuv420p", "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709", cel]
     p = subprocess.Popen(cmd, stdin=subprocess.PIPE, creationflags=NW)
@@ -368,7 +371,7 @@ def kawalek(arg):
 
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
-    import edl as e
+    e = importlib.import_module(EDL)
     a = sys.argv[1:]
     if "--klatka" in a:
         i = a.index("--klatka")
@@ -388,7 +391,7 @@ def main():
             info(u["plik"])
     f0, f1 = int(round(od * KL)), int(round(do * KL))
     ciecia = sorted({f0, f1} | {int(round(u["od"] * KL)) for u in e.UJECIA if f0 < u["od"] * KL < f1})
-    tmp = os.path.join(ROB, "_kaw")
+    tmp = os.path.join(ROB, "_kaw" + ("" if EDL == "edl" else "_" + EDL))
     os.makedirs(tmp, exist_ok=True)
     zad = [(x, y, os.path.join(tmp, "k_%05d_%05d.mp4" % (x, y))) for x, y in zip(ciecia, ciecia[1:])]
     # --tylko 10.9-12,33-37: tylko kawałki z tych zakresów, reszta z poprzedniego przebiegu

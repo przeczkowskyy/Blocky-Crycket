@@ -84,7 +84,7 @@ tags: [marketing, film, roblox, studio, know-how, pipeline]
 
 ## Oddanie
 - Film idzie do Karola plikiem na telefon, a w [[Panel zespołu|panelu]] powstaje raport z filmem i planszą klatek.
-- **Wersja do publikacji** trafia do folderu filmów Karola `OneDrive\Dokumenty\Roblox filmy\` (Karol 21.12.2026): podfoldery `Lore` (seria z historią), `Reklamy` (zapowiedzi, zwiastuny), `Gameplay`; obok filmu okładka (`… - okladka.jpg`) i plik opisów (`… - opisy.txt`: opis na TikToka, opis na Instagram z hakiem w pierwszej linijce, pierwszy komentarz, kroki publikacji, etykieta AI, pora). `Konto\` ma awatar i dane profilu. Folder jest w OneDrive, więc Karol ma go od razu na telefonie.
+- **Wersja do publikacji** trafia do folderu filmów Karola `OneDrive\Dokumenty\Roblox filmy\` (Karol 21.12.2026): podfoldery `Lore` (seria z historią), `Reklamy` (zapowiedzi, zwiastuny), `Gameplay` i `Serial` (każdy odcinek w osobnym folderze, Karol 26.12.2026); obok filmu okładka (`… - okladka.jpg`) i plik opisów (`… - opisy.txt`: opis na TikToka, opis na Instagram z hakiem w pierwszej linijce, pierwszy komentarz, kroki publikacji, etykieta AI, pora). `Konto\` ma awatar i dane profilu. Folder jest w OneDrive, więc Karol ma go od razu na telefonie.
 - W kolejce zakładki Marketing film zostaje pod jednym wpisem; nowa wersja podmienia plik, a opis dostaje dopisek, co się zmieniło.
 - Akceptuje i publikuje człowiek. Pochwała na czacie nie jest akceptacją w kolejce.
 - Obraz jest w całości naszą grą; etykieta AI w kolejce jest włączona z powodu lektora z generatora i człowiek może ją zdjąć.
@@ -136,6 +136,13 @@ Tak powstały reklama „One Hit” i film na stronę gry ([[Zwiastun premierowy
 
 - **Czas (26.12):** 48 ujęć w ok. 50 minut, montaż i poprawki obu filmów ok. 35 minut. Skrypty powstały wcześniej, w nocy; ich czasu nie zmierzyliśmy.
 - **Kontrola:** stykówka co pół sekundy z gotowego pliku, szukanie pojedynczych błędnych klatek (`migniecia.py`), głośność i długość.
+
+### Trzecia metoda: krótki film z gotowych nagrań (26.12.2026)
+- **Po co:** jedno pytanie na ekranie, losowanie od pierwszej klatki, wynik na końcu, pętla. Bez nowych nagrań powstaje w ok. godzinę i kosztuje 0 kredytów. Przepis i lista filmów: [[Krótkie filmy z gry — jedno pytanie, jeden wynik (propozycja)]].
+- **Układ:** tytuł zwykłą czcionką na rozmytym pasku u góry, okno z grą pośrodku, dół wolny na opis TikToka. Ma wyglądać jak nagranie gracza, nie jak reklama.
+- **Narzędzie:** ten sam montaż co reklama z gry, z osobną listą cięć (`BC_EDL=klip_beben`). Drabinka rzadkości zapala się równo z bębnem kuźni, bo skrypt odczytuje kolor okienka z nagrania.
+- **Prawda na ekranie:** szanse są z kodu gry. Gdy wynik był ustawiony na potrzeby nagrania, tytuł pyta („What does 0.5% look like...”), a nie chwali się szczęściem.
+- **Dwa pliki:** z naszą muzyką (gotowy do wrzucenia) i bez muzyki (gdy Karol dodaje dźwięk w aplikacji).
 
 ## Nowy film — ściąga
 1. Scenariusz w tabeli → kontrola logiki i faktów → akceptacja człowieka.

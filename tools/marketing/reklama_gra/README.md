@@ -52,6 +52,14 @@ python -B arkusz_filmu.py b.jpg out.mp4 196 10 0:18.5:0.5             # stykówk
 python -B migniecia.py out.mp4 216 384                  # błędne pojedyncze klatki
 ```
 
+## Krótki film z gotowych nagrań
+Zmienna `BC_EDL` wybiera listę cięć (domyślnie `edl`); każda lista ma własny folder kawałków w `robocze`. Pierwszy film: „What does 0.5% look like...” (13 s).
+```
+python -B beben.py r2_kuznia_5                          # raz: która rzadkość stoi w okienku bębna (z barw nagrania)
+python -B klip_beben.py dzwiek ; python -B klip_beben.py dzwiek --muzyka    # dwie ścieżki: same efekty i z muzyką
+BC_EDL=klip_beben python -B montaz_gra.py film.mp4      # ok. 100 s; drugą ścieżkę podmienia ffmpeg z -c:v copy
+```
+
 ## Na czym łatwo się potknąć
 - **Kolory.** Studio zapisuje obraz w BT.709 bez oznaczenia w pliku, a ffmpeg bez oznaczenia czyta go jak BT.601: rudy kot robi się
   oliwkowy, a trawa żółta. Odczyt wymusza `montaz_gra.BARWY`. Sprawdzian: wstążka „VICTORY!” ma w kodzie barwę 200, 132, 24.
