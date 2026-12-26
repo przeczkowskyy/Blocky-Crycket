@@ -2,22 +2,8 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-26T22:49:10+01:00",
+ "aktualizacja": "2026-12-26T22:59:28+01:00",
  "prace": [
-  {
-   "id": "kocia-armia-pomysl",
-   "tytul": "Kocia armia: pomysl i pokaz pierwszej minuty",
-   "stan": "w_toku",
-   "start": "2026-12-26T22:44:43+01:00",
-   "koniec_szacowany": "2026-12-26T23:44:43+01:00",
-   "aktualizacja": "2026-12-26T22:44:43+01:00",
-   "obszary": [
-    "B&C/Wytwórnia/**",
-    "swiat/armia/**"
-   ],
-   "kto": "Claude (Karol)",
-   "komputer": "3f925810"
-  },
   {
    "id": "serial-odcinek-4",
    "tytul": "Serial: odcinek 4, obraz",
