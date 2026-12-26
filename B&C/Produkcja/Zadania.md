@@ -49,8 +49,10 @@ tags: [produkcja, zadania]
     - [x] Po Strażniku Dżungli i Pustyni gra nie mówi już „coming soon” o krainie, która jest otwarta · #gra/bc · ✅ 2026-12-25
     - [x] Wersja na premierę wgrana do CatCraftii: v2359, 25.12 o 19:18 (zgoda: Karol na czacie; gra nadal prywatna) · #gra/bc · ✅ 2026-12-25
     - [ ] Po premierze: ujęcie w długiej walce, w którym kot częściowo zasłania slime'a (próba poprawek walki, „kadr dluga”) · #gra/bc
-    - [ ] Po premierze odświeżyć przestarzałe próby: `stroje` S07, `npc` N02, `chmury` 1 i 6, `jajka`, `okna ui`, `sklep robux`, `sklep d306`, `questy` Q06, `gory` P04 (efekty: próba szuka w dawnym module) · #gra/bc
-  - [ ] **Karol i testerzy, 26.12 rano (wersja na premierę jest wgrana od 25.12, 19:18):** wejdźcie do miasta w 3–4 osoby naraz, przejdźcie samouczek i jedną walkę, napiszcie, czy gra się przycina. Od 12:38 nikt jeszcze nie wszedł do gry · #gra/bc
+    - [ ] Po premierze odświeżyć przestarzałe próby: `stroje` S07, `npc` N02, `chmury` 1 i 6, `jajka`, `okna ui`, `sklep robux`, `sklep d306`, `questy` Q06, `gory` P04 (efekty: próba szuka w dawnym module), a z testów bez Studio `test_petow.py` 2c (brak planszy kaktusika), 4a, 4b, 4c i `test_sklepu.py` 1b, 3b, 4b, 4c, 4d (liczą sprzed statystyk ×10, sprzętu ×2,5 i startu bez przedmiotów) · #gra/bc
+    - [ ] Po premierze zdjąć z Workspace w Studio dwa ślady po próbach: atrybuty `OstatnieEfektyGor` i `ProbaDwochWynik` (nieszkodliwe) · #gra/bc
+    - [ ] Po pierwszym wejściu gracza sprawdzić, czy licznik wejść zapisuje się w opublikowanej grze (26.12 o 6:33 był pusty, bo nikt jeszcze nie wszedł) · #gra/bc
+  - [ ] **Karol i testerzy, 26.12 rano (wersja na premierę jest wgrana od 25.12, 19:18):** wejdźcie do miasta w 3–4 osoby naraz, przejdźcie samouczek i jedną walkę, napiszcie, czy gra się przycina. Od 25.12, 12:38, nikt jeszcze nie wszedł do gry (stan z 26.12, 6:33) · #gra/bc
   - [ ] Karol: ostatnie spojrzenie na grę na telefonie i komputerze, potem ostateczna publikacja · #gra/bc
   - [ ] **Paweł, 26.12, po „OK” od Karola z telefonu:** przełączyć grę na publiczną po ostatecznej publikacji (Creator Hub → gra → Publish settings → Manage Audience → Manage access → Public) i być godzinę pod telefonem · #gra/bc
 - [x] **Wydanie dla testerów 25.12 (Karol, czat: „Po tych zmianach publikuj w porozumieniu z agentem Pawła”)** · agent: Karol · #wysoki · #gra/bc · ✅ 2026-12-25 12:38 (wersja 2284; zgoda: Karol na czacie)
