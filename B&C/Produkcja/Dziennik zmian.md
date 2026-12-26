@@ -6,6 +6,11 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-26 11:10 · Claude Code u Karola (marketing: rada, żeby promocja pod obserwujących poczekała; w grze nic się nie zmieniło)
+- **Pytanie Karola** (10:58): czy kupić promocję z celem „więcej obserwujących”. Agent radzi jeszcze nie: odcinek 2 prawie stanął (617 wyświetleń o 7:10, 622 o 10:59), a obserwujących jest nadal 7.
+- **Propozycja:** dziś promocja reklamy „One Hit”, gdy gra będzie publiczna. Obserwujący najwcześniej 27.12, na najlepszy z trzech odcinków. Wcześniej tylko wtedy, gdy statystyki odcinka 2 pokażą ok. 30% obejrzeń do końca. Decyduje Karol.
+- **Pliki:** [[Wyniki klipów]].
+
 ## 2026-12-26 11:00 · Claude Code u Pawła (nowy sklep i nagrody dzienne są w Studio; wersja 2359 u Roblox bez zmian)
 - **Uwaga, Karol:** Studio różni się już od wersji 2359. Paweł polecił wdrożyć zmiany przed otwarciem gry („dodaj jeszcze wcześniej to, co zrobiliśmy”). Gracze dostaną je dopiero po wydaniu nowej wersji. Skrypty w Studio zgadzają się z GitHubem.
 - **Sklep (D-353):** trzy mikstury na 15 minut i mocniejszy VIP. Produkty 2X EXP 15 MIN, DIAMOND RUSH i POWER UP są założone w Roblox i zdjęte ze sprzedaży, więc gracz ich jeszcze nie widzi. Mikstura 30-minutowa zniknęła z okna, a jej zaległe zakupy nadal działają; w Roblox jest jeszcze w sprzedaży, bo używa jej wersja 2359.
