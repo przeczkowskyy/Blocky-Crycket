@@ -2,21 +2,6 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-26T16:14:12+01:00",
- "prace": [
-  {
-   "id": "wydanie-26-12",
-   "tytul": "Wgranie nowej wersji CatCraftii (Karol: tak)",
-   "stan": "w_toku",
-   "etap": "Proby i wgranie",
-   "start": "2026-12-26T16:08:01+01:00",
-   "koniec_szacowany": "2026-12-26T16:44:12+01:00",
-   "aktualizacja": "2026-12-26T16:14:12+01:00",
-   "obszary": [
-    "studio:StanGracza"
-   ],
-   "kto": "Claude (Karol)",
-   "komputer": "3f925810"
-  }
- ]
+ "aktualizacja": "2026-12-26T16:51:49+01:00",
+ "prace": []
 }
