@@ -6,6 +6,14 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-26 22:50 · Claude Code u Pawła (26 kapeluszy według ikon gotowych do oceny; w grze nic się nie zmieniło)
+- **Zlecenie Pawła (czat):** „to przerob te 26 kapeluszy na nowe”: 20 nakryć z rondem i 6 nakryć głowy z Pustyni.
+- **Gotowe:** 25 modeli zbudował agent, Kapelusz Kosmicznego Arcykota (Unique) mocniejszy model. Plansza: `swiat/postacie/wynik/_zgodnosc_z_ikonami/kapelusze_26.jpg` (ikona, dziś w grze, nowy z przodu, nowy z boku).
+- **Sprawdzone w Blenderze na 7 rasach:** nic nie przebija kapeluszy poza szlafmycą i turbanem zaklinacza (ok. 0,02 studa, aureola półboga i róg demona).
+- **Niesprawdzone:** barwy w świetle gry i ruch planet Arcykota w Play. To po zgodzie Pawła na podmianę.
+- **Dalej:** 33 hełmy ze starą formą, partiami, każda najpierw na planszy.
+- **Pliki:** `swiat/postacie/helmy_ikony.py`, `helmy_ikony_2.py`, `helmy_ikony_2_c.py`, `helmy_ikony_2_unique.py`, `helmy_ikony_2_blender.py`, [[Zadania]].
+
 ## 2026-12-26 22:10 · Claude Code u Karola (ostatnie poprawki przed premierą: zakupy za Robuxy, muzyka, telefon; w Studio i na GitHubie, wersja 2399 u graczy bez zmian)
 - **Karol przejrzał grę na telefonie** i podał ostatnie uwagi: „To są ostatnie prawie poprawki przed puszczeniem — zakupy muszą działać perfekcyjnie”. Wszystkie są zrobione w Studio. Gracze dostaną je z następną wersją, na jej wgranie czekamy na zgodę Karola.
 - **Pokaz po każdym zakupie:** pełny ekran, ikona, dźwięk i konfetti. Set i STARTER PACK najpierw się otwierają („OPEN!”), potem jednym przyciskiem zakłada się wszystko („WEAR IT ALL!”).

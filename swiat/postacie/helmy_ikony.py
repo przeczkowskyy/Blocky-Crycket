@@ -736,6 +736,14 @@ def przedmiot_nowy(Z, iid):
     nowy["paleta"] = d["paleta"]
     zostaja = [] if d.get("swiec_nowe") else [c for c in nowy["czesci"] if c["siatka"] != S]
     nowy["czesci"] = _lzej(d["czesci"], d.get("lzej", 1.0)) + zostaja
+    for n, kolor in d.get("neon", {}).items():                # barwa świecenia z ikony
+        nowy["siatki"][n] = dict(nowy["siatki"][n], neon=kolor)
+        if ((nowy.get("efekty") or {}).get("czesci") or {}).get(n):
+            nowy["efekty"]["czesci"][n]["neon"] = kolor
+    for n, r in d.get("ruch", {}).items():                    # części ruchome Unique na nowych miejscach
+        nowy["siatki"][n] = dict(nowy["siatki"][n], ruch=r)
+    for n, b in d.get("budzety", {}).items():
+        nowy["siatki"][n] = dict(nowy["siatki"][n], budzet=b)
     if "zakrywa" in d:
         nowy["zakrywa"] = list(d["zakrywa"])
     if d.get("zaczepy") and nowy.get("efekty"):
@@ -883,7 +891,7 @@ def rasy(ids):
         for w, i in enumerate(ids):
             im.paste(Image.open(os.path.join(CACHE, "%s_r_%s_34.png" % (i, rasa))).convert("RGB").resize((K, K)), (c * K, w * (K + 26) + 26))
             d.text((c * K + 6, w * (K + 26) + 3), (HELMY[i][2] + " · " if c == 0 else "") + rasa, font=_czcionka(15), fill=(30, 30, 40))
-    wyj = os.path.join(WYNIK, "rasy_nowe_v2.jpg")
+    wyj = os.path.join(WYNIK, "rasy_26.jpg" if _seria(ids) else "rasy_nowe_v2.jpg")
     im.save(wyj, quality=90)
     print(wyj)
 
@@ -907,21 +915,24 @@ def plansza(ids=None):
             chodz(json.load(open(os.path.join(TU, f), encoding="utf-8")))
     K, G = 480, 56
     W = 4 * K + 40
-    tarcza = ids == list(HELMY)
+    tarcza = ids == list(HELMY)[:13]
     im = Image.new("RGB", (W, 120 + (len(ids) + tarcza) * (K + G)), (244, 241, 234))
     d = ImageDraw.Draw(im)
-    d.text((20, 14), "Hełmy i tarcza według ikon: teraz w grze i nowe modele", font=_czcionka(38, True), fill=(30, 30, 40))
+    d.text((20, 14), "Nakrycia głowy według ikon: dziś w grze i nowe modele" if _seria(ids) else "Hełmy i tarcza według ikon: teraz w grze i nowe modele", font=_czcionka(38, True), fill=(30, 30, 40))
     for c, t in enumerate(("IKONA (bez zmian)", "TERAZ W GRZE", "NOWY — przód", "NOWY — 3/4")):
         d.text((20 + c * K + 10, 76), t, font=_czcionka(26, True), fill=(120, 40, 140) if c > 1 else (90, 90, 100))
     for w, iid in enumerate(ids):
         y = 120 + w * (K + G)
         d.text((24, y + 6), "%d. %s  (%s)" % (w + 1, HELMY[iid][2], iid), font=_czcionka(28, True), fill=(30, 30, 40))
-        ik = Image.open(os.path.join(REPO, kat[iid])).convert("RGBA")
-        ik = ik.crop(ik.getchannel("A").point(lambda a: 255 if a > 20 else 0).getbbox())
-        r = (K - 60) / float(max(ik.size))
-        ik = ik.resize((int(ik.width * r), int(ik.height * r)), Image.LANCZOS)
         d.rectangle((20, y + G - 8, 20 + K - 8, y + G - 8 + K - 8), fill=(214, 224, 236))
-        im.paste(ik, (20 + (K - 8 - ik.width) // 2, y + G - 8 + (K - 8 - ik.height) // 2), ik)
+        if iid in kat:
+            ik = Image.open(os.path.join(REPO, kat[iid])).convert("RGBA")
+            ik = ik.crop(ik.getchannel("A").point(lambda a: 255 if a > 20 else 0).getbbox())
+            r = (K - 60) / float(max(ik.size))
+            ik = ik.resize((int(ik.width * r), int(ik.height * r)), Image.LANCZOS)
+            im.paste(ik, (20 + (K - 8 - ik.width) // 2, y + G - 8 + (K - 8 - ik.height) // 2), ik)
+        else:
+            d.text((60, y + G + K // 2 - 40), "brak ikony", font=_czcionka(34, True), fill=(90, 90, 100))
         for c, n in enumerate(("teraz_34", "nowy_przod", "nowy_34"), 1):
             p = os.path.join(CACHE, "%s_%s.png" % (iid, n))
             im.paste(Image.open(p).convert("RGB").resize((K - 8, K - 8), Image.LANCZOS), (20 + c * K, y + G - 8))
@@ -935,7 +946,7 @@ def plansza(ids=None):
         for c, (nr, t) in enumerate(((0, ""), (2, "w grze, 3/4"), (1, "w grze, lico"), (3, "w grze, bok"))):
             im.paste(pod.crop((nr * b, 0, (nr + 1) * b, b)), (20 + c * K, y + G - 8))
             d.text((28 + c * K, y + G - 4), t, font=_czcionka(20), fill=(90, 90, 100))
-    wyj = os.path.join(WYNIK, "porownanie_v2.jpg")
+    wyj = os.path.join(WYNIK, "porownanie_26.jpg" if _seria(ids) else "porownanie_v2.jpg")
     im.save(wyj, quality=88)
     print(wyj, im.size)
 
@@ -963,6 +974,20 @@ def wdroz(etap, ids, reszta=()):
             ZR.main()
     finally:
         sys.argv = stary_argv
+
+
+def _dopnij():
+    """Seria druga (helmy_ikony_2.py): nowe wpisy do HELMY."""
+    from swiat.postacie import helmy_ikony_2 as H2
+    HELMY.update(getattr(H2, "HELMY", {}))
+
+
+def _seria(ids):
+    from swiat.postacie import helmy_ikony_2 as H2
+    return all(i in H2.HELMY for i in ids)
+
+
+_dopnij()
 
 
 def main(argv):
