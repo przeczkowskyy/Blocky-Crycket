@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-27T00:15:18+01:00",
+ "aktualizacja": "2026-12-27T00:27:54+01:00",
  "prace": [
   {
    "id": "kocia-armia-gra",
@@ -29,22 +29,6 @@
    "obszary": [
     "swiat/serial_film/**",
     "B&C/Marketing/**"
-   ],
-   "kto": "Claude (Karol)",
-   "komputer": "3f925810"
-  },
-  {
-   "id": "wydanie-27-12",
-   "tytul": "Wgranie nowej wersji CatCraftii (Karol: tak)",
-   "stan": "w_toku",
-   "etap": "wgrywanie nowej wersji",
-   "start": "2026-12-26T23:52:34+01:00",
-   "koniec_szacowany": "2026-12-27T00:40:18+01:00",
-   "aktualizacja": "2026-12-27T00:15:18+01:00",
-   "obszary": [
-    "studio:CatCraftia",
-    "swiat/dzwiek_gra",
-    "assets/audio"
    ],
    "kto": "Claude (Karol)",
    "komputer": "3f925810"
