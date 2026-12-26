@@ -19,9 +19,10 @@ tags: [produkcja, zadania]
   - [x] Pigułki DEMIGOD, WARRIOR i MAGE bez dziur, napis „5 EGGS” w całości — w Studio · #gra/bc · ✅ 2026-12-26
   - [x] Dotknięcie wnętrza okna już go nie zamyka (sklep, INDEX i pozostałe okna tej ramy) — w Studio · #gra/bc · ✅ 2026-12-26
   - [x] Muzyka świąteczna wyłączona — w Studio · #gra/bc · ✅ 2026-12-26
-  - [ ] Powtórka próby walk (raz 110 ze 111; Studio Karola wylogowane 26.12 o 22:13) · #gra/bc
-  - [ ] „Tak” Karola na wgranie tej wersji do Roblox · #gra/bc
-  - [ ] „Tak” Karola na wgranie zwykłej muzyki walki i Strażnika (bez niej w walce gra przyciszona muzyka krainy) · #gra/bc
+  - [x] Powtórka próby walk: 111 na 111 · #gra/bc · ✅ 2026-12-27
+  - [x] Wgranie tej wersji do Roblox — wersja 2424, 27.12 0:24, „tak” Karola na czacie 26.12; gra nadal prywatna · #gra/bc · ✅ 2026-12-27
+  - [ ] Karol z testerami: przejście wersji 2424 na telefonach i jeden prawdziwy zakup za Robuxy · Karol · #gra/bc
+  - [x] Muzyka zwykłej walki i walki ze Strażnikiem: „tak” Karola 26.12, wgrana, w grze od wersji 2424 · #gra/bc · ✅ 2026-12-27
 - [ ] **Sklep: trzy mikstury i mocniejszy VIP (D-353), nagrody dzienne (D-354)** · agent Pawła · #wysoki · #gra/bc
   - [x] Makieta, ikony, kod i testy bez Studio — kod czeka na komputerze Pawła · #gra/bc · ✅ 2026-12-26
   - [x] Wersja bez 2X FISH (Paweł: „A”, pytanie 292) · #gra/bc · ✅ 2026-12-26
@@ -53,7 +54,7 @@ tags: [produkcja, zadania]
   - [x] Czapki od nowa: gładki model z Blendera zamiast klocków (uwaga Karola) — w Studio · #gra/bc · ✅ 2026-12-24
   - [x] Mniejsze efekty: Overhead Smash, Shield Bash, Wild Claws, Sky Blade, Bell Slam — w Studio · #gra/bc · ✅ 2026-12-24
   - [x] Świąteczne wersje muzyki (miasto, sześć krain, walka, boss) i własna muzyka Gór — pliki wgrane i zatwierdzone przez Roblox (Karol: „Ekstrą są - wgrywaj”), w Studio · #gra/bc · ✅ 2026-12-25
-  - [ ] Zwykła muzyka walki na czas po 7 stycznia: plik gotowy (`assets/audio/arkusz/muzyka_arkusz_b.ogg`), wgranie po wyraźnym „tak” Karola; bez niego w walkach zagra przyciszona muzyka krainy · #gra/bc
+  - [x] Zwykła muzyka walki: wgrana jako `assets/audio/arkusz/muzyka_arkusz_f.ogg`, w grze od wersji 2424 · #gra/bc · ✅ 2026-12-27
   - [ ] Portrety pięciu potworów Gór w walce (Karol: „Ostatni boss nie ma ikony”) — obrazy gotowe w `swiat/test_walki2/ikony`, wgrywa **Paweł** (Karol 24.12: „on wrzuci”): zgoda na ten folder w Studio, potem agent: `ikony_potworow.py wgraj` i moduł `IkonyPotworow` do Studio · #gra/bc
   - [ ] Ikona gry w czapce Mikołaja — Karol wybrał wersję 3, wgrywa **Paweł** (gra jest na koncie Pawła): `assets/makiety/miniatura/ikona_gry_swieta_v1_512.png` · #gra/bc
   - [ ] Po 6 stycznia 2027 przywrócić zwykłą ikonę gry (`assets/makiety/miniatura/ikona_gry_v1.jpg`); śnieg, choinka i czapki znikają same · #gra/bc

@@ -6,6 +6,15 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-27 00:30 · Claude Code u Karola (nowa wersja CatCraftii wgrana: 2424, gra nadal prywatna)
+- **Karol na czacie (26.12, 22:57):** „Tak wgrywaj” — zgoda na wgranie wersji i na dwa utwory do walki.
+- **Wersja 2424 (27.12, 0:24)** ma wszystkie poprawki z 26.12: pokaz po każdym zakupie za Robuxy, paczki jajek, blokadę setu innej klasy, telefon Mistrza Gier i zwykłą muzykę zamiast świątecznej.
+- **Nowa muzyka:** osobny utwór w zwykłej walce i osobny w walce ze Strażnikiem. Wgrany jest nowy plik tylko z tymi dwoma utworami. Drugie utwory Bagna i Dżungli nie są wgrane, bo nie ma na nie zgody.
+- **Sprawdzone:** próba walk 111 na 111 (także chodzenie po odrodzeniu, które wcześniej raz nie wyszło), muzyka w obu rodzajach walk i jej zapętlenie, próba wersji dla graczy 14 na 14.
+- **Nie sprawdzone:** prawdziwy zakup za Robuxy, ta wersja na prawdziwym telefonie i głośność nowej muzyki na słuch.
+- **Dalej:** rano wspólna grupa i przeniesienie gry ([[Wspólna grupa Roblox — instrukcja krok po kroku]]), potem ocena treści, próba na telefonach i otwarcie.
+- **Pliki:** `assets/audio/arkusz/muzyka_arkusz_f.*`, `swiat/dzwiek_gra/`, [[Zadania]], `DOKUMENTACJA.md`.
+
 ## 2026-12-26 23:35 · Claude Code u Karola (Kocia armia: Karol zagrał w demo i zlecił budowę w Roblox; w Blocky & Crycket nic się nie zmieniło)
 - **Karol na czacie:** animacje świetne, styl fajny, ale początek za prosty, otwieranie bez poczucia postępu i odkurzacza nie dało się zaatakować. Zlecił budowę prywatnej gry w Roblox według sprawdzonych zasad i trendu (D-358).
 - **Odpowiedź na pytanie 296** wpisana, uwagi zapisane w lekcjach.

@@ -1,0 +1,17 @@
+{
+ "id": "r-20261227-002808-e491",
+ "tytul": "Wersja 2424 wgrana, rano wspólna grupa",
+ "opis_md": "**W skrócie:** wersja 2424 jest wgrana (27.12, 0:24). Gra jest nadal prywatna, widzą ją testerzy.\n\n**Co nowego dla testerów:**\n- Pokaz z dźwiękiem po każdym zakupie za Robuxy, paczki 5 i 10 jajek z otwieraniem trzech naraz.\n- Setu innej klasy nie da się kupić.\n- Nowa plansza Mistrza Gier na telefonie, „!” przy darmowym losowaniu.\n- Bez muzyki świątecznej. Zwykła walka i walka ze Strażnikiem mają własne utwory.\n\n**Sprawdzone:** próba walk 111 na 111, próba wersji dla graczy 14 na 14.\n\n**Nie sprawdzone:** prawdziwy zakup za Robuxy i ta wersja na prawdziwym telefonie.\n\n**Paweł, rano 27.12 (razem z Karolem):**\n1. Założenie wspólnej grupy i przeniesienie gry. Kroki są w notatce „Wspólna grupa Roblox — instrukcja krok po kroku”.\n2. Sprawdzenie wieku na Twoim koncie.\n3. Ocena treści: CatCraftia → Publish settings → Content ratings → „Get a rating”.\n\nDo przeniesienia lepiej nic nie zmieniać w Studio ani w ustawieniach gry: zmiany zrobione w trakcie przepadają.",
+ "kto": "Claude (Karol)",
+ "czas": "2026-12-27T00:28:08+01:00",
+ "rodzaj": "informacja",
+ "komponenty": [
+  {
+   "typ": "notatka",
+   "cel": "B&C/Technika/Wspólna grupa Roblox — instrukcja krok po kroku.md",
+   "etykieta": "Instrukcja grupy"
+  }
+ ],
+ "zrzuty": [],
+ "gra": "bc"
+}
