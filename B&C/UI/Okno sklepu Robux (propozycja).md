@@ -69,7 +69,8 @@ Polecenie Pawła z 8.12 (czat z agentem): ostatnie okno z lewych przycisków HUD
   - Karta setu: zakładki WARRIOR / SCOUT / MAGE (pierwsza klasa gracza), baner z kotkiem i kwadraciki części. Najechanie albo stuknięcie pokazuje kartę przedmiotu z ocenami F.
   - Obrys: ciemna linia wokół całego pola okna (`CandyRama.obrysPola`) i całej karty setu. Ikona części zajmuje 62% kwadratu.
   - Pozycja bez produktu w Roblox ma szary przycisk COMING SOON.
-- [x] Produkty w Roblox: jajko x1 / x5 / x10 i karnet Demigod (24.12, zgoda Pawła), wyłączone ze sprzedaży. Zakłada je i przełącza sprzedaż `tools/produkty_roblox.py`, numery są w `src/shared/SklepRobuxDane.luau`.
+- [x] 2026-12-26: jajka, Demigod i trzy sety są w sprzedaży (zgoda Pawła 25.12, prośba Karola 26.12). Trzy nowe mikstury czekają na wydanie nowej wersji.
+- [x] Produkty w Roblox: jajko x1 / x5 / x10 i karnet Demigod (24.12, zgoda Pawła), do 26.12 wyłączone ze sprzedaży. Zakłada je i przełącza sprzedaż `tools/produkty_roblox.py`, numery są w `src/shared/SklepRobuxDane.luau`.
 - [x] Karnety trzech setów i ikony wszystkich siedmiu produktów (24.12, zgoda Pawła). Ikony składa `tools/ikony_produktow.py`.
 - [ ] Włączenie sprzedaży — po publikacji gry, na polecenie Pawła.
 

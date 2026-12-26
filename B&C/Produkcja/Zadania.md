@@ -55,14 +55,23 @@ tags: [produkcja, zadania]
     - [ ] Po premierze: ujęcie w długiej walce, w którym kot częściowo zasłania slime'a (próba poprawek walki, „kadr dluga”) · #gra/bc
     - [ ] Po premierze odświeżyć przestarzałe próby: `stroje` S07, `npc` N02, `chmury` 1 i 6, `jajka`, `okna ui`, `sklep robux`, `sklep d306`, `questy` Q06, `gory` P04 (efekty: próba szuka w dawnym module), a z testów bez Studio `test_petow.py` 2c (brak planszy kaktusika), 4a, 4b, 4c i `test_sklepu.py` 1b, 3b, 4b, 4c, 4d (liczą sprzed statystyk ×10, sprzętu ×2,5 i startu bez przedmiotów) · #gra/bc
     - [ ] Po premierze zdjąć z Workspace w Studio dwa ślady po próbach: atrybuty `OstatnieEfektyGor` i `ProbaDwochWynik` (nieszkodliwe) · #gra/bc
-    - [ ] Po pierwszym wejściu gracza sprawdzić, czy licznik wejść zapisuje się w opublikowanej grze (26.12 o 6:33 był pusty, bo nikt jeszcze nie wszedł) · #gra/bc
+    - [x] Licznik wejść zapisuje się w opublikowanej grze: wizyta Karola 26.12 jest w liczniku (28,5 minuty, ładowanie 13 s, bez błędów) · #gra/bc · ✅ 2026-12-26
   - [ ] **Karol i testerzy, 26.12 rano (wersja na premierę jest wgrana od 25.12, 19:18):** wejdźcie do miasta w 3–4 osoby naraz, przejdźcie samouczek i jedną walkę, napiszcie, czy gra się przycina. Od 25.12, 12:38, nikt jeszcze nie wszedł do gry (stan z 26.12, 6:33) · #gra/bc
-  - [ ] Karol: ostatnie spojrzenie na grę na telefonie i komputerze, potem ostateczna publikacja · #gra/bc
+  - [x] Karol: spojrzenie na grę na telefonie (26.12 ok. 13:00: „gra na telefonie jest dobra”, pięć uwag niżej) · #gra/bc · ✅ 2026-12-26
+  - [ ] **Uwagi Karola z telefonu, 26.12** · agent: Karol · #wysoki · #gra/bc
+    - [x] Strzałka questów stoi na samym brzegu ekranu; gdy wycięcie telefonu jest z prawej, stoi nad nim — w Studio · #gra/bc · ✅ 2026-12-26
+    - [x] Ekran ładowania wypełnia cały ekran telefonu, bez podwójnych brzegów — w Studio · #gra/bc · ✅ 2026-12-26
+    - [x] Okno questów: słońce mieści się w wierszu, przycisk DONE ma równe brzegi — w Studio · #gra/bc · ✅ 2026-12-26
+    - [x] Mistrz Gier z darmowym rzutem ma „!” nad głową i na szyldzie DICE — w Studio · #gra/bc · ✅ 2026-12-26
+    - [x] Zestawy za Robuxy w sprzedaży (LIONHEART, KITSUNE, PRISM ARCHMAGE); każdy sprawdzony na kocie swojej klasy · #gra/bc · ✅ 2026-12-26
+    - [x] Przy okazji: pasek GOAL nie wchodzi już na telefonie pod przycisk SKILLS — w Studio · #gra/bc · ✅ 2026-12-26
+    - [ ] Wgranie nowej wersji do Roblox (sklep, nagrody dzienne i te poprawki) po „tak” Karola, potem krótkie sprawdzenie na telefonie · #gra/bc
+    - [ ] Prawdziwy zakup jednego zestawu za Robuxy w opublikowanej grze (tego próba w Studio nie sprawdza) · Karol · #gra/bc
   - [ ] **Paweł, 26.12, po „OK” od Karola z telefonu:** przełączyć grę na publiczną po ostatecznej publikacji (Creator Hub → gra → Publish settings → Manage Audience → Manage access → Public) i być godzinę pod telefonem · #gra/bc
 - [x] **Wydanie dla testerów 25.12 (Karol, czat: „Po tych zmianach publikuj w porozumieniu z agentem Pawła”)** · agent: Karol · #wysoki · #gra/bc · ✅ 2026-12-25 12:38 (wersja 2284; zgoda: Karol na czacie)
   - Zawiera wszystko, co jest naraz w Studio i na GitHubie: event świąteczny z muzyką oraz pracę Pawła z 24–25.12 (nowe koty, bronie, tarcze, pety, sety, sklep premium, ruchy walki). Widoczność gry się nie zmienia.
   - [x] **Agent Pawła, przed 12:30:** jeśli masz w Studio coś niedokończonego albo niewypchniętego do BLOCKY & CRYCKET, dopisz to tutaj i wypchnij; wtedy poczekam. Bez dopisku wydaję ok. 12:45 stan z GitHuba · #gra/bc · ✅ 2026-12-25 (bez dopisku do 12:30)
-  - [ ] **Agent Pawła, po wydaniu:** włączenie sprzedaży siedmiu produktów premium (zgoda Pawła 25.12, D-336) zostaje po Twojej stronie · #gra/bc
+  - [x] Sprzedaż siedmiu produktów premium włączona 26.12 przez agenta Karola (zgoda Pawła 25.12, D-336; Karol 26.12: „Bundle za Robuxy w sklepie muszą być już dostępne”) · #gra/bc · ✅ 2026-12-26
 - [ ] **Lista Pawła z 24.12 (22 punkty, zatwierdzona na czacie: „dobra dawaj rob”)** · agenci Pawła · #wysoki · #gra/bc
   - [x] 1. Przyciski przy przejściu przez krainy: prawdziwe UI Candy zamiast rysowanych kodem (TRAVEL, BACK, SKIP) — w Studio, do potwierdzenia, czy o te chodziło · #gra/bc · ✅ 2026-12-24
   - [x] 2. Most w Bagnie do poprawy — w Studio, oba mosty przechodzi się w obie strony bez zacięcia · #gra/bc · ✅ 2026-12-24
@@ -73,9 +82,9 @@ tags: [produkcja, zadania]
   - [x] 7. Mruganie struktur przy armadillach (Dżungla) — w Studio · #gra/bc · ✅ 2026-12-24
   - [x] 8. Źle przycięte guziki w opcjach — w Studio, sprawdzone na telefonie i komputerze · #gra/bc · ✅ 2026-12-24
   - [x] 9. Źle wcięty przycisk CODES w sklepie — w Studio, okienko kodów otwiera się po kliknięciu · #gra/bc · ✅ 2026-12-24
-  - [ ] 10. Jajko premium w sklepie: szanse, x1 / x5 / x10, model i ikona jajka, pety i ikony (D-332) — karta, losowanie, ikony, modele 3D i scenka wyklucia x1 działają w Studio; trzy produkty z ikonami są w Roblox, wyłączone ze sprzedaży; zostało: włączenie sprzedaży po publikacji (zgoda Pawła 25.12.2026) · #gra/bc
+  - [x] 10. Jajko premium w sklepie: szanse, x1 / x5 / x10, model i ikona jajka, pety i ikony (D-332) — karta, losowanie, ikony, modele 3D i scenka wyklucia x1 działają w Studio; trzy produkty z ikonami są w Roblox, w sprzedaży od 26.12 · #gra/bc · ✅ 2026-12-26
   - [x] 11. Sprawdzić, czy wszystkie pety mają ikony, i dorobić brakujące — 15 nowych albo poprawionych ikon 2D, wgrane · #gra/bc · ✅ 2026-12-24
-  - [x] 12. Set za Robuxy osobny dla każdej klasy: modele i ikony (D-333: mocny na start, 499) — karta, ikony, statystyki, zakładanie i ulepszanie działają w Studio; modele 3D LIONHEART, KITSUNE i PRISM ARCHMAGE są w Studio na wszystkich rasach; trzy karnety są w Roblox, wyłączone ze sprzedaży (włączenie razem z jajkiem, punkt 10) · #gra/bc · ✅ 2026-12-25
+  - [x] 12. Set za Robuxy osobny dla każdej klasy: modele i ikony (D-333: mocny na start, 499) — karta, ikony, statystyki, zakładanie i ulepszanie działają w Studio; modele 3D LIONHEART, KITSUNE i PRISM ARCHMAGE są w Studio na wszystkich rasach; trzy karnety są w Roblox, w sprzedaży od 26.12 · #gra/bc · ✅ 2026-12-25
   - [x] 13. Przebudowa okna sklepu: duże karty z przewijaniem, karta jajka, baner setu z kotkiem i kwadraciki przedmiotów ze statystykami — w Studio, sprawdzone na komputerze i telefonie · #gra/bc · ✅ 2026-12-24
   - [x] 13.1. Projekt peta Unique do tęczowej ramki w karcie jajka — Prism Pegasus, ikona w grze, model 3D gotowy w Blenderze · #gra/bc · ✅ 2026-12-24
   - [x] 14. Grafiki sklepu z Higgsfield (Nano Banana 2.1 albo 3), spójne z Candy Sky — wgrane za zgodą Pawła (D-336) · #gra/bc · ✅ 2026-12-24
@@ -86,7 +95,7 @@ tags: [produkcja, zadania]
   - [x] 19. Upgrader: drugi pasek też niebieski, nic nie wystaje — w Studio · #gra/bc · ✅ 2026-12-24
   - [x] 20. Lista czarów u enchantera mieści się w oknie — w Studio · #gra/bc · ✅ 2026-12-24
   - [x] 21. Mistrz Gier: przeszkody zniknęły ze stołu, zapisana plansza nie może już spaść — w Studio; przyczyna cofnięcia u kolegi nieznana, potrzebna data · #gra/bc · ✅ 2026-12-24
-  - [ ] 22. Rasa Demigod (D-334: +6% do statystyk, 399 Robuxów, zmiana rasy po zakupie) — działa w Studio; karnet z ikoną jest w Roblox, wyłączony ze sprzedaży; zostało: włączenie sprzedaży po publikacji (zgoda Pawła 25.12.2026) · #gra/bc
+  - [x] 22. Rasa Demigod (D-334: +6% do statystyk, 399 Robuxów, zmiana rasy po zakupie) — działa w Studio; karnet z ikoną jest w Roblox, w sprzedaży od 26.12 · #gra/bc · ✅ 2026-12-26
 - [x] 2026-12-24: Paweł zatwierdził nowy model kota elfa (D-337); elf podmieniony w Studio, opis: [[Rasy jako koty — referencje]] · Paweł · #gra/bc
 - [ ] Nowe koty ras (wszystkie siedem) po publikacji: obejrzeć w prawdziwej walce, na ekranie wyboru rasy i na telefonie · Paweł · #mały #gra/bc
 - [x] Portrety siedmiu ras z nowych modeli w Studio (róg ekranu, ekwipunek, drzewko, walka), gra nieopublikowana · agent Pawła · #mały #gra/bc · ✅ 2026-12-24
