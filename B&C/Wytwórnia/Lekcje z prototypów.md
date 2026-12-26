@@ -64,3 +64,12 @@ Karol: „To nie tak, że spędzony czas i tokeny na BONK-a i Blocky & Crycket b
 - Plan opisywał rynek, etapy i testy, a nie to, co gracz widzi i czuje. Nowy pomysł zaczynać od pierwszej minuty, otwierania i powodu powrotu, a harmonogram dopisać na końcu.
 - Zamiast drugiego opisu powstał grywalny pokaz w przeglądarce: ok. godziny pracy, bez Studio i bez kredytów. Tak można pokazać każdy następny pomysł, zanim zaczniemy budować.
 - **Do sprawdzenia:** czy to, co podoba się w pokazie, podoba się potem w Roblox. Wynik dopiszemy po próbce.
+
+## 2026-12-26 · Kocia armia, demo w przeglądarce — Karol zagrał na telefonie
+**Co się stało (słowa Karola, skrót):** „Świetna animacje, ale tak czy siak będą do dopracowania i z większym boom! Gra wydaje się mieć te same openingi ciągle. Nie mam tutaj poczucia progresu otwieraniem. Od początku mogę dropnąć coś. Nie udało mi się zaatakować odkurzacza. Opening był za prosty, ale pomysł na styl fajny.”
+
+**Wniosek agenta (także wobec siebie):**
+- **Bić ma się dać wszystko, co wygląda na wroga.** Odkurzacz miał pasek życia, a nie dało się go trafić. Pasek bez skutku to oszustwo, które gracz widzi od razu.
+- **Losowanie bez progów nie daje postępu.** Skoro już pierwsze pudło może dać najrzadszego kota, następne niczego nie obiecuje. Dlatego skrzynki w stopniach, każda z własnymi kotami i większym otwarciem, odblokowywane bazami.
+- **Styl przeszedł.** Wygląd kota, kuchni i odkurzacza z demo przenosimy do Roblox bez zmiany kierunku.
+- **Kierunek od Karola:** trzymać się sprawdzonych zasad gier z Roblox i trendu, bo szukanie czegoś zupełnie nowego jest za ryzykowne (D-358).

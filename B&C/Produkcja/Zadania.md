@@ -42,9 +42,11 @@ tags: [produkcja, zadania]
 - [ ] **Kocia armia, następna gra Karola** ([[Kocia armia]], D-357) · agent Karola · #wysoki · #gra/armia
   - [x] Badanie rynku i opis pomysłu · #gra/armia · ✅ 2026-12-26
   - [x] Pokaz pierwszej minuty w przeglądarce: szarża, Król Odkurzacz, 10 kotów z pudeł, 7 przedmiotów z półki · #gra/armia · ✅ 2026-12-26
-  - [ ] Karol: zagrać w pokaz na telefonie i powiedzieć, co bawi, a co poprawić · #gra/armia
+  - [x] Karol: zagrać w pokaz na telefonie i powiedzieć, co bawi, a co poprawić (uwagi w D-358) · #gra/armia · ✅ 2026-12-26
   - [ ] Karol: 15–20 minut w Reverse Tower Defense i dwa zdania, co wciąga, a co nudzi · #gra/armia
-  - [ ] „Tak” Karola na próbkę w Roblox: początek, pudła, półka i trzy bazy (pytanie 296) · #gra/armia
+  - [x] „Tak” Karola na budowę w Roblox, prywatnie (D-358, pytanie 296) · #gra/armia · ✅ 2026-12-26
+  - [ ] Pierwsza grywalna wersja w prywatnym miejscu Roblox: walka z bazami i odkurzaczem, skrzynki w pięciu stopniach, ulepszenia, kolekcja, zapis · agent Karola · #gra/armia
+  - [ ] Karol: zalogować się w Roblox Studio na swoim komputerze (Roblox wylogował konto 26.12 o 22:13) · #gra/armia
   - [ ] Próba telefonu: 40 kotów i 20 przeciwników, co najmniej 30 klatek na sekundę · #gra/armia
 - [ ] **Event świąteczny (D-335)** · agent: Karol · #wysoki · #gra/bc
   - [x] Śnieg, choinka na placu, czapki u mieszkańców — w Studio, próba w Play 7/7 · #gra/bc · ✅ 2026-12-24

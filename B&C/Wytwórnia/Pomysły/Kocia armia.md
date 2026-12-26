@@ -2,7 +2,7 @@
 status: propozycja
 typ: pomysł-gry
 gra: Kocia armia
-etap: pomysł
+etap: budowa
 zdanie: "The Vacuum King took every cat. Raise an army and get them back."
 ocena_agenta: 
 werdykt_agenta: "kierunek dobry, najsłabsze miejsce to sama walka; rozstrzyga próbka trzech baz na telefonie"
@@ -22,9 +22,9 @@ tags: [wytwórnia, pomysł]
 > - **Prowadzi:** Karol. Kierunek wybrał 26.12.2026 (D-357 w [[Rejestr decyzji]]).
 > - **Nazwa robocza:** Raise a Cat Army. 26.12 nie było takiej gry na Roblox.
 > - **Jest:** pokaz pierwszej minuty w przeglądarce, także na telefonie (`swiat/armia/pokaz/`).
-> - **Nie ma:** walki o bazy i czegokolwiek w Roblox Studio. Budowa czeka na „tak” Karola.
+> - **W budowie:** gra w prywatnym miejscu Roblox (D-358, Karol 26.12). Najpierw walka, potem skrzynki w stopniach.
 
-Pewne jest tylko to, co zapisuje D-357. Reszta tej notatki, z liczbami, szansami i cenami, to propozycja agenta.
+Pewne jest tylko to, co zapisują D-357 i D-358. Reszta tej notatki, z liczbami, szansami i cenami, to propozycja agenta.
 
 ## Czego chce Karol (26.12)
 - Kot biegnie po polu, a gracz podejmuje decyzje.

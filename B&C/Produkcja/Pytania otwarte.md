@@ -3146,4 +3146,6 @@ Gra: armia
 
 Szczegóły: opis pomysłu i warunki, po których przerywamy, są w [[Kocia armia]], liczby z rynku w [[Trend 2026-12-26 — co zarabia i co przeżyło]]. Próbka nie dotyka gry Blocky & Crycket i nie jest publikowana.
 
-**Odpowiedź:**
+**Odpowiedź:** (Karol, czat, 2026-12-26 ok. 23:15) wariant (a), od razu szerzej: „Zrób taką gre na provate na razie na roblox. ZachowJ typowe zasady Roblox gierek. Idziemy za trendem, niekoniecznie szukajmy czegoś nowego, bo to za ryzykowne. […] Rozbudujmy i inwestujmy w tą gre”.
+
+Rozstrzyga: D-358

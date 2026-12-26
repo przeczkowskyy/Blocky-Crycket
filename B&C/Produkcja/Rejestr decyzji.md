@@ -2580,3 +2580,12 @@ Gra: armia
 - **Czego ta decyzja nie obejmuje:** nazwy, świata, liczb, szans, cen, budowy w Roblox Studio i publikacji. To propozycje w [[Kocia armia]].
 - **Bez zmian:** Blocky & Crycket zostaje główną grą (D-139), dopóki ktoś nie zdecyduje inaczej.
 - Uwaga agenta (D-114): **zgadzam się z poprawką.** Gatunek dobrze zarabia i trzyma graczy, a temat jest wolny. Poprawka: następna próbka musi sprawdzić samą walkę, a nie więcej otwierania. Zmienię zdanie, jeśli po trzeciej bazie nie będzie się chciało czwartej.
+
+### D-358 Kocia armia: budujemy w Roblox, na razie prywatnie, według sprawdzonych zasad
+✅ zatwierdzona · nowa gra · 2026-12-26 · źródło: Karol na czacie po zagraniu w demo: „Zrób taką gre na provate na razie na roblox. ZachowJ typowe zasady Roblox gierek. Idziemy za trendem, niekoniecznie szukajmy czegoś nowego, bo to za ryzykowne. Pomysł na gre ciekawy z odwróconą obroną wieży - możemy iść tym szlakiem. Rozbudujmy i inwestujmy w tą gre” · zdecydował: Karol 2026-12-26
+Gra: armia
+- **Zakres:** pełna gra w osobnym, prywatnym miejscu na Roblox. Publiczne otwarcie to osobna decyzja.
+- **Zasady:** typowy układ gier z Roblox (ulepszenia, skrzynki z szansami, kolekcja, odrodzenia, nagrody za powrót, sklep), a nie eksperyment.
+- **Uwagi po demo:** animacje świetne, ale mają mieć większy „boom”; styl fajny, sam początek za prosty; otwieranie powtarza się i nie daje poczucia postępu, bo od razu można trafić wszystko; odkurzacza nie dało się zaatakować.
+- **Czego nie obejmuje:** nazwy, liczb, szans i cen. To propozycje agenta, do zmiany po graniu.
+- Uwaga agenta (D-114): **zgadzam się.** Trzymanie się sprawdzonej pętli zmniejsza ryzyko. Zostaje jedno: walka musi bawić sama z siebie, więc powstaje pierwsza.
