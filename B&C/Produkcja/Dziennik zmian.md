@@ -6,6 +6,14 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-26 15:19 · Claude Code u Karola (marketing: druga wersja reklamy na premierę po uwagach Karola; w grze nic się nie zmieniło)
+- **Uwagi Karola** (11:20, „popraw to, ale nie jest źle”) są wprowadzone: walki szerzej i bez pasków statystyk, inny Unique w kuźni, czyste otwieranie jajka, kot zawsze w całości, bez ryków. Na końcu Crycket tańczy i woła „Your turn!”.
+- **Czeka na ocenę Karola** w zakładce Marketing (38 s, pion). Publikacja dopiero, gdy gra jest publiczna. O 15:09 jeszcze nie była: Roblox pokazuje brak oceny treści.
+- **Nagrania w Studio:** tryb Play, w oknach umówionych z sesją budującą grę, ostatnie 14:52–15:04. Niczego nie zapisano ani nie opublikowano i nic po nich nie zostało.
+- **Koszt:** 2,4 kredytu Higgsfield za dźwięk. Na wspólnym koncie zostało 49 kredytów (rano ok. 165; resztę wydały inne sesje na obrazy i dźwięki do gry).
+- **Metoda** nagrywania walk z daleka, tańca na końcu i kontroli kadru bez Studio jest dopisana w sejfie i w narzędziach.
+- **Pliki:** [[Zwiastun premierowy — One Hit (scenariusz, propozycja)]], [[Filmy z Roblox Studio — jak je robimy]], [[Dzień premiery — kroki marketingu (propozycja)]], [[00 Marketing]], [[Zadania]], `tools/marketing/reklama_gra/`.
+
 ## 2026-12-26 14:00 · Claude Code u Karola (uwagi Karola z telefonu poprawione w Studio, zestawy za Robuxy w sprzedaży; wersja 2359 u graczy bez zmian)
 - **Karol przeszedł grę na telefonie** („pare małych rzeczy, ale gra na telefonie jest dobra”) i podał pięć uwag. Wszystkie są zrobione w Studio i na GitHubie. Gracze dostaną je z następną wersją, na jej wgranie czekamy na zgodę Karola.
 - **Strzałka questów** stoi na samym brzegu ekranu w obu ułożeniach telefonu. Gdy wycięcie jest po prawej, strzałka jest nad nim.
@@ -20,7 +28,7 @@ Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i n
 - **Statystyki gry działają na żywo:** wizyta z telefonu zapisała się (28,5 minuty, wczytanie 13 sekund, 0 błędów).
 - **Pliki:** `src/client/QuestyClient.client.luau`, `src/client/OknoQuestowClient.client.luau`, `src/client/Wykrzykniki.client.luau`, `src/client/SzyldyMiastaClient.client.luau`, `swiat/wskazowki_gry/zrodla/KlientWskazowek.client.luau`, `tools/studio/ekran_ladowania_klient.luau`, `tools/studio/build_loading_screen.luau`, `tools/produkty_roblox.json`, [[Ekran ładowania]], [[HUD]], [[Tablica questów (propozycja)]], [[Okno sklepu Robux (propozycja)]], [[Zadania]].
 
-## 2026-12-26 11:10 · Claude Code u Karola (marketing: rada, żeby promocja pod obserwujących poczekała; w grze nic się nie zmieniło)
+## 2026-12-26 11:02 · Claude Code u Karola (marketing: rada, żeby promocja pod obserwujących poczekała; w grze nic się nie zmieniło)
 - **Pytanie Karola** (10:58): czy kupić promocję z celem „więcej obserwujących”. Agent radzi jeszcze nie: odcinek 2 prawie stanął (617 wyświetleń o 7:10, 622 o 10:59), a obserwujących jest nadal 7.
 - **Propozycja:** dziś promocja reklamy „One Hit”, gdy gra będzie publiczna. Obserwujący najwcześniej 27.12, na najlepszy z trzech odcinków. Wcześniej tylko wtedy, gdy statystyki odcinka 2 pokażą ok. 30% obejrzeń do końca. Decyduje Karol.
 - **Pliki:** [[Wyniki klipów]].

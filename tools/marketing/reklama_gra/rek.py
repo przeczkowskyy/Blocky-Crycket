@@ -90,12 +90,13 @@ def okno_przywroc():
     u32.SetWindowPlacement(ctypes.c_void_p(h), ctypes.byref(p))
 
 
-def okno_ustaw(x, y, w, hh):
+def okno_ustaw(x, y, w, hh, spod=False):
+    """spod = okno leży pod wszystkimi innymi i nie zabiera klawiatury, więc przy komputerze można w tym czasie pracować."""
     h = hwnd()
     if u32.IsZoomed(ctypes.c_void_p(h)) or u32.IsIconic(ctypes.c_void_p(h)):
-        u32.ShowWindow(ctypes.c_void_p(h), 9)
+        u32.ShowWindow(ctypes.c_void_p(h), 4 if spod else 9)
         time.sleep(0.4)
-    u32.SetWindowPos(ctypes.c_void_p(h), ctypes.c_void_p(0), x, y, w, hh, 0x0440)
+    u32.SetWindowPos(ctypes.c_void_p(h), ctypes.c_void_p(1 if spod else 0), x, y, w, hh, 0x0450 if spod else 0x0440)
     time.sleep(0.5)
     r = wintypes.RECT()
     u32.GetWindowRect(ctypes.c_void_p(h), ctypes.byref(r))

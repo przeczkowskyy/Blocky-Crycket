@@ -118,6 +118,22 @@ Tak powstały reklama „One Hit” i film na stronę gry ([[Zwiastun premierowy
 6. **Sprzątanie kadru.** Duże płatki śniegu przy kamerze usuwa skrypt. Nazwa konta, przycisk ADM i krople z efektu krwawienia zostają poza kadrem.
 7. **Dwa filmy z jednych nagrań.** Reklama w pionie ma lektora, napisy i korektę barw. Film na stronę gry jest poziomy, ze zwykłą kamerą gracza, bez poprawek obrazu i bez lektora, bo takie są zasady Roblox.
 8. **Uczciwy opis.** Przegrana na 7. poziomie trwała ok. 40 sekund, a w reklamie widać tylko jej koniec, więc opisy nie mówią „jednym ciosem”. Przed napisaniem opisu sprawdzić w dzienniku nagrania, co się naprawdę stało.
+### Jak ma wyglądać kadr (uwagi Karola do pierwszej wersji, 26.12.2026)
+- **Walki szeroko.** Kot i potwór są w całości od początku ujęcia do ciosu, a kamera powoli podjeżdża. Zbliżenia zza pleców kota odpadły: „za bardzo przybliżone, niepodobne do gry”. Filmowy ruch kamery zostaje.
+- **Bez okienek gry w walce:** żadnych pasków statystyk ani wstęg z nazwami umiejętności. Liczby obrażeń zostają.
+- **Kot nigdy nie jest ucięty**, także przy awansie.
+- **Losowanie i jajko bez śmieci.** W kadrze zostaje sam przedmiot albo pet i jeden duży napis; chmury, promienie i krzyżyki z gry wyłączamy. Unikat wybieramy taki, który ładnie wygląda w tej scenie.
+- **Bez ryków potworów.** Głos Crycketa zostaje, bo łączy reklamę z serialem.
+- **Koniec zaprasza.** Crycket nie stoi, tylko tańczy, macha i woła do gry.
+- **Zostaje to, co się podobało:** boss pokonany jednym ciosem i kwestia „That… was NOT gentle.”
+- **Kadr ustawiamy bez Studio.** `podglad.py` pokazuje na modelach z gry początek, bieg i cios oraz mówi, kto wychodzi poza kadr. Dopiero gotowe plany idą do nagrania.
+- **Zapas na odrzut.** Po ciosie Strażnika kot leci ok. 4 studów do tyłu, a pokonany leży ok. 10 studów od środka walki. Kamera musi to objąć, inaczej kot wypada z kadru.
+- **Jeden strój naraz.** Ubieranie kota skryptem omija okno ekwipunku, więc pod smoczym hełmem i rękawicami zostają startowe: garnek i czerwone łapawice. W grze tego nie ma. Po każdej zmianie stroju oglądamy z bliska głowę i łapy.
+- **Płoty nie zatrzymują promienia,** którym szukamy wolnego widoku na kota. Sprawdzamy je osobno, inaczej zasłaniają nogi.
+- **Jeden błysk przy jajku.** Gra daje dwa białe błyski pod rząd i na filmie wygląda to jak usterka, więc drugi wycinamy w montażu.
+- **Dźwięk upadku na klatce upadku.** Chwilę, w której coś ląduje, odczytujemy z klatek nagrania i dopiero do niej ustawiamy huk. W drugiej wersji reklamy Strażnik leżał już pół sekundy przed hukiem.
+- **Wynik walki losuje gra,** więc ujęcie „on bije pierwszy, kot kończy jednym ciosem” trzeba powtarzać, aż wypadnie. Robi to skrypt.
+
 - **Czas (26.12):** 48 ujęć w ok. 50 minut, montaż i poprawki obu filmów ok. 35 minut. Skrypty powstały wcześniej, w nocy; ich czasu nie zmierzyliśmy.
 - **Kontrola:** stykówka co pół sekundy z gotowego pliku, szukanie pojedynczych błędnych klatek (`migniecia.py`), głośność i długość.
 

@@ -2,7 +2,14 @@ import sys, time, json, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import rek
 def klik(r):
-    """Zamyka ekran wyboru kota przyciskiem PLAY (jak gracz)."""
+    """Zamyka ekran wyboru kota przyciskiem PLAY (jak gracz). Ekran pokazuje się dopiero po wczytaniu gry, a otwarty wyłącza wszystkie inne (także pasek czasu)."""
+    for _ in range(40):
+        s = r.luau('local p = game:GetService("Players").LocalPlayer local g = p.PlayerGui:FindFirstChild("ClassSelect") '
+                   'return tostring(p:GetAttribute("LoadingDone") == true and g ~= nil and g.Enabled)')
+        if s == "true":
+            break
+        time.sleep(0.5)
+    time.sleep(1.0)
     for _ in range(6):
         s = r.luau('local g = game:GetService("Players").LocalPlayer.PlayerGui:FindFirstChild("ClassSelect") if not g or not g.Enabled then return "zamkniety" end '
                    'local b = g.PlayButton local p = b.AbsolutePosition + b.AbsoluteSize/2 local i = game:GetService("GuiService"):GetGuiInset() '

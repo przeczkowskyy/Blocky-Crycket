@@ -54,7 +54,9 @@ for i = 1, 24 do
 end
 gui.Parent = lp:WaitForChild("PlayerGui")
 local stareBity = {}
-local opcje = { pasy = false, napisyPrzelotu = false, fovSkala = nil :: number?, fov = nil :: number?, czysto = false, fovDobicia = nil :: number? }
+-- paski, umiejetnosci: karty ze statystykami i wstęgi z nazwami ciosów (Karol 26.12.2026: w reklamie bez nich)
+local opcje: any = { pasy = false, napisyPrzelotu = false, fovSkala = nil, fov = nil, czysto = false, fovDobicia = nil,
+	paski = false, umiejetnosci = false, baner = nil, jajkoNapisy = false, tabliczki = false, platki = false, obrysy = true, chmurka = true, dof = nil }
 local mojFov = -1
 local function schowajPasy(pg: Instance)
 	for _, n in { "BramaKino", "KinoPasy", "PanelAdmina" } do
@@ -70,6 +72,10 @@ local function schowajPasy(pg: Instance)
 				f.Visible = false
 			end
 		end
+	end
+	local kj = pg:FindFirstChild("KinoJajka")
+	if kj and kj:IsA("ScreenGui") and kj.Enabled and not opcje.jajkoNapisy then
+		kj.Enabled = false -- okrzyki i karta peta; konfetti (KinoJajkaTlo) zostaje
 	end
 	local c = pg:FindFirstChild("CutscenkaBiomuTlo")
 	if c then
@@ -96,7 +102,115 @@ local function czysto(pg: Instance)
 			end
 		end
 	end
+	for _, n in { "WykrzyknikMistrza", "WykrzyknikQuestow" } do -- czerwone „!” w miasteczku
+		local w = pg:FindFirstChild(n)
+		if w and w:IsA("LayerCollector") then
+			w.Enabled = false
+		end
+	end
+	local szyldy = pg:FindFirstChild("SzyldyMiasta")
+	for _, n in { "Kosci", "Questy" } do
+		local w = szyldy and szyldy:FindFirstChild(n)
+		w = w and w:FindFirstChild("Wykrzyknik")
+		if w and w:IsA("GuiObject") then
+			w.Visible = false
+		end
+	end
 end
+------------------------------------------------------------------ świat bez tabliczek, dużych płatków śniegu i konturów
+local schowaneGui: { [Instance]: boolean } = {}
+local function tabliczka(d: Instance)
+	if opcje.chmurka == false and d.Name == "Chmurka" and d:IsA("BillboardGui") then
+		d.Enabled = false -- dymek z „?” nad kowadłem (kuźnia w reklamie: widać kucie, a potem czysty przedmiot)
+		return
+	end
+	if not opcje.tabliczki and d:IsA("BillboardGui") and d.Enabled and d:FindFirstChildWhichIsA("TextLabel", true) then
+		d.Enabled = false
+		schowaneGui[d] = true
+	end
+end
+workspace.DescendantAdded:Connect(function(d)
+	if d:IsA("BillboardGui") then
+		task.defer(tabliczka, d)
+	elseif d:IsA("Highlight") and not opcje.obrysy then
+		task.defer(function()
+			d.Enabled = false
+		end)
+	end
+end)
+-- strój z kuźni wygrywa ze startowym od kowala: nagranie przebiera kota z pominięciem okna ekwipunku, więc zwykły hełm trzeba zdjąć samemu
+local function jedenStroj()
+	for k, v in lp:GetAttributes() do
+		local klasa = string.match(k, "^StrojProba_(.+)$")
+		local kuz = klasa and lp:GetAttribute("StrojKuzni_" .. klasa)
+		if klasa and v ~= "" and type(kuz) == "string" and string.find(kuz, "_helm", 1, true) then
+			lp:SetAttribute(k, "")
+		end
+	end
+end
+lp.AttributeChanged:Connect(function(n: string)
+	if string.sub(n, 1, 5) == "Stroj" then
+		task.defer(jedenStroj)
+	end
+end)
+task.defer(jedenStroj)
+local function porzadki(): string
+	jedenStroj()
+	local a, b, c = 0, 0, 0
+	for _, d in workspace:GetDescendants() do
+		if d:IsA("BillboardGui") then
+			local byl = d.Enabled
+			tabliczka(d)
+			if byl and not d.Enabled then
+				a += 1
+			end
+		elseif d:IsA("Highlight") and not opcje.obrysy and d.Enabled then
+			d.Enabled = false
+			schowaneGui[d] = true
+			b += 1
+		elseif d:IsA("ParticleEmitter") and d.Name == "Duze" and not opcje.platki then -- świąteczny śnieg (SwietaClient)
+			for _, e in { d, d.Parent and d.Parent:FindFirstChild("Male") } do
+				if e and e:IsA("ParticleEmitter") then
+					e.Enabled = false
+					e:Clear()
+					c += 1
+				end
+			end
+		end
+	end
+	if opcje.tabliczki or opcje.obrysy then
+		for g in schowaneGui do
+			if (g:IsA("BillboardGui") and opcje.tabliczki) or (g:IsA("Highlight") and opcje.obrysy) then
+				(g :: any).Enabled = true
+				schowaneGui[g] = nil
+			end
+		end
+	end
+	return string.format("tabliczki %d, obrysy %d, platki %d", a, b, c)
+end
+local dof: DepthOfFieldEffect? = nil
+local function glebia()
+	local w = opcje.dof
+	if not w then
+		if dof then
+			dof:Destroy()
+			dof = nil
+		end
+		return
+	end
+	local e = dof
+	if not e or not e.Parent then
+		e = Instance.new("DepthOfFieldEffect")
+		e.Name = "ReklamaGlebia"
+		e.Parent = workspace.CurrentCamera
+		dof = e
+	end
+	(e :: DepthOfFieldEffect).FocusDistance = w.dal or 17;
+	(e :: DepthOfFieldEffect).InFocusRadius = w.promien or 9;
+	(e :: DepthOfFieldEffect).FarIntensity = w.tlo or 0.25;
+	(e :: DepthOfFieldEffect).NearIntensity = w.blisko or 0
+end
+
 RunService:BindToRenderStep("ReklamaCzas", Enum.RenderPriority.Last.Value + 20, function()
 	if not gui.Enabled then
 		gui.Enabled = true
@@ -170,12 +284,32 @@ P.pokazDzwiek = function() end
 P.pokazPomin = function() end
 P.pokazInfoPominiecia = function() end
 P.zapowiedzPasywki = function() end
+local starePaski, stareUm, staryBaner = P.pokazPaski, P.pokazUmiejetnosc, P.pokazBaner
+P.pokazPaski = function(ui: any, widoczne: boolean)
+	return starePaski(ui, widoczne and opcje.paski)
+end
+P.pokazUmiejetnosc = function(ui: any, ...)
+	if opcje.umiejetnosci then
+		return stareUm(ui, ...)
+	end
+end
+local staryNapis = P.napis
+P.napis = function(ui: any, punkt: any, tekst: any, styl: any, przes: any, obrot: any, kolor: any, kto: any, dane: any)
+	if type(dane) == "table" and dane.efekt and not opcje.umiejetnosci then
+		return -- tabliczka nałożonego stanu („ARMOR BREAK! 3”); liczby obrażeń i „CRITICAL!” zostają
+	end
+	return staryNapis(ui, punkt, tekst, styl, przes, obrot, kolor, kto, dane)
+end
+P.pokazBaner = function(ui: any, tekst: string, a: any, b: any, wys: number?)
+	return staryBaner(ui, tekst, a, b, opcje.baner or wys)
+end
 
 local plan: any = nil
 local scena: any = nil
 local uj: any = nil
 local hit = { t = -100, sila = 0, nr = -1 }
 local licznik = {}
+local dobicieBylo = false
 local gladkie = { p = Vector3.zero, c = Vector3.zero }
 local poprzedni = os.clock()
 
@@ -241,6 +375,13 @@ local function klucz(st: any): string
 end
 local autoMiejsce: any = nil
 local function rezyser(ui: any)
+	if not opcje.paski then
+		for _, p in ui.paski do
+			if p.tabliczka.Visible then
+				p.tabliczka.Visible = false
+			end
+		end
+	end
 	if ui.vs and ui.vs.Visible then
 		ui.vs.Visible = false
 	end
@@ -267,6 +408,7 @@ local function rezyser(ui: any)
 		end
 		scena, uj, licznik = s, nil, {}
 		hit.nr = -1
+		dobicieBylo = false
 		zapis("scena", { S = s.S, hG = s.hG, hW = s.hW, gracz = s.gracz.klucz, wrog = s.wrog.klucz })
 	end
 	local st = O.stan()
@@ -284,11 +426,19 @@ local function rezyser(ui: any)
 		return
 	end
 	local k = klucz(st)
+	-- ciag: jedno ciągłe ujęcie przez cios i powalenie (bez skoku kamery); po dobiciu Unique obowiązuje już „koniec”
+	local trwa = if plan.ciag and uj and (uj.k == "gracz" or uj.k == "wrog") and not dobicieBylo then uj.k else nil
+	if trwa and k == "koniec" then
+		k = trwa
+	end
 	local lista = plan[k] or plan[if k == "wynik" then "koniec" else "gracz"] or plan.start
 	if not lista then
 		return
 	end
 	local znak = k .. (if k == "gracz" or k == "wrog" then tostring(st.biezace) else "")
+	if trwa and k == trwa then
+		znak = uj.znak
+	end
 	if not uj or uj.znak ~= znak then
 		local tenSam = uj and uj.k == k and plan.trzymaj
 		if not tenSam then
@@ -348,7 +498,40 @@ end
 
 ------------------------------------------------------------------ wolna kamera poza walką
 local tor: any = nil
+local kon: any = nil -- ostatnia scena (niżej)
+local pokaz: any = nil -- pokaz przedmiotu z kuźni (niżej)
+local kino: any = nil -- kamera kuźni z gry odsunięta w układzie kamery: { cofnij, gora, bok, pochyl, fov, [to samo z „1” = koniec], czas }
+local function kinoKamera()
+	local k = kino
+	local kam = workspace.CurrentCamera
+	local q = gladko((os.clock() - k.t0) / (k.czas or 1.5))
+	local function w(n: string): number
+		local a = k[n] or 0
+		return a + ((k[n .. "1"] or a) - a) * q
+	end
+	kam.CFrame = kam.CFrame * CFrame.new(w("bok"), w("gora"), w("cofnij")) * CFrame.Angles(math.rad(w("pochyl")), 0, 0)
+	if k.fov then
+		kam.FieldOfView = w("fov")
+	end
+end
 RunService:BindToRenderStep("ReklamaTor", Enum.RenderPriority.Last.Value + 5, function()
+	if kon then
+		local k, q = kon.kam, if kon.dl > 0 then kon.s / kon.dl else 0
+		local function v(a: any, b: any): Vector3
+			return Vector3.new(a[1], a[2], a[3]):Lerp(Vector3.new((b or a)[1], (b or a)[2], (b or a)[3]), q)
+		end
+		local kam = workspace.CurrentCamera
+		kam.CameraType = Enum.CameraType.Scriptable
+		kam.CFrame = kon.cf * CFrame.lookAt(v(k.p, k.p1), v(k.c, k.c1))
+		kam.FieldOfView = k.fov + ((k.fov1 or k.fov) - k.fov) * q
+		return
+	end
+	if kino then
+		kinoKamera()
+	end
+	if pokaz then
+		pokaz()
+	end
 	if not tor then
 		return
 	end
@@ -389,6 +572,13 @@ end
 local dobicia = workspace:FindFirstChild("DobiciaUnique")
 sledzAtr(dobicia, "Trwa", "dobicie")
 if dobicia then
+	dobicia:GetAttributeChangedSignal("Trwa"):Connect(function()
+		if dobicia:GetAttribute("Trwa") == true then
+			dobicieBylo = true
+		end
+	end)
+end
+if dobicia then
 	dobicia.ChildAdded:Connect(function(p)
 		if not opcje.pasy and p:IsA("BasePart") and p.Color == Color3.new(0, 0, 0) and math.abs(p.Size.Z - 0.05) < 0.001 then
 			p.LocalTransparencyModifier = 1
@@ -399,6 +589,149 @@ sledzAtr(workspace:FindFirstChild("BramyKrain"), "BramaKrainyEtap", "brama")
 sledzAtr(workspace:FindFirstChild("BramaKlodka"), "KrolScena", "krol")
 sledzAtr(workspace:FindFirstChild("CutscenkaBiomu"), "KlientTrwa", "przelot")
 sledzAtr(lp, "Level", "poziom")
+
+------------------------------------------------------------------ czyste jajko: pęknięcie i pupil bez białych zasłon, słupa, latających połówek skorupy i czarnej resztki
+local JAJKO_KONFETTI = 3 -- zostaje co trzeci kawałek konfetti (całość zasłania peta)
+local nrKonfetti, pekniete = 0, 0
+local jajo: Model? = nil
+local popisBezEfektow: () -> ()
+popisBezEfektow = function() -- popis pupila zostaje (ruch), znikają jego kolce, słup i wielkie liście przed kamerą
+	local k = workspace:FindFirstChild("PetyProba")
+	local mod = k and k:FindFirstChild("PopisWyklucia", true)
+	local ok, P = pcall(function()
+		return if mod and mod:IsA("ModuleScript") then require(mod) :: any else nil
+	end)
+	if not (ok and type(P) == "table" and P.nowy) or P.reklama == popisBezEfektow then
+		return
+	end
+	P.reklama = popisBezEfektow
+	P.nowy0 = P.nowy0 or P.nowy
+	P.nowy = function(w: any, ...: any)
+		if opcje.czysto and type(w) == "table" then
+			w.bezEfektow = true
+		end
+		return P.nowy0(w, ...)
+	end
+end
+local function pilnujJajka()
+	local k = workspace:FindFirstChild("JajkoKorowePodglad")
+	local m = k and k:FindFirstChild("Jajko korowe")
+	if not (m and m:IsA("Model")) or jajo == m then
+		return
+	end
+	jajo = m
+	m:GetAttributeChangedSignal("Final"):Connect(function()
+		pekniete = os.clock()
+		zapis("pekniecie")
+		popisBezEfektow()
+	end)
+end
+lp:WaitForChild("PlayerGui").DescendantAdded:Connect(function(d)
+	if not opcje.czysto or not d:IsA("Frame") then
+		return
+	end
+	if d.Name == "Blysk" then
+		d.Visible = false
+	elseif d.Name == "Konfetti" then
+		nrKonfetti += 1
+		if nrKonfetti % JAJKO_KONFETTI ~= 0 then
+			d.Visible = false
+		end
+	end
+end)
+RunService:BindToRenderStep("ReklamaJajko", Enum.RenderPriority.Last.Value + 6, function()
+	pilnujJajka()
+	local m = jajo
+	if not m then
+		return
+	end
+	local trwa = opcje.czysto and os.clock() - pekniete < 12
+	for _, n in { "ShellTopLeft", "ShellTopRight" } do
+		local c = m:FindFirstChild(n)
+		if c and c:IsA("BasePart") then
+			c.LocalTransparencyModifier = if trwa then 1 else 0
+		end
+	end
+	local dol = m:FindFirstChild("ShellBottom")
+	if dol and dol:IsA("BasePart") then
+		dol.LocalTransparencyModifier = if trwa and dol.Transparency > 0.004 then 1 else 0
+	end
+	local fx = trwa and workspace:FindFirstChild("WyklucieFx")
+	local sr = fx and fx:FindFirstChild("Srodek")
+	for _, d in if sr then sr:GetChildren() else {} do
+		if d:IsA("Beam") then
+			d.Enabled = false
+		end
+	end
+end)
+
+------------------------------------------------------------------ czysta kuźnia: samo kucie i prawdziwe iskry (bez chmury, promieni i krzyżyków)
+local czystaKuznia = false
+local function iskryKowala(rodzic: Instance): ParticleEmitter
+	local a = Instance.new("Attachment")
+	a.Position = Vector3.new(0, 0.15, 0)
+	a.Parent = rodzic
+	local e = Instance.new("ParticleEmitter")
+	e.Name = "IskryReklamy"
+	e.Rate = 0
+	e.Texture = "rbxasset://textures/particles/sparkles_main.dds"
+	e.Color = ColorSequence.new({ ColorSequenceKeypoint.new(0, Color3.fromRGB(255, 252, 226)), ColorSequenceKeypoint.new(0.3, Color3.fromRGB(255, 214, 92)),
+		ColorSequenceKeypoint.new(1, Color3.fromRGB(255, 104, 26)) })
+	e.LightEmission, e.LightInfluence, e.Brightness = 1, 0, 3
+	e.Size = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.30), NumberSequenceKeypoint.new(0.6, 0.20), NumberSequenceKeypoint.new(1, 0) })
+	e.Squash = NumberSequence.new(1.5)
+	e.Orientation = Enum.ParticleOrientation.VelocityParallel
+	e.EmissionDirection = Enum.NormalId.Top
+	e.SpreadAngle = Vector2.new(72, 72)
+	e.Speed = NumberRange.new(6, 17)
+	e.Acceleration = Vector3.new(0, -32, 0)
+	e.Drag = 1.1
+	e.Lifetime = NumberRange.new(0.28, 0.7)
+	e.Parent = a
+	return e
+end
+local function kowalBezChmury(klient: Instance)
+	local ok, SK = pcall(function()
+		return require(klient:WaitForChild("ScenkaKowala", 5) :: any) :: any
+	end)
+	if not ok or type(SK) ~= "table" or SK.reklama == iskryKowala then
+		return
+	end
+	SK.reklama = iskryKowala -- znak tego wgrania pomocnika: po ponownym wgraniu podmieniamy jeszcze raz, od funkcji z gry
+	SK.start0, SK.krok0 = SK.start0 or SK.start, SK.krok0 or SK.krok
+	local nic = function() end
+	local start, krok = SK.start0, SK.krok0
+	SK.start = function(s: any, dane: any)
+		local w = start(s, dane)
+		local m = s.k
+		if w and m and czystaKuznia then
+			for _, n in { "kula", "gwiazdka" } do
+				m.fx[n] = nic
+			end
+			for _, n in { "kula", "gwiazdka", "slup", "blok", "krazek", "pierscien" } do
+				m.bl[n] = nic
+			end
+			m.pytajnik:ClearAllChildren()
+			m.iskryReklamy = iskryKowala(m.kotwicaFx)
+		end
+		return w
+	end
+	SK.krok = function(s: any, t: number, dt: number)
+		local m = s.k
+		local nast = if m then m.nast else 0
+		krok(s, t, dt)
+		if m and m.iskryReklamy then
+			if m.nast > nast then
+				m.iskryReklamy:Emit(34)
+				zapis("mlot", m.nast - 1)
+			end
+			if m.wynikT and not m.iskraWyniku then
+				m.iskraWyniku = true
+				m.iskryReklamy:Emit(70)
+			end
+		end
+	end
+end
 
 ------------------------------------------------------------------ scenka kuźni z wybranym wynikiem
 local function kuznia(d: any)
@@ -434,20 +767,217 @@ local function kuznia(d: any)
 	end
 	local wynikId = d.rzadkosc or "Unique"
 	zapis("kuznia_start")
+	local bezBebna = d.bezBebna == true
+	if bezBebna then
+		okno.Enabled = false
+	end
+	if d.pokaz then
+		opcje.chmurka = false
+		czystaKuznia = true
+		kowalBezChmury(klient)
+	end
+	kino = d.kam
+	if kino then
+		kino.t0 = os.clock()
+	end
 	L.scenka("start", "kuznia", { czas = L.CZAS_BEBNA, rodzaj = d.rodzaj or "Weapon", przedmiot = d.przedmiot, slot = d.slot, gui = okno, kolory = kolory })
+	if czystaKuznia then
+		task.defer(function() -- bez szarych obłoków dymu nad kowadłem
+			local f = workspace:FindFirstChild("KinoLosowania")
+			local kotw = f and f:FindFirstChild("Kotwica")
+			for _, x in if kotw then kotw:GetDescendants() else {} do
+				if x:IsA("ParticleEmitter") then
+					x.Enabled = false
+				end
+			end
+		end)
+	end
 	local pola, wynik = L.polaBebna(pula, szanse, wynikId, 26)
 	L.beben(warstwa, nil, pola, wynik, function()
 		local rz = KD.RzadkoscPoId[wynikId]
 		local stopien = KD.StopienRzadkosci[rz.id]
 		zapis("kuznia_wynik")
+		if d.kamWynik then
+			kino = d.kamWynik
+			kino.t0 = os.clock()
+		end
+		if d.dof then
+			opcje.dof = d.dof
+			glebia()
+		end
 		L.scenka("wynik", "kuznia", { przedmiot = d.przedmiot, slot = d.slot, ikona = d.ikona, kolor = rz.kolor, mocna = stopien >= 3 })
-		L.rzadkieTrafienie(warstwa, rz.kolor, rz.nazwa .. "!", stopien, true)
+		if d.pokaz then -- czyste odsłonięcie: sam model przodem do kamery, bez rozbłysku z grafiki i bez napisu okna
+			task.spawn(function()
+				local w, od = d.pokaz, os.clock()
+				local f, kotw, m
+				repeat
+					f = workspace:FindFirstChild("KinoLosowania")
+					kotw = f and f:FindFirstChild("Kotwica")
+					m = f and f:FindFirstChild("Przedmiot_" .. tostring(d.przedmiot))
+					if not m then
+						task.wait()
+					end
+				until m or os.clock() - od > 1.5
+				if not (f and kotw and m and m:IsA("Model")) then
+					zapis("brak_modelu")
+					return
+				end
+				for _, x in f:GetDescendants() do
+					if x:IsA("BillboardGui") or x:IsA("Highlight") then
+						x.Enabled = false
+					elseif x:IsA("ParticleEmitter") and w.bezDymu then
+						x.Enabled = false
+						x:Clear()
+					end
+				end
+				for _, x in kotw:GetDescendants() do -- poświata w kolorze przedmiotu, nie rzadkości
+					if x:IsA("PointLight") and w.swiatlo then
+						x.Color = Color3.fromRGB(w.swiatlo[1], w.swiatlo[2], w.swiatlo[3])
+						x.Brightness, x.Range = w.jasnosc or 2, w.zasieg or 14
+					end
+				end
+				local blyszczy = Instance.new("Part")
+				blyszczy.Name = "IskierkiPokazu"
+				blyszczy.Anchored, blyszczy.CanCollide, blyszczy.CanQuery, blyszczy.CanTouch, blyszczy.Transparency = true, false, false, false, 1
+				blyszczy.Size = Vector3.one * (w.skala or 3) * 1.35
+				blyszczy.Position = (kotw :: BasePart).Position + Vector3.new(0, (w.y or 1.4), 0)
+				local e = Instance.new("ParticleEmitter")
+				e.Texture = "rbxasset://textures/particles/sparkles_main.dds"
+				e.Color = ColorSequence.new(Color3.new(1, 1, 1), if w.swiatlo then Color3.fromRGB(w.swiatlo[1], w.swiatlo[2], w.swiatlo[3]) else Color3.fromRGB(255, 230, 150))
+				e.LightEmission, e.LightInfluence, e.Brightness = 1, 0, 2
+				e.Size = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0), NumberSequenceKeypoint.new(0.4, 0.34), NumberSequenceKeypoint.new(1, 0) })
+				e.Rate, e.Lifetime, e.Speed = w.iskierki or 16, NumberRange.new(0.5, 0.95), NumberRange.new(0.1, 0.5)
+				e.Shape, e.ShapeStyle = Enum.ParticleEmitterShape.Sphere, Enum.ParticleEmitterShapeStyle.Volume
+				e.Parent = blyszczy
+				blyszczy.Parent = f
+				local obrot = CFrame.identity
+				if w.obrot then
+					obrot = CFrame.Angles(math.rad(w.obrot[1]), math.rad(w.obrot[2]), math.rad(w.obrot[3]))
+				end
+				local _, r0 = m:GetBoundingBox()
+				local pelna = m:GetScale() * (w.skala or 3) / math.max(r0.X, r0.Y, r0.Z)
+				local baza = (kotw :: BasePart).Position + Vector3.new(0, (w.y or 1.4), 0)
+				local lampa: BasePart? = nil -- wąskie światło z przodu tylko na przedmiot (jego kolor nie ginie w pomarańczowej kuźni)
+				if w.lampa then
+					local l = Instance.new("Part")
+					l.Name = "LampaPokazu"
+					l.Anchored, l.CanCollide, l.CanQuery, l.CanTouch, l.Transparency = true, false, false, false, 1
+					l.Size = Vector3.one * 0.2
+					local s = Instance.new("SpotLight")
+					s.Face, s.Shadows = Enum.NormalId.Front, false
+					s.Angle, s.Range, s.Brightness = w.lampa.kat or 50, w.lampa.zasieg or 8, w.lampa.jasnosc or 3
+					s.Color = Color3.fromRGB(w.lampa.kolor[1], w.lampa.kolor[2], w.lampa.kolor[3])
+					s.Parent = l
+					l.Parent = f
+					lampa = l
+				end
+				local t0 = os.clock()
+				zapis("pokaz")
+				pokaz = function()
+					if not m.Parent then
+						pokaz = nil
+						return
+					end
+					local t = os.clock() - t0
+					local u = math.clamp(t / 0.34, 0, 1)
+					local e = 1 + 2.7 * (u - 1) ^ 3 + 1.7 * (u - 1) ^ 2
+					m:ScaleTo(math.max(0.02, pelna * (0.15 + 0.85 * e)))
+					local kp = workspace.CurrentCamera.CFrame.Position
+					local poz = baza + Vector3.new(0, -0.9 * (1 - u) ^ 2 + 0.07 * math.sin(t * 2.4), 0)
+					local kol = math.rad((w.kolysanie or 24) * math.sin(t * (w.tempo or 1.9) + (w.faza or -0.9)) + 220 * (1 - u) ^ 2)
+					m:PivotTo(CFrame.lookAt(poz, Vector3.new(kp.X, poz.Y, kp.Z)) * CFrame.Angles(0, kol, 0) * obrot)
+					if lampa then
+						local kam = workspace.CurrentCamera.CFrame
+						lampa.CFrame = CFrame.lookAt(poz + (kam.Position - poz).Unit * (w.lampa.odl or 4) - kam.RightVector * 1.8 + Vector3.new(0, 1.8, 0), poz)
+					end
+				end
+			end)
+		else
+			L.rzadkieTrafienie(warstwa, rz.kolor, rz.nazwa .. "!", stopien, true)
+		end
 		task.delay(d.poWyniku or 5, function()
+			pokaz, kino = nil, nil
+			opcje.dof = nil
+			glebia()
+			opcje.chmurka, czystaKuznia = true, false
 			L.scenka("koniec", "kuznia")
 			okno:Destroy()
 			zapis("kuznia_koniec")
 		end)
 	end, { scenka = true })
+end
+
+------------------------------------------------------------------ ostatnia scena: Crycket tańczy, a głowa Strażnika mówi (klipy z taniec.py)
+local function koniecStop()
+	if not kon then
+		return
+	end
+	local k = kon
+	kon = nil
+	k.pol:Disconnect()
+	for _, a in k.aktorzy do
+		a:zniszcz()
+	end
+	k.folder:Destroy()
+	for m, r in k.schowane do
+		m.Parent = r
+	end
+end
+local function dodajKlip(aktor: any, kan: any, fps: number, dl: number)
+	local K = aktor.klipy
+	local kosci, klatki = {}, table.create(dl + 1)
+	for nazwa in kan do
+		table.insert(kosci, K.nazwyKosci[nazwa])
+	end
+	for f = 0, dl do
+		local w = {}
+		for nazwa, t in kan do
+			local v = if type(t[1]) == "table" then t[f + 1] else t
+			w[K.nazwyKosci[nazwa]] = CFrame.new(v[1], v[2], v[3]) * CFrame.fromOrientation(v[4], v[5], v[6])
+		end
+		klatki[f + 1] = w
+	end
+	K.klipy.reklama = { nazwa = "reklama", fps = fps, petla = false, dl = dl, dlugosc = dl / fps, kosci = kosci, klatki = klatki }
+end
+local function koniecStart(d: any): string
+	koniecStop()
+	if not scena then
+		return "brak sceny walki"
+	end
+	local zrodlo = kont:FindFirstChild("DaneTanca")
+	if not zrodlo then
+		return "brak danych tańca"
+	end
+	local dane = Http:JSONDecode((zrodlo :: StringValue).Value)
+	local f = Instance.new("Folder")
+	f.Name = "ReklamaKoniec"
+	f.Parent = workspace
+	local us = d.scena or dane.scena
+	local function cf(u: any): CFrame -- { x, z, kąt od kamery }
+		return scena.cf * CFrame.new(u[1], u[4] or 0, u[2]) * CFrame.Angles(0, math.pi + math.rad(u[3]), 0)
+	end
+	local kot = A.nowy(scena.gracz.klucz, cf(us.kot), { rodzic = f, reczny = true, bezSpoczynku = true, stroj = d.stroj })
+	kot.model:SetAttribute("WlascicielId", lp.UserId) -- po tym atrybucie KotRasySwiatClient zakłada zbroję, a efekty broni są pełne
+	local gruz = A.nowy(scena.wrog.klucz, cf(us.gruz), { rodzic = f, reczny = true, bezSpoczynku = true })
+	dodajKlip(kot, dane.aktorzy.kot_wojownik, dane.fps, dane.dl)
+	dodajKlip(gruz, dane.aktorzy.straznik_lasu, dane.fps, dane.dl)
+	if d.klinga then -- obrót miecza wokół własnej osi (płazem do kamery)
+		kot.klipy:ustawNakladke("StaffPivot", CFrame.Angles(0, math.rad(d.klinga), 0))
+	end
+	local schowane = {}
+	for _, m in { scena.gracz.model, scena.wrog.model } do
+		schowane[m] = m.Parent
+		m.Parent = nil
+	end
+	local k: any = { aktorzy = { kot, gruz }, folder = f, schowane = schowane, cf = scena.cf, kam = us.kam, dl = dane.dl / dane.fps, s = d.s or 0, v = 0, t0 = os.clock(), s0 = d.s or 0 }
+	k.pol = RunService.PreSimulation:Connect(function()
+		k.s = math.clamp(k.s0 + (os.clock() - k.t0) * k.v, 0, k.dl)
+		for _, a in k.aktorzy do
+			a.klipy:poza("reklama", k.s)
+		end
+	end)
+	kon = k
+	return "ok"
 end
 
 ------------------------------------------------------------------ nazwa konta znika z tablic i tabliczek (nagranie idzie do sieci)
@@ -500,10 +1030,32 @@ polecenie.OnInvoke = function(co: string, dane: string?)
 		return bezImienia()
 	elseif co == "opcje" then
 		for k, v in d or {} do
-			(opcje :: any)[k] = if v == "brak" then nil else v
+			opcje[k] = if v == "brak" then nil else v
 		end
 		mojFov = -1
+		glebia()
 		return Http:JSONEncode(opcje)
+	elseif co == "porzadki" then
+		return porzadki()
+	elseif co == "koniec" then
+		if d and d.co == "dane" then -- dane klipów w kawałkach (polecenie ma ograniczoną długość)
+			local v = kont:FindFirstChild("DaneTanca") or Instance.new("StringValue")
+			v.Name = "DaneTanca";
+			(v :: StringValue).Value = (if d.nr == 0 then "" else (v :: StringValue).Value) .. d.tekst
+			v.Parent = kont
+			return tostring(#(v :: StringValue).Value)
+		elseif d and d.co == "przygotuj" then
+			return koniecStart(d)
+		elseif d and d.co == "graj" and kon then
+			kon.s0, kon.t0, kon.v = d.s or 0, os.clock(), d.v or 1
+			zapis("taniec", { v = kon.v, s = kon.s0 })
+			return "ok"
+		elseif d and d.co == "stoj" and kon then
+			kon.s0, kon.t0, kon.v = d.s or 0, os.clock(), 0
+			return "ok"
+		end
+		koniecStop()
+		return "schowane"
 	elseif co == "zapis" then
 		zapis(d and d.n or "znak", d and d.d)
 		return tostring(ms())

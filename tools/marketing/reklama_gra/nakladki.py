@@ -138,6 +138,32 @@ def koniec2(m, k, t, od, t_out, t_free, t_szukaj, t_sklad, do):
         m.wklej(k, pigulka(m, "CatCraftia", ile), 540, mie(1285, 742), (0.5 + 0.5 * wsk(t, t_szukaj)) * mie(1, 0.74))
 
 
+def gora(k, sila):
+    """Łagodne przyciemnienie samej góry kadru pod napisy; dół zostaje jasny (tam gra postać)."""
+    a = np.asarray(k).astype(np.float32)
+    yy = np.linspace(0, 1, a.shape[0])[:, None, None]
+    u = np.clip((0.56 - yy) / 0.40, 0, 1)
+    a[..., :3] *= 1 - sila * u * u * (3 - 2 * u)
+    k.paste(Image.fromarray(a.clip(0, 255).astype(np.uint8), "RGBA"))
+
+
+def koniec3(m, k, t, od, t_out, t_free, t_szukaj, ta=0.5):
+    """Plansza końcowa na stałe w górnej połowie; na dole postać tańczy i zaprasza. `ta` = co ile sekund napis „OUT NOW!” podskakuje (rytm)."""
+    if t < od:
+        return
+    gora(k, 0.34 * min(1, (t - od) / 0.25))
+    q = wsk(t, od, 0.3)
+    m.wklej(k, logo(m, 900), 540, 262 + 5 * math.sin((t - od) * 2.2), max(0.02, q) * (1 + 0.010 * math.sin((t - od) * 3)) * 0.70, min(1, (t - od) / 0.08))
+    if t >= t_out:
+        bit = math.exp(-((t - t_out) % ta) * 9)
+        m.wklej(k, m.napis("OUT NOW!", m.ZOLTY, 192, 0.10, gradient=(255, 150, 30)), 540, 528, (0.4 + 0.6 * wsk(t, t_out)) * (0.86 + 0.045 * bit + 0.10 * math.exp(-(t - t_out) * 8)))
+    if t >= t_free:
+        m.wklej(k, m.napis("PLAY FREE ON ROBLOX", m.BIALY, 84), 540, 668, (0.4 + 0.6 * wsk(t, t_free)) * 0.86)
+    if t >= t_szukaj:
+        ile = min(10, int((t - t_szukaj) / 0.055) + 1)
+        m.wklej(k, pigulka(m, "CatCraftia", ile), 540, 786, (0.5 + 0.5 * wsk(t, t_szukaj)) * 0.80)
+
+
 def dymek(m, k, t, slowa_, od, do, cx, cy, szer, wys, ogon, px=74):
     """Dymek komiksowy z ogonem; slowa_ = [[(tekst, kolor, chwila)…] wiersze], ogon = (x, y) czubka w kadrze."""
     if not od <= t < do:

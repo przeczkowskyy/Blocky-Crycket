@@ -6,7 +6,7 @@ tags: [marketing, premiera, plan]
 # Dzień premiery — kroki marketingu (propozycja)
 
 > [!info] W skrócie
-> Jedna lista na dzień, w którym CatCraftia staje się publiczna (**26.12.2026**, Karol 25.12). Zbiera kroki rozrzucone dotąd po pięciu notatkach. Główny film dnia to **reklama „OUT NOW — One Hit” z prawdziwych nagrań gry** (gotowa 26.12 rano). Agent poleca kupić promocję na nią, a nie na odcinek serialu. Kopia listy do odhaczania na telefonie leży w folderze filmów Karola („DZIEŃ PREMIERY - kroki.txt”).
+> Jedna lista na dzień, w którym CatCraftia staje się publiczna (**26.12.2026**, Karol 25.12). Zbiera kroki rozrzucone dotąd po pięciu notatkach. Główny film dnia to **reklama „OUT NOW — One Hit” z prawdziwych nagrań gry** (gotowa 26.12 rano, po południu druga wersja po uwagach Karola). Agent poleca kupić promocję na nią, a nie na odcinek serialu. Kopia listy do odhaczania na telefonie leży w folderze filmów Karola („DZIEŃ PREMIERY - kroki.txt”).
 
 ## Przed otwarciem gry
 - [ ] **Paweł:** gra ma ocenę treści, a konto właściciela sprawdzony wiek; bez tego Roblox nie otworzy jej dla wszystkich
@@ -14,7 +14,7 @@ tags: [marketing, premiera, plan]
 - [x] **Karol:** odcinek 2 na TikToku, z etykietą AI ([film](https://www.tiktok.com/@blocky.crycket.st/video/7723354906844826919), wgrany ponownie 25.12 o 22:21)
 - [ ] **Karol:** przypięty komentarz pod nowym wgraniem odcinka 2 (26.12 rano było tam 0 komentarzy) i ten sam odcinek na Instagramie (agent nie widzi, czy już tam jest)
 - [x] stara zapowiedź „coming soon” usunięta z TikToka (sprawdzone 26.12 rano)
-- [x] reklama „OUT NOW — One Hit” z okładką i opisami leży w folderze filmów (agent, 26.12 rano)
+- [x] reklama „OUT NOW — One Hit”, wersja 2, z okładką i opisami leży w folderze filmów (agent, 26.12 po południu); czeka na ocenę Karola
 - [x] film na stronę gry leży w folderze filmów, podfolder „Gameplay” (agent, 26.12 rano)
 - [ ] **Karol albo Paweł:** film na stronę gry wgrany w Creator Dashboard. Roblox ogląda go przed pokazaniem i nie podaje, ile to trwa, więc im wcześniej, tym lepiej. Droga i zasady: [[Zwiastun premierowy — One Hit (scenariusz, propozycja)]]
 - [x] odcinek 3 leży w folderze filmów (agent)

@@ -1,0 +1,20 @@
+{
+ "id": "r-20261226-151916-e5cb",
+ "tytul": "Reklama OUT NOW po uwagach Karola: wersja 2 do oceny",
+ "opis_md": "Druga wersja reklamy po uwagach Karola z 26.12. Obraz nadal pochodzi z prawdziwych nagrań gry, a w samej grze nic się nie zmieniło.\n\n**Co jest inaczej**\n- **Walki** nagrane od nowa: szersza kamera z boku, kot i potwór w całości, bez pasków statystyk i nazw umiejętności.\n- **Kuźnia:** inny Unique, Storm Dragon Helm.\n- **Jajko:** otwiera się czysto, bez podwójnego błysku i latających skorup.\n- **19. sekunda:** kot jest w całości, tak samo przy każdym awansie.\n- **Dźwięk:** bez ryków, zostaje głos Crycketa.\n- **Koniec:** Crycket tańczy pod „OUT NOW” i woła „Your turn!”.\n- Zostały cios kończący walkę i „That… was NOT gentle.”\n\n**Co dalej**\n- Ocena i akceptacja: zakładka Marketing.\n- Publikacja dopiero wtedy, gdy gra jest publiczna.\n\nTutaj jest mniejsza kopia do obejrzenia. Plik w pełnej jakości, okładka i opisy leżą w folderze filmów Karola, w podfolderze „Reklamy”.",
+ "kto": "Claude (Karol)",
+ "czas": "2026-12-26T15:19:16+01:00",
+ "rodzaj": "informacja",
+ "komponenty": [
+  {
+   "typ": "notatka",
+   "cel": "Zwiastun premierowy — One Hit (scenariusz, propozycja)",
+   "etykieta": "Opis reklamy"
+  }
+ ],
+ "zrzuty": [],
+ "filmy": [
+  "film_1.mp4"
+ ],
+ "gra": "wspolne"
+}

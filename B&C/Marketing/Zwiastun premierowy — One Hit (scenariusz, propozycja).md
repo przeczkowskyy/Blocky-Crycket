@@ -6,32 +6,46 @@ tags: [marketing, zapowiedz, scenariusz, tiktok, instagram, gameplay]
 # Zwiastun premierowy — One Hit (scenariusz)
 
 > [!info] W skrócie
-> **Gotowy od 26.12 rano, czeka na ocenę Karola.** Reklama „OUT NOW” z prawdziwych nagrań gry. Na 7. poziomie kot przegrywa ze Strażnikiem Lasu. Bierze się do roboty: awans, kuźnia, jajko, walki. Wraca na 999. poziomie i kładzie Strażnika jednym ciosem. Otwiera się brama, za nią czekają następni Strażnicy: CATCRAFTIA, OUT NOW.
-> **Długość:** 37 s, pion, 60 klatek na sekundę. **Publikacja:** 26.12 ok. 18:00, gdy gra jest już publiczna.
+> **Wersja 2 z 26.12 po południu, czeka na ocenę Karola** (poprawki do jego uwag niżej). Reklama „OUT NOW” z prawdziwych nagrań gry. Na 7. poziomie kot przegrywa ze Strażnikiem Lasu. Bierze się do roboty: awans, kuźnia, jajko, walki. Wraca na 999. poziomie i kładzie Strażnika jednym ciosem. Otwiera się brama, za nią czekają następni Strażnicy: CATCRAFTIA, OUT NOW.
+> **Długość:** 38 s, pion, 60 klatek na sekundę. **Publikacja:** dopiero gdy gra jest publiczna.
 > Z tych samych nagrań powstał **film na stronę gry w Roblox** (28,6 s, poziom).
 
 ## Gdzie są pliki
-- **Reklama:** folder filmów Karola, `Roblox filmy/Reklamy`: „OUT NOW - One Hit (z gry)”, obok okładka i plik z opisami. Wpis w zakładce Marketing czeka na akceptację.
+- **Reklama:** folder filmów Karola, `Roblox filmy/Reklamy`: „OUT NOW - One Hit (wersja 2)”, obok okładka i plik z opisami. Pierwsza wersja leży w podfolderze „Starsze wersje”. Wpis w zakładce Marketing czeka na akceptację.
 - **Film na stronę gry:** `Roblox filmy/Gameplay`.
 - **Starsza zapowiedź** „In this town” z planszą „OUT NOW” zostaje w zapasie. Wrzucamy tylko jedną z nich.
+
+## Wersja 2: co zmieniły uwagi Karola (26.12, 11:20)
+> „Nie podoba mi się ten camera angle, jaki jest podczas tych walk. (…) Nie jest źle.”
+
+| Uwaga | Poprawka |
+|---|---|
+| walki za bardzo przybliżone, zły kąt kamery | wszystkie walki nagrane od nowa: kot i potwór w całości, kamera powoli najeżdża z boku |
+| statystyki u góry, błędy interfejsu | bez pasków życia i nazw umiejętności; zostają liczby obrażeń i „CRITICAL!” |
+| inny Unique | z kuźni wypada Storm Dragon Helm zamiast miecza |
+| otwieranie jajka wygląda na zepsute | bez podwójnego białego błysku, latających skorup i kolców; jelonek wychyla się ze skorupki i wyskakuje |
+| w 19. sekundzie kot jest ucięty | cały kot od uszu po łapy, tak samo przy każdym awansie |
+| słychać ryki | bez ryków; zostaje głos Crycketa |
+| na końcu kot powinien zachęcać | Crycket tańczy pod „OUT NOW” i woła „Your turn!” |
+| dobre: powalenie bossa jednym ciosem, „That… was NOT gentle.” | zostają, tylko szerzej pokazane |
 
 ## Scena po scenie
 Muzyka ma 120 uderzeń na minutę, a cięcia i ciosy wypadają na uderzeniach.
 
 | Czas | Obraz z gry | Głos | Napis |
 |---|---|---|---|
-| 0–3 | ostatni cios Strażnika Lasu, DEFEAT! | „I was… a noob.” | LV 7 |
-| 3–5,5 | pierwszy pokonany potwór, skok LEVEL UP! | „So I got to work.” | LV 8 |
-| 5,5–9 | kowal bije młotem, bęben staje na UNIQUE: Thunder Sword | — | — |
-| 9–12 | leśne jajko: ryk, LEGENDARY, a w środku mały jelonek | — | — |
+| 0–3 | Strażnik Lasu wali pięścią z góry; kot leży na pyszczku, DEFEAT! | „I was… a noob.” | LV 7 |
+| 3–5,5 | cios w slime'a, skok LEVEL UP! | „So I got to work.” | LV 8 |
+| 5,5–8,5 | kowal bije młotem, bęben staje na UNIQUE: Storm Dragon Helm | — | UNIQUE! |
+| 8,5–12 | leśne jajko drży i pęka, wychyla się mały jelonek | — | LEGENDARY PET! |
 | 12–18 | trzy awanse i trzy walki, za każdym razem w lepszej zbroi | „Just one more level!”, „One more!”, „Okay… last one.” | LV 12, LV 61, LV 88 |
 | 18–20 | skok w smoczej zbroi | — | licznik pędzi do LV 999 |
-| 20–22,5 | cisza, świerszcz, kot i Strażnik patrzą na siebie | „Remember me?” | — |
-| 22,5–25 | Strażnik bije pierwszy: BLOCK −50. Kot tnie raz | — | — |
-| 25–28 | piorun, Strażnik rozsypuje się | — | — |
-| 28–31 | brama, a za nią następni Strażnicy | „And that was only the FIRST gate.” | — |
-| 31–33,5 | kolejne krainy z lotu ptaka | „Out now! Free on Roblox!” | CATCRAFTIA · OUT NOW · PLAY FREE ON ROBLOX · SEARCH: CATCRAFTIA |
-| 33,5–37 | kot stoi na kupce gruzu | Strażnik spod gruzu: „That… was NOT gentle.” | dymek Strażnika |
+| 20–22,5 | cisza, świerszcz, kot staje przed Strażnikiem, potem jego pyszczek | „Remember me?” | — |
+| 22,5–25 | Strażnik bije pierwszy i zabiera kotu ledwie 209 życia. Kot tnie raz: −31.52K | — | — |
+| 25–28 | piorun, Strażnik rozsypuje się równo z hukiem, kot spokojnie się odwraca | — | — |
+| 28–31 | brama, a za nią trzej następni Strażnicy | „And that was only the FIRST gate.” | — |
+| 31–34 | Crycket tańczy obok głowy pokonanego Strażnika | „Out now! Free on Roblox!” | CATCRAFTIA · OUT NOW! · PLAY FREE ON ROBLOX · wyszukiwarka z nazwą gry |
+| 34–38 | muzyka staje, odzywa się głowa Strażnika; Crycket zaprasza | Strażnik: „That… was NOT gentle.”, Crycket: „Your turn!” | dymki |
 
 - **Logika:** trening jest w lesie, bo brama do dalszych krain otwiera się dopiero po wygranej ze Strażnikiem. Inne krainy widać dopiero po słowach „FIRST gate”.
 - **Echo z serialu:** w odcinku 3, tego samego dnia wieczorem, Strażnik mówi „That was gentle.”
@@ -40,7 +54,7 @@ Muzyka ma 120 uderzeń na minutę, a cięcia i ciosy wypadają na uderzeniach.
 - **Prawdziwe:** walki, liczby obrażeń, piorun, kowal, jajko, bramy, przeloty, 10 Diamentów za poziom.
 - **Ustawione do nagrania:** poziomy, zbroje i wyniki losowań (narzędzia prób gry). Poziomu 999 nikt jeszcze nie ma. Smoczy zestaw należy do puli z Gór (od 30. poziomu), a szansa na Unique to pół procent; w reklamie wypada zaraz po 8. poziomie.
 - **Przegrana nie jest „jednym ciosem”:** walka trwała ok. 40 sekund, a w filmie widać jej koniec. Dlatego opisy mówią „przegrałem na 7. poziomie”, nic więcej. Wygrana na 999. poziomie to naprawdę jeden cios.
-- **Dodane:** kamera, licznik LV, napisy, korekta barw, dymek Strażnika, głosy i muzyka.
+- **Dodane:** kamera, licznik LV, napisy, korekta barw, dymki, taniec w ostatniej scenie, głosy i muzyka. Na czas nagrania schowane paski życia, nazwy umiejętności i część efektów jajka.
 - **Poza kadrem:** nazwa konta i przycisk ADM.
 
 ## Film na stronę gry w Roblox
@@ -51,9 +65,9 @@ Zwykła kamera gracza i ekran gry, bez poprawek obrazu i bez lektora; muzyka i d
 - **Nie sprawdzone:** dopuszczalna długość i rozmiar pliku (strona ich nie podaje).
 
 ## Dźwięk i koszt
-- **Dźwięk:** 18,5 kredytu Higgsfield (głosy, muzyka, część efektów); reszta efektów to dźwięki gry. Obraz: 0 kredytów.
+- **Dźwięk:** 18,5 kredytu Higgsfield w pierwszej wersji i 2,4 w drugiej (głosy, muzyka, część efektów); reszta efektów to dźwięki gry. Obraz: 0 kredytów.
 - **Etykieta AI:** włączona, bo głosy i muzyka są z generatora.
-- **Czas:** nagranie 5:23–6:15, montaż i poprawki do 6:51. Metoda: [[Filmy z Roblox Studio — jak je robimy]], polecenia: `tools/marketing/reklama_gra/README.md`.
+- **Czas:** pierwsza wersja 5:23–6:51 (nagranie i montaż). Druga: uwagi Karola o 11:20, nagrania z przerwami od 13:56 do 15:04, bo Studio było dzielone z próbami gry, potem montaż. Metoda: [[Filmy z Roblox Studio — jak je robimy]], polecenia: `tools/marketing/reklama_gra/README.md`.
 - **Po publikacji:** promocja z celem „więcej wizyt na stronie” i linkiem do gry ([[Dzień premiery — kroki marketingu (propozycja)]]).
 
 ## Opisy do publikacji (po angielsku; całość w pliku obok filmu)

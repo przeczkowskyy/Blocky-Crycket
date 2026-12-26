@@ -44,9 +44,9 @@ def info(plik):
     if os.path.isfile(c) and os.path.getmtime(c) >= os.path.getmtime(p):
         z = np.load(c)
         return int(z["w"]), int(z["h"]), z["pts"], z["ms"]
-    w, h = [int(x) for x in subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v", "-show_entries", "stream=width,height", "-of", "csv=p=0", p],
+    w, h = [int(x) for x in subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height", "-of", "csv=p=0", p],
                                            capture_output=True, text=True, creationflags=NW).stdout.strip().split(",")[:2]]
-    t = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v", "-show_entries", "packet=pts_time", "-of", "csv=p=0", p],
+    t = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "packet=pts_time", "-of", "csv=p=0", p],
                        capture_output=True, text=True, creationflags=NW).stdout
     pts = np.array(sorted(float(x.strip().strip(",")) for x in t.split() if x.strip().strip(",")))
     b = subprocess.run(["ffmpeg", "-v", "error", "-i", p, "-vf", "crop=%d:2:0:%d,format=gray" % (w, h - 7), "-fps_mode", "passthrough", "-f", "rawvideo", "-"],
@@ -278,8 +278,9 @@ class Zrodlo:
                 del self.buf[k]
         return self.buf.get(i, self.buf[max(self.buf)])
 
-    def chwila(self, x, maks=None):
-        """Obraz w chwili x (ms zegara gry): klatka z nagrania albo pośrednia; maks = największy średni ruch (px), przy którym liczymy pośrednie."""
+    def chwila(self, x, maks=None, gora=0.0):
+        """Obraz w chwili x (ms zegara gry): klatka z nagrania albo pośrednia; maks = największy średni ruch (px), przy którym liczymy pośrednie;
+        gora = górna część kadru (ułamek), w której zostają prawdziwe klatki (wyskakujący napis gry w klatce pośredniej się rozmazuje)."""
         import plynnosc
         v = self.ms[self.ok]
         j = int(np.searchsorted(v, x, side="right")) - 1
@@ -300,6 +301,11 @@ class Zrodlo:
         if maks and self.para[2] > maks:
             return a if q < 0.5 else b
         r, self.zauf = plynnosc.posrednia(a[:hp], b[:hp], self.para[1], q)
+        if gora:
+            k = int(hp * gora)
+            m = np.clip((k - np.arange(k, dtype=np.float32)) / 60, 0, 1)[:, None, None]
+            r = r.copy()
+            r[:k] = np.rint((a if q < 0.5 else b)[:k] * m + r[:k] * (1 - m)).astype(np.uint8)
         return r
 
     def koniec(self):
@@ -319,7 +325,7 @@ def klatka(e, u, z, t):
     if z is None:
         im = np.zeros((WY, SZ, 3), np.uint8)
     else:
-        im = z.chwila(ms_zrodla(u, t) + przesuniecie(u, z.ms, t), u.get("maks_ruch")) if u.get("plynnie", True) else z.daj(indeks(z.ms, ms_zrodla(u, t)))
+        im = z.chwila(ms_zrodla(u, t) + przesuniecie(u, z.ms, t), u.get("maks_ruch"), u.get("gora", 0) if t >= u["od"] + 0.5 else 0) if u.get("plynnie", True) else z.daj(indeks(z.ms, ms_zrodla(u, t)))
         im = kadr(im, u, t, z.h - 14)
     im = poswiata(im)
     k = Image.fromarray(im).convert("RGBA")

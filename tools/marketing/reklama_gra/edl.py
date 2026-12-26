@@ -1,5 +1,8 @@
 # -*- coding: utf-8 -*-
-"""Lista cięć reklamy „One Hit” z nagrań gry (czas źródła = ms zegara gry liczone od pierwszego zdarzenia w dzienniku ujęcia)."""
+"""Lista cięć reklamy „One Hit” z nagrań gry, wersja 2 (szerokie walki, kot w całości, czysty obraz bez pasków, Crycket zaprasza na końcu).
+
+Czas źródła liczymy od zdarzeń z dziennika ujęcia (cios, wynik kuźni, start tańca), więc nowe nagranie trafia w siatkę bez poprawiania liczb.
+"""
 import os
 
 import montaz_gra as mg
@@ -7,99 +10,151 @@ import nakladki as n
 from czasyt2 import CZAS, T  # noqa: F401
 
 SCIEZKA = os.path.join(mg.M, "muzyka", "t2", "sciezka.wav")
-_t0 = {}
+# które nagranie idzie do filmu
+Z = dict(ko="r2_ko_3", porazka="r2_ko_6", praca="r2_praca_4", a8="r2_awans8_3", kuznia="r2_kuznia_6", jajko="r2_jajko_3", a12="r2_awans12_2", lv12="r2_lv12_1", a61="r2_awans61_1", lv61="r2_lv61_5",
+         a88="r2_awans88_2", lv88="r2_lv88_3", a999="r2_awans999_10", powrot="r2_powrot_12", brama="r2_brama_bagno_1", dzungla="r2_przelot_dzungla_1", pustynia="r2_przelot_pustynia_1",
+         koniec="r2_koniec_5")
+TEMPO_TANCA = 0.45                              # tak wolno gra taniec w Studio (więcej klatek na sekundę reklamy)
 
 
-def r(plik, ms):
-    """ms od pierwszego zdarzenia dziennika -> ms zegara gry."""
-    if plik not in _t0:
-        d = mg.dziennik(plik)
-        _t0[plik] = d[0][0] if d else int(mg.info(plik)[3][0])
-    return _t0[plik] + ms
+def start(plik):
+    """Zegar gry w chwili pierwszego zdarzenia dziennika (albo pierwszej klatki, gdy dziennik pusty)."""
+    d = mg.dziennik(plik)
+    return d[0][0] if d else int(mg.info(plik)[3][0])
 
 
 def uj(od, do, plik, klucze, **k):
-    """Ujęcie: klucze = [(sekunda reklamy, ms od pierwszego zdarzenia)…]."""
-    return dict(od=od, do=do, plik=plik, klucze=[(t, r(plik, ms)) for t, ms in klucze], **k)
+    """Ujęcie: klucze = [(sekunda reklamy, ms zegara gry)…]."""
+    return dict(od=od, do=do, plik=plik, klucze=klucze, **k)
 
 
-def awans(od, do, plik, dlug, **k):
-    """Awans: kot spada, wokół „LEVEL UP!”; kadr przesunięty tak, żeby napis gry był cały, a pyszczek nad naszym napisem."""
-    d = dict(kadr=[(od, .555, .60, 1.20), (do, .555, .60, 1.235)], maks_ruch=11)
-    d.update(k)
-    return uj(od, do, plik, [(od, 480), (do, 480 + dlug)], **d)
+def cios(od, do, plik, sek, kto="gracz", nr=-1, sila=1.0, zoom=1.03, k=(.5, .5), rozbieg=None, **w):
+    """Walka: cios z dziennika wypada w sekundzie `sek`; rozbieg = ile ms gry mieści się przed nim (gdy inaczej niż 1:1)."""
+    c = mg.ev(plik, "cios", nr, kto=kto)
+    return uj(od, do, plik, [(od, c - (rozbieg or (sek - od) * 1000)), (sek, c), (do, c + (do - sek) * 1000)],
+              kadr=[(od,) + k + (1.0,), (do,) + k + (zoom,)], ciosy=[(sek, sila)], **w)
+
+
+def awans(od, do, plik, po=480, **w):
+    """Awans: kot spada, wokół „LEVEL UP!” z gry; cały kot w kadrze."""
+    p = mg.ev(plik, "poziom") + po
+    d = dict(kadr=[(od, .5, .5, 1.0), (do, .5, .5, 1.025)], maks_ruch=11, gora=.30)
+    d.update(w)
+    return uj(od, do, plik, [(od, p), (do, p + (do - od) * 1000)], **d)
+
+
+def kuznia():
+    p, m = Z["kuznia"], [mg.ev(Z["kuznia"], "mlot", i) for i in range(1, 5)]        # uderzenia kowala nr 2–5
+    w = mg.ev(p, "kuznia_wynik")
+    return [
+        uj(5.5, 6.5, p, [(5.5, m[0]), (6.0, m[1]), (6.25, m[2]), (6.5, m[3])], kolor=CIEPLO, kadr=[(5.5, .5, .5, 1.0), (6.5, .5, .5, 1.05)], ciosy=[(5.5, .5), (6.0, .5), (6.25, .5)]),
+        uj(6.5, 7.0, p, [(6.5, w - 500), (7.0, w)], kolor=CIEPLO, kadr=[(6.5, .5, .58, 1.18), (7.0, .5, .60, 1.30)], ciosy=[(6.5, .6)]),
+        uj(7.0, 8.5, p, [(7.0, w), (8.5, w + 1500)], kolor=CIEPLO, kadr=[(7.0, .5, .5, 1.0), (8.5, .5, .48, 1.06)], ciosy=[(7.0, 1.2)]),
+    ]
+
+
+def jajko():
+    p = Z["jajko"]
+    b = mg.ev(p, "pekniecie")
+    return [
+        uj(8.5, 10.0, p, [(8.5, b - 1500), (10.0, b)], kadr=[(8.5, .5, .5, 1.0), (9.95, .5, .52, 1.08), (10.0, .5, .52, 1.08)], ciosy=[(8.5, .25), (9.0, .35), (9.5, .5)]),
+        # główka w skorupce i wyskok; pomijamy drugi biały błysk gry (ok. +713 ms), bo dwa błyski pod rząd wyglądają jak usterka
+        uj(10.0, 11.0, p, [(10.0, b + 313), (10.36, b + 679), (10.361, b + 746), (11.0, b + 1385)], kadr=[(10.0, .5, .5, 1.12), (11.0, .5, .47, 1.04)], ciosy=[(10.0, 1.0)]),
+        uj(11.0, 12.0, p, [(11.0, b + 2250), (12.0, b + 3250)], kadr=[(11.0, .5, .60, 1.22), (12.0, .5, .60, 1.15)], ciosy=[(11.0, .4)]),
+    ]
+
+
+def powrot():
+    p = Z["powrot"]
+    d = mg.dziennik(p)
+    uj_ = [t for t, naz, _ in d if naz == "ujecie"]
+    b, c = mg.ev(p, "cios", 0, kto="wrog"), mg.ev(p, "cios", 0, kto="gracz")
+    db = [t for t, naz, _ in d if naz == "dobicie"]
+    return [
+        uj(20.0, 21.0, p, [(20.0, uj_[1] + 250), (21.0, uj_[1] + 1250)], kadr=[(20.0, .5, .5, 1.0), (21.0, .5, .5, 1.02)], ciosy=[(20.0, .8)]),
+        uj(21.0, 22.5, p, [(21.0, uj_[0] + 1450), (22.5, uj_[0] + 2950)], kadr=[(21.0, .5, .5, 1.0), (22.5, .5, .48, 1.03)]),
+        # cios Strażnika robi kotu „-209” i zaraz potem jeden cios kota kończy walkę: gra idzie prawie 1:1 (próba, w której odstęp ciosów to ok. 1,3 s)
+        uj(22.5, 25.0, p, [(22.5, b - 500), (23.0, b), (24.5, c), (25.0, c + 500)], kadr=[(22.5, .5, .5, 1.0), (25.0, .5, .5, 1.03)], ciosy=[(23.0, .5), (24.5, 1.4)]),
+        uj(25.0, 26.5, p, [(25.0, db[0] + 416), (25.78, db[0] + 1521), (25.92, db[0] + 1724), (26.10, db[0] + 1816), (26.5, db[0] + 2056)], kadr=[(25.0, .5, .5, 1.0), (26.5, .5, .5, 1.03)], ciosy=[(25.8, 1.8)]),
+        # bryły Strażnika lądują +2110 ms po dobiciu i to musi wypaść razem z hukiem (27,42 s); od +3128 gra pokazuje wstęgę VICTORY!, więc kończymy wcześniej
+        uj(26.5, 28.0, p, [(26.5, db[1] + 1190), (27.42, db[1] + 2110), (28.0, db[1] + 2835)], kadr=[(26.5, .5, .5, 1.0), (28.0, .5, .5, 1.03)], ciosy=[(27.42, .9)]),
+    ]
+
+
+def koniec():
+    p = Z["koniec"]
+    s = mg.ev(p, "taniec")
+    return uj(31.0, CZAS, p, [(31.0, s), (CZAS, s + (CZAS - 31.0) * 1000 / TEMPO_TANCA)], kadr=[(31.0, .5, .5, 1.0), (CZAS, .5, .5, 1.0)], ciosy=[(31.0, .8)])
 
 
 CIEPLO = dict(eks=0.93, gam=1.16, nas=1.12)      # kuźnia jest już bardzo jasna
-# ujęcia „…c” to kopie bez dużych płatków śniegu przy kamerze (odsniez.py)
-UJECIA = [
-    # 1. przegrana na LV 7
-    uj(0.0, 2.0, "ko_4", [(0.0, 2668), (1.5, 4051), (2.0, 4560)], kadr=[(0, .5, .5, 1.0), (1.45, .5, .47, 1.04), (1.5, .5, .5, 1.0), (2.0, .5, .5, 1.03)], ciosy=[(1.5, 1.5)]),
-    uj(2.0, 3.0, "ko_4", [(2.0, 7150), (3.0, 8150)], kadr=[(2.0, .5, .5, 1.0), (3.0, .5, .5, 1.03)]),
-    # 2. pierwszy potwór, pierwszy awans
-    uj(3.0, 4.0, "praca_1", [(3.0, 4167), (4.0, 5167)], kadr=[(3.0, .5, .47, 1.0), (4.0, .5, .47, 1.04)], ciosy=[(3.5, 1.0)]),
-    awans(4.0, 5.5, "awans_1c", 1500),
-    # 3. kuźnia: bęben staje na UNIQUE, promień, miecz
-    uj(5.5, 9.0, "kuznia_unique_smok_2c", [(5.5, 1605), (6.0, 2005), (6.5, 2535), (6.77, 2768), (8.0, 4090), (9.0, 5150)], kolor=CIEPLO,
-       kadr=[(5.5, .5, .52, 1.0), (7.95, .48, .58, 1.12), (8.0, .5, .45, 1.0), (9.0, .5, .43, 1.12)], ciosy=[(5.5, .5), (6.0, .5), (6.5, .6), (6.77, .4), (8.0, 1.2)]),
-    # 4. jajko: ryk, a w środku słodki pet
-    uj(9.0, 11.0, "jajko_1", [(9.0, 5230), (10.0, 6210), (10.75, 7085), (11.0, 7360)], kadr=[(9.0, .5, .5, 1.0), (9.95, .5, .52, 1.10), (10.0, .5, .5, 1.0), (11.0, .5, .46, 1.06)], ciosy=[(9.0, .3), (9.5, .4), (10.0, 1.0), (10.75, .6)]),
-    uj(11.0, 12.0, "jajko_1", [(11.0, 9330), (11.5, 9790), (12.0, 10125)], kadr=[(11.0, .5, .56, 1.12), (11.6, .5, .5, 1.0), (12.0, .5, .5, 1.0)]),
-    # 5-7. trening
-    awans(12.0, 13.0, "awans_2c", 1080),
-    uj(13.0, 14.0, "lv12_1", [(13.0, 2868), (14.0, 3868)], kadr=[(13.0, .5, .47, 1.0), (14.0, .5, .47, 1.04)], ciosy=[(13.5, .9)]),
-    awans(14.0, 15.0, "awans_8", 1080),
-    # kadr przesunięty w prawo: przy lewej krawędzi latają krople z efektu krwawienia
-    uj(15.0, 16.0, "lv61_3", [(15.0, 2382), (16.0, 3382)], kadr=[(15.0, 1.0, .0, 1.165), (16.0, 1.0, .0, 1.20)], ciosy=[(15.5, 1.0)]),
-    awans(16.0, 17.0, "awans_5", 1080),
-    uj(17.0, 18.0, "lv88_2", [(17.0, -500), (18.0, 500)], kadr=[(17.0, .5, .5, 1.0), (18.0, .5, .5, 1.04)], ciosy=[(17.5, 1.3)]),
-    # 8. LV 999
-    uj(18.0, 20.0, "awans_7", [(18.0, 480), (19.0, 1480), (20.0, 2480)], kadr=[(18.0, .52, .56, 1.12), (20.0, .54, .555, 1.24)], ciosy=[(18.95, .8)], maks_ruch=11),
-    # 9-10. powrót: cisza, „Remember me?”
-    uj(20.0, 21.0, "wielki_1", [(20.0, 3600), (21.0, 4600)], kadr=[(20.0, .5, .5, 1.0), (21.0, .5, .48, 1.03)], ciosy=[(20.0, .8)]),
-    uj(21.0, 22.5, "wielki_1", [(21.0, 1450), (22.5, 2950)], kadr=[(21.0, .5, .5, 1.0), (22.5, .5, .48, 1.03)]),
-    # 11-12. BLOCK −50, jeden cios
-    uj(22.5, 25.0, "wielki_1", [(22.5, 5386), (23.0, 5886), (23.6, 6452), (24.5, 7221), (25.0, 7730)], kadr=[(22.5, .5, .5, 1.0), (24.4, .5, .48, 1.03), (24.5, .5, .5, 1.0), (25.0, .5, .5, 1.03)], ciosy=[(23.0, .5), (24.5, 1.4)]),
-    uj(25.0, 26.5, "wielki_1", [(25.0, 7900), (25.78, 9005), (25.92, 9208), (26.10, 9300), (26.5, 9540)], kadr=[(25.0, .5, .5, 1.0), (26.5, .5, .48, 1.03)], ciosy=[(25.8, 1.8)]),
-    # 13. Strażnik rozsypuje się
-    uj(26.5, 28.0, "wielki_1", [(26.5, 10620), (28.0, 12120)], kadr=[(26.5, .5, .5, 1.0), (28.0, .5, .5, 1.03)], ciosy=[(27.42, .9)]),
-    # 14. brama i następni strażnicy
-    uj(28.0, 29.5, "brama_bagno_1", [(28.0, 10010), (29.5, 11510)], kadr=[(28.0, .5, .42, 1.22), (29.5, .5, .40, 1.48)]),
-    uj(29.5, 30.0, "brama_bagno_1", [(29.5, 20100), (30.0, 20600)], kadr=[(29.5, .5, .48, 1.30), (30.0, .5, .47, 1.40)], ciosy=[(29.5, .8)]),
-    uj(30.0, 30.5, "przelot_dzungla_1", [(30.0, 7700), (30.5, 8200)], kadr=[(30.0, .5, .44, 1.45), (30.5, .5, .43, 1.56)], ciosy=[(30.0, .8)]),
-    uj(30.5, 31.0, "przelot_pustynia_1", [(30.5, 7450), (31.0, 7950)], kadr=[(30.5, .5, .5, 1.10), (31.0, .5, .5, 1.18)], ciosy=[(30.5, 1.0)]),
-    # 15. plansza nad kolejnymi krainami, na końcu kupka gruzu i zwycięski kot
-    uj(31.0, 32.5, "brama_bagno_1", [(31.0, 14500), (32.5, 16000)], kadr=[(31.0, .5, .5, 1.0), (32.5, .5, .5, 1.05)]),
-    uj(32.5, 33.5, "przelot_gory_1", [(32.5, 2050), (33.5, 3050)], kadr=[(32.5, .5, .5, 1.0), (33.5, .5, .5, 1.05)]),
-    uj(33.5, CZAS, "gruz_2", [(33.5, 60), (CZAS, 3560)], kadr=[(33.5, .5, .5, 1.0), (CZAS, .47, .56, 1.07)]),
-]
-BLYSKI = [(0.0, .0, .1), (1.5, .75, .12), (3.0, .35, .10), (4.0, .45, .12), (8.0, .9, .22), (10.0, .5, .1), (12.0, .7, .16), (14.0, .55, .14), (16.0, .55, .14), (18.0, .8, .2),
+
+
+def lista():
+    br, dz, pu = Z["brama"], Z["dzungla"], Z["pustynia"]
+    sb, sd, sp = start(br), start(dz), start(pu)
+    k_ko = mg.ev(Z["porazka"], "cios", -1, kto="wrog")                  # to samo miejsce i strój, inna próba: czysty wynik bez ikon nad Strażnikiem
+    return [
+        # 1. przegrana na LV 7
+        cios(0.0, 2.0, Z["ko"], 1.5, kto="wrog", sila=1.5, rozbieg=1383),
+        uj(2.0, 3.0, Z["porazka"], [(2.0, k_ko + 2990), (3.0, k_ko + 3990)], kadr=[(2.0, .5, .5, 1.0), (3.0, .5, .52, 1.05)]),
+        # 2. pierwszy potwór, pierwszy awans
+        cios(3.0, 4.0, Z["praca"], 3.5),
+        awans(4.0, 5.5, Z["a8"]),
+        # 3. kuźnia, 4. jajko
+        *kuznia(), *jajko(),
+        # 5–7. trening
+        awans(12.0, 13.0, Z["a12"]), cios(13.0, 14.0, Z["lv12"], 13.5, sila=.9),
+        awans(14.0, 15.0, Z["a61"]), cios(15.0, 16.0, Z["lv61"], 15.5, rozbieg=400),
+        awans(16.0, 17.0, Z["a88"]), cios(17.0, 18.0, Z["lv88"], 17.5, sila=1.3),
+        # 8. LV 999
+        awans(18.0, 20.0, Z["a999"], ciosy=[(18.95, .8)], kadr=[(18.0, .5, .5, 1.0), (20.0, .5, .5, 1.04)]),
+        # 9–13. powrót, „Remember me?”, blok, jeden cios, rozpad
+        *powrot(),
+        # 14. brama i następni strażnicy
+        uj(28.0, 29.5, br, [(28.0, sb + 10430), (29.5, sb + 11930)], kadr=[(28.0, .5, .42, 1.22), (29.5, .5, .40, 1.48)]),
+        uj(29.5, 30.0, br, [(29.5, sb + 20100), (30.0, sb + 20600)], kadr=[(29.5, .5, .48, 1.30), (30.0, .5, .47, 1.40)], ciosy=[(29.5, .8)]),
+        uj(30.0, 30.5, dz, [(30.0, sd + 7700), (30.5, sd + 8200)], kadr=[(30.0, .5, .44, 1.45), (30.5, .5, .43, 1.56)], ciosy=[(30.0, .8)]),
+        uj(30.5, 31.0, pu, [(30.5, sp + 7450), (31.0, sp + 7950)], kadr=[(30.5, .5, .5, 1.10), (31.0, .5, .5, 1.18)], ciosy=[(30.5, 1.0)]),
+        # 15. plansza końcowa: Crycket tańczy i zaprasza, pokonany Strażnik ma swoje zdanie
+        koniec(),
+    ]
+
+
+UJECIA = lista()
+BLYSKI = [(0.0, .0, .1), (1.5, .75, .12), (3.0, .35, .10), (4.0, .45, .12), (7.0, .9, .22), (10.0, .6, .14), (12.0, .7, .16), (14.0, .55, .14), (16.0, .55, .14), (18.0, .8, .2),
           (24.5, .55, .10), (28.0, .3, .12), (29.5, .35, .1), (30.0, .35, .1), (30.5, .35, .1), (31.0, .9, .25)]
+FIOLET, ROZ = (255, 150, 250), (170, 90, 255)
 
 
 def nakladki(m, k, t, u):
-    B, Z, C, CN = m.BIALY, m.ZOLTY, m.CZERW, (28, 26, 60)
-    # poziomy (tylko przy awansach; w walce poziom widać na pasku)
-    n.poziom(m, k, t, "LV 7", 0.0, 1.98, cy=400, px=132)
-    for tekst, od, do in (("LV 8", 4.0, 5.5), ("LV 12", 12.0, 13.0), ("LV 61", 14.0, 15.0), ("LV 88", 16.0, 17.0)):
-        n.poziom(m, k, t, tekst, od, do, cy=218, px=146)
+    B, ZO, C, CN = m.BIALY, m.ZOLTY, m.CZERW, (28, 26, 60)
+    # poziom nad całym ujęciem: przy awansie i w walce, która po nim następuje ; znika tuż przed ciosem, bo tam wyskakują liczby i „CRITICAL!”
+    for tekst, od, do in (("LV 7", 0.0, 1.98), ("LV 8", 4.0, 5.5), ("LV 12", 12.0, 13.46), ("LV 61", 14.0, 15.46), ("LV 88", 16.0, 17.46)):
+        n.poziom(m, k, t, tekst, od, do, cy=190, px=140)
     a, b = T["licznik"]
     if 18.0 <= t < 20.0:
         if t < b:
-            n.poziom(m, k, t, "LV %d" % int(88 + (999 - 88) * max(0.0, (t - a) / (b - a)) ** 1.6), 18.0, 20.0, cy=272, px=164)
+            n.poziom(m, k, t, "LV %d" % int(88 + (999 - 88) * max(0.0, (t - a) / (b - a)) ** 1.6), 18.0, 20.0, cy=215, px=146)
         else:
-            n.poziom(m, k, t, "LV 999", b, 20.0, cy=262, px=214)
+            n.poziom(m, k, t, "LV 999", b, 20.0, cy=215, px=190)
+    # kuźnia i jajko: jeden duży napis zamiast okienek gry
+    if 7.10 <= t < 8.5:
+        m.wklej(k, m.napis("UNIQUE!", FIOLET, 190, 0.10, gradient=ROZ), 540, 330, (0.4 + 0.6 * n.wsk(t, 7.10, 0.26)) * (1 + 0.012 * n.math.sin((t - 7.1) * 7)), n.wyj(t, 8.5))
+    if T["legendarny"] <= t < 12.0:
+        m.wklej(k, m.napis("LEGENDARY\nPET!", ZO, 150, 0.10, gradient=(255, 150, 30)), 540, 330, (0.4 + 0.6 * n.wsk(t, T["legendarny"], 0.26)) * (1 + 0.012 * n.math.sin((t - 10.75) * 7)), n.wyj(t, 12.0))
     # lektor
-    y, ya = 1475, 1512                 # ya: przy awansach niżej, żeby nie zasłaniać pyszczka
+    y = 1475
     n.slowa(m, k, t, [[("I was…", B, 0.0), ("a NOOB.", C, 0.95)]], 0.0, 1.95, cy=y, px=112)
-    n.slowa(m, k, t, [[("So I got to", B, 4.02), ("WORK.", Z, 4.84)]], 4.0, 5.5, cy=ya, px=92)
-    n.slowa(m, k, t, [[("Just one", B, 12.17), ("MORE", Z, 12.6), ("level!", Z, 12.85)]], 12.1, 13.42, cy=ya if t < 13 else y, px=92)
-    n.slowa(m, k, t, [[("One", B, 14.2), ("MORE!", Z, 14.42)]], 14.15, 15.42, cy=ya if t < 15 else y, px=104)
-    n.slowa(m, k, t, [[("Okay…", B, 16.1), ("LAST", Z, 17.1), ("one.", Z, 17.36)]], 16.05, 17.5, cy=ya if t < 17 else y, px=104)
-    n.slowa(m, k, t, [[("Remember", B, 21.2), ("me?", Z, 21.55)]], 21.15, 22.45, cy=y, px=124)
-    n.slowa(m, k, t, [[("And that was only", B, 28.14)], [("the", B, 28.85), ("FIRST", Z, 29.02), ("gate.", B, 29.58)]], 28.1, 30.0, cy=300, px=98)
-    n.koniec2(m, k, t, 31.0, T["out"], T["free"], T["szukaj"], T["sklad"], CZAS)
-    if t < 34.66:
-        n.dymek(m, k, t, [[("That…", CN, 33.6)]], 33.80, 40, 672, 968, 540, 214, (902, 1262), px=104)
+    n.slowa(m, k, t, [[("So I got to", B, 4.02), ("WORK.", ZO, 4.84)]], 4.0, 5.5, cy=y + 30, px=92)
+    n.slowa(m, k, t, [[("Just one", B, 12.17), ("MORE", ZO, 12.6), ("level!", ZO, 12.85)]], 12.1, 13.42, cy=y + (30 if t < 13 else 0), px=92)
+    n.slowa(m, k, t, [[("One", B, 14.2), ("MORE!", ZO, 14.42)]], 14.15, 15.42, cy=y + (30 if t < 15 else 0), px=104)
+    n.slowa(m, k, t, [[("Okay…", B, 16.1), ("LAST", ZO, 17.1), ("one.", ZO, 17.36)]], 16.05, 17.5, cy=y + (30 if t < 17 else 0), px=104)
+    n.slowa(m, k, t, [[("Remember", B, 21.2), ("me?", ZO, 21.55)]], 21.15, 22.45, cy=y, px=124)
+    n.slowa(m, k, t, [[("And that was only", B, 28.14)], [("the", B, 28.85), ("FIRST", ZO, 29.02), ("gate.", B, 29.58)]], 28.1, 30.0, cy=300, px=98)
+    n.koniec3(m, k, t, 31.0, T["out"], T["free"], T["szukaj"])
+    if t < 34.95:
+        n.dymek(m, k, t, [[("That…", CN, 33.9)]], 33.9, 36.4, 760, 972, 410, 186, (812, 1118), px=84)
     else:
-        n.dymek(m, k, t, [[("That…", CN, 33.6), ("was", CN, 34.7)], [("NOT", (226, 40, 40), 34.95), ("gentle.", CN, 35.35)]], 33.80, 40, 672, 968, 540, 214, (902, 1262))
+        n.dymek(m, k, t, [[("That…", CN, 33.9), ("was", CN, 34.98)], [("NOT", (226, 40, 40), 35.22), ("gentle.", CN, 35.62)]], 33.9, 36.4, 760, 972, 410, 186, (812, 1118), px=62)
+    n.dymek(m, k, t, [[("Your", CN, 36.5), ("turn!", (226, 40, 40), 36.72)]], 36.5, 39, 748, 965, 424, 140, (500, 1112), px=70)
