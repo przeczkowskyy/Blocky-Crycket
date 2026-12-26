@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "pawel",
  "nazwa": "Paweł",
- "aktualizacja": "2026-12-26T03:04:34+01:00",
+ "aktualizacja": "2026-12-26T10:26:02+01:00",
  "prace": [
   {
    "id": "koty-rasy-dopracowanie",
@@ -16,6 +16,27 @@
     "swiat/postacie/kot_demon.py",
     "studio:KotRasyPodglad",
     "studio:KotDemonPodglad"
+   ],
+   "kto": "Claude (przeczkowskyy)",
+   "komputer": "0c03c4ec"
+  },
+  {
+   "id": "sklep-nagrody-wdrozenie",
+   "tytul": "Sklep: mikstury, VIP i nagrody dzienne do Studio",
+   "stan": "w_toku",
+   "start": "2026-12-26T10:26:02+01:00",
+   "koniec_szacowany": "2026-12-26T11:56:02+01:00",
+   "aktualizacja": "2026-12-26T10:26:02+01:00",
+   "obszary": [
+    "src/shared/SklepRobuxDane.luau",
+    "src/server/SklepRobux.server.luau",
+    "src/client/SklepRobuxClient.client.luau",
+    "src/server/NagrodyDzienne.server.luau",
+    "src/client/NagrodyDzienneClient.client.luau",
+    "src/client/AutoWalkaClient.client.luau",
+    "src/client/RaportZagrodyClient.client.luau",
+    "studio:StanGracza",
+    "src/shared/SkillTreeIcons.luau"
    ],
    "kto": "Claude (przeczkowskyy)",
    "komputer": "0c03c4ec"
