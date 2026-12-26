@@ -79,6 +79,7 @@
   "przyciszenie_s": 0.8,
   "arkusze_opis": "arkusz muzyki = kilka pętli w jednym pliku (tools/audio_arkusz_muzyki.py); utwór z arkusza gra jako odcinek pliku (Sound.PlaybackRegion). Identyfikator arkusza: identyfikatory.json → arkusze_muzyki",
   "arkusze": {
+   "muzyka_arkusz_f": {"mapa": "assets/audio/arkusz/muzyka_arkusz_f.json"},
    "muzyka_arkusz_b": {"mapa": "assets/audio/arkusz/muzyka_arkusz_b.json"},
    "muzyka_arkusz_c": {"mapa": "assets/audio/arkusz/muzyka_arkusz_c.json"},
    "muzyka_arkusz_d": {"mapa": "assets/audio/arkusz/muzyka_arkusz_d.json"},

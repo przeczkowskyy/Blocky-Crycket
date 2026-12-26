@@ -16,7 +16,7 @@ end
 
 return {
 	wersja = 1,
-	skrot = "2d65a0fcce31",
+	skrot = "f70ecbfaf39b",
 	arkusz = {
 		id = 93573204965127,
 		plik = "sfx_arkusz_a.ogg",
@@ -295,6 +295,12 @@ return {
 		przyciszenieCzas = 0.8,
 		wersjeSwiateczne = false,
 		arkusze = {
+			muzyka_arkusz_f = {
+				id = 71305599283802,
+				plik = "muzyka_arkusz_f.ogg",
+				sha256 = "aa07b796b875c4734d6d62232e342ed6dbcdd47541771e53bdbea6655ce5f261",
+				dlugosc = 148.255,
+			},
 			muzyka_arkusz_b = {
 				id = 0,
 				plik = "muzyka_arkusz_b.ogg",
@@ -326,8 +332,8 @@ return {
 				utwory = {
 					{
 						nazwa = "muzyka_13_walka_petla",
-						id = 0,
-						arkusz = "muzyka_arkusz_b",
+						id = 71305599283802,
+						arkusz = "muzyka_arkusz_f",
 						poczatek = 0.55,
 						koniec = 70.0151,
 						swieta = {
@@ -345,8 +351,8 @@ return {
 				utwory = {
 					{
 						nazwa = "muzyka_14_walka_straznik_petla",
-						id = 0,
-						arkusz = "muzyka_arkusz_b",
+						id = 71305599283802,
+						arkusz = "muzyka_arkusz_f",
 						poczatek = 71.6151,
 						koniec = 147.7054,
 						swieta = {

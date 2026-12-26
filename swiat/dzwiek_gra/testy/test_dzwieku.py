@@ -41,9 +41,9 @@ MUZ = czytaj("swiat", "dzwiek_gra", "zrodla", "MuzykaStref.client.luau")
 MUZ_KOD = re.sub(r"--\[\[.*?\]\]", "", MUZ, flags=re.S)          # bez komentarzy blokowych
 MUZ_KOD = re.sub(r"--[^\n]*", "", MUZ_KOD)                       # i liniowych
 # utwory katalogu z arkusza B (30.11.2026: muzyka_15_trening_petla leży dalej w arkuszu, ale katalog jej nie używa —
-# trening wypadł z gry)
-Z_ARKUSZA = ["muzyka_13_walka_petla", "muzyka_14_walka_straznik_petla",
-             "muzyka_06_bagno_b_petla", "muzyka_07_dzungla_b_petla"]
+# trening wypadł z gry; 26.12.2026: walka i Strażnik mają własny arkusz F — Karol zgodził się wgrać tylko te dwa utwory)
+Z_ARKUSZA = ["muzyka_06_bagno_b_petla", "muzyka_07_dzungla_b_petla"]
+Z_ARKUSZA_F = ["muzyka_13_walka_petla", "muzyka_14_walka_straznik_petla"]
 LAS = ["muzyka_05_las_a_petla", "muzyka_05_las_b_petla"]
 
 
@@ -135,7 +135,7 @@ class TestMuzykiArkuszaIKontekstow(unittest.TestCase):
         self.assertEqual(len(dane), MAPA_M["rozmiar_bajtow"])
         self.assertLess(len(dane), 20 * 1024 * 1024)
         self.assertLess(MAPA_M["dlugosc_s"], 7 * 60)
-        self.assertEqual(sorted(MAPA_M["kolejnosc"]), sorted(Z_ARKUSZA + ["muzyka_15_trening_petla"]))   # arkusz bez zmian
+        self.assertEqual(sorted(MAPA_M["kolejnosc"]), sorted(Z_ARKUSZA + Z_ARKUSZA_F + ["muzyka_15_trening_petla"]))   # arkusz bez zmian
         poprzedni, margines = 0.0, MAPA_M["margines_s"]
         self.assertGreaterEqual(margines, 0.03)
         for n in MAPA_M["kolejnosc"]:
@@ -173,7 +173,9 @@ class TestMuzykiArkuszaIKontekstow(unittest.TestCase):
         # arkusz C: dwa utwory miasteczka wybrane przez Karola 26.11.2026
         self.assertEqual(sorted(n for n, u in znalezione.items() if u["arkusz"] == "muzyka_arkusz_c"),
                          ["muzyka_16_bazar_targ_kotow_petla", "muzyka_17_bazar_psotny_petla"])
+        self.assertEqual(sorted(n for n, u in znalezione.items() if u["arkusz"] == "muzyka_arkusz_f"), Z_ARKUSZA_F)
         mapy = {"muzyka_arkusz_b": MAPA_M,
+                "muzyka_arkusz_f": json.loads(czytaj("assets", "audio", "arkusz", "muzyka_arkusz_f.json")),
                 "muzyka_arkusz_c": json.loads(czytaj("assets", "audio", "arkusz", "muzyka_arkusz_c.json")),
                 "muzyka_arkusz_e": json.loads(czytaj("assets", "audio", "arkusz", "muzyka_arkusz_e.json"))}
         self.assertEqual([n for n, u in znalezione.items() if u["arkusz"] == "muzyka_arkusz_e"],
@@ -235,11 +237,12 @@ class TestMuzykiArkuszaIKontekstow(unittest.TestCase):
         ident = kopia(IDENT)
         ident["muzyka"]["muzyka_06_bagno_petla"] = 4242
         ident["arkusze_muzyki"]["muzyka_arkusz_b"] = 4343
+        ident["arkusze_muzyki"]["muzyka_arkusz_f"] = 4444
         k2 = ZB.katalog(UST, ident)
         self.assertEqual([u["id"] for u in k2["muzyka"]["strefy"]["bagno"]["utwory"]], [4242, 4343])
         self.assertEqual([u["id"] for u in k2["muzyka"]["strefy"]["dzungla"]["utwory"]],
                          [IDENT["muzyka"]["muzyka_07_dzungla_petla"], 4343])   # Dżungla: osobny plik jak w repozytorium
-        self.assertEqual(k2["muzyka"]["konteksty"]["walka"]["utwory"][0]["id"], 4343)
+        self.assertEqual(k2["muzyka"]["konteksty"]["walka"]["utwory"][0]["id"], 4444)
 
     def test_konteksty_w_katalogu(self):
         kon = ZB.katalog(UST, IDENT)["muzyka"]["konteksty"]

@@ -1,0 +1,35 @@
+{
+  "opis": "Arkusz muzyki: kilka pętli w jednym pliku, odcinki w sekundach. Buduje tools/audio_arkusz_muzyki.py. poczatek / koniec = dokładne granice utworu w pliku; graj_od / graj_do = odcinek do grania (zwężony o margines na przesunięcie po przekodowaniu w Roblox).",
+  "plik": "muzyka_arkusz_f.ogg",
+  "sha256": "aa07b796b875c4734d6d62232e342ed6dbcdd47541771e53bdbea6655ce5f261",
+  "dlugosc_s": 148.255,
+  "rozmiar_bajtow": 3266584,
+  "odstep_s": 1.5,
+  "margines_s": 0.05,
+  "kolejnosc": [
+    "muzyka_13_walka_petla",
+    "muzyka_14_walka_straznik_petla"
+  ],
+  "utwory": {
+    "muzyka_13_walka_petla": {
+      "poczatek": 0.5,
+      "koniec": 70.0651,
+      "graj_od": 0.55,
+      "graj_do": 70.0151,
+      "dlugosc": 69.5651,
+      "plik": "muzyka/muzyka_13_walka_petla.ogg",
+      "sha256_pliku": "12e2c35ed5b899cf2ea25a295cc705a4df67806544a5e752ba4cf4f0abb51502",
+      "zrodlo": "flac"
+    },
+    "muzyka_14_walka_straznik_petla": {
+      "poczatek": 71.5651,
+      "koniec": 147.7554,
+      "graj_od": 71.6151,
+      "graj_do": 147.7054,
+      "dlugosc": 76.1903,
+      "plik": "muzyka/muzyka_14_walka_straznik_petla.ogg",
+      "sha256_pliku": "883394e345f1ce4528332cfef74c0d4ec5a284ac40286ec10ecda665725aff0f",
+      "zrodlo": "flac"
+    }
+  }
+}

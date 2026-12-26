@@ -1,9 +1,14 @@
 # Dźwięk gry — własne efekty, muzyka stref i muzyka kontekstów
 
+> **27.12.2026 — własna muzyka walki i walki ze Strażnikiem (zgoda Karola 26.12 na te dwa utwory).** Są w nowym arkuszu
+> `muzyka_arkusz_f` (148,3 s, 3,1 MB: `muzyka_13_walka_petla`, `muzyka_14_walka_straznik_petla`), wgrany 26.12, gra ma prawo
+> do pliku. Próba w Play 27.12: zwykła walka 39 z 39 próbek z nowym utworem, Strażnik 92 z 93, zapętlenie bez ciszy, po
+> walce wraca muzyka strefy. `muzyka_arkusz_b` (te same dwa oraz trening, Bagno B i Dżungla B) zostaje niewgrany: na
+> pozostałe trzy utwory nie ma zgody.
+
 > **26.12.2026 — wersje świąteczne wyłączone (Karol: „nie zgrywa się idealnie z obecną muzyką, na dłuższą metę jest
 > przytłaczająca”).** `swieta_czynne: false` w `ustawienia.json` → `muzyka.wersjeSwiateczne = false` w katalogu. Miasto i
-> wszystkie krainy grają zwykłe utwory; śnieg, choinka i czapki zostają. W walce gra przyciszona muzyka krainy, dopóki
-> `muzyka_arkusz_b` (zwykła muzyka walki i Strażnika) nie jest wgrana. Powrót dzwonków: `true` i `zbuduj.py --skrypty`.
+> wszystkie krainy grają zwykłe utwory; śnieg, choinka i czapki zostają. Powrót dzwonków: `true` i `zbuduj.py --skrypty`.
 
 > **25.12.2026 — święta, Góry i prawa do plików (Karol).**
 > - **Wersje świąteczne** (janczary, dzwonki, melodia jak kolęda) mają wszystkie grane utwory: miasto, sześć krain, walka
@@ -35,16 +40,16 @@
 | las-pas (stary las — usunięty 26.11.2026) | dwa utwory lasu na zmianę | wgrane 17.11, wpisane, w próbie się wczytują |
 | Bagno | własne: `muzyka_06_bagno_petla` (osobny plik) i `muzyka_06_bagno_b_petla` (arkusz muzyki); dopóki żaden własny nie jest wczytany — zastępczo dwa utwory lasu, ciszej | osobny plik wgrany 18.11, identyfikator wpisany, ale **gra nie ma jeszcze prawa do pliku** (Studio: „Requester does not have permission for Asset”) → dziś grają zastępcze |
 | Dżungla | własne: `muzyka_07_dzungla_petla` i `muzyka_07_dzungla_b_petla` (arkusz); zastępczo utwory lasu | jak Bagno |
-| walka (kontekst) | `muzyka_13_walka_petla` z arkusza muzyki | **arkusz niewgrany** → muzyka strefy przyciszona, jak dotąd |
-| walka ze Strażnikiem krainy | `muzyka_14_walka_straznik_petla` z arkusza (bez niego: utwór zwykłej walki) | arkusz niewgrany → jak wyżej |
+| walka (kontekst) | `muzyka_13_walka_petla` z arkusza F | wgrane 26.12, w Play gra |
+| walka ze Strażnikiem krainy | `muzyka_14_walka_straznik_petla` z arkusza (bez niego: utwór zwykłej walki) | wgrane 26.12, w Play gra |
 | mini-gry Training Center | `muzyka_15_trening_petla` z arkusza | arkusz niewgrany → muzyka strefy |
 | menu główne (ekran Pawła) | nic — tylko pozycja w katalogu | niewgrane |
 
 **Czeka na prawa:** `muzyka_06_bagno_petla` (116759284253061) i `muzyka_07_dzungla_petla` (78060184641141) — człowiek
 nadaje grze prawo do tych dwóch plików w Creator Hub. W kodzie nic nie trzeba zmieniać: w następnej sesji gry pliki
 się wczytają i Bagno oraz Dżungla zagrają własne utwory zamiast zastępczych.
-**Czeka na wgranie:** `assets/audio/arkusz/muzyka_arkusz_b.ogg` (jeden plik, 395,4 s, 8,37 MB: walka, Strażnik, trening,
-Bagno B, Dżungla B) — po odsłuchu i zgodzie człowieka; potem wpisanie identyfikatora (niżej) i prawa gry do pliku.
+**Czeka na wgranie:** `assets/audio/arkusz/muzyka_arkusz_b.ogg` (jeden plik, 395,4 s, 8,37 MB; potrzebne z niego już
+tylko Bagno B i Dżungla B, bo walkę ma arkusz F) — po odsłuchu i zgodzie człowieka; potem wpisanie identyfikatora (niżej) i prawa gry do pliku.
 
 ## W skrócie
 
