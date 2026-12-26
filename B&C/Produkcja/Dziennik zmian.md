@@ -6,6 +6,12 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-26 03:05 · Claude Code u Pawła (sklep: trzy mikstury na 15 minut; nagrody dzienne; w grze nic się nie zmieniło)
+- **Decyzja Pawła** (czat, 26.12): „A”, czyli bez 2X FISH, i trzy mikstury na 15 minut zamiast 30-minutowych. D-353 zatwierdzone, pytanie 292 zamknięte; nazwy i ceny dwóch nowych mikstur czekają w pytaniu 293.
+- **Nagrody dzienne** (zlecenie Pawła): okno z siedmioma dniami i przycisk z kalendarzem obok zębatki. Propozycja D-354, liczby w pytaniu 294.
+- **Gotowe:** makiety, ikony, kod i testy bez Studio (123 testy przechodzą). Kod leży tylko na komputerze Pawła, bo do otwarcia gry w Studio nic nie zmieniamy. Okien nie widzieliśmy jeszcze w grze ani na telefonie.
+- **Pliki:** `assets/makiety/candy-sky/53a_sklep_karnety.jpg`, `53b_sklep_mikstury.jpg`, `54a_nagrody_dzienne.jpg`, `54b_nagrody_hud.jpg`, `assets/processed/SklepRobux/`, [[Rejestr decyzji]], [[Pytania otwarte]] (292–294), [[Zadania]].
+
 ## 2026-12-26 02:45 · Claude Code u Pawła (sklep: makieta mikstur i karnetu 2X FISH; w grze nic się nie zmieniło)
 - **Zlecenie Pawła:** 2X EXP na czas przenieść z passów do nowej sekcji POTIONS, dwa stałe passy (2X FISH i 2X EXP), mocniejszy VIP. Zapisane jako propozycja D-353 z cenami do zatwierdzenia.
 - **Gotowe:** dwie makiety okna, pięć ikon, kod i testy. Kod leży tylko na komputerze Pawła, bo gra czeka na otwarcie i w Studio nic nie zmieniamy.

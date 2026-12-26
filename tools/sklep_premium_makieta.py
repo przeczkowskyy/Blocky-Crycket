@@ -359,14 +359,12 @@ def karta_produktu(w, h, ikona, nazwa, opis, cena, nakl=None, kupiony=False):
 BUNDLES = [("SklepRobux/ShopIconStarter", "STARTER PACK", "Rare weapon for your class, all stats grade B, + 150 Diamonds.", 99, "ONE TIME")]
 PASSY = [("SklepRobux/ShopIconVip", "VIP", "+20% EXP, 6th pet pen slot, VIP tag. Every day: 50 Diamonds and 15 min of 2X EXP.", 249, None),
          ("SklepRobux/ShopIconExp2x", "2X EXP", "Double EXP from every fight, forever. Adds up with VIP and potions.", 499, None),
-         ("SklepRobux/ShopIconFish2x", "2X FISH", "Double Fish from every fight, forever. Adds up with potions.", 149, None),
          ("AUTO", "AUTO PASS", "Tap AUTO in a biome: your cat finds monsters and fights by itself.", 249, "POPULAR"),
          ("SKIP", "SKIP PASS", "SKIP button in biome fights: see the result at once.", 399, None)]
-# D-353 (Paweł 26.12.2026): mikstury na czas; ceny 49, 25, 39 i karnet 2X FISH 149 = propozycja
-MIKSTURY = [("SklepRobux/ShopIconPotionExpS", "2X EXP 15 MIN", "Double EXP from fights for 15 min of play time. Buy again to add more time.", 49, None),
-            ("SklepRobux/ShopIconPotionExpL", "2X EXP 30 MIN", "Double EXP from fights for 30 min of play time. Buy again to add more time.", 79, "BEST VALUE"),
-            ("SklepRobux/ShopIconPotionFishS", "2X FISH 15 MIN", "Double Fish from fights for 15 min of play time. Buy again to add more time.", 25, None),
-            ("SklepRobux/ShopIconPotionFishL", "2X FISH 30 MIN", "Double Fish from fights for 30 min of play time. Buy again to add more time.", 39, "BEST VALUE")]
+# D-353 (Paweł 26.12.2026): mikstury na 15 minut gry; ceny 39 i 29 = propozycja
+MIKSTURY = [("SklepRobux/ShopIconPotionExp", "2X EXP", "Double EXP from fights for 15 min of play time.", 49, "15 MIN"),
+            ("SklepRobux/ShopIconPotionGems", "DIAMOND RUSH", "+3 Diamonds per win for 15 min of play time.", 39, "15 MIN"),
+            ("SklepRobux/ShopIconPotionStats", "POWER UP", "+10% to all six stats for 15 min of play time.", 29, "15 MIN")]
 GEMY = [("SklepRobux/ShopIconGemsS", "HANDFUL", "150 Diamonds", 49, None), ("SklepRobux/ShopIconGemsM", "BAG", "700 Diamonds", 199, None),
         ("SklepRobux/ShopIconGemsL", "CHEST", "3K Diamonds", 799, "BEST VALUE")]
 
@@ -406,16 +404,16 @@ def lista(klasa="WARRIOR", wybrany=None, demigod=False):
     st, srodki = karta_setu(klasa, wybrany)
     dodaj(st, "set")
     dodaj(karta_demigoda(demigod), "demigod")
-    pol = (TSZ - ODST) / 2
+    pol, trz = (TSZ - ODST) / 2, (TSZ - 2 * ODST) / 3
     for tytul, czesc, sz, poz in (("BUNDLES", "CandyOkna/SklSekcjaPomaranczowa", 206, BUNDLES), ("GAME PASSES", "CandyOkna/SklSekcjaFioletowa", 262, PASSY),
                                   ("POTIONS", "CandyMale/MalePigulkaBiala", 206, MIKSTURY)):
         sekcja(tytul, czesc, sz)
         for i, (ik, n, o, c, nk) in enumerate(poz):
-            sama = len(poz) == 1                # samotna karta na całą szerokość
-            dodaj(karta_produktu(TSZ if sama else pol, 222, ikona_passu(ik), n, o, c, nk), None, (i % 2) * (pol + ODST),
-                  i % 2 == 1 or i == len(poz) - 1)
+            kol = 3 if poz is MIKSTURY else min(2, len(poz))      # samotna karta na całą szerokość
+            sz_k = {1: TSZ, 2: pol, 3: trz}[kol]
+            dodaj(karta_produktu(sz_k, 222, ikona_passu(ik), n, o, c, nk), None, (i % kol) * (sz_k + ODST),
+                  i % kol == kol - 1 or i == len(poz) - 1)
     sekcja("DIAMONDS", "CandyOkna/SklSekcjaNiebieska", 226)
-    trz = (TSZ - 2 * ODST) / 3
     for i, (ik, n, o, c, nk) in enumerate(GEMY):
         dodaj(karta_produktu(trz, 206, ik, n, o, c, nk), None, i * (trz + ODST), i == 2)
     p = Plotno(TSZ, y)

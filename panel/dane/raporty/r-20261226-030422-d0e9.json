@@ -1,0 +1,26 @@
+{
+ "id": "r-20261226-030422-d0e9",
+ "tytul": "Sklep: trzy mikstury na 15 minut i nagrody dzienne — makieta",
+ "opis_md": "Decyzja Pawła z 26.12 (D-353) i propozycja nagród dziennych (D-354). Zastępuje raport z 02:42. W grze nic się nie zmieniło.\n\n- Bez 2X FISH, D-307 zostaje. Mikstury 30-minutowej już nie sprzedajemy.\n- POTIONS po 15 minut gry: 2X EXP 49 R$, DIAMOND RUSH 39 R$, POWER UP 29 R$.\n- DAILY REWARDS: siedem dni, Rybki, Diamenty i mikstura 2X EXP; opuszczony dzień niczego nie kasuje.\n- Do odpowiedzi: pytania 293 i 294.",
+ "kto": "Claude (Paweł)",
+ "czas": "2026-12-26T03:04:22+01:00",
+ "rodzaj": "pytanie",
+ "komponenty": [
+  {
+   "typ": "notatka",
+   "cel": "Rejestr decyzji",
+   "etykieta": "Rejestr decyzji"
+  },
+  {
+   "typ": "notatka",
+   "cel": "Pytania otwarte",
+   "etykieta": "Pytania otwarte"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg",
+  "zrzut_2.jpg"
+ ],
+ "pytanie": "Nowe mikstury (39 i 29 R$) i liczby nagród dziennych: tak?",
+ "gra": "bc"
+}

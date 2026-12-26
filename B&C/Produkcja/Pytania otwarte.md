@@ -3100,7 +3100,28 @@ Szczegóły: słowa Karola z czatu 25.12.2026: „Myśleliśmy też że tylko gr
 - **(a)** Sprzedajemy, z ukryciem u graczy, którym Roblox zabrania płatnych losowań.
 - **(b)** Zostaje D-307: w sklepie tylko 2X EXP, mocniejszy VIP i mikstury EXP.
 Gra: bc
+Rozstrzyga: D-353
 
 Szczegóły: za Rybki kupuje się jajka, kuźnię, koło, sakwy, enchanter i grę u mistrza gier, czyli losowania. Roblox wymaga wtedy pokazania szans przed użyciem; kuźnia pokazuje przy Unique „???” (D-283). Model przejścia z 26.12 (30 graczy na wariant): 2X FISH skraca trzy krainy o 0 min u typowego gracza i o 11 min u pospiesznego, bo Rybek jest nadmiar, więc kupujący może poczuć, że zapłacił za nic. Zdanie agenta: (b) na premierę.
+
+**Odpowiedź:** (Paweł, 26.12.2026, czat) „A” — bez 2X FISH, D-307 zostaje; VIP mocniejszy.
+
+## 293. Dwie nowe mikstury: nazwy, ceny i działanie?
+- **DIAMOND RUSH, 39 R$:** +3 Diamenty za każdą wygraną walkę przez 15 minut gry.
+- **POWER UP, 29 R$:** +10% do sześciu statystyk przez 15 minut gry.
+- **(a)** Tak, zakładamy oba produkty w Roblox. **(b)** Inne liczby (jakie?).
+Gra: bc
+
+Szczegóły: decyzja D-353. Podwojenie Diamentów z walk dałoby prawie nic, bo zwykła walka daje 2 Diamenty tylko raz na dziesięć razy. +3 za wygraną to u typowego gracza (ok. 36 walk w 15 minut) około 100 Diamentów; paczka 150 Diamentów kosztuje 49 R$. Przy AUTO i SKIP walk jest więcej. Wpływu obu mikstur na tempo gry nie policzyliśmy w modelu przejścia. Produktu w Roblox nie da się skasować, można go tylko zdjąć ze sprzedaży.
+
+**Odpowiedź:**
+
+## 294. Nagrody dzienne: czy liczby są dobre?
+- Dni 1–7: Rybki za 5 walk, 15 Diamentów, Rybki za 10 walk, 25 Diamentów, Rybki za 15 walk, 2X EXP na 15 minut, 75 Diamentów i Rybki za 30 walk.
+- Po siódmym dniu od nowa, opuszczony dzień niczego nie kasuje.
+- **(a)** Tak. **(b)** Inne liczby albo zasady (jakie?).
+Gra: bc
+
+Szczegóły: decyzja D-354. Razem 115 Diamentów na tydzień, mniej niż paczka za 49 R$ (150). Rybki rosną z poziomem: na poziomie 12 dzień 1 daje 610, a dzień 7 3600.
 
 **Odpowiedź:**
