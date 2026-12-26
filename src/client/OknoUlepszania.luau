@@ -81,6 +81,9 @@ local function wartosc(stat: string, v: any, bezMnoznika: boolean?): string
 	if not bezMnoznika and okPodp and Podpowiedz and Podpowiedz.wWalce then
 		v = Podpowiedz.wWalce(stat, v)
 	end
+	if okPodp and Podpowiedz and Podpowiedz.tekstLiczby then
+		return Podpowiedz.tekstLiczby(v, stat) -- Paweł 26.12: zaokrąglenie dokładnie jak na karcie przedmiotu
+	end
 	return Liczby.skrot(math.floor(v + 0.5))
 end
 
@@ -114,6 +117,16 @@ function M.zbuduj(ctx: any): any
 	end
 	local function procentCiosu(p: number): string
 		return "+" .. tostring(math.floor(p * 100 + 0.5)) .. "%"
+	end
+	-- Paweł 26.12 („broń ma 8k DMG, a w upgraderze 163”): wiersz DMG broni pokazuje pełny cios jak karta przedmiotu
+	-- (poziom gracza + premia broni, × ocena, z rozrzutem broni), a nie samą premię; nil = nie broń albo biżuteria
+	local function ciosBroni(stat: string, premia: any, ocena: string?, egz: any): string?
+		local p = premiaCiosu(stat, ocena)
+		if p == nil or type(premia) ~= "number" or type(egz) ~= "table" or egz.slot ~= "Weapon"
+			or not (okPodp and Podpowiedz and Podpowiedz.tekstObrazen) then
+			return nil
+		end
+		return Podpowiedz.tekstObrazen(premia, 1 + p, tonumber(egz.rozrzut))
 	end
 	local strona: GuiObject = ctx.strona
 	local KZ = Kit.Kuznia
@@ -243,7 +256,8 @@ function M.zbuduj(ctx: any): any
 	-- podpisy tego, co dziś stoi na ekranie (D-292: bez migania — przebudowa tylko po zmianie)
 	local podpisListy, podpisStatow, podpisSlotu = "", "", ""
 	local function podpisPlanu(): string
-		local t = { tostring(stat), tostring(cel) }
+		-- przedmiot i poziom gracza też zmieniają wiersz DMG (ciosBroni), więc należą do podpisu
+		local t = { tostring(stat), tostring(cel), tostring(wybrany and wybrany.uid), tostring(game:GetService("Players").LocalPlayer:GetAttribute("Level")) }
 		for _, x in ipairs(plan and plan.statystyki or {}) do
 			local cele = {}
 			for _, c in ipairs(x.cele or {}) do
@@ -358,19 +372,30 @@ function M.zbuduj(ctx: any): any
 			local c = if wyb then celPlanu(s, cel) else nil
 			local tekst = wart(s.id, s.wartosc)
 			local pTeraz = premiaCiosu(s.id, s.ocena)
-			if pTeraz ~= nil then
+			local ciosTeraz = ciosBroni(s.id, s.wartosc, s.ocena, wybrany)
+			-- telefon: dwa przedziały obok siebie są za drobne — zostaje obecny, zysk w procentach stoi w podsumowaniu niżej
+			local ciosPotem = if ciosTeraz and c and not telUklad then ciosBroni(s.id, c.potem, c.ocena, wybrany) else nil
+			if ciosTeraz then
+				tekst = ciosTeraz
+			elseif pTeraz ~= nil then
 				tekst ..= "  " .. procentCiosu(pTeraz)
 			end
 			local pPotem = c and premiaCiosu(s.id, c.ocena)
-			if c and pPotem ~= nil then
+			if ciosPotem then
+				tekst ..= "   >   " .. ciosPotem
+			elseif ciosTeraz then
+				if #(s.cele or {}) == 0 then
+					tekst ..= "  MAX"
+				end
+			elseif c and pPotem ~= nil then
 				tekst ..= " > " .. procentCiosu(pPotem)
 			elseif c then
 				tekst ..= " > " .. wart(s.id, c.potem)
 			elseif #(s.cele or {}) == 0 then
 				tekst ..= "  MAX"
 			end
-			naTel(Rama.napis(row, tekst, { AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.fromOffset(szer - 24, h / 2), Size = rozm(260, h * 0.64),
-				TextXAlignment = Enum.TextXAlignment.Right, TextColor3 = if c then ZIELONY else Color3.new(1, 1, 1), ZIndex = 5 }, 36, 3), 340) -- Karol 18.12 (zadanie: Kuźnia na telefonie): 330 → 370
+			naTel(Rama.napis(row, tekst, { AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.fromOffset(szer - 24, h / 2), Size = rozm(if ciosTeraz then 366 else 260, h * 0.64),
+				TextXAlignment = Enum.TextXAlignment.Right, TextColor3 = if c and not (ciosTeraz and telUklad) then ZIELONY else Color3.new(1, 1, 1), ZIndex = 5 }, 36, if ciosPotem then 2 else 3), 340) -- Karol 18.12 (zadanie: Kuźnia na telefonie): 330 → 370
 			Rama.sprezyna(row, 0.012) -- Paweł 25.12: wiersz rośnie od środka i lekko; przy 5% w prawo wychodził za ramkę panelu
 			row.Activated:Connect(function()
 				if ctx.zajete() then

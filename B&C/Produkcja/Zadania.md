@@ -8,7 +8,8 @@ tags: [produkcja, zadania]
 
 ## 🔥 Teraz (Sprint 1 — fundament Fazy 1)
 - [ ] 26 kapeluszy według ikon od nowa: 20 z rondem i 6 nakryć głowy z Pustyni (Paweł 26.12); najpierw plansza do oceny, w grze nic bez „tak” · agent Pawła · #gra/bc
-- [ ] 33 hełmy ze starą formą („wiadro” albo klocki; w tym 2 Unique, 6 legendarnych, 6 epickich): decyzja Pawła, czy przebudować po tych 26 · Paweł · #gra/bc
+- [ ] 33 hełmy ze starą formą („wiadro” albo klocki; w tym 2 Unique, 6 legendarnych, 6 epickich) od nowa według ikon, po 26 kapeluszach (Paweł 26.12); najpierw plansza do oceny · agent Pawła · #gra/bc
+- [x] Ulepszarka pokazuje te same liczby co karta przedmiotu (zgłoszenie Pawła) · agent Pawła · #gra/bc · ✅ 2026-12-26
 - [ ] **Sklep: trzy mikstury i mocniejszy VIP (D-353), nagrody dzienne (D-354)** · agent Pawła · #wysoki · #gra/bc
   - [x] Makieta, ikony, kod i testy bez Studio — kod czeka na komputerze Pawła · #gra/bc · ✅ 2026-12-26
   - [x] Wersja bez 2X FISH (Paweł: „A”, pytanie 292) · #gra/bc · ✅ 2026-12-26

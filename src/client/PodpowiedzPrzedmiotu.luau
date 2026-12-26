@@ -24,6 +24,7 @@
 		P.porownanie: boolean, P.ustawPorownanie(bool), P.Zmiana (BindableEvent: przełączono porównanie)
 		P.staty(id, ulepszenie?) -> { [stat]: number }   -- liczby, jakie przedmiot daje w walce (sprzęt × mnożnik D-272)
 		P.mnoznikSprzetu(id?) -> number, P.wWalce(stat, v, m?) -> number   -- ten sam mnożnik dla innych okien
+		P.tekstObrazen(premia, mnoznikCiosu?, rozrzut?) -> string, P.tekstLiczby(v, stat) -> string   -- napisy jak na karcie
 		P.podepnijUmiejetnosc(gui, () -> info?), P.pokazUmiejetnosc(info) -- umiejętności (lista umiejętności, pas slotów)
 			info = { nazwa, rodzaj, mana?, opis: { string }, rich: boolean?, drzewko?, stopka? }; rich = opis ze znacznikami RichText
 		P.naKarcie(pos) -> boolean             -- telefon: to dotknięcie trafiło w kartę (okna liczące sloty z pozycji je pomijają)
@@ -665,6 +666,16 @@ function P.obrazeniaBroni(premia: number?, mnoznik: number?, rozrzut: number?): 
 		lo, hi = 1 - rozrzut, 1 + rozrzut
 	end
 	return math.floor(srodek * lo + 0.5), math.floor(srodek * hi + 0.5)
+end
+
+-- Paweł 26.12 („w upgraderze inne wartości niż ma przedmiot”): te same napisy co na karcie dla innych okien —
+-- P.tekstObrazen: przedział ciosu broni z kuźni (premia prosto z egzemplarza, przed mnożnikiem sprzętu),
+-- P.tekstLiczby: liczba statystyki już przeliczonej przez P.wWalce
+function P.tekstObrazen(premia: number?, mnoznik: number?, rozrzut: number?): string
+	return przedzial(P.obrazeniaBroni(P.wWalce("bron", premia or 0), mnoznik, rozrzut))
+end
+function P.tekstLiczby(v: number, stat: string): string
+	return liczba(v, stat)
 end
 
 -- mnożnik ciosu i rozrzut broni egzemplarza z kuźni (nil = zwykła broń)

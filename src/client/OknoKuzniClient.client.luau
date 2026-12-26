@@ -670,7 +670,9 @@ forgeBtn.Activated:Connect(function()
 			local od, doo = nil, nil
 			if Podpowiedz and w.przedmiot.staty and w.przedmiot.slot == "Weapon" then
 				-- D-272: broń z kuźni bije w walce premią × mnożnik sprzętu (karta pokazuje to samo co walka, Paweł #19)
-				od, doo = Podpowiedz.obrazeniaBroni(Podpowiedz.wWalce("bron", w.przedmiot.staty.bron or 0))
+				-- Paweł 26.12: z oceną i rozrzutem broni, czyli te same liczby co karta przedmiotu i ulepszarka
+				od, doo = Podpowiedz.obrazeniaBroni(Podpowiedz.wWalce("bron", w.przedmiot.staty.bron or 0),
+					w.przedmiot.mnoznikCiosu, w.przedmiot.rozrzut)
 			elseif Podpowiedz and Podpowiedz.obrazeniaPrzedmiotu then
 				od, doo = Podpowiedz.obrazeniaPrzedmiotu(w.przedmiot.id)
 			end

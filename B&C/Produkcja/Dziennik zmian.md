@@ -6,6 +6,15 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-26 21:20 · Claude Code u Pawła (ulepszarka pokazuje te same liczby co karta przedmiotu; w Studio, wersja 2399 bez zmian)
+- **Zgłoszenie Pawła (czat):** broń ma na karcie ok. 8K DMG, a w ulepszarce 163.
+- **Przyczyna:** karta liczy pełny cios (poziom gracza + premia broni, razy ocena), a wiersz w UPGRADE pokazywał samą premię. Obrażenia w walce bez zmian, zły był tylko napis.
+- **Poprawione:** wiersz DMG w UPGRADE pokazuje ten sam przedział co karta i przedział po ulepszeniu (na telefonie tylko obecny, zysk w procentach stoi w podsumowaniu). Pancerz i statystyki zaokrąglają się jak na karcie. Karta po wykuciu broni liczy teraz ocenę i rozrzut broni.
+- **Sprawdzone w Play:** 17 przedmiotów na komputerze i 13 na symulowanym telefonie (bronie, tarcza, zbroje), każda liczba równa karcie, napisy się mieszczą, konsola bez błędów.
+- **Niesprawdzone:** karta po wykuciu w oknie (tylko kod), prawdziwy telefon.
+- **Hełmy (Paweł, czat):** 26 kapeluszy przerobić według ikon, a potem także 33 hełmy ze starą formą. Agent buduje; w grze nic bez „tak” Pawła po obejrzeniu planszy.
+- **Pliki:** `src/client/OknoUlepszania.luau`, `src/client/PodpowiedzPrzedmiotu.luau`, `src/client/OknoKuzniClient.client.luau`, `tools/proba_wartosci_ulepszarki.py`, [[Zadania]].
+
 ## 2026-12-26 20:55 · Claude Code u Karola (marketing: pierwszy krótki film z gry i porównanie z profilem, który łapie zasięg; w grze nic się nie zmieniło)
 - **Karol na czacie (ok. 20:35):** „Coś nam nie idzie dobrze kontent i Viral. Inny profil robi losowe filmiki i idzie w viral”.
 - **Co pokazały liczby:** profil gry „Fishing Deeper!” zebrał w 5 dni 4,85 mln wyświetleń czterema filmami, które powtarzają jeden pomysł („jakie mam szczęście?”). Nasz serial bez promocji ma na odcinek 57–624.
