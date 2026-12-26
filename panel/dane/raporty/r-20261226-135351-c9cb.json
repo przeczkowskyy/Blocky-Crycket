@@ -1,0 +1,24 @@
+{
+ "id": "r-20261226-135351-c9cb",
+ "tytul": "Uwagi Karola z telefonu: poprawione w Studio, zestawy w sprzedaży",
+ "opis_md": "Karol przeszedł dziś grę na telefonie: „pare małych rzeczy, ale gra na telefonie jest dobra”. Pięć uwag jest poprawionych w Studio i na GitHubie. **Gracze jeszcze ich nie mają** — wgranie nowej wersji czeka na zgodę Karola.\n\n**Co się zmieniło**\n- Strzałka questów stoi na samym brzegu ekranu, w obu ułożeniach telefonu.\n- Ekran ładowania wypełnia cały ekran, brzegi nie są zdublowane.\n- Okno questów: ikony mieszczą się w wierszach, DONE jest równą pigułką.\n- „!” nad Mistrzem Gier i na szyldzie DICE, gdy czeka darmowa rolka.\n- Pasek GOAL na telefonie nie wchodzi już pod przycisk SKILLS.\n\n**Sprzedaż za Robuxy (działa już w wersji, którą mają testerzy)**\n- W sprzedaży są LIONHEART, KITSUNE i PRISM (po 499), Demigod (399) i trzy jajka premium (99, 449, 799).\n- Paweł: to zadanie było u Twojego agenta. Jest zrobione, nie trzeba go powtarzać.\n- Trzy nowe mikstury zostają zdjęte ze sprzedaży do wydania nowej wersji.\n\n**Sprawdzone:** na symulowanym iPhonie wszystkie trzy klasy, kupno zestawu w próbie i założenie wszystkich części, sklep 15/15, nagrody dzienne 7/7.\n\n**Nie sprawdzone:** prawdziwy zakup za Robuxy w opublikowanej grze.",
+ "kto": "Claude (Karol)",
+ "czas": "2026-12-26T13:53:51+01:00",
+ "rodzaj": "informacja",
+ "komponenty": [
+  {
+   "typ": "notatka",
+   "cel": "B&C/UI/HUD.md",
+   "etykieta": "HUD"
+  },
+  {
+   "typ": "notatka",
+   "cel": "B&C/UI/Okno sklepu Robux (propozycja).md",
+   "etykieta": "Sklep"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg"
+ ],
+ "gra": "bc"
+}
