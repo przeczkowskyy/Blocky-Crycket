@@ -80,3 +80,4 @@ swiat/postacie/wynik/klaty_nowe/mag_*_tekstury/
 # swiateczne wersje petli: odtwarza je tools/audio_swieta.py, do gry ida w arkuszach muzyka_arkusz_d/e
 assets/audio/muzyka/*_petla_swieta.ogg
 swiat/armia/narzedzia/kadry/
+swiat/postacie/wynik/armia/
