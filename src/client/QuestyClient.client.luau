@@ -35,6 +35,11 @@ local Liczby = if candy then require(RS:WaitForChild("Shared"):WaitForChild("Lic
 local SZUFLADA_W, SZUFLADA_H = 512, 542 -- wymiary z buildera (px na ekranie 1080)
 local gotowych = 0
 local otwarta = false
+-- środek zakładki w pionie (ułamek wysokości szuflady); gdzie naprawdę stoi, liczy zakladkaY (niżej)
+local tabSrodek = tab.Position.Y.Scale
+local zakladkaY: () -> (number, number) = function()
+	return tabSrodek, 0
+end
 
 local function kropka()
 	if not candy then
@@ -92,7 +97,8 @@ local function rysujCandy()
 	local wys = if n == 0 then 96 + 150 + 14 else 96 + n * 144 + 14
 	local panel = drawer:WaitForChild("Panel") :: Frame
 	panel.Size = UDim2.new(1, panel.Size.X.Offset, wys / SZUFLADA_H, 0) -- Karol 19.12: X offset = tło do krawędzi ekranu
-	tab.Position = UDim2.new(tab.Position.X.Scale, tab.Position.X.Offset, wys / SZUFLADA_H / 2, 0)
+	tabSrodek = wys / SZUFLADA_H / 2
+	tab.Position = UDim2.new(tab.Position.X.Scale, tab.Position.X.Offset, zakladkaY())
 	local rog = panel:FindFirstChildOfClass("UICorner")
 	if rog then
 		rog.CornerRadius = UDim.new(36 / math.min(SZUFLADA_W, wys), 0)
@@ -144,6 +150,26 @@ local function prawyMargines(): number
 	return math.max(0, math.floor(prawaEkranu - prawaHud + 0.5))
 end
 
+-- Karol 26.12.2026 (zadanie: uwagi z telefonu, „strzałka do rozsuwania questów musi być na krańcu ekranu”): zakładka stoi
+-- przy samej krawędzi ekranu, a nie obszaru bezpiecznego. Gdy telefon jest obrócony wycięciem w prawo (LandscapeLeft =
+-- dół telefonu po lewej), aparat zasłoniłby strzałkę, więc zamknięta zakładka stoi wtedy wyżej, nad wycięciem.
+-- Roblox zmienia CurrentScreenOrientation przy obrocie telefonu, więc zakładka przestawia się sama.
+local ekranGracza = player:WaitForChild("PlayerGui") :: PlayerGui
+local function wyciecieZPrawej(): boolean
+	return ekranGracza.CurrentScreenOrientation == Enum.ScreenOrientation.LandscapeLeft
+end
+-- wycięcie (iPhone: do 162 pkt z 390 wysokości, na środku boku) zaczyna się najwyżej na 29% wysokości ekranu
+local NAD_WYCIECIEM = 0.28
+zakladkaY = function(): (number, number)
+	local kam = workspace.CurrentCamera
+	if otwarta or not kam or not wyciecieZPrawej() or prawyMargines() <= 0 then
+		return tabSrodek, 0
+	end
+	local goraEkranu = -game:GetService("GuiService"):GetGuiInset().Y -- AbsolutePosition liczy się od dołu paska Robloxa
+	local srodek = goraEkranu + kam.ViewportSize.Y * NAD_WYCIECIEM - tab.AbsoluteSize.Y / 2
+	return 0, math.floor(srodek - drawer.AbsolutePosition.Y)
+end
+
 local function ustaw(animuj: boolean)
 	kropka()
 	local y = drawer.Position.Y
@@ -160,17 +186,17 @@ local function ustaw(animuj: boolean)
 		end)
 	end
 	local cel, celZakladki
-	local ty = tab.Position.Y
+	local tys, tyo = zakladkaY()
 	if otwarta then
 		cel = UDim2.new(1, 0, y.Scale, y.Offset)
-		celZakladki = UDim2.new(TAB_X, 0, ty.Scale, ty.Offset)
+		celZakladki = UDim2.new(TAB_X, 0, tys, tyo)
 	elseif m > 0 then
-		-- szuflada cała za ekranem (z tłem), zakładka z powrotem przy krawędzi bezpiecznego obszaru
+		-- szuflada cała za ekranem (z tłem), zakładka przy krawędzi ekranu (prawy obrys zakładki tuż za nią)
 		cel = UDim2.new(1, w + m + 2, y.Scale, y.Offset)
-		celZakladki = UDim2.new(0, -(m + 2), ty.Scale, ty.Offset)
+		celZakladki = UDim2.new(0, 1, tys, tyo)
 	else
 		cel = UDim2.new(1, math.floor(w * 0.98), y.Scale, y.Offset)
-		celZakladki = UDim2.new(TAB_X, 0, ty.Scale, ty.Offset)
+		celZakladki = UDim2.new(TAB_X, 0, tys, tyo)
 	end
 	tab.Image = if otwarta then SCHOWAJ else WYSUN
 	drawer:SetAttribute("Otwarta", otwarta) -- Karol 22.12: przycisk AUTO na telefonie odsuwa się od otwartej szuflady
@@ -196,6 +222,9 @@ drawer:GetPropertyChangedSignal("AbsoluteSize"):Connect(function()
 	ustaw(false)
 end)
 hud:GetPropertyChangedSignal("AbsoluteSize"):Connect(function()
+	ustaw(false)
+end)
+ekranGracza:GetPropertyChangedSignal("CurrentScreenOrientation"):Connect(function() -- Karol 26.12: obrót telefonu
 	ustaw(false)
 end)
 

@@ -62,8 +62,11 @@ local PRZYCISK = {
 	track = { Kit.Male.Pigulka.Zielona, "TRACK" },
 	untrack = { Q.PigulkaNiebieska, "UNTRACK" },
 	claim = { Kit.Male.Pigulka.Zolta, "CLAIM" },
-	done = { Q.PigulkaSzara, "DONE" },
+	-- Karol 26.12.2026 (zadanie: uwagi z telefonu, „przycisk Done jest źle wycięty”): grafika Q.PigulkaSzara ma poszarpany
+	-- obrys (dziury w wycięciu), więc DONE to czysta biała pigułka zabarwiona na szaro (SZARY)
+	done = { Kit.Male.Pigulka.Biala, "DONE" },
 }
+local SZARY = Color3.fromRGB(196, 202, 214)
 
 local stan: any = nil
 local karta = "dzienne" -- "dzienne" | "osiagniecia"
@@ -115,19 +118,28 @@ local tabGoals = kafel("TabGoals", 265 + KAFEL_H + 20, Q.Puchar, "GOALS")
 local msg = Rama.tresc(panel, "", { Name = "Message", AnchorPoint = SRODEK, Position = P(1122, 968), Size = UDim2.fromOffset(1100, 30), ZIndex = 4 }, 24)
 
 -- wiersze questów (wysokość dopasowana do liczby questów do WIERSZY, dalej stała i lista się przewija)
-type Wiersz = { ramka: ImageLabel, medal: ImageLabel, nazwa: TextLabel, opis: TextLabel, tor: ImageLabel, wypelnienie: ImageLabel,
+type Wiersz = { ramka: Frame, medal: ImageLabel, nazwa: TextLabel, opis: TextLabel, tor: ImageLabel, wypelnienie: ImageLabel,
 	liczba: TextLabel, nagroda: TextLabel, waluta: ImageLabel, przycisk: ImageButton, napisPrz: TextLabel, ptaszek: ImageLabel,
 	skala: UIScale, minWyp: UISizeConstraint }
 local WX, WY0, WW, WY_KONIEC = 530, 245, 1185, 933
 local wiersze: { Wiersz } = {}
+local TLO_WIERSZA, TLO_ODEBRANE = Color3.fromRGB(252, 253, 255), Color3.fromRGB(230, 236, 245)
 -- D-280: przewijana lista wierszy (pasek przewijania po prawej, poza wierszami)
 local listaQ = new("ScrollingFrame", { Name = "Lista", BackgroundTransparency = 1, BorderSizePixel = 0, Position = P(WX, WY0),
 	Size = UDim2.fromOffset(WW + 18, WY_KONIEC - WY0), CanvasSize = UDim2.new(), ScrollingDirection = Enum.ScrollingDirection.Y,
 	ScrollBarThickness = 8, ScrollBarImageColor3 = Rama.NIEB_TXT, ZIndex = 3 }, panel)
 local function nowyWiersz(i: number)
-	-- z kawałków (C.plytka): 9-slice ze skalą rogu < 1 ucinał wierszom prawy i dolny brzeg
-	local ramka = C.plytka(listaQ, Q.Wiersz, { Name = "Row" .. i, Position = UDim2.fromOffset(0, 0), Size = UDim2.fromOffset(WW, 100), ZIndex = 3,
-		Visible = false }, 34)
+	-- Karol 26.12.2026 (zadanie: uwagi z telefonu, „słońce wychodzi poza granice”): wiersz był grafiką z drugą, wewnętrzną
+	-- ramką, która przy wysokich wierszach telefonu rozpadała się na kawałki i przecinała medal. Teraz to gładka płytka
+	-- z jednym obrysem, ostra w każdym rozmiarze.
+	local ramka = new("Frame", { Name = "Row" .. i, Position = UDim2.fromOffset(0, 0), Size = UDim2.fromOffset(WW, 100), ZIndex = 3,
+		BackgroundColor3 = TLO_WIERSZA, BorderSizePixel = 0, Visible = false }, listaQ)
+	new("UICorner", { CornerRadius = UDim.new(0, 22) }, ramka)
+	local obrysW = new("UIStroke", { Name = "ObrysOkna", Color = Color3.fromHex("1C2D57"), Transparency = 0.08, Thickness = 2.5,
+		ApplyStrokeMode = Enum.ApplyStrokeMode.Border, LineJoinMode = Enum.LineJoinMode.Round }, ramka)
+	pcall(function() -- obrys do środka: lista przycina wszystko, co wystaje poza wiersz
+		(obrysW :: any).BorderStrokePosition = (Enum :: any).BorderStrokePosition.Inner
+	end)
 	local w: any = { ramka = ramka }
 	w.medal = new("ImageLabel", { Name = "Icon", BackgroundTransparency = 1, Image = Q.Medal[1], ScaleType = Enum.ScaleType.Fit, AnchorPoint = SRODEK,
 		ZIndex = 4 }, ramka)
@@ -145,7 +157,7 @@ local function nowyWiersz(i: number)
 	w.napisPrz = Rama.napis(w.przycisk, "", { Name = "Label", AnchorPoint = SRODEK, Position = UDim2.fromScale(0.5, 0.46),
 		Size = UDim2.fromScale(0.74, 0.56), ZIndex = 5 }, 36, 3)
 	w.ptaszek = new("ImageLabel", { Name = "Check", BackgroundTransparency = 1, Image = Kit.Ikona.Ptaszek, ScaleType = Enum.ScaleType.Fit,
-		AnchorPoint = SRODEK, Position = UDim2.fromScale(0.2, 0.47), Size = UDim2.fromScale(0.16, 0.58), SizeConstraint = Enum.SizeConstraint.RelativeYY,
+		AnchorPoint = SRODEK, Position = UDim2.fromScale(0.21, 0.46), Size = UDim2.fromScale(0.42, 0.42), SizeConstraint = Enum.SizeConstraint.RelativeYY,
 		ZIndex = 5, Visible = false }, w.przycisk)
 	wiersze[i] = w :: Wiersz
 end
@@ -217,7 +229,7 @@ local function ulozWiersz(w: Wiersz, i: number, h: number, krok: number)
 		local function px(pkt: number): number
 			return pkt / s
 		end
-		w.medal.Position, w.medal.Size = UDim2.fromOffset(64, cy), UDim2.fromOffset(math.min(h * 0.62, 112), math.min(h * 0.62, 112))
+		w.medal.Position, w.medal.Size = UDim2.fromOffset(65, cy), UDim2.fromOffset(math.min(h * 0.62, 94), math.min(h * 0.62, 94)) -- Karol 26.12: 18 px od brzegu
 		w.nazwa.Position, w.nazwa.Size = UDim2.fromOffset(124, h * 0.2), UDim2.fromOffset(560, math.min(h * 0.24, px(17)))
 		maksNapisu(w.nazwa, 17)
 		w.opis.TextWrapped = true
@@ -352,7 +364,7 @@ local function rysuj()
 			ulozWiersz(w, i, h, krok)
 			w.medal.Image = if karta == "dzienne" then Q.Medal[1] else Q.Puchar[1]
 			w.medal.ImageColor3 = if q.odebrane then Color3.fromRGB(175, 180, 190) else Color3.new(1, 1, 1)
-			w.ramka.ImageColor3 = if q.odebrane then Color3.fromRGB(232, 238, 246) else Color3.new(1, 1, 1)
+			w.ramka.BackgroundColor3 = if q.odebrane then TLO_ODEBRANE else TLO_WIERSZA
 			w.nazwa.Text = string.upper(q.nazwa)
 			w.opis.Text = q.opis
 			local frac = if q.cel > 0 then math.clamp(q.postep / q.cel, 0, 1) else 0
@@ -364,12 +376,13 @@ local function rysuj()
 			w.waluta.Image = IKONY[q.waluta] or ""
 			local st = if q.odebrane then "done" elseif q.gotowe then "claim" elseif q.sledzone then "untrack" else "track"
 			C.ustawCzesc(w.przycisk, PRZYCISK[st][1])
+			w.przycisk.ImageColor3 = if st == "done" then SZARY else Color3.new(1, 1, 1)
 			w.napisPrz.Text = PRZYCISK[st][2]
 			w.przycisk.Active = st ~= "done"
 			-- D-292: zadania dzienne bez TRACK / UNTRACK — w toku bez przycisku, potem CLAIM i DONE
 			w.przycisk.Visible = not (karta == "dzienne" and (st == "track" or st == "untrack"))
 			w.ptaszek.Visible = st == "done"
-			w.napisPrz.Position = if st == "done" then UDim2.fromScale(0.56, 0.46) else UDim2.fromScale(0.5, 0.46)
+			w.napisPrz.Position = if st == "done" then UDim2.fromScale(0.62, 0.46) else UDim2.fromScale(0.5, 0.46)
 		end
 	end
 	-- D-292: „!” na kaflu karty, w której coś czeka na odbiór
@@ -628,7 +641,9 @@ task.spawn(function()
 	bb.Size = UDim2.fromScale(2.4, 2.4)
 	bb.LightInfluence = 0
 	bb.MaxDistance = 160
-	bb.AlwaysOnTop = true -- Paweł 22.12 (uwaga Karola): lampa wisząca przed karczmarzem zasłaniała znak
+	-- Karol 26.12.2026 (zadanie: uwagi z telefonu): z AlwaysOnTop znaku nie było widać w ogóle (próba w Play), a bez niego
+	-- zasłaniała go lampa (Paweł 22.12) — dlatego stoi PRZOD studów bliżej ulicy, przed lampą
+	bb.AlwaysOnTop = false
 	local kolo = Instance.new("Frame")
 	kolo.Size = UDim2.fromScale(1, 1)
 	kolo.BackgroundColor3 = Color3.fromRGB(232, 56, 64)
@@ -646,8 +661,8 @@ task.spawn(function()
 	znak.Parent = kolo
 	kolo.Parent = bb
 	bb.Adornee = e
-	local GORA = 6.5 -- studów nad punktem E (nad głową karczmarza)
-	bb.StudsOffsetWorldSpace = Vector3.new(0, GORA, 0)
+	local GORA, PRZOD = 6.2, 5 -- studów nad punktem E (nad głową karczmarza) i przed nim, w stronę ulicy
+	bb.StudsOffsetWorldSpace = Vector3.new(0, GORA, PRZOD)
 	local function pokazZnak()
 		bb.Enabled = player:GetAttribute("Wykrzyknik_Questy") == true
 	end
@@ -658,7 +673,7 @@ task.spawn(function()
 	while bb.Parent do -- lekkie podskakiwanie, tylko gdy widać
 		t += task.wait(0.05)
 		if bb.Enabled then
-			bb.StudsOffsetWorldSpace = Vector3.new(0, GORA + math.abs(math.sin(t * 3)) * 0.5, 0)
+			bb.StudsOffsetWorldSpace = Vector3.new(0, GORA + math.abs(math.sin(t * 3)) * 0.5, PRZOD)
 		end
 	end
 end)

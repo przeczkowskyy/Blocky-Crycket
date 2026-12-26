@@ -341,6 +341,30 @@ local function rozmiarCandy(maks: number, telefon: boolean?)
 	pasek.Size = UDim2.fromOffset(math.floor(lewa + tekstW + prawa), wys)
 end
 
+-- Karol 26.12.2026 (zadanie: uwagi z telefonu): na telefonie wyśrodkowany długi cel wchodził pod przycisk SKILLS i paski
+-- walut. Pigułka przesuwa się w prawo tylko tyle, żeby minąć lewą kolumnę HUD, i nie dalej niż do prawego brzegu.
+local ODSTEP_HUD_PX = 14 -- z zapasem na „!” na rogu przycisku
+local function przesuniecieOdHud(telefon: boolean): number
+	local hud = ekrany:FindFirstChild(Z.hud)
+	local kolumna = hud and hud:FindFirstChild("LeftColumn")
+	if not telefon or not kolumna or gui.AbsoluteSize.X < 2 then
+		return 0
+	end
+	local prawa = nil
+	for _, o in kolumna:GetDescendants() do
+		if o:IsA("ImageButton") and o.Visible and o.AbsoluteSize.X > 2 then
+			prawa = math.max(prawa or -math.huge, o.AbsolutePosition.X + o.AbsoluteSize.X)
+		end
+	end
+	if not prawa then
+		return 0
+	end
+	local srodek, pol = gui.AbsolutePosition.X + gui.AbsoluteSize.X / 2, pasek.Size.X.Offset / 2
+	local potrzeba = prawa + ODSTEP_HUD_PX - (srodek - pol)
+	local miejsce = gui.AbsolutePosition.X + gui.AbsoluteSize.X - 4 - (srodek + pol)
+	return math.floor(math.max(0, math.min(potrzeba, miejsce)))
+end
+
 -- telefon (przegląd 30.11.2026): pasek do ok. 55% szerokości ekranu i mniejszy tekst — przy 844 px długie wskazówki
 -- (ok. 670 px) wchodziły na panel gracza i przycisk TELEPORT
 local function dopasujDoEkranu()
@@ -354,6 +378,9 @@ local function dopasujDoEkranu()
 	local telefon = vp.Y < U.telefon_wys_px
 	napis.TextSize = if telefon then U.telefon_tekst_px else U.tekst_px
 	rozmiarCandy(maks, telefon)
+	if C then
+		pasek.Position = UDim2.new(0.5, przesuniecieOdHud(telefon), 0, U.y_px)
+	end
 end
 dopasujDoEkranu()
 if workspace.CurrentCamera then

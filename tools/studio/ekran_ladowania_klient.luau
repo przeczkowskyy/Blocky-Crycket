@@ -44,13 +44,34 @@ local TIPS = {
 }
 
 local gui = RF:WaitForChild("LoadingScreen"):Clone()
-gui.Parent = Players.LocalPlayer:WaitForChild("PlayerGui")
+-- Karol 26.12.2026 (zadanie: uwagi z telefonu, „na brzegach ekran jest zdublowany”): na telefonie z wycięciem Roblox sam
+-- rozciąga pełnoekranowy obraz (SafeAreaCompatibility.FullscreenExtension) na cały ekran, ale jego dzieci (ostre kafle)
+-- zostawia w obszarze bezpiecznym — po bokach widać było to samo tło w innej skali. Tło, kafle i dolny cień leżą teraz
+-- w osobnym ScreenGui bez wcięć i mają jedną skalę; logo i pasek zostają w obszarze bezpiecznym.
+local guiTlo = Instance.new("ScreenGui")
+guiTlo.Name = "LoadingScreenTlo"
+guiTlo.ResetOnSpawn = false
+guiTlo.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+guiTlo.ScreenInsets = Enum.ScreenInsets.None
+guiTlo.SafeAreaCompatibility = Enum.SafeAreaCompatibility.None
+guiTlo.ClipToDeviceSafeArea = false
+guiTlo.DisplayOrder = gui.DisplayOrder - 1
+gui.SafeAreaCompatibility = Enum.SafeAreaCompatibility.None
+for _, nazwa in { "Background", "BottomShade" } do
+	local o = gui:FindFirstChild(nazwa)
+	if o then o.Parent = guiTlo end
+end
+guiTlo.Parent = Players.LocalPlayer:WaitForChild("PlayerGui")
+gui.Parent = guiTlo.Parent
 
 -- Karol 17.12 (zadanie: grafiki w niskiej rozdzielczości): ostre tło z 6 kafli (oryginał 2752×1536; Roblox tnie
 -- każdy obraz do 1024 px). Ramka kafli pokrywa ekran jak ScaleType Crop; kafle pokazują się dopiero, gdy wczytają
 -- się wszystkie — do tego czasu widać stare tło 1024 px pod spodem.
-local tlo = gui:FindFirstChild("Background")
+local tlo = guiTlo:FindFirstChild("Background")
 local kafle = tlo and tlo:FindFirstChild("Kafle")
+if tlo then -- Karol 26.12: zanim obraz się wczyta, ekran jest jednolity (błękit tła), a nie przezroczysty
+	tlo.BackgroundColor3, tlo.BackgroundTransparency = Color3.fromRGB(140, 196, 214), 0
+end
 if kafle then
 	local function okryj()
 		local s = tlo.AbsoluteSize
@@ -152,9 +173,11 @@ setProgress(0)
 -- samymi napisami — test Play 10.12)
 -- (Karol 17.12) bez kafli ostrego tła: dociągają się w tle i nie opóźniają zejścia domyślnego ekranu
 local czesci = {}
-for _, d in gui:GetDescendants() do
-	if (d:IsA("ImageLabel") or d:IsA("ImageButton")) and not (kafle and d:IsDescendantOf(kafle)) then
-		table.insert(czesci, d)
+for _, g in { guiTlo, gui } do
+	for _, d in g:GetDescendants() do
+		if (d:IsA("ImageLabel") or d:IsA("ImageButton")) and not (kafle and d:IsDescendantOf(kafle)) then
+			table.insert(czesci, d)
+		end
 	end
 end
 pcall(function() CP:PreloadAsync(czesci) end)
@@ -262,10 +285,13 @@ task.wait(HOLD_AT_100)
 Players.LocalPlayer:SetAttribute("LoadingDone", true) -- sygnał dla HUDClient
 print(("[Ladowanie] ekran zamknięty po %.1f s (wczytane %d%%)"):format(os.clock() - tStart, math.floor(real * 100)))
 
-local cg = Instance.new("CanvasGroup")
-cg.Size, cg.BackgroundTransparency = UDim2.fromScale(1, 1), 1
-cg.Parent = gui
-for _, c in ipairs(gui:GetChildren()) do if c ~= cg then c.Parent = cg end end
-TS:Create(cg, TweenInfo.new(0.6), { GroupTransparency = 1 }):Play()
+for _, g in { guiTlo, gui } do
+	local cg = Instance.new("CanvasGroup")
+	cg.Size, cg.BackgroundTransparency = UDim2.fromScale(1, 1), 1
+	cg.Parent = g
+	for _, c in ipairs(g:GetChildren()) do if c ~= cg then c.Parent = cg end end
+	TS:Create(cg, TweenInfo.new(0.6), { GroupTransparency = 1 }):Play()
+end
 task.wait(0.65)
 gui:Destroy()
+guiTlo:Destroy()

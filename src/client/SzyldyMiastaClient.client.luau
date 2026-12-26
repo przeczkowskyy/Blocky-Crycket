@@ -9,6 +9,8 @@
 	  budynku szyld idzie za nim. `od` = przesunięcie od punktu E: przed ścianę budynku i nad markizę.
 	- Wielkość w studach; z daleka szyld rośnie (najwyżej × ROSNIE), żeby napis dał się przeczytać na telefonie.
 	- Znika, gdy kamerą steruje skrypt (walka, scenki kowala i maga, teleport) — nie wchodzi w kadr.
+	- Karol 26.12.2026 (zadanie: uwagi z telefonu): `alert` = nazwa atrybutu gracza; gdy jest true, na rogu szyldu stoi
+	  czerwone „!” (QUESTS: jest co odebrać albo wziąć; DICE: Mistrz Gier ma darmowy rzut).
 	Nowe miejsce = jeden wpis w SZYLDY. Wyłączenie: atrybut gracza SzyldyMiasta = false.
 ]]
 local Players = game:GetService("Players")
@@ -27,14 +29,15 @@ local ZASIEG = 190
 local BLISKO, ROSNIE = 26, 1.4 -- do BLISKO studów wielkość podstawowa, dalej rośnie do × ROSNIE
 
 -- `kolko` = ikona to okrągły początek przycisku z HUD (te same obrazki, które gracz zna z menu): bok wycinka w pikselach
-type Szyld = { nazwa: string, napis: string, kolor: string, blask: string, ikona: string, kolko: number?, sciezka: { string }, od: Vector3 }
+type Szyld = { nazwa: string, napis: string, kolor: string, blask: string, ikona: string, kolko: number?, sciezka: { string }, od: Vector3,
+	alert: string? }
 local PUNKTY = { "MiasteczkoBazarGra", "Punkty" }
 local function punkt(id: string): { string }
 	return { PUNKTY[1], PUNKTY[2], "E " .. id }
 end
 local SZYLDY: { Szyld } = {
-	{ nazwa = "Questy", napis = "QUESTS", kolor = "Zolta", blask = "FFD84A", ikona = "rbxassetid://100512230417219", sciezka = punkt("karczma"), od = Vector3.new(0, 9.2, 29) },
-	{ nazwa = "Kosci", napis = "DICE", kolor = "Czerwona", blask = "FF6A5A", ikona = Kit.Male.Kostka[1], sciezka = punkt("mistrz_gier"), od = Vector3.new(7.5, 5.6, 29.5) },
+	{ nazwa = "Questy", napis = "QUESTS", kolor = "Zolta", blask = "FFD84A", ikona = "rbxassetid://100512230417219", sciezka = punkt("karczma"), od = Vector3.new(0, 9.2, 29), alert = "Wykrzyknik_Questy" },
+	{ nazwa = "Kosci", napis = "DICE", kolor = "Czerwona", blask = "FF6A5A", ikona = Kit.Male.Kostka[1], sciezka = punkt("mistrz_gier"), od = Vector3.new(7.5, 5.6, 29.5), alert = "Wykrzyknik_Mistrz" },
 	{ nazwa = "Enchant", napis = "ENCHANT", kolor = "Fioletowa", blask = "C77BFF", ikona = Icons.MenuIkonaEnchant, sciezka = punkt("sklep_magiczny"), od = Vector3.new(-2, 8.5, 25.5) },
 	{ nazwa = "Kuznia", napis = "FORGE", kolor = "Pomaranczowa", blask = "FF9A3C", ikona = Icons.NodeFortTimeHammer, sciezka = { "KowalProba", "Kuznia", "E" }, od = Vector3.new(-1, 10.6, 15.5) },
 	{ nazwa = "Pety", napis = "PETS", kolor = "Zielona", blask = "7CF06A", ikona = "rbxassetid://136772494675768", kolko = 227, sciezka = punkt("zagroda_petow"), od = Vector3.new(0, 7.2, 1) },
@@ -133,6 +136,37 @@ local function zbuduj(s: Szyld, poz: Vector3, nr: number)
 	obrys.Thickness = if ok then 0.09 else 2
 	obrys.Parent = t
 	t.Parent = b
+
+	local alert = s.alert
+	if alert then
+		-- białe koło, w nim czerwone: brzeg maleje razem z szyldem (UIStroke w BillboardGui ma stałą grubość w pikselach)
+		local function kolo(rodzic: Instance, kolor: Color3, z: number): Frame
+			local f = Instance.new("Frame")
+			f.BackgroundColor3, f.BorderSizePixel, f.ZIndex = kolor, 0, z
+			f.AnchorPoint = srodek
+			local r = Instance.new("UICorner")
+			r.CornerRadius = UDim.new(0.5, 0)
+			r.Parent = f
+			f.Parent = rodzic
+			return f
+		end
+		local znak = kolo(b, Color3.new(1, 1, 1), 6)
+		znak.Name = "Wykrzyknik"
+		znak.SizeConstraint = Enum.SizeConstraint.RelativeYY
+		znak.Position, znak.Size = UDim2.fromScale(0.5 + PIG.X * 0.49, 0.5 - PIG.Y * 0.46), UDim2.fromScale(0.27, 0.27)
+		local srod = kolo(znak, Color3.fromRGB(232, 56, 64), 7)
+		srod.Position, srod.Size = UDim2.fromScale(0.5, 0.5), UDim2.fromScale(0.84, 0.84)
+		local w = Instance.new("TextLabel")
+		w.BackgroundTransparency, w.Text, w.FontFace, w.TextScaled = 1, "!", Rama.LG, true
+		w.TextColor3, w.ZIndex = Color3.new(1, 1, 1), 8
+		w.AnchorPoint, w.Position, w.Size = srodek, UDim2.fromScale(0.5, 0.52), UDim2.fromScale(0.8, 0.8)
+		w.Parent = srod
+		local function pokaz()
+			znak.Visible = gracz:GetAttribute(alert) == true
+		end
+		pokaz()
+		gracz:GetAttributeChangedSignal(alert):Connect(pokaz)
+	end
 	table.insert(zywe, { gui = b, blask = blask, blysk = blysk, faza = nr * 0.7, poz = poz })
 end
 

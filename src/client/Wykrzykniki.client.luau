@@ -10,6 +10,8 @@
 	  Wykrzyknik_Pety   — przycisk Pets w lewej kolumnie HUD; ustawia src/server/OknoPetow.server.luau (da się połączyć peta)
 	  Wykrzyknik_Skills — Karol 20.12 (zadanie: kropki alertów / strzałki poradnika): przycisk Skills w lewej kolumnie HUD;
 	                      ustawia ten skrypt (niżej) — Diamentów starcza na węzeł, który serwer drzewka teraz by sprzedał
+	  Wykrzyknik_Mistrz — Karol 26.12.2026 (zadanie: uwagi z telefonu, „gdy mistrz gier ma darmową rolkę to pokazuj
+	                      wykrzyknik”): znak nad Mistrzem Gier w karczmie (niżej) i na szyldzie DICE (SzyldyMiastaClient)
 	  Wykrzyknik_<inna> — przycisk HUD o tej nazwie w lewej kolumnie (np. Wykrzyknik_Shop → HUD/LeftColumn/ShopSlot/Shop)
 
 	Atrybut może ustawić serwer albo klient. HUD bywa budowany od nowa (odrodzenie), więc stan jest odświeżany także
@@ -175,6 +177,77 @@ task.spawn(function()
 		end
 	end)
 	przelicz()
+end)
+
+-- Karol 26.12.2026 (zadanie: uwagi z telefonu): Mistrz Gier ma dla gracza darmowy rzut. Stan z atrybutów, które serwer
+-- (MistrzGier, MistrzGierZapis) i tak trzyma na graczu: MistrzDarmowy = czas następnego darmowego rzutu (brak = od razu),
+-- MistrzGotowy = zapis licznika wczytany. W trakcie poradnika bez znaku — prowadzi strzałka poradnika.
+local function darmowyRzut(): boolean
+	if player:GetAttribute("PoradnikTrwa") == true or player:GetAttribute("Class") == nil then
+		return false
+	end
+	if player:GetAttribute("StanGraczaWczytany") ~= nil and player:GetAttribute("MistrzGotowy") ~= true then
+		return false
+	end
+	local kiedy = player:GetAttribute("MistrzDarmowy")
+	return (if type(kiedy) == "number" then kiedy else 0) <= workspace:GetServerTimeNow()
+end
+task.spawn(function()
+	while true do
+		local jest = darmowyRzut()
+		if player:GetAttribute("Wykrzyknik_Mistrz") ~= jest then
+			player:SetAttribute("Wykrzyknik_Mistrz", jest)
+		end
+		task.wait(1)
+	end
+end)
+task.spawn(function()
+	local gra = workspace:WaitForChild("MiasteczkoBazarGra", 120)
+	local punkty = gra and gra:WaitForChild("Punkty", 30)
+	local e = punkty and punkty:WaitForChild("E mistrz_gier", 60)
+	if not (e and e:IsA("BasePart")) then
+		return
+	end
+	-- ten sam znak co nad karczmarzem (OknoQuestowClient); podczas gry w kości kamerą steruje skrypt — wtedy schowany
+	-- bez AlwaysOnTop (z nim znaku nie było widać); PRZOD studów bliżej ulicy, bo przed postacią wisi lampa
+	local GORA, PRZOD = 6.2, 5
+	local bb = Instance.new("BillboardGui")
+	bb.Name = "WykrzyknikMistrza"
+	bb.Size = UDim2.fromScale(2.4, 2.4)
+	bb.LightInfluence = 0
+	bb.MaxDistance = 160
+	bb.AlwaysOnTop = false
+	bb.ResetOnSpawn = false
+	bb.Enabled = false
+	bb.Adornee = e
+	bb.StudsOffsetWorldSpace = Vector3.new(0, GORA, PRZOD)
+	local kolo = Instance.new("Frame")
+	kolo.Size = UDim2.fromScale(1, 1)
+	kolo.BackgroundColor3 = Color3.fromRGB(232, 56, 64)
+	local rog = Instance.new("UICorner")
+	rog.CornerRadius = UDim.new(0.5, 0)
+	rog.Parent = kolo
+	local obrys = Instance.new("UIStroke")
+	obrys.Color, obrys.Thickness = Color3.new(1, 1, 1), 4
+	obrys.Parent = kolo
+	local znak = Instance.new("TextLabel")
+	znak.BackgroundTransparency = 1
+	znak.Size = UDim2.fromScale(1, 1)
+	znak.Text, znak.TextScaled, znak.TextColor3 = "!", true, Color3.new(1, 1, 1)
+	znak.FontFace = Font.new("rbxasset://fonts/families/LuckiestGuy.json")
+	znak.Parent = kolo
+	kolo.Parent = bb
+	bb.Parent = playerGui
+	local t = 0
+	while bb.Parent do
+		t += task.wait(0.05)
+		local kam = workspace.CurrentCamera
+		bb.Enabled = player:GetAttribute("Wykrzyknik_Mistrz") == true and kam ~= nil
+			and kam.CameraType ~= Enum.CameraType.Scriptable
+		if bb.Enabled then
+			bb.StudsOffsetWorldSpace = Vector3.new(0, GORA + math.abs(math.sin(t * 3)) * 0.5, PRZOD)
+		end
+	end
 end)
 
 -- lekkie pulsowanie widocznych znaków

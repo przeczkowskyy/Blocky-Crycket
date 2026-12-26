@@ -5,7 +5,7 @@
   "rodzaj": "produkt",
   "czas": "2026-12-24 22:25",
   "numer": 3751572501,
-  "sprzedaz": false,
+  "sprzedaz": true,
   "cena": 99,
   "ikona": 91863260925334
  },
@@ -15,7 +15,7 @@
   "rodzaj": "produkt",
   "czas": "2026-12-24 22:25",
   "numer": 3751572505,
-  "sprzedaz": false,
+  "sprzedaz": true,
   "cena": 449,
   "ikona": 109780056904530
  },
@@ -25,7 +25,7 @@
   "rodzaj": "produkt",
   "czas": "2026-12-24 22:25",
   "numer": 3751572513,
-  "sprzedaz": false,
+  "sprzedaz": true,
   "cena": 799,
   "ikona": 107530954848582
  },
@@ -35,7 +35,7 @@
   "rodzaj": "pass",
   "czas": "2026-12-24 22:25",
   "numer": 2130163890,
-  "sprzedaz": false,
+  "sprzedaz": true,
   "cena": 399,
   "ikona": 91156049117436
  },
@@ -45,7 +45,7 @@
   "rodzaj": "pass",
   "czas": "2026-12-24 23:09",
   "numer": 2133114675,
-  "sprzedaz": false,
+  "sprzedaz": true,
   "cena": 499,
   "ikona": 127388689222936
  },
@@ -55,7 +55,7 @@
   "rodzaj": "pass",
   "czas": "2026-12-24 23:09",
   "numer": 2133078747,
-  "sprzedaz": false,
+  "sprzedaz": true,
   "cena": 499,
   "ikona": 137265686822740
  },
@@ -65,7 +65,7 @@
   "rodzaj": "pass",
   "czas": "2026-12-24 23:09",
   "numer": 2133376699,
-  "sprzedaz": false,
+  "sprzedaz": true,
   "cena": 499,
   "ikona": 74068820556147
  },
