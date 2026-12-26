@@ -6,6 +6,14 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-26 16:12 · Claude Code u Pawła (13 hełmów według ikon i ekwipunek pod Tab są w Studio; wersja 2359 u graczy bez zmian)
+- **Hełmy (Paweł: „Tak, wgraj”):** Złoty Żołądź, Moskitiera, Gogle Ważki, Liść Banana, Worek, Sieć Rybacka, Łopian, Gazeta, Król Topieli, Strażnik Gaju, Papuga, Pancernik Ruin, Łowca Ogników. Zbudowane od nowa pod ikonę; ikony bez zmian. Poprzednie wersje zostają w `swiat/postacie/zbroje_gladkie_zasoby.json`, więc można je przywrócić.
+- **Uszy:** w pięciu hełmach (Moskitiera, Sieć, Papuga, Pancernik, Ogniki) prawdziwe uszy kota się chowają; po zdjęciu wracają.
+- **Zostaje:** drobne przenikanie wąsów przez osłony policzków i włosów przez opaski. Przegląd 588 przedmiotów był szybki, z plansz zbiorczych; 50 sztuk ma ocenę średnią.
+- **Tab (D-355):** otwiera i zamyka ekwipunek. Lista graczy Robloxa jest na komputerze ukryta, bo zajmowała ten sam klawisz. Wpis w CHANGELOG gry uzupełniony.
+- **Sprawdzone w Play:** `tools/proba_tab_i_helmow.py` 9/9 (Tab, pole tekstowe, ukryty HUD, otwarty sklep, układ telefonu, każdy hełm na goblinie, konsola). Pozostałych ras w grze nie oglądano, tylko w Blenderze.
+- **Pliki:** `src/client/HUDClient.client.luau`, `src/client/ClassSelectClient.client.luau`, `src/shared/Changelog.luau`, `swiat/postacie/helmy_ikony.py`, `swiat/postacie/wynik/_zgodnosc_z_ikonami/`, [[HUD]], [[Rejestr decyzji]], [[Zadania]].
+
 ## 2026-12-26 15:19 · Claude Code u Karola (marketing: druga wersja reklamy na premierę po uwagach Karola; w grze nic się nie zmieniło)
 - **Uwagi Karola** (11:20, „popraw to, ale nie jest źle”) są wprowadzone: walki szerzej i bez pasków statystyk, inny Unique w kuźni, czyste otwieranie jajka, kot zawsze w całości, bez ryków. Na końcu Crycket tańczy i woła „Your turn!”.
 - **Czeka na ocenę Karola** w zakładce Marketing (38 s, pion). Publikacja dopiero, gdy gra jest publiczna. O 15:09 jeszcze nie była: Roblox pokazuje brak oceny treści.

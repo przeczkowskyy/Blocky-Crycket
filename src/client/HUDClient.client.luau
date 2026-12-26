@@ -598,3 +598,107 @@ for _, e in ipairs(buttons) do
 		print("[HUD] pressed:", b.Name)
 	end)
 end
+
+------------------------------------------------ Tab otwiera i zamyka ekwipunek
+-- Paweł 26.12.2026: „ekwipunek można otwierać pod Tab też, żeby był też mini napis Tab na przycisku ekwipunku”.
+-- Tab jest w Robloxie zarezerwowany dla listy graczy, dopóki ta lista jest włączona — przy klawiaturze jest ukryta (gra
+-- nie ma na niej wyników, a gracze są też w menu Esc). Walka i cutscenki oddają stan listy taki, jaki zastały, a ekran
+-- wyboru rasy (ClassSelectClient) pilnuje tego sam. Tab działa tylko wtedy, gdy przycisk dałoby się kliknąć myszką.
+do
+	local StarterGui = game:GetService("StarterGui")
+	local GuiService = game:GetService("GuiService")
+	local playerGui = player:WaitForChild("PlayerGui")
+	local eq = column:FindFirstChild("Equipment", true)
+	if eq and eq:IsA("ImageButton") then
+		local function schowajListe()
+			if not (UIS.KeyboardEnabled and hud.Enabled) then
+				return
+			end
+			pcall(function()
+				StarterGui:SetCoreGuiEnabled(Enum.CoreGuiType.PlayerList, false)
+			end)
+		end
+		schowajListe()
+		hud:GetPropertyChangedSignal("Enabled"):Connect(function()
+			task.defer(schowajListe)
+		end)
+
+		-- klawisz „TAB” w prawym górnym rogu przycisku (tylko komputer z klawiaturą)
+		local klawisz = Instance.new("TextLabel")
+		klawisz.Name = "KlawiszTab"
+		klawisz.AnchorPoint = Vector2.new(1, 0)
+		klawisz.Position = UDim2.fromScale(0.985, -0.1)
+		klawisz.Size = UDim2.fromScale(0.21, 0.4)
+		klawisz.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+		klawisz.BorderSizePixel = 0
+		klawisz.Text = "TAB"
+		klawisz.TextColor3 = Color3.fromRGB(38, 52, 92)
+		klawisz.FontFace = Font.new("rbxasset://fonts/families/FredokaOne.json")
+		klawisz.TextScaled = true
+		klawisz.Active = false
+		klawisz.ZIndex = 5
+		local rog = Instance.new("UICorner")
+		rog.CornerRadius = UDim.new(0.3, 0)
+		rog.Parent = klawisz
+		local obrys = Instance.new("UIStroke")
+		obrys.Color = Color3.fromRGB(16, 14, 20)
+		obrys.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+		obrys.Thickness = math.max(1, 2.7 * hud.AbsoluteSize.Y / REF_H)
+		obrys.Parent = klawisz
+		baseThickness[obrys] = 2.7
+		local odstep = Instance.new("UIPadding")
+		odstep.PaddingTop, odstep.PaddingBottom = UDim.new(0.08, 0), UDim.new(0.08, 0)
+		odstep.PaddingLeft, odstep.PaddingRight = UDim.new(0.1, 0), UDim.new(0.1, 0)
+		odstep.Parent = klawisz
+		local function pokazKlawisz()
+			klawisz.Visible = UIS.KeyboardEnabled and not jestTelefon()
+		end
+		pokazKlawisz()
+		klawisz.Parent = eq
+		hud:GetAttributeChangedSignal("TelefonProba"):Connect(pokazKlawisz)
+		pcall(function()
+			UIS:GetPropertyChangedSignal("PreferredInput" :: any):Connect(pokazKlawisz)
+		end)
+
+		local function otwarty(): boolean
+			local g = playerGui:FindFirstChild("EquipmentPanel")
+			return g ~= nil and g:IsA("ScreenGui") and g.Enabled
+		end
+		-- czy myszka trafiłaby teraz w przycisk (nic klikalnego ani nieprzezroczystego go nie zasłania)
+		local function dostepny(): boolean
+			if not hud.Enabled then
+				return false
+			end
+			local s = eq.AbsolutePosition + eq.AbsoluteSize / 2
+			for _, o in ipairs(playerGui:GetGuiObjectsAtPosition(s.X, s.Y)) do
+				if o == eq then
+					return true
+				end
+				if not o:IsDescendantOf(eq) and (o.Active or o:IsA("GuiButton") or o.BackgroundTransparency < 0.5) then
+					return false
+				end
+			end
+			return false
+		end
+
+		local kontekst = Instance.new("InputContext")
+		kontekst.Name = "KlawiszeHUD"
+		local akcja = Instance.new("InputAction")
+		akcja.Name = "Ekwipunek"
+		akcja.Type = Enum.InputActionType.Bool
+		akcja.Parent = kontekst
+		local przypisanie = Instance.new("InputBinding")
+		przypisanie.Name = "Klawiatura"
+		przypisanie.KeyCode = Enum.KeyCode.Tab
+		przypisanie.Parent = akcja
+		akcja.Pressed:Connect(function()
+			if UIS:GetFocusedTextBox() or GuiService.MenuIsOpen then
+				return
+			end
+			if otwarty() or dostepny() then
+				pressed:Fire("Equipment")
+			end
+		end)
+		kontekst.Parent = RS
+	end
+end

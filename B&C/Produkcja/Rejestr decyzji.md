@@ -2553,3 +2553,10 @@ Gra: bc
 - **Dni:** 1 Rybki za 5 walk, 2 15 Diamentów, 3 Rybki za 10 walk, 4 25 Diamentów, 5 Rybki za 15 walk, 6 mikstura 2X EXP na 15 minut, 7 75 Diamentów i Rybki za 30 walk. Rybki rosną z poziomem gracza.
 - **Zasady:** jedna nagroda na dobę UTC, po siódmej od nowa. Opuszczony dzień niczego nie kasuje. Nic nie jest losowe. W poradniku nagród nie ma.
 - **Okno:** DAILY REWARDS, otwiera się samo raz na wejście, gdy nagroda czeka, i z przycisku z kalendarzem obok zębatki.
+
+### D-355 Ekwipunek także pod klawiszem Tab
+✅ zatwierdzona · UI · 2026-12-26 · źródło: Paweł na czacie 26.12: „dodaj, że ekwipunek można otwierać pod Tab też, żeby był też mini napis Tab na przycisku ekwipunku” · zdecydował: Paweł 2026-12-26
+Gra: bc
+- **Klawisz:** Tab otwiera i zamyka ekwipunek; na przycisku EQUIPMENT jest mały klawisz „TAB”, tylko na komputerze.
+- **Skutek:** lista graczy Robloxa (też pod Tab) jest na komputerze ukryta. Gra nie ma na niej wyników, a gracze są w menu Esc.
+- **Kiedy nie działa:** podczas pisania, gdy HUD jest ukryty i gdy inne okno zasłania przycisk.

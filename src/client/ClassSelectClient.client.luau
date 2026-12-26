@@ -253,6 +253,10 @@ end
 local function setCore(on: boolean)
 	pcall(function()
 		StarterGui:SetCoreGuiEnabled(Enum.CoreGuiType.All, on)
+		-- Paweł 26.12: Tab otwiera ekwipunek (HUDClient), więc przy klawiaturze lista graczy Robloxa zostaje ukryta
+		if on and UIS.KeyboardEnabled then
+			StarterGui:SetCoreGuiEnabled(Enum.CoreGuiType.PlayerList, false)
+		end
 	end)
 	pcall(function()
 		StarterGui:SetCore("TopbarEnabled", on)

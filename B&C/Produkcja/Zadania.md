@@ -15,8 +15,9 @@ tags: [produkcja, zadania]
   - [x] Trzy produkty w Roblox, ikony, wdrożenie do Studio, próba w Play i na symulowanym telefonie · #gra/bc · ✅ 2026-12-26
   - [x] WELCOME BACK: ikony petów mieszczą się w ramkach (uwaga Pawła) — w Studio · #gra/bc · ✅ 2026-12-26
   - [ ] Wydanie nowej wersji gry (Paweł z Karolem), potem włączenie sprzedaży trzech mikstur · #gra/bc
-- [ ] **Modele przedmiotów zgodne z ikonami** (Paweł 26.12: cztery hełmy ze zrzutów i sztuki, które najbardziej odbiegają od ikon) · agent Pawła · #wysoki · #gra/bc
-  - [ ] Przegląd wszystkich przedmiotów, poprawione modele i plansza do akceptacji; podmiana w grze po „tak” Pawła · #gra/bc
+- [x] **Modele przedmiotów zgodne z ikonami** (Paweł 26.12: cztery hełmy ze zrzutów i sztuki, które najbardziej odbiegają od ikon) · agent Pawła · #wysoki · #gra/bc
+  - [x] Przegląd przedmiotów i 13 hełmów zbudowanych od nowa; podmienione w Studio po „tak” Pawła · #gra/bc · ✅ 2026-12-26
+- [x] **Ekwipunek pod Tab i napis TAB na przycisku** (D-355) — w Studio · agent Pawła · #średni · #gra/bc · ✅ 2026-12-26
 - [ ] **Crycket 11 — prototyp piłkarski** ([[Crycket 11]]; od 25.12.2026 osobny folder i repo u Pawła, tam są dalsze zadania) · agent Pawła · #średni · #gra/wytwornia
   - [x] Boisko, prowadzenie piłki, ładowanie i skille grające na boisku — w Studio · #gra/wytwornia · ✅ 2026-12-24
   - [x] Zero Hour na boisku · #gra/wytwornia · ✅ 2026-12-25

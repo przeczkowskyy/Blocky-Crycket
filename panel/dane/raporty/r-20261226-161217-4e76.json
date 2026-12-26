@@ -1,0 +1,21 @@
+{
+ "id": "r-20261226-161217-4e76",
+ "tytul": "13 hełmów według ikon i ekwipunek pod Tab są w Studio",
+ "opis_md": "Po „tak” Pawła z 26.12. Wersja 2359 u graczy bez zmian.\n\n- 13 hełmów zbudowanych od nowa pod ikonę (plansza: ikona, było, jest).\n- Tab otwiera i zamyka ekwipunek, na przycisku jest mały napis TAB (tylko komputer).\n- Lista graczy Robloxa jest na komputerze ukryta, bo używała tego samego klawisza.\n- Próba w Play 9/9.",
+ "kto": "Claude (Paweł)",
+ "czas": "2026-12-26T16:12:17+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [
+  {
+   "typ": "notatka",
+   "cel": "Rejestr decyzji",
+   "etykieta": "Rejestr decyzji"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg",
+  "zrzut_2.jpg",
+  "zrzut_3.jpg"
+ ],
+ "gra": "bc"
+}

@@ -317,7 +317,7 @@ Blocky&Crycket/
 | Plik | Co robi |
 |---|---|
 | `src/gui/HUD.model.json` | ScreenGui HUD: panel gracza i dwie kolumny przycisków |
-| `src/client/HUDClient.client.luau` | logika HUD: pokazanie po ekranie ładowania, animacje, dane z atrybutów, kliknięcia |
+| `src/client/HUDClient.client.luau` | logika HUD: pokazanie po ekranie ładowania, animacje, dane z atrybutów, kliknięcia, klawisz Tab dla ekwipunku (D-355; lista graczy Robloxa przy klawiaturze ukryta) |
 | `src/server/PlayerStatsDefaults.server.luau` | domyślne staty gracza jako atrybuty (tymczasowo, do czasu DataStore) |
 | `src/shared/Config.luau` | wspólna konfiguracja serwera i klienta (na razie nazwa gry) |
 | `swiat/postacie/koty_ras_v3*.py` | gładkie koty ras: wszystkie siedem w Studio (D-337, D-339), gra nieopublikowana; wgranie, podmiana i cofnięcie: `koty_ras_v3_roblox.py` |

@@ -17,6 +17,7 @@ return {
 			"Day 7 is a big chest, and missed days cost nothing",
 			"New 15 min potions in the shop",
 			"VIP got better: more EXP and more Diamonds every day",
+			"Press TAB to open your equipment",
 		},
 	},
 	{
