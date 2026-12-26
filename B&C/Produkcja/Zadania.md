@@ -7,6 +7,10 @@ tags: [produkcja, zadania]
 > Format: `- [ ] Zadanie — kontekst · #priorytet`. Ukończone przenoś do sekcji „Zrobione” z datą.
 
 ## 🔥 Teraz (Sprint 1 — fundament Fazy 1)
+- [ ] **Sklep: mikstury, 2X FISH, mocniejszy VIP (D-353)** · agent Pawła · #wysoki · #gra/bc
+  - [x] Makieta, ikony, kod i testy bez Studio — kod czeka na komputerze Pawła · #gra/bc · ✅ 2026-12-26
+  - [ ] „Tak” Pawła: liczby i 2X FISH mimo D-307 (pytanie 292) · #gra/bc
+  - [ ] Nowe produkty w Roblox, wgranie pięciu ikon, wdrożenie do Studio po otwarciu gry, próba w Play · #gra/bc
 - [ ] **Crycket 11 — prototyp piłkarski** ([[Crycket 11]]; od 25.12.2026 osobny folder i repo u Pawła, tam są dalsze zadania) · agent Pawła · #średni · #gra/wytwornia
   - [x] Boisko, prowadzenie piłki, ładowanie i skille grające na boisku — w Studio · #gra/wytwornia · ✅ 2026-12-24
   - [x] Zero Hour na boisku · #gra/wytwornia · ✅ 2026-12-25

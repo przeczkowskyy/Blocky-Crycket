@@ -3094,3 +3094,13 @@ Gra: bc
 
 Szczegóły: słowa Karola z czatu 25.12.2026: „Myśleliśmy też że tylko gracz będzie się manualnie bił, turówkę, w danegonacj i walkach pvp - gildie”. Zdanie agenta: (a). Podział jest dobry, bo trzy krainy to ok. 720 walk i na telefonie nikt nie chce klikać każdej. Lochy i gildie zobaczy jednak dopiero gracz, który już został, więc nie poprawią pierwszego dnia. Strażnicy mają gotowe areny i zawsze są uruchamiani ręcznie, ale pierwszy wypada po ok. godzinie gry (model), dlatego potrzebna jest też jedna wcześniejsza walka. Przeciw (c): cała trudność pięciu krain jest ustawiona pod walkę automatyczną, a wersja na premierę jest już sprawdzona. Roblox pisze, że słaby start nie jest karą na zawsze i że poprawiona gra dostaje kolejną szansę ([Discovery FAQ](https://create.roblox.com/docs/discovery-faq)). Technika: silnik liczy tury i manę już dziś, a ruch kota wybiera jedna funkcja (`Umiejetnosci.akcja`), więc na serwerze zmiana jest mała. Większa praca to ekran, który odtwarza dziś całą walkę naraz. Gildie po premierze: [[Rejestr decyzji]], D-067. Zob. [[Arena (PvP)]], [[Katakumby — pierwszy loch (propozycja)]].
 **Odpowiedź:**
+
+## 292. Paweł: 2X FISH za Robuxy mimo D-307?
+- Paweł chce karnet 2X FISH i mikstury 2X FISH (D-353). Karol 19.12 zdecydował, że Rybek na czas nie sprzedajemy (D-307).
+- **(a)** Sprzedajemy, z ukryciem u graczy, którym Roblox zabrania płatnych losowań.
+- **(b)** Zostaje D-307: w sklepie tylko 2X EXP, mocniejszy VIP i mikstury EXP.
+Gra: bc
+
+Szczegóły: za Rybki kupuje się jajka, kuźnię, koło, sakwy, enchanter i grę u mistrza gier, czyli losowania. Roblox wymaga wtedy pokazania szans przed użyciem; kuźnia pokazuje przy Unique „???” (D-283). Model przejścia z 26.12 (30 graczy na wariant): 2X FISH skraca trzy krainy o 0 min u typowego gracza i o 11 min u pospiesznego, bo Rybek jest nadmiar, więc kupujący może poczuć, że zapłacił za nic. Zdanie agenta: (b) na premierę.
+
+**Odpowiedź:**

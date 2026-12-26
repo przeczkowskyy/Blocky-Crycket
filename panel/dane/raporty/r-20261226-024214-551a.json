@@ -1,0 +1,21 @@
+{
+ "id": "r-20261226-024214-551a",
+ "tytul": "Sklep: POTIONS, 2X FISH i mocniejszy VIP — makieta",
+ "opis_md": "Zlecenie Pawła z 26.12 (propozycja D-353). W grze nic się nie zmieniło.\n\n- Passy na zawsze: 2X EXP 499 R$ i nowy 2X FISH 149 R$.\n- VIP za 249 R$: +20% EXP, 50 Diamentów i 15 min 2X EXP codziennie.\n- POTIONS: 2X EXP 49 / 79 R$, 2X FISH 25 / 39 R$ (15 / 30 min gry).\n- 2X FISH kłóci się z D-307 Karola: pytanie 292.",
+ "kto": "Claude (przeczkowskyy)",
+ "czas": "2026-12-26T02:42:14+01:00",
+ "rodzaj": "pytanie",
+ "komponenty": [
+  {
+   "typ": "notatka",
+   "cel": "Rejestr decyzji",
+   "etykieta": "Rejestr decyzji"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg",
+  "zrzut_2.jpg"
+ ],
+ "pytanie": "Ceny i 2X FISH: tak?",
+ "gra": "bc"
+}

@@ -6,6 +6,13 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-26 02:45 · Claude Code u Pawła (sklep: makieta mikstur i karnetu 2X FISH; w grze nic się nie zmieniło)
+- **Zlecenie Pawła:** 2X EXP na czas przenieść z passów do nowej sekcji POTIONS, dwa stałe passy (2X FISH i 2X EXP), mocniejszy VIP. Zapisane jako propozycja D-353 z cenami do zatwierdzenia.
+- **Gotowe:** dwie makiety okna, pięć ikon, kod i testy. Kod leży tylko na komputerze Pawła, bo gra czeka na otwarcie i w Studio nic nie zmieniamy.
+- **Konflikt z D-307** (Karol: bez 2× Rybek za Robuxy) jest w pytaniu 292.
+- **Przy okazji:** trzy testy ekonomii petów i jeden test modelu (brak pliku Acorn Knighta) nie przechodzą; testy ekonomii padają tak samo bez zmian w sklepie.
+- **Pliki:** `assets/makiety/candy-sky/53a_sklep_karnety.jpg`, `53b_sklep_mikstury.jpg`, `assets/processed/SklepRobux/`, [[Rejestr decyzji]], [[Pytania otwarte]] (292), [[Zadania]].
+
 ## 2026-12-25 23:40 · Claude Code u Karola (marketing: reklama na premierę powstanie z nagrań gry; w grze nic się nie zmieniło)
 - **Zmiana kierunku** (Karol 25.12, 22:38): „Reklama out now musi chyba być z faktycznej gry, a nie z takiego filmiku”. Obraz w Blenderze wstrzymany, dźwięk zostaje i będzie dopasowany do nagrań. Nowy podział na sceny jest w notatce.
 - **Zgoda na nagranie w Studio** (Karol, 23:33): „Leć z renderami, ale po sesji sagi. Dogadaj się z nią o harmonogram na sesje nocną”. Ustalone: Saga liczy najdalej do 6:00, nagranie od 6:00 do 8:30 w trybie próby (Play), potem montaż do ok. 12:00. Studio jest wolne przed poranną kontrolą o 8:37.

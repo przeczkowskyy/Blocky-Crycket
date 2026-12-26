@@ -6,6 +6,7 @@ Napisy dokładane tutaj, nie przez generator. Ceny jajka 99 / 449 / 799, szanse,
 
     python -B tools/sklep_premium_makieta.py            -> assets/makiety/candy-sky/48*.jpg
     python -B tools/sklep_premium_makieta.py 48a 48c    -> tylko wybrane okna (bez arkusza zbiorczego)
+    python -B tools/sklep_premium_makieta.py 53         -> 53a karnety, 53b mikstury (D-353)
     python -B tools/sklep_premium_makieta.py arkusze    -> 48i-48m: jajko z petami, trzy sety z listą części, ikony petów
 """
 import sys
@@ -355,12 +356,17 @@ def karta_produktu(w, h, ikona, nazwa, opis, cena, nakl=None, kupiony=False):
     return p.im
 
 
-BUNDLES = [("SklepRobux/ShopIconStarter", "STARTER PACK", "Rare weapon for your class, all stats grade B, + 150 Diamonds.", 99, "ONE TIME"),
-           ("SklepRobux/ShopIconExp30", "2X EXP 30 MIN", "Double EXP from fights for 30 min of play time.", 79, None)]
-PASSY = [("SklepRobux/ShopIconVip", "VIP", "+10% EXP, a 6th pet pen slot, 30 Diamonds every day and a VIP tag.", 249, None),
-         ("SklepRobux/ShopIconExp2x", "2X EXP", "Double EXP from every fight, forever.", 499, None),
+BUNDLES = [("SklepRobux/ShopIconStarter", "STARTER PACK", "Rare weapon for your class, all stats grade B, + 150 Diamonds.", 99, "ONE TIME")]
+PASSY = [("SklepRobux/ShopIconVip", "VIP", "+20% EXP, 6th pet pen slot, VIP tag. Every day: 50 Diamonds and 15 min of 2X EXP.", 249, None),
+         ("SklepRobux/ShopIconExp2x", "2X EXP", "Double EXP from every fight, forever. Adds up with VIP and potions.", 499, None),
+         ("SklepRobux/ShopIconFish2x", "2X FISH", "Double Fish from every fight, forever. Adds up with potions.", 149, None),
          ("AUTO", "AUTO PASS", "Tap AUTO in a biome: your cat finds monsters and fights by itself.", 249, "POPULAR"),
          ("SKIP", "SKIP PASS", "SKIP button in biome fights: see the result at once.", 399, None)]
+# D-353 (Paweł 26.12.2026): mikstury na czas; ceny 49, 25, 39 i karnet 2X FISH 149 = propozycja
+MIKSTURY = [("SklepRobux/ShopIconPotionExpS", "2X EXP 15 MIN", "Double EXP from fights for 15 min of play time. Buy again to add more time.", 49, None),
+            ("SklepRobux/ShopIconPotionExpL", "2X EXP 30 MIN", "Double EXP from fights for 30 min of play time. Buy again to add more time.", 79, "BEST VALUE"),
+            ("SklepRobux/ShopIconPotionFishS", "2X FISH 15 MIN", "Double Fish from fights for 15 min of play time. Buy again to add more time.", 25, None),
+            ("SklepRobux/ShopIconPotionFishL", "2X FISH 30 MIN", "Double Fish from fights for 30 min of play time. Buy again to add more time.", 39, "BEST VALUE")]
 GEMY = [("SklepRobux/ShopIconGemsS", "HANDFUL", "150 Diamonds", 49, None), ("SklepRobux/ShopIconGemsM", "BAG", "700 Diamonds", 199, None),
         ("SklepRobux/ShopIconGemsL", "CHEST", "3K Diamonds", 799, "BEST VALUE")]
 
@@ -389,7 +395,8 @@ def lista(klasa="WARRIOR", wybrany=None, demigod=False):
     def sekcja(t, czesc, sz):
         nonlocal y
         q = Plotno(sz, 48)
-        q.wklej(pigulka(czesc, sz, 48), 0, 0)
+        pg = pigulka(czesc, sz, 48)
+        q.wklej(KP.barwa(pg, (240, 86, 158)) if czesc.endswith("Biala") else pg, 0, 0)
         q.napis(sz / 2, 22, t, 30, BIALY, "mm", 3)
         gdzie[t] = y
         el.append((q.im, 0, y))
@@ -400,10 +407,13 @@ def lista(klasa="WARRIOR", wybrany=None, demigod=False):
     dodaj(st, "set")
     dodaj(karta_demigoda(demigod), "demigod")
     pol = (TSZ - ODST) / 2
-    for tytul, czesc, sz, poz in (("BUNDLES", "CandyOkna/SklSekcjaPomaranczowa", 206, BUNDLES), ("GAME PASSES", "CandyOkna/SklSekcjaFioletowa", 262, PASSY)):
+    for tytul, czesc, sz, poz in (("BUNDLES", "CandyOkna/SklSekcjaPomaranczowa", 206, BUNDLES), ("GAME PASSES", "CandyOkna/SklSekcjaFioletowa", 262, PASSY),
+                                  ("POTIONS", "CandyMale/MalePigulkaBiala", 206, MIKSTURY)):
         sekcja(tytul, czesc, sz)
         for i, (ik, n, o, c, nk) in enumerate(poz):
-            dodaj(karta_produktu(pol, 222, ikona_passu(ik), n, o, c, nk), None, (i % 2) * (pol + ODST), i % 2 == 1)
+            sama = len(poz) == 1                # samotna karta na całą szerokość
+            dodaj(karta_produktu(TSZ if sama else pol, 222, ikona_passu(ik), n, o, c, nk), None, (i % 2) * (pol + ODST),
+                  i % 2 == 1 or i == len(poz) - 1)
     sekcja("DIAMONDS", "CandyOkna/SklSekcjaNiebieska", 226)
     trz = (TSZ - 2 * ODST) / 3
     for i, (ik, n, o, c, nk) in enumerate(GEMY):
@@ -545,6 +555,10 @@ def okna(ktore):
             zapisz("48g", "sklep_demigod_po_zakupie", okno(ls, g["demigod"] - 10)[0])
         if chce("48h"):
             zapisz("48h", "sklep_karnety_diamenty", okno(ls, 99999)[0])
+    if ktore and "53" in ktore:                 # D-353: karnety i mikstury
+        ls, g, _ = lista("WARRIOR")
+        zapisz("53a", "sklep_karnety", okno(ls, g["GAME PASSES"] - 8)[0])
+        zapisz("53b", "sklep_mikstury", okno(ls, g["POTIONS"] - 8)[0])
     return wyn
 
 
@@ -657,7 +671,7 @@ def arkusze_projektow():
 
 
 if __name__ == "__main__":
-    ktore = [a for a in sys.argv[1:] if a.startswith("48") or a == "arkusze"]
+    ktore = [a for a in sys.argv[1:] if a.startswith(("48", "53")) or a == "arkusze"]
     w_ = okna(ktore)
     if not ktore:
         arkusz(w_)

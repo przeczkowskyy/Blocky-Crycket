@@ -2536,3 +2536,12 @@ Gra: bc
 - **Bez zmian:** wielkość placu, kamery, zasady walk i cztery pozostałe areny. Bagno jest w tym stylu od 24.12.
 - **Kiedy:** od razu, mimo prośby Karola o przerwę w zmianach w Studio od 17:30 do otwarcia gry.
 - **Powrót do starych:** folder `swiat/areny_walki` z wersji `d8c253ee` i `zbuduj.py --tylko las,dzungla`.
+
+### D-353 Sklep: stałe 2X FISH i 2X EXP, mocniejszy VIP, sekcja POTIONS
+💡 propozycja · monetyzacja / sklep · 2026-12-26 · źródło: Paweł na czacie 26.12: „usunąć 2x exp na czas z passów, żeby tam były stałe dwa passy, na 2x rybki i 2x exp osobne, ulepszenie VIP passa, dodanie zakładki potions” · czeka na „tak” Pawła do liczb i do zmiany D-307
+Gra: bc
+- **Passy na zawsze:** 2X EXP (499 R$, już jest) i nowy 2X FISH (propozycja 149 R$).
+- **VIP, dalej 249 R$:** +20% EXP (było +10%), 50 Diamentów dziennie (było 30), codziennie 15 minut 2X EXP za darmo; 6. miejsce w zagrodzie i napis VIP bez zmian.
+- **POTIONS:** 2X EXP na 15 min (49 R$) i 30 min (79 R$, ten sam produkt co dziś), 2X FISH na 15 min (25 R$) i 30 min (39 R$). Czas płynie tylko w grze, kolejny zakup go dokłada.
+- **Zmieniłaby D-307** (Karol: bez 2× Rybek za Robuxy) — pytanie 292.
+- **Zabezpieczenie:** pozycji z Rybkami nie widzą i nie kupią gracze, którym Roblox zabrania płatnych losowań, bo za Rybki kupuje się jajka i kuźnię.
