@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "pawel",
  "nazwa": "Paweł",
- "aktualizacja": "2026-12-26T22:10:13+01:00",
+ "aktualizacja": "2026-12-26T22:10:19+01:00",
  "prace": [
   {
    "id": "helmy-26",
@@ -16,6 +16,20 @@
     "swiat/postacie/helmy_ikony.py",
     "swiat/postacie/helmy_ikony_2.py",
     "model:helmy_kota"
+   ],
+   "kto": "Claude (przeczkowskyy)",
+   "komputer": "0c03c4ec"
+  },
+  {
+   "id": "helmy26-partia-c",
+   "tytul": "Nakrycia glowy wedlug ikon, poprawki B i partia C",
+   "stan": "w_toku",
+   "start": "2026-12-26T22:10:19+01:00",
+   "koniec_szacowany": "2026-12-26T23:10:19+01:00",
+   "aktualizacja": "2026-12-26T22:10:19+01:00",
+   "obszary": [
+    "swiat/postacie/helmy_ikony*.py",
+    "swiat/postacie/wynik/_zgodnosc_z_ikonami/**"
    ],
    "kto": "Claude (przeczkowskyy)",
    "komputer": "0c03c4ec"
