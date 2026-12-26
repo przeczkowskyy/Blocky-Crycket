@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-26T23:22:33+01:00",
+ "aktualizacja": "2026-12-26T23:39:29+01:00",
  "prace": [
   {
    "id": "kocia-armia-gra",
@@ -22,10 +22,10 @@
    "id": "serial-odcinek-4",
    "tytul": "Serial: odcinek 4, obraz",
    "stan": "w_toku",
-   "etap": "wstrzymane: karta zajeta inna praca, wznowienie po sygnale",
+   "etap": "ostatnie kontrole przed renderem odcinka 4",
    "start": "2026-12-26T20:27:11+01:00",
-   "koniec_szacowany": "2026-12-27T20:30:00+01:00",
-   "aktualizacja": "2026-12-26T22:49:09+01:00",
+   "koniec_szacowany": "2026-12-27T07:30:00+01:00",
+   "aktualizacja": "2026-12-26T23:39:29+01:00",
    "obszary": [
     "swiat/serial_film/**",
     "B&C/Marketing/**"
