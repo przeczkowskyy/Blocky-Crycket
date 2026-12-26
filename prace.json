@@ -2,23 +2,6 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-26T06:56:34+01:00",
- "prace": [
-  {
-   "id": "reklama-z-gry",
-   "tytul": "Reklama na premiere z nagran gry",
-   "stan": "w_toku",
-   "etap": "Oba filmy gotowe, zapis w sejfie i narzedzia",
-   "start": "2026-12-26T05:21:36+01:00",
-   "koniec_szacowany": "2026-12-26T09:00:00+01:00",
-   "aktualizacja": "2026-12-26T06:56:34+01:00",
-   "obszary": [
-    "studio:Nagrania",
-    "tools/marketing/reklama_*",
-    "B&C/Marketing/Zwiastun*"
-   ],
-   "kto": "Claude (Karol)",
-   "komputer": "3f925810"
-  }
- ]
+ "aktualizacja": "2026-12-26T07:06:40+01:00",
+ "prace": []
 }
