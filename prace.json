@@ -2,15 +2,16 @@
  "wersja": 1,
  "osoba": "pawel",
  "nazwa": "Paweł",
- "aktualizacja": "2026-12-26T10:40:30+01:00",
+ "aktualizacja": "2026-12-26T10:42:02+01:00",
  "prace": [
   {
    "id": "helmy-zgodnosc-ikony",
    "tytul": "Modele przedmiotow zgodne z ikonami",
    "stan": "w_toku",
+   "etap": "10 helmow: budowa runda 1",
    "start": "2026-12-26T10:33:44+01:00",
    "koniec_szacowany": "2026-12-26T13:33:44+01:00",
-   "aktualizacja": "2026-12-26T10:33:44+01:00",
+   "aktualizacja": "2026-12-26T10:41:10+01:00",
    "obszary": [
     "swiat/postacie/wynik/_zgodnosc_z_ikonami/**"
    ],
@@ -29,19 +30,6 @@
     "swiat/postacie/kot_demon.py",
     "studio:KotRasyPodglad",
     "studio:KotDemonPodglad"
-   ],
-   "kto": "Claude (przeczkowskyy)",
-   "komputer": "0c03c4ec"
-  },
-  {
-   "id": "play-nagrody",
-   "tytul": "Proba w Play",
-   "stan": "w_toku",
-   "start": "2026-12-26T10:40:30+01:00",
-   "koniec_szacowany": "2026-12-26T10:46:30+01:00",
-   "aktualizacja": "2026-12-26T10:40:30+01:00",
-   "obszary": [
-    "studio:Play"
    ],
    "kto": "Claude (przeczkowskyy)",
    "komputer": "0c03c4ec"
