@@ -6,6 +6,17 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-26 17:00 · Claude Code u Karola (nowa wersja 2399 wgrana do Roblox; gra zostaje prywatna)
+- **Karol na czacie (ok. 16:06):** „Tak wgrywaj. Potem przepatrzymy sobie z testerami nowe rzeczy i będziemy pewnie publikować cała parą”. Wersja 2399 jest w Roblox od 16:48 i zastępuje 2359.
+- **Co jest nowe dla testerów:** sklep z trzema miksturami i mocniejszy VIP (D-353), nagrody dzienne (D-354), pięć poprawek z telefonu Karola, 13 hełmów według ikon i ekwipunek pod Tab (D-355).
+- **Uwaga, Paweł:** wgranie czekało, aż Twoje hełmy i Tab będą na GitHubie, więc weszły w całości.
+- **Sprzedaż:** 2X EXP 15 MIN (49), DIAMOND RUSH (39) i POWER UP (29) włączone po wydaniu, tak jak było w planie D-353. Stara mikstura 2X EXP 30 MIN zdjęta ze sprzedaży; jej dawne zakupy nadal działają.
+- **Sprawdzone przed wgraniem:** próba walk 111/111, wersja do wydania 14/14 (bez panelu admina, nagrody dzienne, walka, wszystkie okna, obrazki, dzienniki bez błędów), skrypty w Studio zgodne z GitHubem.
+- **Poprawione próby, nie gra:** próba walk uznaje ukrytą listę graczy (D-355) i osobno pilnuje czatu. Próby czekają teraz na koniec ekranu ładowania, bo raz ruszyły przed ekranem wyboru kota.
+- **Nie sprawdzone:** prawdziwy zakup za Robuxy i nowa wersja na prawdziwym telefonie. Zrobi to Karol z testerami.
+- **Dalej:** gra jest prywatna. Publiczna będzie dopiero po „OK” Karola; przełącza Paweł.
+- **Pliki:** `tools/produkty_roblox.json`, `swiat/test_walki2/testy/test_walki_play.py`, `swiat/test_walki2/testy/sesja_play.py`, [[Zadania]], [[Rejestr decyzji]].
+
 ## 2026-12-26 16:12 · Claude Code u Pawła (13 hełmów według ikon i ekwipunek pod Tab są w Studio; wersja 2359 u graczy bez zmian)
 - **Hełmy (Paweł: „Tak, wgraj”):** Złoty Żołądź, Moskitiera, Gogle Ważki, Liść Banana, Worek, Sieć Rybacka, Łopian, Gazeta, Król Topieli, Strażnik Gaju, Papuga, Pancernik Ruin, Łowca Ogników. Zbudowane od nowa pod ikonę; ikony bez zmian. Poprzednie wersje zostają w `swiat/postacie/zbroje_gladkie_zasoby.json`, więc można je przywrócić.
 - **Uszy:** w pięciu hełmach (Moskitiera, Sieć, Papuga, Pancernik, Ogniki) prawdziwe uszy kota się chowają; po zdjęciu wracają.

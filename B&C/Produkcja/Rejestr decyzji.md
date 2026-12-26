@@ -2543,7 +2543,7 @@ Gra: bc
 - **VIP, dalej 249 R$:** +20% EXP (było +10%), 50 Diamentów dziennie (było 30), codziennie 15 minut 2X EXP za darmo; 6. miejsce w zagrodzie i napis VIP bez zmian.
 - **POTIONS, każda na 15 minut gry:** 2X EXP (49 R$), mikstura na Diamenty i mikstura +10% do sześciu statystyk. Mikstury 30-minutowej już nie sprzedajemy.
 - **DIAMOND RUSH, 39 R$:** +3 Diamenty za wygraną walkę. **POWER UP, 29 R$:** +10% statystyk. Paweł zgodził się 26.12 („dodaj jeszcze wcześniej to, co zrobiliśmy, daily rewards oraz ten sklep poprawiony”, pytanie 293).
-- **Stan:** w Studio od 26.12; produkty w Roblox są założone i zdjęte ze sprzedaży do wydania nowej wersji gry.
+- **Stan:** w grze od wersji 2399 (26.12, 16:48). Trzy mikstury są w sprzedaży, stara 30-minutowa jest zdjęta.
 - **Bez 2X FISH** — D-307 zostaje.
 - **Zabezpieczenie:** mikstury na Diamenty nie widzą i nie kupią gracze, którym Roblox zabrania płatnych losowań.
 

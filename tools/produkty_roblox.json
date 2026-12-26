@@ -75,7 +75,7 @@
   "rodzaj": "produkt",
   "czas": "2026-12-26 10:26",
   "numer": 3752745311,
-  "sprzedaz": false,
+  "sprzedaz": true,
   "cena": 49,
   "ikona": 89840694370997
  },
@@ -85,7 +85,7 @@
   "rodzaj": "produkt",
   "czas": "2026-12-26 10:26",
   "numer": 3752745314,
-  "sprzedaz": false,
+  "sprzedaz": true,
   "cena": 39,
   "ikona": 127174608746693
  },
@@ -95,7 +95,7 @@
   "rodzaj": "produkt",
   "czas": "2026-12-26 10:26",
   "numer": 3752745316,
-  "sprzedaz": false,
+  "sprzedaz": true,
   "cena": 29,
   "ikona": 105571343713287
  }

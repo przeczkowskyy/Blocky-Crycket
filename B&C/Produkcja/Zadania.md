@@ -14,7 +14,7 @@ tags: [produkcja, zadania]
   - [x] „Tak” Pawła do liczb i cen (pytania 293 i 294) · #gra/bc · ✅ 2026-12-26
   - [x] Trzy produkty w Roblox, ikony, wdrożenie do Studio, próba w Play i na symulowanym telefonie · #gra/bc · ✅ 2026-12-26
   - [x] WELCOME BACK: ikony petów mieszczą się w ramkach (uwaga Pawła) — w Studio · #gra/bc · ✅ 2026-12-26
-  - [ ] Wydanie nowej wersji gry (Paweł z Karolem), potem włączenie sprzedaży trzech mikstur · #gra/bc
+  - [x] Wydanie nowej wersji gry (2399, 26.12 16:48, „tak” Karola) i sprzedaż trzech mikstur włączona; stara mikstura 30-minutowa zdjęta ze sprzedaży · #gra/bc · ✅ 2026-12-26
 - [x] **Modele przedmiotów zgodne z ikonami** (Paweł 26.12: cztery hełmy ze zrzutów i sztuki, które najbardziej odbiegają od ikon) · agent Pawła · #wysoki · #gra/bc
   - [x] Przegląd przedmiotów i 13 hełmów zbudowanych od nowa; podmienione w Studio po „tak” Pawła · #gra/bc · ✅ 2026-12-26
 - [x] **Ekwipunek pod Tab i napis TAB na przycisku** (D-355) — w Studio · agent Pawła · #średni · #gra/bc · ✅ 2026-12-26
@@ -66,7 +66,8 @@ tags: [produkcja, zadania]
     - [x] Mistrz Gier z darmowym rzutem ma „!” nad głową i na szyldzie DICE — w Studio · #gra/bc · ✅ 2026-12-26
     - [x] Zestawy za Robuxy w sprzedaży (LIONHEART, KITSUNE, PRISM ARCHMAGE); każdy sprawdzony na kocie swojej klasy · #gra/bc · ✅ 2026-12-26
     - [x] Przy okazji: pasek GOAL nie wchodzi już na telefonie pod przycisk SKILLS — w Studio · #gra/bc · ✅ 2026-12-26
-    - [ ] Wgranie nowej wersji do Roblox (sklep, nagrody dzienne i te poprawki) po „tak” Karola, potem krótkie sprawdzenie na telefonie · #gra/bc
+    - [x] Wgranie nowej wersji do Roblox (sklep, nagrody dzienne, hełmy i Tab Pawła oraz te poprawki) — wersja 2399, 26.12 16:48, „tak” Karola na czacie · #gra/bc · ✅ 2026-12-26
+    - [ ] Karol z testerami: przejście wersji 2399 na telefonach (nagrody dzienne, sklep z miksturami, strzałka questów, ekran ładowania, hełmy) · Karol · #gra/bc
     - [ ] Prawdziwy zakup jednego zestawu za Robuxy w opublikowanej grze (tego próba w Studio nie sprawdza) · Karol · #gra/bc
   - [ ] **Paweł, 26.12, po „OK” od Karola z telefonu:** przełączyć grę na publiczną po ostatecznej publikacji (Creator Hub → gra → Publish settings → Manage Audience → Manage access → Public) i być godzinę pod telefonem · #gra/bc
 - [x] **Wydanie dla testerów 25.12 (Karol, czat: „Po tych zmianach publikuj w porozumieniu z agentem Pawła”)** · agent: Karol · #wysoki · #gra/bc · ✅ 2026-12-25 12:38 (wersja 2284; zgoda: Karol na czacie)
