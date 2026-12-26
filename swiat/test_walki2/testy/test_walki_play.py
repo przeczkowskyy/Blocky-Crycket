@@ -136,11 +136,17 @@ def pomiar(nazwa, s, ocz):
                                                for k, v in w.items() if k.startswith("Ostatn"))))
 
 
+# 26.12.2026 (D-355): przy klawiaturze lista graczy Robloxa jest stale ukryta (Tab otwiera ekwipunek), więc po walce ma
+# wrócić do stanu sprzed pierwszej walki; czat musi wrócić zawsze
+LISTA_PRZED = {"lista": True}
+
+
 def stan_po_walce(nazwa, s):
     sprawdz(nazwa + ": kamera Custom na postaci", s["_kamera"] == "Custom" and s["_podmiotToHumanoid"],
             "(%s, podmiot = humanoid: %s, hp %s)" % (s["_kamera"], s["_podmiotToHumanoid"], s["_hp"]))
     sprawdz(nazwa + ": GUI walki i scena lokalna usunięte", not s["_gui"] and not s["_scena"])
-    sprawdz(nazwa + ": lista graczy i czat z powrotem", s["_lista"] and s["_czat"])
+    sprawdz(nazwa + ": lista graczy jak przed walką i czat z powrotem", bool(s["_lista"]) == LISTA_PRZED["lista"] and s["_czat"],
+            "(lista %s, przed walką %s; czat %s)" % (s["_lista"], LISTA_PRZED["lista"], s["_czat"]))
     sprawdz(nazwa + ": blokady klawiszy zdjęte, podpowiedź włączona", not s["_blokada"] and not s["_pominKlawisz"] and s["_podpowiedz"])
     sprawdz(nazwa + ": szablony aktorów znów widoczne", s["_szablonUkryty"] == 0, "(%s)" % s["_szablonUkryty"])
 
@@ -265,6 +271,7 @@ def main():
             s = t.stan()
             if s.get("_panel"):
                 break
+        LISTA_PRZED["lista"] = bool(s.get("_lista"))
         sprawdz("1a. E przy tablicy otwiera panel wyboru", s.get("_panel"), "(podpowiedź: %s)" % s.get("_podpowiedzTekst"))
         if not s.get("_panel"):
             t.steruj('"wybor"')      # dalsze punkty sprawdzają panel; błąd 1a zostaje w wynikach

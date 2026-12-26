@@ -168,17 +168,24 @@ class SesjaPlay:
         i zasłania zrzuty — Enter wybiera klasę jak gracz (tak samo jak swiat/las_pas_gra/testy/proba_play.py)."""
         kod = ('local p = game:GetService("Players").LocalPlayer local g = p.PlayerGui:FindFirstChild("ClassSelect") '
                'return tostring(g ~= nil and g.Enabled) .. " " .. workspace.CurrentCamera.CameraType.Name .. " " '
-               '.. tostring(game:GetService("ProximityPromptService").Enabled)')
-        st = "? ? ?"
-        for _ in range(20):
+               '.. tostring(game:GetService("ProximityPromptService").Enabled) .. " " .. tostring(p:GetAttribute("LoadingDone") == true)')
+        st, dobrze = "? ? ? ?", 0
+        # 26.12.2026: zaraz po starcie ekran wyboru jeszcze się nie otworzył, a stan wyglądał już na „zamknięty” (cała próba
+        # szła potem za ekranem wyboru) — czekamy na koniec ekranu ładowania i na dwa dobre odczyty z rzędu
+        for _ in range(40):
             try:
                 st = self.luau(kod).strip()
             except StudioError:
-                st = "? ? ?"
+                st = "? ? ? ?"
             # ekran zamknięty, kamera postaci i podpowiedzi E włączone (ClassSelect wyłącza ProximityPromptService)
-            if st == "false Custom true":
-                return True
-            self.klawisz("Return")
+            if st == "false Custom true true":
+                dobrze += 1
+                if dobrze >= 2:
+                    return True
+            else:
+                dobrze = 0
+                if st.endswith(" true"):
+                    self.klawisz("Return")
             time.sleep(1.5)
         log("UWAGA: ekran wyboru klasy się nie zamknął:", st)
         return False
