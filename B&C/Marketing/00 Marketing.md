@@ -21,10 +21,10 @@ tags: [marketing, hub]
 - [[Studio marketingowe — plan]] — jak działa studio, co zrobić raz, stan wdrożenia.
 - [[Formaty klipów]] — trzy filary treści, poprzeczka jakości, haki, kadencja.
 - [[Seria z historią — Zamknięte bramy (propozycja)]] — seria filmowa, odcinek pilotażowy, sposób produkcji i koszt.
-- [[Filmy z Roblox Studio — jak je robimy]] — know-how zapowiedzi i zwiastunów nagrywanych w Roblox Studio: od scenariusza po plik na telefonie, kontrola przed pokazaniem, pułapki, koszt (spisane 21.12.2026 na prośbę Karola).
+- [[Filmy z Roblox Studio — jak je robimy]] — know-how zapowiedzi i zwiastunów nagrywanych w Roblox Studio: od scenariusza po plik na telefonie, kontrola przed pokazaniem, pułapki, koszt (spisane 21.12.2026 na prośbę Karola; od 26.12 także film z prawdziwej rozgrywki).
 - [[Filmy w Blenderze — jak je robimy]] — know-how serialu: koty z futrem i mimiką, światło i kamera jak w kinie, dźwięk przed obrazem, kontrola klatek, błędy i czas (spisane 24.12.2026 przy odcinku 1).
 - [[Zapowiedź gry — In this town (scenariusz, propozycja)]] — pierwsza zapowiedź CatCraftii: scenariusz, wersje 1–3b i uwagi Karola.
-- [[Zwiastun premierowy — One Hit (scenariusz, propozycja)]] — reklama na dzień premiery z prawdziwych nagrań gry (Karol 25.12): kot przegrywa ze Strażnikiem jednym ciosem, rośnie w siłę i wygrywa jednym ciosem.
+- [[Zwiastun premierowy — One Hit (scenariusz, propozycja)]] — reklama na dzień premiery z prawdziwych nagrań gry (Karol 25.12): kot przegrywa ze Strażnikiem, rośnie w siłę i wraca, żeby wygrać jednym ciosem. Gotowa 26.12, razem z filmem na stronę gry w Roblox.
 - [[Serial — Dad Went to Get Milk (scenariusz, propozycja)]] — serial „The Gate Took My Dad” z naszymi kotami: obsada, zasady świata, sezon w dziesięciu odcinkach, plan i koszt (kierunek zatwierdzony 24.12.2026, D-331; odcinki 1–3 przyjęte, scenariusze 4–10 to propozycja z 25.12.2026). Każdy odcinek od 2 do 10 ma własną notatkę.
 - [[Dzień premiery — kroki marketingu (propozycja)]] — jedna lista na dzień, w którym gra staje się publiczna: bio, zapowiedź „OUT NOW”, promocja, twórcy, odcinek 3.
 - [[Twórcy i streamerzy — plan (propozycja)]] — kogo zapraszamy do zagrania w CatCraftię, kiedy, na jakich zasadach i za ile (24.12.2026; lista osób poza repozytorium).

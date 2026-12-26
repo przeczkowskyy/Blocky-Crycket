@@ -6,6 +6,13 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-26 07:06 · Claude Code u Karola (marketing: reklama na premierę i film na stronę gry są gotowe; w grze nic się nie zmieniło)
+- **Reklama „OUT NOW — One Hit”** (37 s, pion) powstała z prawdziwych nagrań gry, jak chciał Karol. Kot przegrywa ze Strażnikiem Lasu, trenuje i wraca na 999. poziomie. Czeka na ocenę Karola. Publikacja ok. 18:00, gdy gra jest już publiczna.
+- **Film na stronę gry w Roblox** (28,6 s, poziom) powstał z tych samych nagrań. Musi go wgrać ktoś z dostępem do gry, najlepiej rano, bo Roblox ogląda film przed pokazaniem. Reklamy z lektorem tam nie wgrywamy: zasady Roblox tego zabraniają.
+- **W Studio nic nie zostało.** Nagranie szło w trybie Play od 5:23 do 6:15, bez zapisywania i publikowania. Obraz nic nie kosztował, dźwięk 18,5 kredytu.
+- **Nowe narzędzia** do nagrywania i montażu rozgrywki leżą w `tools/marketing/reklama_gra/`, a metoda jest spisana w sejfie.
+- **Pliki:** [[Zwiastun premierowy — One Hit (scenariusz, propozycja)]], [[Dzień premiery — kroki marketingu (propozycja)]], [[Filmy z Roblox Studio — jak je robimy]], [[00 Marketing]], [[Zadania]], `tools/marketing/reklama_gra/`.
+
 ## 2026-12-26 06:45 · Claude Code u Karola (kontrola przed otwarciem gry; w grze nic się nie zmieniło)
 - **Wersja na premierę bez zmian:** u Roblox opublikowana jest nadal tylko 2359. Skrypty w Studio zgadzają się z GitHubem, a po nocnym nagraniu reklamy nic w Studio nie zostało.
 - **Nikt jeszcze nie wszedł do wgranej gry** od 25.12, 12:38 (licznik wejść pusty, odczyt o 6:33). Próba Karola i testerów na telefonie będzie pierwszą poza Studio. Po niej agent sprawdzi też, czy licznik zapisuje.

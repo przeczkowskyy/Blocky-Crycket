@@ -1,56 +1,68 @@
 ---
 status: propozycja
 tags: [marketing, zapowiedz, scenariusz, tiktok, instagram, gameplay]
-źródło: "Karol na czacie 25.12.2026: „Dodatkowo trailer gry OUT NOW też zrobimy od nowa” (21:54), „Reklama out now musi chyba być z faktycznej gry, a nie z takiego filmiku” (22:38); pomysł i scenariusz: agent"
+źródło: "Karol na czacie 25.12.2026: „Dodatkowo trailer gry OUT NOW też zrobimy od nowa” (21:54), „Reklama out now musi chyba być z faktycznej gry, a nie z takiego filmiku” (22:38), „Leć z renderami, ale po sesji sagi” (23:33); pomysł, scenariusz i montaż: agent"
 ---
 # Zwiastun premierowy — One Hit (scenariusz)
 
 > [!info] W skrócie
-> Reklama „OUT NOW” **z prawdziwych nagrań gry** (Karol 25.12, 22:38). Na 7. poziomie Strażnik Lasu kładzie kota jednym ciosem. Kot bierze się do roboty: awans, kuźnia, jajko, walki w lesie. Wraca i kładzie Strażnika jednym ciosem. Wypada klucz, otwiera się brama, za nią kolejne krainy: CATCRAFTIA, OUT NOW.
-> **Długość:** 33,5 s, pion, 60 klatek na sekundę. **Termin:** 26.12, dzień premiery, ok. 18:00. Obraz w Blenderze jest wstrzymany; jego scenariusz został na końcu notatki.
+> **Gotowy od 26.12 rano, czeka na ocenę Karola.** Reklama „OUT NOW” z prawdziwych nagrań gry. Na 7. poziomie kot przegrywa ze Strażnikiem Lasu. Bierze się do roboty: awans, kuźnia, jajko, walki. Wraca na 999. poziomie i kładzie Strażnika jednym ciosem. Otwiera się brama, za nią czekają następni Strażnicy: CATCRAFTIA, OUT NOW.
+> **Długość:** 37 s, pion, 60 klatek na sekundę. **Publikacja:** 26.12 ok. 18:00, gdy gra jest już publiczna.
+> Z tych samych nagrań powstał **film na stronę gry w Roblox** (28,6 s, poziom).
 
-## Zgoda i kolejność na noc 25/26.12
-- **Nagranie w Roblox Studio w trybie próby (Play):** Karol 25.12, 23:33: „Leć z renderami, ale po sesji sagi. Dogadaj się z nią o harmonogram na sesje nocną”. Wcześniej, 22.12, kazał przestać nagrywać, dlatego agent zapytał ponownie.
-- **Harmonogram:** sesja Myślenice Saga liczy najdalej do 6:00, potem do 8:30 nagranie, przed 12:00 montaż na procesorze.
-- W grze nic się nie zmienia: bez zapisywania i publikowania.
+## Gdzie są pliki
+- **Reklama:** folder filmów Karola, `Roblox filmy/Reklamy`: „OUT NOW - One Hit (z gry)”, obok okładka i plik z opisami. Wpis w zakładce Marketing czeka na akceptację.
+- **Film na stronę gry:** `Roblox filmy/Gameplay`.
+- **Starsza zapowiedź** „In this town” z planszą „OUT NOW” zostaje w zapasie. Wrzucamy tylko jedną z nich.
 
 ## Scena po scenie
-Dźwięk ma 120 uderzeń na minutę, a cięcia wypadają na uderzeniach.
+Muzyka ma 120 uderzeń na minutę, a cięcia i ciosy wypadają na uderzeniach.
 
-| Czas | Obraz z gry | Głos | Dźwięk i napis |
+| Czas | Obraz z gry | Głos | Napis |
 |---|---|---|---|
-| 0–3 | kot bez zbroi kontra Grove Guardian; jeden cios i DEFEAT! | „I was… a noob.” | cios, dźwięk przegranej; LV 7 |
-| 3–5,5 | pierwszy pokonany potwór w lesie, skok LEVEL UP! | „So I got to work.” | muzyka rusza |
-| 5,5–9,5 | kowal bije młotem, kręci się losowanie i wypada UNIQUE: Thunder Sword | — | młot, tykanie, złoty akord |
-| 9,5–11,5 | leśne jajko: ryk, a potem mały pet | — | ryk, cisza, „mew” |
-| 11,5–19,5 | cztery walki w lesie po 2 s, co chwilę lepsza zbroja i wyższy poziom | „Just one more level!”, „One more!”, „Okay… LAST one.” | duży licznik LV |
-| 19,5–22,5 | powrót do Strażnika w smoczej zbroi | „Remember me?” | muzyka znika, świerszcz |
-| 22,5–25 | jeden cios i piorun z gry | — | huk |
-| 25–27,5 | klucz wypada ze Strażnika, kłódka pęka, brama się otwiera | „And that was only the FIRST gate.” | muzyka otwiera się szeroko |
-| 27,5–33,5 | przeloty nad kolejnymi krainami, na nich logo i napisy | „Out now! Free on Roblox!”, Strażnik: „That… was NOT gentle.” | CATCRAFTIA · OUT NOW · PLAY FREE ON ROBLOX · SEARCH |
+| 0–3 | ostatni cios Strażnika Lasu, DEFEAT! | „I was… a noob.” | LV 7 |
+| 3–5,5 | pierwszy pokonany potwór, skok LEVEL UP! | „So I got to work.” | LV 8 |
+| 5,5–9 | kowal bije młotem, bęben staje na UNIQUE: Thunder Sword | — | — |
+| 9–12 | leśne jajko: ryk, LEGENDARY, a w środku mały jelonek | — | — |
+| 12–18 | trzy awanse i trzy walki, za każdym razem w lepszej zbroi | „Just one more level!”, „One more!”, „Okay… last one.” | LV 12, LV 61, LV 88 |
+| 18–20 | skok w smoczej zbroi | — | licznik pędzi do LV 999 |
+| 20–22,5 | cisza, świerszcz, kot i Strażnik patrzą na siebie | „Remember me?” | — |
+| 22,5–25 | Strażnik bije pierwszy: BLOCK −50. Kot tnie raz | — | — |
+| 25–28 | piorun, Strażnik rozsypuje się | — | — |
+| 28–31 | brama, a za nią następni Strażnicy | „And that was only the FIRST gate.” | — |
+| 31–33,5 | kolejne krainy z lotu ptaka | „Out now! Free on Roblox!” | CATCRAFTIA · OUT NOW · PLAY FREE ON ROBLOX · SEARCH: CATCRAFTIA |
+| 33,5–37 | kot stoi na kupce gruzu | Strażnik spod gruzu: „That… was NOT gentle.” | dymek Strażnika |
 
 - **Logika:** trening jest w lesie, bo brama do dalszych krain otwiera się dopiero po wygranej ze Strażnikiem. Inne krainy widać dopiero po słowach „FIRST gate”.
-- **Uczciwie o zbroi:** smoczy zestaw i Thunder Sword należą do puli z Gór (od 30. poziomu), a szansa na Unique to pół procent. W reklamie kot kuje go wcześniej, żeby pokazać najmocniejszy cios w grze.
-- **Prawdziwe są:** walki, poziomy, cios, piorun, kowal, jajko, brama i przeloty. Dodane są: kamera w pionie, licznik LV, napisy, korekta barw, głos i muzyka.
-- **Poza kadrem:** nazwa konta, przycisk ADM i Diamenty z trybu prób, bo gracze ich nie mają.
+- **Echo z serialu:** w odcinku 3, tego samego dnia wieczorem, Strażnik mówi „That was gentle.”
 
-## Na co uważać (uwagi Karola z poprzednich filmów)
-- Animacje bez pośpiechu, bez przenikania brył i migotania; cios prawą łapą.
-- Bez liczby bram i krain.
-- Lektor wysoki i trochę szybszy, ten sam co w serialu.
+## Co jest prawdziwe, a co dodane
+- **Prawdziwe:** walki, liczby obrażeń, piorun, kowal, jajko, bramy, przeloty, 10 Diamentów za poziom.
+- **Ustawione do nagrania:** poziomy, zbroje i wyniki losowań (narzędzia prób gry). Poziomu 999 nikt jeszcze nie ma. Smoczy zestaw należy do puli z Gór (od 30. poziomu), a szansa na Unique to pół procent; w reklamie wypada zaraz po 8. poziomie.
+- **Przegrana nie jest „jednym ciosem”:** walka trwała ok. 40 sekund, a w filmie widać jej koniec. Dlatego opisy mówią „przegrałem na 7. poziomie”, nic więcej. Wygrana na 999. poziomie to naprawdę jeden cios.
+- **Dodane:** kamera, licznik LV, napisy, korekta barw, dymek Strażnika, głosy i muzyka.
+- **Poza kadrem:** nazwa konta i przycisk ADM.
+
+## Film na stronę gry w Roblox
+Zwykła kamera gracza i ekran gry, bez poprawek obrazu i bez lektora; muzyka i dźwięki z gry, na końcu nasze logo.
+- **Kolejność:** walka ze Strażnikiem, bieg przez most, slime i awans, kuźnia z UNIQUE, legendarne jajko, koniec walki ze Strażnikiem, klucz i brama, Strażnik Bagna.
+- **Zasady Roblox** ([strona dla twórców](https://create.roblox.com/docs/production/publishing/thumbnails), odczyt 26.12): film ma pokazywać prawdziwą grę, wolno dać swoje logo, nie wolno dodać lektora ani muzyki ze słowami. Dlatego reklamy „One Hit” tam **nie wgrywamy**.
+- **Wgranie:** Creator Dashboard → gra → Configurations → Places → miejsce gry → Videos. Trzy wgrania w miesiącu, odrzucone też się liczą. Roblox ogląda film, zanim go pokaże; nie podaje, ile to trwa.
+- **Nie sprawdzone:** dopuszczalna długość i rozmiar pliku (strona ich nie podaje).
 
 ## Dźwięk i koszt
-- **Dźwięk:** ta sama muzyka i głosy co w wersji z Blendera (18 kredytów) plus nowe pierwsze zdanie, ok. 0,5 kredytu. Efekty dopasuje agent do nagrań.
+- **Dźwięk:** 18,5 kredytu Higgsfield (głosy, muzyka, część efektów); reszta efektów to dźwięki gry. Obraz: 0 kredytów.
 - **Etykieta AI:** włączona, bo głosy i muzyka są z generatora.
+- **Czas:** nagranie 5:23–6:15, montaż i poprawki do 6:51. Metoda: [[Filmy z Roblox Studio — jak je robimy]], polecenia: `tools/marketing/reklama_gra/README.md`.
 - **Po publikacji:** promocja z celem „więcej wizyt na stronie” i linkiem do gry ([[Dzień premiery — kroki marketingu (propozycja)]]).
 
-## Opisy do publikacji (szkic, po angielsku)
-- **TikTok:** I lost to this boss in one hit. Then I came back 🐱⚔️ CatCraftia is out now, free on Roblox #roblox #robloxgame #catcraftia #rpg #levelup
-- **Instagram (pierwsza linijka):** I lost my first boss fight in one second. Then I came back. 🐱⚔️
-- **Pierwszy komentarz do przypięcia:** „Which level are you? Search CatCraftia on Roblox. For now it shows up for 16+ with a verified age.”
+## Opisy do publikacji (po angielsku; całość w pliku obok filmu)
+- **TikTok:** Lost to the first boss at level 7. Came back at level 999 🐱⚔️ CatCraftia is out: play free on Roblox #roblox #robloxgame #catcraftia #newrobloxgame #rpg
+- **Instagram (pierwsza linijka):** Lost to the first boss at level 7. Came back at level 999. 🐱⚔️
+- **Pierwszy komentarz do przypięcia:** „What level were YOU when you beat your first boss? 👇 (Can't find the game? New Roblox games open to age-verified players 16+ first.)”
 
 ## Odłożona wersja filmowa (Blender)
-Scenariusz z 25.12, 22:20, z poziomami 1 → 999. Obraz wstrzymany po uwadze Karola z 22:38. Dźwięk do odsłuchu leży w folderze Karola `Roblox filmy/Reklamy`. Kod: `swiat/serial_film/czasyt1.py`, `dzwiekt1.py`, `odslucht1.py`.
+Scenariusz z 25.12, 22:20, z poziomami 1 → 999. Obraz wstrzymany po uwadze Karola z 22:38 i zastąpiony nagraniami z gry. Kod: `swiat/serial_film/czasyt1.py`, `dzwiekt1.py`, `odslucht1.py`.
 
 Muzyka ma 120 uderzeń na minutę, a każde cięcie wypada na uderzeniu (co 0,5 s, czyli 12 klatek).
 

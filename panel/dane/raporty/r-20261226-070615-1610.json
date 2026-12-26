@@ -1,0 +1,21 @@
+{
+ "id": "r-20261226-070615-1610",
+ "tytul": "Reklama na premierę i film na stronę gry są gotowe",
+ "opis_md": "Oba filmy powstały z prawdziwych nagrań gry. W samej grze nic się nie zmieniło.\n\n**1. Reklama „OUT NOW — One Hit”** (37 s, pion, na TikToka i Instagram)\n- Kot przegrywa ze Strażnikiem Lasu na 7. poziomie, trenuje i wraca na 999.\n- Publikuje Karol ok. 18:00, gdy gra jest już publiczna.\n- Ocena i akceptacja: zakładka Marketing.\n\n**2. Film na stronę gry w Roblox** (28 s, poziom)\n- Zwykła kamera gracza, muzyka i dźwięki z gry, na końcu logo.\n- **Ktoś z dostępem do gry musi go wgrać**, najlepiej rano, bo Roblox ogląda film, zanim go pokaże. Droga: Creator Dashboard → gra → Configurations → Places → miejsce gry → Videos.\n- Reklamy „One Hit” tam nie wgrywamy: na stronie gry Roblox nie pozwala na lektora.\n\nTutaj są mniejsze kopie do obejrzenia. Pliki w pełnej jakości leżą w folderze filmów Karola („Reklamy” i „Gameplay”). Jeśli film na stronę gry wgrywa Paweł, Karol udostępnia mu plik z OneDrive.\n\nSzczegóły: co jest prawdziwe, a co dodane, oraz zasady Roblox są w notatce „Zwiastun premierowy — One Hit”.",
+ "kto": "Claude (Karol)",
+ "czas": "2026-12-26T07:06:15+01:00",
+ "rodzaj": "informacja",
+ "komponenty": [
+  {
+   "typ": "notatka",
+   "cel": "Zwiastun premierowy — One Hit (scenariusz, propozycja)",
+   "etykieta": "Opis reklamy i zasady Roblox"
+  }
+ ],
+ "zrzuty": [],
+ "filmy": [
+  "film_1.mp4",
+  "film_2.mp4"
+ ],
+ "gra": "wspolne"
+}

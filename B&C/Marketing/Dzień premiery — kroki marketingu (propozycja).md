@@ -6,25 +6,27 @@ tags: [marketing, premiera, plan]
 # Dzień premiery — kroki marketingu (propozycja)
 
 > [!info] W skrócie
-> Jedna lista na dzień, w którym CatCraftia staje się publiczna (**26.12.2026**, Karol 25.12). Zbiera kroki rozrzucone dotąd po pięciu notatkach. Nowe w niej: **zapowiedź „In this town” ma drugą wersję, z napisem „OUT NOW” na końcu**, i to na nią, a nie na odcinek serialu, agent poleca kupić promocję. Kopia listy do odhaczania na telefonie leży w folderze filmów Karola („DZIEŃ PREMIERY - kroki.txt”).
+> Jedna lista na dzień, w którym CatCraftia staje się publiczna (**26.12.2026**, Karol 25.12). Zbiera kroki rozrzucone dotąd po pięciu notatkach. Główny film dnia to **reklama „OUT NOW — One Hit” z prawdziwych nagrań gry** (gotowa 26.12 rano). Agent poleca kupić promocję na nią, a nie na odcinek serialu. Kopia listy do odhaczania na telefonie leży w folderze filmów Karola („DZIEŃ PREMIERY - kroki.txt”).
 
-## Dziś, 25.12
+## Przed otwarciem gry
 - [ ] **Paweł:** gra ma ocenę treści, a konto właściciela sprawdzony wiek; bez tego Roblox nie otworzy jej dla wszystkich
-- [ ] **Paweł z Karolem:** reklama zgłoszona w Ads Managerze. Roblox sprawdza ją do 24 godzin, a nowy obrazek do 48, więc jutro będzie za późno. Agent poleca użyć miniatury „LVL 1 → LVL 999”: jest już na stronie gry (sprawdzone 25.12), więc jako obrazek nie czeka drugi raz. Cel, obrazki i to, kto może ją założyć: [[Wielki przegląd przed premierą (propozycja)]]
+- [ ] **Paweł z Karolem:** reklama zgłoszona w Ads Managerze. Roblox sprawdza ją do 24 godzin, a nowy obrazek do 48, więc zgłoszona 26.12 ruszy zapewne dzień później. Agent poleca użyć miniatury „LVL 1 → LVL 999”: jest już na stronie gry (sprawdzone 25.12), więc jako obrazek nie czeka drugi raz. Cel, obrazki i to, kto może ją założyć: [[Wielki przegląd przed premierą (propozycja)]]
 - [x] **Karol:** odcinek 2 na TikToku o 20:01, z etykietą AI ([film](https://www.tiktok.com/@blocky.crycket.st/video/7723318821871832353))
 - [ ] **Karol:** przypięty komentarz pod odcinkiem 2 i ten sam odcinek na Instagramie (agent nie widzi, czy już tam jest)
-- [x] zapowiedź „OUT NOW” leży w folderze filmów (agent)
+- [x] reklama „OUT NOW — One Hit” z okładką i opisami leży w folderze filmów (agent, 26.12 rano)
+- [x] film na stronę gry leży w folderze filmów, podfolder „Gameplay” (agent, 26.12 rano)
+- [ ] **Karol albo Paweł:** film na stronę gry wgrany w Creator Dashboard. Roblox ogląda go przed pokazaniem i nie podaje, ile to trwa, więc im wcześniej, tym lepiej. Droga i zasady: [[Zwiastun premierowy — One Hit (scenariusz, propozycja)]]
 - [x] odcinek 3 leży w folderze filmów (agent)
-- **Jeśli gra wyjdzie już dziś wieczorem** (Karol 25.12, 14:08: „Jak uda nam się z czasem wyrobić to wypuścimy nawet dzisiaj”): dziś tylko wejście z telefonu i odcinek 2. Bio, zapowiedź, promocja, reklama i twórcy jutro, po nocy bez poważnych błędów. Teksty z adresem gry leżą w folderze filmów („PREMIERA - teksty z adresem gry.txt”).
+- Teksty z adresem gry leżą w folderze filmów („PREMIERA - teksty z adresem gry.txt”).
 
-## Jutro, 26.12: gdy gra jest publiczna
+## 26.12: gdy gra jest publiczna
 | Kiedy | Krok | Gdzie są gotowe teksty |
 |---|---|---|
 | od razu | wejście do gry z linku na telefonie, na koncie spoza zespołu (16+, ze sprawdzonym wiekiem); dopóki to nie działa, reszta czeka | — |
 | zaraz potem | nowe bio na TikToku i Instagramie, na Instagramie link do gry | [[Konta — zestaw startowy]] |
 | przed 18:00 | stan konta na TikToku: Profil → Menu → TikTok Studio → Account check ([opis](https://www.shortimize.com/blog/how-to-tell-if-tiktok-is-suppressing-your-video)); stara zapowiedź „coming soon” do usunięcia, bo ma 3 wyświetlenia i od premiery wprowadza w błąd (propozycja agenta) | — |
-| ok. 18:00 | nowy zwiastun „One Hit” na TikToku i Instagramie ([[Zwiastun premierowy — One Hit (scenariusz, propozycja)]]); gdyby nie był gotowy, zapowiedź „In this town” z planszą „OUT NOW” | plik opisów obok filmu |
-| ok. 18:00 | promocja tej zapowiedzi: cel „więcej wizyt na stronie”, link do gry, 5–10 € | [[Wyniki klipów]] |
+| ok. 18:00 | reklama „OUT NOW — One Hit” na TikToku i Instagramie ([[Zwiastun premierowy — One Hit (scenariusz, propozycja)]]) | plik opisów obok filmu |
+| ok. 18:00 | promocja tej reklamy: cel „więcej wizyt na stronie”, link do gry, 5–10 € | [[Wyniki klipów]] |
 | kilka godzin po otwarciu, bez poważnych błędów | start reklamy w Roblox, mały budżet, cel „Only longer plays” | [[Wielki przegląd przed premierą (propozycja)]] |
 | ok. 18:00 | trzy pierwsze wiadomości do twórców | [[Twórcy i streamerzy — plan (propozycja)]] |
 | 21:00–23:00 | odcinek 3 serialu z opisem „gra już jest” | plik opisów obok filmu |
@@ -34,11 +36,11 @@ tags: [marketing, premiera, plan]
 Publikuje, płaci i pisze do ludzi Karol. Agent przygotowuje pliki i teksty.
 
 ## Dlaczego tak
-- **Promocja na zapowiedź, nie na odcinek.** Zapowiedź pokazuje prawdziwą grę i mówi, jak ją znaleźć. Odcinek 3 kończy się pytaniem „co dalej”, więc lepiej zbiera obserwujących niż wejścia do gry.
+- **Promocja na reklamę, nie na odcinek.** Reklama pokazuje prawdziwą grę i mówi, jak ją znaleźć. Odcinek 3 kończy się pytaniem „co dalej”, więc lepiej zbiera obserwujących niż wejścia do gry.
 - **Wizyty, nie wyświetlenia.** Odcinek 1 po promocji za 6 € ma 29 100 wyświetleń, ale najwyżej 7 obserwujących ([[Wyniki klipów]]). Dlatego pakietu samych wyświetleń agent nie poleca przy żadnym filmie.
 - **„SEARCH: CATCRAFTIA” na końcu filmu.** TikTok daje link w bio dopiero od 1000 obserwujących. Do tego czasu widz musi zapamiętać nazwę i wpisać ją w Roblox.
 - **Przypięty komentarz o wieku.** Nową grę widzą najpierw tylko gracze 16+ ze sprawdzonym wiekiem ([[Algorytm Roblox 2026 — weryfikacja w źródłach]]). Bez tego zdania młodszy widz uzna, że gra nie istnieje.
-- **Zmienię zdanie, jeśli** wejście na stronę gry z promocji wyjdzie drożej niż nowy obserwujący z odcinka. Wtedy płacimy za odcinki, a zapowiedź zostaje bez promocji.
+- **Zmienię zdanie, jeśli** wejście na stronę gry z promocji wyjdzie drożej niż nowy obserwujący z odcinka. Wtedy płacimy za odcinki, a reklama zostaje bez promocji.
 
 ## Nazwa i logo Roblox w filmie
 - Sam napis „on Roblox” zostaje, logo Roblox nie używamy.
@@ -46,8 +48,8 @@ Publikuje, płaci i pisze do ludzi Karol. Agent przygotowuje pliki i teksty.
 - **Niesprawdzone:** [aktualna strona z zasadami](https://en.help.roblox.com/hc/en-us/articles/115001708126) nie otwiera się narzędziom agenta. Warto zajrzeć do niej w przeglądarce przed zakupem promocji.
 
 ## Czego jeszcze brakuje
-- [ ] link do strony gry (po publikacji)
-- [ ] 15–30 sekund prawdziwej rozgrywki na stronę gry w Roblox; folder „Gameplay” jest pusty
+- [x] adres strony gry: https://www.roblox.com/games/129485428021967 (zadziała, gdy gra będzie publiczna)
+- [x] 15–30 sekund prawdziwej rozgrywki na stronę gry w Roblox (26.12, 28,6 s)
 
 ## Powiązane
 - [[00 Marketing]] · [[Zapowiedź gry — In this town (scenariusz, propozycja)]] · [[Serial — Dad Went to Get Milk (scenariusz, propozycja)]]

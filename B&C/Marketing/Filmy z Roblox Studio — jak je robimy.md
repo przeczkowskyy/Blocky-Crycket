@@ -10,6 +10,7 @@ tags: [marketing, film, roblox, studio, know-how, pipeline]
 
 ## Kiedy film w Roblox, a kiedy z generatora
 - **Roblox Studio** dla filmów-wizytówek: zapowiedź, zwiastun, film na stronę gry. Widz widzi dokładnie tę grę, którą dostanie, rytm jest pod kontrolą co do klatki, a obraz nie potrzebuje plakietki „AI”. Plan zdjęciowy i narzędzia zostają na kolejne filmy.
+- **Nagranie prawdziwej rozgrywki**, gdy widz ma zobaczyć samą grę: reklama na premierę i film na stronę gry. Metoda jest osobna, zob. „Druga metoda” niżej. Karol 25.12.2026: „Reklama out now musi chyba być z faktycznej gry, a nie z takiego filmiku”.
 - **Generator (Higgsfield)** dla szybkich rolek i odcinków z historią ([[Seria z historią — Zamknięte bramy (propozycja)]]): mocniejsza gra postaci, ale losowy wynik, poprawki za kredyty i obowiązkowa etykieta AI.
 - Koszt pierwszego filmu w Roblox był duży (jedna noc i dzień poprawek, zob. „Czas i koszt”), bo powstawały narzędzia. Kolejny film korzysta z gotowego planu, aktorów i narzędzi.
 
@@ -107,6 +108,19 @@ tags: [marketing, film, roblox, studio, know-how, pipeline]
 | wersja 3b: migotanie ścianek, pięć ujęć od nowa | 21.12 do ok. 15:10 | 0 |
 Tokenów nie mierzyliśmy; szacunek sprzed pracy to 4–7 mln na film robiony od zera. Poprawka jednego–dwóch ujęć z nagraniem, montażem i raportem to ok. godziny.
 
+## Druga metoda: film z prawdziwej rozgrywki (26.12.2026)
+Tak powstały reklama „One Hit” i film na stronę gry ([[Zwiastun premierowy — One Hit (scenariusz, propozycja)]]). Nic nie jest odtworzone: kamera patrzy na prawdziwe walki, kuźnię, jajko i bramy w trybie Play. Polecenia: `tools/marketing/reklama_gra/README.md`.
+1. **Nagranie.** Zwykłe miejsce gry w trybie Play ze znacznikiem próby, bez zapisywania i publikowania. Poziom, zbroję i wynik losowania ustawiają narzędzia prób gry. W walce działa własna kamera, a na zbliżeniach walka na chwilę staje.
+2. **Pion bez obracania kamery.** Okno Studio rozciągamy poza ekran (1607 × 2204), wtedy widok gry ma 1088 × 1936. Nagrywa się cały, także pod zaciemnieniem monitora.
+3. **Zegar w kadrze.** Pasek 24 pól u dołu zapisuje czas gry w milisekundach, a dziennik mówi, w której milisekundzie padł cios. Dzięki temu montaż stawia cios dokładnie na uderzeniu muzyki, a pasek obcina.
+4. **Płynność.** Nagranie ma ok. 30 nierównych klatek na sekundę. Brakujące klatki do 60 dolicza program. Przy szybkim ruchu twarzy zostaje prawdziwa klatka, bo doliczona się rozmazuje.
+5. **Kolory.** Studio zapisuje obraz w standardzie BT.709, ale nie oznacza tego w pliku. Domyślny odczyt robi z rudego kota oliwkowego. Sprawdzian: barwa wstążki „VICTORY!” ma się zgadzać z kodem gry.
+6. **Sprzątanie kadru.** Duże płatki śniegu przy kamerze usuwa skrypt. Nazwa konta, przycisk ADM i krople z efektu krwawienia zostają poza kadrem.
+7. **Dwa filmy z jednych nagrań.** Reklama w pionie ma lektora, napisy i korektę barw. Film na stronę gry jest poziomy, ze zwykłą kamerą gracza, bez poprawek obrazu i bez lektora, bo takie są zasady Roblox.
+8. **Uczciwy opis.** Przegrana na 7. poziomie trwała ok. 40 sekund, a w reklamie widać tylko jej koniec, więc opisy nie mówią „jednym ciosem”. Przed napisaniem opisu sprawdzić w dzienniku nagrania, co się naprawdę stało.
+- **Czas (26.12):** 48 ujęć w ok. 50 minut, montaż i poprawki obu filmów ok. 35 minut. Skrypty powstały wcześniej, w nocy; ich czasu nie zmierzyliśmy.
+- **Kontrola:** stykówka co pół sekundy z gotowego pliku, szukanie pojedynczych błędnych klatek (`migniecia.py`), głośność i długość.
+
 ## Nowy film — ściąga
 1. Scenariusz w tabeli → kontrola logiki i faktów → akceptacja człowieka.
 2. Ścieżka dźwiękowa (`sciezka.py`) → odsłuch człowieka.
@@ -118,9 +132,9 @@ Tokenów nie mierzyliśmy; szacunek sprzed pracy to 4–7 mln na film robiony od
 8. Plik do człowieka, raport w panelu, wpis w kolejce Marketing, zapis w sejfie, zapisanie miejsca filmowego.
 
 ## Gdzie co leży
-- Kod i narzędzia filmu: `swiat/zapowiedz_film/` (README z poleceniami), narzędzia wspólne: `tools/marketing/` (`montaz.py`, `sciezka.py`, `modele_z_gry.py`).
+- Kod i narzędzia filmu: `swiat/zapowiedz_film/` (README z poleceniami); film z prawdziwej rozgrywki: `tools/marketing/reklama_gra/`; narzędzia wspólne: `tools/marketing/` (`montaz.py`, `sciezka.py`, `modele_z_gry.py`).
 - Media poza repozytorium: `%LOCALAPPDATA%\BlockyCrycket\marketing\` — `film` (miejsce), `ujecia`, `lektor`, `efekty`, `muzyka`, `scenariusze`, `gotowe`, `kolejka`.
 - Zasady marketingu i formaty: [[00 Marketing]], [[Formaty klipów]], [[Studio marketingowe — plan]]; trendy: [[Trendy TikTok i Instagram — grudzień 2026 (propozycja)]].
 
 ## Powiązane
-- [[Zapowiedź gry — In this town (scenariusz, propozycja)]] · [[00 Marketing]] · [[Postacie 3D — Blender i Roblox]] · [[Panel zespołu]] · [[Dziennik zmian]]
+- [[Zapowiedź gry — In this town (scenariusz, propozycja)]] · [[Zwiastun premierowy — One Hit (scenariusz, propozycja)]] · [[00 Marketing]] · [[Postacie 3D — Blender i Roblox]] · [[Panel zespołu]] · [[Dziennik zmian]]

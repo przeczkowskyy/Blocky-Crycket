@@ -56,6 +56,7 @@ Film-wizytówka nagrywany w osobnym miejscu Studio z modeli gry, z ruchem i kame
 - praca na planszach stopklatek (`nagraj.py --stopklatki`), nagranie w zwolnieniu ×0,5 bez powtórzonych klatek, montaż `montuj.py`;
 - przed pokazaniem człowiekowi: `kolizje.py` (przenikanie brył) i `migotanie.py` (migające ścianki) po wszystkich ujęciach, właściwa łapa w chwili ciosu, krawędzie kadru, plansza z gotowego pliku;
 - poprawka = nowy plik wersji, nagrane od nowa tylko zmienione ujęcia, film na telefon, raport w panelu, podmiana pod tym samym wpisem kolejki.
+- **Film z prawdziwej rozgrywki** (reklama „One Hit” i film na stronę gry, 26.12.2026) ma osobną metodę: sekcja „Druga metoda” w tej samej notatce i `tools/marketing/reklama_gra/README.md`. Najważniejsze: nagranie w Play ze znacznikiem próby, odczyt obrazu ze Studio jako BT.709, film na stronę gry bez lektora i bez poprawek obrazu, opis zgodny z tym, co naprawdę stało się w nagraniu.
 
 ## Każdy klip przed kolejką
 - Poprzeczka jakości z `Formaty klipów.md` (10 punktów) i pięć przejść z `biblioteka/viral/SKILL.md`.
