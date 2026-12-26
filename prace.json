@@ -2,21 +2,8 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-26T14:39:11+01:00",
+ "aktualizacja": "2026-12-26T14:50:53+01:00",
  "prace": [
-  {
-   "id": "kontrola-przed-wgraniem",
-   "tytul": "Kontrola przed wgraniem nowej wersji",
-   "stan": "w_toku",
-   "start": "2026-12-26T14:39:11+01:00",
-   "koniec_szacowany": "2026-12-26T15:04:11+01:00",
-   "aktualizacja": "2026-12-26T14:39:11+01:00",
-   "obszary": [
-    "studio:TestWalki2"
-   ],
-   "kto": "Claude (Karol)",
-   "komputer": "3f925810"
-  },
   {
    "id": "reklama-wersja-2",
    "tytul": "Reklama One Hit, wersja 2",
