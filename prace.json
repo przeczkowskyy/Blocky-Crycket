@@ -2,15 +2,16 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-27T07:12:41+01:00",
+ "aktualizacja": "2026-12-27T07:15:07+01:00",
  "prace": [
   {
    "id": "przeniesienie-27-12",
    "tytul": "CatCraftia: przygotowanie do wspolnej grupy",
    "stan": "w_toku",
+   "etap": "Gotowe do przeniesienia, czeka na Karola i Pawla",
    "start": "2026-12-27T07:12:41+01:00",
-   "koniec_szacowany": "2026-12-27T08:12:41+01:00",
-   "aktualizacja": "2026-12-27T07:12:41+01:00",
+   "koniec_szacowany": "2026-12-27T11:00:00+01:00",
+   "aktualizacja": "2026-12-27T07:15:06+01:00",
    "obszary": [
     "studio:CatCraftia"
    ],
