@@ -424,7 +424,14 @@ def zapisz_stan(s):
     tmp = STAN + ".tmp"
     with open(tmp, "w", encoding="utf-8", newline="\n") as f:
         f.write(json.dumps(s, ensure_ascii=False, indent=2) + "\n")
-    os.replace(tmp, STAN)
+    for proba in range(20):                                   # edytor albo antywirus bywa, że trzyma plik przez chwilę
+        try:
+            os.replace(tmp, STAN)
+            return
+        except PermissionError:
+            if proba == 19:
+                raise
+            time.sleep(0.5)
 
 
 def bronie(tylko=None):

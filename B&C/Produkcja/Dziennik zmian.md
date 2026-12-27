@@ -6,6 +6,15 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-27 01:55 · Claude Code u Pawła (26 nowych kapeluszy jest w Studio; wersja 2424 bez zmian)
+- **Zgoda Pawła (czat, 27.12):** „tak wgraj” po obejrzeniu planszy `kapelusze_26.jpg`.
+- **Zrobione:** 26 modeli wgranych do Roblox i podmienionych w `ReplicatedStorage/ZbrojeKota`. Testerzy zobaczą je z następną wersją gry.
+- **Sprawdzone w Play:** każdy kapelusz zakłada się na kota, uszy goblina i człowieka wracają po zdjęciu, galaktyka i planety Arcykota się ruszają, konsola bez błędów. Zdjęcia: `swiat/postacie/wynik/_zgodnosc_z_ikonami/kapelusze_26_w_grze.jpg`.
+- **Uwaga:** w świetle miasta piaskowe kapelusze (turbany, plażowicz) są szarsze niż na planszy.
+- **Stare hełmy (33):** Unique smoka i ninja gotowe na planszy `unique_smok_ninja.jpg`, partia 12 legendarnych i epickich w budowie. W grze nic z nich bez „tak” Pawła.
+- **Do przeniesienia gry do grupy:** doszło 26 nowych zasobów Model na koncie Pawła (`swiat/postacie/zbroje_gladkie_zasoby.json`).
+- **Pliki:** `swiat/postacie/zbroje_gladkie_zasoby.json`, `swiat/postacie/bronie_klas_roblox.py` (zapis stanu ponawia próbę, gdy plik jest zablokowany), `tools/proba_tab_i_helmow.py` (próba dowolnych hełmów), [[Zadania]].
+
 ## 2026-12-27 01:23 · Claude Code u Karola (marketing: czwarty krótki film, w który widz „gra” pauzą; w grze nic się nie zmieniło)
 - **Czwarty krótki film:** „Pause to hatch your pet...” (13,3 s). Taśma petów kręci się nad jajkiem kolejnych krain. Widz zatrzymuje film i ma swojego peta.
 - **Prawdziwe szanse:** na taśmie jest dokładnie 100 petów (50, 25, 15, 8 i 2), każdy stoi tyle samo czasu, więc legendarny trafia się w 2% przypadków, tak jak w jajkach w grze. Samej taśmy w grze nie ma; dołożył ją montaż.

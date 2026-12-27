@@ -3,6 +3,7 @@
 """Próba klawisza Tab (ekwipunek) i trzynastu hełmów według ikon w Play (agent Pawła 26.12.2026). Osobny magazyn próby.
 
     python -B tools/proba_tab_i_helmow.py <folder wyników POZA repo> [--studio <id>]
+    python -B tools/proba_tab_i_helmow.py <folder> --helmy <id,id,...> [--rasa Goblin]    (same hełmy, bez prób Tab)
 
   T01 lista graczy Robloxa ukryta (Tab wolny), na przycisku EQUIPMENT klawisz „TAB”, napis ≥ 10 px (zrzut t1)
   T02 Tab otwiera ekwipunek (zrzut t2), drugi Tab zamyka
@@ -12,6 +13,7 @@
   T06 układ telefonu: bez klawisza „TAB”
   H01 każdy hełm zakłada się na kota (zrzuty h_<id>), siatki na miejscu
   H02 hełmy zakrywające uszy: uszy schowane, po zdjęciu hełmu wracają (goblin — największe uszy)
+  H03 ruchome części hełmu (galaktyka, planety, gromy, szal) naprawdę się ruszają
   K01 konsola bez błędów
 """
 import io
@@ -46,6 +48,7 @@ KOT = '''local kot for _, m in workspace.KotyRasSwiatLokalne:GetDescendants() do
 if m:IsA("Model") and m:FindFirstChild("LeftEar", true) and m:FindFirstChild("Head", true) then kot = m break end end '''
 # kot próby ma własną wykutą zbroję (atrybuty StrojKuzni_*) — zdejmujemy ją u klienta, inaczej widać dwa hełmy naraz
 UBIERZ = H + LP + '''for a in lp:GetAttributes() do if string.find(a, "^StrojKuzni_") or string.find(a, "^StrojProba_") then lp:SetAttribute(a, nil) end end
+for _, x in lp.PlayerGui:GetChildren() do if x:IsA("ScreenGui") then x.Enabled = false end end -- okna otwierane same (nagrody dzienne)
 lp:SetAttribute("StrojKotaProba", "%s") task.wait(1.2) ''' + KOT + '''
 local uszy = {} for _, n in { "LeftEar", "RightEar" } do local k = kot and kot:FindFirstChild(n, true)
 if k then for _, d in kot:GetDescendants() do if d:IsA("Weld") or d:IsA("WeldConstraint") then
@@ -58,6 +61,14 @@ if g then local p, l = g.Position, lp.Character.HumanoidRootPart.CFrame
 local o = p + l.LookVector * 5 + l.RightVector * 2.5 + Vector3.new(0, 1, 0) f = { o.X, o.Y, o.Z, p.X, p.Y + 0.3, p.Z } end
 return H:JSONEncode({ kot = kot ~= nil, siatki = #s, uszy = uszy, kamera = f })'''
 
+# o ile (studa albo radiany) każda siatka przesunęła się względem głowy w 0,7 s
+RUCH = H + LP + KOT + '''local g = kot and kot:FindFirstChild("Head", true) local m = kot and kot:FindFirstChild("%s", true) local a, w = {}, {}
+if not (g and m) then return "{}" end
+for _, d in m:GetDescendants() do if d:IsA("BasePart") then a[d] = g.CFrame:ToObjectSpace(d.CFrame) end end
+task.wait(0.7)
+for d, c in a do local n = g.CFrame:ToObjectSpace(d.CFrame) local _, k = (c:Inverse() * n):ToAxisAngle()
+w[d.Name] = math.floor(((n.Position - c.Position).Magnitude + math.abs(k)) * 1000) / 1000 end return H:JSONEncode(w)'''
+
 
 def main():
     argv = sys.argv[1:]
@@ -69,6 +80,17 @@ def main():
     wyj = os.path.abspath(argv[0])
     if os.path.normcase(wyj).startswith(os.path.normcase(REPO)):
         sys.exit("Folder wyników leży w repozytorium — podaj folder poza repo")
+    tylko = argv[argv.index("--helmy") + 1].split(",") if "--helmy" in argv else None
+    rasa = argv[argv.index("--rasa") + 1] if "--rasa" in argv else "Goblin"
+    lista, cale, opaski, ruchome = HELMY, CALE, OPASKI, []
+    if tylko:                                               # co ma schować uszy i co się rusza, mówi opis hełmu
+        sys.path.insert(0, REPO)
+        from swiat.postacie import helmy_ikony as HI
+        Z = HI._z_gry()
+        opisy = {i: HI.przedmiot_nowy(Z, i)[1] for i in tylko}
+        lista, opaski = tylko, set()
+        cale = {i for i, o in opisy.items() if "LeftEar" in (o.get("zakrywa") or ())}
+        ruchome = [i for i, o in opisy.items() if any(v.get("ruch") for v in o["siatki"].values())]
     studio = argv[argv.index("--studio") + 1] if "--studio" in argv else None
     os.makedirs(wyj, exist_ok=True)
     from cel_studio import wybierz_studio  # noqa: E402
@@ -140,60 +162,70 @@ def main():
                 luau(KOD["wybor"], "Client")
             luau(KOD["hud_on"], "Client")
 
-            def tab():
-                call("user_keyboard_input", {"datamodel_type": "Client", "actions": [TAB]})
-                time.sleep(0.8)
-                return js(STAN, "Client")
-
-            def zamknij_okna():
-                # nagrody dzienne, opcje (nowy wpis) i raport otwierają się same — ekwipunek zamyka każde z nich i siebie
-                for _ in range(2):
-                    luau('game.ReplicatedStorage.HUDButtonPressed:Fire("Equipment") return "ok"', "Client")
+            def proby_tab():
+                def tab():
+                    call("user_keyboard_input", {"datamodel_type": "Client", "actions": [TAB]})
                     time.sleep(0.8)
-            time.sleep(9)
-            zamknij_okna()
-            t1 = js(STAN, "Client")
-            if t1["eq"]:
+                    return js(STAN, "Client")
+
+                def zamknij_okna():
+                    # nagrody dzienne, opcje (nowy wpis) i raport otwierają się same — ekwipunek zamyka każde z nich i siebie
+                    for _ in range(2):
+                        luau('game.ReplicatedStorage.HUDButtonPressed:Fire("Equipment") return "ok"', "Client")
+                        time.sleep(0.8)
+                time.sleep(9)
                 zamknij_okna()
                 t1 = js(STAN, "Client")
-            zrzut("t1_hud")
-            punkt("T01", t1["lista"] is False and t1["klawisz"] and (t1["wys"] or 0) >= 10 and not t1["eq"], t1)
-            t2 = tab()
-            zrzut("t2_eq")
-            t2b = tab()
-            punkt("T02", t2["eq"] and not t2b["eq"], [t2["eq"], t2b["eq"]])
-            luau(LP + 'local g = Instance.new("ScreenGui") g.Name = "ProbaTab" local t = Instance.new("TextBox") t.Size = UDim2.fromOffset(200, 40) '
-                 't.Parent = g g.Parent = lp.PlayerGui task.wait(0.2) t:CaptureFocus() return "ok"', "Client")
-            t3 = tab()
-            luau(LP + 'local g = lp.PlayerGui.ProbaTab g.TextBox:ReleaseFocus() g:Destroy() return "ok"', "Client")
-            punkt("T03", not t3["eq"], t3["eq"])
-            luau(LP + 'lp.PlayerGui.HUD.Enabled = false return "ok"', "Client")
-            t4 = tab()
-            luau(LP + 'lp.PlayerGui.HUD.Enabled = true return "ok"', "Client")
-            time.sleep(0.4)
-            t4b = js(STAN, "Client")
-            punkt("T04", not t4["eq"] and t4b["lista"] is False, [t4["eq"], t4b["lista"]])
-            luau('game.ReplicatedStorage.HUDButtonPressed:Fire("Shop") return "ok"', "Client")
-            time.sleep(1)
-            t5 = js(STAN, "Client")
-            t5b = tab()
-            punkt("T05", t5["sklep"] and not (t5b["sklep"] and t5b["eq"]), "sklep %s; po Tab: sklep %s, ekwipunek %s" % (t5["sklep"], t5b["sklep"], t5b["eq"]))
-            if t5b["eq"]:
-                tab()
-            elif t5b["sklep"]:
+                if t1["eq"]:
+                    zamknij_okna()
+                    t1 = js(STAN, "Client")
+                zrzut("t1_hud")
+                punkt("T01", t1["lista"] is False and t1["klawisz"] and (t1["wys"] or 0) >= 10 and not t1["eq"], t1)
+                t2 = tab()
+                zrzut("t2_eq")
+                t2b = tab()
+                punkt("T02", t2["eq"] and not t2b["eq"], [t2["eq"], t2b["eq"]])
+                luau(LP + 'local g = Instance.new("ScreenGui") g.Name = "ProbaTab" local t = Instance.new("TextBox") t.Size = UDim2.fromOffset(200, 40) '
+                     't.Parent = g g.Parent = lp.PlayerGui task.wait(0.2) t:CaptureFocus() return "ok"', "Client")
+                t3 = tab()
+                luau(LP + 'local g = lp.PlayerGui.ProbaTab g.TextBox:ReleaseFocus() g:Destroy() return "ok"', "Client")
+                punkt("T03", not t3["eq"], t3["eq"])
+                luau(LP + 'lp.PlayerGui.HUD.Enabled = false return "ok"', "Client")
+                t4 = tab()
+                luau(LP + 'lp.PlayerGui.HUD.Enabled = true return "ok"', "Client")
+                time.sleep(0.4)
+                t4b = js(STAN, "Client")
+                punkt("T04", not t4["eq"] and t4b["lista"] is False, [t4["eq"], t4b["lista"]])
                 luau('game.ReplicatedStorage.HUDButtonPressed:Fire("Shop") return "ok"', "Client")
-            t6 = js(LP + 'lp.PlayerGui.HUD:SetAttribute("TelefonProba", true) task.wait(0.6) ' + STAN, "Client")
-            luau(LP + 'lp.PlayerGui.HUD:SetAttribute("TelefonProba", nil) return "ok"', "Client")
-            punkt("T06", t6["klawisz"] is False, t6["klawisz"])
+                time.sleep(1)
+                t5 = js(STAN, "Client")
+                t5b = tab()
+                punkt("T05", t5["sklep"] and not (t5b["sklep"] and t5b["eq"]), "sklep %s; po Tab: sklep %s, ekwipunek %s" % (t5["sklep"], t5b["sklep"], t5b["eq"]))
+                if t5b["eq"]:
+                    tab()
+                elif t5b["sklep"]:
+                    luau('game.ReplicatedStorage.HUDButtonPressed:Fire("Shop") return "ok"', "Client")
+                t6 = js(LP + 'lp.PlayerGui.HUD:SetAttribute("TelefonProba", true) task.wait(0.6) ' + STAN, "Client")
+                luau(LP + 'lp.PlayerGui.HUD:SetAttribute("TelefonProba", nil) return "ok"', "Client")
+                punkt("T06", t6["klawisz"] is False, t6["klawisz"])
 
-            luau(LP + 'lp:SetAttribute("Race", "Goblin") lp.PlayerGui.HUD.Enabled = false return "ok"', "Client")
+            if not tylko:
+                proby_tab()
+            else:
+                time.sleep(4)
+            luau(LP + 'lp:SetAttribute("Race", "%s") lp.PlayerGui.HUD.Enabled = false return "ok"' % rasa, "Client")
             time.sleep(1.5)
             bez = js(UBIERZ % ("", "-"), "Client")
-            brak, uszy_zle, zakrywa = [], [], []
-            for i in HELMY:
+            brak, uszy_zle, zakrywa, stoi = [], [], [], []
+            for i in lista:
                 w = js(UBIERZ % (i, i), "Client")
                 if not w["siatki"]:
                     brak.append(i)
+                if i in ruchome:
+                    r1 = js(RUCH % i, "Client")
+                    if not r1 or not any(v > 0.02 for v in r1.values()):
+                        stoi.append(i)
+                    print("ruch", i, r1, flush=True)
                 if w["uszy"] and all(u.endswith("=1") for u in w["uszy"]):
                     zakrywa.append(i)
                     zrzut("h_" + i, w["kamera"])
@@ -203,8 +235,10 @@ def main():
                 else:
                     zrzut("h_" + i, w["kamera"])
             punkt("H01", bez["kot"] and not brak, "bez siatek: %s" % brak)
-            punkt("H02", not (CALE - set(zakrywa)) and not (OPASKI & set(zakrywa)) and any(not u.endswith("=1") for u in bez["uszy"]) and not uszy_zle,
+            punkt("H02", not (cale - set(zakrywa)) and not (opaski & set(zakrywa)) and any(not u.endswith("=1") for u in bez["uszy"]) and not uszy_zle,
                   "chowają uszy: %s; nie wróciły: %s; uszy bez hełmu %s" % (zakrywa, uszy_zle, bez["uszy"]))
+            if ruchome:
+                punkt("H03", not stoi, "stoją: %s z %s" % (stoi, ruchome))
             kon = call("get_console_output")["text"]
             blad = [x for x in kon.splitlines() if re.search(r"HUDClient|ClassSelect|StrojeKotaSiatki|KotRasySwiat", x) and re.search(r"rror|attempt|nil value|:\d+:", x)]
             punkt("K01", not blad, blad[:5] or "brak błędów")
