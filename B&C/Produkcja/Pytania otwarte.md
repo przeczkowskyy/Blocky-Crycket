@@ -3137,6 +3137,8 @@ Gra: wspolne
 
 Szczegóły: liczby, przepis i lista filmów są w [[Krótkie filmy z gry — jedno pytanie, jeden wynik (propozycja)]]. Pierwszy film, „What does 0.5% look like...”, jest gotowy w zakładce Marketing i w folderze `Roblox filmy/Gameplay/Krotkie filmy`. Koszt jednego filmu to ok. godziny pracy agenta i 0 kredytów; odcinek serialu to ok. 10 godzin, w tym noc renderu. Publikuje człowiek.
 
+**Dopisek agenta 2026-12-27, 14:35:** Karol na czacie: „Posty nasze się chyba nie przyjmują”. Odcinek 2 ma 624 wyświetlenia, odcinek 3 ma 168 i od nocy stoją. Agent poleca teraz (b) zamiast (a): cztery filmy są gotowe, piąty powstanie z gotowych ujęć odcinka 4, a decyzja na stałe zapadnie po liczbach. Nowe odcinki serialu czekają do końca próby.
+
 **Odpowiedź:**
 
 ## 296. Karol: budujemy próbkę Kociej armii w Roblox?

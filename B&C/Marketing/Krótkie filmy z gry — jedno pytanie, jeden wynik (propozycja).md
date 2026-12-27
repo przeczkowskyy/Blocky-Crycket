@@ -25,6 +25,11 @@ tags: [marketing, klipy, tiktok, trendy, formaty]
 - **Kraj konta** może przeszkadzać filmom, które trzeba rozumieć po angielsku. TikTok wymienia kraj i język wśród sygnałów, ale słabszych niż zachowanie widzów ([TikTok, jak działa „Dla Ciebie”](https://newsroom.tiktok.com/en-us/how-tiktok-recommends-videos-for-you/)). To domysł; sprawdzą go statystyki krajów, które widzi tylko właściciel konta.
 - **Czego nie wiemy:** czy ich filmy miały płatną promocję (strona nie pokazuje znacznika reklamy) oraz ile osób ogląda nasze odcinki do końca.
 
+### Stan 27.12.2026, 14:30
+- **Nasz serial stoi:** odcinek 2 ma 624 wyświetlenia, odcinek 3 ma 168 ([[Wyniki klipów]]).
+- **Ich piąty film nie wybuchł:** 7 tys. wyświetleń po 16 godzinach, choć dwa poprzednie mają 2,5 i 2,6 mln. TikTok pisze, że ani liczba obserwujących, ani wcześniejsze hity konta nie są bezpośrednim czynnikiem ([TikTok, jak działa „Dla Ciebie”](https://newsroom.tiktok.com/en-us/how-tiktok-recommends-videos-for-you/)). Każdy film startuje osobno, więc liczy się liczba prób. Nasze słabe odcinki też nie skreślają następnych filmów.
+- **Dźwięk:** oba ich hity miały cudzy, modny dźwięk, a nowy film ma własny. To jeden przykład, więc tylko do sprawdzenia: w tygodniu próby jeden film idzie w wersji „bez muzyki”, z dźwiękiem dodanym w aplikacji.
+
 ## Przepis
 1. **Jedno pytanie na ekranie przez cały film**, zwykłą czcionką TikToka, bez lektora.
 2. **Coś się losuje albo rośnie** od pierwszej klatki (bęben, licznik, jajko).
@@ -43,6 +48,7 @@ tags: [marketing, klipy, tiktok, trendy, formaty]
 | 5 | Worst helmet vs best helmet... | startowy garnek kontra hełm Unique | do nagrania |
 | 6 | Pause to hatch your pet... | taśma petów kręci się nad jajkiem krainy; widz zatrzymuje film i ma swojego peta; na 100 petów tylko 2 są legendarne, jak w grze | **gotowy 27.12** (13,3 s), czeka na Karola; proponuję wrzucić go jako pierwszy |
 | 7 | Pause to build your cat... | trzy taśmy naraz: broń, zbroja i pet; każdy widz zatrzymuje na innym zestawie, a w komentarzach porównuje swojego kota | pomysł; do złożenia z gotowych modeli bez Studio, ok. godziny |
+| 8 | My grandma knitted three wolves into one sweater | żart wycięty z odcinka 4: paszcza wilka staje na drucie, babcia owija trójkę włóczką, jeden sweter na trzy głowy, „You… knitted them.” „They looked cold.” | obraz gotowy, montaż ok. godziny; ok. 15 s |
 
 Liczby w tytułach muszą być prawdziwe. W filmie 1 wynik Unique jest ustawiony próbą, dlatego tytuł pyta, jak wygląda 0,5%, a nie chwali się szczęściem.
 
@@ -58,7 +64,7 @@ Liczby w tytułach muszą być prawdziwe. W filmie 1 wynik Unique jest ustawiony
 | poniedziałek 28.12 | LV 7 vs LV 999, same boss... | gotowy |
 | wtorek 29.12 | What does 0.5% look like... | gotowy |
 | środa 30.12 | What is inside this egg... | gotowy |
-| czwartek 31.12 | piąty film, w stylu tego, który do tej pory miał najwięcej obejrzeń do końca | robi agent w środę |
+| czwartek 31.12 | żart z odcinka 4: babcia robi z trzech wilków jeden sweter (ok. 15 s); sprawdzi, czy serialowi szkodzi obraz, czy długość | montaż ok. godziny, robi agent po zgodzie |
 | piątek 1.01 | podsumowanie: który pomysł powtarzamy | agent |
 
 Godzina na co dzień: ok. 21:00 u nas, czyli popołudnie na wschodzie USA. Dwa filmy jednego dnia tylko w niedzielę, w odstępie kilku godzin.

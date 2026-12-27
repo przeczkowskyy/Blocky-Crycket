@@ -6,6 +6,13 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-27 14:40 · Claude Code u Karola (marketing: serial stoi, propozycja próby pięciu krótkich filmów; w grze nic się nie zmieniło)
+- **Karol na czacie:** „Posty nasze się chyba nie przyjmują”.
+- **Liczby z 14:30:** odcinek 1 ma 29 100 wyświetleń (po płatnej promocji) i 19 polubień, odcinek 2 ma 624, odcinek 3 ma 168. Od 0:54 przybyły razem 2 wyświetlenia.
+- **Porównanie:** nowy film „Fishing Deeper!” ma 7 tys. po 16 godzinach, choć dwa poprzednie mają po ok. 2,5 mln. Każdy film startuje osobno.
+- **Propozycja, czeka na Karola:** pięć krótkich filmów w pięć dni; cztery gotowe, piąty to żart z babcią i wilkami wycięty z odcinka 4. Nowe odcinki serialu czekają do końca próby. Nic nie jest opublikowane.
+- **Pliki:** [[Wyniki klipów]], [[Krótkie filmy z gry — jedno pytanie, jeden wynik (propozycja)]], [[Pytania otwarte]], [[Zadania]].
+
 ## 2026-12-27 11:09 · Claude Code u Pawła (33 stare hełmy podmienione w Studio; wersja 2424 bez zmian)
 - **Zgoda Pawła (czat, 27.12):** „tak” na wgranie i podmianę wszystkich 33 po planszy `porownanie_33_komplet.jpg`.
 - **Zrobione:** 33 modele w Roblox i w `ReplicatedStorage/ZbrojeKota`. Kapelusz Ucznia i Kaptur Tropiciela są teraz siatkami, nie klockami.
