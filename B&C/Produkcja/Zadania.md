@@ -52,7 +52,8 @@ tags: [produkcja, zadania]
   - [x] Próba na symulowanym telefonie: iPhone 16 i słaby Samsung, ok. 60 klatek na sekundę · #gra/armia · ✅ 2026-12-27
   - [x] Karol: 15 minut w prywatnej wersji na telefonie i dwa zdania, co było fun, a co nudzi („gra ma ogromny potencjał”, uwagi w D-359) · #gra/armia · ✅ 2026-12-27
   - [x] Po uwagach Karola: nowy wygląd, role kotów i słabości wież, ogród i klinika z bossami do bazy 50, 12 nowych kotów, Endless Dream, zakupy za Robuxy · agent Karola · #gra/armia · ✅ 2026-12-27
-  - [ ] Karol: druga runda grania w wersji 120 (skróty testowe w SETTINGS) i dwa zdania, co było fun, a co nudzi · #gra/armia
+  - [x] Karol: druga runda grania w wersji 120 („jesteśmy na dobrej drodze, ale liczę na coś więcej”, uwagi w [[Kocia armia]]) · #gra/armia · ✅ 2026-12-27
+  - [ ] Wersja 3: czytelna walka z przyciskiem pod każdym kotem, drużyna z miejscami, drzewko, kampania, nowe okna, otwieranie z wyborem · agent Karola · **wstrzymana 27.12 na słowo Karola, najpierw premiera CatCraftii** · #gra/armia
   - [ ] Karol: jeden mały zakup za prawdziwe Robuxy w grze, najtańszy to rybki za 49 R$ · #gra/armia
   - [ ] Ikony karnetów i produktów: gotowe w `swiat/armia/grafika/sklep/`, czekają na dostęp asystenta Studio do folderu `grafika` · #gra/armia
   - [ ] Karol: wybrać ikonę na start (raport w panelu: paszcza odkurzacza albo czarna dziura) · #gra/armia

@@ -6,6 +6,13 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-27 19:05 · Claude Code u Karola (Kocia armia: prace wstrzymane, w grze nadal wersja 120; w Blocky & Crycket nic się nie zmieniło)
+- **Karol o 18:53:** „Zastopuj wszystko na razie - skupiamy się na wypuszczeniu Craftmani”. Studio przejęło okno, które przygotowuje CatCraftię.
+- **Skąd wersja 3:** Karol zagrał w wersję 120 i zlecił czytelniejszą walkę, drużynę z miejscami, drzewko ulepszeń, kampanię, więcej kotów i broni, lepsze okna i otwieranie z wyborem kubka.
+- **Stan:** wersja 3 jest w połowie. Silnik walki i liczby przechodzą testy, ekrany są napisane, a w Studio nikt ich jeszcze nie uruchomił. Kod nie jest na GitHubie, bo jest niedokończony.
+- **Zastrzeżenie agenta:** gildie i walki na żywo teraz by zaszkodziły, zamiast nich najazdy na kopię cudzej drużyny. Uzasadnienie w notatce.
+- **Pliki:** [[Kocia armia]], [[Zadania]].
+
 ## 2026-12-27 17:42 · Claude Code u Karola (marketing: rusza próba pięciu krótkich filmów, piąty film gotowy; w grze nic się nie zmieniło)
 - **Karol na czacie:** „Tak. Chce wysłać kolejne filmi teraz na tt”. Zapisane jako D-360: jeden krótki film dziennie od 27 do 31 grudnia, potem decyzja po liczbach.
 - **Wysłane Karolowi na czat:** cztery gotowe filmy z okładkami i opisami na TikToka oraz piąty.

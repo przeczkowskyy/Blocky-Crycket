@@ -24,7 +24,8 @@ tags: [wytwórnia, pomysł]
 > - **Gra działa** w prywatnym miejscu Roblox od nocy 26/27.12 (D-358): https://www.roblox.com/games/96470881820072. Wchodzi tylko konto Karola.
 > - **Karol zagrał 27.12** (wersja 74): „gra ma ogromny potencjał”. Zlecił nowy wygląd, więcej różnorodności, bossów i zakupy za Robuxy (D-359).
 > - **Dziś w grze:** wersja 120 z 27.12, godz. 16:14.
-> - **Czeka na:** Karola, druga runda grania i dwa zdania, co było fun, a co nudzi.
+> - **Karol zagrał drugi raz 27.12** (wersja 120): „jesteśmy na dobrej drodze, ale liczę na coś więcej”. Zlecił czytelną walkę, drużynę z miejscami, drzewko, kampanię i dużo lepsze okna.
+> - **Wstrzymana 27.12 o 18:55** na słowo Karola: najpierw premiera CatCraftii. Wersja 3 jest w połowie, a wracamy do niej na jego słowo.
 
 Pewne jest tylko to, co zapisują D-357, D-358 i D-359. Reszta tej notatki, z liczbami, szansami i cenami, to propozycja agenta. Sekcja „Co jest w grze” opisuje stan prawdziwy, a dalsze sekcje to plan z 26.12, od którego gra w kilku miejscach odeszła.
 
@@ -74,6 +75,24 @@ Pewne jest tylko to, co zapisują D-357, D-358 i D-359. Reszta tej notatki, z li
 - **Śpiące koty** od dwudziestej bazy zarabiały mniej niż jedną wygraną. Teraz noc snu jest warta od kilku do stu kilkudziesięciu wygranych, zależnie od ulepszenia NAP TIME.
 - **Koniec bossa** był niewidoczny, bo kamera uciekała w chwili wybuchu.
 - **Nowe życie było za słabo widoczne.** W symulacji gracz, który go nie bierze, stoi na bazie 29 całymi godzinami. Brane od razu po porażce daje całą grę w ok. 4,5 godziny i 10 porażek. Dlatego po porażce duży przycisk to teraz „NEW LIFE”, a po drugiej łapa pokazuje „LIVES”.
+
+## Po graniu Karola w wersję 120 (27.12, ok. 17:20)
+Prawa kolumna to plan wersji 3, czyli propozycja agenta. W grze nic z tego jeszcze nie ma.
+
+| Karol powiedział | Plan wersji 3 |
+|---|---|
+| „klikam kotki, nie widzę co one dokładnie robią” i „kliknięcie jednego kotka pali jego umiejętność i ma po prostu cooldown” | walka od nowa, widziana z boku: do sześciu dużych kotów, pod każdym jego przycisk z odliczaniem; bez kart, energii i wielkich napisów |
+| „nie widziałem w ogóle połowy ekranu” | wąski pasek drogi na górze, przyciski tylko pod kotami |
+| „musi być zespół healera… tanka, normalnej postaci, czyli nas” | miejsca w drużynie: ty, tank, healer, bruiser, crit, strzelec, a na końcu siódmy kumpel |
+| „logiki ulepszania w stylu drzewka” i „żeby nie od razu można było wysyłać tyle kotów naraz” | drzewko za gwiazdki z poziomów; start z dwoma kotami, kolejne miejsca z drzewka |
+| „Każdy z tych kotów będzie mógł mieć broń” | 42 bronie, a każdy kot ma swoją broń i swoje poziomy |
+| „dużo więcej też kotków” | 18 nowych, razem 72 |
+| „kampanię… trzeba uratować coś” | 100 poziomów w 10 rozdziałach, w każdym kocię do uratowania z klatki |
+| „bić pomiędzy innymi graczami” | najazdy na bazę innego gracza, bronioną przez kopię jego drużyny; gildie później (krytyka niżej) |
+| „Pozwól graczowi… wybierać, który kubek chce zrzucić” | wybór z pięciu kubków albo trzech pudeł i napięcie, które rośnie do końca |
+| „wszystkie ikony UI, rybki i inne rzeczy też do poprawy” | 64 nowe ikony, nowa rybka, baner przy każdym zestawie w sklepie |
+
+**Stan przy wstrzymaniu:** silnik walki, dane i liczby działają w testach poza Studio. Ekrany i nowa walka są napisane, ale nikt ich jeszcze nie widział w grze. Brakuje sklepu, otwierania z wyborem i wstępu.
 
 ## Przyjęte w nocy przez agenta (D-301, do cofnięcia)
 Karol zlecił pracę do rana bez odpowiedzi, więc wybrałem swoje zalecane warianty. Każdy z nich da się odwrócić.
@@ -267,6 +286,7 @@ Pusta celowo. Karta dwa razy oceniła wysoko gry, które w ręku nudziły ([[Lek
 3. **Kot nie wystarczy.** Największa kocia gra ma 13 tys. osób naraz. Na miniaturze musi być odkurzacz i setka kotów, a nie sam kot.
 4. **Połowa takich gier nie ma stu graczy.** Dlatego po każdym etapie można przerwać tanio.
 5. **Wszystko od nowa kosztuje.** Kot do armii to jedno ciało i jeden duży rekwizyt. Na start 8 kotów, a nie 40.
+6. **Gildie i walki na żywo teraz by zaszkodziły** (27.12, Karol: „Jeżeli to nie jest dobry pomysł, to od razu mnie zatrzymaj”). Przy małej liczbie graczy kolejki stoją puste, a ośmiolatek, który przegra z płacącym, wychodzi. Najazdy na kopię cudzej drużyny dają to samo uczucie i działają nawet z jednym graczem na serwerze. Gildie wracają, gdy gra będzie miała stałych graczy.
 
 **Zmienię zdanie, jeśli:** po trzeciej bazie Karol nie będzie chciał czwartej albo telefon nie uniesie 40 kotów naraz.
 
