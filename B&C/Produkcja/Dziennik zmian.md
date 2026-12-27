@@ -6,6 +6,12 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-27 20:55 · Claude Code u Karola (marketing: odcinek 4 i pierwszy krótki film na TikToku, reklama proponowana na 28.12; w grze nic się nie zmieniło)
+- **Na TikToku od Karola:** odcinek 4 (20:42) i „Pause to hatch your pet...” (20:46). Linki i pierwsze liczby: [[Wyniki klipów]].
+- **Karol na czacie:** „Gre publikujemy dzisija”. Bio kont zmienia Karol, gdy gra będzie widoczna dla wszystkich.
+- **Promocja:** agent radzi nie kupować jej 27.12. Pierwsza kwota na reklamę „OUT NOW — One Hit” 28.12 ok. 18:00, jeśli gra przez noc działa bez poważnych błędów.
+- **Pliki:** [[Wyniki klipów]], [[Dzień premiery — kroki marketingu (propozycja)]], [[00 Marketing]], [[Zadania]].
+
 ## 2026-12-27 20:33 · Claude Code u Karola (marketing: czy filmy docierają do USA i czy potrzebna jest karta SIM; w grze nic się nie zmieniło)
 - **Karol na czacie:** „czy dosięgamy na amerykański rynek? Bo podobno trzeba mieć spejalną karte SIM”.
 - **Ustalenia:** TikTok bierze pod uwagę kraj, z którego wrzucono film, a nasze są oznaczone jako polskie. Amerykańska karta wymagałaby nowego konta i osobnego telefonu, więc agent jej nie poleca.

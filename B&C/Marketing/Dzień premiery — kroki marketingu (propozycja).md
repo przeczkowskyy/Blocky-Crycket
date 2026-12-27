@@ -6,7 +6,7 @@ tags: [marketing, premiera, plan]
 # Dzień premiery — kroki marketingu (propozycja)
 
 > [!info] W skrócie
-> Jedna lista na dzień, w którym CatCraftia staje się publiczna: **najwcześniej 28.12.2026**, po „OK” Karola (plan z 25.12 mówił o 26.12). Zbiera kroki rozrzucone dotąd po pięciu notatkach. Główny film dnia to **reklama „OUT NOW — One Hit” z prawdziwych nagrań gry** (gotowa 26.12 rano, po południu druga wersja po uwagach Karola). Agent poleca kupić promocję na nią, a nie na odcinek serialu. Kopia listy do odhaczania na telefonie leży w folderze filmów Karola („DZIEŃ PREMIERY - kroki.txt”).
+> Jedna lista na dzień, w którym CatCraftia staje się publiczna: **27.12.2026 wieczorem** (Karol na czacie o 20:53: „Gre publikujemy dzisija”; plan z 25.12 mówił o 26.12). Zbiera kroki rozrzucone dotąd po pięciu notatkach. Główny film dnia to **reklama „OUT NOW — One Hit” z prawdziwych nagrań gry** (gotowa 26.12 rano, po południu druga wersja po uwagach Karola). Agent poleca kupić promocję na nią, a nie na odcinek serialu. Kopia listy do odhaczania na telefonie leży w folderze filmów Karola („DZIEŃ PREMIERY - kroki.txt”).
 
 ## Przed otwarciem gry
 - [ ] **Paweł z Karolem:** wspólna grupa i przeniesienie gry, potem ocena treści i sprawdzony wiek właściciela; bez tego Roblox nie otworzy jej dla wszystkich ([[Wspólna grupa Roblox — instrukcja krok po kroku]]). Link do gry się nie zmienia, więc gotowe teksty zostają
@@ -18,10 +18,12 @@ tags: [marketing, premiera, plan]
 - [x] film na stronę gry leży w folderze filmów, podfolder „Gameplay” (agent, 26.12 rano)
 - [ ] **Karol albo Paweł:** film na stronę gry wgrany w Creator Dashboard, zaraz po przeniesieniu gry. Roblox ogląda go przed pokazaniem i nie podaje, ile to trwa. Droga i zasady: [[Zwiastun premierowy — One Hit (scenariusz, propozycja)]]
 - [x] odcinek 3 jest na TikToku (26.12 wieczorem)
-- [ ] **Karol:** odcinek 4 na TikToku i Instagramie 27.12 wieczorem (tak wybrał Karol), w wersji bez nazwy gry
+- [x] odcinek 4 na TikToku (Karol, 27.12 o 20:42), z opisem na premierę
 - Teksty z adresem gry leżą w folderze filmów („PREMIERA - teksty z adresem gry.txt”).
 
 ## Gdy gra jest publiczna
+Gra otwiera się wieczorem, więc kroki z godzinami 18:00 i 21:00 agent proponuje na poniedziałek 28.12. Przez noc widać, czy gra działa u graczy spoza zespołu, a 27.12 wyszły już dwa filmy.
+
 | Kiedy | Krok | Gdzie są gotowe teksty |
 |---|---|---|
 | od razu | wejście do gry z linku na telefonie, na koncie spoza zespołu (16+, ze sprawdzonym wiekiem); dopóki to nie działa, reszta czeka | — |
