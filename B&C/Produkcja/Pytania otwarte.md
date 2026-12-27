@@ -3139,7 +3139,9 @@ Szczegóły: liczby, przepis i lista filmów są w [[Krótkie filmy z gry — je
 
 **Dopisek agenta 2026-12-27, 14:35:** Karol na czacie: „Posty nasze się chyba nie przyjmują”. Odcinek 2 ma 624 wyświetlenia, odcinek 3 ma 168 i od nocy stoją. Agent poleca teraz (b) zamiast (a): cztery filmy są gotowe, piąty powstanie z gotowych ujęć odcinka 4, a decyzja na stałe zapadnie po liczbach. Nowe odcinki serialu czekają do końca próby.
 
-**Odpowiedź:**
+**Odpowiedź:** (Karol, czat, 2026-12-27 o 17:28) „Tak. Chce wysłać kolejne filmi teraz na tt” — czyli (b), próba: pięć filmów w pięć dni.
+
+Rozstrzyga: D-360
 
 ## 296. Karol: budujemy próbkę Kociej armii w Roblox?
 - Pokaz pierwszej minuty działa w przeglądarce. Nie ma w nim walki o bazy, a to ona zdecyduje, czy gra bawi.

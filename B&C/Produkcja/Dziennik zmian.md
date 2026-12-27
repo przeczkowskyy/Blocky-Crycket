@@ -6,6 +6,14 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-27 17:42 · Claude Code u Karola (marketing: rusza próba pięciu krótkich filmów, piąty film gotowy; w grze nic się nie zmieniło)
+- **Karol na czacie:** „Tak. Chce wysłać kolejne filmi teraz na tt”. Zapisane jako D-360: jeden krótki film dziennie od 27 do 31 grudnia, potem decyzja po liczbach.
+- **Wysłane Karolowi na czat:** cztery gotowe filmy z okładkami i opisami na TikToka oraz piąty.
+- **Piąty film „3 wolves vs my grandma...” (16,6 s):** żart z gotowych ujęć odcinka 4, bez lektora i bez renderu. Trzy wilki (LV. 8) atakują babcię (LV. 99), a kończą w jednym swetrze.
+- **Różnica wobec serialu:** wynik jest na końcu, a nie w pierwszym zdaniu, i prawie nie trzeba znać angielskiego. Film sprawdzi, czy serialowi szkodzi obraz, czy długość.
+- **Koszt:** 0 kredytów, ok. godziny pracy.
+- **Pliki:** `swiat/serial_film/krotki5.py`, [[Krótkie filmy z gry — jedno pytanie, jeden wynik (propozycja)]], [[Rejestr decyzji]], [[Pytania otwarte]], [[Zadania]], skill marketingu.
+
 ## 2026-12-27 15:57 · Claude Code u Karola (Kocia armia: wersja 116, po porażce gra mówi, co najbardziej wzmocni; w Blocky & Crycket nic się nie zmieniło)
 - **Skąd zmiana:** Karol po graniu: „nie wiem, jak zmaksymalizować swój damage”. Bot na bazie 36 utknął, bo gra nie mówiła mu o nowym życiu.
 - **Pomiar w symulacji:** bez nowych żyć gracz stoi na bazie 28–30 przez 5 godzin. Z życiem branym po pierwszej porażce kończy 50 baz w ok. 4,6 godziny i 10 porażkach, a branym po trzeciej w 8,7 godziny i ponad 20 porażkach.
