@@ -1,0 +1,10 @@
+{
+  "name": "KociaArmia",
+  "tree": {
+    "$className": "DataModel",
+    "ReplicatedStorage": { "Armia": { "$path": "wspolne" }, "$ignoreUnknownInstances": true },
+    "ReplicatedFirst": { "Armia": { "$path": "pierwsze" }, "$ignoreUnknownInstances": true },
+    "ServerScriptService": { "Armia": { "$path": "serwer" }, "$ignoreUnknownInstances": true },
+    "StarterPlayer": { "StarterPlayerScripts": { "Armia": { "$path": "klient" }, "$ignoreUnknownInstances": true } }
+  }
+}

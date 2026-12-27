@@ -5,6 +5,7 @@ local D = {}
 
 D.TOR = { dlugosc = 236, bok = 15, rzedy = { 66, 112, 158 }, baza = 206, start = 4 }
 D.CZAS = 100 -- sekundy na bazę, potem Król się budzi
+D.PROBA = true -- prywatna próba: sklep rozdaje wszystko za darmo; przed otwarciem gry zmienić na false
 -- siła baz i zarobek: wartość na bazie 1 i mnożnik na każdą następną (ustawione próbą testy/tempo.luau)
 D.SKALA = { hp = 150, hpX = 2.05, hpSwiat = 2.8, hpX2 = 2, sila = 9, silaX = 1.42, ryb = 45, rybX = 1.55 }
 
@@ -135,7 +136,7 @@ D.budynki = {
 	czajnik = { nazwa = "Kettle", hp = 1.6, sila = 0.55, co = 4.2, zasieg = 21, r = 4.8, trik = "Steam burns everyone close" },
 	baza = { nazwa = "Cat Cage", hp = 2.4, sila = 0, co = 99, zasieg = 0, r = 6 },
 	blizniak = { nazwa = "Toaster Twin", hp = 3.6, sila = 1.5, co = 2.6, zasieg = 70, r = 7, trik = "Two toasters. One very bad mood" },
-	krol = { nazwa = "Vacuum King", hp = 11, sila = 1.6, co = 4.2, zasieg = 90, r = 9, trik = "When he coughs, hit him!" },
+	krol = { nazwa = "Vacuum King", hp = 11, sila = 1.6, co = 4.2, zasieg = 90, r = 12.5, trik = "When he coughs, hit him!" },
 } :: { [string]: Budynek }
 
 export type Potwor = { nazwa: string, hp: number, sila: number, tempo: number, pred: number, r: number, zasieg: number }
@@ -179,6 +180,14 @@ D.ulepszenia = {
 	{ id = "szybkosc", nazwa = "FAST PAWS", opis = "Your own cat runs faster", cena = 200, wzrost = 1.9, max = 12 },
 } :: { Ulepszenie }
 
+-- graty na drodze: rozsypują się pod łapami, dają trochę rybek i podbijają serię (rodzaje dla kolejnych światów)
+D.GRATY = {
+	{ "kubek", "ciastka", "jablko", "nakretki", "mleko", "miska", "platki", "puszka_psia" },
+	{ "kubek", "ciastka", "jablko", "nakretki", "mleko", "miska", "platki", "puszka_psia" },
+} :: { { string } }
+D.SERIA = { czas = 2.4, naPelna = 100, premia = 0.5 } -- seria 100 = +50% rybek z bazy
+D.ZLOTY = { szansa = 0.14, odBazy = 2, ile = 1 } -- złota puszka z boku toru: rozbija ją tylko własny kot gracza
+
 D.ARMIA0 = 6 -- koty naraz na polu bez ulepszeń
 D.TALIA = 5
 D.ENERGIA = { start = 5, max = 10, regen = 0.9, zaWieze = 3 }
@@ -216,7 +225,7 @@ D.karnety = {
 	{ id = "wiecej", nazwa = "BIGGER ARMY", cena = 249, nr = 0, opis = "+6 cats on the field" },
 }
 D.produkty = {
-	{ id = "zestaw", nazwa = "STARTER PACK", cena = 99, nr = 0, opis = "Bucket Cat, 5 boxes and 2,500 fish. One time only" },
+	{ id = "zestaw", nazwa = "STARTER PACK", cena = 99, nr = 0, opis = "One time only! A new cat, your best boxes and a pile of fish." },
 	{ id = "pudla3", nazwa = "3 LUCKY BOXES", cena = 79, nr = 0, opis = "Your best box with 5x luck" },
 	{ id = "pudla10", nazwa = "10 LUCKY BOXES", cena = 199, nr = 0, opis = "Your best box with 5x luck" },
 	{ id = "rybkiM", nazwa = "BIG FISH BAG", cena = 49, nr = 0, opis = "Fish from 25 wins" },

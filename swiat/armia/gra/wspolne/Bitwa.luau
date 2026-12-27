@@ -26,6 +26,36 @@ function B.opis(etap: number)
 	return D.etapy[i], i
 end
 
+------------------------------------------------------------------ graty na drodze
+-- Układ zależy tylko od numeru bazy, więc serwer i klient liczą go osobno i nic nie trzeba przesyłać.
+function B.graty(etap: number)
+	local l, z = {}, etap * 7919 + 17
+	local function los() z = z * 16807 % 2147483647; return z / 2147483647 end
+	for _ = 1, 4 do los() end
+	local opis, swiat = B.opis(etap), floor((etap - 1) / #D.etapy) + 1
+	local rodzaje = D.GRATY[min(swiat, #D.GRATY)]
+	local koniec = if opis.boss == "krol" then T.baza - 32 else T.baza - 15
+	local p, ost = 24, 0
+	while p < koniec do
+		local wolne = true
+		for r = 1, #opis.rzedy do if abs(p - T.rzedy[r]) < 9.5 then wolne = false end end
+		if wolne then
+			local x = los()
+			local ile = if x < 0.35 then 2 elseif x < 0.85 then 3 else 1
+			for i = 1, ile do
+				local nr = floor(los() * #rodzaje) + 1
+				if nr == ost then nr = nr % #rodzaje + 1 end
+				ost = nr
+				local bok = (i - (ile + 1) / 2) * (if ile == 3 then 8.5 else 11) + (los() - 0.5) * 5
+				table.insert(l, { co = rodzaje[nr], p = p + (los() - 0.5) * 4, b = min(12.5, max(-12.5, bok)), yaw = los() * 6.28 })
+			end
+		end
+		p += 10.5
+	end
+	return l
+end
+function B.premiaSerii(n: number): number return D.SERIA.premia * min(1, n / D.SERIA.naPelna) end
+
 ------------------------------------------------------------------ nowa bitwa
 -- o: { etap, talia = { { id, gw, war } }, sila, limit, regen, los = function() -> [0,1) }
 function B.nowa(o)
@@ -39,7 +69,13 @@ function B.nowa(o)
 		koty = {}, wrogowie = {}, budynki = {}, pociski = {}, bohaterowie = {}, zd = {}, traf = {},
 		id = 0, rzad = 1, fala = {}, razemHp = 0, zadane = 0, rybki = 0, wyslane = 0, polegle = 0, cel = nil, celT = 0,
 		kropka = nil, stop = 0, -- stop: zatrzymany czas wież (Galaxy Cat)
+		graty = B.graty(o.etap), gratow = 0, seria = 0, seriaT = 0, seriaMaks = 0, zloty = nil,
 	}, B)
+	b.gratow = #b.graty
+	if o.etap >= D.ZLOTY.odBazy and b.los() < (o.zloty or D.ZLOTY.szansa) then
+		-- złota puszka stoi z boku, w połowie drogi: trzeba po nią podbiec samemu
+		b.zloty = { p = 34 + floor(b.los() * 3) * 46, b = if b.los() < 0.5 then -13 else 13 }
+	end
 	for r, rzad in opis.rzedy do
 		local ile = #rzad
 		for i, typ in rzad do
@@ -125,6 +161,37 @@ function B:szalStart()
 	return true
 end
 
+------------------------------------------------------------------ seria: im dłużej coś ciągle pęka, tym więcej rybek
+function B:seriaPlus(n: number)
+	self.seria = (if self.seriaT > 0 then self.seria else 0) + n
+	self.seriaT = D.SERIA.czas
+	if self.seria > self.seriaMaks then self.seriaMaks = self.seria end
+end
+-- rozbija graty w kole; zwraca, ile pękło
+function B:zbij(p: number, bok: number, r: number): number
+	local n = 0
+	for i, g in self.graty do
+		if not g.padl then
+			local x, y = g.p - p, g.b - bok
+			if x * x + y * y < r * r then
+				g.padl = true
+				n += 1
+				self.gratow -= 1
+				self.rybki += self.sk.rybki * 0.1 / #self.graty
+				self.szal = min(100, self.szal + 0.7)
+				self:seriaPlus(1)
+				if not self.pekly then self.pekly = {} end
+				table.insert(self.pekly, i)
+			end
+		end
+	end
+	if n > 0 and self.gratow == 0 then
+		self.rybki += self.sk.rybki * 0.15
+		self:zdarz("chaos")
+	end
+	return n
+end
+
 ------------------------------------------------------------------ obrażenia
 function B:rani(x, ile, kryt)
 	if x.hp <= 0 or self.koniec then return 0 end
@@ -137,13 +204,14 @@ function B:rani(x, ile, kryt)
 	t[2] = t[2] or kryt or false
 	if x.bud then
 		self.zadane += ile
-		self.rybki += self.sk.rybki * 0.6 * ile / self.razemHp
+		self.rybki += self.sk.rybki * 0.5 * ile / self.razemHp
 		self.szal = min(100, self.szal + 190 * ile / self.razemHp)
 	end
 	if x.hp <= 0 then
 		if x.bud then self:padl(x) else
 			self.rybki += self.sk.rybki * 0.012
 			self.szal = min(100, self.szal + 2)
+			self:seriaPlus(1)
 			self:zdarz("potwor", x.id)
 		end
 	end
@@ -151,6 +219,8 @@ function B:rani(x, ile, kryt)
 end
 function B:padl(x)
 	self:zdarz("runelo", x.id)
+	self:seriaPlus(5)
+	self:zbij(x.p, x.b, 17)
 	self.energia = min(D.ENERGIA.max, self.energia + D.ENERGIA.zaWieze)
 	if self.cel == x then self.cel = nil end
 	local zywe = false
@@ -169,7 +239,7 @@ function B:padl(x)
 	end
 	if self.rzad > self.ostatni then
 		self.koniec = "wygrana"
-		self.rybki += self.sk.rybki * 0.4
+		self.rybki = (self.rybki + self.sk.rybki * 0.32) * (1 + B.premiaSerii(self.seriaMaks))
 		self:zdarz("koniec", true)
 	end
 end
@@ -264,6 +334,17 @@ function B:cios(uid, mnoznik)
 		local kryt = self.los() < 0.12
 		self:rani(naj, ile * (if kryt then 2.5 else 1), kryt)
 		self.cel, self.celT = naj, 5
+		n += 1
+	end
+	if n > 0 then self:seriaPlus(1) end
+	n += self:zbij(h.p, h.b, 7.5)
+	local z = self.zloty
+	if z and not z.padl and (z.p - h.p) ^ 2 + (z.b - h.b) ^ 2 < 100 then
+		z.padl = true
+		z.rybki = self.sk.rybki * D.ZLOTY.ile
+		self.rybki += z.rybki
+		self:seriaPlus(5)
+		self:zdarz("jackpot", z.rybki)
 		n += 1
 	end
 	return n
@@ -658,6 +739,7 @@ function B:krok(dt)
 	self.energia = min(D.ENERGIA.max, self.energia + self.regen * dt)
 	self.szal = min(100, self.szal + 0.6 * dt)
 	if self.szalT > 0 then self.szalT = max(0, self.szalT - dt) end
+	if self.seriaT > 0 then self.seriaT = max(0, self.seriaT - dt); if self.seriaT <= 0 then self.seria = 0 end end
 	if self.stop > 0 then self.stop = max(0, self.stop - dt) end
 	if self.celT > 0 then self.celT -= dt; if self.celT <= 0 then self.cel = nil end end
 	if self.kropka then
@@ -704,6 +786,14 @@ function B:krok(dt)
 		if k.stan == S.wciagany then k.stan = S.bieg end
 		if self.koniec then return end
 	end
+	-- graty pękają pod łapami biegnących kotów
+	if self.gratow > 0 then
+		for _, k in self.koty do
+			if k.hp > 0 and (k.stan == S.bieg or k.stan == S.cios) and not k.d.lata then self:zbij(k.p, k.b, 2.6 + 1.2 * (k.d.skala or 1)) end
+		end
+		for _, h in self.bohaterowie do if h.jest and h.ko <= 0 then self:zbij(h.p, h.b, 3.6) end end
+	end
+	if self.pekly then self:zdarz("graty", self.pekly); self.pekly = nil end
 	-- koty nie stoją jeden w drugim
 	local n = #self.koty
 	for i = 1, n do

@@ -43,7 +43,7 @@ function R.nowyProfil()
 		wersja = 1, rybki = 0, etap = 1, rekord = 0, zycia = 0, zdobyte = 0, wygrane = 0,
 		ulep = {}, koty = {}, talia = {}, ksiega = {}, otwarte = {}, licznik = {}, przedmioty = {}, przedmiot = nil,
 		dzien = { nr = 0, data = 0 }, prezenty = { data = 0, ile = 0 }, kody = {}, darmowe = {}, karnety = {}, szczescieDo = 0,
-		ostatnio = 0, czas = 0, wstep = false, krok = 1, ustaw = { muzyka = true, dzwiek = true, auto = false },
+		ostatnio = 0, czas = 0, wstep = false, krok = 1, ustaw = { muzyka = true, dzwiek = true, auto = false, najlepsze = true },
 	}
 end
 function R.lvl(pr, id: string): number
@@ -163,6 +163,24 @@ function R.dodaj(pr, id: string, war: number, gw: number?): boolean
 	local nowy = not pr.ksiega[id .. war]
 	pr.ksiega[id .. war] = true
 	return nowy
+end
+-- kot z pudła: trzeci taki sam od razu daje gwiazdkę (a trzecia taka sama gwiazdka następną).
+-- Zwraca: czy nowy w księdze, która to sztuka (1..3), ile gwiazdek po połączeniu (0 = bez połączenia)
+function R.zPudla(pr, id: string, war: number): (boolean, number, number)
+	local nowy = R.dodaj(pr, id, war)
+	local ile, gw = pr.koty[R.klucz(id, 0, war)], 0
+	while gw < D.GWIAZDKI and (pr.koty[R.klucz(id, gw, war)] or 0) >= D.DO_LACZENIA do
+		local a, b = R.klucz(id, gw, war), R.klucz(id, gw + 1, war)
+		pr.koty[a] -= D.DO_LACZENIA
+		if pr.koty[a] <= 0 then
+			pr.koty[a] = nil
+			local i = table.find(pr.talia, a)
+			if i then pr.talia[i] = b end
+		end
+		pr.koty[b] = (pr.koty[b] or 0) + 1
+		gw += 1
+	end
+	return nowy, min(ile, D.DO_LACZENIA), gw
 end
 -- łączy, co się da: trzy takie same dają gwiazdkę. Zwraca listę { klucz nowego kota, ile }
 function R.polacz(pr)
