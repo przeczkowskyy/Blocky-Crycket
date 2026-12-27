@@ -63,12 +63,14 @@ function T:wyczysc()
 	table.clear(self.loty)
 	if self.baza then self.baza:zniszcz(); self.baza = nil end
 	if self.graty then self.graty:zniszcz(); self.graty = nil end
+	if self.wlasny then H.bezZycia() end
 	self.faza, self.opis = "pusty", nil
 end
 function T:zniszcz() self:wyczysc(); self.folder:Destroy() end
 
 ------------------------------------------------------------------ zdarzenia
 local Z = {}
+local function wylotBossa(x) return x.usta or x.poz + V3(0, 14, 12) end
 function Z.start(t, opis)
 	t.armia:wyczysc()
 	if not t.baza or not t.bazaSwieza or not t.opis or t.opis.etap ~= opis.etap or #t.opis.budynki ~= #opis.budynki then
@@ -76,12 +78,12 @@ function Z.start(t, opis)
 	else
 		-- ta sama baza już stoi: przepinamy tylko numery
 		t.opis = opis
-		t.baza.po = {}
-		for i, o in opis.budynki do local x = t.baza.l[i]; x.id, x.max = o.id, o.max; t.baza.po[o.id] = x end
+		t.baza:przepnij(opis.budynki)
 		if t.wlasny and opis.zloty then t:postawGraty(opis) end
 	end
 	t.bazaSwieza = false
-	t.baza.rzad = 1
+	t.baza.rzad, t.baza.trwa = 1, true
+	t.armia.lod = D.opis(opis.etap).boss == "mroz"
 	t.faza, t.m = "trwa", nil
 	task.spawn(Armia.przygotuj, opis.talia)
 	t:glos("start", opis)
@@ -96,8 +98,19 @@ function Z.pusty(t) t:wyczysc() end
 function Z.wynik(t, w)
 	t.faza = "koniec"
 	t.armia.szal = false
+	if t.baza then t.baza.trwa = false end
+	if t.wlasny then H.bezZycia() end
 	if w.wygrana then t.armia.wiwat = true else t.armia:odlec() end
 	t:glos("wynik", w)
+end
+-- piętro snu przeszło: armia zostaje na torze i tańczy, a gracz wybiera moc
+function Z.pietro(t, w)
+	t.faza = "koniec"
+	t.armia.szal = false
+	if t.baza then t.baza.trwa = false end
+	if t.wlasny then H.bezZycia() end
+	t.armia.wiwat = true
+	t:glos("pietro", w)
 end
 function Z.koniecToru(t, wyg)
 	t.faza = "koniec"
@@ -118,13 +131,13 @@ function Z.jackpot(t, ile)
 	t:glos("jackpot", ile, z)
 end
 function Z.chaos(t) t:glos("chaos") end
-function Z.rzad(t, n) t.baza.rzad = n end
+function Z.rzad(t, n) t.baza.rzad = n; t:glos("rzad", n) end
 function Z.koniec(t, wyg) if t.wlasny and wyg then K.kop(8) end; t:glos("koniec", wyg) end
 function Z.zly(t, id) t.baza:zly(id) end
-function Z.unik(t, id) local p = t.armia:gdzie(id); if p and t.wlasny then E.napis(p + V3(0, 3, 0), "MISS", { kolor = hex("#D9C7FF"), wielkosc = 24, czas = 0.6 }) end end
+function Z.unik(t, id) local p = t.armia:gdzie(id); if p and t.wlasny then E.napis(p + V3(0, 3, 0), "MISS", { waga = 1, kolor = hex("#D9C7FF"), wielkosc = 24, czas = 0.6 }) end end
 function Z.aniol(t, a, k)
 	local p = t.armia:gdzie(k)
-	if p then E.pyl("swiatlo", p, { skala = 0.6 }); if t.wlasny then E.napis(p + V3(0, 4, 0), "SAVED!", { kolor = hex("#FFE46B"), wielkosc = 34 }); Dz.graj("aniol") end end
+	if p then E.pyl("swiatlo", p, { skala = 0.6 }); if t.wlasny then E.napis(p + V3(0, 4, 0), "SAVED!", { waga = 2, kolor = hex("#FFE46B"), wielkosc = 34 }); Dz.graj("aniol") end end
 end
 function Z.leczy(t, k, cel) local p = t.armia:gdzie(cel); if p then E.pyl("leczenie", p + V3(0, 1, 0)) end end
 function Z.banan(t, id, p, b)
@@ -191,7 +204,7 @@ function Z.spiew(t, id, cel, czas)
 			E.pyl("banki", p, { ile = 0.6 })
 		end)
 	end
-	if t.wlasny then Dz.graj("pozytywka", { tempo = 0.8, co = 0.3 }); E.napis(od + V3(0, 4, 0), "LA LA LA", { kolor = hex("#8CE8FF"), wielkosc = 30, czas = 1 }) end
+	if t.wlasny then Dz.graj("pozytywka", { tempo = 0.8, co = 0.3 }); E.napis(od + V3(0, 4, 0), "LA LA LA", { waga = 1, kolor = hex("#8CE8FF"), wielkosc = 30, czas = 1 }) end
 end
 -- rekin połyka potwora: potwór znika w paszczy
 function Z.chaps(t, id, cel)
@@ -205,7 +218,7 @@ function Z.chaps(t, id, cel)
 	end
 	u.chaps = 0.35
 	E.pyl("woda", p, { skala = 1.3 })
-	if t.wlasny then E.napis(p + V3(0, 3.5, 0), "CHOMP!", { kolor = hex("#8CE8FF"), wielkosc = 40, czas = 0.8 }); Dz.graj("polyka", { tempo = 0.7, co = 0.1 }) end
+	if t.wlasny then E.napis(p + V3(0, 3.5, 0), "CHOMP!", { waga = 1, kolor = hex("#8CE8FF"), wielkosc = 40, czas = 0.8 }); Dz.graj("polyka", { tempo = 0.7, co = 0.1 }) end
 end
 -- fala Trytona: ta sama woda co u Króla Sedesa, tylko płynie w drugą stronę
 function Z.fala(t, id, p, czas)
@@ -221,7 +234,17 @@ function Z.taco(t, id)
 	local p = V3(u.x, u.y + 2, u.z)
 	E.pyl("wybuch", p, { skala = 0.7, kolor = hex("#FFD45C") })
 	E.pyl("konfetti", p, { ile = 0.6, kolor = hex("#8CDB5E") })
-	if t.wlasny then E.napis(p + V3(0, 4, 0), "TACOCAT = TACOCAT", { kolor = hex("#FFE46B"), wielkosc = 28, czas = 1.1 }); Dz.graj("boing", { tempo = 1.3, co = 0.1 }) end
+	if t.wlasny then E.napis(p + V3(0, 4, 0), "TACOCAT = TACOCAT", { waga = 1, kolor = hex("#FFE46B"), wielkosc = 28, czas = 1.1 }); Dz.graj("boing", { tempo = 1.3, co = 0.1 }) end
+end
+-- moc NINE LIVES ze snu: kot, który padł, wstaje jeszcze raz
+function Z.wstaje(t, id)
+	local u = t.armia:kot(id)
+	if not u then return end
+	u.wstaje = 0.6
+	local p = V3(u.x, u.y + 2, u.z)
+	E.pyl("swiatlo", p, { skala = 0.7, kolor = hex("#C9A2FF") })
+	E.pyl("serca", p + V3(0, 2, 0), { kolor = hex("#FF9AC4") })
+	if t.wlasny then E.napis(p + V3(0, 4, 0), "NINE LIVES!", { waga = 1, kolor = hex("#E5C7FF"), wielkosc = 30, czas = 0.9 }); Dz.graj("aniol", { tempo = 1.4, co = 0.4, glosnosc = 0.5 }) end
 end
 -- urodziny: konfetti i całe towarzystwo skacze
 function Z.impreza(t, id, p, b)
@@ -231,13 +254,149 @@ function Z.impreza(t, id, p, b)
 	end
 	E.pyl("fala", V3(od.X, 0.5, od.Z), { skala = 1.7, kolor = hex("#FF9AC4") })
 	for _, u in t.armia.u do if (u.x - od.X) ^ 2 + (u.z - od.Z) ^ 2 < 900 then u.impreza = 4 end end
-	if t.wlasny then E.napis(od + V3(0, 6, 0), "PARTY!", { kolor = hex("#FF9AC4"), wielkosc = 48, czas = 1 }); Dz.graj("gwizdek", { co = 0.3 }); Dz.graj("sprezyna", { tempo = 1.3 }) end
+	if t.wlasny then E.napis(od + V3(0, 6, 0), "PARTY!", { waga = 1, kolor = hex("#FF9AC4"), wielkosc = 48, czas = 1 }); Dz.graj("gwizdek", { co = 0.3 }); Dz.graj("sprezyna", { tempo = 1.3 }) end
 end
 function Z.placi(t, id)
 	local p = t.armia:gdzie(id)
 	if not p or not t.wlasny then return end
 	E.rybki(p + V3(0, 2, -2), 3, function() return t:bohaterPoz() end, function() Dz.graj("moneta", { tempo = 1.1, co = 0.04 }); t:glos("rybka") end)
 	E.pyl("zloto", p + V3(0, 2, -2))
+end
+------------------------------------------------------------------ klasy: trafiona karta, MEGA, pary i popisy pojedynczych kotów
+local PURR = { "PURRFECT!", "CLAWSOME!", "MEOWCH!", "RIGHT CAT!" }
+function Z.perfekt(t, id, cel, czas)
+	t.armia.skoki[id] = czas
+	local x = t.baza.po[cel]
+	if not x then return end
+	if t.wlasny then Dz.graj("wyslij", { tempo = 1.5, co = 0.03 }) end
+	task.delay(czas, function()
+		t.armia.skoki[id] = nil
+		if t.baza == nil or x.padl then return end
+		local p = x.poz + V3((rnd() - 0.5) * x.d.r, x.wys * 0.55, x.d.r)
+		E.pyl("wybuch", p, { skala = 0.9, kolor = hex("#FFE12E") })
+		E.pyl("gwiazdki", p, { skala = 1.6 })
+		if t.wlasny then
+			K.wstrzasnij(0.6, 0.16)
+			Dz.graj("lup", { tempo = 0.7, co = 0.05 })
+			E.napis(p + V3(0, 4, 0), PURR[rnd(#PURR)], { waga = 1, kolor = hex("#FFE12E"), wielkosc = 42, czas = 0.8 })
+		end
+	end)
+end
+function Z.mega(t, id, lvl, idy)
+	local u = t.armia:kot(id)
+	local p = t.armia:gdzie(id) or t:poz(20, 0, 3)
+	local duzy = lvl >= 2
+	E.pyl("swiatlo", p, { skala = if duzy then 1.8 else 1.1 })
+	E.pyl("gwiazdozbior", p + V3(0, 3, 0), { ile = if duzy then 1.2 else 0.6, kolor = if duzy then hex("#FF9AC4") else hex("#FFE46B") })
+	if not t.wlasny then return end
+	K.wstrzasnij(if duzy then 1.5 else 0.8, 0.3)
+	Dz.graj("ulepsz", { tempo = if duzy then 0.75 else 1.05 })
+	Dz.graj("fanfara1", { co = 1, glosnosc = 0.6 })
+	E.napis(p + V3(0, 7, 0), (D.MEGA.nazwy[lvl] or "MEGA") .. " CAT!", { waga = if duzy then 5 else 4, kolor = if duzy then hex("#FF9AC4") else hex("#FFE46B"), wielkosc = if duzy then 60 else 44, czas = 1.1, wznos = 6 })
+	t:glos("mega", if u then u.t.id else nil, lvl)
+end
+-- para: serce między dwoma przyjaciółmi i baner z tym, co im to daje
+function Z.para(t, i, a, b)
+	for _, id in { a, b } do local p = t.armia:gdzie(id); if p then E.pyl("serca", p + V3(0, 3, 0), { ile = 2 }); E.pyl("swiatlo", p, { skala = 0.6, kolor = hex("#FF9AC4") }) end end
+	t:glos("para", i)
+end
+function Z.paraMoc(t, i, a, b)
+	local q = D.pary[i]
+	local kol = if q.co == "lecz" then hex("#8CFFB0") elseif q.co == "tarcza" then hex("#8CD8FF") else hex("#FFE46B")
+	for _, id in { a, b } do
+		local p = t.armia:gdzie(id)
+		if p then E.pyl("fala", V3(p.X, 0.5, p.Z), { skala = 1.1, kolor = kol }); E.pyl("serca", p + V3(0, 2, 0)) end
+	end
+	if q.co == "lecz" then for _, u in t.armia.u do E.pyl("leczenie", V3(u.x, u.y + 2, u.z), { ile = 0.5 }) end
+	elseif q.co == "usypia" and t.wlasny then Dz.graj("strach", { tempo = 0.7, co = 1 }) end
+	if t.wlasny then Dz.graj("aniol", { co = 1, tempo = 1.2, glosnosc = 0.6 }) end
+end
+function Z.paraBum(t, a, b, cel, czas)
+	local x = t.baza.po[cel]
+	if not x then return end
+	for i, id in { a, b } do
+		local od = t.armia:gdzie(id)
+		if od then E.pocisk("p_magia", od + V3(0, 2, 0), x.poz + V3((i - 1.5) * 4, x.wys * 0.5, x.d.r * 0.6), czas, { luk = 12, obrot = 10, skala = 2, slad = "zloto" }); E.pyl("serca", od + V3(0, 3, 0)) end
+	end
+	task.delay(czas, function()
+		if not t.baza then return end
+		local p = x.poz + V3(0, x.wys * 0.5, x.d.r)
+		E.pyl("wybuch", p, { skala = 1.7, kolor = hex("#FF9AC4") })
+		E.pyl("serca", p, { ile = 3 })
+		E.pyl("fala", V3(p.X, 0.5, p.Z), { skala = 1.6, kolor = hex("#FF9AC4") })
+		if t.wlasny then K.wstrzasnij(1.3, 0.3); Dz.graj("bum", { tempo = 0.9 }); E.napis(p + V3(0, 5, 0), "FRIENDS!", { waga = 3, kolor = hex("#FF9AC4"), wielkosc = 54, czas = 1 }) end
+	end)
+end
+function Z.spa(t, id)
+	local p = t.armia:gdzie(id)
+	if not p then return end
+	E.pyl("para", p, { skala = 0.9, ile = 0.6, kolor = hex("#D8FFE6") })
+	E.pyl("fala", V3(p.X, 0.5, p.Z), { skala = 1, kolor = hex("#8CFFB0") })
+	for _, u in t.armia.u do if (u.x - p.X) ^ 2 + (u.z - p.Z) ^ 2 < 220 then E.pyl("leczenie", V3(u.x, u.y + 2, u.z), { ile = 0.6 }) end end
+end
+function Z.nokaut(t, id, cel)
+	local p = t.armia:gdzie(id)
+	local x = t.baza.po[cel]
+	local z = if x then x.poz + V3((rnd() - 0.5) * x.d.r, x.wys * 0.5, x.d.r) else t.armia:gdzie(cel)
+	if not z then return end
+	E.pyl("wybuch", z, { skala = 0.9, kolor = hex("#FF6B7C") })
+	E.pyl("gwiazdki", z, { skala = 1.6 })
+	if t.wlasny then K.wstrzasnij(0.8, 0.18); Dz.graj("lup", { tempo = 0.6 }); E.napis(z + V3(0, 3, 0), "KNOCKOUT!", { waga = 2, kolor = hex("#FF8A5B"), wielkosc = 48, czas = 0.9 }) end
+end
+function Z.tarcza(t, id)
+	local x = t.baza.po[id]
+	if not x then return end
+	local p = x.poz + V3(0, x.wys * 0.5, x.d.r * 0.6)
+	E.pyl("mydlo", p, { skala = 3, ile = 2 })
+	E.pyl("fala", V3(p.X, 0.5, p.Z), { skala = 1.8, kolor = hex("#8CD8FF") })
+	if t.wlasny then K.wstrzasnij(1, 0.25); Dz.graj("skorupa"); E.napis(p + V3(0, 6, 0), "SHIELD DOWN!", { waga = 5, kolor = hex("#8CD8FF"), wielkosc = 52, czas = 1.1 }) end
+end
+function Z.rodzi(t, id)
+	local x = t.baza.po[id]
+	if not x then return end
+	E.pyl("pop", x.poz + V3(0, 3, x.d.r + 3), { skala = 2 })
+	x.trz = 1
+	if t.wlasny then Dz.graj("polyka", { tempo = 0.8, co = 0.3 }) end
+end
+function Z.wielkiBum(t, id, p, b)
+	local q = t:poz(p, b, 5)
+	E.pyl("wybuch", q, { skala = 2.8 })
+	E.pyl("fala", V3(q.X, 0.5, q.Z), { skala = 3 })
+	if t.wlasny then K.wstrzasnij(2.2, 0.5); Dz.graj("bum", { tempo = 0.7 }); E.napis(q + V3(0, 8, 0), "KABOOM!", { waga = 5, kolor = hex("#FFB23D"), wielkosc = 76, czas = 1.1 }) end
+end
+------------------------------------------------------------------ nowi bossowie: fala mrozu, szczeknięcie, klaps
+function Z.mroz(t, id, czas)
+	local x = t.baza.po[id]
+	if not x then return end
+	for i = 1, 15 do
+		task.delay(0.1 + i * 0.1, function()
+			if not t.baza or x.padl then return end
+			for k = -1, 1 do E.pyl("para", t:poz(x.p - 6 - i * 5.2, k * 10 + rnd() * 4 - 2, 1.5), { skala = 0.8, ile = 0.5, kolor = hex("#BFF1FF") }) end
+			if t.wlasny then K.wstrzasnij(0.3, 0.12) end
+		end)
+	end
+	if t.wlasny then Dz.graj("wiatr", { tempo = 0.7 }); task.delay(1.2, function() Dz.graj("skorupa", { tempo = 0.8 }) end) end
+end
+function Z.szczek(t, id)
+	local x = t.baza.po[id]
+	if not x then return end
+	local p = wylotBossa(x)
+	E.pyl("fala", V3(p.X, 0.6, p.Z + 8), { skala = 3, kolor = hex("#FFE0B0") })
+	E.pyl("ssanie", p, { kier = V3(0, -0.2, 1), skala = 2, ile = 2 })
+	if t.wlasny then K.wstrzasnij(1.3, 0.25); Dz.graj("ryk", { tempo = 1.7 }); E.napis(p + V3(rnd() * 10 - 5, 8, 6), "WOOF!", { waga = 3, kolor = hex("#FFD45C"), wielkosc = 80, czas = 0.7, obrot = rnd(-10, 10) }) end
+end
+function Z.klaps(t, id, p, b, czas)
+	local x = t.baza.po[id]
+	if not x then return end
+	if t.wlasny then E.znak(t:poz(p, b), 11, czas) end
+	x.klaps = { poz = t:poz(p, b), t = 0, czas = czas }
+end
+function Z.uwolnione(t, id, idy)
+	local x = t.baza.po[id]
+	if not x then return end
+	E.pyl("wybuch", x.poz + V3(0, 8, 12), { skala = 1.6, kolor = hex("#FFE46B") })
+	E.pyl("serca", x.poz + V3(0, 10, 12), { ile = 4 })
+	if t.wlasny then K.wstrzasnij(1.2, 0.3); Dz.graj("tlum"); E.napis(x.poz + V3(0, 22, 12), "FREE!", { waga = 5, kolor = hex("#9CF58C"), wielkosc = 78, czas = 1.2 }) end
 end
 -- przedmiot w łapie gracza zadziałał
 local RZ = { spoon = { "BONK!", "#FFD45C", "boing", 0.7 }, duck = { "QUACK!", "#FFE46B", "boing", 1.7 }, fish = { "SLAP!", "#8CE8FF", "plusk", 1.3 }, laser = { nil, nil, "laser", 1 }, opener = { "FREE CAT!", "#FFC23D", "puszka", 1.1 }, dot = { "A DOT!", "#FF6B7C", "gwizdek", 1.3 }, slipper = {} }
@@ -254,7 +413,7 @@ function Z.rzecz(t, _, id, p, b)
 		return
 	end
 	if t.wlasny then
-		if q[1] then E.napis(cel + V3(0, 3.5, 0), q[1], { kolor = hex(q[2]), wielkosc = 38, czas = 0.7 }) end
+		if q[1] then E.napis(cel + V3(0, 3.5, 0), q[1], { waga = 1, kolor = hex(q[2]), wielkosc = 38, czas = 0.7 }) end
 		Dz.graj(q[3], { tempo = q[4], co = 0.12, glosnosc = 0.7 })
 	end
 	if id == "spoon" then E.pyl("gwiazdki", cel); if t.wlasny then K.wstrzasnij(0.5, 0.14) end
@@ -279,6 +438,7 @@ function Z.rzecz(t, _, id, p, b)
 	end
 end
 local POCISK = { yarn = "p_klebek", plane = "p_samolot", wizard = "p_magia", galaxy = "p_magia" }
+local PROMIEN = { sunflower = { "#FFD23D", 2.6, 0.32, "#FFF3B0" }, robot = { "#5CE8FF", 1.5, 0.2, "#CFF8FF" } } -- kolor, grubość, czas, kolor iskier
 function Z.rzut(t, id, celId, lot)
 	local u = t.armia:kot(id)
 	if not u then return end
@@ -286,6 +446,23 @@ function Z.rzut(t, id, celId, lot)
 	local cel = if x then x.poz + V3((rnd() - 0.5) * x.d.r, 3 + rnd() * 3, x.d.r * 0.5) else t.armia:gdzie(celId)
 	if not cel then return end
 	local kot = u.t.id
+	local pr = PROMIEN[kot]
+	if pr then
+		-- słonecznik świeci słońcem, robot strzela z oczu
+		E.promien(kot, function() return V3(u.x, u.y + (if kot == "robot" then 3.7 else 3.2) * u.s, u.z) - V3(math.sin(u.yaw), 0, math.cos(u.yaw)) * u.s end, function() return if x and x.padl then nil else cel end, pr[3], pr[2] * u.s, hex(pr[1]))
+		E.pyl("trafienie", cel, { skala = 1.1, kolor = hex(pr[4]) })
+		if t.wlasny then Dz.graj("laser", { tempo = if kot == "robot" then 1.7 else 0.8, co = 0.25, glosnosc = 0.35 }) end
+		return
+	end
+	if kot == "skeleton" then
+		-- kość leci, uderza i wraca do łapy
+		local od = V3(u.x, u.y + 2.6 * u.s, u.z)
+		E.pocisk("p_kosc", od, cel, lot, { luk = 1.5, obrot = 22, os = V3(0, 1, 0), skala = 1.15 * u.s, koniec = function(z)
+			E.pyl("trafienie", z, { skala = 0.8 })
+			E.pocisk("p_kosc", z, od, 0.32, { luk = 3, obrot = -22, os = V3(0, 1, 0), skala = 1.15 * u.s, cel = function() return t.armia:gdzie(id) end })
+		end })
+		return
+	end
 	E.pocisk(POCISK[kot] or "p_klebek", V3(u.x, u.y + 2.6 * u.s, u.z), cel, lot, { luk = if kot == "yarn" then 4 else 1.5, obrot = if kot == "yarn" then 9 else 0, przod = kot ~= "yarn", skala = 1.35 * u.s, slad = if kot == "wizard" or kot == "galaxy" then "zloto" else nil, koniec = function(z) E.pyl(if kot == "wizard" or kot == "galaxy" then "magia" else "trafienie", z, { skala = 0.8 }) end })
 end
 -- pełna armia: kot z karty leci od gracza jak kula, wali w wieżę i odbija się za kadr
@@ -322,12 +499,12 @@ function Z.wybuch(t, id, p, b)
 	E.pyl("fala", z - V3(0, 3.6, 0), { skala = 1.7 })
 	if t.wlasny then K.wstrzasnij(1.7, 0.35); K.kop(5); Dz.graj("bum") end
 end
-function Z.strzal(t, id, rodzaj, p, b, lot, kto)
+function Z.strzal(t, id, rodzaj, p, b, lot, kto, wiel)
 	local fn
-	if kto then
+	if kto and kto ~= 0 then
 		if kto < 0 then fn = function() return t:bohaterPoz() end else fn = function() return t.armia:gdzie(kto) end end
 	end
-	t.baza:strzal(id, rodzaj, p, b, lot, fn)
+	t.baza:strzal(id, rodzaj, p, b, lot, fn, wiel)
 end
 function Z.krol(t, faza, czas) t.baza:fazaKrola(faza, czas); t:glos("krol", faza, czas) end
 function Z.polkniety(t, id) t.armia.polk[id] = true; if t.wlasny then Dz.graj("polyka", { co = 0.12, tempo = 0.9 + rnd() * 0.3 }) end end
@@ -352,12 +529,109 @@ function Z.szal(t)
 	t:glos("szal")
 end
 Z.potwor = function() end
-Z.skok = function() end
+------------------------------------------------------------------ koty z ogrodu i z kliniki
+function Z.skok(t, id, p, b, czas)
+	local u = t.armia:kot(id)
+	if not u or u.t.id ~= "frog" then return end
+	t.armia.skoki[id] = czas
+	if t.wlasny then Dz.graj("sprezyna", { tempo = 1.25, co = 0.08, glosnosc = 0.6 }) end
+end
+function Z.zaba(t, id, p, b)
+	t.armia.skoki[id] = nil
+	local z = t:poz(p, b, 0.5)
+	E.pyl("fala", z, { skala = 0.9, kolor = hex("#9BE87A") })
+	E.pyl("woda", z + V3(0, 1, 0), { kolor = hex("#8CDB5E") })
+	E.pyl("wybuch", z + V3(0, 2, 0), { skala = 0.6, kolor = hex("#8CDB5E") })
+	if t.wlasny then
+		K.wstrzasnij(0.45, 0.14)
+		Dz.graj("plusk", { tempo = 1.2, co = 0.08, glosnosc = 0.7 })
+		E.napis(z + V3(0, 5, 0), "RIBBIT!", { waga = 1, kolor = hex("#B4F58C"), wielkosc = 40, czas = 0.7 })
+	end
+end
+function Z.zarodniki(t, id)
+	local u = t.armia:kot(id)
+	if not u then return end
+	local z = V3(u.x, u.y + 4 * u.s, u.z)
+	E.pyl("para", z, { skala = 0.7, ile = 0.7, kolor = hex("#E9C8FF") })
+	E.pyl("pylek", z, { ile = 5, kolor = hex("#FFE9A6") })
+	E.pyl("fala", V3(z.X, 0.5, z.Z), { skala = 1.7 * u.s, kolor = hex("#E9C8FF") })
+	for _, k in t.armia.u do if (k.x - z.X) ^ 2 + (k.z - z.Z) ^ 2 < 300 then E.pyl("leczenie", V3(k.x, k.y + 2, k.z), { ile = 0.5 }) end end
+	if t.wlasny then Dz.graj("szelest", { tempo = 0.8, co = 0.3, glosnosc = 0.6 }) end
+end
+-- tęcza jednorożca: sześć wstęg przelatuje przez cały tor
+local TECZA = { "#FF5C6C", "#FF9A3D", "#FFE14A", "#6EE36B", "#4FB4FF", "#B46BFF" }
+function Z.tecza(t, id, p0, czas)
+	local od = t.armia:gdzie(id)
+	if not od then return end
+	local t0 = E.czas
+	local function front(): number return p0 + math.clamp((E.czas - t0 - 0.3) / 0.88, 0, 1) * 92 end
+	for i, h in TECZA do
+		local x = (i - 3.5) * 1.55
+		E.promien("tecza", function()
+			local ogon = p0 + max(0, (E.czas - t0 - 0.95) / 0.7) * 92 -- koniec wstęgi dogania początek
+			return t:poz(min(ogon, front() - 0.5), 0, 4) + V3(od.X - t.x0 + x, math.sin(E.czas * 9 + i * 0.5) * 0.4, 0)
+		end, function() return t:poz(front(), 0, 4) + V3((od.X - t.x0) * 0.4 + x * 1.8, math.sin(E.czas * 9 + i * 0.5 + 2) * 0.8, 0) end, 1.6, 4.2, hex(h))
+	end
+	E.pyl("swiatlo", od, { skala = 1.6, kolor = hex("#FFC4F0") })
+	for i = 1, 11 do
+		task.delay(0.3 + i * 0.08, function()
+			if not t.baza then return end
+			local z = t:poz(p0 + i * 8, (od.X - t.x0) * 0.4, 4)
+			E.pyl("gwiazdozbior", z, { ile = 0.35, kolor = hex(TECZA[(i - 1) % 6 + 1]) })
+			if i % 2 == 0 then E.pyl("wybuch", z, { skala = 0.8, kolor = hex(TECZA[i % 6 + 1]) }) end
+			if t.wlasny then K.wstrzasnij(0.5, 0.12) end
+		end)
+	end
+	if t.wlasny then
+		Dz.graj("lup", { tempo = 0.6 })
+		Dz.graj("fanfara1", { tempo = 1.25, co = 1 })
+		E.napis(od + V3(0, 7, 0), "TASTE IT!", { waga = 3, kolor = hex("#FFC4F0"), wielkosc = 60, czas = 1 })
+	end
+end
+function Z.bandaz(t, id, cel, czas)
+	local od, x = t.armia:gdzie(id), t.baza.po[cel]
+	if not od or not x then return end
+	E.pocisk("p_rolka", od + V3(0, 1, 0), x.poz + V3(0, x.wys * 0.4, x.d.r * 0.6), 0.22, { luk = 3, obrot = 22, skala = 0.6 })
+	E.pyl("kurz", x.poz + V3(0, 3, x.d.r), { kolor = hex("#FFF9EC"), skala = 1.4 })
+	if t.wlasny then Dz.graj("szelest", { tempo = 1.3, co = 0.2 }); E.napis(x.poz + V3(0, x.wys * 0.7, x.d.r), "WRAPPED!", { waga = 2, kolor = hex("#FFF3D6"), wielkosc = 40, czas = 0.8 }) end
+end
+function Z.reanim(t, id, kto)
+	local u, od = t.armia:kot(kto), t.armia:gdzie(id)
+	if u then
+		u.wstaje = 0.6
+		E.pyl("swiatlo", V3(u.x, u.y + 2, u.z), { skala = 0.8, kolor = hex("#B6FFD0") })
+		E.pyl("leczenie", V3(u.x, u.y + 2, u.z), { ile = 2 })
+	end
+	if od then E.promien("lekarz", function() return t.armia:gdzie(id) end, function() return t.armia:gdzie(kto) end, 0.35, 2, hex("#6EF5A0")) end
+	if t.wlasny and (u or od) then
+		Dz.graj("aniol", { tempo = 1.25, co = 0.3, glosnosc = 0.7 })
+		E.napis((if u then V3(u.x, u.y, u.z) else od) + V3(0, 6, 0), "ALL BETTER!", { waga = 2, kolor = hex("#9CF5BE"), wielkosc = 40, czas = 1 })
+	end
+end
+function Z.wampir(t, id, cel)
+	local a, b = t.armia:gdzie(id), t.armia:gdzie(cel)
+	if a then E.pyl("serca", a + V3(0, 2, 0), { ile = 0.5, kolor = hex("#FF2E4C") }) end
+	if b then E.pyl("leczenie", b + V3(0, 1, 0), { kolor = hex("#FF6B7C"), ile = 0.7 }) end
+end
+function Z.faraon(t, id)
+	local p = t.armia:gdzie(id)
+	if not p then return end
+	E.pyl("swiatlo", p + V3(0, 7, 0), { skala = 1.5 })
+	E.pyl("fala", V3(p.X, 0.5, p.Z), { skala = 2.4, kolor = hex("#FFD23D") })
+	for _, u in t.armia.u do if (u.x - p.X) ^ 2 + (u.z - p.Z) ^ 2 < 900 then E.pyl("zloto", V3(u.x, u.y + 2, u.z), { ile = 0.5 }) end end
+	if t.wlasny then Dz.graj("stempel", { tempo = 0.7, co = 1 }); E.napis(p + V3(0, 9, 0), "BOW.", { waga = 2, kolor = hex("#FFD23D"), wielkosc = 50, czas = 1 }) end
+end
+function Z.strachy(t, id, cel)
+	local p = t.armia:gdzie(cel)
+	if not p then return end
+	E.pyl("gwiazdki", p + V3(0, 2, 0), { ile = 0.7 })
+	if t.wlasny then E.napis(p + V3(0, 3.5, 0), "EEK!", { waga = 1, kolor = hex("#FFD9A6"), wielkosc = 34, czas = 0.7 }) end
+end
 function T:zdarzenia(l)
 	for _, z in l do
 		local f = Z[z[1]]
 		if f and (self.baza or z[1] == "start" or z[1] == "czeka" or z[1] == "pusty") then
-			local ok, blad = pcall(f, self, z[2], z[3], z[4], z[5], z[6], z[7])
+			local ok, blad = pcall(f, self, z[2], z[3], z[4], z[5], z[6], z[7], z[8])
 			if not ok then warn("[tor]", z[1], blad) end
 		end
 	end
@@ -375,9 +649,14 @@ function T:migawka(m)
 	self.armia:migawka(m.koty, m.wrogowie, teraz, dur)
 	self.baza:stan(m.budynki)
 	self.baza:trafienia(m.traf)
+	if self.wlasny then self.hp, self.ko = m.hp, m.ko end
 end
 function T:krok(dt: number, teraz: number, lista, cele)
 	if self.szalDo and teraz > self.szalDo then self.szalDo = nil; self.armia.szal = false end
+	if self.wlasny and self.faza == "trwa" and self.hp then
+		self.ko = max(0, (self.ko or 0) - dt)
+		H.zycie(self.hp, self.ko, dt)
+	end
 	if self.baza then
 		self.baza.bohater = self:bohaterPoz()
 		self.baza:krok(dt, teraz, lista, cele)

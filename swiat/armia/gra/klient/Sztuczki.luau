@@ -134,8 +134,14 @@ function S.fala(x0: number, p: number, czas: number, wlasna: boolean)
 end
 
 ------------------------------------------------------------------ bańka: szkło z odblaskiem; rozmiar i miejsce ustawia Armia
-function S.banka(rodzic: Instance): BasePart
-	local b = klocek(V3(1, 1, 1), hex("#BFF1FF"), 0.62, Enum.PartType.Ball)
+-- bryła lodu, w której siedzi zamrożony kot
+function S.lod(rodzic: Instance): BasePart
+	local b = klocek(V3(1, 1, 1), hex("#A8E8FF"), 0.45)
+	b.Material, b.Reflectance, b.Parent = Enum.Material.Glass, 0.18, rodzic
+	return b
+end
+function S.banka(rodzic: Instance, kolor: Color3?): BasePart
+	local b = klocek(V3(1, 1, 1), kolor or hex("#BFF1FF"), 0.62, Enum.PartType.Ball)
 	b.Material, b.Reflectance, b.Parent = Enum.Material.Glass, 0.12, rodzic
 	return b
 end

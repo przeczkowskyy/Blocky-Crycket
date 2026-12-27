@@ -107,12 +107,28 @@ pcall(function() rank = DataStoreService:GetOrderedDataStore("KociaArmiaRanking"
 function Z.ranking(uid: number, wynik: number)
 	if rank and wynik > 0 then pcall(function() rank:UpdateAsync(tostring(uid), function(s) return math.max(tonumber(s) or 0, wynik) end) end) end
 end
-function Z.najlepsi(ile: number)
+local function czolo(m, ile: number)
 	local w = {}
-	if not rank then return w end
+	if not m then return w end
 	pcall(function()
-		for _, x in rank:GetSortedAsync(false, ile):GetCurrentPage() do table.insert(w, { uid = tonumber(x.key), wynik = x.value }) end
+		for _, x in m:GetSortedAsync(false, ile):GetCurrentPage() do table.insert(w, { uid = tonumber(x.key), wynik = x.value }) end
 	end)
 	return w
 end
+function Z.najlepsi(ile: number) return czolo(rank, ile) end
+-- sen: najgłębsze piętro tygodnia; w każdy poniedziałek tablica zaczyna się od nowa
+local tydzien, sny = nil, nil
+local function magazynSnow()
+	local t = (os.time() // 86400 + 3) // 7
+	if t ~= tydzien then
+		local ok, m = pcall(function() return DataStoreService:GetOrderedDataStore("KociaArmiaSen", "t" .. t) end)
+		if ok then tydzien, sny = t, m end
+	end
+	return sny
+end
+function Z.rankingSnu(uid: number, pietro: number)
+	local m = magazynSnow()
+	if m and pietro > 0 then pcall(function() m:UpdateAsync(tostring(uid), function(s) return math.max(tonumber(s) or 0, pietro) end) end) end
+end
+function Z.najlepsiSnu(ile: number) return czolo(magazynSnow(), ile) end
 return Z

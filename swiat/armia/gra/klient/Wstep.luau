@@ -62,7 +62,9 @@ function I.graj(tor)
 	-- własne odległości i życie: pierwsza wieża pada po trzech sekundach, Król stoi blisko
 	local krol
 	b.razemHp = 0
+	b.klasyT = {} -- wstęp jest prosty: bez ikon słabości
 	for _, x in b.budynki do
+		x.slaby = nil
 		if x.typ == "krol" then krol = x; x.p, x.max, x.hp = 118, 120000, 120000; x.start, x.ft, x.cd = true, 999, 3.5
 		else x.p, x.max, x.hp, x.sila = 48, 2600, 2600, 0 end
 		b.razemHp += x.max
@@ -93,7 +95,7 @@ function I.graj(tor)
 	H.blysk(Color3.new(1, 1, 1), 0.6, 1)
 	H.duzy("SMASH THE BASE!", { roz = 84, pod = if U.dotyk() then "TAP ATTACK!" else "CLICK TO ATTACK!", czas = 2.2, y = 0.26 })
 	local e = H.elementy()
-	local dalej = U.przycisk(e.atak.b.Parent, { size = UDim2.fromOffset(92, 40), pos = UDim2.new(1, -16, 0, 12), kotw = Vector2.new(1, 0), kolor = U.K.szary, tekst = "SKIP", roz = 20, rog = 14, warga = 5, fn = function() pomin = true end })
+	local dalej = U.przycisk(e.atak.b.Parent, { size = UDim2.fromOffset(104, 50), pos = UDim2.fromOffset(16, 6), kolor = U.K.szary, tekst = "SKIP", roz = 24, fn = function() pomin = true end })
 
 	local akum, t, etapik, tKrol, cd = 0, 0, 1, 0, 0
 	local koniec = false
@@ -174,7 +176,7 @@ function I.graj(tor)
 		tor.baza:fazaKrola("wraca", 0)
 		e.atak.b.Visible, e.szal.b.Visible = false, false
 		Dz.graj("kaszel", { tempo = 0.7 })
-		E.napis(kr.poz + V3(0, 30, 14), "BUUURP!", { kolor = hex("#B7F05A"), wielkosc = 74, czas = 1.5, wznos = 4, obrot = -6 })
+		E.napis(kr.poz + V3(0, 30, 14), "BUUURP!", { waga = 5, kolor = hex("#B7F05A"), wielkosc = 74, czas = 1.5, wznos = 4, obrot = -6 })
 		H.pasy(70, 0.4)
 		local od, t0 = kr.cf0, os.clock()
 		K.ustaw("scena", function()

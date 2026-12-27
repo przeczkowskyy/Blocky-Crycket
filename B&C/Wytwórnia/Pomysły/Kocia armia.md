@@ -5,7 +5,7 @@ gra: Kocia armia
 etap: budowa
 zdanie: "The Vacuum King took every cat. Raise an army and get them back."
 ocena_agenta: 
-werdykt_agenta: "kierunek dobry; gra działa w prywatnej wersji, rozstrzyga 15 minut Karola na telefonie"
+werdykt_agenta: "kierunek dobry; Karol po graniu w wersję 74: ogromny potencjał; rozstrzygną obcy gracze"
 ocena_karol: 
 ocena_pawel: 
 d1: 
@@ -22,26 +22,31 @@ tags: [wytwórnia, pomysł]
 > - **Prowadzi:** Karol. Kierunek wybrał 26.12.2026 (D-357 w [[Rejestr decyzji]]).
 > - **Nazwa robocza:** Cat Army (w Roblox: „Cat Army [TEST]”).
 > - **Gra działa** w prywatnym miejscu Roblox od nocy 26/27.12 (D-358): https://www.roblox.com/games/96470881820072. Wchodzi tylko konto Karola.
-> - **Czeka na:** Karola, 15 minut na telefonie i dwa zdania, co było fun, a co nudzi.
+> - **Karol zagrał 27.12** (wersja 74): „gra ma ogromny potencjał”. Zlecił nowy wygląd, więcej różnorodności, bossów i zakupy za Robuxy (D-359).
+> - **Dziś w grze:** wersja 108 z 27.12, godz. 15:16.
+> - **Czeka na:** Karola, druga runda grania i dwa zdania, co było fun, a co nudzi.
 
-Pewne jest tylko to, co zapisują D-357 i D-358. Reszta tej notatki, z liczbami, szansami i cenami, to propozycja agenta. Sekcja „Co jest w grze” opisuje stan prawdziwy, a dalsze sekcje to plan z 26.12, od którego gra w kilku miejscach odeszła.
+Pewne jest tylko to, co zapisują D-357, D-358 i D-359. Reszta tej notatki, z liczbami, szansami i cenami, to propozycja agenta. Sekcja „Co jest w grze” opisuje stan prawdziwy, a dalsze sekcje to plan z 26.12, od którego gra w kilku miejscach odeszła.
 
-## Co jest w grze (27.12.2026, wersja prywatna)
+## Co jest w grze (27.12.2026, wersja prywatna 108)
 **Pętla:** baza (1–2 minuty) → rybki i pudło → nowy kot → ulepszenia → mocniejsza baza. Gracz biegnie kotem, wysyła pięć kart i zbiera serię za rozwalanie wszystkiego po drodze.
 
 | Część | Co jest |
 |---|---|
-| **Światy** | kuchnia (bazy 1–10), łazienka (11–20), kuchnia nocą (21–30); boss co pięć baz |
+| **Światy** | kuchnia (bazy 1–10), łazienka (11–20), kuchnia nocą (21–30), ogród (31–40), klinika weterynarza (41–50) |
+| **Bossowie** | dziesięciu, jeden co pięć baz; do tego mali bossowie z ośmioma cechami, każda uczy innej roli kota |
+| **Po ostatnim bossie** | Endless Dream: krótkie piętra bez końca, po każdym wybór jednej z trzech mocy (23 rodzaje), ranking tygodnia; dostępny od bazy 10 |
 | **Walka** | własny kot bije i skacze na cel, pięć kart wysyła koty; gdy armia jest pełna, karta rzuca kotem w bazę |
-| **Koty** | 35, każdy ma własną umiejętność i własny popis przy otwieraniu; wersja złota 1 na 20 (moc x2), tęczowa 1 na 200 (moc x5) |
-| **Pudła** | 7 stopni, kolejne odblokowują bazy; od 1 na 2 do 1 na 1 000 000, szanse zawsze widoczne |
+| **Koty** | 54 w siedmiu rolach (tank, fighter, crit, shooter, healer, booster, smasher), każdy ma własną umiejętność i własny popis; wersja złota 1 na 20 (moc x2), tęczowa 1 na 200 (moc x5) |
+| **Jak zmaksymalizować obrażenia** | nad wieżą wisi obrazek roli, której się boi: ten sam obrazek na karcie to podwójne obrażenia; trzy takie same koty łączą się w walce w MEGA, dziewięć w GIGA; 34 pary przyjaciół dają premię |
+| **Pudła** | 9 stopni, kolejne odblokowują bazy; od 1 na 2 do 1 na 100 000 000, szanse zawsze widoczne |
 | **Gwiazdki** | trzy takie same koty łączą się w mocniejszego, do pięciu gwiazdek |
 | **Półka** | od bazy 4 kot zrzuca kubki, a w nich 7 przedmiotów, które zmieniają sposób bicia |
 | **Ulepszenia** | 8 rodzajów za rybki |
 | **Dziewięć żyć** | od bazy 10 nowe życie: wszystko od początku, ale mocniej na stałe |
 | **Wydarzenia** | co 6 minut dla całego serwera: deszcz ryb, najazd Króla, złota minuta |
 | **Powroty** | nagroda dnia przez 7 dni, trzy misje w czterech rundach, prezenty za czas gry, kot dnia, koty zarabiają podczas snu |
-| **Sklep** | 5 karnetów (149–399 R$), pakiet startowy, pudła, rybki, szczęście dla serwera, kot dnia za stałą cenę (99–499 R$) |
+| **Sklep** | działa za prawdziwe Robuxy: 5 karnetów (149–399 R$), pakiet startowy, pudła, rybki, szczęście dla serwera, kot dnia za stałą cenę (99–499 R$) |
 
 **Odpowiedź na uwagi Karola po pokazie:**
 - **„Od początku mogę dropnąć coś”** → najlepszy kot z pierwszego pudła ma szansę 1 na 60. Lepsze koty są dopiero w kolejnych pudłach, a te odblokowują bazy.
@@ -52,6 +57,22 @@ Pewne jest tylko to, co zapisują D-357 i D-358. Reszta tej notatki, z liczbami,
 **Zmierzone (bot grający od zera, 27.12):** baza 1 po 55 s, trzecia po 3,5 min, pierwszy boss pokonany po 6,5 min, siódma po 10,5 min, pierwsza przegrana dopiero na ósmej. 60 klatek na sekundę, także na symulowanym słabym telefonie.
 
 **Czego jeszcze nikt nie sprawdził:** zapisu na prawdziwym serwerze (testy zapisu przechodzą), gry dwóch prawdziwych osób naraz i prawdziwego telefonu.
+
+## Po graniu Karola w wersję 74 (27.12)
+| Karol powiedział | Co jest teraz |
+|---|---|
+| „UI troszkę nieczytelne… trochę za dużo się dzieje” | nowy wygląd z kartonu i taśmy, w stylu gry; jedna rosnąca liczba na wieżę zamiast deszczu liczb; pochwały pod licznikiem COMBO; jeden napis naraz |
+| „nie wiem, co mi daje klikanie jednej postaci, a co drugiej” | na każdej karcie rola i jej obrazek; po przegranej gra radzi, kogo zabrać |
+| „jakieś kotki są healujące, niektóre walą kryta, niektóre są do kolaboracji” | siedem ról, 34 pary, łączenie w MEGA i GIGA |
+| „dlaczego miałbym używać czasem innych kotów” | każda wieża i każdy boss boi się innej roli (obrażenia x2), a boss zmienia słabość w trakcie walki |
+| „dużo większą ilość bossów… żeby gra się nie kończyła tak szybko” | dziesięciu bossów i 50 baz zamiast 30; w symulacji baza 30 po ok. 2 godzinach samej gry, 50 po ok. 9 |
+| „co jeżeli gracz skończy grę” | Endless Dream bez ostatniego piętra, z rankingiem tygodnia |
+| „Za Robux odpal” | 5 karnetów i 10 produktów założonych w Roblox; każdy zakup daje nagrodę dokładnie raz |
+
+**Znalezione i naprawione przy okazji:**
+- **Szczęście nie działało** powyżej 2,6 raza: karnet „2x Luck” i skrzynki „Lucky” prawie nic nie zmieniały. Teraz x5 naprawdę daje pięć razy większą szansę na rzadkie koty.
+- **Śpiące koty** od dwudziestej bazy zarabiały mniej niż jedną wygraną. Teraz noc snu jest warta od kilku do stu kilkudziesięciu wygranych, zależnie od ulepszenia NAP TIME.
+- **Koniec bossa** był niewidoczny, bo kamera uciekała w chwili wybuchu.
 
 ## Przyjęte w nocy przez agenta (D-301, do cofnięcia)
 Karol zlecił pracę do rana bez odpowiedzi, więc wybrałem swoje zalecane warianty. Każdy z nich da się odwrócić.
@@ -64,10 +85,9 @@ Karol zlecił pracę do rana bez odpowiedzi, więc wybrałem swoje zalecane wari
 - **Znajomi:** +10% rybek za każdego na serwerze, najwyżej +50%.
 - **Oferty w sklepie** pokazują się dopiero od drugiej bazy.
 - **Tylko poziomo**, bez listy graczy, z darmowymi dźwiękami z biblioteki Roblox.
-- **Następny świat** zapowiedziany w grze: ogród.
 
 ## Zanim gra będzie publiczna
-Lista techniczna jest w `swiat/armia/README.md`. Najważniejsze: wyłączyć darmowy sklep próbny, założyć produkty, ustawić 8 graczy na serwer, wybrać nazwę i ikonę. Otwarcie to osobna decyzja Karola.
+Lista techniczna jest w `swiat/armia/README.md`. Najważniejsze: jeden prawdziwy zakup na próbę, dwie osoby na jednym serwerze, 8 graczy na serwer, nazwa i ikona. Otwarcie to osobna decyzja Karola.
 
 **Propozycje grafik (27.12):** dwie ikony (paszcza odkurzacza, czarna dziura) i dwie miniatury w `swiat/armia/grafika/`, ułożone z modeli gry. Zalecam na start ikonę z paszczą i obie miniatury. Gotowe jest też piętnaście ikon do sklepu, po jednej na każdy karnet i produkt.
 

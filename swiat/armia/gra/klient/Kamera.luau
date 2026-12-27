@@ -9,6 +9,7 @@ local cel, patrz = Vector3.new(0, 20, 50), Vector3.zero
 local trz, trzT, fovK, t = 0, 0, 0, 0
 local POLE = 62
 K.boss = 0 -- 0..1: kamera dalej i wyżej przy Królu
+K.rzad = 999 -- odległość najbliższego żywego rzędu: kamera staje przed nim, choćby kot wybiegł dalej
 K.wyzej = 0 -- o ile wyżej patrzy: przy samym Królu podnosi wzrok, żeby jego twarz nie chowała się za paskiem życia
 local NAJBLIZEJ = 184 -- przy Królu kamera nie podjeżdża bliżej, żeby koty pod zderzakiem nie znikały za kartami
 
@@ -47,7 +48,8 @@ function K.krok(dt: number, p: Vector3?, x0: number)
 		-- na wąskim ekranie patrzymy z trochę większej wysokości
 		local b = K.boss
 		local dx = (p.X - x0) * 0.55
-		local z = if b > 0.3 then max(p.Z, -NAJBLIZEJ) else p.Z
+		local z = max(p.Z, -(K.rzad - 3))
+		if b > 0.3 then z = max(z, -NAJBLIZEJ) end
 		local ce = Vector3.new(x0 + dx, 19 + b * 16, z + 25 + b * 24)
 		local pa = Vector3.new(x0 + dx * 0.75, 3 - b * 3 + K.wyzej, z - 13 - b * 5)
 		if K.odNowa then cel, patrz, K.odNowa = ce, pa, false end

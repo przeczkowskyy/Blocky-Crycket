@@ -13,6 +13,54 @@ local folder = Instance.new("Folder")
 folder.Name = "ArmiaBohaterowie"
 folder.Parent = workspace
 
+-- pasek nad własnym kotem: widać go dopiero, gdy ktoś go uderzy; znokautowany liczy sekundy do wstania
+local pas
+local function pasek()
+	local Zas = require(script.Parent.Zasoby) :: any
+	local b = Instance.new("BillboardGui")
+	b.Name, b.Size, b.AlwaysOnTop, b.LightInfluence, b.ResetOnSpawn, b.Enabled = "ArmiaZycie", UDim2.fromScale(7, 2.6), true, 0, false, false
+	local a = Instance.new("Attachment")
+	a.Parent = E.baza
+	b.Adornee = a
+	local tor = Instance.new("Frame")
+	tor.Size, tor.Position, tor.BackgroundColor3, tor.BorderSizePixel = UDim2.fromScale(0.8, 0.26), UDim2.fromScale(0.1, 0.7), Color3.fromHex("#2A1633"), 0
+	Instance.new("UICorner", tor).CornerRadius = UDim.new(0.5, 0)
+	tor.Parent = b
+	local w = Instance.new("Frame")
+	w.Size, w.Position, w.BackgroundTransparency = UDim2.new(1, -4, 1, -4), UDim2.fromOffset(2, 2), 1
+	w.Parent = tor
+	local p = Instance.new("Frame")
+	p.Size, p.BackgroundColor3, p.BorderSizePixel = UDim2.fromScale(1, 1), Color3.fromHex("#62DB5E"), 0
+	Instance.new("UICorner", p).CornerRadius = UDim.new(0.5, 0)
+	p.Parent = w
+	local t = Instance.new("TextLabel")
+	t.Size, t.BackgroundTransparency, t.FontFace, t.TextScaled, t.TextColor3, t.Text, t.Visible = UDim2.fromScale(1, 0.95), 1, Zas.czcionka, true, Color3.fromHex("#FFB0BC"), "", false
+	local s = Instance.new("UIStroke")
+	s.Color, s.Thickness, s.Parent = Color3.fromHex("#2A1633"), 2.5, t
+	t.Parent = b
+	b.Parent = ja:WaitForChild("PlayerGui")
+	return { b = b, a = a, tor = tor, p = p, t = t, wid = 0 }
+end
+-- hp 0..1, ko = sekundy do wstania
+function H.zycie(hp: number, ko: number, dt: number)
+	local h = H.moj
+	if not h or not h.poz then return end
+	pas = pas or pasek()
+	if hp < (pas.hp or 1) - 0.005 then pas.wid = 2.5 end
+	pas.hp = hp
+	pas.wid = if hp >= 0.999 and ko <= 0 then 0 else math.max(0, pas.wid - dt)
+	local widac = ko > 0 or pas.wid > 0 or hp < 0.45
+	if pas.b.Enabled ~= widac then pas.b.Enabled = widac end
+	if not widac then return end
+	pas.a.WorldPosition = h.poz + V3(0, 5.4, 0)
+	pas.tor.Visible, pas.t.Visible = ko <= 0, ko > 0
+	if ko > 0 then pas.t.Text = "OUCH! " .. math.ceil(ko)
+	else
+		pas.p.Size = UDim2.fromScale(math.max(0.03, hp), 1)
+		pas.p.BackgroundColor3 = if hp < 0.35 then Color3.fromHex("#FF5668") elseif hp < 0.65 then Color3.fromHex("#FFC23D") else Color3.fromHex("#62DB5E")
+	end
+end
+function H.bezZycia() if pas then pas.b.Enabled, pas.wid, pas.hp = false, 0, 1 end end
 local function usun(plr)
 	local h = H.l[plr]
 	if h then h.kot:zniszcz(); if h.tab then h.tab:Destroy() end; H.l[plr] = nil; if H.moj == h then H.moj = nil end end

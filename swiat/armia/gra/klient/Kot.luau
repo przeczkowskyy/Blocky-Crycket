@@ -150,6 +150,7 @@ function Kot:krok(dt: number, cf: CFrame, lista, cele)
 			x = w[c.nr].Rotation + (w[c.nr] * c.baza.Position)
 			if c.dod == "Orbita" then x = CFrame.new(x.Position) * CFrame.Angles(0.24, t * 1.1, 0)
 			elseif c.dod == "Dysk" then x = CFrame.new(x.Position) * CFrame.Angles(0.2, -t * 2, 0)
+			elseif c.dod == "Skrzydla" then x *= CFrame.Angles(sin(t * 42) * 0.3, 0, 0)
 			elseif c.dod == "Ogniki" then x = CFrame.new(x.Position + Vector3.new(0, sin(t * 2.4) * 0.16, 0)) * CFrame.Angles(0, t * 0.9, 0)
 			elseif c.dod == "Plomien" then x = x * CFrame.new(0, 0, 0) end
 			if c.dod == "Plomien" then c.p.Size = c.size * Vector3.new(1, 1, 0.85 + 0.3 * math.abs(sin(t * 31))) * mn end

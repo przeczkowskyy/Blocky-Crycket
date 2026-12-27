@@ -8,8 +8,11 @@ import { IKONY } from './ikony.js';
 import { WROGOWIE2 } from './lazienka_wrogowie.js';
 import { SWIAT2 } from './lazienka_swiat.js';
 import { KOTY2, PUDLA2 } from './koty2.js';
-Object.assign(KOTY, KOTY2); // na końcu, żeby losowe drobiazgi starych kotów się nie zmieniły
-const RZ = { RZECZY: { ...RZECZY, ...KUCHNIA, ...Object.fromEntries(Object.entries(IKONY).map(([n, f]) => ['i_' + n, f])), ...WROGOWIE2, ...SWIAT2, ...PUDLA2 } };
+import { KOTY3 } from './koty3.js';
+import { WROGOWIE3 } from './wrogowie3.js';
+import { SWIAT3 } from './swiaty3.js';
+Object.assign(KOTY, KOTY2); Object.assign(KOTY, KOTY3); // na końcu, żeby losowe drobiazgi starych kotów się nie zmieniły
+const RZ = { RZECZY: { ...RZECZY, ...KUCHNIA, ...Object.fromEntries(Object.entries(IKONY).map(([n, f]) => ['i_' + n, f])), ...WROGOWIE2, ...SWIAT2, ...PUDLA2, ...WROGOWIE3, ...SWIAT3 } };
 
 const R = new THREE.WebGLRenderer({ canvas: document.getElementById('c'), antialias: true, preserveDrawingBuffer: true }); R.toneMapping = THREE.NeutralToneMapping; R.shadowMap.enabled = true;
 const S = new THREE.Scene(); S.background = new THREE.Color('#CFEAE6'); S.add(new THREE.HemisphereLight('#EAF7FF', '#E2A673', 1.5)); const sun = new THREE.DirectionalLight('#FFEBC8', 2.6); sun.position.set(20, 46, 34); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); for (const [k, v] of Object.entries({ left: -60, right: 60, top: 60, bottom: -60, far: 160 })) sun.shadow.camera[k] = v; S.add(sun);
@@ -74,4 +77,4 @@ window.ikona = (typ, id, px, o = {}) => {
   napisy.textContent = ''; R.setPixelRatio(1); R.setSize(px, px, false); R.render(S, C); const url = R.domElement.toDataURL('image/png'); S.background = tlo; fl.visible = true; R.shadowMap.enabled = true; return url;
 };
 window.PK = { THREE, S, W, C, R, fl, T, zloz, postaw, kot, KOTY, RZECZY: RZ.RZECZY, KLIPY, los0, jakosc, napisy }; // dla plakat.js
-window.listy = () => ({ koty: Object.keys(KOTY).filter(n => !KOTY2[n]), koty2: Object.keys(KOTY2), pudla2: Object.keys(PUDLA2), rzeczy: Object.keys(RZECZY), kuchnia: Object.keys(KUCHNIA), ikony: Object.keys(IKONY).map(n => 'i_' + n), wrogowie2: Object.keys(WROGOWIE2), swiat2: Object.keys(SWIAT2) }); window.gotowe = true;
+window.listy = () => ({ koty: Object.keys(KOTY).filter(n => !KOTY2[n] && !KOTY3[n]), koty3: Object.keys(KOTY3), wrogowie3: Object.keys(WROGOWIE3), swiat3: Object.keys(SWIAT3), koty2: Object.keys(KOTY2), pudla2: Object.keys(PUDLA2), rzeczy: Object.keys(RZECZY), kuchnia: Object.keys(KUCHNIA), ikony: Object.keys(IKONY).map(n => 'i_' + n), wrogowie2: Object.keys(WROGOWIE2), swiat2: Object.keys(SWIAT2) }); window.gotowe = true;

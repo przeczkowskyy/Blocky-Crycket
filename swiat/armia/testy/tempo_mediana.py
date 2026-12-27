@@ -16,4 +16,4 @@ f = lambda i: ''.join('%7s' % (('%.0f' % st.median([x[i] for x in v if x])) if s
 print('minut:' + f(0)); print('czas :' + f(1)); print('poraz:' + f(2)); print('doszlo:' + ''.join('%6d' % sum(x is not None for x in v) for v in b.values()))
 sk = [int(re.search(r'skrzynki (\d+)', o)[1]) for o in w]; ba = [int(re.search(r'baza (\d+)', o)[1]) for o in w]
 print('skrzynek (mediana)', st.median(sk), ' baza na koniec', sorted(ba))
-print(w[0].split('\n')[1][:420])
+print(w[0].split('\n')[1][:420]); print('\n'.join(w[0].split('\n')[2:4]))

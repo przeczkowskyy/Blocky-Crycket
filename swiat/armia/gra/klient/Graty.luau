@@ -30,6 +30,24 @@ local RODZAJE = {
 	krem = { s = 0.42, pyl = "pop", kolor = hex("#FFF3F7"), dzwiek = "plucie", tempo = 1.2 },
 	zel = { s = 0.42, pyl = "banki", kolor = hex("#7FE3FF"), dzwiek = "plusk", tempo = 1.2 },
 	kubek_szczotek = { s = 0.44, pyl = "gwiazdki", dzwiek = "lup", tempo = 1.6 },
+	-- ogród
+	mala_doniczka_o = { s = 0.44, pyl = "pop", kolor = hex("#8C5A33"), dzwiek = "lup", tempo = 1.4 },
+	zoladz_o = { s = 0.42, pyl = "pop", kolor = hex("#C98A4B"), dzwiek = "lup", tempo = 1.7 },
+	plasterek_o = { s = 0.5, pyl = "woda", kolor = hex("#FF6E80"), dzwiek = "plusk", tempo = 1.3 },
+	nasiona_o = { s = 0.46, pyl = "pop", kolor = hex("#FFD23A"), dzwiek = "szelest", tempo = 1.1 },
+	szyszka_o = { s = 0.44, pyl = "pop", kolor = hex("#B9773F"), dzwiek = "szelest", tempo = 1.4 },
+	lopatka_o = { s = 0.42, pyl = "trafienie", dzwiek = "puszka", tempo = 1.3 },
+	marchewka_o = { s = 0.42, pyl = "pop", kolor = hex("#FF8A3D"), dzwiek = "plucie", tempo = 1.2 },
+	biedronka_o = { s = 0.48, pyl = "gwiazdki", dzwiek = "boing", tempo = 1.6 },
+	-- gabinet weterynarza
+	kapsulka_w = { s = 0.44, pyl = "pop", kolor = hex("#FF4F93"), dzwiek = "plucie", tempo = 1.5 },
+	rybka_w = { s = 0.48, pyl = "pop", kolor = hex("#DDA05E"), dzwiek = "szelest", tempo = 1.3 },
+	plaster_w = { s = 0.42, pyl = "pop", kolor = hex("#F1D2A2"), dzwiek = "pop", tempo = 1.2 },
+	rolka_w = { s = 0.5, pyl = "pop", kolor = Color3.new(1, 1, 1), dzwiek = "szelest", tempo = 1.6 },
+	myszka_w = { s = 0.44, pyl = "gwiazdki", dzwiek = "boing", tempo = 1.7 },
+	lizak_w = { s = 0.38, pyl = "pop", kolor = hex("#FF7AC8"), dzwiek = "lup", tempo = 1.3 },
+	puszeczka_w = { s = 0.42, pyl = "trafienie", dzwiek = "puszka", tempo = 1.3 },
+	syropek_w = { s = 0.44, pyl = "woda", kolor = hex("#8A4FD0"), dzwiek = "plusk", tempo = 1.2 },
 }
 local ZWYKLY = { s = 0.42, pyl = "pop", dzwiek = "pop", tempo = 1 }
 local TEKSTY = { "OOPS!", "NOT ME!", "SORRY!", "NOT SORRY!", "CRASH!", "CLINK!", "IT FELL!", "BONK!", "WHO DID THAT?", "YEET!" }
@@ -50,19 +68,20 @@ function G.nowe(x0: number, etap: number, rodzic: Instance, wlasny: boolean, zlo
 	if zloty and wlasny then
 		local w = M.rzecz("puszka", 0.62, rodzic, 2)
 		local poz = V3(x0 + zloty.b, 0, -zloty.p)
-		-- słup światła i napis widać z drugiego końca toru
+		-- słup światła widać z daleka, a z bliska podskakuje nad puszką jej ikona
 		local s = Instance.new("Part")
 		s.Shape, s.Anchored, s.CanCollide, s.CanQuery, s.CanTouch, s.CastShadow = Enum.PartType.Cylinder, true, false, false, false, false
 		s.Material, s.Color, s.Transparency, s.Size = Enum.Material.Neon, hex("#FFE46B"), 0.72, V3(46, 3.2, 3.2)
 		s.CFrame = CF(poz + V3(0, 23, 0)) * ANG(0, 0, math.pi / 2)
 		s.Parent = rodzic
 		local b = Instance.new("BillboardGui")
-		b.Size, b.StudsOffsetWorldSpace, b.AlwaysOnTop, b.LightInfluence, b.MaxDistance = UDim2.fromOffset(190, 46), V3(0, 8.5, 0), true, 0, 400
+		b.Size, b.StudsOffsetWorldSpace, b.AlwaysOnTop, b.LightInfluence, b.MaxDistance = UDim2.fromOffset(70, 70), V3(0, 8, 0), true, 0, 105
 		local a = Instance.new("Attachment")
 		a.WorldPosition, a.Parent = poz, E.baza
 		b.Adornee, b.Parent = a, rodzic
-		U.tekst(b, "JACKPOT!", 34, { kolor = hex("#FFE46B") })
-		g.zloty = { w = w, poz = poz, t = 0, isk = 0, dod = { s, b, a } }
+		local ik = U.ikona(b, "i_lapa", { size = UDim2.fromScale(0.8, 0.8), pos = UDim2.fromScale(0.5, 0.5), kotw = Vector2.new(0.5, 0.5) })
+		ik.Rotation, ik.ImageColor3 = 180, hex("#FFE46B")
+		g.zloty = { w = w, poz = poz, t = 0, isk = 0, slup = s, ik = ik, dod = { s, b, a } }
 	end
 	return g
 end
@@ -91,7 +110,7 @@ function G:pekly(numery, cel, naRybke)
 				if r.pyl ~= "pop" and r.pyl ~= "banka" then E.pyl(r.pyl, z, { skala = 1.4, kolor = r.kolor }) end
 				Dz.graj(r.dzwiek, { tempo = r.tempo * (0.9 + rnd() * 0.25), glosnosc = 0.7, co = 0.04 })
 				if k == 1 then K.wstrzasnij(0.45, 0.12) end
-				if rnd() < 0.3 then E.napis(z + V3(0, 3, 0), TEKSTY[rnd(#TEKSTY)], { kolor = hex("#FFF3DC"), wielkosc = 27, czas = 0.85, wznos = 5 }) end
+				if rnd() < 0.3 then E.napis(z + V3(0, 3, 0), TEKSTY[rnd(#TEKSTY)], { waga = 1, kolor = hex("#FFF3DC"), wielkosc = 27, czas = 0.85, wznos = 5 }) end
 				if cel then E.rybki(z, 1, cel, naRybke) end
 			end
 		end
@@ -115,8 +134,17 @@ function G:krok(dt: number, teraz: number, lista, cele)
 		z.t += dt
 		z.isk -= dt
 		if z.isk <= 0 then z.isk = 0.35; E.pyl("zloto", z.poz + V3((rnd() - 0.5) * 5, 1 + rnd() * 3, (rnd() - 0.5) * 4), { ile = 0.6 }) end
+		-- z bliska słup znika, bo zasłaniałby pół ekranu
+		local d = (workspace.CurrentCamera.CFrame.Position - z.poz) * V3(1, 0, 1)
+		z.slup.Transparency = 1 - 0.28 * math.clamp((d.Magnitude - 24) / 45, 0, 1)
+		z.ik.Position = UDim2.fromScale(0.5, 0.5 + math.sin(z.t * 6) * 0.12)
 		M.ustaw(z.w, CF(z.poz + V3(0, 0.6 + math.abs(math.sin(z.t * 3)) * 1.1, 0)) * ANG(0, z.t * 1.6, 0), lista, cele)
 	end
+end
+-- koniec walki: łapa i słup światła nie wiszą nad oknem wyniku
+function G:koniec()
+	local z = self.zloty
+	if z and not z.padl then for _, x in z.dod do if x:IsA("BillboardGui") then x.Enabled = false elseif x == z.slup then x.Parent = nil end end end
 end
 -- najbliższy grat w zasięgu pazurów (samo machanie kota gracza)
 function G:obok(poz: Vector3, r: number): boolean

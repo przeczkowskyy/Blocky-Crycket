@@ -67,7 +67,7 @@ end
 -- Koty z rzeczą w prawej łapie: gdy się cieszą, czarują albo lecą, ta łapa zostaje z boku, a rzecz celuje w górę i na zewnątrz.
 -- Bez tego patelnia, miecz albo trójząb zasłaniały pyszczek i wchodziły w czapkę.
 local KIJ = { wizard = 0.64, triton = 0.3, mermaid = 0.3 } -- kij trzymany w połowie, wzdłuż łapy: wychylenie na zewnątrz
-local RZECZ = { chef = true, ninja = true, bucket = true, knight = true, towel = true, angel = true } -- trzymana za koniec, w poprzek łapy
+local RZECZ = { chef = true, ninja = true, bucket = true, knight = true, towel = true, angel = true, nurse = true, splash = true, queen = true, alien = true, skeleton = true, doctor = true, pharaoh = true } -- trzymana za koniec, w poprzek łapy
 local ZRZECZA = { wiwat = true, skok = true, spadanie = true, czar = true }
 local RUA, RLA, RH = Sz.nr.RightUpperArm, Sz.nr.RightLowerArm, Sz.nr.RightHand
 -- przedramię: koniec rzeczy idzie w górę i na zewnątrz, a jej wierzch (jajko na patelni, płaz miecza) patrzy na kamerę

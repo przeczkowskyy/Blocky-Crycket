@@ -6,6 +6,18 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-27 15:16 · Claude Code u Karola (Kocia armia: wersja 108, 50 baz, dziesięciu bossów, tryb bez końca, zakupy za Robuxy; w Blocky & Crycket nic się nie zmieniło)
+- **Zlecenie Karola po graniu (D-359):** nowy wygląd, różne role kotów, więcej bossów, Robuxy i coś po zakończeniu gry.
+- **Wygląd:** ramki z kartonu, taśmy i przyciski z uszami. Dwa arkusze z Higgsfield, 1,5 kredytu.
+- **Walka:** siedem ról kotów, słabości wież (x2), łączenie w MEGA i GIGA, 34 pary przyjaciół, mali bossowie.
+- **Nowe światy:** ogród i klinika weterynarza, pięciu nowych bossów, 12 nowych kotów, dwa nowe pudła.
+- **Endless Dream:** piętra bez końca z wyborem mocy i rankingiem tygodnia.
+- **Zakupy:** 5 karnetów i 10 produktów założonych w Roblox, wszystkie na sprzedaż.
+- **Naprawione:** szczęście powyżej 2,6 raza nic nie dawało; śpiące koty od bazy 20 zarabiały prawie nic; kamera uciekała w chwili śmierci bossa.
+- **Sprawdzone:** testy walki, zapisu, snu, układów i zakupów; bot od zera na symulowanym telefonie; testowy zakup w Studio.
+- **Niesprawdzone:** prawdziwy zakup w opublikowanej grze, dwie prawdziwe osoby naraz, prawdziwy telefon.
+- **Pliki:** `swiat/armia/`, [[Kocia armia]], [[Rejestr decyzji]], [[Zadania]].
+
 ## 2026-12-27 14:40 · Claude Code u Karola (marketing: serial stoi, propozycja próby pięciu krótkich filmów; w grze nic się nie zmieniło)
 - **Karol na czacie:** „Posty nasze się chyba nie przyjmują”.
 - **Liczby z 14:30:** odcinek 1 ma 29 100 wyświetleń (po płatnej promocji) i 19 polubień, odcinek 2 ma 624, odcinek 3 ma 168. Od 0:54 przybyły razem 2 wyświetlenia.

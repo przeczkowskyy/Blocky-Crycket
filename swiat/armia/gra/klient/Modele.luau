@@ -4,15 +4,16 @@ local RS = game:GetService("ReplicatedStorage")
 local ContentProvider = game:GetService("ContentProvider")
 local DM = require(script.Parent.DaneModeli) :: any
 local D = require(RS:WaitForChild("Armia"):WaitForChild("Dane"))
--- drugi świat ma osobny plik z danymi (narzedzia/lazienka.py)
-local lazienka = script.Parent:FindFirstChild("DaneLazienki")
-if lazienka then
-	for _, kat in { "rzeczy", "kuchnia" } do for id, d in (require(lazienka) :: any)[kat] do DM[kat][id] = d end end
-end
--- koty z dwóch późniejszych pudeł (narzedzia/koty2.py)
-local koty2 = script.Parent:FindFirstChild("DaneKotow2")
-if koty2 then
-	for _, kat in { "koty", "armia", "rzeczy" } do for id, d in (require(koty2) :: any)[kat] or {} do DM[kat][id] = d end end
+-- każda następna paczka modeli ma osobny plik z danymi: łazienka, koty z późniejszych pudeł, bossowie, ogród i gabinet
+for _, plik in { "DaneLazienki", "DaneKotow2", "DaneKotow3", "DaneKotow4", "DaneWrogow3", "DaneSwiatow3" } do
+	local m = script.Parent:FindFirstChild(plik)
+	if m then
+		local q = require(m) :: any
+		for _, kat in { "koty", "armia", "rzeczy", "kuchnia", "czuby", "wyloty" } do
+			DM[kat] = DM[kat] or {}
+			for id, d in q[kat] or {} do DM[kat][id] = d end
+		end
+	end
 end
 -- kot albo pudło bez modelu pożycza cudzy, żeby gra nigdy nie stanęła
 for _, id in D.kolejnosc do

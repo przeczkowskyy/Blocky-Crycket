@@ -30,6 +30,7 @@ local chron = false -- wielkiej odsłony nie da się przypadkiem przeskoczyć do
 local TLA = {
 	karton = { "#A6EBCB", "#2FA58A", "#74CDAA", "#FFF3DC" }, puszka = { "#5CC8FF", "#2F6FE0", "#4FA3D9", "#FFFFFF" }, zabawki = { "#FF8AD0", "#8A3DE0", "#E878BC", "#FFE46B" },
 	sejf = { "#FFD45C", "#A8232F", "#A32636", "#FFC23D" }, bomba = { "#9FF0F0", "#3F7FE8", "#59C9C4", "#FFFFFF" }, kosmos = { "#4B2AB8", "#0D0620", "#3A1E6B", "#7B4DFF" },
+	donica = { "#B9EEFF", "#3FA9F0", "#86D35C", "#FFF3DC" }, transporterek = { "#4B2A86", "#0B0616", "#43306E", "#9CFF6B" },
 	lodowka = { "#22356E", "#070B1E", "#2B3F78", "#8FD8FF" }, polka = { "#FFF3B0", "#FFC23D", "#FFD877", "#FFF3DC" },
 }
 -- podest z gładkiej siatki krążka
@@ -114,7 +115,7 @@ local function budujGui()
 	e.klik = n("TextButton", { Size = UDim2.fromScale(1, 1), Text = "", BackgroundTransparency = 1, ZIndex = 1, AutoButtonColor = false }, gui)
 	e.klik.Activated:Connect(function() O.dotknij() end)
 	e.siatka = n("Frame", { Size = UDim2.fromOffset(780, 340), Position = UDim2.fromScale(0.5, 0.47), AnchorPoint = Vector2.new(0.5, 0.5), ZIndex = 4 }, gui)
-	n("UIGridLayout", { CellSize = UDim2.fromOffset(176, 160), CellPadding = UDim2.fromOffset(14, 14), HorizontalAlignment = Enum.HorizontalAlignment.Center, VerticalAlignment = Enum.VerticalAlignment.Center, SortOrder = Enum.SortOrder.LayoutOrder }, e.siatka)
+	n("UIGridLayout", { CellSize = UDim2.fromOffset(124, 172), CellPadding = UDim2.fromOffset(12, 14), HorizontalAlignment = Enum.HorizontalAlignment.Center, VerticalAlignment = Enum.VerticalAlignment.Center, SortOrder = Enum.SortOrder.LayoutOrder }, e.siatka)
 end
 function O.dotknij() if not chron then pomin = true end end
 local WSZYSTKIE = #D.kolejnosc * #D.odmiany
@@ -174,7 +175,8 @@ local function noweP(id: string, cf: CFrame, s: number?)
 	-- kości, których model nie ma, dostają atrapę: brak części nie zatrzyma przedstawienia
 	return { w = w, cf = cf, id = id, k = setmetatable({}, { __index = function(_, n) return w.kosci[n] or {} end }), dod = {} }
 end
-local SKALA_P = { karton = 1.15, sejf = 0.92, bomba = 0.8, lodowka = 1.1 }
+local SKALA_P = { karton = 1.15, sejf = 0.92, bomba = 0.8, lodowka = 1.1, donica = 1, transporterek = 0.95 }
+local WYSOKIE = { lodowka = true, bomba = true, donica = true, transporterek = true } -- kamera patrzy wyżej, żeby tablica z szansą nie zasłaniała pudła
 local function usunP(b)
 	if not b then return end
 	M.zniszcz(b.w)
@@ -491,6 +493,199 @@ OTWARCIE.lodowka = function(b, r, kol)
 	e.pro.ImageTransparency = 0.62
 end
 
+-- 8. doniczka: robi salto, konewka podlewa, kiełek strzela w górę, a na nim puchnie pąk w kolorze rzadkości
+local SKOK_P = {} -- co robi pudło przy każdym skoku tablicy szans: fn(pudło, który skok, ile skoków)
+local GLEBA = -3.6 -- tak nisko kiełek jest schowany w ziemi
+WEJSCIE.donica = function(b)
+	b.wys = GLEBA
+	b.k.Kielek.t = CF(0, GLEBA, 0)
+	Dz.graj("spada", { tempo = 1.1 })
+	ruch(0.44, function(u) b.cf = CF(SC + V3(0, 3.3 + 27 * (1 - u * u), 0)) * ANG(0, 0, (1 - u) * pi * 3) * CF(0, -3.3, 0) end)
+	Dz.graj("drewno", { tempo = 0.65 })
+	Dz.graj("laduj", { tempo = 0.9 })
+	tup(1.2)
+	E.pyl("kurz", SC + V3(0, 6.6, 0), { skala = 1.3, kolor = hex("#8A5A3C") })
+	-- tańczy na brzegu dna jak moneta, coraz szybciej i coraz niżej
+	ruch(0.62, function(u)
+		local a, s = u * u * pi * 6, 0.24 * (1 - u)
+		b.cf = CF(SC + V3(0, s * 3, 0)) * ANG(cos(a) * s, 0, sin(a) * s)
+	end)
+end
+SKOK_P.donica = function(b, i: number, ile: number)
+	-- z każdym skokiem szansy kiełek wychyla się z ziemi
+	if not b.wys then return end
+	b.wys = GLEBA * (1 - i / ile * 0.55)
+	Dz.graj("pop", { tempo = 0.8 + i * 0.12, glosnosc = 0.4, co = 0 })
+	E.pyl("kurz", SC + V3(0, 6.6, 0), { ile = 0.5, skala = 0.8, kolor = hex("#8A5A3C") })
+	b.krok = function() local c = b.wysT or GLEBA; c += (b.wys - c) * 0.25; b.wysT = c; b.k.Kielek.t = CF(0, c, 0) * ANG(0, 0, sin(teraz * 17) * 0.08) end
+end
+local PLATKI = 9
+OTWARCIE.donica = function(b, r, kol)
+	b.krok = nil
+	local barwa = kol or hex("#FF9AC4")
+	-- konewka przylatuje, przechyla się i leje; po każdym łyku kiełek podskakuje wyżej
+	local ko = dodaj(b, "konewka_o", CF(SC + V3(16, 30, 2)), 0.42)
+	local gdzie, PRZOD = V3(8, 8.7, 1.8), ANG(0, pi, 0) -- dziobek w lewo, nad doniczkę
+	Dz.graj("wiatr", { tempo = 1.5, glosnosc = 0.5 })
+	ruch(0.34, function(u) ko.cf = CF(SC + V3(18, 26, 2):Lerp(gdzie, wygl(u))) * ANG(0, 0, 0.5 * wygl(u)) * PRZOD end)
+	local od = b.wysT or b.wys or 0
+	for i = 1, 3 do
+		Dz.graj("woda", { tempo = 0.85 + i * 0.15, co = 0 })
+		local a, c = od * (1 - (i - 1) / 3), od * (1 - i / 3)
+		ruch(0.36, function(u, dt)
+			ko.cf = CF(SC + gdzie + V3(0, sin(u * pi) * 0.5, 0)) * ANG(0, 0, 0.5 + sin(u * pi) * 0.24) * PRZOD
+			if rnd() < dt * 34 then E.pyl("deszcz", SC + V3(2.4 + rnd() * 0.9, 9.5, 1.7), { kier = V3(-0.4, -1, 0), ile = 0.8, skala = 1.3 }) end
+			local s = spr(u)
+			b.k.Kielek.t = CF(0, a + (c - a) * s, 0) * ANG(0, 0, sin(u * 21) * 0.16 * (1 - u))
+			b.cf = CF(SC) * ANG(0, 0, sin(u * 26) * 0.03 * i * (1 - u))
+			b.f = 1 + 0.05 * sin(u * pi)
+		end)
+		Dz.graj("boing", { tempo = 0.95 + i * 0.2, co = 0 })
+		E.pyl("woda", SC + V3(0, 7, 0), { skala = 1.1 })
+		E.pyl("leczenie", SC + V3(0, 9, 0), { ile = 0.8 })
+		Kam.wstrzasnij(0.15 + i * 0.12, 0.12)
+	end
+	b.f = nil
+	for _, c in b.w.cz do c.p.Size = c.size end
+	ruch(0.2, function(u) ko.cf = CF(SC + gdzie + V3(u * u * 18, u * 14, 0)) * ANG(0, 0, 0.5 - u) * PRZOD end)
+	-- pąk: środek świeci, a płatki dopiero trzymają go w środku
+	local czub = V3(0, 9.3, 0.2)
+	local ser = kula(b, 0.1, barwa:Lerp(Color3.new(1, 1, 1), 0.55), 0, SC + czub)
+	ser.p.Material = Enum.Material.Neon
+	local pl = {}
+	for i = 1, PLATKI do
+		local p = Instance.new("Part")
+		p.Anchored, p.CanCollide, p.CanQuery, p.CanTouch, p.CastShadow, p.Material = true, false, false, false, false, Enum.Material.SmoothPlastic
+		p.Color = if i % 3 == 0 then barwa:Lerp(Color3.new(1, 1, 1), 0.35) elseif i % 3 == 1 then barwa else barwa:Lerp(Color3.new(1, 1, 1), 0.16)
+		n("SpecialMesh", { MeshType = Enum.MeshType.Sphere }, p)
+		p.Parent = scena
+		table.insert(b.dod, { p = p })
+		pl[i] = p
+	end
+	-- s = wielkość pąka, o = na ile się otworzył (0 zamknięty, 1 płasko)
+	local function paczek(s: number, o: number, bok: number)
+		for i, p in pl do
+			local a = i / PLATKI * pi * 2
+			p.Size = V3(2.5, 4.9, 0.9) * s
+			p.CFrame = CF(SC + czub) * ANG(0, 0, bok) * ANG(0, a, 0) * CF(0, 0, -(0.75 + o * 0.7) * s) * ANG(0.16 - o * 1.75 - (i % 2) * 0.12 * o, 0, 0) * CF(0, 2.15 * s, 0)
+		end
+		local q = (1.25 + o * 0.7) * s
+		ser.p.Size, ser.p.CFrame = V3(q, q, q) * 2, CF(SC + czub + V3(0, 1.5 * s, 0))
+	end
+	Dz.graj("narasta", { tempo = 1.15 })
+	e.sw.Color = barwa
+	ruch(0.8 + r * 0.07, function(u, dt)
+		local s = 0.1 + 0.95 * spr(clamp(u / 0.9, 0, 1)) + abs(sin(u * 17)) * 0.05
+		paczek(s, 0, sin(u * 24) * 0.13 * (0.4 + u))
+		b.k.Kielek.t = ANG(0, 0, sin(u * 24) * 0.1 * (0.4 + u))
+		b.cf = CF(SC) * ANG(sin(u * 63) * 0.02 * (1 + u * 2), 0, sin(u * 51) * 0.025 * (1 + u * 2))
+		e.sw.Brightness = 0.7 + u * 1.6
+		kam.cel = SC + V3(0, 6.9 + 2.6 * wygl(min(1, u * 1.6)), 0) -- pąk nie chowa się pod tablicą
+		Kam.wstrzasnij(0.1 + u * 0.7, 0.1)
+		if rnd() < dt * 20 then E.pyl("pylek", SC + czub + V3((rnd() - 0.5) * 7, rnd() * 4, 1), { kolor = barwa, ile = 2, skala = 1.6 }) end
+	end)
+	-- mgnienie ciszy i kwiat
+	Dz.graj("wdech", { tempo = 1.3, co = 0 })
+	ruch(0.18, function(u) paczek(1.05 - 0.22 * wygl(u), 0, 0) end)
+	Dz.graj("sprezyna", { co = 0 })
+	Dz.graj("bum", { tempo = 0.85 })
+	Kam.kop(7)
+	E.pyl("platki", SC + czub, { ile = 9, kolor = barwa, skala = 1.5 })
+	E.pyl("gwiazdozbior", SC + czub + V3(0, 2, 0), { kolor = barwa, ile = 1.2 })
+	E.pyl("swiatlo", SC + czub + V3(0, 1, 1), { skala = 1.6, kolor = barwa:Lerp(Color3.new(1, 1, 1), 0.5) })
+	ruch(0.42, function(u) local s = spr(u); paczek(1.1 + 0.25 * s, s, 0); b.k.Kielek.t = CF(0, -0.7 * sin(u * pi), 0) end)
+end
+-- 9. transporterek: coś w środku skacze, patrzy, drapie, a potem kratka puszcza
+local function oko(b, x: number, y: number, z: number, m: number)
+	b.k.Oczy.t = CF(x, y, z)
+	local c = b.w.cz.Oczy
+	if c then
+		c.size0 = c.size0 or c.size
+		c.size = V3(c.size0.X, max(0.06, c.size0.Y * m), c.size0.Z)
+		c.p.Size = c.size
+	end
+end
+local function mruga(t: number): number return if t % 2.1 < 0.13 or (t % 6.3 > 0.26 and t % 6.3 < 0.38) then 0.08 else 1 end
+WEJSCIE.transporterek = function(b)
+	e.pro.ImageTransparency, e.blask.ImageTransparency = 0.9, 0.7
+	e.sw.Color, e.sw.Brightness = hex("#B6FF8F"), 0.45
+	for i = 1, 3 do
+		ruch(0.24, function(u)
+			local v = (i - 1 + u) / 3
+			b.cf = CF(SC + V3(15 * (1 - v), sin(u * pi) * 3.4, 0)) * ANG(0, -0.7 * (1 - v), sin(u * pi) * 0.3 * (if i % 2 == 0 then -1 else 1))
+			oko(b, sin(u * 9) * 0.7, sin(u * pi) * 0.9, 0, 1)
+		end)
+		Dz.graj("drewno", { tempo = 0.6 + i * 0.1, co = 0 })
+		tup(0.6)
+	end
+	b.cf = CF(SC)
+	-- rozgląda się: lewo, prawo, prosto na ciebie
+	local t0 = teraz
+	b.krok = function(t)
+		local q = t - t0
+		local x = if q < 0.35 then -1 elseif q < 0.7 then 1 else sin(t * 1.4) * 0.35
+		b.okoX = (b.okoX or 0) + (x - (b.okoX or 0)) * 0.3
+		oko(b, b.okoX, sin(t * 2.2) * 0.12, b.okoZ or 0, mruga(t))
+		if b.zryw then b.zryw *= 0.86; b.k.Kratka.t = ANG(0, -abs(sin(t * 38)) * b.zryw, 0) end
+	end
+	Dz.graj("ryk", { tempo = 1.9, glosnosc = 0.35 })
+	czekaj(0.8)
+end
+SKOK_P.transporterek = function(b, i: number)
+	-- przy każdym skoku szansy ktoś z drugiej strony szarpie kratką i podchodzi bliżej
+	b.zryw = 0.1 + min(0.3, i * 0.04)
+	b.okoZ = -min(1.4, i * 0.2)
+	Dz.graj("klik2", { tempo = 0.7 + i * 0.07, glosnosc = 0.7, co = 0 })
+end
+OTWARCIE.transporterek = function(b, r, kol)
+	b.krok = nil
+	local barwa = kol or hex("#9CFF6B")
+	-- patrzy ci w oczy i mruga raz, powoli
+	Dz.graj("cisza", { glosnosc = 0.6 })
+	ruch(0.26, function(u) oko(b, (b.okoX or 0) * (1 - u), 0, -1.4, 1) end)
+	ruch(0.3, function(u) oko(b, 0, 0, -1.4, max(0.06, abs(cos(u * pi)))) end)
+	-- pazury od środka
+	for i = 1, 3 + min(2, r // 3) do
+		Dz.graj("lapa", { tempo = 0.8 + i * 0.12, co = 0 })
+		Dz.graj("skrzyp", { tempo = 1.1 + i * 0.1, glosnosc = 0.6, co = 0 })
+		local st = if i % 2 == 0 then 1 else -1
+		E.pyl("pazur", SC + V3(st * 1.4 + (rnd() - 0.5) * 2, 3.4 + rnd() * 1.6, 4.9), { skala = 1.3, kolor = barwa:Lerp(Color3.new(1, 1, 1), 0.4) })
+		E.pyl("trafienie", SC + V3(st * 1.6, 3.6 + rnd() * 1.4, 4.4), { skala = 0.8, kolor = barwa })
+		ruch(0.2, function(u)
+			local q = sin(u * pi)
+			b.k.Kratka.t = ANG(0, -q * (0.18 + i * 0.09), 0)
+			oko(b, st * 0.9 * q, 0.5 * q, -1.2, 1)
+			b.cf = CF(SC + V3(0, q * (0.4 + i * 0.12), q * 0.5)) * ANG(-q * 0.1, 0, st * q * 0.1)
+			e.sw.Color, e.sw.Brightness = barwa, 0.5 + q * (0.6 + i * 0.4)
+		end)
+		tup(0.4 + i * 0.15)
+	end
+	-- cała skrzynka chodzi, spod kratki wali kolorowa mgła
+	Dz.graj("narasta", { tempo = 1.05 })
+	ruch(0.75 + r * 0.06, function(u, dt)
+		local s = 0.03 + u * 0.08
+		b.cf = CF(SC + V3(sin(u * 88) * u * 0.3, abs(sin(u * 33)) * u * 0.8, 0)) * ANG(sin(u * 71) * s, 0, sin(u * 83) * s)
+		b.k.Kratka.t = ANG(0, -abs(sin(u * 47)) * 0.3 * u, 0)
+		oko(b, sin(u * 40) * 0.8 * u, sin(u * 31) * 0.6 * u, -1.4, 1 + u * 0.3)
+		e.sw.Brightness = 0.6 + u * 2
+		Kam.wstrzasnij(0.2 + u * 1.1, 0.1)
+		if rnd() < dt * 22 then E.pyl("para", SC + V3((rnd() - 0.5) * 6, 1, 5), { skala = 0.4, ile = 0.25, kolor = barwa:Lerp(Color3.new(1, 1, 1), 0.45) }) end
+	end)
+	-- kratka puszcza i wali o bok skrzynki
+	Dz.graj("sejf", { tempo = 1.3 })
+	Dz.graj("bum", { tempo = 0.8 })
+	H.blysk(barwa, 0.2, 0.35)
+	Kam.kop(8)
+	for i = 1, 4 do E.pyl("para", SC + V3((i - 2.5) * 4.4, 0.4, 5), { skala = 0.5, ile = 0.35, kolor = barwa:Lerp(Color3.new(1, 1, 1), 0.4), kier = V3((i - 2.5) * 0.6, 0.1, 0.6) }) end
+	E.pyl("trafienie", SC + V3(2.6, 4, 5), { skala = 1.6, kolor = barwa })
+	ruch(0.42, function(u)
+		b.k.Kratka.t = ANG(0, -min(3, spr(u) * 2.7), 0)
+		oko(b, 0, 0.2, -1.4 - 0.6 * u, 1.3)
+		b.cf = CF(SC) * ANG(sin(u * pi) * 0.16, 0, 0)
+	end)
+	e.pro.ImageTransparency = 0.62
+end
+
 ------------------------------------------------------------------ inne wejścia i otwarcia
 -- losowane na zmianę ze stałymi, żeby to samo pudło nie grało w kółko tej samej scenki
 local INNE_W, INNE_O = {}, {}
@@ -546,7 +741,7 @@ function INNE_O.balon(b)
 		b.cf = CF(SC + V3(sin(u * 80) * 0.2, 0, 0)) * ANG(0, 0, sin(u * 71) * 0.06)
 	end)
 end
-local INNE = { karton = { { "zrzut", "slizg" }, { "wir", "balon" } }, puszka = { { "zrzut", "slizg" }, { "balon", "wir" } }, zabawki = { { "slizg" }, { "balon" } }, sejf = { {}, { "wir" } }, kosmos = { {}, { "balon" } } }
+local INNE = { karton = { { "zrzut", "slizg" }, { "wir", "balon" } }, puszka = { { "zrzut", "slizg" }, { "balon", "wir" } }, zabawki = { { "slizg" }, { "balon" } }, sejf = { {}, { "wir" } }, kosmos = { {}, { "balon" } }, donica = { { "slizg" }, {} }, transporterek = { { "zrzut" }, {} } }
 local ostatnieW, ostatnieO = {}, {}
 -- stałe pokazy pudła i te losowane; nigdy dwa razy z rzędu to samo
 local function pokaz(id: string, ktory: number, staly, inne, ostatnie)
@@ -606,8 +801,10 @@ local function tablica(x: number, rz: string, krok: ((number, number, Color3) ->
 		local k = kolorSzansy(s, if ost then rz else nil)
 		e.szansa.TextColor3 = k
 		e.tab.UIStroke.Color = k
-		e.znakS.Scale = 1.14 + i * 0.05
-		U.ruch(e.znakS, 0.18, { Scale = 1 + i * 0.03 }, Enum.EasingStyle.Back)
+		-- tablica ma szerokość napisu i rośnie najwyżej o jedną piątą: nie wchodzi pod przyciski Robloksa ani za górny brzeg
+		e.znak.Size = UDim2.fromOffset(floor(#txt * roz * 0.4) + 84, 108)
+		e.znakS.Scale = 1.12 + min(i, 6) * 0.04
+		U.ruch(e.znakS, 0.18, { Scale = 1 + min(i, 6) * 0.03 }, Enum.EasingStyle.Back)
 		e.znak.Rotation = (rnd() - 0.5) * (4 + i * 2)
 		U.ruch(e.znak, 0.2, { Rotation = 0 })
 		Dz.graj("skok", { tempo = 0.75 + i * 0.13, co = 0, glosnosc = 0.8 })
@@ -1062,6 +1259,10 @@ local function liczniki(w)
 	if w.ksiega then licznikKsiegi(w.ksiega - nowe) end
 	if w.licznik then licznikSzczescia(w.licznik, w.zloto) end
 end
+local function skokPudla(id: string)
+	local f = SKOK_P[id]
+	return if f then function(i: number, ile: number) if box then f(box, i, ile) end end else nil
+end
 local function jedno(w)
 	local x = w.koty[1]
 	local s = D.skrzynki[w.pudlo]
@@ -1070,14 +1271,14 @@ local function jedno(w)
 	przygotuj(x)
 	box = noweP(s.id, CF(SC + V3(0, 90, 0)), SKALA_P[s.id] or 1.05)
 	-- wysokie sceny: kamera patrzy wyżej, żeby tablica z szansą nie zasłaniała pudła
-	if s.id == "lodowka" or s.id == "bomba" then kam.cel = SC + V3(0, 6.9, 0) end
+	if WYSOKIE[s.id] then kam.cel = SC + V3(0, 6.9, 0) end
 	local wejdz = if staleSceny then WEJSCIE[s.id] else pokaz(s.id, 1, WEJSCIE, INNE_W, ostatnieW)
 	wejdz(box)
 	box.cf = if s.id == "bomba" then box.cf else CF(box.cf.Position) * (if s.id == "lodowka" then box.cf.Rotation else CFrame.identity)
 	if x.x5 then e.x5.Text = "10th BOX: 5x LUCK!"; Dz.graj("szczescie"); E.pyl("leczenie", SC + V3(0, 7, 1), { skala = 1.8, ile = 3 }) end
 	local rz = D.koty[x.kot].rzadkosc
 	local wlk = wielkosc(x)
-	local st = tablica(x.szansa, rz, nil, wlk, if w.kupiony then { "3", "2", "1" } else nil)
+	local st = tablica(x.szansa, rz, skokPudla(s.id), wlk, if w.kupiony then { "3", "2", "1" } else nil)
 	box.drz, kam.zbliz = (if wlk >= 4 then 0.15 + wlk * 0.06 else 0), if wlk >= 4 then 2.2 else 0
 	local otworz = if staleSceny then OTWARCIE[s.id] else pokaz(s.id, 2, OTWARCIE, INNE_O, ostatnieO)
 	otworz(box, st, kolorSzansy(x.szansa, rz))
@@ -1091,8 +1292,8 @@ local function wiele(w)
 	local ile = #w.koty
 	-- do pięciu pudeł: jeden rząd kart pod spodem, żeby pudła było widać; więcej: dwa rzędy na środku
 	local szer = if ile <= 5 then ile else 4
-	if ile <= 5 then e.siatka.Size, e.siatka.Position = UDim2.fromOffset(960, 170), UDim2.fromScale(0.5, 0.79)
-	else e.siatka.Size, e.siatka.Position = UDim2.fromOffset(780, 340), UDim2.fromScale(0.5, 0.47) end
+	if ile <= 5 then e.siatka.Size, e.siatka.Position = UDim2.fromOffset(960, 176), UDim2.new(0.5, 0, 1, -142)
+	else e.siatka.Size, e.siatka.Position = UDim2.fromOffset(4 * 136 + 4, 360), UDim2.fromScale(0.5, 0.5) end
 	kam.poz = SC + V3(0, 14, 34)
 	O.male = {}
 	for i = 1, ile do
@@ -1177,7 +1378,7 @@ local function wiele(w)
 		box.f = 0.72 / sk
 		usunP(m)
 		Dz.graj("wdech")
-		local f0, cel = box.f, SC + V3(0, if s.id == "lodowka" then 6.9 else 4.4, 0)
+		local f0, cel = box.f, SC + V3(0, if WYSOKIE[s.id] then 6.9 else 4.4, 0)
 		ruch(0.5, function(u)
 			local q = wygl(u)
 			box.f = f0 + (1 - f0) * q
@@ -1189,7 +1390,7 @@ local function wiele(w)
 		Dz.graj("laduj", { tempo = 0.8 })
 	end
 	local wlk = wielkosc(x)
-	local st = tablica(x.szansa, rz, nil, wlk)
+	local st = tablica(x.szansa, rz, skokPudla(s.id), wlk)
 	box.drz, kam.zbliz = (if wlk >= 4 then 0.15 + wlk * 0.06 else 0), if wlk >= 4 then 2.2 else 0
 	if s.id ~= "bomba" then box.krok = nil; box.cf = CF(SC) end
 	OTWARCIE[s.id](box, st, kolorSzansy(x.szansa, rz))
@@ -1381,7 +1582,7 @@ local function polkaWiele(w)
 	for i, x in w.rzeczy do if x.szansa > w.rzeczy[naj].szansa then naj = i end end
 	local osobno = w.rzeczy[naj].szansa >= 25 or (w.rzeczy[naj].nowy and w.rzeczy[naj].szansa >= 8)
 	local q = scenaPolki()
-	e.siatka.Size, e.siatka.Position = UDim2.fromOffset(960, 170), UDim2.fromScale(0.5, 0.79)
+	e.siatka.Size, e.siatka.Position = UDim2.fromOffset(960, 176), UDim2.new(0.5, 0, 1, -142)
 	kam.poz, kam.cel, kam.pole = SC + V3(0, 10.5, 34), SC + V3(0, 5.6, 0), 50
 	q.kot:klip("bieg", { pred = 1.7 })
 	local LOT, BIEG = 0.62, 1.55

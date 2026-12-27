@@ -1,5 +1,5 @@
 --!nonstrict
--- Kocia armia: dekoracje sceny otwierania. Każde kolejne pudło ma bogatszą scenę: magazyn, morze, pokój zabawek, skarbiec, łazienka, kosmos, kuchnia nocą.
+-- Kocia armia: dekoracje sceny otwierania. Każde kolejne pudło ma bogatszą scenę: magazyn, morze, pokój zabawek, skarbiec, łazienka, kosmos, kuchnia nocą, ogródek w południe, noc przed gabinetem.
 local M = require(script.Parent.Modele)
 local E = require(script.Parent.Efekty)
 local Zas = require(script.Parent.Zasoby) :: any
@@ -257,6 +257,91 @@ BUDUJ.lodowka = function(f, S)
 			M.ustaw(q.w, CF(S + V3(sin(a) * q.r, q.y + sin(t * 0.9 + q.f * 3) * 1.6, -14 - math.abs(cos(a)) * 9)) * ANG(sin(t * 0.5 + i) * 0.5, t * 0.5 + i, 0.3))
 		end
 		for i, p in br do p.Color = Color3.fromHSV(0.56, 0.25 + 0.3 * (0.5 + 0.5 * sin(t * 2 + i * 0.42)), 1) end
+	end
+end
+
+-- 8. ogródek w południe: słońce, pagórki, chmury, słoneczniki kiwają się w takt, a po brzegu spaceruje biedronka
+BUDUJ.donica = function(f, S)
+	local ls = Random.new(6)
+	for _, q in { { -46, -26, -78, 92, 58, "#6CC653" }, { 40, -30, -84, 110, 62, "#7FD460" }, { 4, -34, -66, 90, 50, "#93E070" } } do czesc(f, V3(q[4], q[5], 40), hex(q[6]), CF(S + V3(q[1], q[2], q[3])), { kula = true }) end
+	local slonce = czesc(f, V3(15, 15, 15), hex("#E8B52E"), CF(S + V3(29, 27, -80)), { ksztalt = KULA, material = Enum.Material.Neon })
+	local ch = {}
+	for i = 1, 4 do
+		local l = {}
+		for j = 1, 4 do l[j] = { p = czesc(f, V3(9 - math.abs(j - 2.5) * 2.2, 5.4 - math.abs(j - 2.5) * 1.3, 4), hex("#A7B7C4"), CF(S), { kula = true, material = Enum.Material.Neon }), x = (j - 2.5) * 4.2, y = ls:NextNumber(-0.6, 0.6) } end
+		ch[i] = { l = l, x = -60 + i * 28, y = 22 + (i * 7 % 11), z = -74 + i * 2, v = 1.2 + i * 0.35 }
+	end
+	-- płotek z tyłu
+	for i = -9, 9 do
+		local x = i * 3.6
+		czesc(f, V3(2.3, 9 + (i % 2) * 0.5, 0.8), hex("#A59B88"), CF(S + V3(x, 1, -19 - math.abs(i) * 0.16)), { material = Enum.Material.Neon })
+		czesc(f, V3(1.63, 1.63, 0.8), hex("#A59B88"), CF(S + V3(x, 5.5 + (i % 2) * 0.25, -19 - math.abs(i) * 0.16)) * ANG(0, 0, pi / 4), { material = Enum.Material.Neon })
+	end
+	for _, y in { -0.6, 3 } do czesc(f, V3(70, 1.1, 0.6), hex("#8D8470"), CF(S + V3(0, y, -20.2)), { material = Enum.Material.Neon }) end
+	-- kwiaty i graty dookoła podestu
+	local kw = {}
+	for i, q in { { -14.6, -8.5, 0.62, 0.35 }, { -20.5, -11.5, 0.78, 0.2 }, { 15.4, -8.8, 0.6, -0.35 }, { 21.4, -12, 0.8, -0.15 } } do kw[i] = { w = rzecz(f, "slonecznik_o", CF(S), q[3]), x = q[1], z = q[2], r = q[4], f = i * 1.3 } end
+	rzecz(f, "krasnal_o", CF(S + V3(-11.2, -1.4, -4)) * ANG(0, pi + 0.5, 0), 0.34)
+	rzecz(f, "muchomor_o", CF(S + V3(11.6, -2.4, -4.2)) * ANG(0, pi - 0.3, 0), 0.36)
+	local bi = rzecz(f, "biedronka_o", CF(S), 0.2)
+	return function(_, t)
+		for i, q in kw do M.ustaw(q.w, CF(S + V3(q.x, -2.6, q.z)) * ANG(0, pi + q.r, sin(t * 1.7 + q.f) * 0.09)) end
+		for _, c in ch do
+			local x = (c.x + t * c.v + 75) % 150 - 75
+			for _, q in c.l do q.p.CFrame = CF(S + V3(x + q.x, c.y + q.y, c.z)) end
+		end
+		slonce.Size = V3(15, 15, 15) * (1 + sin(t * 2) * 0.03)
+		-- biedronka chodzi po rancie podestu, przodem do kierunku marszu
+		local a = t * 0.24
+		M.ustaw(bi, CF(S + V3(sin(a) * 14.4, 0 + math.abs(sin(t * 9)) * 0.12, cos(a) * 14.4)) * ANG(0, a - pi / 2, 0))
+	end
+end
+-- 9. noc przed gabinetem: księżyc, zielona mgła i pary oczu, które mrugają z ciemności
+BUDUJ.transporterek = function(f, S)
+	local ls = Random.new(12)
+	czesc(f, V3(17, 17, 17), hex("#FFF1C0"), CF(S + V3(-30, 26, -86)), { ksztalt = KULA, material = Enum.Material.Neon })
+	for _ = 1, 26 do local r = ls:NextNumber(0.25, 0.6); czesc(f, V3(r, r, r), hex("#E9D8FF"), CF(S + V3(ls:NextNumber(-80, 80), ls:NextNumber(4, 56), ls:NextNumber(-98, -80))), { ksztalt = KULA, material = Enum.Material.Neon }) end
+	-- czarne wzgórza i krzywe drzewa
+	for _, q in { { -44, -30, -74, 96, 56 }, { 44, -32, -78, 104, 62 }, { 0, -36, -64, 84, 50 } } do czesc(f, V3(q[4], q[5], 34), hex("#1E1238"), CF(S + V3(q[1], q[2], q[3])), { kula = true }) end
+	-- oczy w ciemności
+	local ocz = {}
+	for i, q in { { -30, 17, -30, 1.2, "#FFE46B" }, { 31, 19, -32, 1.3, "#9CFF6B" }, { -17, 15, -34, 0.9, "#9CFF6B" }, { 15, 14, -36, 0.85, "#FF9AD0" }, { -37, 7, -38, 1.2, "#FF9A3D" }, { 38, 8, -34, 1, "#FFE46B" }, { 6, 21, -40, 0.7, "#8CE8FF" } } do
+		local p = {}
+		for j = 1, 2 do
+			p[j] = czesc(f, V3(2, 2.3, 0.8) * q[4], hex(q[5]), CF(S), { kula = true, material = Enum.Material.Neon })
+			p[j + 2] = czesc(f, V3(0.55, 1.7, 0.7) * q[4], hex("#120A1E"), CF(S), { kula = true })
+		end
+		ocz[i] = { p = p, x = q[1], y = q[2], z = q[3], s = q[4], f = i * 1.37, m = 1 }
+	end
+	-- gabinet nocą: słój, bandaż i klepsydra przy podeście
+	rzecz(f, "sloik_w", CF(S + V3(-14.4, -2.6, -8.5)) * ANG(0, pi + 0.35, 0), 0.62)
+	rzecz(f, "klepsydra_w", CF(S + V3(14.8, -2.6, -8.6)) * ANG(0, pi - 0.3, 0), 0.6)
+	rzecz(f, "kosc_w", CF(S + V3(-11.4, -2.5, -3.4)) * ANG(0, pi + 0.7, 0), 0.24)
+	rzecz(f, "rolka_w", CF(S + V3(11.6, -2.5, -3.8)) * ANG(0, pi - 0.5, 0), 0.38)
+	-- mgła przy ziemi i świecący brzeg
+	local mg = {}
+	for i = 1, 8 do mg[i] = { p = M.krag(ls:NextNumber(18, 30), 0.5, hex("#7BE07A"), f), x = ls:NextNumber(-34, 34), z = ls:NextNumber(-26, -10), f = i * 0.8 }; mg[i].p.Transparency = 0.8 end
+	local br = {}
+	for i = 1, 30 do
+		local a = i / 30 * pi * 2
+		br[i] = czesc(f, V3(1.9, 0.5, 0.5), hex("#9CFF6B"), CF(S + V3(cos(a) * 15.6, -0.35, sin(a) * 15.6)) * ANG(0, -a + pi / 2, 0), { material = Enum.Material.Neon })
+	end
+	return function(_, t)
+		for i, q in ocz do
+			local v = (t * 0.9 + q.f * 2.3) % 3.4
+			local m = if v < 0.13 or (v > 0.3 and v < 0.42 and i % 2 == 0) then 0.06 else 1
+			local px, py = sin(t * 0.7 + q.f) * 0.34, cos(t * 0.5 + q.f) * 0.18
+			for j = 1, 2 do
+				local x = q.x + (j - 1.5) * 2.5 * q.s
+				local y = q.y + sin(t * 0.8 + q.f) * 0.5
+				q.p[j].Size = V3(2, 2.3 * m, 0.8) * q.s
+				q.p[j + 2].Size = V3(0.55, 1.7 * m, 0.7) * q.s
+				q.p[j].CFrame = CF(S + V3(x, y, q.z))
+				q.p[j + 2].CFrame = CF(S + V3(x + px * q.s, y + py * q.s * m, q.z + 0.35 * q.s))
+			end
+		end
+		for _, q in mg do q.p.CFrame = CF(S + V3(q.x + sin(t * 0.35 + q.f) * 5, -2.1 + sin(t * 0.6 + q.f) * 0.5, q.z)) end
+		for i, p in br do p.Color = Color3.fromHSV(0.27, 0.35 + 0.35 * (0.5 + 0.5 * sin(t * 2.4 + i * 0.42)), 1) end
 	end
 end
 

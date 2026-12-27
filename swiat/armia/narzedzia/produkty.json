@@ -1,0 +1,137 @@
+{
+ "rybki2": {
+  "etap": "jest",
+  "nazwa": "2x Fish",
+  "rodzaj": "pass",
+  "numer": 2134216877,
+  "sprzedaz": true,
+  "cena": 199,
+  "ikona": null
+ },
+ "vip": {
+  "etap": "jest",
+  "nazwa": "VIP Cat",
+  "rodzaj": "pass",
+  "numer": 2134117051,
+  "sprzedaz": true,
+  "cena": 399,
+  "ikona": null
+ },
+ "luck2": {
+  "etap": "jest",
+  "nazwa": "2x Luck",
+  "rodzaj": "pass",
+  "numer": 2133989192,
+  "sprzedaz": true,
+  "cena": 299,
+  "ikona": null
+ },
+ "auto": {
+  "etap": "jest",
+  "nazwa": "Auto Open",
+  "rodzaj": "pass",
+  "numer": 2133657770,
+  "sprzedaz": true,
+  "cena": 149,
+  "ikona": null
+ },
+ "wiecej": {
+  "etap": "jest",
+  "nazwa": "Bigger Army",
+  "rodzaj": "pass",
+  "numer": 2134177219,
+  "sprzedaz": true,
+  "cena": 249,
+  "ikona": null
+ },
+ "zestaw": {
+  "etap": "jest",
+  "nazwa": "Starter Pack",
+  "rodzaj": "produkt",
+  "numer": 3753525211,
+  "sprzedaz": true,
+  "cena": 99,
+  "ikona": null
+ },
+ "pudla3": {
+  "etap": "jest",
+  "nazwa": "3 Lucky Boxes",
+  "rodzaj": "produkt",
+  "numer": 3753525220,
+  "sprzedaz": true,
+  "cena": 79,
+  "ikona": null
+ },
+ "pudla10": {
+  "etap": "jest",
+  "nazwa": "10 Lucky Boxes",
+  "rodzaj": "produkt",
+  "numer": 3753525229,
+  "sprzedaz": true,
+  "cena": 199,
+  "ikona": null
+ },
+ "rybkiM": {
+  "etap": "jest",
+  "nazwa": "Big Fish Bag",
+  "rodzaj": "produkt",
+  "numer": 3753525238,
+  "sprzedaz": true,
+  "cena": 49,
+  "ikona": null
+ },
+ "rybkiD": {
+  "etap": "jest",
+  "nazwa": "Fish Truck",
+  "rodzaj": "produkt",
+  "numer": 3753525246,
+  "sprzedaz": true,
+  "cena": 149,
+  "ikona": null
+ },
+ "serwer": {
+  "etap": "jest",
+  "nazwa": "Server Luck",
+  "rodzaj": "produkt",
+  "numer": 3753525258,
+  "sprzedaz": true,
+  "cena": 129,
+  "ikona": null
+ },
+ "kot_rare": {
+  "etap": "jest",
+  "nazwa": "Cat of the Day: Rare",
+  "rodzaj": "produkt",
+  "numer": 3753525268,
+  "sprzedaz": true,
+  "cena": 99,
+  "ikona": null
+ },
+ "kot_epic": {
+  "etap": "jest",
+  "nazwa": "Cat of the Day: Epic",
+  "rodzaj": "produkt",
+  "numer": 3753525277,
+  "sprzedaz": true,
+  "cena": 179,
+  "ikona": null
+ },
+ "kot_legendary": {
+  "etap": "jest",
+  "nazwa": "Cat of the Day: Legendary",
+  "rodzaj": "produkt",
+  "numer": 3753525290,
+  "sprzedaz": true,
+  "cena": 299,
+  "ikona": null
+ },
+ "kot_mythic": {
+  "etap": "jest",
+  "nazwa": "Cat of the Day: Mythic",
+  "rodzaj": "produkt",
+  "numer": 3753525300,
+  "sprzedaz": true,
+  "cena": 499,
+  "ikona": null
+ }
+}

@@ -29,6 +29,10 @@ end
 function M.krol(plr, padl: boolean, pkt: number, ilu: number)
 	pcall(A.LogCustomEvent, A, plr, "KingInvasion", math.floor(pkt + 0.5), { [POLE1] = if padl then "Won" else "Lost", [POLE2] = "Throwers " .. ilu })
 end
+-- sen bez końca: jak głęboko, ile pięter w jednym śnie i od którego się zaczął
+function M.sen(plr, pietro: number, ile: number, od: number)
+	pcall(A.LogCustomEvent, A, plr, "DreamEnd", pietro, { [POLE1] = "Floors " .. (if ile >= 20 then "20+" elseif ile >= 10 then "10-19" elseif ile >= 5 then "5-9" else "1-4"), [POLE2] = "Start " .. od })
+end
 function M.zycie(plr, ktore: number) pcall(A.LogCustomEvent, A, plr, "NewLife", ktore) end
 
 function M.zrodlo(pr, rodzaj: string, ile: number) dodaj(pr, "zrodla", rodzaj, ile) end

@@ -88,13 +88,17 @@ function Q.krok(dt: number, tor, h, walka: boolean, hp: number)
 	end
 	if hp < 0.35 then wraca = true elseif hp > 0.8 then wraca = false end
 	local kx, kz = 0, 0
-	if wraca then
+	local rzad = tor.baza:zywyRzad()
+	if p > rzad - 2 then
+		-- pogoń za potworem wyprowadziła kota za wieże: wraca przed rząd, środkiem przerwy między nimi
+		kz = 1
+	elseif wraca then
 		-- ranny kot leczy się tuż za armią: nie zostaje w tyle, żeby kamera nie zgubiła walki
 		if p > max(6, przod - 20) then kz = 1 elseif ile > 0 and p < przod - 26 then kz = -1 end
 	else
 		local x, o = tor.baza:najblizszy(r.Position)
 		local w = tor.armia:potworObok(r.Position, 15)
-		if w then
+		if w and -w.z < rzad - 1 then
 			local dx, dz = w.x - r.Position.X, w.z - r.Position.Z
 			local d = math.sqrt(dx * dx + dz * dz)
 			if d > D.BOHATER.zasieg - 1.5 then kx, kz = dx / d, dz / d end

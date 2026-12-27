@@ -63,6 +63,8 @@ local WZORY = {
 	ssanie = { { "smuga", 5, { Size = ns(0, 2.4, 1, 0.8), Lifetime = NR(0.4, 0.5), Speed = NR(70, 90), SpreadAngle = Vector2.new(4, 4), Color = kol("#FFFFFF", "#E8D6FF"), Transparency = ns(0, 1, 0.3, 0.45, 1, 1), LightEmission = 0.5, Orientation = Enum.ParticleOrientation.VelocityParallel } } },
 	gwiazdozbior = { { "gwiazda", 30, { Size = ns(0, 0.4, 0.2, 2.2, 1, 0), Lifetime = NR(0.9, 1.7), Speed = NR(20, 46), SpreadAngle = Vector2.new(180, 180), Color = kol("#FFFFFF"), Drag = 2, RotSpeed = NR(-240, 240), LightEmission = 0.6, Acceleration = V3(0, -16, 0) } } },
 	fala = { { "krag", 1, { Size = ns(0, 1, 1, 20), Lifetime = NR(0.38, 0.4), Speed = NR(0.02, 0.02), Color = kol("#FFFFFF"), Transparency = ns(0, 0.1, 0.5, 0.35, 1, 1), LightEmission = 0.5, Orientation = Enum.ParticleOrientation.VelocityPerpendicular } } },
+	pylek = { { "blask", 2, { Size = ns(0, 0.1, 0.2, 0.75, 0.8, 0.6, 1, 0), Lifetime = NR(2.6, 4.4), Speed = NR(0.8, 2.6), SpreadAngle = Vector2.new(180, 180), Color = kol("#FFF8C9", "#FFE08A"), Transparency = ns(0, 1, 0.15, 0.15, 0.8, 0.3, 1, 1), Acceleration = V3(0.5, 0.35, 0), LightEmission = 0.7 } } },
+	platki = { { "serce", 2, { Size = ns(0, 0.1, 0.15, 0.85, 0.9, 0.75, 1, 0), Lifetime = NR(2.6, 4), Speed = NR(1, 3), SpreadAngle = Vector2.new(180, 180), Color = kol("#FFD3E4", "#FF9CC6"), Transparency = ns(0, 0.1, 0.85, 0.2, 1, 1), Acceleration = V3(0.7, -1.7, 0), Rotation = NR(0, 360), RotSpeed = NR(-90, 90) } } },
 	serca = { { "serce", 4, { Size = ns(0, 0.3, 0.3, 1.1, 1, 0.3), Lifetime = NR(0.7, 1.2), Speed = NR(2, 5), SpreadAngle = Vector2.new(35, 35), Color = kol("#FF7FA8"), Transparency = ZNIKA, Acceleration = V3(0, 3, 0) } } },
 }
 local pule = {}
@@ -127,20 +129,82 @@ local function nowyNapis()
 	b.Parent = game:GetService("Players").LocalPlayer:WaitForChild("PlayerGui")
 	return { a = a, b = b, t = t, s = s, u = u }
 end
--- o: kolor, wielkosc, czas, wznos, obrys
+-- słowa (KNOCKOUT!, MEGA CAT!) mają wagę i na ekranie stoi zawsze jedno: ważniejsze zdmuchuje mniej ważne, a to samo słowo nie wraca od razu.
+-- waga: 1 żart, 2 zwykłe, 3 ważne, 4 MEGA, 5 boss. Dopóki wisi baner albo wielki napis (E.cisza ustawia Hud), przechodzą tylko 5.
+-- Liczby obrażeń wagi nie mają i nie czekają.
+local slowo, kiedy = nil :: any, {} :: { [string]: number }
+E.cisza = 0
+E.szept = 0 -- dopóki wisi komunikat, przechodzą tylko ważne słowa (4 i 5)
+local function wpusc(txt: string, w: number): boolean
+	local t = os.clock()
+	if w < 4 and t < E.szept then return false end
+	if w < 5 and (t < E.cisza or t - (kiedy[txt] or -99) < (if w < 4 then 6 else 4)) then return false end
+	if slowo then
+		if t < slowo.kon then
+			if w <= slowo.w then return false end
+			slowo.n.t0 = max(slowo.n.t0, slowo.n.czas * 0.82)
+		elseif w < 4 and t < slowo.kon + 0.45 then return false end
+	end
+	kiedy[txt] = t
+	return true
+end
+-- napis z dalekiego końca toru wchodził pod pasek bossa: zjeżdża niżej (albo wyżej), w tej samej odległości od kamery
+local function wPasie(poz: Vector3, gora: number, dol: number): Vector3
+	local kam = workspace.CurrentCamera
+	local e, widac = kam:WorldToViewportPoint(poz)
+	local wys = kam.ViewportSize.Y
+	local y = math.clamp(e.Y, gora * wys, dol * wys)
+	if not widac or y == e.Y then return poz end
+	return poz - kam.CFrame.UpVector * ((y - e.Y) / wys * 2 * e.Z * math.tan(math.rad(kam.FieldOfView / 2)))
+end
+-- wielkości podajemy dla telefonu; na większym ekranie napisy rosną razem z całym interfejsem (ten sam wzór co U.skala)
+local function naEkran(): number
+	local v = workspace.CurrentCamera.ViewportSize
+	return math.clamp(min(v.Y / 560, v.X / 1000), 0.5, 1.7) / 0.7
+end
+-- o: kolor, wielkosc, czas, wznos, obrys, waga, gora (najwyżej jak na ekranie: 0 góra, 1 dół)
 function E.napis(poz: Vector3, txt: string, o)
 	o = o or {}
-	if #napisy > 34 then return end
+	if #napisy > 34 or (o.waga and not wpusc(txt, o.waga)) then return end
 	local n = table.remove(wolneN) or nowyNapis()
+	-- piętra: liczby wież pod paskiem bossa, słowa niżej, nad kotami; tylko boss (5) mówi z góry
+	local slowko = E.podPaskiem and o.waga ~= nil and o.waga < 5
+	if E.podPaskiem or o.gora then poz = wPasie(poz, o.gora or if slowko then 0.5 else 0.29, if slowko then 0.57 else 9) end
 	n.a.WorldPosition = poz
-	n.t.Text, n.t.TextColor3, n.t.TextSize = txt, o.kolor or Color3.new(1, 1, 1), (o.wielkosc or 26) * (E.skalaNapisow or 1)
-	n.s.Color, n.s.Thickness = o.obrys or Color3.fromHex("#2A1633"), max(2, (o.wielkosc or 26) / 11)
+	local r = naEkran()
+	local roz = (o.wielkosc or 26) * r
+	if #txt > 7 then roz = min(roz, workspace.CurrentCamera.ViewportSize.X * 0.5 / (#txt * 0.6)) end -- długie słowo mieści się na telefonie
+	n.t.Text, n.t.TextColor3, n.t.TextSize = txt, o.kolor or Color3.new(1, 1, 1), min(100, roz)
+	n.s.Color, n.s.Thickness = o.obrys or Color3.fromHex("#2A1633"), max(2, (o.wielkosc or 26) / 11 * r)
+	n.b.Size = UDim2.fromOffset(460 * r, 130 * r)
 	n.t.TextTransparency, n.s.Transparency = 0, 0
 	n.t.Rotation = o.obrot or (rnd() * 14 - 7)
-	n.poz, n.t0, n.czas, n.wznos, n.wx = poz, 0, o.czas or 0.75, o.wznos or 5, (rnd() - 0.5) * 3
+	n.poz, n.t0, n.czas, n.wznos, n.wx = poz, 0, o.czas or 0.75, if slowko then 1.5 else o.wznos or 5, (rnd() - 0.5) * 3
 	n.b.Enabled = true
+	n.czyj = nil
 	table.insert(napisy, n)
+	if o.waga then slowo = { n = n, w = o.waga, kon = os.clock() + n.czas } end
 	return n
+end
+
+-- koniec walki: wiszące liczby i słowa szybko gasną, żeby nie zasłaniały finału
+function E.bezNapisow() for _, n in napisy do n.t0 = max(n.t0, n.czas * 0.72) end end
+-- jedna liczba na cel: przy kolejnych ciosach rośnie w miejscu, a odpływa, gdy ciosy ustaną (zamiast deszczu liczb zakrywającego koty)
+function E.licznik(x, poz: Vector3, ile: number, tekst: (number) -> string, kolor: Color3, wielkosc: number, gora: number?)
+	local n = x.napis
+	if n and n.czyj == x then
+		n.poz = wPasie(poz, gora or 0.39, 9) -- kamera jedzie za armią, więc piętro liczymy przy każdym ciosie od nowa
+		x.razem += ile
+		x.serii += 1
+		n.t0 = 0
+		n.t.Text, n.t.TextColor3 = tekst(x.razem), kolor
+		n.t.TextSize = min(100, (wielkosc + min(6, x.serii)) * naEkran())
+		return
+	end
+	x.razem, x.serii = ile, 0
+	n = E.napis(poz, tekst(ile), { kolor = kolor, wielkosc = wielkosc, czas = 1, wznos = 0, obrot = rnd() * 8 - 4, gora = gora or 0.39 })
+	if n then n.czyj, n.wx = x, 0 end
+	x.napis = n
 end
 
 ------------------------------------------------------------------ odłamki: kawałki wież, polegli, rybki
@@ -191,24 +255,35 @@ function E.znak(poz: Vector3, r: number, czas: number, kolor: Color3?)
 end
 
 ------------------------------------------------------------------ promień lasera i kropka
-local promienie = {}
-function E.promien(id, od: () -> Vector3?, doo: () -> Vector3?, czas: number, grube: number?)
+local promienie, wolneP = {}, {}
+function E.promien(id, od: () -> Vector3?, doo: () -> Vector3?, czas: number, grube: number?, kolor: Color3?)
+	if kolor and #promienie > 22 then return end -- tłum robotów i słoneczników: najwyżej tyle promieni naraz
+	local barwa = kolor or Color3.fromHex("#FF2E4C")
+	local wolny = table.remove(wolneP)
+	if wolny then
+		local p, k, r = wolny.p, wolny.k, wolny.r
+		p.Color, k.Color, p.Transparency = barwa, barwa, if grube then 0.45 else 0.25
+		p.Parent, k.Parent = workspace, workspace
+		r.Parent = if grube then workspace else nil
+		table.insert(promienie, { p = p, k = k, r = if grube then r else nil, r0 = r, g = grube or 1, od = od, doo = doo, t = 0, czas = czas })
+		return
+	end
 	local p = Instance.new("Part")
-	p.Anchored, p.CanCollide, p.CanQuery, p.CanTouch, p.CastShadow, p.Material, p.Color, p.Transparency = true, false, false, false, false, Enum.Material.Neon, Color3.fromHex("#FF2E4C"), 0.25
+	p.Anchored, p.CanCollide, p.CanQuery, p.CanTouch, p.CastShadow, p.Material, p.Color, p.Transparency = true, false, false, false, false, Enum.Material.Neon, barwa, 0.25
 	p.Size = V3(0.22, 0.22, 1)
 	p.Parent = workspace
 	local k = Instance.new("Part")
-	k.Shape, k.Anchored, k.CanCollide, k.CanQuery, k.CanTouch, k.CastShadow, k.Material, k.Color = Enum.PartType.Ball, true, false, false, false, false, Enum.Material.Neon, Color3.fromHex("#FF2E4C")
+	k.Shape, k.Anchored, k.CanCollide, k.CanQuery, k.CanTouch, k.CastShadow, k.Material, k.Color = Enum.PartType.Ball, true, false, false, false, false, Enum.Material.Neon, barwa
 	k.Size = V3(1.6, 1.6, 1.6)
 	k.Parent = workspace
-	local r -- bialy srodek: tylko przy grubym promieniu (laser z polki)
+	-- bialy srodek: tylko przy grubym promieniu (laser z polki)
+	local r = p:Clone()
+	r.Color, r.Transparency = Color3.new(1, 1, 1), 0.05
 	if grube then
-		r = p:Clone()
-		r.Color, r.Transparency = Color3.new(1, 1, 1), 0.05
 		r.Parent = workspace
 		p.Transparency = 0.45
 	end
-	table.insert(promienie, { p = p, k = k, r = r, g = grube or 1, od = od, doo = doo, t = 0, czas = czas })
+	table.insert(promienie, { p = p, k = k, r = if grube then r else nil, r0 = r, g = grube or 1, od = od, doo = doo, t = 0, czas = czas })
 end
 
 ------------------------------------------------------------------ krok
@@ -221,13 +296,14 @@ function E.krok(dt: number)
 		local u = n.t0 / n.czas
 		if u >= 1 then
 			n.b.Enabled = false
+			n.czyj = nil
 			table.insert(wolneN, n)
 			napisy[i] = napisy[#napisy]
 			napisy[#napisy] = nil
 		else
 			local w = 1 - (1 - u) ^ 3
 			n.a.WorldPosition = n.poz + V3(n.wx * w, n.wznos * w, 0)
-			n.u.Scale = if n.t0 < 0.09 then 0.4 + n.t0 / 0.09 * 1.05 elseif n.t0 < 0.18 then 1.45 - (n.t0 - 0.09) / 0.09 * 0.45 else 1
+			n.u.Scale = if n.czyj then 1 + 0.28 * max(0, 1 - n.t0 / 0.15) elseif n.t0 < 0.09 then 0.4 + n.t0 / 0.09 * 1.05 elseif n.t0 < 0.18 then 1.45 - (n.t0 - 0.09) / 0.09 * 0.45 else 1
 			local z = max(0, (u - 0.65) / 0.35)
 			n.t.TextTransparency, n.s.Transparency = z, z
 		end
@@ -346,9 +422,8 @@ function E.krok(dt: number)
 		q.t += dt
 		local a, b = q.od(), q.doo()
 		if q.t >= q.czas or not a or not b then
-			q.p:Destroy()
-			q.k:Destroy()
-			if q.r then q.r:Destroy() end
+			q.p.Parent, q.k.Parent, q.r0.Parent = nil, nil, nil
+			table.insert(wolneP, { p = q.p, k = q.k, r = q.r0 })
 			promienie[i] = promienie[#promienie]
 			promienie[#promienie] = nil
 		else

@@ -2589,3 +2589,14 @@ Gra: armia
 - **Uwagi po demo:** animacje świetne, ale mają mieć większy „boom”; styl fajny, sam początek za prosty; otwieranie powtarza się i nie daje poczucia postępu, bo od razu można trafić wszystko; odkurzacza nie dało się zaatakować.
 - **Czego nie obejmuje:** nazwy, liczb, szans i cen. To propozycje agenta, do zmiany po graniu.
 - Uwaga agenta (D-114): **zgadzam się.** Trzymanie się sprawdzonej pętli zmniejsza ryzyko. Zostaje jedno: walka musi bawić sama z siebie, więc powstaje pierwsza.
+
+### D-359 Kocia armia: nowy wygląd, różne role kotów, więcej bossów, zakupy za Robuxy i gra po zakończeniu
+✅ zatwierdzona · nowa gra · 2026-12-27 · źródło: Karol na czacie po zagraniu w wersję 74: „Okej, już to widzę, że gra ma ogromny potencjał” · zdecydował: Karol 2026-12-27
+Gra: armia
+- **Wygląd:** „zajmiemy się troszkę poprawą UI i nadaniem stylu całej grze”. Obrazy do tego UI wolno generować w Higgsfield z naszych kredytów.
+- **Różnorodność:** „jakieś kotki są healujące, niektóre walą kryta, niektóre są do kolaboracji, niektóre jak się połączy, to na przykład mają lepsze efekty”. Gracz ma rozumieć, jak zwiększyć obrażenia i po co zmieniać koty.
+- **Zostaje:** „Podoba mi się, że taki jest harmider trochę, że cały czas muszę coś kliknąć”.
+- **Zakupy:** „Za Robux odpal, żeby się można było płacić za Robuxy”.
+- **Treść:** „dużo większą ilość bossów… żeby gra się nie kończyła tak szybko” i coś do grania po ostatnim bossie.
+- **Czego nie obejmuje:** cen, szans, liczb, nazwy i publicznego otwarcia. To dalej propozycje agenta.
+- Uwaga agenta (D-114): **zgadzam się.** Czytelność i powód do zmiany drużyny to największe braki, które sam widziałem w próbach. Zastrzeżenie: treści jest już na ok. 9 godzin, więc teraz więcej da próba na obcych graczach niż kolejne światy.

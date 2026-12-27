@@ -58,7 +58,7 @@ function Dom.ustaw(nr: number, opis)
 	end
 	q.opis = opis
 	q.t1.Text = string.upper(opis.nazwa)
-	q.t2.Text = "BASE " .. opis.etap .. (if opis.zycia > 0 then "   LIFE " .. opis.zycia else "")
+	q.t2.Text = (if D.pietro(opis.etap) then "DREAM FLOOR " .. D.pietro(opis.etap) else "BASE " .. opis.etap) .. (if opis.zycia > 0 then "   LIFE " .. opis.zycia else "")
 	Dom.koty(nr, opis.talia)
 end
 function Dom.koty(nr: number, talia)
@@ -128,7 +128,7 @@ function Dom.krok(dt: number, teraz: number, moj: number, lista, cele)
 				q.kto = (q.kto or 0) % #q.koty + 1
 				local k = q.koty[q.kto]
 				local ile = G.p.dochod * 2.4
-				if ile >= 1 then E.napis(k.cf.Position + V3(0, 6.5, 0), "+" .. R.skrot(ile), { kolor = hex("#9CF58C"), wielkosc = 30, czas = 1.1, wznos = 3 }) end
+				if ile >= 1 and (workspace.CurrentCamera.CFrame.Position - k.cf.Position).Magnitude < 130 then E.napis(k.cf.Position + V3(0, 6.5, 0), "+" .. R.skrot(ile), { kolor = hex("#9CF58C"), wielkosc = 26, czas = 1.1, wznos = 0.8, gora = 0.4 }) end
 			end
 		end
 	end

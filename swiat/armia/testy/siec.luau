@@ -26,11 +26,11 @@ for etap = 1, D.OSTATNI do
 			assert(m.tor == 3 and #m.koty == #b.koty and #m.wrogowie == #b.wrogowie and #m.budynki == #b.budynki)
 			for q, k in b.koty do
 				local w = m.koty[q]
-				assert(w.id == k.id and w.kot == k.kot and w.war == k.war and w.gw == k.gw and w.stan == k.stan and w.ciosy == k.ciosy and math.abs(w.p - math.max(0, k.p)) < 0.01 and math.abs(w.b - k.b) < 0.1)
+				assert(w.id == k.id and w.kot == k.kot and w.war == k.war and w.gw == k.gw and w.stan == k.stan and w.ciosy == k.ciosy and w.lvl == k.lvl and math.abs(w.p - math.max(0, k.p)) < 0.01 and math.abs(w.b - k.b) < 0.1)
 			end
 			for q, x in b.wrogowie do local w = m.wrogowie[q]; assert(w.id == x.id and w.co == x.co and w.stan == x.stan and w.ciosy == x.ciosy) end
 			for _, z in b.zd do local k = if z[1] == "strzal" or z[1] == "rzecz" then z[1] .. " " .. z[3] else z[1]; zd[k] = (zd[k] or 0) + 1 end
-			for q, x in b.budynki do local w = m.budynki[q]; assert(w.id == x.id and (w.hp > 0) == (x.hp > 0) and w.faza == x.faza and w.ogl == (x.ogl > 0) and w.sen == ((x.sen or 0) > 0) and w.ser == ((x.ser or 0) > 0)) end
+			for q, x in b.budynki do local w = m.budynki[q]; assert(w.id == x.id and (w.hp > 0) == (x.hp > 0) and w.faza == x.faza and w.ogl == (x.ogl > 0) and w.sen == ((x.sen or 0) > 0) and w.ser == ((x.ser or 0) > 0) and w.slaby == x.slaby and (w.tarcza > 0) == ((x.tarcza or 0) > 0)) end
 			table.clear(b.zd); table.clear(b.traf)
 		end
 	end
@@ -41,6 +41,19 @@ do
 	b:oddzial()
 	while not b.koniec do b:wyslij(math.random(2)); b:krok(0.1); for _, z in b.zd do zd[z[1]] = (zd[z[1]] or 0) + 1 end; table.clear(b.zd); table.clear(b.traf) end
 	assert(b.koniec == "przegrana")
+end
+-- zwykła, nie za silna armia: mini-bossowie zdążą pokazać swoje cechy (wołanie potworów, tarcza, złość)
+for etap = 3, D.OSTATNI do
+	if D.etapy[etap].mini then
+		local b = B.nowa({ etap = etap, talia = { { id = "box", gw = 0, war = 1 }, { id = "loaf", gw = 0, war = 1 }, { id = "nurse", gw = 0, war = 1 } }, sila = 0.55 * D.SKALA.silaX ^ (etap - 1), limit = 14, regen = 2 })
+		b:oddzial()
+		while not b.koniec do
+			b:wyslij(math.random(3)); b:krok(0.1)
+			assert(#b.wrogowie <= 20)
+			for _, z in b.zd do zd[z[1]] = (zd[z[1]] or 0) + 1 end
+			table.clear(b.zd); table.clear(b.traf)
+		end
+	end
 end
 -- szanse sumują się do 1 przy każdym szczęściu; trzy takie same dają gwiazdkę
 for nr = 1, #D.skrzynki do for _, l in { 1, 2, 5, 60, 5000 } do local s = 0; for _, w in R.szanse(nr, l) do assert(w >= 0); s += w end; assert(math.abs(s - 1) < 1e-9) end end
@@ -71,7 +84,7 @@ do
 	print("odmiany 1 na", string.format("%.1f %.1f", 400000 / od[2], 400000 / od[3]), "- polka i pudla sumuja sie do 100%")
 end
 local l = {}; for k, v in zd do table.insert(l, k .. " " .. v) end; table.sort(l); print(table.concat(l, ", "))
-for _, k in { "banka", "pekla", "powodz", "strzal rolka", "strzal pasta", "strzal banka", "strzal deszcz", "strzal skarpeta", "strzal kaczka", "strzal wiatr", "spiew", "chaps", "fala", "impreza", "taco", "placi" } do assert(zd[k], "brak: " .. k) end
+for _, k in { "banka", "pekla", "powodz", "strzal rolka", "strzal pasta", "strzal banka", "strzal deszcz", "strzal skarpeta", "strzal kaczka", "strzal wiatr", "spiew", "chaps", "fala", "impreza", "taco", "placi", "mega", "perfekt", "para", "paraMoc", "paraBum", "spa", "nokaut", "tarcza", "rodzi", "wielkiBum", "zly", "mroz", "strzal popcorn" } do assert(zd[k], "brak: " .. k) end
 print(string.format("migawek %d, najwieksza %d B | karton: box %.3f loaf %.3f sock %.3f bucket %.3f yarn %.4f", n, maks, ile.box / 2e5, ile.loaf / 2e5, ile.sock / 2e5, ile.bucket / 2e5, (ile.yarn or 0) / 2e5))
 
 -- pełna armia: karta rzuca kotem; liczba kotów się nie zmienia, energia schodzi, a wieża obrywa jeszcze zanim ktokolwiek do niej dobiegnie

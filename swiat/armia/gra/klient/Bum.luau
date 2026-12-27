@@ -225,6 +225,10 @@ local POPIS = {
 	knight = { "cios", "pazur", "#CFE6FF", "sejf" }, wizard = { "czar", "magia", nil, "szczescie" }, long = { "skok", "fala", "#D8C6FF", "boing" }, astro = { "skok", "gwiazdozbior", "#CFE6FF", "runiecie" }, volcano = { "skok", "lawa", nil, "erupcja" },
 	towel = { "wir", "mydlo", nil, "lapa" }, snorkel = { "skok", "banki", nil, "plusk" }, mermaid = { "czar", "woda", "#7FE3FF", "pozytywka" }, shark = { "cios", "pazur", "#8FD0FF", "ryk", "CHOMP!" }, triton = { "czar", "woda", nil, "plusk" },
 	ghost = { "znika", "dym", "#D9E6FF", "szal" }, dragon = { "cios", "ogien", nil, "ryk" }, angel = { "petla", "swiatlo", "#FFF3B0", "aniol" }, galaxy = { "czar", "gwiazdozbior", "#B58CFF", "kosmos" }, blackhole = { "czar", "ssanie", "#8A5CFF", "dziura" },
+	nurse = { "czar", "leczenie", nil, "aniol" }, boxer = { "cios", "trafienie", "#FF6B7C", "lup", "KNOCKOUT!" }, splash = { "cios", "woda", nil, "woda", "SPLASH!" }, queen = { "czar", "zloto", "#FFD23D", "fanfara1" },
+	spa = { "czar", "para", "#CFFFE0", "aniol" }, alien = { "cios", "magia", "#9CFF6B", "laser", "ZAP!" }, chili = { "cios", "ogien", nil, "ogien", "HOT!" },
+	frog = { "skok", "woda", "#8CDB5E", "plusk" }, bee = { "petla", "krople", "#FFC83D", "wiatr" }, mush = { "czar", "para", "#E9C8FF", "szelest" }, sunflower = { "czar", "swiatlo", "#FFE46B", "aniol" }, scarecrow = { "wir", "kurz", "#FFD98A", "szelest" }, unicorn = { "petla", "gwiazdozbior", "*", "fanfara1" },
+	skeleton = { "cios", "kurz", "#FFF9EC", "drewno", "SPOOKY!" }, mummy = { "wir", "kurz", "#FFF3D6", "szelest" }, doctor = { "czar", "leczenie", nil, "klik2" }, robot = { "cios", "magia", "#5CE8FF", "laser", "BEEP!" }, vampire = { "znika", "dym", "#7A2E5E", "strach" }, pharaoh = { "czar", "zloto", "#FFD23D", "stempel" },
 	taco = { "skok", "kurz", "#FFC56B", "skorupa" }, donut = { "wir", "konfetti", "#FF9AC4", "boing" }, pizza = { "cios", "ogien", nil, "ogien" }, cake = { "czar", "konfetti", "*", "fanfara1" }, tuna = { "skok", "zloto", "#FFC23D", "kasa" },
 }
 local DLUGO = { skok = 0.95, drzemka = 1.5, wir = 0.8, petla = 1, znika = 0.9, czar = 1, cios = 0.8 }

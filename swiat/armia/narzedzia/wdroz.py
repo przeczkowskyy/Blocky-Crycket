@@ -138,7 +138,7 @@ def zrodla():
             t = open(p, encoding='utf-8').read().replace('\r\n', '\n')
             if n == 'Zasoby.luau':
                 assert 'local nr = {}' in t
-                t = t.replace('local nr = {}', 'local nr = { %s }' % ', '.join('%s = "%d"' % (k, v) for k, v in sorted(Z.items()) if k[:3] in ('cz_', 'iko')))
+                t = t.replace('local nr = {}', 'local nr = { %s }' % ', '.join('%s = "%d"' % (k, v) for k, v in sorted(Z.items()) if k[:3] in ('cz_', 'iko', 'ui_')))
             if n.endswith('.server.luau'): w.append((miejsce + '/' + n[:-12], 'Script', t))
             elif n.endswith('.client.luau'): w.append((miejsce + '/' + n[:-12], 'LocalScript', t))
             else: w.append((miejsce + '/' + n[:-5], 'ModuleScript', t))

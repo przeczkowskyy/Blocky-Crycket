@@ -15,6 +15,8 @@ local V3, hex, rnd, min, max, exp = Vector3.new, Color3.fromHex, math.random, ma
 local STYL = {
 	lazienka = { obraz = "banka", tlo = "#7FD6F0", barwa = "#FFFFFF", pek = "pop", napis = "#8CE8FF", pyl = "banki", pod = "10 NEW BASES. NEW ENEMIES. WET CATS." },
 	noc = { obraz = "gwiazda", tlo = "#1D1647", barwa = "#FFE9A8", pek = "moneta", napis = "#C9B6FF", pyl = "gwiazdozbior", pod = "THE LIGHTS ARE OFF. EVERYONE IS BACK." },
+	ogrod = { obraz = "gwiazda", tlo = "#8FD46A", barwa = "#FFF6C9", pek = "pop", napis = "#D9FF9C", pyl = "platki", pod = "WHO LET THE CATS OUT?" },
+	klinika = { obraz = "serce", tlo = "#FF9CC6", barwa = "#FFFFFF", pek = "pop", napis = "#FFC4DD", pyl = "serca", pod = "NOBODY WANTS TO BE HERE. NOT EVEN THE DOCTOR." },
 	dzien = { obraz = "lapa", tlo = "#FFB45E", barwa = "#FFF3DC", pek = "pop", napis = "#FFE46B", pyl = "gwiazdki", pod = "BACK WHERE IT ALL STARTED." },
 }
 -- zasłona z baniek (albo gwiazd): zwraca funkcję, która ją zdejmuje

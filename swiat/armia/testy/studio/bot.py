@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """bot.py <nazwa> <minuty> [co ile s klatka] : bot gra od zera jak nowy gracz (klika prawdziwe przyciski), zrzuty na arkusze po 24 klatki, dziennik zdarzeń"""
-import sys, io, time, base64, json, re, os
+import sys, io, time, base64, json, re, os, okno
 from wspolne import StudioMCP, SID, WYNIK, maska  # noqa: F401
 from PIL import Image, ImageDraw
 TU = WYNIK
@@ -8,7 +8,7 @@ naz, MIN = sys.argv[1], float(sys.argv[2]); CO = float(sys.argv[3]) if len(sys.a
 kl, ark_nr = [], 0
 KLIK = """local l={}
 local function wid(x) while x and not x:IsA('LayerCollector') do if x:IsA('GuiObject') and not x.Visible then return false end x=x.Parent end return x and x.Enabled end
-for _,t in game.Players.LocalPlayer.PlayerGui:GetDescendants() do if t:IsA('TextLabel') and t.Text:match(%s) then local x=t:FindFirstAncestorWhichIsA('TextButton') if x and x.AbsoluteSize.X>4 and wid(x) then table.insert(l,(x.AbsolutePosition.X+x.AbsoluteSize.X/2)..','..(x.AbsolutePosition.Y+x.AbsoluteSize.Y/2)) end end end
+for _,t in game.Players.LocalPlayer.PlayerGui:GetDescendants() do if t:IsA('TextLabel') and t.Text:match(%s) then local x=t:FindFirstAncestorWhichIsA('GuiButton') if x and x.AbsoluteSize.X>4 and wid(x) then table.insert(l,(x.AbsolutePosition.X+x.AbsoluteSize.X/2)..','..(x.AbsolutePosition.Y+x.AbsoluteSize.Y/2)) end end end
 return #l..'|'..(l[#l] or '')"""
 with StudioMCP(timeout=60) as s:
     t0 = time.time()
@@ -32,11 +32,8 @@ with StudioMCP(timeout=60) as s:
         for i, im in enumerate(kl): a.paste(im, ((i % kol) * 480, (i // kol) * 264))
         a.save(os.path.join(TU, 'zrzuty', '%s_%d.jpg' % (naz, ark_nr)), quality=84); ark_nr += 1; kl = []
     def zdj(op=''):
-        r = s.call('screen_capture', dict(studio_id=SID, capture_id='gr_%d' % (len(kl) % 4), datamodel_type='Client'))
-        if not r['images']: return
-        b = r['images'][0]; b = b['data'] if isinstance(b, dict) else b
-        if isinstance(b, str): b = base64.b64decode(b)
-        im = Image.open(io.BytesIO(b)).convert('RGB').resize((480, 264)); d = ImageDraw.Draw(im); d.rectangle((0, 250, 150, 264), fill=(0, 0, 0)); d.text((4, 251), '%.0f s %s' % (time.time() - t0, op), fill=(255, 255, 255)); kl.append(im)
+        # prawdziwe okno zamiast screen_capture: tylko tam widać paski życia, liczby i okrzyki
+        im = okno.telefon().resize((480, 264), Image.LANCZOS); d = ImageDraw.Draw(im); d.rectangle((0, 250, 150, 264), fill=(0, 0, 0)); d.text((4, 251), '%.0f s %s' % (time.time() - t0, op), fill=(255, 255, 255)); kl.append(im)
         if len(kl) >= 24: zapisz_ark()
     def log(*a): print('%6.0f' % (time.time() - t0), *a, flush=True)
     ost = 0; bot = False; otw = 0; los_od = 0; stary = ''; koniec_od = 0; dom_od = 0; etap = None; pop = 0

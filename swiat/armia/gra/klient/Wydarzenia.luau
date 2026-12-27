@@ -22,12 +22,12 @@ local DE = D.DESZCZ
 local p = {}
 function Wy.buduj()
 	local r = Hud.elementy().korzen
-	p.f = U.pudlo(r, { size = UDim2.fromOffset(226, 44), pos = UDim2.new(1, -16, 0, 204), kotw = Vector2.new(1, 0), kolor = TLO, rog = 14, obrys = 3, przycisk = true, z = 2 })
+	p.f = U.plytka(r, { size = UDim2.fromOffset(236, 46), pos = UDim2.new(1, -16, 0, 196), kotw = Vector2.new(1, 0), rog = 16, przycisk = true, z = 2 })
 	p.pas = n("Frame", { Size = UDim2.fromScale(0, 1), BackgroundColor3 = Color3.new(1, 1, 1), BackgroundTransparency = 0.72, ZIndex = 3 }, p.f)
-	U.rog(p.pas, 14)
+	U.rog(p.pas, 16)
 	p.ik = U.ikona(p.f, "ryba", { size = UDim2.fromOffset(50, 50), pos = UDim2.new(0, -4, 0.5, 0), kotw = Vector2.new(0, 0.5), z = 5 })
-	p.t = U.tekst(p.f, "", 17, { size = UDim2.new(1, -54, 0, 21), pos = UDim2.fromOffset(46, 3), z = 5, maks = true, x = Enum.TextXAlignment.Left })
-	p.c = U.tekst(p.f, "", 17, { size = UDim2.new(1, -54, 0, 19), pos = UDim2.fromOffset(46, 22), z = 5, maks = true, x = Enum.TextXAlignment.Left, kolor = U.K.zolty })
+	p.t = U.tekst(p.f, "", 19, { size = UDim2.new(1, -56, 0, 23), pos = UDim2.fromOffset(49, 2), z = 5, maks = true, x = Enum.TextXAlignment.Left })
+	p.c = U.tekst(p.f, "", 18, { size = UDim2.new(1, -56, 0, 20), pos = UDim2.fromOffset(49, 23), z = 5, maks = true, x = Enum.TextXAlignment.Left, kolor = U.K.zolty })
 	p.f.Visible = false
 	p.s = U.klik(p.f, function()
 		if Wy.jest and Wy.jest.id == "krol" and Hud.tryb == "dom" and Wy.naKrola then Wy.naKrola(); return end
@@ -115,9 +115,9 @@ function Wy.zlapana(x)
 	seria = if seriaT > 0 then seria + 1 else 1
 	seriaT = 3.2
 	suma += x.ile
-	E.napis(z + V3(0, 3, 0), "+" .. R.skrot(x.ile), { kolor = q.r.nk or hex("#FFE46B"), wielkosc = 40 + min(20, seria * 2) + (q.rodz - 1) * 14, czas = 0.9, wznos = 5 })
+	E.napis(z + V3(0, 3, 0), "+" .. R.skrot(x.ile), { kolor = q.r.nk or hex("#FFE46B"), wielkosc = 40 + min(20, seria * 2) + (q.rodz - 1) * 14, czas = 0.9, wznos = 2, gora = 0.42 })
 	if q.rodz > 1 then
-		E.napis(z + V3(0, 8, 0), q.r.napis, { kolor = q.r.nk, wielkosc = 46 + q.rodz * 8, czas = 1.3, wznos = 5 })
+		E.napis(z + V3(0, 8, 0), q.r.napis, { waga = 3, kolor = q.r.nk, wielkosc = 46 + q.rodz * 8, czas = 1.3, wznos = 5 })
 		E.pyl("gwiazdozbior", z + V3(0, 3, 0), { kolor = q.r.nk, ile = q.rodz * 0.5 })
 		E.pyl("fala", V3(z.X, 0.8, z.Z), { skala = 0.5 * q.rodz, kolor = q.r.nk })
 		K.kop(3 * q.rodz)
@@ -128,7 +128,7 @@ function Wy.zlapana(x)
 	E.rybki(z, ({ 2, 5, 12 })[q.rodz], Wy.kot)
 	Dz.graj("moneta", { tempo = 0.9 + min(1.1, seria * 0.07) })
 	if seria % 10 == 0 then
-		E.napis(z + V3(0, 8, 0), "x" .. seria .. " FISH FRENZY!", { kolor = hex("#8CE8FF"), wielkosc = 58, czas = 1.3, wznos = 5 })
+		E.napis(z + V3(0, 8, 0), "x" .. seria .. " FISH FRENZY!", { waga = 3, kolor = hex("#8CE8FF"), wielkosc = 58, czas = 1.3, wznos = 5 })
 		Dz.graj("szczescie", { glosnosc = 0.6 })
 	end
 end
@@ -194,9 +194,9 @@ function Wy.krok(dt: number, teraz: number, wolny: boolean, lista, cele)
 			Hud.wydarzenie(Wy.jest)
 			if U.otwarte and U.otwarte.nazwa == "pudla" and Wy.naZmiane then Wy.naZmiane() end
 		end
-		if trwa and ogloszone ~= id and wolny and ile > 6 then
+		-- wielki napis czeka, aż gracz zamknie okno albo ekran nagród: nie wyrzuca nikogo ze sklepu i nie kładzie się na wyniku
+		if trwa and ogloszone ~= id and wolny and ile > 6 and not U.otwarte and (Hud.tryb == "dom" or Hud.tryb == "walka") then
 			ogloszone = id
-			U.zamknij(true)
 			Hud.duzy(w.nazwa .. "!", { roz = 108, kolor = hex(w.kolor), pod = if id == "krol" and Hud.tryb ~= "dom" then "FINISH YOUR FIGHT AND JOIN!" else w.pod, czas = if id == "krol" and Hud.tryb == "dom" then 1.6 else 2.6, y = 0.3, od = 3.4 })
 			Hud.blysk(hex(w.kolor), 0.6, 0.55)
 			K.wstrzasnij(0.9, 0.5)
@@ -210,10 +210,10 @@ function Wy.krok(dt: number, teraz: number, wolny: boolean, lista, cele)
 		if widac then
 			-- w walce po lewej, pod życiem kota: po prawej wchodziłby na licznik serii
 			p.f.AnchorPoint = Vector2.new(if walka then 0 else 1, 0)
-			p.f.Size, p.f.Position = UDim2.fromOffset(if walka then 170 else 226, 44), if walka then UDim2.fromOffset(16, 198) else UDim2.new(1, -16, 0, 204)
+			p.f.Size, p.f.Position = UDim2.fromOffset(if walka then 168 else 236, 46), if walka then UDim2.fromOffset(14, 104) else UDim2.new(1, -16, 0, 196)
 			U.zmienIkone(p.ik, w.ikona)
-			p.f.BackgroundColor3 = if trwa then hex(w.kolor):Lerp(TLO, 0.25) else TLO
-			p.f.BackgroundTransparency = if trwa then 0 else 0.12
+			p.f.BackgroundColor3 = if trwa then hex(w.kolor):Lerp(TLO, 0.25) else U.K.plyta
+			p.f.BackgroundTransparency = if trwa then 0 else 0.28
 			p.t.Text = if walka then w.krotko else w.nazwa .. (if trwa then "!" else "")
 			p.c.Text = if trwa then R.czas(ile) .. (if walka then "" else " LEFT") else "IN " .. R.czas(ile)
 			p.c.TextColor3 = if trwa then Color3.new(1, 1, 1) elseif ile <= 15 then hex("#9CF58C") else U.K.zolty

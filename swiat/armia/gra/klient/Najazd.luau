@@ -19,7 +19,6 @@ local N = { trwa = false }
 local V3, CF, ANG = Vector3.new, CFrame.new, CFrame.Angles
 local sin, abs, pi, rnd, max, min, floor, exp, clamp = math.sin, math.abs, math.pi, math.random, math.max, math.min, math.floor, math.exp, math.clamp
 local hex, n = U.hex, U.n
-local TLO = hex("#3A2147")
 local ZK, SK = 78, 1.45 -- gdzie stoi Król (z) i w jakiej jest skali: dalej wszedłby w wannę, szerzej w tablicę
 local ZG = 25 -- gdzie stoi kot gracza
 local KOT, OBCY = 1.7, 1.3 -- lecące koty są większe, bo ogląda się je z daleka; cudze trochę mniejsze, żeby nie zasłaniały Króla
@@ -38,48 +37,44 @@ function N.buduj()
 	local r, g = U.ekran("ArmiaNajazd", 5)
 	e.g0, e.g, e.r = g0, g, r
 	g0.Enabled, g.Enabled = false, false
-	-- pasek życia
-	local p = U.pudlo(r, { size = UDim2.fromOffset(560, 40), pos = UDim2.new(0.5, 0, 0, -12), kotw = Vector2.new(0.5, 0), kolor = TLO, rog = 20, obrys = 5 })
-	local w = n("Frame", { Size = UDim2.new(1, -10, 1, -10), Position = UDim2.fromOffset(5, 5) }, p)
-	e.bialy = n("Frame", { Size = UDim2.fromScale(1, 1), BackgroundColor3 = hex("#FFF3DC") }, w)
-	U.rog(e.bialy, 15)
-	e.hp = n("Frame", { Size = UDim2.fromScale(1, 1), BackgroundColor3 = U.K.czer, ZIndex = 2 }, w)
-	U.rog(e.hp, 15)
-	U.przejscie(e.hp, Color3.new(1, 1, 1), hex("#C98AA0"))
-	e.hpT = U.tekst(p, "THE VACUUM KING", 24, { z = 5 })
-	U.ikona(p, "krol", { size = UDim2.fromOffset(78, 78), pos = UDim2.new(0, -26, 0.5, 0), kotw = Vector2.new(0.5, 0.5), z = 6 })
-	local cz = U.pudlo(r, { size = UDim2.fromOffset(92, 40), pos = UDim2.new(0.5, 292, 0, -12), kolor = TLO, rog = 20 })
-	e.czas = U.tekst(cz, "0:57", 24, {})
+	-- pasek życia Króla i zegar: to samo miejsce i wygląd co w zwykłej walce
+	local p = n("Frame", { Size = UDim2.fromOffset(560, 54), Position = UDim2.new(0.5, 0, 0, -10), AnchorPoint = Vector2.new(0.5, 0) }, r)
+	e.hp = U.pasek(p, { size = UDim2.new(1, 0, 0, 54), kolor = U.K.czer, biel = true, z = 2 })
+	U.ikona(p, "krol", { size = UDim2.fromOffset(82, 82), pos = UDim2.new(0, 2, 0.5, -1), kotw = Vector2.new(0.5, 0.5), z = 8 })
+	U.tekst(p, "THE VACUUM KING", 27, { size = UDim2.new(1, -142, 1, -4), pos = UDim2.fromOffset(48, 0), x = Enum.TextXAlignment.Left, z = 8, maks = true })
+	e.hpT = U.tekst(p, "", 27, { size = UDim2.new(0, 78, 1, -4), pos = UDim2.new(1, -96, 0, 0), x = Enum.TextXAlignment.Right, z = 8 })
+	local cz = n("Frame", { Size = UDim2.fromOffset(140, 54), Position = UDim2.new(0.5, 286, 0, -10) }, r)
+	U.ikona(cz, "i_stoper", { size = UDim2.fromOffset(52, 52), pos = UDim2.new(0, 0, 0.5, -2), kotw = Vector2.new(0, 0.5), z = 4 })
+	e.czas = U.tekst(cz, "0:57", 29, { size = UDim2.new(1, -56, 1, -4), pos = UDim2.fromOffset(54, 0), x = Enum.TextXAlignment.Left, z = 4 })
 	e.pasF, e.czF = p, cz
+	U.uGory(r, p, cz, 560)
 	-- najlepsi rzucający
 	e.top = {}
 	for i = 1, 3 do
-		local f = U.pudlo(r, { size = UDim2.fromOffset(206, 34), pos = UDim2.new(1, -14, 0, 24 + i * 40), kotw = Vector2.new(1, 0), kolor = TLO, rog = 14, obrys = 3 })
-		local m = n("Frame", { Size = UDim2.fromOffset(26, 26), Position = UDim2.fromOffset(5, 4), BackgroundColor3 = MEDALE[i], ZIndex = 3 }, f)
-		U.rog(m, 13)
-		U.tekst(m, tostring(i), 18, { z = 4, kolor = U.K.obrys, obrys = 0 })
-		local a = U.tekst(f, "", 18, { size = UDim2.new(1, -104, 1, 0), pos = UDim2.fromOffset(38, 0), z = 4, maks = true, x = Enum.TextXAlignment.Left })
-		local b = U.tekst(f, "", 18, { size = UDim2.fromOffset(58, 34), pos = UDim2.new(1, -8, 0, 0), kotw = Vector2.new(1, 0), z = 4, maks = true, x = Enum.TextXAlignment.Right, kolor = U.K.zolty })
+		local f = U.plytka(r, { size = UDim2.fromOffset(220, 40), pos = UDim2.new(1, -14, 0, i * 45 - 25), kotw = Vector2.new(1, 0), rog = 20 })
+		local m = n("Frame", { Size = UDim2.fromOffset(32, 32), Position = UDim2.fromOffset(4, 4), BackgroundColor3 = MEDALE[i], ZIndex = 3 }, f)
+		U.rog(m, 16)
+		U.tekst(m, tostring(i), 22, { z = 4, kolor = U.K.obrys, obrys = 0 })
+		local a = U.tekst(f, "", 21, { size = UDim2.new(1, -116, 1, 0), pos = UDim2.fromOffset(42, 0), z = 4, maks = true, x = Enum.TextXAlignment.Left })
+		local b = U.tekst(f, "", 21, { size = UDim2.fromOffset(66, 40), pos = UDim2.new(1, -10, 0, 0), kotw = Vector2.new(1, 0), z = 4, maks = true, x = Enum.TextXAlignment.Right, kolor = U.K.zolty })
 		f.Visible = false
 		e.top[i] = { f = f, a = a, b = b }
 	end
-	e.dom = U.przycisk(r, { size = UDim2.fromOffset(96, 44), pos = UDim2.fromOffset(14, 10), kolor = U.K.szary, tekst = "HOME", roz = 21, rog = 14, warga = 5, fn = function() zamknij(true) end })
+	e.dom = U.przycisk(r, { size = UDim2.fromOffset(100, 48), pos = UDim2.fromOffset(14, 4), kolor = U.K.szary, tekst = "HOME", roz = 22, fn = function() zamknij(true) end })
 	-- wielki przycisk rzutu: sam obrazek, bo stuknąć można w dowolne miejsce ekranu
-	e.rzut = n("Frame", { Size = UDim2.fromOffset(156, 156), Position = UDim2.new(1, -22, 1, -22), AnchorPoint = Vector2.new(1, 1), BackgroundColor3 = U.K.pom, ZIndex = 3 }, r)
-	U.rog(e.rzut, 78)
-	U.obrys(e.rzut, 7)
-	U.przejscie(e.rzut, Color3.new(1, 1, 1), hex("#D9B0A0"))
+	e.rzut = n("Frame", { Size = UDim2.fromOffset(180, 194), Position = UDim2.new(1, -18, 1, -34), AnchorPoint = Vector2.new(1, 1), ZIndex = 3 }, r)
 	e.rzutS = n("UIScale", {}, e.rzut)
-	e.rzutI = U.ikona(e.rzut, "kot_box", { size = UDim2.fromOffset(128, 128), pos = UDim2.fromScale(0.5, 0.42), kotw = Vector2.new(0.5, 0.5), z = 5 })
-	e.rzutT = U.tekst(e.rzut, "THROW!", 34, { size = UDim2.new(1, 10, 0, 44), pos = UDim2.new(0.5, 0, 1, -26), kotw = Vector2.new(0.5, 0.5), z = 7, maks = true })
-	e.x2 = U.tekst(e.rzut, "x2", 54, { size = UDim2.fromOffset(90, 60), pos = UDim2.fromOffset(0, 0), kotw = Vector2.new(0.3, 0.3), z = 8, kolor = hex("#FFE46B") })
+	e.rzutG = U.obraz(e.rzut, "o_pom", { z = 1 })
+	e.rzutI = U.ikona(e.rzut, "kot_box", { size = UDim2.fromOffset(134, 134), pos = UDim2.fromScale(0.5, 0.54), kotw = Vector2.new(0.5, 0.5), z = 5 })
+	e.rzutT = U.tekst(e.rzut, "THROW!", 38, { size = UDim2.new(1, 20, 0, 46), pos = UDim2.new(0.5, 0, 1, 2), kotw = Vector2.new(0.5, 0.5), z = 7, maks = true })
+	e.x2 = U.tekst(e.rzut, "x2", 54, { size = UDim2.fromOffset(90, 60), pos = UDim2.fromOffset(6, 40), kotw = Vector2.new(0.4, 0.4), z = 8, kolor = hex("#FFE46B") })
 	e.x2.Rotation = -14
 	e.lapa = U.ikona(e.rzut, "i_lapa", { size = UDim2.fromOffset(84, 84), pos = UDim2.fromScale(0.5, 0), kotw = Vector2.new(0.5, 1), z = 9 })
 	e.lapa.Rotation = 180
 	-- ile sam nabił
-	local m = U.pudlo(r, { size = UDim2.fromOffset(190, 48), pos = UDim2.new(0, 14, 1, -14), kotw = Vector2.new(0, 1), kolor = TLO, rog = 24, obrys = 4 })
-	U.ikona(m, "i_miecz", { size = UDim2.fromOffset(54, 54), pos = UDim2.new(0, -6, 0.5, 0), kotw = Vector2.new(0, 0.5), z = 4 })
-	e.moje = U.tekst(m, "0", 30, { size = UDim2.new(1, -56, 1, 0), pos = UDim2.fromOffset(48, 0), z = 4, x = Enum.TextXAlignment.Left, kolor = U.K.zolty })
+	local m = U.plytka(r, { size = UDim2.fromOffset(190, 50), pos = UDim2.new(0, 22, 1, -14), kotw = Vector2.new(0, 1), rog = 25 })
+	U.ikona(m, "i_miecz", { size = UDim2.fromOffset(58, 58), pos = UDim2.new(0, -8, 0.5, 0), kotw = Vector2.new(0, 0.5), z = 4 })
+	e.moje = U.tekst(m, "0", 32, { size = UDim2.new(1, -62, 1, 0), pos = UDim2.fromOffset(52, 0), z = 4, x = Enum.TextXAlignment.Left, kolor = U.K.zolty, maks = true })
 	e.mojeS = n("UIScale", {}, e.moje)
 	e.mojeF = m
 	e.podp = U.tekst(r, "TAP ANYWHERE TO THROW YOUR CATS!", 34, { size = UDim2.fromOffset(620, 44), pos = UDim2.fromScale(0.5, 0.72), kotw = Vector2.new(0.5, 0.5), z = 4 })
@@ -191,7 +186,8 @@ function N.wejdz()
 	b.bohater = V3(x0, 3, ZG)
 	q = { h = h, hrp = hrp, b = b, x = b.krol, x0 = x0, t = 0, loty = {}, polkniete = {}, nr = 0, ile = 0, ost = 0, moje = 0, faza = "spada", wys = 150, vy = 0, ladowal = false, kt = 0 }
 	e.moje.Text = "0"
-	e.bialy.Size, e.hp.Size = UDim2.fromScale(1, 1), UDim2.fromScale(1, 1)
+	e.hp.ustaw(1)
+	e.hp.ustaw(1, e.hp.b)
 	q.bialyV = 1
 	for _, f in e.top do f.f.Visible = false end
 	e.pasF.Visible, e.czF.Visible = true, true
@@ -212,7 +208,7 @@ function N.wejdz()
 			return CFrame.lookAt(s + V3(sin(a) * od, 6.4, math.cos(a) * od), s + V3(0, 2 - 3.6 * bl, 0)), 62
 		end
 		local wys = w.wysP or 1
-		return CFrame.lookAt(V3(x0 + sin(u * 0.37) * 3, 14, -5), V3(x0 + sin(u * 0.5) * 1.5, 17 + wys * 28, ZK)), 62
+		return CFrame.lookAt(V3(x0 + sin(u * 0.37) * 3, 14, -5), V3(x0 + sin(u * 0.5) * 1.5, 23.5 + wys * 24, ZK)), 68
 	end)
 end
 -- domowo = wrócić do domu (bez tego zostaje pusty kadr dla sceny otwierania)
@@ -235,37 +231,31 @@ end
 N.zamknij = function() zamknij(false) end
 
 ------------------------------------------------------------------ nagroda
-local function kafel(rodzic, ikona: string, txt: string, kolor: Color3, nr: number)
-	local k = U.pudlo(rodzic, { size = UDim2.fromOffset(142, 116), kolor = kolor, rog = 18, obrys = 4, z = 8 })
-	k.LayoutOrder = nr
-	U.ikona(k, ikona, { size = UDim2.new(1, -20, 0.78, 0), pos = UDim2.new(0.5, 0, 0, -4), kotw = Vector2.new(0.5, 0), z = 9 })
-	U.tekst(k, txt, 24, { size = UDim2.new(1, -14, 0, 28), pos = UDim2.new(0, 7, 1, -32), z = 10, maks = true })
-	local s = n("UIScale", { Scale = 0 }, k)
-	task.delay(0.25 + nr * 0.18, function() U.ruch(s, 0.24, { Scale = 1 }, Enum.EasingStyle.Back); Dz.graj("pop") end)
-end
 local function pokazNagrode(w)
 	e.pasF.Visible, e.czF.Visible = false, false
 	e.rzut.Visible, e.mojeF.Visible, e.podp.Visible, e.dom.b.Visible = false, false, false, false
-	local f = U.pudlo(e.r, { size = UDim2.fromOffset(640, 270), pos = UDim2.new(0.5, 0, 1, -10), kotw = Vector2.new(0.5, 1), kolor = U.K.papier, rog = 28, obrys = 6, z = 6 })
+	local f, p = U.karton(e.r, { size = UDim2.fromOffset(740, 300), pos = UDim2.new(0.5, 0, 1, -4), kotw = Vector2.new(0.5, 1), tytul = if w.padl then "KING DOWN!" else "HE GOT AWAY!", tasma = 460, kolor = if w.padl then U.K.ziel else U.K.fiol, z = 6 })
 	e.nagroda = f
-	local t = U.pudlo(f, { size = UDim2.fromOffset(500, 74), pos = UDim2.new(0.5, 0, 0, -44), kotw = Vector2.new(0.5, 0), kolor = if w.padl then U.K.ziel else U.K.fiol, rog = 24, obrys = 6, z = 8 })
-	U.tekst(t, if w.padl then "KING DOWN!" else "HE GOT AWAY!", 44, { size = UDim2.new(1, -20, 1, 0), pos = UDim2.fromOffset(10, 0), maks = true, z = 9 })
-	local l = n("Frame", { Size = UDim2.new(1, -30, 0, 120), Position = UDim2.fromOffset(15, 40), ZIndex = 7 }, f)
-	n("UIListLayout", { FillDirection = Enum.FillDirection.Horizontal, HorizontalAlignment = Enum.HorizontalAlignment.Center, Padding = UDim.new(0, 12), SortOrder = Enum.SortOrder.LayoutOrder }, l)
-	kafel(l, "i_miecz", R.skrot(floor((w.pkt or 0) * 10)) .. " DAMAGE", hex("#D9C6FF"), 1)
-	if w.rybki then kafel(l, "ryba", "+" .. R.skrot(w.rybki), hex("#FFE6A8"), 2) end
-	if w.pudlo then kafel(l, D.skrzynki[w.pudlo].id, "+" .. w.ile .. (if w.ile > 1 then " BOXES" else " BOX"), hex("#FFD0A0"), 3) end
-	if w.ja then kafel(l, "korona", "BEST THROWER!", hex("#FFE46B"), 4) end
-	if not w.rybki then U.tekst(l, "THROW MORE CATS NEXT TIME!", 24, { size = UDim2.fromOffset(330, 116), z = 8, kolor = U.K.zolty, zawijaj = true }).LayoutOrder = 5 end
-	local d = n("Frame", { Size = UDim2.new(1, -30, 0, 72), Position = UDim2.new(0, 15, 1, -84), ZIndex = 7 }, f)
+	local l = n("Frame", { Size = UDim2.new(1, 0, 0, 114), Position = UDim2.fromOffset(0, 6), ZIndex = 7 }, p)
+	n("UIListLayout", { FillDirection = Enum.FillDirection.Horizontal, HorizontalAlignment = Enum.HorizontalAlignment.Center, VerticalAlignment = Enum.VerticalAlignment.Center, Padding = UDim.new(0, 12), SortOrder = Enum.SortOrder.LayoutOrder }, l)
+	local function kafel(nr: number, ikona: string, txt: string)
+		local _, _, s = U.nagroda(l, nr, ikona, txt)
+		task.delay(0.25 + nr * 0.18, function() U.ruch(s, 0.24, { Scale = 1 }, Enum.EasingStyle.Back); Dz.graj("pop") end)
+	end
+	kafel(1, "i_miecz", R.skrot(floor((w.pkt or 0) * 10)))
+	if w.rybki then kafel(2, "ryba", "+" .. R.skrot(w.rybki)) end
+	if w.pudlo then kafel(3, D.skrzynki[w.pudlo].id, "+" .. w.ile .. (if w.ile > 1 then " BOXES" else " BOX")) end
+	if w.ja then kafel(4, "korona", "BEST!") end
+	if not w.rybki then U.tekst(l, "THROW MORE CATS NEXT TIME!", 26, { size = UDim2.fromOffset(330, 110), z = 8, kolor = U.K.zolty, zawijaj = true }).LayoutOrder = 5 end
+	local d = n("Frame", { Size = UDim2.new(1, 0, 0, 78), Position = UDim2.new(0, 0, 1, -72), ZIndex = 7 }, p)
 	n("UIListLayout", { FillDirection = Enum.FillDirection.Horizontal, HorizontalAlignment = Enum.HorizontalAlignment.Center, Padding = UDim.new(0, 14), SortOrder = Enum.SortOrder.LayoutOrder }, d)
 	if w.pudlo then
-		U.przycisk(d, { size = UDim2.fromOffset(250, 72), kolor = U.K.pom, tekst = if w.ile > 1 then "OPEN " .. w.ile .. "!" else "OPEN BOX!", roz = 34, z = 8, fn = function()
+		U.przycisk(d, { size = UDim2.fromOffset(264, 78), kolor = U.K.pom, tekst = if w.ile > 1 then "OPEN " .. w.ile .. "!" else "OPEN BOX!", roz = 38, z = 8, fn = function()
 			zamknij(false)
 			N.otworz(w.pudlo, w.ile)
 		end }).b.LayoutOrder = 1
 	end
-	U.przycisk(d, { size = UDim2.fromOffset(170, 72), kolor = U.K.nieb, tekst = "HOME", roz = 28, z = 8, fn = function() zamknij(true) end }).b.LayoutOrder = 2
+	U.przycisk(d, { size = UDim2.fromOffset(178, 78), kolor = U.K.nieb, tekst = "HOME", roz = 30, z = 8, fn = function() zamknij(true) end }).b.LayoutOrder = 2
 	local s = n("UIScale", { Scale = 0.3 }, f)
 	U.ruch(s, 0.3, { Scale = 0.94 }, Enum.EasingStyle.Back)
 	-- kto odszedł od telefonu, sam wraca do domu
@@ -293,7 +283,7 @@ function N.wiesc(w)
 			if x then
 				local moj = x[1] == ja.DisplayName
 				f.a.Text, f.b.Text = if moj then "YOU" else x[1], R.skrot(x[2] * 10)
-				f.f.BackgroundColor3 = if moj then hex("#7A4BC4") else TLO
+				f.f.BackgroundColor3 = if moj then hex("#7A4BC4") else U.K.plyta
 			end
 		end
 	elseif w.typ == "krolN" then
@@ -307,7 +297,8 @@ function N.wiesc(w)
 		for _, f in e.top do f.f.Visible = false end
 		e.rzut.Visible, e.podp.Visible = false, false
 		if w.padl then
-			e.hp.Size = UDim2.fromScale(0, 1)
+			e.hp.ustaw(0)
+			s.pusty = true
 			s.b:padl(1, function() return s.h.poz end)
 			Dz.muzyka(nil)
 			task.delay(1.2, function()
@@ -388,7 +379,7 @@ local function widok(dt: number, teraz: number, lista, cele)
 			s.faza = f
 			s.b:fazaKrola(f or "wraca", ile)
 			local mocno = f == "kaszel"
-			e.rzut.BackgroundColor3 = if mocno then hex("#FFC928") else U.K.pom
+			U.zmienObraz(e.rzutG, if mocno then "o_zolty" else "o_pom")
 			if mocno then
 				-- wypluwa wszystkie połknięte koty
 				for i, k in s.polkniete do
@@ -438,11 +429,11 @@ local function widok(dt: number, teraz: number, lista, cele)
 	if not s.koniec then x.hp = max(0.01, hp) end
 	s.b:krok(dt, teraz, lista, cele)
 	-- ekran
-	local h = if s.koniec and e.hp.Size.X.Scale == 0 then 0 else hp
-	e.hp.Size = UDim2.fromScale(max(0.001, h), 1)
+	local h = if s.pusty then 0 else hp
+	e.hp.ustaw(h)
 	s.bialyV += (h - s.bialyV) * (1 - exp(-3 * dt))
-	e.bialy.Size = UDim2.fromScale(max(0.001, s.bialyV), 1)
-	e.hpT.Text = "THE VACUUM KING  " .. math.ceil(h * 100) .. "%"
+	e.hp.ustaw(s.bialyV, e.hp.b)
+	e.hpT.Text = math.ceil(h * 100) .. "%"
 	e.czas.Text = if jest then R.czas(zostalo) else "0:00"
 	e.czas.TextColor3 = if zostalo < 11 then hex("#FF8FA0") else Color3.new(1, 1, 1)
 	e.podp.Visible = not s.koniec and s.ladowal and s.ile < 8

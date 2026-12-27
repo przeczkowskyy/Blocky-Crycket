@@ -7,11 +7,11 @@ Następna gra Karola (D-357, D-358). Odwrócona obrona wież: gracz biegnie wła
 | Folder | Co w nim jest |
 |---|---|
 | `gra/` | cały kod gry (Luau), jedyne źródło prawdy; w Studio nic nie poprawiamy ręcznie |
-| `modele/` | wszystkie modele i ikony opisane kodem (three.js): koty, pudła, kuchnia, łazienka, przeciwnicy |
+| `modele/` | wszystkie modele i ikony opisane kodem (three.js): 54 koty, pudła, kuchnia, łazienka, ogród, klinika, przeciwnicy |
 | `narzedzia/` | zamiana modeli na pliki do Robloxa, wysyłanie do Studio, budowa pokoi, tabela dźwięków |
 | `testy/` | testy bez Studio: zasady, zapis, tempo gry |
 | `testy/studio/` | bot i próby w prawdziwej grze (Play), filmy, telefon |
-| `grafika/` | ikony i miniatury: `plakaty.py [nazwa …]` składa je z modeli gry (`modele/plakat.js`), 5 s, bez generatora obrazów; `sklep.py` robi ikony karnetów i produktów (`sklep/<id>.png`) |
+| `grafika/` | ikony i miniatury: `plakaty.py [nazwa …]` składa je z modeli gry (`modele/plakat.js`), 5 s, bez generatora obrazów; `sklep.py` robi ikony karnetów i produktów (`sklep/<id>.png`); `ui/` to dwa arkusze ramek, przycisków i ikon z Higgsfield, które tnie `narzedzia/ui_arkusze.py` |
 | `pokaz/` | stary pokaz pierwszej minuty w przeglądarce |
 
 ## Kod gry (`gra/`)
@@ -26,11 +26,13 @@ Następna gra Karola (D-357, D-358). Odwrócona obrona wież: gracz biegnie wła
 - **`wspolne/Dane.luau`** — wszystkie liczby: koty, pudła, szanse, bazy, ulepszenia, sklep, wydarzenia. Balans zmieniamy tylko tu.
 - **`wspolne/Rachunki.luau`** — wzory: szanse po szczęściu, ceny, nagrody, kot dnia, fazy najazdu.
 - **`wspolne/Bitwa.luau`** — walka, 10 kroków na sekundę. Liczy ją serwer; klient dostaje obrazki stanu przez `wspolne/Siec.luau`. Pełna armia: `B:rzucKota` (karta rzuca kotem w wieżę, liczby w `D.RZUT`), lot rysuje `Tor.luau`.
-- **`serwer/Gra.luau`** — gracze, tory, otwieranie pudeł, wydarzenia, haki do prób. `Zapis.luau` — zapis postępu z blokadą sesji. `Sklep.luau` — zakupy.
+- **`serwer/Gra.luau`** — gracze, tory, otwieranie pudeł, wydarzenia, sen bez końca, haki do prób. `Zapis.luau` — zapis postępu z blokadą sesji.
+- **`serwer/Sklep.luau`** — zakupy za Robuxy. Produkt daje nagrodę raz na paragon i dopiero potem gra potwierdza zakup; karnet sprawdzamy u Roblox, nie wierzymy samemu zdarzeniu.
 - **`klient/Start.client.luau`** — łączy wszystko i prowadzi pętlę klatek.
 - **Świat:** `Swiat`, `Pokoje`, `Scena`, `Tor`, `Dom`, `Kamera`.
 - **Postacie i sprzęty:** `Kot`, `Armia`, `Baza`, `Bohaterowie`, `Szkielet`, `Ruch`, `Sztuczki`, `Modele`.
-- **Ekrany:** `Ui`, `Hud`, `Panele`.
+- **Ekrany:** `Ui` (ramki, karty, przyciski; wycinki w `DaneUi`), `Hud`, `Panele`, `Sen` (Endless Dream: wybór mocy i ranking tygodnia).
+- **Dane z narzędzi** (nie poprawiać ręcznie): `DaneKotow…`, `DaneSwiatow…`, `DaneWrogow3`, `DaneUi`, `DaneDzwiekow`.
 - **Sceny:** `Wstep` (początek z Królem), `Otwieranie` i `Bum` (pudła, półka, popisy kotów), `Wydarzenia` (deszcz ryb, złota minuta), `Najazd` (Król dla całego serwera).
 
 ## Jak wdrożyć zmianę
@@ -38,15 +40,28 @@ Następna gra Karola (D-357, D-358). Odwrócona obrona wież: gracz biegnie wła
 2. `python -B swiat/armia/narzedzia/wdroz.py` wysyła skrypty i sprawdza, czy Studio ma to samo co dysk.
 3. Zapisać miejsce (Ctrl+S) i opublikować (Alt+P). Dowodem publikacji jest nowa wersja miejsca z polem `published`.
 
-**Nowe modele:** opis w `modele/*.js` → `narzedzia/koty2.py` (koty i pudła), `lazienka.py` albo `dodatki.py` → wgranie pliku GLB → numer do `narzedzia/zasoby.json` → `wdroz.py dodatki`. Podgląd bez Studio: `modele/podglad.html`. Po zmianie układu pokoju (`narzedzia/miejsce.luau`) trzeba `wdroz.py miejsce`.
+**Nowe modele:** opis w `modele/*.js` → `narzedzia/koty2.py`, `koty3.py`, `koty4.py` (koty i pudła), `lazienka.py`, `swiaty3.py` (ogród i klinika), `wrogowie3.py` albo `dodatki.py` → wgranie pliku GLB → numer do `narzedzia/zasoby.json` → `wdroz.py dodatki`. Podgląd bez Studio: `modele/podglad.html`. Po zmianie układu pokoju (`narzedzia/miejsce.luau`) trzeba `wdroz.py miejsce`.
 
 > Uwaga: nazwa `lodowka` należy do pudła Midnight Fridge **i** do mebla w kuchni. Pełny `eksport.py` nadpisałby mebel pudłem, dlatego nowe rzeczy dokładają osobne skrypty.
+
+## Robuxy
+- **Produkty są założone** w grze „Cat Army [TEST]”: 5 karnetów i 10 produktów. Numery i ceny są w `Dane.luau`, nazwy i opisy w `narzedzia/produkty.py`.
+- **Zmiana ceny albo opisu:** poprawić plik, potem `python -B narzedzia/produkty.py plan <id okna Studio>` pokaże, co się zmieni.
+- **Ikony:** `produkty.py ikony <id okna Studio>`. Czeka na dostęp asystenta Studio do folderu `grafika`.
+- **W Studio** zakup jest testowy i nic nie kosztuje. W opublikowanej grze płaci się prawdziwymi Robuxami, także na koncie twórcy.
+- **Twórca ma wszystkie karnety za darmo**, więc gra je u niego wyłącza. Włącza się je w SETTINGS przyciskiem „PASSES”.
+- **Skróty twórcy w SETTINGS** (nikt inny ich nie widzi, serwer też pilnuje): „TEST: NEXT WORLD” przenosi do następnego świata z typowym postępem, „TEST: START OVER” zaczyna od zera.
 
 ## Testy
 Z folderu `swiat/armia`, potrzebny program `luau` (interpreter Luau):
 
 - `luau testy/siec.luau` — sieć, szanse sumują się do 100%, umiejętności kotów w walce.
 - `python -B testy/zapis.py <ścieżka do luau>` — zapis: awarie, dwa serwery naraz, przerwane zakupy.
+- `python -B testy/sklep.py <ścieżka do luau>` — zakupy: każdy paragon daje nagrodę raz, podrobiony karnet nic nie daje, płatne losowania ukryte tam, gdzie trzeba.
+- `luau --codegen testy/sen.luau -a 1` — sen bez końca: układ pięter, moce, całe sny.
+- `luau --codegen testy/uklady.luau -a 26 50 0.12` — czy żadna baza nie jest trudna samym układem wież.
+- `python -B testy/dlugo.py <ścieżka do luau> 900 '' 4` — 15 godzin gry czterech sztucznych graczy: po ilu godzinach która baza.
+- `luau --codegen testy/profil.luau -a <od> <do> "kot:gw:war …" "sila=78,…" 9` — jak gotowy zestaw kotów radzi sobie na kolejnych bazach.
 - `python -B testy/tempo_mediana.py <ścieżka do luau> 200 '' 8` — ile trwa gra od zera, z wielu prób.
 
 **W Studio (tylko Play):** gra wystawia haki `PlayerGui.ArmiaProba` (klient) i `ServerScriptService.Armia.ArmiaProba` (serwer). Działają wyłącznie w Studio. Przykłady: serwer `{ wydarzenie = 2, boty = 5 }` woła Króla z pięcioma udawanymi graczami, `{ etap = 11, rekord = 10, swiat = 2 }` przenosi do łazienki.
@@ -67,10 +82,10 @@ Z folderu `swiat/armia`, potrzebny program `luau` (interpreter Luau):
 **Bez dostępu do zapisu:** w Studio gra pisze „Saving is off”. To normalne, w opublikowanej grze zapis działa.
 
 ## Przed publicznym otwarciem
-- [ ] `D.PROBA = false` w `Dane.luau`; dziś sklep rozdaje wszystko za darmo.
-- [ ] Założyć 5 karnetów i 10 produktów, wpisać numery w `Dane.luau`. Ikony, nazwy, opisy i ceny są gotowe (`grafika/sklep/`, `Dane.luau`). Agent zrobi to sam, gdy Karol włączy w Studio uprawnienia asystenta do karnetów i produktów.
+- [x] Sklep działa za Robuxy, darmowej próby już nie ma (27.12.2026).
+- [x] 5 karnetów i 10 produktów założonych (27.12.2026). Brakuje im ikon.
 - [ ] Ustawić 8 graczy na serwer (jest 8 torów, a miejsce wpuszcza dziś 60).
-- [ ] Próba z dwiema prawdziwymi osobami i próba zakupu.
+- [ ] Próba z dwiema prawdziwymi osobami i jeden mały zakup za prawdziwe Robuxy (najtańszy: rybki za 49 R$).
 - [ ] Nazwa, ikona, miniatury, opis i ankieta wiekowa (losowania płatne). Propozycje: `grafika/` i notatka „Kocia armia” w sejfie.
 - [ ] Udostępnić asystentowi Studio folder `swiat/armia/grafika` (Assistant Settings → MCP Permissions → Local file access). Bez tego nie może wgrać ikon, miniatur ani obrazu `ladowanie.jpg`, który ma zastąpić tło ekranu ładowania.
 - [ ] Włączyć automatyczne tłumaczenie w ustawieniach gry (Creator Hub), żeby grało więcej krajów.

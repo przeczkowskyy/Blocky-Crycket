@@ -44,7 +44,50 @@ function R.nowyProfil()
 		ulep = {}, koty = {}, talia = {}, ksiega = {}, otwarte = {}, licznik = {}, przedmioty = {}, przedmiot = nil, pchniecia = 0, bezPolki = 0,
 		dzien = { nr = 0, data = 0 }, prezenty = { data = 0, ile = 0 }, kody = {}, darmowe = {}, karnety = {}, szczescieDo = 0,
 		oferta = { data = 0, kot = "chef", pudlo = 2, kupiony = false },
-		ostatnio = 0, czas = 0, wstep = false, krok = 1, swiat = 1, przyj = 0, misje = { data = 0, runda = 0, l = {} }, ustaw = { muzyka = true, dzwiek = true, auto = false, najlepsze = true },
+		ostatnio = 0, czas = 0, wstep = false, krok = 1, swiat = 1, przyj = 0, pary = {}, misje = { data = 0, runda = 0, l = {} }, sen = { naj = 0, dzien = 0, ile = 0 }, ustaw = { muzyka = true, dzwiek = true, auto = false, najlepsze = true },
+	}
+end
+-- moce zebrane we śnie { [numer mocy] = ile razy } → mnożniki dla Bitwy
+local DODAJE = { kryt = true, aura = true, slabosc = true, limit = true, wstaje = true, szalT = true }
+function R.moceSnu(moce)
+	local mn: any = { klDmg = {}, klHp = {} }
+	for i, ile in moce do
+		for k, v in D.MOCE[i].x do
+			for _ = 1, ile do
+				if k == "klDmg" or k == "klHp" then mn[k][v[1]] = (mn[k][v[1]] or 1) * v[2]
+				elseif k == "mega" then mn.mega = v
+				elseif DODAJE[k] then mn[k] = (mn[k] or 0) + v
+				else mn[k] = (mn[k] or 1) * v end
+			end
+		end
+	end
+	return mn
+end
+-- trzy różne moce do wyboru; moce klas tylko dla klas z talii, moc par tylko gdy w talii jest para
+function R.losujMoce(talia, moce, lepsze: boolean, los)
+	local klasy, idy, para = {}, {}, false
+	for _, k in talia do local id = R.rozbij(k); idy[id] = true; klasy[D.koty[id].klasa] = true end
+	for _, p in D.pary do if idy[p.a] and idy[p.b] then para = true end end
+	local szanse, w = D.SEN.szanse[if lepsze then 2 else 1], {}
+	for _ = 1, 3 do
+		local x = los() * 100
+		for rz = (if x < szanse[3] then 3 elseif x < szanse[3] + szanse[2] then 2 else 1), 1, -1 do
+			local pula = {}
+			for i, m in D.MOCE do
+				if m.rz == rz and (not m.kl or klasy[m.kl]) and (m.id ~= "para" or para) and (moce[i] or 0) < (m.maks or 99) and not table.find(w, i) then table.insert(pula, i) end
+			end
+			if #pula > 0 then table.insert(w, pula[floor(los() * #pula) + 1]); break end
+		end
+	end
+	return w
+end
+-- piętro snu jako opcje bitwy (B.nowa); ryb1 = rybki ze zwykłej bazy, do której doszedł gracz
+function R.pietroSnu(pr, run, ryb1: number): any
+	local mn: any = R.moceSnu(run.moce)
+	return {
+		etap = run.wariant * 1000 + run.pietro, sila = R.sila(pr), limit = min(D.SEN.tlum, R.limit(pr) + (mn.limit or 0)), regen = R.regen(pr) * (mn.regen or 1),
+		mnoz = mn, energia = D.ENERGIA.max * 0.8, szal = run.szal, zloty = 0,
+		rybki = ryb1 * D.SEN.rybki * (1 + D.SEN.rosnie * run.pokonane) * run.x * (mn.rybki or 1),
 	}
 end
 function R.lvl(pr, id: string): number
@@ -129,7 +172,7 @@ function R.nowaOferta(pr, dzien: number)
 	nr = min(#D.skrzynki, nr + 1)
 	local nowe, wsz = {}, {}
 	for i = nr, min(#D.skrzynki, nr + 1) do
-		for j = 3, 5 do
+		for j = 3, #D.skrzynki[1].koty do
 			local q = D.skrzynki[i].koty[j]
 			if q and D.KOT_DNIA.produkt[D.koty[q.kot].rzadkosc] then
 				local x = { data = dzien, kot = q.kot, pudlo = i, kupiony = false }
@@ -197,21 +240,18 @@ function R.mocArmii(pr): number
 	return floor(s * R.sila(pr) + 0.5)
 end
 
------------------------------------------------------------------- szanse: szczęście mnoży wszystko poza pierwszym (najzwyklejszym) kotem
-function R.szanse(nr: number, szczescie: number)
-	local s = D.skrzynki[nr]
-	local w, suma = {}, 0
-	for i = 2, #s.koty do
-		w[i] = szczescie / s.koty[i].szansa
-		suma += w[i]
+------------------------------------------------------------------ szanse: szczęście x5 daje rzadkim kotom dokładnie pięć razy więcej
+-- Liczymy od najrzadszego, a miejsce oddają te najczęstsze. Dzielenie wszystkich po równo zjadałoby całe szczęście powyżej 2,6x.
+local function wagi(l, szczescie: number)
+	local w, zostalo = table.create(#l, 0), 1
+	for i = #l, 2, -1 do
+		w[i] = min(zostalo * 0.92, szczescie / l[i].szansa)
+		zostalo -= w[i]
 	end
-	if suma > 0.96 then -- przy ogromnym szczęściu najzwyklejszy kot schodzi do 4%, a rzadkie rosną dalej
-		for i = 2, #s.koty do w[i] *= 0.96 / suma end
-		suma = 0.96
-	end
-	w[1] = 1 - suma
+	w[1] = zostalo
 	return w
 end
+function R.szanse(nr: number, szczescie: number) return wagi(D.skrzynki[nr].koty, szczescie) end
 function R.losujKota(nr: number, szczescie: number, los: () -> number): (string, number)
 	local w = R.szanse(nr, szczescie)
 	local x, n = los(), #w
@@ -228,19 +268,6 @@ function R.losujOdmiane(szczescie: number, los: () -> number): number
 	return 1
 end
 -- półka: szanse przedmiotów przy danym szczęściu (jak w pudłach) i jeden kubek
-local function wagi(l, szczescie: number)
-	local w, suma = {}, 0
-	for i = 2, #l do
-		w[i] = szczescie / l[i].szansa
-		suma += w[i]
-	end
-	if suma > 0.96 then
-		for i = 2, #l do w[i] *= 0.96 / suma end
-		suma = 0.96
-	end
-	w[1] = 1 - suma
-	return w
-end
 function R.szansePolki(szczescie: number) return wagi(D.przedmioty, szczescie) end
 function R.losujPrzedmiot(szczescie: number, los: () -> number)
 	local w = R.szansePolki(szczescie)
@@ -299,19 +326,35 @@ function R.polacz(pr)
 	end
 	return wynik
 end
--- najlepsza talia: najmocniejsze różne koty, z miejscem dla pomocnika, gdy jest
+-- najlepsza talia: mocne koty różnych klas. Druga sztuka tej samej klasy liczy się mniej, a leczący i wzmacniacz więcej, niż widać po ich ciosach
 function R.najlepszaTalia(pr)
-	local l, juz, t = {}, {}, {}
-	for k, n in pr.koty do if n > 0 then table.insert(l, k) end end
-	table.sort(l, function(a, b)
-		local x, y = R.mocKlucza(a), R.mocKlucza(b)
-		if x ~= y then return x > y end
+	local naj = {} -- najmocniejsza sztuka każdego kota
+	for k, n in pr.koty do
+		if n > 0 then
+			local id = R.rozbij(k)
+			local m = R.mocKlucza(k)
+			local q = naj[id]
+			if not q or m > q.m or (m == q.m and k < q.k) then naj[id] = { k = k, id = id, m = m, kl = D.koty[id].klasa } end
+		end
+	end
+	local t, klasy = {}, {}
+	while #t < D.TALIA do
+		local w, ocena = nil, 0
+		for id, q in naj do
+			local o = q.m * 0.6 ^ (klasy[q.kl] or 0) * (if q.kl == "leczy" or q.kl == "wzmacnia" then 1.9 else 1)
+			if o > ocena or (o == ocena and w and q.k < w.k) then w, ocena = q, o end
+		end
+		if not w then break end
+		naj[w.id] = nil
+		klasy[w.kl] = (klasy[w.kl] or 0) + 1
+		table.insert(t, w.k)
+	end
+	-- w pasku najpierw najtańsze: ręka szybko się uczy, gdzie co jest
+	table.sort(t, function(a, b)
+		local x, y = D.koty[R.rozbij(a)].koszt, D.koty[R.rozbij(b)].koszt
+		if x ~= y then return x < y end
 		return a < b
 	end)
-	for _, k in l do
-		local id = R.rozbij(k)
-		if not juz[id] and #t < D.TALIA then juz[id] = true; table.insert(t, k) end
-	end
 	return t
 end
 function R.poprawTalie(pr)
@@ -330,7 +373,8 @@ function R.dochod(pr): number
 	table.sort(l, function(a, b) return a > b end)
 	local s = 0
 	for i = 1, min(10, #l) do s += l[i] end
-	return s * 0.0022 * (1 + 0.15 * R.lvl(pr, "drzemka")) * R.mnoznikRybek(pr)
+	-- moc kotów rośnie wolniej niż nagrody za bazy, więc od dwudziestej bazy pilnuje tego druga część: noc snu to zawsze kilkadziesiąt wygranych
+	return max(s * 0.0022, D.SKALA.ryb * D.SKALA.rybX ^ (max(1, pr.rekord) - 1) * 0.0008) * (1 + 0.15 * R.lvl(pr, "drzemka")) * R.mnoznikRybek(pr)
 end
 function R.maksSen(pr): number -- sekundy zarobku bez gracza
 	return 2 * 3600 + 900 * R.lvl(pr, "drzemka")

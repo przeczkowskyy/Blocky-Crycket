@@ -21,6 +21,7 @@ local P = require(script.Parent.Panele)
 local Zas = require(script.Parent.Zasoby) :: any
 local O = require(script.Parent.Otwieranie)
 local Tor = require(script.Parent.Tor)
+local Baza = require(script.Parent.Baza)
 local Boh = require(script.Parent.Bohaterowie)
 local Dom = require(script.Parent.Dom)
 local Wstep = require(script.Parent.Wstep)
@@ -30,6 +31,7 @@ local Pokoje = require(script.Parent.Pokoje)
 local Swiat = require(script.Parent.Swiat)
 local Wy = require(script.Parent.Wydarzenia)
 local Naj = require(script.Parent.Najazd)
+local Sen = require(script.Parent.Sen)
 local hex, V3 = Color3.fromHex, Vector3.new
 local min, abs = math.min, math.abs
 
@@ -67,6 +69,7 @@ Wy.buduj()
 Wy.naZmiane = P.odswiezPudla
 Wy.kot = function() return Boh.moj and Boh.moj.poz end
 Naj.buduj()
+Sen.buduj()
 Naj.kot = function() return Boh.moj end
 Wy.naKrola = Naj.wejdz
 Dom.tablice()
@@ -98,6 +101,7 @@ local function obsluz(nr: number, l)
 end
 
 local wolno = 0 -- krótkie zatrzymanie obrazu przy mocnym ciosie
+local megaMow = 0 -- lekcja o MEGA najwyżej dwa razy na wejście do gry
 ------------------------------------------------------------------ seria: co dziesiątki okrzyk nad kotem i coraz wyższy dźwięk
 local OKRZYKI = { { 10, "NICE!", "#FFE46B" }, { 25, "PAWSOME!", "#FF9A3D" }, { 50, "CLAWSOME!", "#FF6B9A" }, { 75, "MEOWGNIFICENT!", "#C77BFF" }, { 100, "CATASTROPHE!", "#8CE8FF" }, { 150, "PURRFECT CHAOS!", "#9CF58C" }, { 200, "UNSTOPPAWBLE!", "#FFE46B" }, { 300, "CAT-MAGEDDON!", "#FF6B81" } }
 Hud.naSerie = function(ile: number, przed: number)
@@ -106,9 +110,9 @@ Hud.naSerie = function(ile: number, przed: number)
 		if ile >= o[1] and przed < o[1] then
 			local h = Boh.moj
 			if h and h.poz then
-				E.napis(h.poz + V3(0, 10, 0), o[2], { kolor = hex(o[3]), wielkosc = 58 + min(26, o[1] / 5), czas = 1.25, wznos = 5, obrot = math.random(-7, 7) })
 				E.pyl("gwiazdozbior", h.poz + V3(0, 6, 0), { kolor = hex(o[3]), ile = 0.6 })
 			end
+			Hud.okrzyk(o[2], hex(o[3]))
 			K.kop(5)
 			Dz.graj("ulepsz", { tempo = 0.9 + min(0.8, o[1] / 150) })
 		end
@@ -141,6 +145,7 @@ local function domowo(etap: number?)
 	if Swiat.trwa then return end -- scena nowego życia sama na końcu wraca do domu
 	Dom.brama(G.tor, true)
 	Dom.widac(G.tor, true)
+	Sen.zamknij()
 	Hud.boss(nil)
 	K.boss, K.wyzej = 0, 0
 	K.ustaw("dom")
@@ -148,10 +153,11 @@ local function domowo(etap: number?)
 	local nr = nowySwiat()
 	Pokoje.dla(if nr then D.SWIATY[nr].od - 1 else etap or (if mojOpis then mojOpis.etap else 1))
 	Dz.muzyka("dom")
+	if G.p then Pokoje.nastepny(G.p.rekord) end
 	if nr then task.spawn(wejdzDoSwiata, nr) end
 end
 local function bitwa(etap: number?)
-	if prosi or Wstep.trwa or O.trwa or Swiat.trwa then return end
+	if prosi or Wstep.trwa or O.trwa or Swiat.trwa or Sen.trwa then return end
 	if nowySwiat() and (etap == nil or etap >= D.SWIATY[D.swiat(G.p.etap)].od) then Hud.naDom(); return end
 	prosi = true
 	Hud.palec(nil)
@@ -180,6 +186,7 @@ end
 Naj.wyjscie = function() domowo(); Dom.radosc(G.tor) end
 Naj.otworz = otworzNagrode
 local function pokazWynik(w)
+	if w.sen then Sen.wynik(w); return end
 	local a = {}
 	local p = G.p
 	if w.wygrana then
@@ -188,6 +195,8 @@ local function pokazWynik(w)
 			table.insert(a, { tekst = if ile > 1 then "OPEN " .. ile .. "!" else "OPEN BOX!", kolor = U.K.pom, fn = function() otworzNagrode(w.pudlo, ile) end })
 		elseif p and w.etap < D.OSTATNI then
 			table.insert(a, { tekst = "NEXT BASE", kolor = U.K.ziel, fn = function() bitwa(min(w.etap + 1, p.etap)) end })
+		elseif p then
+			table.insert(a, { tekst = "DREAM", kolor = U.K.fiol, fn = function() Hud.schowajWynik(); Sen.zasnij() end })
 		end
 		table.insert(a, { tekst = "HOME", kolor = U.K.nieb, fn = function() Hud.naDom() end })
 	else
@@ -222,11 +231,14 @@ local function kadrWygranej(t)
 		return CFrame.lookAt(poz, s + V3(0, 2 - 3.6 * bl, 0)), 62
 	end)
 end
+local paryTeraz = {} -- pary pokazane w tej walce: baner raz na bitwę
 local function podepnij(t)
 	t:naWiesc(function(co, x, y)
 		if co == "start" then
 			mojOpis = x
-			local o = D.etapy[(x.etap - 1) % #D.etapy + 1]
+			Sen.zamknij()
+			local o, pietro = D.opis(x.etap), D.pietro(x.etap)
+			if not pietro or pietro % 5 == 1 then table.clear(paryTeraz) end -- we śnie te same pary przypominamy co pięć pięter
 			Hud.schowajWynik()
 			if Boh.moj then Boh.moj.klip, Boh.moj.obrot = nil, nil end
 			Hud.nowaBitwa(x)
@@ -234,41 +246,52 @@ local function podepnij(t)
 			Dom.brama(G.tor, false)
 			K.boss, K.wyzej = 0, 0
 			K.ustaw("walka")
-			Hud.blysk(Color3.new(1, 1, 1), 0.3, 0.7)
+			Hud.blysk(if pietro then hex("#C9A2FF") else Color3.new(1, 1, 1), 0.3, 0.7)
 			local sw = Pokoje.dla(x.etap, true)
-			Dz.muzyka(if o.boss then "boss" else sw.muzyka)
+			Dz.muzyka(if o.boss then "boss" elseif pietro then "noc" else sw.muzyka)
 			Dz.graj("gwizdek")
 			if o.boss then
-				Hud.boss(string.upper(o.nazwa), o.boss)
-				Hud.duzy(string.upper(o.nazwa), { roz = 92, kolor = hex("#FF6B81"), pod = "BOSS BASE", czas = 2, y = 0.32, od = 3 })
+				local imie = D.imieBossa(o.boss)
+				Hud.boss(imie, o.boss)
+				Hud.duzy(imie, { roz = 92, kolor = hex("#FF6B81"), pod = if pietro then "BOSS ON FLOOR " .. pietro else "BOSS", czas = 1.9, y = 0.42, od = 3 })
 				K.wstrzasnij(1, 0.5)
 				Dz.graj("ryk")
 				if D.jak(o.boss) == "krol" then K.boss = 0.6 end
+			elseif pietro then
+				Hud.duzy("FLOOR " .. pietro, { roz = 96, kolor = hex("#D9BCFF"), czas = 0.8, y = 0.42 })
 			else
-				Hud.duzy("CHARGE!", { roz = 100, kolor = hex("#FFE46B"), czas = 0.9, y = 0.34 })
+				Hud.duzy("CHARGE!", { roz = 96, kolor = hex("#FFE46B"), czas = 0.8, y = 0.42 })
 				if x.zloty then
-					task.delay(1.1, function() if Hud.tryb == "walka" then Hud.komunikat("GOLDEN TIN ON THE LANE! RUN AND GRAB IT!", hex("#FFE46B"), 5, "puszka"); Dz.graj("szczescie", { glosnosc = 0.6 }) end end)
+					task.delay(1.1, function() if Hud.tryb == "walka" then Hud.komunikat("GOLDEN TIN! RUN AND GRAB IT!", hex("#FFE46B"), 4, "puszka"); Dz.graj("szczescie", { glosnosc = 0.6 }) end end)
 				elseif o.trik and G.p and G.p.rekord < x.etap then
-					task.delay(1.4, function() if Hud.tryb == "walka" then Hud.komunikat("NEW: " .. string.upper(D.budynki[o.trik].nazwa) .. "! " .. (D.budynki[o.trik].trik or ""), hex("#FFE46B"), 4.5) end end)
+					task.delay(1.4, function() if Hud.tryb == "walka" then Hud.komunikat("NEW: " .. string.upper(D.budynki[o.trik].nazwa) .. "! " .. (D.budynki[o.trik].trik or ""), hex("#FFE46B"), 4, if U.jestIkona(o.trik) then o.trik else nil) end end)
 				end
 			end
 		elseif co == "czeka" then
 			mojOpis = x
 			if Boh.moj and not Swiat.trwa then Boh.moj.klip, Boh.moj.obrot = nil, nil end
 			domowo(x.etap)
+		elseif co == "pietro" then
+			Ruch.przerwij()
+			if t.graty then t.graty:koniec() end
+			Sen.pietro(t, x)
 		elseif co == "wynik" then
 			Ruch.przerwij()
-			if x.wygrana then Hud.pelny() end
+			if t.graty then t.graty:koniec() end
+			Hud.bezBanerow()
+			E.bezNapisow()
+			if x.wygrana then Hud.pelny(); Hud.kino(true) end
 			Dz.muzyka(nil)
 			if x.wygrana then
-				task.wait(0.55)
+				-- boss pęka na raty przez 1,15 s: kamera czeka na jego koniec, a baner wchodzi razem z wybuchem
+				task.wait(if x.boss then 1.12 else 0.55)
 				Dz.graj("wygrana")
 				Dz.graj("tlum")
-				Hud.duzy(if x.boss then "BOSS DOWN!" else "BASE SMASHED!", { roz = 96, kolor = hex("#FFE46B"), czas = 1.5, y = 0.3, od = 3 })
+				Hud.duzy(if x.boss then "BOSS DOWN!" else "SMASHED!", { roz = 96, kolor = hex("#FFE46B"), pod = if x.boss then Baza.KONIEC[x.boss] else nil, czas = 1.3, y = 0.42, od = 3 })
 				K.wstrzasnij(1.4, 0.4)
 				local q = t:poz(D.TOR.baza - 6, 0, 10)
 				for i = 0, 3 do task.delay(i * 0.22, function() E.pyl("gwiazdozbior", q + V3((i - 1.5) * 9, 4, 6), { kolor = Color3.fromHSV(i * 0.23, 0.6, 1) }) end) end
-				task.wait(0.6)
+				task.wait(if x.boss then 1.5 else 0.6)
 				if Hud.tryb == "walka" then
 					Hud.ustaw("wynik")
 					kadrWygranej(t)
@@ -282,7 +305,7 @@ local function podepnij(t)
 				task.wait(1.35)
 			else
 				Dz.graj("przegrana")
-				Hud.duzy(if x.postep > 0.8 then "SO CLOSE!" else "TIME'S UP!", { roz = 90, kolor = hex("#C9B6FF"), czas = 1.2, y = 0.3 })
+				Hud.duzy(if x.sen then "YOU WOKE UP!" elseif x.postep > 0.8 then "SO CLOSE!" else "TIME'S UP!", { roz = 90, kolor = hex("#C9B6FF"), czas = 1.2, y = 0.42 })
 				task.wait(1.3)
 			end
 			if (Hud.tryb == "walka" or Hud.tryb == "wynik") and t.faza == "koniec" then pokazWynik(x) end
@@ -291,26 +314,34 @@ local function podepnij(t)
 			task.delay(0.1, function() wolno = 0.5; K.kop(-6) end)
 		elseif co == "chaos" then
 			if Wstep.trwa then return end
-			Hud.duzy("TOTAL CHAOS!", { roz = 78, kolor = hex("#8CE8FF"), pod = "EVERYTHING IS BROKEN! +15% FISH", czas = 1.5, y = 0.26, obrot = -3 })
+			Hud.komunikat("TOTAL CHAOS! +15% FISH!", hex("#8CE8FF"), 3, "ryba")
 			Dz.graj("tlum")
 		elseif co == "jackpot" then
-			Hud.duzy("JACKPOT!", { roz = 104, kolor = hex("#FFE46B"), pod = "+" .. R.skrot(x * (if G.p then R.mnoznikRybek(G.p) else 1)) .. " FISH", czas = 1.8, y = 0.28, od = 3.4 })
+			Hud.duzy("JACKPOT!", { roz = 104, kolor = hex("#FFE46B"), pod = "+" .. R.skrot(x * (if G.p then R.mnoznikRybek(G.p) else 1)) .. " FISH", czas = 1.6, y = 0.42, od = 3.4 })
 			Hud.blysk(hex("#FFE46B"), 0.45, 0.6)
 			K.wstrzasnij(1.5, 0.4)
 			Dz.graj("kasa")
 			Dz.graj("fanfara2")
 			wolno = 0.16
 		elseif co == "szal" then
-			Hud.duzy("ZOOMIES!!!", { roz = 104, kolor = hex("#FF9ECF"), czas = 1.1, y = 0.27, od = 3.2, obrot = -4 })
+			Hud.duzy("ZOOMIES!!!", { roz = 92, kolor = hex("#FF9ECF"), czas = 0.8, y = 0.42, od = 3, obrot = -4 })
 			Hud.blysk(hex("#FF9ECF"), 0.4, 0.5)
 		elseif co == "runelo" then
 			wolno = math.max(wolno, 0.07)
-			if t.baza and t.baza.po[x] then
-				local typ = t.baza.po[x].jak
-				if typ ~= "baza" and typ ~= "krol" then Hud.duzy(({ "BOOM!", "CRUNCH!", "SMASH!", "KABOOM!" })[math.random(4)], { roz = 64, kolor = hex("#FFB23D"), czas = 0.6, y = 0.24, obrot = math.random(-6, 6) }) end
-			end
+		elseif co == "rzad" then
+			-- przed armią stoi teraz mały boss: kto to i kogo na niego wysłać
+			for _, q in (mojOpis and mojOpis.budynki) or {} do if q.mini and q.rzad == x then Hud.maly(q) end end
+		elseif co == "mega" then
+			K.kop(4)
+			megaMow += 1
+			if G.p and (G.p.wygrane or 0) < 6 and y == 1 and megaMow <= 2 then Hud.komunikat("3 SAME CATS = 1 MEGA CAT!", hex("#FFE46B"), 3, "i_mega") end
+		elseif co == "para" then
+			local q = D.pary[x]
+			local znane = G.p and G.p.pary and G.p.pary[tostring(x)]
+			-- znaną parę baner przypomina tylko na początku gry; potem widać ją po sercach nad kotami
+			if not paryTeraz[x] then paryTeraz[x] = true; if not znane or (G.p and (G.p.wygrane or 0) < 12) then Hud.para(x, not znane) end end
 		elseif co == "ko" and x == ja.UserId then
-			Hud.czerwien(1)
+			Hud.czerwien(0.42)
 			Dz.graj("kotpada")
 		end
 	end)
@@ -319,6 +350,7 @@ end
 ------------------------------------------------------------------ otwieranie pudeł
 P.pokazLosowanie = function(w, o) task.spawn(O.pokaz, w, o) end
 O.naStart = function()
+	Naj.zamknij()
 	Hud.ustaw("nic")
 	Hud.palec(nil)
 	Dz.scisz(true)
@@ -472,7 +504,7 @@ G.Migawka.OnClientEvent:Connect(function(u)
 	t:migawka(m)
 	if m.tor == G.tor and t.faza == "trwa" and t.baza then
 		local bh
-		local o = mojOpis and D.etapy[(mojOpis.etap - 1) % #D.etapy + 1]
+		local o = mojOpis and D.opis(mojOpis.etap)
 		if o and o.boss then
 			local s, ile = 0, 0
 			for _, x in m.budynki do
@@ -546,6 +578,7 @@ RunService:BindToRenderStep("Armia", Enum.RenderPriority.Camera.Value + 1, funct
 	local teraz = os.clock()
 	local d = dt
 	if wolno > 0 then wolno -= dt; d = dt * 0.15 end
+	E.podPaskiem = Hud.tryb == "walka"
 	E.krok(d)
 	Boh.krok(d, tory, lista, cele)
 	for nr, t in tory do
@@ -562,6 +595,7 @@ RunService:BindToRenderStep("Armia", Enum.RenderPriority.Camera.Value + 1, funct
 	Naj.krok(dt, teraz, Hud.tryb == "dom" and not U.otwarte and not O.trwa and not Swiat.trwa and not Wstep.trwa, lista, cele)
 	O.krok(dt)
 	Hud.krok(dt, teraz)
+	Sen.krok(dt, teraz)
 	M.krok(teraz)
 	E.przesun()
 	local h = Boh.moj
@@ -576,6 +610,7 @@ RunService:BindToRenderStep("Armia", Enum.RenderPriority.Camera.Value + 1, funct
 		end
 	end
 	if h and mt then Ruch.krok(dt, mt, h, Hud.tryb == "walka" and mt.faza == "trwa" and not Wstep.koniecRuchu, if mt.m then mt.m.hp else 1) end
+	K.rzad = if mt and mt.baza then mt.baza:zywyRzad() else 999
 	K.krok(dt, h and h.poz, G.x0)
 	U.sterowanie(((Wstep.trwa and not Wstep.koniecRuchu) or Hud.tryb == "dom" or Hud.tryb == "walka") and not U.otwarte and not O.trwa and not Swiat.trwa)
 	podT -= dt
@@ -687,18 +722,34 @@ task.spawn(function()
 	pcall(function()
 		local l = {}
 		for _, x in Zas.ikony do table.insert(l, x) end
+		for _, x in { Zas.ui_okno, Zas.ui_guziki, Zas.ui_karty } do table.insert(l, x) end
 		game:GetService("ContentProvider"):PreloadAsync(l)
 	end)
-	for _, id in { "karton", "klebek", "klebek2", "kurz", "puszka", "duck", "ryba", "zabawki", "robot", "sejf", "korona", "bomba", "wanienka", "kosmos", "lodowka" } do
+	-- najpierw najlepsze pudło gracza i jego koty: to je otworzy jako pierwsze; pudeł daleko przed nim wcale nie ruszamy
+	local gotowe = {}
+	local function pudla()
+		local naj = 1
+		for i = 1, #D.skrzynki do if R.odblokowana(G.p, i) then naj = i end end
+		for i = min(naj + 1, #D.skrzynki), 1, -1 do
+			local s = D.skrzynki[if i == naj + 1 then naj elseif i == naj and naj < #D.skrzynki then naj + 1 else i]
+			if not gotowe[s.id] then
+				gotowe[s.id] = true
+				M.wczytaj(M.nazwyKota(if M.dane.rzeczy[s.id] then "rzeczy" else "kuchnia", s.id))
+				for _, q in s.koty do M.wczytaj(M.nazwyKota("koty", q.kot)) end
+			end
+		end
+	end
+	pudla()
+	for _, id in { "karton", "klebek", "klebek2", "kurz", "puszka", "duck", "ryba", "zabawki", "robot", "sejf", "korona", "bomba", "wanienka", "kosmos", "lodowka", "donica", "konewka_o", "transporterek" } do
 		M.wczytaj(M.nazwyKota(if M.dane.rzeczy[id] then "rzeczy" else "kuchnia", id))
 	end
-	Pokoje.przygotuj(if G.p.rekord >= 7 then "Lazienka" else nil)
+	Pokoje.nastepny(G.p.rekord)
 	task.wait(3)
 	-- przedmioty z półki i kubek
 	local l = { "u_kubek_Rzecz", "u_zegar_Rzecz" }
 	for _, x in D.przedmioty do table.insert(l, "r_" .. U.ikonaRzeczy(x.id) .. "_Rzecz") end
 	M.wczytaj(l)
-	for _, id in D.kolejnosc do M.wczytaj(M.nazwyKota("koty", id)); task.wait(0.1) end
+	while true do task.wait(5); pudla() end
 end)
 
 ------------------------------------------------------------------ próby w Studio (w grze tego nie ma)
@@ -717,9 +768,11 @@ if RunService:IsStudio() then
 			U.zamknij(true)
 			P.pokazLosowanie({ polka = true, rzeczy = l }, { nr = "polka", ile = #l })
 		elseif co == "dotknij" then O.dotknij()
-		elseif co == "okno" then U.zamknij(true); if a then U.otworz(a, b) end
+		elseif co == "okno" then U.zamknij(true); if a then U.otworz(a, b, c) end
 		elseif co == "bitwa" then task.spawn(bitwa, a)
 		elseif co == "dom" then task.spawn(Hud.naDom)
+		elseif co == "sen" then task.spawn(Sen.zasnij)
+		elseif co == "moc" then Sen.wybierz(a or 1)
 		elseif co == "stan" then
 			local h, q = Boh.moj, tory[G.tor]
 			return { tryb = Hud.tryb, okno = U.otwarte and U.otwarte.nazwa, wstep = Wstep.trwa, losuje = O.trwa, klatki = math.floor(stan.klatki + 0.5), p = h and h.poz and -h.poz.Z, faza = q and q.faza, koty = q and q.m and #q.m.koty, postep = q and q.m and q.m.postep, czas = q and q.m and q.m.czas, hp = q and q.m and q.m.hp, energia = q and q.m and q.m.energia, rybki = G.p.rybki, etap = G.p.etap, rekord = G.p.rekord }
