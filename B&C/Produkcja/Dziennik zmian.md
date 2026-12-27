@@ -6,6 +6,13 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-27 22:30 · Claude Code u Karola (marketing: Karol przyjął nową serię i chce dokończyć serial; w grze nic się nie zmieniło)
+- **Karol na czacie (ok. 22:07):** „Okej. Zgadzam się z czymś takim punktem widzenia. Ale i tam musimy dokończyć serię naszą z blendera. Paweł robi fajną dynamiczną grę z filmikami w stylu pixel art troche z imazuma eleven z zajebistym lorze”.
+- **Decyzja D-362:** rusza codzienna seria „Day N of turning you into a cat”, a serial „The Gate Took My Dad” robimy do końca. Agent radził serial wstrzymać i zapisał to zastrzeżenie.
+- **Plan (propozycja agenta):** film 1 serii powstaje w nocy z 27 na 28 grudnia w osobnym pliku filmowym, nie w grze. Odcinki 5–10 serialu wychodzą od 2 do 20 stycznia, dwa tygodniowo.
+- **Gra piłkarska Pawła:** pomysł na filmy „GOAL or SAVED?” zapisany jako propozycja. Czeka na nagrania.
+- **Pliki:** [[Rejestr decyzji]], [[Pytania otwarte]] (290, 297), [[Zadania]], [[Viral — co niesie filmy i nowa seria (propozycja)]], [[Serial — Dad Went to Get Milk (scenariusz, propozycja)]], [[Krótkie filmy z gry — jedno pytanie, jeden wynik (propozycja)]], [[00 Marketing]].
+
 ## 2026-12-27 22:06 · Claude Code u Karola (marketing: teksty po otwarciu CatCraftii; w grze nic się nie zmieniło)
 - **CatCraftia jest publiczna od 22:04.** Sprawdzone w publicznych danych Roblox: właścicielem jest grupa, ocena „Mild, 16+”.
 - **Niepotwierdzone:** wejście ze zwykłego konta spoza zespołu. Do tego czasu nie zmieniamy bio i nie piszemy, że każdy może wejść.

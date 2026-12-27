@@ -1799,6 +1799,7 @@ Gra: wspolne
 - Uwaga agenta (D-114): **zgadzam się z poprawką** — po reakcji na odcinek 1 to mocniejszy kierunek niż nagrania z gry (30 klatek na sekundę z narzędzia Studio nie robi wrażenia). Dwie rzeczy do pilnowania: kadry dalej powstają z prawdziwych modeli i zrzutów gry, żeby film nie obiecywał innej gry; a przy koncie ogólnym bio ma mówić wprost, że to konto naszego studia i nasze gry.
 - **Dopisek 20.12.2026:** pierwsza zapowiedź gry („In this town”) powstaje w naszym Roblox, nie w generatorze — Karol na czacie: „Zróbmy może najpierw w Roblox… robimy wszystko od nowa. Wszystkie animacje i surrounding.” Reszta D-273 bez zmian; dźwięk nadal z Higgsfield. Scenariusz: [[Zapowiedź gry — In this town (scenariusz, propozycja)]].
 - **Dopisek 27.12.2026:** od 27 do 31 grudnia trwa próba krótkich filmów prosto z gry (D-360); na ten czas zakaz czystej rozgrywki nie obowiązuje.
+- **Dopisek 27.12.2026, wieczór:** codzienna seria „Day N of turning you into a cat” powstaje w naszym Roblox, nie w generatorze (D-362). To stały wyjątek dla tej serii.
 - **Dopisek 20.12.2026 (2):** Karol na czacie: „Akceptuję, rób ścieżkę dźwiękową” — przyjął wersję 2 scenariusza zapowiedzi i sześć kwestii lektora. Ścieżka dźwiękowa jest gotowa do odsłuchu w dwóch wariantach muzyki; wybór muzyki należy do Karola ([[Zapowiedź gry — In this town (scenariusz, propozycja)]]).
 
 ### D-274 Fabuła serii i prologu gry: zły czarnoksiężnik-kocur porywa kotkę króla; bohater przegrywa w jego sali tronowej i zaczyna od zera
@@ -2607,7 +2608,7 @@ Gra: armia
 ✅ zatwierdzona · marketing · 2026-12-27 · źródło: Karol na czacie 27.12 o 17:28: „Tak. Chce wysłać kolejne filmi teraz na tt”, w odpowiedzi na propozycję agenta (pięć krótkich filmów w pięć dni) · zdecydował: Karol 2026-12-27
 Gra: wspolne
 - **Co:** od 27 do 31 grudnia jeden krótki film dziennie na TikToku. Cztery są prosto z gry, piąty to żart z gotowych ujęć odcinka 4. Lista i daty: [[Krótkie filmy z gry — jedno pytanie, jeden wynik (propozycja)]].
-- **Serial:** odcinek 4 jest gotowy i może wyjść. Nowych odcinków agent nie zaczyna do końca próby.
+- **Serial:** odcinek 4 jest gotowy i może wyjść. Nowych odcinków agent nie zaczyna do końca próby. **Zmiana 27.12.2026 (D-362): serial robimy do końca, a agent może zacząć następny odcinek od razu.**
 - **Bez płatnej promocji** w czasie próby.
 - **Po próbie:** 1 stycznia patrzymy na liczby. Średnio ponad 5 tys. wyświetleń → robimy je codziennie, poniżej 500 → zmieniamy pytanie albo układ (progi z D-126).
 - **Co się zmienia:** na czas próby wolno wrzucać filmy prosto z gry, czego nie dopuszczała zasada z 14 grudnia (D-273). O zasadzie na stałe zdecyduje Karol po liczbach.
@@ -2623,3 +2624,13 @@ Gra: bc
 - **Zadanie dzienne LUCKY ROLL:** trzy rzuty zamiast pięciu.
 - **Samouczek:** w kroku u mistrza gier rzut jest zawsze dostępny, żeby nikt w nim nie czekał.
 - **Na przyszłość:** opłaty za rzut nie przywracamy w żadnej walucie, bo ankieta przestałaby być prawdziwa.
+
+### D-362 Marketing po otwarciu gry: codzienna seria „zmieniam cię w kota”, a serial z Blendera do końca
+✅ zatwierdzona · marketing · 2026-12-27 · źródło: Karol na czacie 27.12 ok. 22:07: „Okej. Zgadzam się z czymś takim punktem widzenia. Ale i tam musimy dokończyć serię naszą z blendera.”, w odpowiedzi na pytanie agenta o pierwszy film serii „Day 1 of turning you into a cat” · zdecydował: Karol 2026-12-27
+Gra: wspolne
+- **Nowa seria:** krótkie filmy „Day N of turning you into a cat”. Widz podaje nick z Roblox, a my zmieniamy jego postać w kota. Scenariusz, zasady przy nickach i progi: [[Viral — co niesie filmy i nowa seria (propozycja)]].
+- **Serial „The Gate Took My Dad”** robimy do końca. Agent radził go wstrzymać, Karol zdecydował inaczej.
+- **Co się zmienia:** nowa seria powstaje w naszym Roblox, więc jest wyjątkiem od zasady, że każda rolka jest generowana w AI (D-273). Z próby pięciu filmów (D-360) znika zdanie, że agent nie zaczyna nowych odcinków serialu. Sama próba trwa do 31 grudnia bez zmian.
+- **Czego nie obejmuje:** fabuły odcinków 5–10 (pytanie 290), dat, liczby filmów i głosu w serii. To dalej propozycje agenta.
+- **Gra piłkarska Pawła:** Karol chwali ją w tej samej wiadomości („fajną dynamiczną grę z filmikami w stylu pixel art […] z zajebistym lorze”), a o 20:35 zapowiedział wrzucanie klipów z niej. Czekamy na nagrania; przed pierwszym filmem trzeba ustalić, czy pokazujemy nazwę gry.
+- Uwaga agenta (D-114): **z serią się zgadzam**, ma najwięcej komentarzy w całym badaniu. **Do serialu mam zastrzeżenie:** odcinek to ok. 10 godzin pracy, a bez promocji odcinki 2 i 3 mają po kilkaset wyświetleń. Zysk z dokończenia: z całości da się złożyć jeden film na ok. 12 minut. Dlatego pierwszeństwo ma krótka seria, a serial idzie w nocy.

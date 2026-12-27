@@ -6,7 +6,7 @@ tags: [marketing, klipy, tiktok, trendy, formaty]
 # Krótkie filmy z gry — jedno pytanie, jeden wynik (propozycja)
 
 > [!info] W skrócie
-> Serial sam nie niesie zasięgu. Profil gry „Fishing Deeper!” ma 5 dni i zebrał 4,85 mln wyświetleń czterema filmami, które powtarzają jeden pomysł: „jakie mam szczęście?”. W naszej grze to samo robi bęben w kuźni (0,5% szansy na Unique). Propozycja: codziennie jeden krótki film z gry, a serial jako dodatek raz w tygodniu. **Karol 27.12 przyjął próbę: pięć filmów w pięć dni (D-360).** O zasadzie na stałe zdecyduje po liczbach, 1 stycznia.
+> Serial sam nie niesie zasięgu. Profil gry „Fishing Deeper!” ma 5 dni i zebrał 4,85 mln wyświetleń czterema filmami, które powtarzają jeden pomysł: „jakie mam szczęście?”. W naszej grze to samo robi bęben w kuźni (0,5% szansy na Unique). Propozycja: codziennie jeden krótki film z gry, a serial jako dodatek raz w tygodniu. **Karol 27.12 przyjął próbę: pięć filmów w pięć dni (D-360).** O zasadzie na stałe zdecyduje po liczbach, 1 stycznia. Od 27.12 obok próby rusza codzienna seria „Day N of turning you into a cat” (D-362, [[Viral — co niesie filmy i nowa seria (propozycja)]]).
 
 ## Co pokazują liczby (26.12.2026, 20:34)
 | | „Fishing Deeper!” | Nasz serial |

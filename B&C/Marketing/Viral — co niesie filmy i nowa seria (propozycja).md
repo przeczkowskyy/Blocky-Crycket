@@ -6,7 +6,7 @@ tags: [marketing, tiktok, viral, formaty, seria]
 # Viral — co niesie filmy i nowa seria (propozycja)
 
 > [!info] W skrócie
-> Nasze filmy są ładniejsze niż hity, ale widz nie ma w nich nic do roboty. Hity to surowe nagranie z gry, jeden napis, jedno zdanie i prośba do widza. Propozycja: po otwarciu gry codzienna seria **„Day N of turning you into a cat”**. Widz podaje swój nick z Roblox, a my zmieniamy jego postać w kota. Czeka na decyzję Karola w [[Pytania otwarte]].
+> Nasze filmy są ładniejsze niż hity, ale widz nie ma w nich nic do roboty. Hity to surowe nagranie z gry, jeden napis, jedno zdanie i prośba do widza. Propozycja: po otwarciu gry codzienna seria **„Day N of turning you into a cat”**. Widz podaje swój nick z Roblox, a my zmieniamy jego postać w kota. **Karol przyjął serię 27.12.2026 (D-362);** daty, głos i szczegóły to nadal propozycja agenta.
 
 ## Dlaczego nasze filmy się nie niosą
 - **Konto działa normalnie.** Małe konta (poniżej tysiąca obserwujących) mają zwykle 275–400 wyświetleń na film ([TokConnect](https://tokconnect.com/guides/average-tiktok-views/), [Viewlify](https://viewlify.app/blog/how-many-views-is-good-on-tiktok)). Nasze odcinki bez promocji mają 626 i 169.
@@ -69,10 +69,12 @@ Bez udawanych komentarzy. Zaczynamy od typów graczy, które zna każdy na Roblo
 ### Film 2 i następne (20–25 s)
 Trzy osoby po 6 sekund: nick i prośba na ekranie, postać gracza, puf, kot w swojej roli z jednym żartem. Najlepszy na końcu.
 
+**Gdy pod filmem 1 nikt nie poda nicku:** „Day 2. Nobody commented, so I turned the developer into a cat.” Tylko jeśli to prawda i Karol albo Paweł zgodzi się pokazać swoją postać.
+
 ### Czego potrzeba
 | Kto | Co | Ile |
 |---|---|---|
-| Karol | „tak” na serię i dwa zdania nagrane raz telefonem (albo głos AI, wtedy z etykietą AI) | 5 minut, raz |
+| Karol | dwa zdania nagrane raz telefonem (bez nagrania film 1 idzie z głosem AI i etykietą AI) | 5 minut, raz |
 | Karol | wrzucenie filmu i odpowiedzi pod komentarzami | ok. 10 minut dziennie |
 | agent | narzędzie „postać gracza → kot” w Studio (fryzura, czapki, kolory ubrania) i film 1 | ok. 3 godziny, raz; szacunek, pewny po pierwszej próbie |
 | agent | każdy następny film | 30–45 minut, 0 kredytów |
@@ -95,7 +97,8 @@ Trzy osoby po 6 sekund: nick i prośba na ekranie, postać gracza, puf, kot w sw
 
 ## Co z tym, co już mamy
 - **Próba pięciu krótkich filmów** trwa do 31.12 bez zmian, filmy są gotowe ([[Krótkie filmy z gry — jedno pytanie, jeden wynik (propozycja)]]).
-- **Serial** jest dla ludzi, którzy już nas lubią. Radzę nie robić nowych odcinków, dopóki krótka seria nie zbierze widzów.
+- **Serial** jest dla ludzi, którzy już nas lubią. Agent radził go wstrzymać, dopóki krótka seria nie zbierze widzów. Karol zdecydował, że robimy go do końca (D-362). Pierwszeństwo ma krótka seria, a serial powstaje w nocy. Plan: [[Serial — Dad Went to Get Milk (scenariusz, propozycja)]].
+- **Filmy z gry piłkarskiej Pawła** (propozycja): jeden strzał to jeden film na 10–15 sekund. Film zatrzymuje się tuż przed bramką z pytaniem „GOAL or SAVED?”, a widz odpowiada jednym słowem. Potrzebne są nagrania strzałów i decyzja, czy pokazujemy nazwę gry ([[Crycket 11]]).
 - **YouTube Shorts:** te same pliki, zero dodatkowej pracy przy filmie. Kanał musiałby założyć Karol ([[Konta — zestaw startowy]]).
 - **Gra jest na razie 16+.** Młodsi widzowie mogą podać nick i zobaczyć swojego kota w filmie, ale do CatCraftii nie wejdą, dopóki Roblox nie otworzy jej dla młodszych ([[Algorytm Roblox 2026 — weryfikacja w źródłach]]). Droga „znajdź swojego kota w grze” działa więc na początku tylko dla części widzów.
 - **Ile to da graczy:** twórcy „Mortal Rite” mieli 126 mln wyświetleń i ok. jednego zapisu na Steam na 2000 widzów ([Game Developer, 2022](https://www.gamedeveloper.com/game-platforms/this-game-used-tiktok-to-get-120m-views-60k-steam-wishlists-)). Gra na Roblox jest darmowa, więc może być lepiej, ale setka graczy to raczej setki tysięcy wyświetleń. Wśród ich najlepszych rodzajów filmów są odpowiedzi na prośby widzów.

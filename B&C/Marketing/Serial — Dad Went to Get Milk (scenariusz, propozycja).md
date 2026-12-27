@@ -132,7 +132,8 @@ Znaleźć siostrę i znowu zacząć od 1. poziomu, razem z tatą. Pytanie sezonu
 |---|---|
 | 25.12 wieczorem | Karol publikuje odcinek 2 |
 | 26.12, dzień premiery gry | **odcinek 3** między 21 a 23. Pokazuje dokładnie to, co gracz spotka w pierwszych minutach: Las, kamień na kiju i Strażnika. Tego dnia Karol zmienia też bio na obu kontach, a wieczorem agent zbiera liczby odcinka 1 po 48 godzinach. Cała kolejność: [[Dzień premiery — kroki marketingu (propozycja)]] |
-| potem co 2–3 dni | odcinki 4–10, jeśli liczby na to zasługują; finał ok. połowy stycznia |
+| 27.12, 20:42 | odcinek 4 na TikToku |
+| od 2.01.2027 | odcinki 5–10. **Karol 27.12: „musimy dokończyć serię naszą z blendera” (D-362).** Propozycja agenta: dwa tygodniowo, czyli 2, 6, 9, 13, 16 i 20 stycznia |
 
 - **Produkcja po jednym odcinku:** scenariusz → dźwięk do odsłuchu → obraz. Następny zaczynamy, gdy poprzedni jest gotowy.
 - **Pierwszy sygnał jest niejasny:** odcinek 1 miał 24.12 o 22:07 4329 wyświetleń i 3 polubienia, ale część wyświetleń jest z promocji. Decyduje to, ile osób ogląda do końca w zwykłym ruchu.
@@ -148,7 +149,7 @@ Znaleźć siostrę i znowu zacząć od 1. poziomu, razem z tatą. Pytanie sezonu
 - **Ryzyko trzecie:** siedem odcinków to ok. 40 godzin pracy agenta i ponad 20 godzin karty, a nie mamy jeszcze ani jednej liczby ze zwykłego ruchu. Dlatego scenariusze są gotowe wszystkie, a produkcja idzie po jednym. **Zmienię zdanie, jeśli** odcinek 2 albo 3 sam, bez promocji, przebije próg 5 tys. wyświetleń: wtedy warto przygotować dźwięk dwóch następnych naraz.
 
 ## Otwarte
-- **Scenariusze 4–10:** czekają na ocenę Karola (pytanie 290 w [[Pytania otwarte]]). Z nimi przyjmujemy też, że porwana kotka króla to mama Crycketa i że Crycket ma siostrę.
+- **Scenariusze 5–10:** odcinki powstaną (D-362), ale sama historia czeka na ocenę Karola (pytanie 290 w [[Pytania otwarte]]). Z nimi przyjmujemy też, że porwana kotka króla to mama Crycketa i że Crycket ma siostrę.
 - **Drugi sezon:** decyzja dopiero przy odcinku 10. Sezon 1 nie kończy wątku mamy: zostaje w zamku. Gotowa jest też wersja bez niego: Blocky mówi głosem mamy „Same time tomorrow.” zamiast „Find your sister.”, a scena po napisach wypada.
 - Imiona Crycket i Blocky w serialu zostają (Karol, 24.12: „W porządku”). W odcinkach lore postacie dalej nie mają imion.
 
