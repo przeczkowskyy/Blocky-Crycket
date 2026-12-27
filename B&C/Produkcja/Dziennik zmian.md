@@ -6,10 +6,13 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
-## 2026-12-27 06:30 · Claude Code u Karola (Kocia armia: wersja 66, propozycje ikon i miniatur; w Blocky & Crycket nic się nie zmieniło)
+## 2026-12-27 06:30 · Claude Code u Karola (Kocia armia: wersja 69, propozycje ikon i miniatur; w Blocky & Crycket nic się nie zmieniło)
 - **Ikony i miniatury:** dwie ikony i dwie miniatury ułożone z prawdziwych modeli z gry, bez generatora obrazów. Szanse na miniaturze są takie jak w grze. Nic z nich nie jest wgrane do Roblox.
 - **Popisy kotów:** obejrzałem z bliska wszystkie 35. U ośmiu laska, garnek albo miecz zasłaniały pyszczek, poprawione.
 - **Finał:** po trzydziestej bazie gra mówi „YOU BEAT THE KING!” i zapowiada ogród.
+- **Ładowanie:** gra czeka teraz na całą pierwszą kuchnię i kolory, najwyżej 10 sekund, a po pasku postępu biegnie kot. Wcześniej na wolnym łączu modele mogły wskakiwać w kadr.
+- **Przejście od zera na symulowanym iPhonie:** piąta baza po 4,5 minuty, 60 klatek na sekundę, bez błędów.
+- **Rynek:** najbliższy rywal to „Build an Army!” (16 tys. graczy, prawie ta sama pętla). Porównanie i propozycje nazwy są w [[Kocia armia]].
 - **Sprawdzone:** wszystkie modele i obrazy są z konta Karola, a dźwięki z publicznej biblioteki Roblox, więc wczytają się też poza Studio. Testy walki i zapisu przechodzą.
 - **Czeka na Karola:** wybór ikony (raport w panelu) i 15 minut gry na telefonie.
 - **Pliki:** `swiat/armia/grafika/`, `swiat/armia/modele/plakat.js`, `swiat/armia/gra/klient/`, `swiat/armia/testy/studio/popisy.py`, [[Kocia armia]].

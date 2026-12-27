@@ -626,9 +626,14 @@ do
 	for _, id in (if G.p.wstep then { "hero" } else { "hero", "knight", "banana", "disco", "ninja", "wizard", "box" }) do for _, n in M.nazwyKota("koty", id) do table.insert(l, n) end end
 	for _, id in { "krol", "butelka", "laser", "baza" } do for _, n in M.nazwyKota("rzeczy", id) do table.insert(l, n) end end
 	local gotowe = false
-	task.spawn(function() M.wczytaj(l); gotowe = true end)
+	local kuchnia = workspace:FindFirstChild("Kuchnia")
+	task.spawn(function()
+		M.wczytaj(l, if kuchnia then { kuchnia } else {}, function(i, z) gui:SetAttribute("ArmiaPostep", i / math.max(1, z)) end)
+		gotowe = true
+	end)
+	-- na wolnym łączu najwyżej 10 sekund; pasek na ekranie ładowania pokazuje, że coś się dzieje
 	local t0 = os.clock()
-	while not gotowe and os.clock() - t0 < 6 do task.wait() end
+	while not gotowe and os.clock() - t0 < 10 do task.wait() end
 end
 local mojStart
 for _, o in w.tory do

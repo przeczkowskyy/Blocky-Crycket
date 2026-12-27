@@ -205,7 +205,7 @@ function Wy.krok(dt: number, teraz: number, wolny: boolean, lista, cele)
 		elseif not trwa then ogloszone = nil end
 		-- pasek
 		local walka = Hud.tryb == "walka"
-		local widac = wolny and G.p ~= nil and G.p.rekord >= 1 and (trwa or not walka)
+		local widac = wolny and G.p ~= nil and G.p.rekord >= 1 and (if walka then trwa else Hud.tryb == "dom") -- przy wyniku zasłaniał nagrody
 		p.f.Visible = widac
 		if widac then
 			-- w walce po lewej, pod życiem kota: po prawej wchodziłby na licznik serii

@@ -139,14 +139,27 @@ function M.krok(t: number)
 	end
 end
 -- wczytuje siatki z wyprzedzeniem, żeby nic nie „wskakiwało” w kadr
-function M.wczytaj(nazwy: { string })
+-- calosc = { Kuchnia } całe zbiory do wczytania razem z siatkami; postep(ile, zIlu) po każdym zasobie
+function M.wczytaj(nazwy: { string }, calosc: { Instance }?, postep: ((number, number) -> ())?)
 	if not siatki then return end
-	local l = {}
+	local l: { any } = {}
 	for _, n in nazwy do
 		local x = siatki:FindFirstChild(n)
 		if x then table.insert(l, x) end
 	end
-	pcall(function() ContentProvider:PreloadAsync(l) end)
+	local razem, jest = #l, 0
+	for _, r in calosc or {} do
+		table.insert(l, r)
+		for _, x in r:GetDescendants() do if x:IsA("MeshPart") or x:IsA("Decal") then razem += 1 end end
+	end
+	if calosc then
+		-- jedna paleta barw dla wszystkich modeli: PreloadAsync sam jej z siatek nie bierze
+		pcall(function()
+			local sa = siatki:FindFirstChildWhichIsA("SurfaceAppearance", true)
+			if sa and sa.ColorMap ~= "" then table.insert(l, 1, sa.ColorMap); razem += 1 end
+		end)
+	end
+	pcall(function() ContentProvider:PreloadAsync(l, if postep then function() jest += 1; postep(math.min(jest, razem), razem) end else nil) end)
 end
 function M.nazwyKota(kat: string, id: string): { string }
 	local l = {}

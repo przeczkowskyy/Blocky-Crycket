@@ -69,6 +69,11 @@ Lista techniczna jest w `swiat/armia/README.md`. Najważniejsze: wyłączyć dar
 
 **Propozycje grafik (27.12):** dwie ikony (paszcza odkurzacza, czarna dziura) i dwie miniatury w `swiat/armia/grafika/`, ułożone z modeli gry. Zalecam na start ikonę z paszczą i obie miniatury.
 
+**Propozycje nazwy (27.12):** w wyszukiwarce Roblox nie ma dziś gry o nazwie „Unbox a Cat Army!” ani „Cats vs Vacuum!”.
+- **Unbox a Cat Army!** Mówi, co się robi i co się dostaje, i trafia w szukających gier o armii. Zalecam.
+- **Cats vs Vacuum!** Śmieszniejsza i łatwiejsza do zapamiętania, ale mniej osób jej szuka.
+- **Odpadają:** „My Cat Army”, „Build a Cat Army”, „Cat Battles” i „Battle Cats”, bo takie gry już są.
+
 ## Czego chce Karol (26.12)
 - Kot biegnie po polu, a gracz podejmuje decyzje.
 - Losowania także za Robuxy i jak najszersza grupa graczy. „Musimy maksymalizować zysk”.
@@ -79,6 +84,12 @@ Lista techniczna jest w `swiat/armia/README.md`. Najważniejsze: wyłączyć dar
 
 ## Fala na rynku
 Obrona wież ma 7 gier w pierwszej 70 zarobków i 8 w pierwszej 70 powrotów. Jej odwrócona wersja, Reverse Tower Defense, ma 26 tys. graczy po 25 dniach. Drugi żywy trend to małe zwierzę w wielkim domu (MOUSE 34 tys.). Kotów walczących z domowymi sprzętami nikt nie zrobił. Liczby i źródła: [[Trend 2026-12-26 — co zarabia i co przeżyło]].
+
+**Najbliższa gra: Build an Army! (sprawdzone 27.12, godz. 6:28).** Powstała 17.11.2026, ma 16 tys. graczy naraz, 11,3 mln wizyt i 98% ocen na plus. Pętla jest prawie nasza: losuj oddziały, maszeruj jak najdalej, zarabiaj, ulepszaj.
+- **Co potwierdza:** losowanie armii i marsz do przodu trzymają ludzi jeszcze po pięciu tygodniach. W grze sprzedaje się automatyczne losowanie, szczęście x2 i szybszą walkę.
+- **Co mamy inaczej:** własny kot, którym się biegnie i bije, śmieszny wróg zamiast żołnierzy i duży pokaz przy każdym losowaniu.
+- **Ryzyko:** to mocny rywal z tym samym pomysłem na wzrost. Dlatego Karol powinien zagrać w nią 10 minut i powiedzieć, co tam wciąga bardziej niż u nas.
+- **Źródła:** wyszukiwarka i API gier Roblox; opis rozgrywki: https://www.dexerto.com/roblox/build-an-army-codes-3439152/ i https://www.gamsgo.com/blog/build-an-army-tier-list.
 
 ## W jednym zdaniu
 *The Vacuum King took every cat. Raise an army and get them back.*

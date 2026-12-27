@@ -71,7 +71,8 @@ Z folderu `swiat/armia`, potrzebny program `luau` (interpreter Luau):
 - [ ] Założyć 5 karnetów i 10 produktów, wpisać numery w `Dane.luau`.
 - [ ] Ustawić 8 graczy na serwer (jest 8 torów, a miejsce wpuszcza dziś 60).
 - [ ] Próba z dwiema prawdziwymi osobami i próba zakupu.
-- [ ] Nazwa, ikona, miniatury, opis i ankieta wiekowa (losowania płatne).
+- [ ] Nazwa, ikona, miniatury, opis i ankieta wiekowa (losowania płatne). Propozycje: `grafika/` i notatka „Kocia armia” w sejfie.
+- [ ] Włączyć automatyczne tłumaczenie w ustawieniach gry (Creator Hub), żeby grało więcej krajów.
 
 ## Pokaz w przeglądarce (`pokaz/`)
 `python -m http.server 8899 -d swiat/armia/pokaz`, potem `http://127.0.0.1:8899`. Zrzuty bez człowieka: `narzedzia/seria.py` i `narzedzia/naczas.py` (Python z `playwright` i Edge).
