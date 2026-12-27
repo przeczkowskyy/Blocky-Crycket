@@ -2,16 +2,16 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-27T17:40:28+01:00",
+ "aktualizacja": "2026-12-27T18:55:20+01:00",
  "prace": [
   {
    "id": "kocia-armia-v3",
    "tytul": "Kocia armia: nowa walka, UI, drzewko, kampania",
-   "stan": "w_toku",
+   "stan": "wstrzymane",
    "etap": "Nowa walka: silnik i widok z boku",
    "start": "2026-12-27T17:27:38+01:00",
    "koniec_szacowany": "2026-12-27T22:00:00+01:00",
-   "aktualizacja": "2026-12-27T17:39:51+01:00",
+   "aktualizacja": "2026-12-27T18:55:19+01:00",
    "obszary": [
     "swiat/armia/**",
     "studio:KociaArmia"
