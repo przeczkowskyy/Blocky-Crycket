@@ -588,6 +588,7 @@ RunService:BindToRenderStep("Armia", Enum.RenderPriority.Camera.Value + 1, funct
 			if t.akum >= (if abs(nr - G.tor) == 1 then 0.033 else 0.066) then t:krok(t.akum, teraz, lista, cele); t.akum = 0 end
 		end
 	end
+	Dom.cicho = O.trwa -- liczby zarobku nie wchodzą na scenę otwierania
 	Dom.krok(dt, teraz, G.tor, lista, cele)
 	Szt.krok(d, lista, cele)
 	Pokoje.krok(dt, Boh.moj and Boh.moj.poz)

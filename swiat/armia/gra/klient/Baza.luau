@@ -854,7 +854,8 @@ function B:krok(dt: number, teraz: number, lista, cele)
 					-- środkowa wieża rzędu ma swoją liczbę piętro wyżej niż boczne: obok siebie się nie mieszczą
 					local srodek = x.jak ~= "krol" and not x.mini and abs(x.poz.X - self.x0) < 3
 					local gdzie = if x.jak == "krol" then V3(0, 9, x.d.r + 2) elseif x.mini then V3(0, x.wys * 0.42, x.d.r + 2) elseif x.wys > 13 then V3(0, 15.4, 7) else V3(0, x.wys + (if srodek then 10 else 5.4), 0)
-					E.licznik(x, x.poz + gdzie, x.suma + x.sumaW, if slaby then liczbaX2 else liczba, if slaby then hex("#FFE12E") elseif x.wTarcze then hex("#8CD8FF") elseif x.kryt then hex("#FF9A3D") else Color3.new(1, 1, 1), if slaby then 30 elseif x.kryt then 27 else 23, if srodek then 0.29 else nil)
+					E.licznik(x, x.poz + gdzie, x.suma + x.sumaW, if slaby then liczbaX2 else liczba, if slaby then hex("#FFE12E") elseif x.wTarcze then hex("#8CD8FF") elseif x.kryt then hex("#FF9A3D") else Color3.new(1, 1, 1), if slaby then 30 elseif x.kryt then 27 else 23, if srodek then 0.29 else nil,
+						if x.pasek and not srodek and x.jak ~= "krol" and not x.mini then x.pasek.b.Adornee.WorldPosition + x.pasek.b.StudsOffsetWorldSpace else nil)
 				end
 				x.suma, x.sumaW, x.sumaT, x.kryt = 0, 0, 0, false
 			end

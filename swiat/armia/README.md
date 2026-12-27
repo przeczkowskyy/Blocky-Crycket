@@ -75,6 +75,7 @@ Z folderu `swiat/armia`, potrzebny program `luau` (interpreter Luau):
 | `kroki.py <nazwa> krok …` | kliknięcia po napisach i zrzuty na jeden arkusz |
 | `popisy.py [nr pudła albo id kota …]` | popis każdego kota z bliska na jednym arkuszu |
 | `film.py`, `odcinki.py`, `najazd_film.py` | nagrania z dźwiękiem i arkusze klatek |
+| `film_okna.py <nazwa> <s> "<kod>"` | nagranie prawdziwego okna gry razem z liczbami i paskami życia (bez dźwięku); `film.py` ich nie rysuje. Studio na wierzchu, widok komputera |
 | `glosnosc.py <film>` | głośność nagrania i przester; cel: ok. -16 LUFS, 0% obciętych |
 | `plynnosc.py <urządzenie> <jakość>` | klatki na sekundę na symulowanym telefonie |
 | `studio.py luau telefon.luau` / `komputer.luau` | symulowany iPhone i powrót; na telefonie `PRZES=59` |

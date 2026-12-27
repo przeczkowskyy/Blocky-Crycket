@@ -1,0 +1,23 @@
+{
+ "id": "r-20261227-153134-8cf4",
+ "tytul": "Kocia armia: 50 baz, dziesięciu bossów i sklep za Robuxy",
+ "opis_md": "Karol zagrał dziś w poprzednią wersję i ocenił, że gra ma ogromny potencjał. Poprosił o czytelniejszy wygląd, różne role kotów, więcej bossów, płacenie Robuxami i coś do grania po ostatnim bossie. To wszystko jest już w prywatnej grze w Roblox (wersja 111).\n\n**Po co który kot**\n- Każdy kot ma rolę: tank, wojownik, kryt, strzelec, medyk, wzmacniacz albo burzyciel.\n- Obrazek nad wieżą pokazuje, której roli się boi. Taki kot bije ją dwa razy mocniej.\n- Trzy takie same koty łączą się w walce w jednego MEGA, a 34 pary przyjaciół dają premię.\n\n**Dłuższa gra**\n- 50 baz w pięciu światach. Doszły ogród i klinika weterynarza.\n- Dziesięciu bossów i 54 koty, w tym 12 nowych.\n- Po ostatnim bossie zostaje tryb bez końca: po każdym piętrze wybiera się jedną z trzech mocy.\n- W symulacji dojście do ostatniego bossa zajmuje ok. 9 godzin samej gry.\n\n**Robuxy**\n- W sklepie jest 5 karnetów i 10 produktów, od 49 do 499 R$.\n- W grze pobierają prawdziwe Robuxy, także od nas.\n- Prawdziwego zakupu jeszcze nie było. Zakup próbny w Studio działa, a testy pilnują, żeby każda nagroda przyszła dokładnie raz.\n\n**Naprawione przy okazji**\n- Karnet „2x Luck” i szczęśliwe skrzynki prawie nic nie dawały. Teraz naprawdę podnoszą szansę na rzadkie koty.\n- Od dwudziestej bazy śpiące koty zarabiały mniej niż jedna wygrana. Teraz noc snu jest warta od kilku do stu kilkudziesięciu wygranych.\n- Śmierć bossa działa się poza kadrem. Teraz widać ją w całości.\n\n**Jeszcze niesprawdzone:** prawdziwy zakup, dwie osoby na jednym serwerze i płynność na prawdziwym telefonie.\n\nFilm jest z próby w Studio, w widoku komputera i bez dźwięku. Drużyna jest w nim wzmocniona, żeby walki mieściły się w kilku sekundach.",
+ "kto": "Claude (Karol)",
+ "czas": "2026-12-27T15:31:34+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [
+  {
+   "typ": "notatka",
+   "cel": "B&C/Wytwórnia/Pomysły/Kocia armia.md",
+   "etykieta": "Opis gry"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg",
+  "zrzut_2.jpg"
+ ],
+ "filmy": [
+  "film_1.mp4"
+ ],
+ "gra": "armia"
+}

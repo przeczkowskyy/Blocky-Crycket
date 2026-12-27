@@ -7,7 +7,7 @@ local Kot = require(script.Parent.Kot)
 local E = require(script.Parent.Efekty)
 local U = require(script.Parent.Ui)
 local G = require(script.Parent.Gracz)
-local Dom = { ukryte = false }
+local Dom = { ukryte = false, cicho = false }
 local V3, CF, ANG, pi, rnd = Vector3.new, CFrame.new, CFrame.Angles, math.pi, math.random
 local hex = Color3.fromHex
 -- miejsca na poduszki: x, z, obrót (przodem do środka dywanu, bokiem do kamery)
@@ -121,7 +121,7 @@ function Dom.krok(dt: number, teraz: number, moj: number, lista, cele)
 			k.k:klip(if q.rad then "wiwat" else "idle", { pred = if q.rad then 1.1 else 0.8 })
 			k.k:krok(d, k.cf, lista, cele)
 		end
-		if nr == moj and G.p and G.p.dochod > 0 and not Dom.ukryte then
+		if nr == moj and G.p and G.p.dochod > 0 and not Dom.ukryte and not Dom.cicho then
 			q.zar = (q.zar or 0) + d
 			if q.zar > 2.4 then
 				q.zar = 0

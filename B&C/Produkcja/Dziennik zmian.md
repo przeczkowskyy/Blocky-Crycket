@@ -15,7 +15,9 @@ Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i n
 - **Zakupy:** 5 karnetów i 10 produktów założonych w Roblox, wszystkie na sprzedaż.
 - **Naprawione:** szczęście powyżej 2,6 raza nic nie dawało; śpiące koty od bazy 20 zarabiały prawie nic; kamera uciekała w chwili śmierci bossa.
 - **Sprawdzone:** testy walki, zapisu, snu, układów i zakupów; bot od zera na symulowanym telefonie; testowy zakup w Studio.
+- **Wersja 111 (15:30):** na dużym ekranie liczby obrażeń rosną razem z całym interfejsem, liczba nigdy nie stoi na pasku życia, a słowa kotów nie wchodzą na karty.
 - **Niesprawdzone:** prawdziwy zakup w opublikowanej grze, dwie prawdziwe osoby naraz, prawdziwy telefon.
+- **Raport w panelu:** `r-20261227-153134-8cf4`, z filmem.
 - **Pliki:** `swiat/armia/`, [[Kocia armia]], [[Rejestr decyzji]], [[Zadania]].
 
 ## 2026-12-27 14:40 · Claude Code u Karola (marketing: serial stoi, propozycja próby pięciu krótkich filmów; w grze nic się nie zmieniło)
