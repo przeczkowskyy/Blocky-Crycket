@@ -43,11 +43,11 @@ Dla Karola i Pawła, na 27.12.2026 rano. Cel: CatCraftia należy do grupy, a oba
 5. Zwykle trwa to kilka minut. Gdy pojawi się „Failed to initiate transfer”, nie próbujcie w kółko, tylko zróbcie zrzut dla agenta.
 
 ## Krok 6. Agent: sprawdzenie po przeniesieniu
-- [ ] Studio otwiera grę z konta Karola i pozwala publikować.
-- [ ] Modele, ikony i tekstury się wczytują.
+- [x] Studio otwiera grę z konta Karola i pozwala publikować. (27.12)
+- [x] Modele, ikony i tekstury się wczytują. (27.12)
 - [ ] Muzyka i dźwięki grają. W razie ciszy trzeba dać grze dostęp do nich jeszcze raz.
 - [ ] Produkty i przepustki są w sklepie, ceny się zgadzają.
-- [ ] Zapis gracza sprzed przeniesienia wczytuje się po przeniesieniu.
+- [x] Zapis gracza sprzed przeniesienia wczytuje się po przeniesieniu. (27.12)
 - [ ] Zmieniają się prawa do panelu admina: w grupie zależą od rangi. W wersji dla graczy panelu i tak nie ma.
 
 ## Krok 7. Dalej do premiery

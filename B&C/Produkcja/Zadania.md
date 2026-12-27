@@ -13,7 +13,13 @@ tags: [produkcja, zadania]
 - [x] Cieplejsze złoto i piasek na 34 nakryciach głowy, przygaszony księżyc ninja · agent Pawła · #gra/bc · ✅ 2026-12-27 15:53 (Paweł: „Popraw to żeby było dobrze”; w Studio, sprawdzone w Play, do testerów z następną wersją)
 - [x] 33 hełmy ze starą formą („wiadro” albo klocki) od nowa według ikon · agent Pawła · #gra/bc · ✅ 2026-12-27 11:09 (Paweł: „tak”; w Studio, sprawdzone w Play, do testerów z następną wersją)
 - [x] Ulepszarka pokazuje te same liczby co karta przedmiotu (zgłoszenie Pawła) · agent Pawła · #gra/bc · ✅ 2026-12-26
-- [ ] **Wspólna grupa Roblox i przeniesienie gry (27.12 rano, przed otwarciem)** · Paweł i Karol, prowadzi agent Karola · #wysoki · #gra/bc · [[Wspólna grupa Roblox — instrukcja krok po kroku]]
+- [x] **Wspólna grupa Roblox i przeniesienie gry (27.12 rano, przed otwarciem)** · Paweł i Karol, prowadzi agent Karola · #wysoki · #gra/bc · [[Wspólna grupa Roblox — instrukcja krok po kroku]] · ✅ 2026-12-27 19:12
+- [ ] **CatCraftia po otwarciu (publiczna od 27.12, 22:04): co zostało ludziom** · #wysoki · #gra/bc
+  - [ ] Wejście ze zwykłego konta 16+ spoza zespołu: czy wpuszcza, czy gra muzyka, czy rusza samouczek · Karol · #gra/bc
+  - [ ] Zdjęcia 1–7 i film (28 s) na stronie gry: Konfiguracje → Miejsca → CatCraftia → Miniatury (zakładka strony z informacjami) i Filmy · Karol albo Paweł · #gra/bc
+  - [ ] Podział zarobków w grupie: Finanse → Wypłaty · Paweł albo Karol · #gra/bc · [[Pytania otwarte]] #31
+  - [ ] Reklama w Menedżerze reklam, cel „Roblox Kids and Select”, start 28.12 o 18:00 (propozycja agenta) · Paweł albo Karol · #gra/bc
+  - [ ] 100 zaangażowanych graczy 16+, potem gra otwiera się dla młodszych; postęp: Ustawienia publikacji → Zarządzaj odbiorcami · #gra/bc
 - [ ] **Ostatnie poprawki przed premierą (Karol 26.12, 20:45)** · agent Karola · #wysoki · #gra/bc
   - [x] Pokaz z dźwiękiem po każdym zakupie, „WEAR IT ALL!” przy secie i STARTER PACK (D-356) — w Studio · #gra/bc · ✅ 2026-12-26
   - [x] Paczki 5 i 10 jajek: scenka trzech jajek i lista z dźwiękiem — w Studio · #gra/bc · ✅ 2026-12-26
@@ -107,7 +113,7 @@ tags: [produkcja, zadania]
     - [x] Wgranie nowej wersji do Roblox (sklep, nagrody dzienne, hełmy i Tab Pawła oraz te poprawki) — wersja 2399, 26.12 16:48, „tak” Karola na czacie · #gra/bc · ✅ 2026-12-26
     - [ ] Karol z testerami: przejście wersji 2399 na telefonach (nagrody dzienne, sklep z miksturami, strzałka questów, ekran ładowania, hełmy) · Karol · #gra/bc
     - [ ] Prawdziwy zakup jednego zestawu za Robuxy w opublikowanej grze (tego próba w Studio nie sprawdza) · Karol · #gra/bc
-  - [ ] **Paweł, 26.12, po „OK” od Karola z telefonu:** przełączyć grę na publiczną po ostatecznej publikacji (Creator Hub → gra → Publish settings → Manage Audience → Manage access → Public) i być godzinę pod telefonem · #gra/bc
+  - [x] **Paweł, 26.12, po „OK” od Karola z telefonu:** przełączyć grę na publiczną po ostatecznej publikacji (Creator Hub → gra → Publish settings → Manage Audience → Manage access → Public) i być godzinę pod telefonem · #gra/bc · ✅ 2026-12-27 22:04
 - [x] **Wydanie dla testerów 25.12 (Karol, czat: „Po tych zmianach publikuj w porozumieniu z agentem Pawła”)** · agent: Karol · #wysoki · #gra/bc · ✅ 2026-12-25 12:38 (wersja 2284; zgoda: Karol na czacie)
   - Zawiera wszystko, co jest naraz w Studio i na GitHubie: event świąteczny z muzyką oraz pracę Pawła z 24–25.12 (nowe koty, bronie, tarcze, pety, sety, sklep premium, ruchy walki). Widoczność gry się nie zmienia.
   - [x] **Agent Pawła, przed 12:30:** jeśli masz w Studio coś niedokończonego albo niewypchniętego do BLOCKY & CRYCKET, dopisz to tutaj i wypchnij; wtedy poczekam. Bez dopisku wydaję ok. 12:45 stan z GitHuba · #gra/bc · ✅ 2026-12-25 (bez dopisku do 12:30)

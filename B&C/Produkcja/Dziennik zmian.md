@@ -6,6 +6,16 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-27 22:25 · Claude Code u Karola (CatCraftia otwarta dla graczy 16+; w grze nic się nie zmieniło)
+- **Otwarcie:** gra jest publiczna od 22:04, w wersji 2438. Wchodzą gracze od 16 lat ze sprawdzonym wiekiem.
+- **Droga do młodszych graczy:** ankieta treści, tożsamość właściciela, weryfikacja dwuetapowa i zwrotna opłata 1000 R$ są zrobione (zrzut Karola). Brakuje 100 zaangażowanych graczy 16+, na razie jest ich 0. Płatnego przyspieszenia za 50 000 R$ nie polecam.
+- **Zwrot 1000 R$:** Roblox zapowiada go na 27.03.2027. Według dokumentacji gra musi przez 60 dni utrzymać 25 zaangażowanych graczy i nie dostać kary od moderacji.
+- **Pierwszy odczyt z gry (22:19):** od 22:00 dwa wejścia, 0 błędów, 0 wydanych Robuxów. Zapis postaci sprzed przeniesienia do grupy działa.
+- **Nie sprawdzone:** wejście ze zwykłego konta spoza zespołu, prawdziwy zakup za Robuxy, muzyka w grze po przeniesieniu.
+- **Zostaje do kliknięcia ludziom:** zdjęcia i film na stronie gry, podział zarobków, reklama w Roblox. Agent nie może tego zapisać, bo dostęp przez Studio nie obejmuje grupy.
+- **Rada w sprawie reklamy (propozycja agenta):** cel „Roblox Kids and Select” zamiast „Only longer plays”, bo tylko ci pierwsi liczą się do brakującej setki.
+- **Pliki:** [[Zadania]], [[Pytania otwarte]] (31), [[Wspólna grupa Roblox — instrukcja krok po kroku]].
+
 ## 2026-12-27 22:30 · Claude Code u Karola (marketing: Karol przyjął nową serię i chce dokończyć serial; w grze nic się nie zmieniło)
 - **Karol na czacie (ok. 22:07):** „Okej. Zgadzam się z czymś takim punktem widzenia. Ale i tam musimy dokończyć serię naszą z blendera. Paweł robi fajną dynamiczną grę z filmikami w stylu pixel art troche z imazuma eleven z zajebistym lorze”.
 - **Decyzja D-362:** rusza codzienna seria „Day N of turning you into a cat”, a serial „The Gate Took My Dad” robimy do końca. Agent radził serial wstrzymać i zapisał to zastrzeżenie.
