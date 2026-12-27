@@ -17,7 +17,7 @@ tags: [produkcja, zadania]
 - [ ] **CatCraftia po otwarciu (publiczna od 27.12, 22:04): co zostało ludziom** · #wysoki · #gra/bc
   - [ ] Wejście ze zwykłego konta 16+ spoza zespołu: czy wpuszcza, czy gra muzyka, czy rusza samouczek · Karol · #gra/bc
   - [ ] Zdjęcia 1–7 i film (28 s) na stronie gry: Konfiguracje → Miejsca → CatCraftia → Miniatury (zakładka strony z informacjami) i Filmy · Karol albo Paweł · #gra/bc
-  - [ ] Podział zarobków w grupie: Finanse → Wypłaty · Paweł albo Karol · #gra/bc · [[Pytania otwarte]] #31
+  - [ ] Podział zarobków w grupie: Finanse → Wypłaty → Projekty → CatCraftia · Paweł albo Karol · #gra/bc · [[Pytania otwarte]] #31 · 27.12: Roblox jeszcze blokuje wypłaty nowej grupy, więc Robuxy zbierają się na jej koncie; sprawdzić ponownie ok. 10.01.2027
   - [ ] Reklama w Menedżerze reklam, cel „Roblox Kids and Select”, start 28.12 o 18:00 (propozycja agenta) · Paweł albo Karol · #gra/bc
   - [ ] 100 zaangażowanych graczy 16+, potem gra otwiera się dla młodszych; postęp: Ustawienia publikacji → Zarządzaj odbiorcami · #gra/bc
 - [ ] **Ostatnie poprawki przed premierą (Karol 26.12, 20:45)** · agent Karola · #wysoki · #gra/bc
