@@ -2,22 +2,8 @@
  "wersja": 1,
  "osoba": "pawel",
  "nazwa": "Paweł",
- "aktualizacja": "2026-12-27T11:09:18+01:00",
+ "aktualizacja": "2026-12-27T11:09:47+01:00",
  "prace": [
-  {
-   "id": "helmy-33-studio",
-   "tytul": "Podmiana 33 starych helmow wedlug ikon w Studio",
-   "stan": "w_toku",
-   "start": "2026-12-27T10:57:48+01:00",
-   "koniec_szacowany": "2026-12-27T11:42:48+01:00",
-   "aktualizacja": "2026-12-27T10:57:48+01:00",
-   "obszary": [
-    "model:helmy_kota",
-    "studio:ZbrojeKota"
-   ],
-   "kto": "Claude (przeczkowskyy)",
-   "komputer": "0c03c4ec"
-  },
   {
    "id": "koty-rasy-dopracowanie",
    "tytul": "Koty ras: dopracowanie modeli do referencji",
