@@ -3153,3 +3153,12 @@ Szczegóły: opis pomysłu i warunki, po których przerywamy, są w [[Kocia armi
 **Odpowiedź:** (Karol, czat, 2026-12-26 ok. 23:15) wariant (a), od razu szerzej: „Zrób taką gre na provate na razie na roblox. ZachowJ typowe zasady Roblox gierek. Idziemy za trendem, niekoniecznie szukajmy czegoś nowego, bo to za ryzykowne. […] Rozbudujmy i inwestujmy w tą gre”.
 
 Rozstrzyga: D-358
+
+## 297. Karol: codzienna seria „zmieniam cię w kota”?
+- Nasze filmy są ładne, ale widz nic w nich nie robi. Filmy „podaj nick, dodam cię do gry” mają do 2,5 mln wyświetleń i 112 tys. komentarzy.
+- (a) po otwarciu gry codziennie krótki film „Day N of turning you into a cat”: widz podaje nick z Roblox, a my zmieniamy jego postać w kota — poleca agent; (b) wracamy do tego 1 stycznia, po próbie pięciu filmów; (c) zostajemy przy serialu i filmach z gry.
+Gra: wspolne
+
+Szczegóły: porównanie z 13 kontami, scenariusz pierwszego filmu, koszt i progi są w [[Viral — co niesie filmy i nowa seria (propozycja)]]. Pierwszy film z narzędziem to ok. 3 godziny pracy agenta, następne po 30–45 minut, 0 kredytów. Od Karola potrzeba dwóch zdań nagranych raz telefonem albo zgody na głos AI. Zasada z 14 grudnia (D-273) mówi, że rolki są generowane i filmowe, więc „tak” zmieniłoby ją dla tej serii. Pytanie obejmuje też starszy pomysł filmów „zza kulis” z [[Plan treści — pierwsze dwa tygodnie]].
+
+**Odpowiedź:** 

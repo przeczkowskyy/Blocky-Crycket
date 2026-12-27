@@ -20,6 +20,16 @@ Osobna sesja, żeby nie mieszać marketingu z budową gry. Marketing prowadzi Ka
 - **Jedno wezwanie albo żadne;** przynęty typu „comment YES” są cięte. 3–5 hashtagów. Trend tylko świeży i pasujący.
 - **Format wygrywa na skutkach, nie na wyświetleniach:** po publikacji gry liczą się wejścia do gry.
 
+## Co naprawdę niesie filmy (badanie 27.12.2026)
+Całość: `B&C/Marketing/Viral — co niesie filmy i nowa seria (propozycja).md` (13 kont, 13 filmów rozebranych na klatki). Zanim zaproponujesz film, sprawdź go tymi pytaniami; na dwa „nie” zmień pomysł, nie szlif:
+- **Czy obietnica jest o widzu,** a nie o liczbach z gry, której nikt nie zna? („Zmieniam cię w kota” zamiast „0,5% szansy”.)
+- **Czy widz ma coś do zrobienia jednym słowem?** (nick, „1 czy 2”, co dodać). Filmy z nickami mają 2,4–4,5 komentarza na 100 wyświetleń, inne hity 0,01–0,3.
+- **Czy da się zrozumieć bez głosu i bez znajomości gry?** Ruch od pierwszej klatki, napis w dwóch liniach przez cały film, wynik co 5–7 s.
+- **Czy powstanie w godzinę?** Surowe nagranie z gry na rozmytym tle wystarcza; wyświetlenia przynosi liczba prób, nie szlif.
+- **Czy ma jutro następny odcinek?** Numer dnia działa tylko razem z prośbą do widza.
+- Film z wynikiem 2× lepszym niż nasz środkowy dostaje od razu 2–3 podobne wersje. Format oceniamy po co najmniej pięciu filmach.
+- Nie obiecuj Karolowi wyświetleń: zwykły film małego konta ma kilkaset, hit to wyjątek.
+
 ## Zasady (twarde)
 - **Jawność (D-126 ✅).** Każdy klip z postacią albo obrazem z generatora ma etykietę AI platformy (panel ustawia ją sam: TikTok `video_made_with_ai`, Instagram `made_with_ai`; przy szkicu TikToka Karol zaznacza ją w aplikacji) i małą plakietkę „AI” w kadrze. Wszystko idzie z kont gry; bio mówi, że streamerzy są AI, a gra jest nasza. Nie budujemy kont „niezależnego streamera”, fałszywych recenzji ani sztucznego ruchu. Prośba w tę stronę → powiedz wprost i zaproponuj jawną wersję.
 - **Zapowiedzi gry od 20.12.2026 (Karol, D-310; wcześniej „bez coming soon”, D-216).** Rolki mogą zapowiadać grę przed premierą. Zapowiedź pokazuje haczyk gry w pierwszej sekundzie (nie logo i nie datę), nazwę i datę daje na końcu i wskazuje jedno miejsce dla widza (obserwowanie konta; wydarzenie „Notify Me” na stronie gry — po odpowiedzi na pytanie 257). Wezwanie „Play now / Play free on Roblox” i link nadal dopiero od dnia, w którym gra jest dostępna.

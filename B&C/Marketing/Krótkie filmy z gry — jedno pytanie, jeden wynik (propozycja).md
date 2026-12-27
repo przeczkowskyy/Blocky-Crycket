@@ -65,9 +65,9 @@ Liczby w tytułach muszą być prawdziwe. W filmie 1 wynik Unique jest ustawiony
 | wtorek 29.12 | What does 0.5% look like... | wysłany Karolowi |
 | środa 30.12 | What is inside this egg... | wysłany Karolowi |
 | czwartek 31.12 | 3 wolves vs my grandma...; sprawdzi, czy serialowi szkodzi obraz, czy długość | wysłany Karolowi |
+| piątek 1.01 | podsumowanie: który pomysł powtarzamy | agent |
 
 **Gdy gra się otworzy:** terminy zostają, a tego dnia ok. 18:00 dochodzi reklama. Od otwarcia w opisie, przed hashtagami, jest zdanie „CatCraftia: play free on Roblox” ([[Dzień premiery — kroki marketingu (propozycja)]]).
-| piątek 1.01 | podsumowanie: który pomysł powtarzamy | agent |
 
 Godzina na co dzień: ok. 21:00 u nas, czyli popołudnie na wschodzie USA. Dwa filmy jednego dnia tylko w niedzielę, w odstępie kilku godzin. Filmy na kolejne dni można zaplanować od razu: TikTok Studio na komputerze przyjmuje termin od 15 minut do 10 dni naprzód ([TikTok, Video Scheduler](https://ads.tiktok.com/business/en-US/blog/introducing-video-scheduler-now-you-can-plan-tiktoks-in-advance)). Zaplanowanego filmu nie da się poprawić, trzeba go usunąć i wgrać od nowa. TikTok pisze tam też, że planowanie na komputerze wymaga konta firmowego. Nie warto przełączać konta tylko po to: konto firmowe widzi przy dodawaniu dźwięku wyłącznie bibliotekę handlową, bez modnych dźwięków ([TikTok, Commercial Music Library](https://ads.tiktok.com/business/en-US/blog/audio-library-royalty-free-music)). Bez przełącznika „Zaplanuj” wrzucamy po jednym filmie dziennie.
 
@@ -78,4 +78,4 @@ Godzina na co dzień: ok. 21:00 u nas, czyli popołudnie na wschodzie USA. Dwa f
 **Uwaga agenta (D-114):** serial zostawiłbym jako dodatek raz w tygodniu. Jeden odcinek to noc renderu, a krótki film powstaje w godzinę. Zmienię zdanie, jeśli statystyki odcinka 2 pokażą, że co najmniej 30% osób ogląda go do końca.
 
 ## Powiązane
-- [[Formaty klipów]] · [[Wyniki klipów]] · [[Trendy TikTok i Instagram — grudzień 2026 (propozycja)]] · [[Plan treści — pierwsze dwa tygodnie]] · [[Filmy z Roblox Studio — jak je robimy]] · [[Radar trendów]] · [[00 Marketing]]
+- [[Viral — co niesie filmy i nowa seria (propozycja)]] · [[Formaty klipów]] · [[Wyniki klipów]] · [[Trendy TikTok i Instagram — grudzień 2026 (propozycja)]] · [[Plan treści — pierwsze dwa tygodnie]] · [[Filmy z Roblox Studio — jak je robimy]] · [[Radar trendów]] · [[00 Marketing]]

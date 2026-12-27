@@ -6,6 +6,13 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-27 21:37 · Claude Code u Karola (marketing: dlaczego filmy się nie niosą i co robią hity z Roblox; w grze nic się nie zmieniło)
+- **Karol na czacie:** „Bardzo słabo mamy chyba ogarnienty marketing nie udaje się na pujść viral, a nasze posty są troche nudne. […] Przestudiuj sieć i doweidz się jak prawidłowo zadbać o viral w sieci i jak robić filmiki”.
+- **Ustalenia:** konto działa normalnie jak na siedmiu obserwujących. Nasze filmy są ładniejsze niż hity, ale widz nic w nich nie robi. Najwięcej komentarzy mają filmy, w których widz podaje nick i trafia do gry (do 2,5 mln wyświetleń).
+- **Propozycja:** po otwarciu gry codzienna seria „Day N of turning you into a cat”, z pierwszym scenariuszem, kosztem i progami. Decyduje Karol, pytanie 297. Próba pięciu krótkich filmów trwa bez zmian.
+- **Zestaw skilli od Karola** (`vidual-labs/digital-marketing-skills`): przeczytany, nie wgrany do projektu; uczy głównie płatnych reklam. Skrypty z niego nie były uruchamiane.
+- **Pliki:** [[Viral — co niesie filmy i nowa seria (propozycja)]], [[Krótkie filmy z gry — jedno pytanie, jeden wynik (propozycja)]], [[00 Marketing]], [[Pytania otwarte]], [[Zadania]], `.claude/skills/marketing/SKILL.md` (lista pytań sprawdzających pomysł na film).
+
 ## 2026-12-27 20:55 · Claude Code u Karola (marketing: odcinek 4 i pierwszy krótki film na TikToku, reklama proponowana na 28.12; w grze nic się nie zmieniło)
 - **Na TikToku od Karola:** odcinek 4 (20:42) i „Pause to hatch your pet...” (20:46). Linki i pierwsze liczby: [[Wyniki klipów]].
 - **Karol na czacie:** „Gre publikujemy dzisija”. Bio kont zmienia Karol, gdy gra będzie widoczna dla wszystkich.
