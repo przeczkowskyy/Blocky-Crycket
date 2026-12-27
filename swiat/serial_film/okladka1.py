@@ -14,7 +14,7 @@ from PIL import Image
 import montaz1 as m
 
 ODC = m.opcja("--odc", "1")
-if ODC in ("2", "3"):
+if ODC in ("2", "3", "4"):
     __import__("montaz" + ODC)                                                  # podmienia KOREKTA w montaz1
 
 
@@ -28,7 +28,7 @@ def main():
     im = m.gradacja(im, uj, 1)
     cien = np.exp(-(((np.arange(m.WY) / m.S - y - 60) / 260.0) ** 2))[:, None, None] * 0.38    # lekki cień pod tytułem
     k = Image.fromarray((im * (1 - cien)).astype(np.uint8)).convert("RGBA")
-    g, d = {"1": ("THE GATE TOOK", "MY DAD"), "2": ("MY DAD KNOCKS", "THREE TIMES"), "3": ("MY FIRST BOSS", "FIGHT")}[ODC]
+    g, d = {"1": ("THE GATE TOOK", "MY DAD"), "2": ("MY DAD KNOCKS", "THREE TIMES"), "3": ("MY FIRST BOSS", "FIGHT"), "4": ("MY GRANDMA IS", "LEVEL 99")}[ODC]
     m.wklej(k, m.napis(g, m.BIALY, 138, 1040), 540, y - 68)
     m.wklej(k, m.napis(d, m.BIALY, 138, 1040), 540, y + 68)
     m.wklej(k, m.napis("EP. " + ODC, m.ZOLTY, 78), 540, y + 190)

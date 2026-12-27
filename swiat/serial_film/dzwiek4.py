@@ -19,7 +19,7 @@ from dzwiek2 import M, REPO, SR, ff, poglos, wczytaj, zapisz  # noqa: E402
 
 E1, E2, E3, E4, G4 = "efekty/s1e1/", "efekty/s1e2/", "efekty/s1e3/", "efekty/s1e4/", "lektor/s1e4/"
 # wyrównanie głosów do ok. -18,5 dB (zmierzone w miksie): szepty w górę, babcia w dół, okrzyk „MILKMAN” trochę głośniej
-GLOS = {"n01b": 0, "n02b": 2.5, "n03a": 3.5, "babcia6a_1": -1.5, "n04a": 1, "babcia6a_2": -0.5, "s1": 3, "babcia6a_3": 1, "babcia6a_4": 2, "c02a": 0.5,
+GLOS = {"n01b": 0, "n02b": 2.5, "n03a": 3.5, "babcia6a_1": -1.5, "n04a": 1, "babcia6a_2": -0.5, "s1": 3, "babcia6a_3": 1, "babcia7_1": 0.5, "c02a": 0.5,
         "babcia6a_5": -0.5, "c03a": 1, "c04a": 4, "babcia6a_6": -0.5, "c05a": 1.5, "ojciecb": 4.5}
 
 

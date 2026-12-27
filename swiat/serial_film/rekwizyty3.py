@@ -151,7 +151,8 @@ def m_swieci(nazwa, kolor, moc, baza=None, sss=0.0):
     return m
 
 
-def m_krysztal():
+def m_krysztal(fiolet=False):
+    """`fiolet`: druga barwa mieszana własnością obiektu „fiolet” 0..1 (odcinek 4; wywołać przed zbudowaniem Strażnika)."""
     if "krysztal" in F._mat:
         return F._mat["krysztal"]
     m, w, l, out = F._wezly("krysztal")
@@ -171,16 +172,27 @@ def m_krysztal():
     l(su, mn, 0, 0), l(at, mn, "Fac", 1)
     p = w("BsdfPrincipled", in_Base_Color=F.hex_("0E4A20", 1), in_Roughness=0.08)
     p.inputs["Coat Weight"].default_value = 1.0
-    l(ra, p, 0, "Emission Color"), l(mn, p, 0, "Emission Strength"), l(p, out)
+    if fiolet:
+        rf, af, mf = w("ValToRGB"), w("Attribute", attribute_type="OBJECT", attribute_name="fiolet"), w("Mix", data_type="RGBA")
+        e = rf.color_ramp.elements
+        e[0].position, e[0].color = 0.32, F.hex_("2A0458", 1)
+        e[1].position, e[1].color = 0.80, F.hex_("B45CFF", 1)
+        mb = w("Mix", data_type="RGBA")
+        mb.inputs[6].default_value, mb.inputs[7].default_value = F.hex_("0E4A20", 1), F.hex_("30104E", 1)
+        l(n, rf), l(af, mf, "Fac", 0), l(ra, mf, 0, 6), l(rf, mf, 0, 7), l(mf, p, 2, "Emission Color"), l(af, mb, "Fac", 0), l(mb, p, 2, "Base Color")
+    else:
+        l(ra, p, 0, "Emission Color")
+    l(mn, p, 0, "Emission Strength"), l(p, out)
     F._mat["krysztal"] = m
     return m
 
 
-def _mat_oko_s():
-    """Oko Strażnika: zielona świecąca tęczówka z włóknami, pionowa źrenica. Sterowanie: ox, oz, zrenica (pół szerokości), moc."""
-    if "oko_s" in F._mat:
-        return F._mat["oko_s"]
-    m, w, l, out = F._wezly("oko_s")
+def _mat_oko_s(nazwa="oko_s", kol=("E4FFC0", "38FF62", "0C8A34", "02180A"), kol2=None):
+    """Oko Strażnika: świecąca tęczówka z włóknami, pionowa źrenica. Sterowanie: ox, oz, zrenica (pół szerokości), moc.
+    `kol` = barwy od źrenicy do brzegu; `kol2` = drugi zestaw, mieszany własnością obiektu „fiolet” 0..1 (odcinek 4)."""
+    if nazwa in F._mat:
+        return F._mat[nazwa]
+    m, w, l, out = F._wezly(nazwa)
     ko, sx = w("TexCoord"), w("SeparateXYZ")
     l(ko, sx, "Object")
     atr = lambda n: w("Attribute", attribute_type="OBJECT", attribute_name=n)
@@ -197,11 +209,14 @@ def _mat_oko_s():
     l(ka, k7), l(k7, wv, 0, 0), l(d, d3, 1, 0), l(d3, wv, 0, 1)
     n = w("TexNoise", in_Scale=2.4, in_Detail=6.0, in_Roughness=0.7)
     l(wv, n, 0, "Vector")
-    r = w("ValToRGB")                                                            # od źrenicy: seledyn → zieleń → ciemny brzeg
-    e = r.color_ramp.elements
-    e.new(0.4), e.new(0.7)
-    for i, (po, h) in enumerate(((0.10, "E4FFC0"), (0.38, "38FF62"), (0.70, "0C8A34"), (0.98, "02180A"))):
-        e[i].position, e[i].color = po, F.hex_(h, 1)
+    def tecza(ko_):                                                                # od źrenicy: seledyn → zieleń → ciemny brzeg
+        r_ = w("ValToRGB")
+        e = r_.color_ramp.elements
+        e.new(0.4), e.new(0.7)
+        for i, (po, h) in enumerate(zip((0.10, 0.38, 0.70, 0.98), ko_)):
+            e[i].position, e[i].color = po, F.hex_(h, 1)
+        return r_
+    r = tecza(kol)
     dn = w("Math", operation="DIVIDE", in_1=0.262)
     su = w("Math", operation="MULTIPLY_ADD", in_1=0.42, in_2=-0.21)
     l(d, dn, 1, 0), l(n, su, 0, 0)
@@ -219,12 +234,17 @@ def _mat_oko_s():
     l(s2, kr)
     mx = w("Mix", data_type="RGBA")
     mx.inputs[6].default_value = (0.0006, 0.002, 0.001, 1)
-    l(kr, mx, 0, 0), l(r, mx, 0, 7)
+    l(kr, mx, 0, 0)
+    if kol2:
+        r2, mf = tecza(kol2), w("Mix", data_type="RGBA")
+        l(ad, r2), l(atr("fiolet"), mf, "Fac", 0), l(r, mf, 0, 6), l(r2, mf, 0, 7), l(mf, mx, 2, 7)
+    else:
+        l(r, mx, 0, 7)
     mo = w("Math", operation="MULTIPLY", in_1=2.3)
     l(atr("moc"), mo, "Fac", 0)
     p = w("BsdfPrincipled", in_Roughness=0.3, in_Coat_Weight=1.0, in_Coat_Roughness=0.0)
     l(mx, p, 2, "Base Color"), l(mx, p, 2, "Emission Color"), l(mo, p, 0, "Emission Strength"), l(p, out)
-    F._mat["oko_s"] = m
+    F._mat[nazwa] = m
     return m
 
 
@@ -362,12 +382,12 @@ def mech(nazwa, rodzic, poz, r, rot=None, dl=0.16, gest=900, jasny="78B435", cie
 
 
 # ------------------------------------------------------------------ oko Strażnika (to samo w głowie i w dziurze)
-def oko_s(rodzic, poz, skala, mat_pow, brew=None, nazwa="oko_s"):
+def oko_s(rodzic, poz, skala, mat_pow, brew=None, nazwa="oko_s", mat=None):
     """Gałka z powiekami z kamienia; skala = (x, y, z) względem oka kota. Zwraca słownik części."""
     r = pusty(nazwa, rodzic, poz)
     r.scale = skala
     a = C.OKO
-    o = obiekt(nazwa + "_g", siatka(nazwa + "_g", *superel((a["a"], a["gl"], a["b"]), 2.0, 26), _mat_oko_s()), r)
+    o = obiekt(nazwa + "_g", siatka(nazwa + "_g", *superel((a["a"], a["gl"], a["b"]), 2.0, 26), mat or _mat_oko_s()), r)
     o["ox"], o["oz"], o["zrenica"], o["moc"] = 0.0, 0.0, 0.05, 1.0
     pow_ = []
     for dol in (False, True):
@@ -680,12 +700,12 @@ def straznik_poza(S, kl, poz=(0, 0, 0), kier=0.0, biodra=(0, 0, 0), tulow=(0, 0,
 
 
 # ------------------------------------------------------------------ wielkie oko w dziurze
-def oko_w_dziurze(poz=(-0.93, 0.86, 0.60), sk=2.15, gest=1.0):
+def oko_w_dziurze(poz=(-0.93, 0.86, 0.60), sk=2.15, gest=1.0, mat=None):
     """Policzek Strażnika przy samej dziurze: gałka, powieki, brew, nos i mech — same zbliżenia, bez reszty ciała."""
     M = materialy()
     r = pusty("oko_d", None, poz)
     r.rotation_quaternion = Q(Y, 5)
-    O = oko_s(r, (0, 0, 0), (sk, sk * 0.72, sk * 0.86), M["ciemny"], nazwa="oko_d")
+    O = oko_s(r, (0, 0, 0), (sk, sk * 0.72, sk * 0.86), M["ciemny"], nazwa="oko_d", mat=mat)
     a, b, g = C.OKO["a"] * sk, C.OKO["b"] * sk * 0.86, C.OKO["gl"] * sk * 0.72
 
     def kam(p, rr, mat="kamien", rot=None, z=0, faza=0.035, ile=60):

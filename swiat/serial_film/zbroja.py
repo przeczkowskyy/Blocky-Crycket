@@ -140,11 +140,13 @@ MIEJSCA = {
 }
 
 
-def ubierz(K, zestaw, neon=4.0, szalik="tyl", uszy=False):
-    """Zakłada zestaw na kota z kot.zbuduj („crycket”); zwraca {nazwa: obiekt}. Futro pod blachą znika (`odslon`)."""
+def ubierz(K, zestaw, neon=4.0, szalik="tyl", uszy=False, bez=()):
+    """Zakłada zestaw na kota z kot.zbuduj („crycket”); zwraca {nazwa: obiekt}. Futro pod blachą znika (`odslon`). `bez` = części, których nie zakłada."""
     z, B, im = ZEST[zestaw], K["B"], K["imie"]
     zb = {}
     for co in ("helm", "klata", "rekawice", "pas", "buty"):
+        if co in bez:
+            continue
         pl = os.path.join(z["kat"], "%s_%s.glb" % (z["pref"], z.get(co, co)))
         for n, o in wczytaj(pl, z["mat"][co], neon).items():
             baza = {"helm": "Helm", "klata": "Klata", "pas": "Pas"}.get(co) if not (n.startswith("Naramiennik") or n in PARA180 or n in ("Rekawica", "But_Golen", "But_Stopa")) else ("Naramiennik" if n in PARA180 else n)

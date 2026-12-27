@@ -224,7 +224,7 @@ def zbuduj(imie, paleta, skala=1.0, stroj="crycket", zageszcz=1.0):
         x, y, z = p[:, 0], p[:, 1], p[:, 2]
         przod = np.clip((-y - 0.35) / 0.2, 0, 1)[:, None]
         a = np.stack([np.zeros_like(x), np.full_like(x, 0.8), -0.5 * np.ones_like(x)], 1)
-        b = np.stack([x * 1.6, np.zeros_like(x), np.where(z > 0.1, 0.9, -0.7)], 1)   # od nosa na boki i w górę
+        b = np.stack([x * 1.6, np.zeros_like(x), np.interp(z, (-0.04, 0.24), (-0.7, 0.9))], 1)   # od nosa na boki i w górę; łagodnie, bo ostra granica robi łysy przedziałek między oczami
         return a * (1 - przod) + b * przod
 
     g = F.futro(imie + "_glowa_f", v, f, H, kol_glowy, 0.105, G, czes_glowy, bez_oczu, (0, 0, sr),
@@ -277,7 +277,8 @@ def zbuduj(imie, paleta, skala=1.0, stroj="crycket", zageszcz=1.0):
         vm, fm = superel((0.17, 0.035, 0.045), 2.6, 8)
         b = pusty(imie + "_brew", H, (zn * 0.40, -GD - 0.03, sr + 0.42))
         F.futro(imie + "_brew_f", vm, fm, b, kc, 0.06 if paleta != "babcia" else 0.13, G * 2.2,
-                lambda p, zn=zn: np.tile((zn * 1.0, -0.1, 0.25), (len(p), 1)))
+                lambda p, zn=zn: np.tile((zn * 1.0, -0.1, 0.25), (len(p), 1)),
+                dl_fn=lambda p, zn=zn: np.interp(zn * p[:, 0], (-0.17, -0.05), (0.30, 1.0)))      # krótszy włos u nasady, inaczej robi się tam gwiazda
         B["brwi"].append(b)
     # --- uszy
     for zn, s in ((1, "L"), (-1, "P")):

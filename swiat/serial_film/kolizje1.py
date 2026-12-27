@@ -40,8 +40,8 @@ else:                                                                     # odci
     N = int(round(do * o.KL)) - int(round(od * o.KL))
     c13 = int(round(o.CIECIE13 * o.KL))
     N = N - c13 if nr == 17 else (c13 if nr == 13 else N)
-AKTORZY = ("crycket", "babcia", "tata", "lapa", "slime", "bron", "mlotek", "talerzN", "latarnia", "straznik", "drutM")
-POMIN = ("deszcz", "mgla", "rozbryzg", "pyl", "dym", "plomien", "bruk", "kaluz", "ziemia", "tlo", "krop", "podloz", "trawa", "paproc", "liana", "lisc", "wior", "szmata", "skarpeta")
+AKTORZY = ("crycket", "babcia", "tata", "lapa", "slime", "bron", "mlotek", "talerzN", "latarnia", "straznik", "drutM", "wilk", "wilk0", "wilk1", "wilk2", "w0", "w1", "w2")
+POMIN = ("deszcz", "mgla", "rozbryzg", "pyl", "dym", "plomien", "bruk", "kaluz", "ziemia", "tlo", "krop", "podloz", "trawa", "paproc", "liana", "lisc", "wior", "szmata", "skarpeta", "wloczka", "petla", "iskra", "blysk")
 o.R.nowa_scena()
 bpy.context.scene.render.resolution_x, bpy.context.scene.render.resolution_y = 810, 1440        # pion: od proporcji zależy „widać”
 getattr(o, "u%d" % nr)(N, od)

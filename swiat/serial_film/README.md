@@ -1,6 +1,6 @@
 # Serial „The Gate Took My Dad” — film animowany w Blenderze z kodu
 
-Odcinek 1: 59,5 s, 16 ujęć. Odcinek 2: 69,2 s, 18 ujęć. Odcinek 3: 82 s, 20 ujęć. Pion, 24 klatki/s. Modele, ruch, światło i kamera są w kodzie, więc każdą poprawkę da się powtórzyć co do klatki.
+Odcinek 1: 59,5 s, 16 ujęć. Odcinek 2: 69,2 s, 18 ujęć. Odcinek 3: 82 s, 20 ujęć. Odcinek 4: 82,4 s, 18 ujęć. Pion, 24 klatki/s. Modele, ruch, światło i kamera są w kodzie, więc każdą poprawkę da się powtórzyć co do klatki.
 Scenariusz: `B&C/Marketing/Serial — Dad Went to Get Milk (scenariusz, propozycja).md`. Metoda i lekcje: `B&C/Marketing/Filmy w Blenderze — jak je robimy.md`.
 Klatki, dźwięk i gotowy film leżą poza repozytorium: `%LOCALAPPDATA%\BlockyCrycket\marketing\` (`film/serial/`, `muzyka/s1e1/`, `lektor/s1e1/`, `efekty/s1e1/`).
 
@@ -10,11 +10,13 @@ python -B swiat/serial_film/dzwiek1.py                                   # 1. ś
 sh swiat/serial_film/proby.sh <katalog> "4:1,45,100" "9:75"              # 2. klatki próbne wybranych ujęć (sekundy)
 ROZM=270x480 PROBKI=6 GEST=0.3 sh swiat/serial_film/render.sh <katalog>   # 3. podgląd ruchu całości (ok. 6 min)
 sh swiat/serial_film/render.sh <katalog> [ujęcia…]                       # 4. pełny render (ok. 2–3 h na RTX 4060), dorabia brakujące klatki
+ODC=4 python -B swiat/serial_film/kolejka.py <katalog> --probki 20 --ostre 36:15,17,18   #    albo: ten sam render małymi partiami, gdy kartą dzielą się inne sesje
 python -B swiat/serial_film/kontrola1.py <katalog>                       # 5. braki, czarne klatki, skoki jasności, plansze do przejrzenia
 python -B swiat/serial_film/montaz1.py <katalog> <film.mp4>              # 6. obróbka koloru, napisy, dźwięk
 ```
 Odcinek 2: te same polecenia z `ODC=2` na początku (`proby.sh`, `render.sh`, `kolizje1.py`, `kontrola1.py`), a do tego `dzwiek2.py` i `montaz2.py`. Lista ujęć do `render.sh`: `1 2 … 12 19 13 … 18` (`u19` to druga część ujęcia 12).
 Odcinek 3: tak samo z `ODC=3`. Kolejność ujęć: `1 … 13 23 14 15 24 16 17 25 26 18 27 28 19 29 20`; `u23`–`u29` to dalsze części ujęć 13, 15, 17, 17, 18, 18 i 19, a ich klatki trafiają do folderu ujęcia głównego. Próbki: zbliżenia slime'a (2, 4, 5, 25) 40, ujęcie 16 — 24, ujęcie 14 — 20, reszta 18.
+Odcinek 4: tak samo z `ODC=4`. Kolejność ujęć jest w `odcinek4.KOLEJNOSC`: `1 21 2 3 4 29 5 6 7 22 23 8 9 10 24 11 12 28 13 25 26 14 27 15 16 17 18`; numery od 21 to dalsze części ujęć 1, 7, 7, 10, 13, 13, 14, 12 i 4. Dwie wersje ostatniej planszy: `montaz4.py … --gra` dokłada „CatCraftia · on Roblox” (tylko gdy gra jest publiczna).
 
 Jedno ujęcie od nowa: usuń folder `uNN` i puść `render.sh` z numerem ujęcia.
 
@@ -38,13 +40,17 @@ Jedno ujęcie od nowa: usuń folder `uNN` i puść `render.sh` z numerem ujęcia
 | `odsluch.py`, `odsluch2.py`, `odsluch3.py`, `odsluch4.py` | film do odsłuchu: dźwięk i opis ujęcia na ekranie, zanim powstanie obraz; `odsluch.py` jest wspólny |
 | `czasy3.py`, `dzwiek3.py`, `odcinek3.py`, `montaz3.py`, `okladka3_kadr.py` | odcinek 3: chwile zdarzeń, dźwięk, ujęcia, montaż i kadr okładki |
 | `rekwizyty3.py` | Strażnik Gaju z brył, wygryzione wrota, świece, las za bramą, oko w dziurze, pranie babci, druty |
-| `czasy4.py`, `dzwiek4.py` | odcinek 4: to samo; walka idzie na siatce 150 uderzeń na minutę (`TAKT`); obrazu jeszcze nie ma |
+| `czasy4.py`, `dzwiek4.py`, `odcinek4.py`, `montaz4.py`, `okladka4_kadr.py` | odcinek 4; walka idzie na siatce 150 uderzeń na minutę (`TAKT`) |
+| `rekwizyty4.py` | cierniowy wilk z gry jako aktor na czterech łapach (futro, ciernie, żywe oczy), włóczka, która rozwija się i zaciska (`wloczka_klatka`, `petla_klatka`), sweter na trzy głowy, okulary, skrzynia, zdjęcie |
+| `proba_wilk.py`, `proba_rek4.py`, `zdjecie4.py` | plansze próbne wilka i rekwizytów oraz zdjęcie rodziców jako obraz |
 | `czasyk1.py`, `dzwiekk1.py`, `odcinekk1.py`, `montazk1.py` | krótki film „NOT Mittens” (13 s w pętli, odpowiedź na komentarz): te same narzędzia z `ODC=k1`; dźwięk z gotowych już głosów i muzyki odcinka 2, dymek z komentarzem rysuje montaż |
+| `kolejka.py` | render partiami po kilkadziesiąt klatek w kolejności filmu: między partiami wchodzą inne sesje, plik `<katalog>.STOP` wstrzymuje, `%TEMP%\studio_play.flag` ustępuje próbie w Studio; każda partia czyta skrypt od nowa, więc dalsze ujęcia można poprawiać w trakcie; klatkę do powtórki wystarczy skasować |
 | `kontrola1.py`, `tablica.py`, `proby.sh`, `render.sh` | sprawdzanie i render; `kontrola1.py --film <gotowy.mp4>` pilnuje, żeby po sklejeniu kawałków każde cięcie wypadało w swojej klatce |
 | `kolizje1.py` | wykrywacz przenikania brył bez renderu (10–70 s na ujęcie): puścić przed pełnym renderem; `widać n/m` = w ilu klatkach miejsce jest w kadrze i niezasłonięte, `--kl 5,9` wybrane klatki, `--gdzie` punkt w scenie; `--wlasne` = łapy postaci kontra jej własny pyszczek, broda i druga łapa; wiersz `NA WYLOT` = część ciała przechodzi przez deskę na drugą stronę, do poprawki, jeśli widać ją w kadrze (szalik, sznur i woda są pomijane) |
 | `skoki1.py` | wykrywacz szarpnięć bez renderu (3–25 s na ujęcie): skok części ciała, rekwizytu albo kamery w jednej klatce, ślizgająca się stopa, zamarła głowa, bryła pojawiająca się w kadrze |
 | `oczy1.py` | czy widać twarze, bez renderu (10–40 s na ujęcie): oko ucięte krawędzią, zasłonięte pyłkiem, bronią albo łapą, oczy i pyszczek pod napisem |
 | `podglad1.py` | podgląd ruchu całego odcinka na samym procesorze, gdy karta jest zajęta: małe klatki co trzy i jedna tablica na ujęcie (od odcinka 2) |
+| `zamaluj.py` | usuwa małą rzecz z gotowych klatek bez renderu: Blender podaje, gdzie leży obiekt, OpenCV wypełnia to miejsce tłem; najpierw `--probnie <plansza.jpg>` |
 | `okladka1_kadr.py`, `okladka1.py` | osobny kadr na okładkę (Blender) i tytuł na nim (Python) |
 
 ## Pułapki
@@ -59,8 +65,16 @@ Jedno ujęcie od nowa: usuń folder `uNN` i puść `render.sh` z numerem ujęcia
 - Czubek drutu, miecza ani patyka nie może w kadrze kończyć się na oku postaci, nawet gdy w scenie jest daleko przed nim (odcinek 3, druty babci). Testy tego nie złapią, widać to dopiero na tablicach.
 - Gdy odsuwasz postać od ściany, sprawdź, czy łapa nadal jej dosięga; skręt tułowia o 30° daje ok. 30 cm zasięgu.
 - Testy na procesorze w trakcie renderu spowalniają kartę nawet o połowę. Robić je przed renderem.
+- Ile próbek: futro, kamień i drewno wychodzą czysto przy 20 (ok. 5 s na klatkę 1080×1920 na RTX 4060), a 36 potrzebuje tylko przezroczysty slime z bliska i pajęczyna włóczki przed twarzą. Zanim ruszy cała noc, policzyć jedną partię i sprawdzić sekundy na klatkę.
+- Postać, która mówi puentę, musi mieć buzię w kadrze: `oczy1.py` zgłasza „ucięte krawędzią kadru”, a to zwykle znaczy brak żartu, nie szczegół (odcinek 4, „…Bonk?”: osobne zbliżenie `u29`).
 - Karta zajęta przez inną pracę: `BC_PROCESOR=1` pozwala puścić wykrywacze i małe klatki próbne (216×384) na samym procesorze.
 - Kolejność testów przed pełnym renderem: `kolizje1.py` (przenikanie; drugi raz z `--wlasne`), `skoki1.py` (szarpnięcia), `oczy1.py` (twarze i napisy), na końcu `podglad1.py` i oglądanie tablic.
 - Bryła z profilu obrotowego podanego z góry na dół ma ściany odwrócone do środka; `kolizje1.py` rozpoznaje to po znaku objętości.
 - Pusta lista włosów (mała bryła przy małej gęstości) wyłączała Blendera; `film.futro` pomija taką bryłę.
 - Kamera pod sufitem potrafi wejść w belkę: czarne klatki wyłapuje `kontrola1.py`.
+- Kierunek czesania futra na twarzy ma się zmieniać płynnie (`np.interp`), nie skokiem (`np.where`): na granicy powstaje łysy pasek, widoczny dopiero w zbliżeniu (odcinek 4, babcia). Tak samo brwi: włosy krótsze ku środkowi, inaczej koniec robi się gwiazdką.
+- Mocne kolorowe światło wychodzi z kamery białe. Kolor przywraca montaż (`montaz4.fiolet`), bez liczenia klatek od nowa.
+- Tabliczki `THORN WOLF · LV. 8` stoją nad głowami; na wysokości oczu zasłaniały to, na co widz ma patrzeć.
+- `BC_NISKI=1` puszcza montaż z niższym priorytetem: można składać gotowe kawałki obok renderu.
+- Ślad ważny w jednym odcinku (krem na rękawie babci w 2) w zbliżeniu innego wygląda jak błąd. Przed renderem obejrzeć każde zbliżenie w pełnej wielkości i zapytać, czy widz wie, na co patrzy.
+- Odwrót zdjęcia, papier i białe futro w ciepłym świetle wypalają się w korekcie barw: ujęcie ma wtedy własny wpis w `KOREKTA` (odcinek 4, ujęcie 15).

@@ -32,12 +32,12 @@ T = dict(
     druty_stop=60.80, grzebie=64.10, plop=66.50, zdjecie=67.25, swiatlo=75.90, glos_taty=77.45,
 )
 LEKTOR = {"n01b": 0.28, "n02b": 3.92, "n03a": 6.75, "babcia6a_1": 15.02, "n04a": 26.02, "c01c": 33.22, "babcia6a_2": 35.48,
-          "s1": 38.05, "babcia6a_3": 41.72, "babcia6a_4": 44.27, "c02a": 48.25, "babcia6a_5": 52.32, "c03a": 56.55, "c04a": 58.72,
+          "s1": 38.05, "babcia6a_3": 41.72, "babcia7_1": 44.27, "c02a": 48.25, "babcia6a_5": 52.32, "c03a": 56.55, "c04a": 58.72,
           "babcia6a_6": 61.92, "n05a": 64.35, "n06b": 67.72, "c05a": 74.12, "ojciecb": 77.45}
 NAPISY = {"n01b": "My grandma knitted three wolves… into ONE sweater.", "n02b": "The Guardian was blocking the hole.",
           "n03a": "Then his eye… turned purple.", "babcia6a_1": "Hold these, sweetie.", "n04a": "And she never stopped knitting.",
           "c01c": "You… knitted them.", "babcia6a_2": "They looked cold.", "s1": "Where… is… the boy?",
-          "babcia6a_3": "That is not him talking.", "babcia6a_4": "Sit.", "c02a": "Grandma… who ARE you?",
+          "babcia6a_3": "That is not him talking.", "babcia7_1": "Sit, Mittens.", "c02a": "Grandma… who ARE you?",
           "babcia6a_5": "I trained the greatest hero in the kingdom.", "c03a": "The MILKMAN?!", "c04a": "Then why don't you go get him?",
           "babcia6a_6": "…Somebody had to stay with you.", "n05a": "There was one more thing in there.",
           "n06b": "Everybody asks about my dad. Nobody ever asked about my mom. Not even me.", "c05a": "Is that… my mom?",

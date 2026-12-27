@@ -100,6 +100,24 @@ tags: [marketing, film, blender, serial, know-how, pipeline]
 - **Przelot przez dziurę planować jak nurkowanie:** głowa w osi ciała, uszy i ogon po sobie, prosto aż przejdą stopy. Ogon podnosi się ostatni, a listek na głowie slime'a kładzie się na czas przejścia.
 - **Zbroja z gry na filmowym kocie:** `swiat/serial_film/zbroja.py` bierze kształt i kolory siatek 1:1 z gry, daje im filmowe materiały i wycina futro pod blachą, więc nic nie przebija. Sprawdzone 25.12 na zestawach Wojownika przy wstrzymanym zwiastunie „One Hit”; przyda się w odcinkach, w których kot dostaje zbroję.
 
+## Rozmowy i wstawki: lekcje z odcinka 4 (27.12.2026)
+- **Najpierw rozstaw głów, potem gra.** Środki głów dwóch rozmawiających postaci: suma połówek szerokości i jeszcze 0,25. Głowa obrócona ku drugiej osobie wysuwa pyszczek o ok. 0,2, więc para, która stojąc mieści się obok siebie, przy pierwszym spojrzeniu wchodzi w siebie. Pięć ujęć trzeba było rozsuwać po fakcie.
+- **Rozmowę kręcić znad ramienia, trzecią postać posadzić w prześwicie.** Troje obok siebie zasłania się nawzajem, a widz nie wie, na kogo patrzeć.
+- **Rekwizyt nisko, gdy postać mówi.** Czubki drutów babci celowały w oczy. `dzierga(..., nisko=1)` trzyma robótkę na wysokości pasa, a w ujęciach, w których nic nie robi, `schowaj()` ją usuwa.
+- **Złoto świeci tym, co się w nim odbija.** Medal „LV. 99” był ciemny mimo mocnej lampy. Pomogła duża jasna powierzchnia, niewidoczna dla kamery, ustawiona tam, gdzie trafia odbicie. Na wstawce schować też głowę postaci: zasłaniała światło, choć nie było jej w kadrze.
+- **Kierunku ruchu nie liczyć ze znaku prędkości.** Gdy prędkość przechodzi przez zero, znak skacze i babcia obracała się o 180° w jednej klatce. Kierunek brać z miejsca na łuku.
+- **Łokieć w dół, nie w stronę sąsiada** (`biegunP`). Rękaw babci przechodził przez głowę wnuka, choć jej łapa była dokładnie tam, gdzie trzeba.
+- **Liczby nie mówią, kto na kogo patrzy.** Kontrola brył przeszła, a Crycket po „The MILKMAN?!” odwracał się od babci zamiast do niej. Po każdej poprawce kątów obejrzeć jedną klatkę.
+- **Liczyć od razu w pełnej rozdzielczości.** Zmierzone 26.12: 1080×1920 przy 24 próbkach ok. 5,9 s na klatkę, 810×1440 przy 40 próbkach ok. 5,5 s. Czas ten sam, a futro bez powiększania wyraźnie ostrzejsze.
+- **Karta dzielona między sesje:** `swiat/serial_film/kolejka.py` liczy brakujące klatki po 30 (ok. 4 minuty), między partiami robi krótką przerwę i czeka, gdy istnieje plik `.STOP` albo `%TEMP%\studio_play.flag` (próba Play w Studio; najwyżej 6 minut od ostatniego zapisu tego pliku, dłuższa próba dotyka go co parę minut). Flagę stawia się tylko do prób ze zrzutami albo pomiarem płynności: raz w godzinę render stał na niej 29 minut. Trzy inne sesje wchodziły między partie i nikt nie czekał godzinami.
+- **Komentarz tylko na końcu całego wywołania.** Wstawiony w środek wiersza z argumentami ucina resztę argumentów, a skrypt i tak rusza, tylko z innym obrazem.
+- **Futro czesać płynnie, nigdy skokiem.** Kierunek włosów na twarzy zmieniał się na jednej wysokości o 180°, więc w zbliżeniu babci między oczami był łysy przedziałek. Kierunek przechodzi teraz stopniowo od nosa do czoła (`np.interp`, nie `np.where`), a włosy brwi skracają się ku środkowi, żeby końce nie robiły gwiazdki. Zbliżenie twarzy sprawdzić w pełnej rozdzielczości przed pełnym renderem.
+- **Mocne światło w kolorze wypala się na biało.** Fioletowe oko w dziurze bramy wyszło białe. Kolor wraca w montażu (`fiolet()` w `montaz4.py`): im jaśniejszy piksel, tym mocniej wraca barwa. Bez ponownego liczenia klatek.
+- **Ciemne ujęcie oceniać w wielkości telefonu.** Brama nocą wyglądała dobrze na dużym ekranie, a na małym była czarna. Rozjaśnia się korektą w montażu, nie światłem w scenie.
+- **Tabliczki z nazwą i poziomem nad głową, nie na wysokości oczu.** Oczy wilków to żart ujęcia, a napis je zasłaniał.
+- **Miganie mierzyć przed oddaniem:** `tools/marketing/reklama_gra/blyski.py <film>` liczy błyski na sekundę według zasady telewizyjnej (najwyżej trzy).
+- **Ślad z innego odcinka może wyglądać jak błąd.** Zaschnięty krem na rękawie babci (trop z odcinka 2) w zbliżeniu odcinka 4 wyglądał jak odblask. Zniknął bez liczenia od nowa: `zamaluj.py` bierze położenie z Blendera i wypełnia je tkaniną dookoła (182 klatki w półtorej minuty). Tylko duże zbliżenie policzone jeszcze raz.
+
 ## Scenariusze: lekcje z pisania całego sezonu (25.12.2026)
 - **Czas liczy skrypt.** Liczba słów podzielona przez zmierzone tempo głosu plus pauzy: narrator 2,75 słowa na sekundę, Crycket 2,6, babcia i tata 2,3, Blocky 2,0, Strażnik 1,8. Kwestia, która nie mieści się w ujęciu, wychodzi od razu, a nie dopiero przy nagraniu.
 - **Przy każdym odcinku tabela „pytania widza”.** Brak odpowiedzi oznacza dziurę w fabule.

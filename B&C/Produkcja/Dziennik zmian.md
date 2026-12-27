@@ -6,6 +6,14 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-27 07:06 · Claude Code u Karola (marketing: odcinek 4 serialu gotowy do oceny; w grze nic się nie zmieniło)
+- **Odcinek 4 „My Grandma Is Level 99”:** 82 sekundy, pion, własna animacja w Blenderze. Trzy wilki lądują w jednym swetrze, a babcia otwiera skrzynię: to ona wyszkoliła tatę. Na zdjęciu obok taty stoi biała kotka.
+- **Gdzie:** folder filmów Karola (`Serial/Odcinek 4 - My Grandma Is Level 99`: film w dwóch wersjach, okładka, opisy) i zakładka Marketing. Nic nie jest opublikowane, publikuje Karol ok. 21:00.
+- **Dwa wybory agenta z sesji nocnej, do cofnięcia:** biała kotka króla to mama Crycketa, a środkowy wilk ma na imię Mittens.
+- **Nowe narzędzia:** `kolejka.py` (render partiami, z przerwami dla innych sesji) i `zamaluj.py` (usuwa małą rzecz z gotowych klatek bez liczenia od nowa).
+- **Krótkie filmy z gry:** w notatce jest gotowy plan tygodnia próby i nowy pomysł „Pause to build your cat...”. Ruszy dopiero, gdy Karol się zgodzi (pytanie 295).
+- **Pliki:** `swiat/serial_film/` (ujęcia, montaż, wilk, włóczka, skrzynia, zdjęcie), [[Serial — odcinek 4, My Grandma Is Level 99 (scenariusz, propozycja)]], [[Filmy w Blenderze — jak je robimy]], [[Krótkie filmy z gry — jedno pytanie, jeden wynik (propozycja)]], [[Zadania]].
+
 ## 2026-12-27 06:30 · Claude Code u Karola (Kocia armia: wersja 69, propozycje ikon i miniatur; w Blocky & Crycket nic się nie zmieniło)
 - **Ikony i miniatury:** dwie ikony i dwie miniatury ułożone z prawdziwych modeli z gry, bez generatora obrazów. Szanse na miniaturze są takie jak w grze. Nic z nich nie jest wgrane do Roblox.
 - **Ikony do sklepu:** gotowe dla wszystkich 5 karnetów i 10 produktów (`swiat/armia/grafika/sklep/`). Niczego jeszcze nie założyłem.

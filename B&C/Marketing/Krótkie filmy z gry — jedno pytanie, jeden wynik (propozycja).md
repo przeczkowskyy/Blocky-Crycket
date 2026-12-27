@@ -42,12 +42,26 @@ tags: [marketing, klipy, tiktok, trendy, formaty]
 | 4 | Forging until I get UNIQUE... | licznik prób z prawdziwym losowaniem gry | do nagrania, ok. godziny w Studio |
 | 5 | Worst helmet vs best helmet... | startowy garnek kontra hełm Unique | do nagrania |
 | 6 | Pause to hatch your pet... | taśma petów kręci się nad jajkiem krainy; widz zatrzymuje film i ma swojego peta; na 100 petów tylko 2 są legendarne, jak w grze | **gotowy 27.12** (13,3 s), czeka na Karola; proponuję wrzucić go jako pierwszy |
+| 7 | Pause to build your cat... | trzy taśmy naraz: broń, zbroja i pet; każdy widz zatrzymuje na innym zestawie, a w komentarzach porównuje swojego kota | pomysł; do złożenia z gotowych modeli bez Studio, ok. godziny |
 
 Liczby w tytułach muszą być prawdziwe. W filmie 1 wynik Unique jest ustawiony próbą, dlatego tytuł pyta, jak wygląda 0,5%, a nie chwali się szczęściem.
 
 ## Dźwięk
 - Plik ma własne efekty z gry, więc można go wrzucić od razu.
 - Popularny dźwięk dodaje człowiek w aplikacji. TikTok ostrzega, że zwykła biblioteka nie jest przeznaczona do promowania własnej firmy ([About the Commercial Music Library](https://ads.tiktok.com/resources/help/article/commercial-music-library?lang=en)), więc przy cudzym dźwięku film może zostać wyciszony. Bezpieczniejsze są dźwięki z biblioteki handlowej.
+
+## Tydzień próby (gotowy do startu, jeśli Karol się zgodzi)
+| Dzień | Film | Stan |
+|---|---|---|
+| niedziela 27.12, ok. 16:00 | Pause to hatch your pet... | gotowy |
+| niedziela 27.12, ok. 21:00 | odcinek 4 serialu, My Grandma Is Level 99 | gotowy rano |
+| poniedziałek 28.12 | LV 7 vs LV 999, same boss... | gotowy |
+| wtorek 29.12 | What does 0.5% look like... | gotowy |
+| środa 30.12 | What is inside this egg... | gotowy |
+| czwartek 31.12 | piąty film, w stylu tego, który do tej pory miał najwięcej obejrzeń do końca | robi agent w środę |
+| piątek 1.01 | podsumowanie: który pomysł powtarzamy | agent |
+
+Godzina na co dzień: ok. 21:00 u nas, czyli popołudnie na wschodzie USA. Dwa filmy jednego dnia tylko w niedzielę, w odstępie kilku godzin.
 
 ## Kiedy uznać, że działa
 - Próba: pięć filmów w pięć dni. Średnio ponad 5 tys. wyświetleń bez promocji → robimy je codziennie. Poniżej 500 → zmieniamy pytanie albo układ (te same progi co w D-126).

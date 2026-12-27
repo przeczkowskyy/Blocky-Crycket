@@ -29,6 +29,8 @@ if os.environ.get("ODC") == "2":
     SPODZIEWANE = {12: (58, 61), 16: (1, 40), 18: (80, 113)}
 if os.environ.get("ODC") == "3":
     SPODZIEWANE = {2: (1, 40), 11: (40, 75), 15: (15, 55), 19: (1, 127), 20: (20, 40)}
+if os.environ.get("ODC") == "4":                                                      # cięcia w środku ujęć, oko gaśnie i wraca, fiolet, światło Blocky'ego
+    SPODZIEWANE = {1: (47, 52), 3: (6, 60), 7: (66, 72), 10: (1, 8), 11: (46, 54), 12: (72, 76), 13: (62, 66), 14: (67, 71), 17: (50, 60)}
 
 
 def mala(p):

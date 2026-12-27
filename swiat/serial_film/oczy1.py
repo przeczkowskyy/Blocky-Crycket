@@ -46,6 +46,8 @@ def pola():
         wy.append([q[0], q[1], q[5] - 230 * q[7], q[6] - 80 * q[7], q[5] + 230 * q[7], q[6] + 80 * q[7], "tabliczka " + q[2]])
     if ODC == "3":
         dodaj(0.0, 2.7, "MY FIRST BOSS FIGHT", 114, 930, 540, 382)
+    if ODC == "4":
+        dodaj(0.0, 3.0, "MY GRANDMA IS LEVEL 99", 114, 930, 540, 382)
     return wy
 
 
