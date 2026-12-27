@@ -2,16 +2,16 @@
  "wersja": 1,
  "osoba": "pawel",
  "nazwa": "Paweł",
- "aktualizacja": "2026-12-27T01:11:32+01:00",
+ "aktualizacja": "2026-12-27T01:35:56+01:00",
  "prace": [
   {
    "id": "helmy-26",
    "tytul": "Nowe modele 26 kapeluszy wedlug ikon (plansza do oceny)",
    "stan": "w_toku",
-   "etap": "26 z 26 gotowe, plansza czeka na ocene Pawla",
+   "etap": "Zgoda Pawla: wgrywanie i podmiana 26 kapeluszy w Studio",
    "start": "2026-12-26T21:29:56+01:00",
-   "koniec_szacowany": "2026-12-26T23:47:54+01:00",
-   "aktualizacja": "2026-12-26T22:47:54+01:00",
+   "koniec_szacowany": "2026-12-27T02:20:56+01:00",
+   "aktualizacja": "2026-12-27T01:35:56+01:00",
    "obszary": [
     "swiat/postacie/helmy_ikony.py",
     "swiat/postacie/helmy_ikony_2.py",
