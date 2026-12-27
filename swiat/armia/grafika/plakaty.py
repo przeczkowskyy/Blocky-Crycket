@@ -42,7 +42,8 @@ def bohater(w, h, poz=(-10.4, 2.6, 27), obr=(0, 22, 6), sk=1.95, klip='spadanie'
     return dict(w=w, h=h, cam=(0, 9, 52), cel=cel, fov=39, przechyl=-3, el=[kot('hero', poz, obr, sk, klip, t, oczy=1.2)])
 
 
-SZEREG = [('box', '1 IN 2', '#8FD14F', '#6FB63A', 440), ('yarn', '1 IN 60', '#4FC3FF', '#2FA3EA', 530), ('rocket', '1 IN 500', '#B07BFF', '#8E55F0', 640), ('triton', '1 IN 5,000', '#FFB52E', '#F0920E', 640), ('blackhole', '1 IN 100,000', '#3A2350', '#1B1022', 900)]
+# kolory pasów = kolory rzadkości w grze: zwykły, rzadki, legendarny, mityczny, sekretny
+SZEREG = [('box', '1 IN 2', '#CBD3E0', '#B4BFD1', 440), ('yarn', '1 IN 60', '#4FB4FF', '#2F95EE', 530), ('rocket', '1 IN 500', '#FFC93F', '#F8A81F', 640), ('triton', '1 IN 5,000', '#FF6FB0', '#EE4590', 640), ('blackhole', '1 IN 100,000', '#3A2350', '#1B1022', 900)]
 X = [0, 14.5, 30, 47, 66.5, 100]  # lewe krawędzie pasów w %
 
 

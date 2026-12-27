@@ -11,7 +11,7 @@ Następna gra Karola (D-357, D-358). Odwrócona obrona wież: gracz biegnie wła
 | `narzedzia/` | zamiana modeli na pliki do Robloxa, wysyłanie do Studio, budowa pokoi, tabela dźwięków |
 | `testy/` | testy bez Studio: zasady, zapis, tempo gry |
 | `testy/studio/` | bot i próby w prawdziwej grze (Play), filmy, telefon |
-| `grafika/` | ikony i miniatury: `plakaty.py [nazwa …]` składa je z modeli gry (`modele/plakat.js`), 5 s, bez generatora obrazów |
+| `grafika/` | ikony i miniatury: `plakaty.py [nazwa …]` składa je z modeli gry (`modele/plakat.js`), 5 s, bez generatora obrazów; `sklep.py` robi ikony karnetów i produktów (`sklep/<id>.png`) |
 | `pokaz/` | stary pokaz pierwszej minuty w przeglądarce |
 
 ## Kod gry (`gra/`)
@@ -68,7 +68,7 @@ Z folderu `swiat/armia`, potrzebny program `luau` (interpreter Luau):
 
 ## Przed publicznym otwarciem
 - [ ] `D.PROBA = false` w `Dane.luau`; dziś sklep rozdaje wszystko za darmo.
-- [ ] Założyć 5 karnetów i 10 produktów, wpisać numery w `Dane.luau`.
+- [ ] Założyć 5 karnetów i 10 produktów, wpisać numery w `Dane.luau`. Ikony, nazwy, opisy i ceny są gotowe (`grafika/sklep/`, `Dane.luau`). Agent zrobi to sam, gdy Karol włączy w Studio uprawnienia asystenta do karnetów i produktów.
 - [ ] Ustawić 8 graczy na serwer (jest 8 torów, a miejsce wpuszcza dziś 60).
 - [ ] Próba z dwiema prawdziwymi osobami i próba zakupu.
 - [ ] Nazwa, ikona, miniatury, opis i ankieta wiekowa (losowania płatne). Propozycje: `grafika/` i notatka „Kocia armia” w sejfie.

@@ -67,7 +67,7 @@ Karol zlecił pracę do rana bez odpowiedzi, więc wybrałem swoje zalecane wari
 ## Zanim gra będzie publiczna
 Lista techniczna jest w `swiat/armia/README.md`. Najważniejsze: wyłączyć darmowy sklep próbny, założyć produkty, ustawić 8 graczy na serwer, wybrać nazwę i ikonę. Otwarcie to osobna decyzja Karola.
 
-**Propozycje grafik (27.12):** dwie ikony (paszcza odkurzacza, czarna dziura) i dwie miniatury w `swiat/armia/grafika/`, ułożone z modeli gry. Zalecam na start ikonę z paszczą i obie miniatury.
+**Propozycje grafik (27.12):** dwie ikony (paszcza odkurzacza, czarna dziura) i dwie miniatury w `swiat/armia/grafika/`, ułożone z modeli gry. Zalecam na start ikonę z paszczą i obie miniatury. Gotowe jest też piętnaście ikon do sklepu, po jednej na każdy karnet i produkt.
 
 **Propozycje nazwy (27.12):** w wyszukiwarce Roblox nie ma dziś gry o nazwie „Unbox a Cat Army!” ani „Cats vs Vacuum!”.
 - **Unbox a Cat Army!** Mówi, co się robi i co się dostaje, i trafia w szukających gier o armii. Zalecam.
