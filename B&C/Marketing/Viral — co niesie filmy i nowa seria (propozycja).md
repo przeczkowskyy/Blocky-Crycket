@@ -97,6 +97,7 @@ Trzy osoby po 6 sekund: nick i prośba na ekranie, postać gracza, puf, kot w sw
 - **Próba pięciu krótkich filmów** trwa do 31.12 bez zmian, filmy są gotowe ([[Krótkie filmy z gry — jedno pytanie, jeden wynik (propozycja)]]).
 - **Serial** jest dla ludzi, którzy już nas lubią. Radzę nie robić nowych odcinków, dopóki krótka seria nie zbierze widzów.
 - **YouTube Shorts:** te same pliki, zero dodatkowej pracy przy filmie. Kanał musiałby założyć Karol ([[Konta — zestaw startowy]]).
+- **Gra jest na razie 16+.** Młodsi widzowie mogą podać nick i zobaczyć swojego kota w filmie, ale do CatCraftii nie wejdą, dopóki Roblox nie otworzy jej dla młodszych ([[Algorytm Roblox 2026 — weryfikacja w źródłach]]). Droga „znajdź swojego kota w grze” działa więc na początku tylko dla części widzów.
 - **Ile to da graczy:** twórcy „Mortal Rite” mieli 126 mln wyświetleń i ok. jednego zapisu na Steam na 2000 widzów ([Game Developer, 2022](https://www.gamedeveloper.com/game-platforms/this-game-used-tiktok-to-get-120m-views-60k-steam-wishlists-)). Gra na Roblox jest darmowa, więc może być lepiej, ale setka graczy to raczej setki tysięcy wyświetleń. Wśród ich najlepszych rodzajów filmów są odpowiedzi na prośby widzów.
 
 ## Zestaw skilli od Karola

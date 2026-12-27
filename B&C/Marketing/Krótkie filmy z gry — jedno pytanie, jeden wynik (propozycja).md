@@ -67,7 +67,7 @@ Liczby w tytułach muszą być prawdziwe. W filmie 1 wynik Unique jest ustawiony
 | czwartek 31.12 | 3 wolves vs my grandma...; sprawdzi, czy serialowi szkodzi obraz, czy długość | wysłany Karolowi |
 | piątek 1.01 | podsumowanie: który pomysł powtarzamy | agent |
 
-**Gdy gra się otworzy:** terminy zostają, a tego dnia ok. 18:00 dochodzi reklama. Od otwarcia w opisie, przed hashtagami, jest zdanie „CatCraftia: play free on Roblox” ([[Dzień premiery — kroki marketingu (propozycja)]]).
+**Gra jest publiczna od 27.12, 22:04:** terminy zostają, a 28.12 ok. 18:00 dochodzi reklama. W opisie, przed hashtagami, jest zdanie „CatCraftia: play free on Roblox (16+ for now)” ([[Dzień premiery — kroki marketingu (propozycja)]]).
 
 Godzina na co dzień: ok. 21:00 u nas, czyli popołudnie na wschodzie USA. Dwa filmy jednego dnia tylko w niedzielę, w odstępie kilku godzin. Filmy na kolejne dni można zaplanować od razu: TikTok Studio na komputerze przyjmuje termin od 15 minut do 10 dni naprzód ([TikTok, Video Scheduler](https://ads.tiktok.com/business/en-US/blog/introducing-video-scheduler-now-you-can-plan-tiktoks-in-advance)). Zaplanowanego filmu nie da się poprawić, trzeba go usunąć i wgrać od nowa. TikTok pisze tam też, że planowanie na komputerze wymaga konta firmowego. Nie warto przełączać konta tylko po to: konto firmowe widzi przy dodawaniu dźwięku wyłącznie bibliotekę handlową, bez modnych dźwięków ([TikTok, Commercial Music Library](https://ads.tiktok.com/business/en-US/blog/audio-library-royalty-free-music)). Bez przełącznika „Zaplanuj” wrzucamy po jednym filmie dziennie.
 

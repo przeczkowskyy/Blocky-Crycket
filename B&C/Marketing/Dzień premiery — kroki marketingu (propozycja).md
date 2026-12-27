@@ -8,8 +8,11 @@ tags: [marketing, premiera, plan]
 > [!info] W skrócie
 > Jedna lista na dzień, w którym CatCraftia staje się publiczna: **27.12.2026 wieczorem** (Karol na czacie o 20:53: „Gre publikujemy dzisija”; plan z 25.12 mówił o 26.12). Zbiera kroki rozrzucone dotąd po pięciu notatkach. Główny film dnia to **reklama „OUT NOW — One Hit” z prawdziwych nagrań gry** (gotowa 26.12 rano, po południu druga wersja po uwagach Karola). Agent poleca kupić promocję na nią, a nie na odcinek serialu. Kopia listy do odhaczania na telefonie leży w folderze filmów Karola („DZIEŃ PREMIERY - kroki.txt”).
 
+> [!success] Gra jest publiczna od 27.12.2026, 22:04
+> Strona gry odpowiada publicznie, właścicielem jest grupa, a ocena to „Mild, 16+” (sprawdzone w publicznych danych Roblox o 22:06). **Niepotwierdzone:** wejście ze zwykłego konta spoza zespołu. Na razie wchodzą tylko gracze 16+ ze sprawdzonym wiekiem, dlatego teksty mówią „16+ for now”.
+
 ## Przed otwarciem gry
-- [ ] **Paweł z Karolem:** wspólna grupa i przeniesienie gry, potem ocena treści i sprawdzony wiek właściciela; bez tego Roblox nie otworzy jej dla wszystkich ([[Wspólna grupa Roblox — instrukcja krok po kroku]]). Link do gry się nie zmienia, więc gotowe teksty zostają
+- [x] wspólna grupa, przeniesienie gry, ocena treści i otwarcie (27.12, 22:04; [[Wspólna grupa Roblox — instrukcja krok po kroku]]). Link do gry się nie zmienił, więc gotowe teksty zostają
 - [ ] **Paweł z Karolem:** reklama zgłoszona w Ads Managerze, dopiero po przeniesieniu gry (nie wiadomo, czy reklamy przechodzą do grupy). Roblox sprawdza ją do 24 godzin, a nowy obrazek do 48, więc zgłoszona w dniu otwarcia ruszy zapewne dzień później. Agent poleca użyć miniatury „LVL 1 → LVL 999”: jest już na stronie gry (sprawdzone 25.12), więc jako obrazek nie czeka drugi raz. Cel, obrazki i to, kto może ją założyć: [[Wielki przegląd przed premierą (propozycja)]]
 - [x] **Karol:** odcinek 2 na TikToku, z etykietą AI ([film](https://www.tiktok.com/@blocky.crycket.st/video/7723354906844826919), wgrany ponownie 25.12 o 22:21)
 - [ ] **Karol:** przypięty komentarz pod nowym wgraniem odcinka 2 (26.12 rano było tam 0 komentarzy) i ten sam odcinek na Instagramie (agent nie widzi, czy już tam jest)
@@ -33,7 +36,7 @@ Gra otwiera się wieczorem, więc kroki z godzinami 18:00 i 21:00 agent proponuj
 | ok. 18:00 | promocja tej reklamy: cel „więcej wizyt na stronie”, link do gry, 5–10 € | [[Wyniki klipów]] |
 | kilka godzin po otwarciu, bez poważnych błędów | start reklamy w Roblox, mały budżet, cel „Only longer plays” | [[Wielki przegląd przed premierą (propozycja)]] |
 | ok. 18:00 | trzy pierwsze wiadomości do twórców | [[Twórcy i streamerzy — plan (propozycja)]] |
-| ok. 21:00 | krótki film, który wypada tego dnia; w opisie, przed hashtagami, zdanie „CatCraftia: play free on Roblox” | [[Krótkie filmy z gry — jedno pytanie, jeden wynik (propozycja)]] |
+| ok. 21:00 | krótki film, który wypada tego dnia; w opisie, przed hashtagami, zdanie „CatCraftia: play free on Roblox (16+ for now)” | [[Krótkie filmy z gry — jedno pytanie, jeden wynik (propozycja)]] |
 | po otwarciu | nowy przypięty komentarz pod odcinkami 2 i 4, że gra jest prawdziwa | „PREMIERA - teksty z adresem gry.txt” w folderze filmów |
 | godzina po każdym filmie | odpowiedzi na komentarze | [[Odpowiedzi w komentarzach — ściąga]] |
 | po dwóch dniach | liczby z filmów i promocji, licznik graczy 16+ z Creator Hub; druga fala twórców, jeśli nie ma poważnych błędów | [[Wyniki klipów]] |

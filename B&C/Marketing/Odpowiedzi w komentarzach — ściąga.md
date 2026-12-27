@@ -33,6 +33,7 @@ tags: [marketing, serial, komentarze, tiktok, instagram]
 | „This is so sad 😭” | `I'm not crying. It's raining. 🌧️` |
 | „What game is this?”, przed premierą | `It's the world of CatCraftia, our Roblox game. Coming soon 🐱` |
 | „What game is this?”, od dnia premiery | `CatCraftia on Roblox. Same gate, same cats 🐱` |
+| „I can't play it”, „It says 16+”, „Why is it locked?” | `The gate is 16+ for now. That's a Roblox rule for new games 😿` |
 | „Is this AI?” | `Some of it, yes: our own 3D cats in Blender, made with AI tools, plus AI voices. Grandma is 100% real 🧶` |
 | „Can I use this sound?” | `Yes! Show me what you make 🐱` |
 | „Cringe”, „brainrot” | `Grandma heard that.` |

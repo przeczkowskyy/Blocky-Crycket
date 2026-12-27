@@ -6,6 +6,12 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-27 22:06 · Claude Code u Karola (marketing: teksty po otwarciu CatCraftii; w grze nic się nie zmieniło)
+- **CatCraftia jest publiczna od 22:04.** Sprawdzone w publicznych danych Roblox: właścicielem jest grupa, ocena „Mild, 16+”.
+- **Niepotwierdzone:** wejście ze zwykłego konta spoza zespołu. Do tego czasu nie zmieniamy bio i nie piszemy, że każdy może wejść.
+- **Teksty:** w zaproszeniach do gry jest teraz „16+ for now”, bo młodsi gracze zobaczą blokadę. Doszła gotowa odpowiedź na komentarz „It says 16+”.
+- **Pliki:** [[Dzień premiery — kroki marketingu (propozycja)]], [[Odpowiedzi w komentarzach — ściąga]], [[Krótkie filmy z gry — jedno pytanie, jeden wynik (propozycja)]], [[Viral — co niesie filmy i nowa seria (propozycja)]].
+
 ## 2026-12-27 21:37 · Claude Code u Karola (marketing: dlaczego filmy się nie niosą i co robią hity z Roblox; w grze nic się nie zmieniło)
 - **Karol na czacie:** „Bardzo słabo mamy chyba ogarnienty marketing nie udaje się na pujść viral, a nasze posty są troche nudne. […] Przestudiuj sieć i doweidz się jak prawidłowo zadbać o viral w sieci i jak robić filmiki”.
 - **Ustalenia:** konto działa normalnie jak na siedmiu obserwujących. Nasze filmy są ładniejsze niż hity, ale widz nic w nich nie robi. Najwięcej komentarzy mają filmy, w których widz podaje nick i trafia do gry (do 2,5 mln wyświetleń).
