@@ -23,12 +23,12 @@ tags: [wytwórnia, pomysł]
 > - **Nazwa robocza:** Cat Army (w Roblox: „Cat Army [TEST]”).
 > - **Gra działa** w prywatnym miejscu Roblox od nocy 26/27.12 (D-358): https://www.roblox.com/games/96470881820072. Wchodzi tylko konto Karola.
 > - **Karol zagrał 27.12** (wersja 74): „gra ma ogromny potencjał”. Zlecił nowy wygląd, więcej różnorodności, bossów i zakupy za Robuxy (D-359).
-> - **Dziś w grze:** wersja 116 z 27.12, godz. 15:55.
+> - **Dziś w grze:** wersja 120 z 27.12, godz. 16:14.
 > - **Czeka na:** Karola, druga runda grania i dwa zdania, co było fun, a co nudzi.
 
 Pewne jest tylko to, co zapisują D-357, D-358 i D-359. Reszta tej notatki, z liczbami, szansami i cenami, to propozycja agenta. Sekcja „Co jest w grze” opisuje stan prawdziwy, a dalsze sekcje to plan z 26.12, od którego gra w kilku miejscach odeszła.
 
-## Co jest w grze (27.12.2026, wersja prywatna 116)
+## Co jest w grze (27.12.2026, wersja prywatna 120)
 **Pętla:** baza (1–2 minuty) → rybki i pudło → nowy kot → ulepszenia → mocniejsza baza. Gracz biegnie kotem, wysyła pięć kart i zbiera serię za rozwalanie wszystkiego po drodze.
 
 | Część | Co jest |

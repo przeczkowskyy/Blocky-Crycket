@@ -12,6 +12,8 @@ Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i n
 - **Ekran po porażce:** duży przycisk to najlepszy ruch: nowe życie, darmowe pudła, ulepszenia z liczbą już możliwych do kupienia albo silniejsza drużyna. Po drugiej porażce łapa pokazuje „LIVES”.
 - **Drobne:** największe koty w wersji GIGA nie zasłaniają pola walki; napis „LIFE 10 OF 9” poprawiony; dymki mają jednakowe litery.
 - **Sprawdzone:** 9 minut bota na bazie 36 bez błędów i z 60 klatkami, nowe ekrany w widoku telefonu, wejście zapisem z wersji 74 (gracz trafia do ogrodu), testy zapisu (35), sklepu (116) i sieci.
+- **Wersja 120 (16:14):** w scenie nowego życia pierwsze serce nie chowa się już pod przyciskami Robloksa.
+- **Sprawdzone po wydaniu:** mały telefon i tablet (wszystko się mieści), nowy gracz od zera przez 4 minuty, 8 minut gry od bazy 26 do 33 bez wzrostu pamięci i stale z 60 klatkami, cała ścieżka porażka → nowe życie → baza 1.
 - **Pliki:** `swiat/armia/gra/`, `swiat/armia/testy/`, [[Kocia armia]], [[Zadania]].
 
 ## 2026-12-27 15:53 · Claude Code u Pawła (cieplejsze złoto i piasek na 34 nakryciach głowy, przygaszony księżyc ninja)

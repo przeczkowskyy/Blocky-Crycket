@@ -111,6 +111,13 @@ function S.noweZycie(nr: number, h, korpus: BasePart?, koniec: () -> ())
 	local r, ekran = U.ekran("ArmiaZycie", 1, true)
 	local mrok = U.n("Frame", { Size = UDim2.fromScale(1, 1), BackgroundColor3 = hex("#1A0B2E"), BackgroundTransparency = 1 }, r)
 	local rz = U.n("Frame", { Size = UDim2.fromOffset(9 * 68, 70), Position = UDim2.fromScale(0.5, 0.06), AnchorPoint = Vector2.new(0.5, 0), BackgroundTransparency = 1, ZIndex = 3 }, r)
+	-- rząd na środku, ale nigdy pod przyciskami Robloksa: tam chowało się pierwsze, najważniejsze serce
+	local function ulozSerca()
+		local szer, wolne = r.AbsoluteSize.X / U.skala, (game:GetService("GuiService").TopbarInset.Min.X - r.AbsolutePosition.X) / U.skala
+		if szer > 100 then rz.Position = UDim2.new(0, max(szer / 2, wolne + 10 + 9 * 34), 0.06, 0) end
+	end
+	ulozSerca()
+	task.defer(ulozSerca)
 	local serca = {}
 	for i = 1, 9 do
 		local x = U.ikona(rz, "i_serce", { size = UDim2.fromOffset(64, 64), pos = UDim2.fromOffset(i * 68 - 34, 35), kotw = Vector2.new(0.5, 0.5), z = 4 })
