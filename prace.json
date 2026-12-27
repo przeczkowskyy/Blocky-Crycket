@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-27T22:59:57+01:00",
+ "aktualizacja": "2026-12-27T23:43:15+01:00",
  "prace": [
   {
    "id": "kocia-armia-v3",
@@ -23,9 +23,10 @@
    "id": "nowa-seria-film-1",
    "tytul": "Nowa seria krotkich filmow: film 1",
    "stan": "w_toku",
+   "etap": "Czeka na wolny komputer (kod i teksty w toku)",
    "start": "2026-12-27T22:19:09+01:00",
-   "koniec_szacowany": "2026-12-28T04:19:09+01:00",
-   "aktualizacja": "2026-12-27T22:19:09+01:00",
+   "koniec_szacowany": "2026-12-28T09:43:15+01:00",
+   "aktualizacja": "2026-12-27T23:43:15+01:00",
    "obszary": [
     "swiat/seria_kot/**",
     "swiat/zapowiedz_film/**"
