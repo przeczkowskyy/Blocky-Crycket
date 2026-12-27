@@ -29,6 +29,7 @@ local Szt = require(script.Parent.Sztuczki)
 local Pokoje = require(script.Parent.Pokoje)
 local Swiat = require(script.Parent.Swiat)
 local Wy = require(script.Parent.Wydarzenia)
+local Naj = require(script.Parent.Najazd)
 local hex, V3 = Color3.fromHex, Vector3.new
 local min, abs = math.min, math.abs
 
@@ -65,6 +66,9 @@ O.buduj()
 Wy.buduj()
 Wy.naZmiane = P.odswiezPudla
 Wy.kot = function() return Boh.moj and Boh.moj.poz end
+Naj.buduj()
+Naj.kot = function() return Boh.moj end
+Wy.naKrola = Naj.wejdz
 Dom.tablice()
 Dz.wczytaj()
 
@@ -173,6 +177,8 @@ local function otworzNagrode(nr: number, ile: number)
 	if not w or not w.koty then Hud.naDom(); return end
 	P.pokazLosowanie(w, { nr = nr, ile = ile, po = function() Hud.naDom() end })
 end
+Naj.wyjscie = function() domowo(); Dom.radosc(G.tor) end
+Naj.otworz = otworzNagrode
 local function pokazWynik(w)
 	local a = {}
 	local p = G.p
@@ -482,7 +488,8 @@ G.Migawka.OnClientEvent:Connect(function(u)
 	end
 end)
 G.Ogloszenie.OnClientEvent:Connect(function(x)
-	if x.typ == "rybka" then Wy.rybka(x)
+	if x.typ == "rzuty" or x.typ == "krolT" or x.typ == "krolN" then Naj.wiesc(x)
+	elseif x.typ == "rybka" then Wy.rybka(x)
 	elseif x.typ == "zlapana" then Wy.zlapana(x)
 	elseif (x.typ == "kot" or x.typ == "przedmiot") and (O.trwa or x.kto == ja.DisplayName) then
 		return -- swoje trafienie gracz widzi na scenie, a cudze nie może zasłaniać jego pudła
@@ -550,6 +557,7 @@ RunService:BindToRenderStep("Armia", Enum.RenderPriority.Camera.Value + 1, funct
 	Szt.krok(d, lista, cele)
 	Pokoje.krok(dt, Boh.moj and Boh.moj.poz)
 	Wy.krok(d, teraz, (Hud.tryb == "dom" or Hud.tryb == "walka" or Hud.tryb == "wynik") and not O.trwa and not Swiat.trwa and not Wstep.trwa, lista, cele)
+	Naj.krok(dt, teraz, Hud.tryb == "dom" and not U.otwarte and not O.trwa and not Swiat.trwa and not Wstep.trwa, lista, cele)
 	O.krok(dt)
 	Hud.krok(dt, teraz)
 	M.krok(teraz)

@@ -52,7 +52,7 @@ function B.nowa(x0: number, opis, rodzic: Instance, wlasna: boolean, etap: numbe
 	for _, o in opis do
 		local d = D.budynki[o.typ]
 		local jak = D.jak(o.typ)
-		local x = { id = o.id, typ = o.typ, jak = jak, wys = WYS[o.typ] or WYS[jak], d = d, p = o.p, b = o.b, max = o.max, rzad = o.rzad, hp = 1, w = M.rzecz(o.typ, 1, rodzic), trz = 0, kat = 0, katC = 0, odrzut = 0, faza = nil, ft = 0, ogl = false, suma = 0, sumaT = 0, t = rnd() * 6, dym = 0, wyl = 0 }
+		local x = { id = o.id, typ = o.typ, jak = jak, wys = WYS[o.typ] or WYS[jak], d = d, p = o.p, b = o.b, max = o.max, rzad = o.rzad, hp = 1, w = M.rzecz(o.typ, o.skala or 1, rodzic), sk = o.skala or 1, trz = 0, kat = 0, katC = 0, odrzut = 0, faza = nil, ft = 0, ogl = false, suma = 0, sumaT = 0, t = rnd() * 6, dym = 0, wyl = 0 }
 		x.cf0 = CF(x0 + o.b, 0, -o.p) * ANG(0, pi, 0)
 		x.poz = x.cf0.Position
 		for _, c in x.w.cz do c.p.CastShadow = true end
@@ -245,7 +245,7 @@ function B:fazaKrola(faza, t)
 	elseif faza == "ssie" then Dz.graj("ssie"); if x.typ == "tron" then Dz.graj("plusk", { tempo = 0.6 }) end; K.wstrzasnij(0.5, 2.4)
 	elseif faza == "kaszel" then
 		Dz.graj("kaszel")
-		E.napis(x.poz + V3(0, 26, 14), if x.typ == "tron" then "CLOGGED! HIT HIM!" else "HIT HIM NOW!", { kolor = hex("#FFE46B"), wielkosc = 56, czas = 1.8, wznos = 3, obrot = -4 })
+		E.napis(x.poz + x.cf0.Rotation * V3(0, 26, -14) * x.sk, if x.typ == "tron" then "CLOGGED! HIT HIM!" else "HIT HIM NOW!", { kolor = hex("#FFE46B"), wielkosc = 56, czas = 1.8, wznos = 3, obrot = -4 })
 	end
 end
 function B:powodz(id, czas)
@@ -270,6 +270,7 @@ function B:padl(id, cel: (() -> Vector3?)?, naRybke)
 	x.kotwica:Destroy()
 	local p = x.poz
 	local duzy = x.jak == "blizniak" or x.jak == "baza" or x.jak == "krol"
+	local przod = if x.cf0.LookVector.Z < 0 then -1 else 1 -- na torze sprzęty patrzą na dom, a Król z najazdu w drugą stronę
 	local function kawalki()
 		M.ustaw(x.w, x.cf)
 		local bok = 1 -- klatka rozlatuje się na boki, bo kamera zwycięzców staje tuż za nią
@@ -278,10 +279,10 @@ function B:padl(id, cel: (() -> Vector3?)?, naRybke)
 			bok = -bok
 			local d = (cf.Position - (p + V3(0, 2, 4)))
 			local kier = if d.Magnitude > 0.1 then d.Unit else V3(0, 1, 0)
-			E.odlamek({ { p = c.p, off = CFrame.identity } }, cf, { v = if x.jak == "baza" then V3(bok * (40 + rnd() * 18), 26 + rnd() * 16, 4 + rnd() * 12) else kier * (16 + rnd() * 16) + V3((rnd() - 0.5) * 14, 26 + rnd() * 18, -8 - rnd() * 14), av = V3((rnd() - 0.5) * 12, (rnd() - 0.5) * 12, (rnd() - 0.5) * 12), czas = 1.35 + rnd() * 0.4, ziemia = min(3, c.p.Size.Y * 0.4) })
+			E.odlamek({ { p = c.p, off = CFrame.identity } }, cf, { v = if x.jak == "baza" then V3(bok * (40 + rnd() * 18), 26 + rnd() * 16, 4 + rnd() * 12) else kier * (16 + rnd() * 16) + V3((rnd() - 0.5) * 14, 26 + rnd() * 18, (-8 - rnd() * 14) * przod), av = V3((rnd() - 0.5) * 12, (rnd() - 0.5) * 12, (rnd() - 0.5) * 12), czas = 1.35 + rnd() * 0.4, ziemia = min(3, c.p.Size.Y * 0.4) })
 		end
 		if x.waz then
-			for _, c in x.waz do E.odlamek({ { p = c, off = CFrame.identity } }, c.CFrame, { v = V3((rnd() - 0.5) * 46, 20 + rnd() * 34, rnd() * 26 - 6), czas = 1.5 + rnd() * 0.5, ziemia = 1.2 }) end
+			for _, c in x.waz do E.odlamek({ { p = c, off = CFrame.identity } }, c.CFrame, { v = V3((rnd() - 0.5) * 46, 20 + rnd() * 34, (rnd() * 26 - 6) * przod), czas = 1.5 + rnd() * 0.5, ziemia = 1.2 }) end
 		end
 		if x.wir then x.wir:Destroy(); x.wir = nil end
 		E.pyl("wybuch", p + V3(0, x.wys * 0.4, 1), { skala = if x.jak == "krol" then 2.6 elseif duzy then 1.9 else 1.25 })
@@ -292,7 +293,7 @@ function B:padl(id, cel: (() -> Vector3?)?, naRybke)
 		-- Król pęka na raty
 		for i = 1, 6 do
 			task.delay(i * 0.16, function()
-				E.pyl("wybuch", p + V3((rnd() - 0.5) * 18, 6 + rnd() * 20, 8 + rnd() * 4), { skala = 0.9 })
+				E.pyl("wybuch", p + V3((rnd() - 0.5) * 18, 6 + rnd() * 20, (8 + rnd() * 4) * przod) * x.sk, { skala = 0.9 * x.sk })
 				x.trz = 1.6
 				if self.wlasna then K.wstrzasnij(0.8, 0.2); Dz.graj("bum", { tempo = 0.9 + i * 0.08 }) end
 			end)
@@ -301,7 +302,7 @@ function B:padl(id, cel: (() -> Vector3?)?, naRybke)
 			if self.koniec then return end
 			x.rozpad = true
 			kawalki()
-			if self.wlasna then K.wstrzasnij(3, 0.7); K.kop(12); Dz.graj("runiecie", { tempo = 0.7 }); if x.typ == "tron" then for i = 0, 4 do E.pyl("woda", p + V3((i - 2) * 6, 6, 8), { skala = 3, ile = 2 }) end end; E.napis(p + V3(0, 22, 12), if x.typ == "tron" then "FLUSHED!" else "KING DOWN!", { kolor = hex("#FFE46B"), wielkosc = 84, czas = 1.9, wznos = 6, obrot = -5 }) end
+			if self.wlasna then K.wstrzasnij(3, 0.7); K.kop(12); Dz.graj("runiecie", { tempo = 0.7 }); if x.typ == "tron" then for i = 0, 4 do E.pyl("woda", p + V3((i - 2) * 6, 6, 8), { skala = 3, ile = 2 }) end end; E.napis(p + V3(0, 22, 12 * przod) * x.sk, if x.typ == "tron" then "FLUSHED!" else "KING DOWN!", { kolor = hex("#FFE46B"), wielkosc = 84, czas = 1.9, wznos = 6, obrot = -5 }) end
 			if self.wlasna and cel then E.rybki(p + V3(0, 10, 6), 26, cel, naRybke) end
 		end)
 		return
@@ -413,7 +414,7 @@ RUCH.krol = function(x, dt, t, b)
 		x.ss = (x.ss or 0) - dt
 		if x.ss <= 0 and x.usta then
 			x.ss = 0.035
-			local od = x.usta + V3((rnd() - 0.5) * 26, (rnd() - 0.5) * 8 - 2, 34 + rnd() * 20)
+			local od = x.usta + x.cf0.Rotation * V3((rnd() - 0.5) * 26, (rnd() - 0.5) * 8 - 2, -34 - rnd() * 20)
 			E.pyl("ssanie", od, { kier = x.usta - od, skala = 1.6, ile = 0.4, kolor = if x.typ == "tron" then hex("#8FE0FF") else nil })
 			if x.typ == "tron" and rnd() < 0.4 then local a, r = rnd() * 6.28, 6 + rnd() * 12; E.pyl("woda", x.poz + V3(cos(a) * r, 1, 24 + sin(a) * r), { ile = 0.5 }) end
 		end
@@ -504,10 +505,11 @@ function B:krok(dt: number, teraz: number, lista, cele)
 		if x.jak == "krol" then
 			local gl = sw.Glowa or M.koscSwiat(x.w, "Glowa", cf)
 			local kor = sw.Korpus or cf
-			x.usta = gl * V3(0, 0, -7)
-			local a = kor * V3(0, 34, 1.6)
-			local d = gl * V3(0, 3.6, 1.5)
-			local b1, c1 = kor * V3(0, 50, 7), gl * V3(0, 15, 9)
+			local sk = x.sk
+			x.usta = gl * V3(0, 0, -7 * sk)
+			local a = kor * (V3(0, 34, 1.6) * sk)
+			local d = gl * (V3(0, 3.6, 1.5) * sk)
+			local b1, c1 = kor * (V3(0, 50, 7) * sk), gl * (V3(0, 15, 9) * sk)
 			local n = #x.waz
 			local pop = bez(a, b1, c1, d, 0)
 			for i = 1, n do

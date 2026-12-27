@@ -1,6 +1,6 @@
 --!nonstrict
 -- Kocia armia: wydarzenia całego serwera. Pasek odlicza do następnego, a potem dzieje się coś u wszystkich naraz:
--- deszcz rybek (serwer rzuca je koło kota i sprawdza, które złapał) albo złota minuta (więcej złotych i tęczowych kotów).
+-- deszcz rybek (serwer rzuca je koło kota i sprawdza, które złapał), najazd Króla (moduł Najazd) albo złota minuta (więcej złotych i tęczowych kotów).
 local Lighting = game:GetService("Lighting")
 local W = game:GetService("ReplicatedStorage"):WaitForChild("Armia")
 local D, R = require(W:WaitForChild("Dane")), require(W:WaitForChild("Rachunki"))
@@ -30,6 +30,7 @@ function Wy.buduj()
 	p.c = U.tekst(p.f, "", 17, { size = UDim2.new(1, -54, 0, 19), pos = UDim2.fromOffset(46, 22), z = 5, maks = true, x = Enum.TextXAlignment.Left, kolor = U.K.zolty })
 	p.f.Visible = false
 	p.s = U.klik(p.f, function()
+		if Wy.jest and Wy.jest.id == "krol" and Hud.tryb == "dom" and Wy.naKrola then Wy.naKrola(); return end
 		local w = R.wydarzenie(workspace:GetServerTimeNow(), workspace:GetAttribute("Wydarzenia"))
 		Hud.komunikat(w.nazwa .. ": " .. w.pod, hex(w.kolor), 4, w.ikona)
 	end)
@@ -39,7 +40,7 @@ end
 local barwa = Instance.new("ColorCorrectionEffect")
 barwa.Name = "ArmiaWydarzenie"
 barwa.Parent = Lighting
-local BARWY = { deszcz = { hex("#EAF6FF"), 0.14, 0 }, zloto = { hex("#FFE9B8"), 0.16, 0.02 } }
+local BARWY = { deszcz = { hex("#EAF6FF"), 0.14, 0 }, krol = { hex("#FFE3E6"), 0.12, 0 }, zloto = { hex("#FFE9B8"), 0.16, 0.02 } }
 local function ustawBarwe(id: string?)
 	local b = id and BARWY[id]
 	U.ruch(barwa, 0.8, { TintColor = if b then b[1] else Color3.new(1, 1, 1), Saturation = if b then b[2] else 0, Brightness = if b then b[3] else 0 })
@@ -179,6 +180,11 @@ function Wy.krok(dt: number, teraz: number, wolny: boolean, lista, cele)
 		tikT = 0.25
 		local w, trwa, ile = R.wydarzenie(workspace:GetServerTimeNow(), workspace:GetAttribute("Wydarzenia"))
 		if workspace:GetAttribute("Wydarzenia") == nil then return end
+		if trwa and w.id == "krol" and workspace:GetAttribute("Krol") == 0 then
+			-- Król już padł: pasek od razu odlicza do następnego wydarzenia
+			local w2, _, ile2 = R.wydarzenie(workspace:GetServerTimeNow() + ile + 0.5, workspace:GetAttribute("Wydarzenia"))
+			w, trwa, ile = w2, false, ile + ile2 + 0.5
+		end
 		local id = if trwa then w.id else nil
 		if id ~= bylo then
 			if bylo == "deszcz" and suma > 0 and wolny then Hud.komunikat("FISH RAIN IS OVER. YOU CAUGHT " .. R.skrot(suma) .. " FISH!", hex("#8CE8FF"), 5, "ryba") end
@@ -191,7 +197,7 @@ function Wy.krok(dt: number, teraz: number, wolny: boolean, lista, cele)
 		if trwa and ogloszone ~= id and wolny and ile > 6 then
 			ogloszone = id
 			U.zamknij(true)
-			Hud.duzy(w.nazwa .. "!", { roz = 108, kolor = hex(w.kolor), pod = w.pod, czas = 2.6, y = 0.3, od = 3.4 })
+			Hud.duzy(w.nazwa .. "!", { roz = 108, kolor = hex(w.kolor), pod = if id == "krol" and Hud.tryb ~= "dom" then "FINISH YOUR FIGHT AND JOIN!" else w.pod, czas = if id == "krol" and Hud.tryb == "dom" then 1.6 else 2.6, y = 0.3, od = 3.4 })
 			Hud.blysk(hex(w.kolor), 0.6, 0.55)
 			K.wstrzasnij(0.9, 0.5)
 			Dz.graj("fanfara3")

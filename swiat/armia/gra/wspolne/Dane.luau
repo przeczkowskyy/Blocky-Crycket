@@ -260,8 +260,13 @@ D.ZLOTY = { szansa = 0.14, odBazy = 2, ile = 1 } -- złota puszka z boku toru: r
 export type Wydarzenie = { id: string, nazwa: string, pod: string, krotko: string, ikona: string, kolor: string, rybki: number, odmiany: number }
 D.WYDARZENIA = { pierwsze = 150, co = 360, trwa = 60, lista = {
 	{ id = "deszcz", nazwa = "FISH RAIN", pod = "RUN AND CATCH THEM! FIGHTS PAY x2", krotko = "x2 FISH", ikona = "ryba", kolor = "#8CE8FF", rybki = 2, odmiany = 1 },
+	{ id = "krol", nazwa = "KING INVASION", pod = "THROW YOUR CATS AT HIM!", krotko = "KING IS HERE", ikona = "krol", kolor = "#FF5B6E", rybki = 1, odmiany = 1 },
 	{ id = "zloto", nazwa = "GOLDEN MINUTE", pod = "GOLDEN AND RAINBOW CATS: 3x MORE OFTEN", krotko = "x3 GOLDEN", ikona = "i_gwiazda", kolor = "#FFD23F", rybki = 1, odmiany = 3 },
 } :: { Wydarzenie } }
+-- najazd Króla: wspólny boss na środku pokoju. hp = punkty na pierwszego rzucającego, nastepny = ile dokłada każdy kolejny
+-- co „okno” sekund Król wciąga powietrze, dławi się i wtedy trafienia liczą się podwójnie; pkt = punkty za rzut według rzadkości kota
+D.NAJAZD = { hp = 200, nastepny = 160, start = 3, okno = 12, minimum = 8, rybki = 4, naSekunde = 7,
+	pkt = { common = 1, uncommon = 1.2, rare = 1.5, epic = 1.8, legendary = 2.2, mythic = 2.6, secret = 3 } :: { [string]: number }, odmiany = { 1, 1.5, 2.5 } }
 -- spadające rybki: co ile sekund, czas lotu, ile leżą, zasięg łapy, ile wygranych jest warta jedna, ile naraz
 -- rodzaje: zwykła, złota i tęczowa; „szansa” = jedna na tyle, x = ile razy więcej warta
 D.DESZCZ = { co = 0.8, spada = 0.9, lezy = 7, zasieg = 5.5, wart = 0.03, naraz = 10, rodzaje = { { szansa = 1, x = 1 }, { szansa = 9, x = 5 }, { szansa = 70, x = 30 } } }
@@ -326,6 +331,13 @@ D.produkty = {
 	{ id = "rybkiM", nazwa = "BIG FISH BAG", cena = 49, nr = 0, opis = "Fish from 25 wins" },
 	{ id = "rybkiD", nazwa = "FISH TRUCK", cena = 149, nr = 0, opis = "Fish from 120 wins" },
 	{ id = "serwer", nazwa = "SERVER LUCK", cena = 129, nr = 0, opis = "2x luck for everyone here, 15 minutes" },
+	-- kot dnia: produkt w Roblox ma stałą cenę, więc każda rzadkość to osobny numer
+	{ id = "kot_rare", nazwa = "CAT OF THE DAY", cena = 99, nr = 0, opis = "A golden cat. No luck needed" },
+	{ id = "kot_epic", nazwa = "CAT OF THE DAY", cena = 179, nr = 0, opis = "A golden cat. No luck needed" },
+	{ id = "kot_legendary", nazwa = "CAT OF THE DAY", cena = 299, nr = 0, opis = "A golden cat. No luck needed" },
+	{ id = "kot_mythic", nazwa = "CAT OF THE DAY", cena = 499, nr = 0, opis = "A golden cat. No luck needed" },
 }
+-- kot dnia: pewny kot bez losowania, zawsze w złotej odmianie, do północy (UTC); produkt według rzadkości
+D.KOT_DNIA = { odmiana = 2, produkt = { rare = "kot_rare", epic = "kot_epic", legendary = "kot_legendary", mythic = "kot_mythic" } :: { [string]: string } }
 
 return D

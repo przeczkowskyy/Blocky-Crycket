@@ -57,7 +57,7 @@ end
 local function planWydarzen(start) wydStart = start; workspace:SetAttribute("Wydarzenia", start) end
 
 ------------------------------------------------------------------ wysyłanie
-local POLA = { "rybki", "etap", "rekord", "zycia", "ulep", "koty", "talia", "ksiega", "otwarte", "licznik", "przedmioty", "przedmiot", "pchniecia", "dzien", "prezenty", "darmowe", "karnety", "szczescieDo", "ustaw", "wstep", "wygrane", "kody", "zestaw", "krok", "swiat", "przyj", "misje" }
+local POLA = { "rybki", "etap", "rekord", "zycia", "ulep", "koty", "talia", "ksiega", "otwarte", "licznik", "przedmioty", "przedmiot", "pchniecia", "dzien", "prezenty", "darmowe", "karnety", "szczescieDo", "ustaw", "wstep", "wygrane", "kody", "zestaw", "krok", "swiat", "przyj", "misje", "oferta" }
 local function wyslijStan(g, pelny)
 	if pelny then
 		local p = {}
@@ -557,6 +557,87 @@ function P.ranking(g)
 	return l
 end
 
+------------------------------------------------------------------ najazd Króla: wspólny boss, w którego każdy rzuca swoimi kotami
+local krol -- { hp, max, udzial = { [uid] = { pkt, ile, nazwa, g } }, rzuty, tik, koniec }
+local boty = 0 -- tylko próby w Studio: udawani sąsiedzi
+local function dopisz(uid: number, nazwa: string, g)
+	local u = krol.udzial[uid]
+	if u then return u end
+	u = { pkt = 0, ile = 0, nazwa = nazwa, g = g }
+	-- każdy kolejny rzucający dokłada Królowi życia, więc walka trwa podobnie długo w pojedynkę i w ósemkę
+	if next(krol.udzial) then krol.hp += D.NAJAZD.nastepny; krol.max += D.NAJAZD.nastepny end
+	krol.udzial[uid] = u
+	return u
+end
+local function krolKoniec(padl: boolean)
+	krol.koniec = true
+	local naj
+	for _, u in krol.udzial do if not naj or u.pkt > naj.pkt then naj = u end end
+	workspace:SetAttribute("Krol", if padl then 0 else max(0.001, krol.hp / krol.max))
+	for _, u in krol.udzial do
+		local g = u.g
+		if not g or gracze[g.plr] ~= g then continue end
+		local w = { typ = "krolN", padl = padl, mvp = naj.nazwa, ja = u == naj, pkt = floor(u.pkt + 0.5), zostalo = max(0, krol.hp / krol.max) } :: any
+		if u.pkt >= D.NAJAZD.minimum then
+			w.rybki = dajRybki(g.pr, wygrana(g.pr) * D.NAJAZD.rybki * (if padl then 1 else 0.35))
+			if padl then w.pudlo, w.ile = najPudlo(g.pr), if u == naj then 2 else 1; dajPudlo(g.pr, w.pudlo, w.ile) end
+			g.pelny = true
+		end
+		Z.Ogloszenie:FireClient(g.plr, w)
+	end
+end
+local function rzut(g)
+	if not krol or krol.koniec or g.faza == "trwa" or #g.pr.talia == 0 then return end
+	local t = os.clock()
+	g.rzuty = min(4, (g.rzuty or 4) + (t - (g.rzutT or t)) * D.NAJAZD.naSekunde)
+	g.rzutT = t
+	if g.rzuty < 1 then return end
+	local _, _, zostalo = R.wydarzenie(workspace:GetServerTimeNow(), wydStart)
+	local faza = R.fazaKrola(D.WYDARZENIA.trwa - zostalo)
+	if faza == "spada" then return end
+	g.rzuty -= 1
+	local u = dopisz(g.uid, g.plr.DisplayName, g)
+	u.ile += 1
+	local id, _, war = R.rozbij(g.pr.talia[(u.ile - 1) % #g.pr.talia + 1])
+	local pkt = R.punktyRzutu(id, war, faza)
+	u.pkt += pkt
+	krol.hp -= pkt
+	table.insert(krol.rzuty, { g.tor, id, war })
+	if krol.hp <= 0 then krolKoniec(true) end
+end
+local function krokKrola(wyd) -- co 0,1 s
+	local jest = wyd ~= nil and wyd.id == "krol"
+	if jest and not krol then
+		krol = { hp = D.NAJAZD.hp, max = D.NAJAZD.hp, udzial = {}, rzuty = {}, tik = 0 }
+		workspace:SetAttribute("Krol", 1)
+	elseif krol and not jest then
+		if not krol.koniec then krolKoniec(false) end
+		krol = nil
+		task.delay(1, function() if not krol then workspace:SetAttribute("Krol", nil) end end)
+	elseif krol and not krol.koniec then
+		krol.tik += 1
+		for i = 1, boty do
+			if krol.tik > 34 and math.random() < 0.3 then
+				local id = D.kolejnosc[math.random(#D.kolejnosc)]
+				local u = dopisz(-i, "Neighbour" .. i, nil)
+				u.pkt += 1.4
+				krol.hp -= 1.4
+				table.insert(krol.rzuty, { (i + 3) % 8 + 1, id, math.random(3) })
+				if krol.hp <= 0 then krolKoniec(true); return end
+			end
+		end
+		if #krol.rzuty > 0 and krol.tik % 2 == 0 then Z.Ogloszenie:FireAllClients({ typ = "rzuty", l = krol.rzuty }); krol.rzuty = {} end
+		if krol.tik % 3 == 0 then workspace:SetAttribute("Krol", max(0.001, krol.hp / krol.max)) end
+		if krol.tik % 8 == 0 then
+			local l = {}
+			for _, u in krol.udzial do table.insert(l, { u.nazwa, floor(u.pkt + 0.5) }) end
+			table.sort(l, function(a, b) return a[2] > b[2] end)
+			while #l > 3 do table.remove(l) end
+			Z.Ogloszenie:FireAllClients({ typ = "krolT", l = l })
+		end
+	end
+end
+
 Z.Prosba.OnServerInvoke = function(plr, co, a, b)
 	local g = gracze[plr]
 	if not g or type(co) ~= "string" or not P[co] then return nil end
@@ -570,6 +651,7 @@ end
 -- szybkie rzeczy w trakcie walki, bez odpowiedzi
 Z.Akcja.OnServerEvent:Connect(function(plr, co, a)
 	local g = gracze[plr]
+	if g and co == "rzut" then rzut(g); return end
 	if not g or g.faza ~= "trwa" then return end
 	local t = os.clock()
 	if co == "cios" then
@@ -629,6 +711,7 @@ function G.wejdz(plr)
 	R.poprawTalie(pr)
 	pr.przyj = 0
 	if pr.misje.data ~= dzis() then R.noweMisje(pr, plr.UserId, dzis(), 1) end
+	if pr.oferta.data ~= dzis() then R.nowaOferta(pr, dzis()) end
 	Sklep.karnety(G, g)
 	-- rybki zarobione, gdy koty spały bez gracza
 	if pr.ostatnio > 0 then
@@ -683,6 +766,7 @@ function G.start()
 			akum -= 0.1
 			local wyd = wydarzenie()
 			local pada = wyd ~= nil and wyd.id == "deszcz"
+			krokKrola(wyd)
 			for _, g in gracze do
 				if pada and g.faza == "trwa" then g.wDeszczu = true end
 				deszcz(g, 0.1, pada)
@@ -712,6 +796,7 @@ function G.start()
 			for _, g in gracze do
 				g.pr.ostatnio = os.time()
 				if g.pr.misje.data ~= dzis() then R.noweMisje(g.pr, g.uid, dzis(), 1); g.pelny = true end
+				if g.pr.oferta.data ~= dzis() then R.nowaOferta(g.pr, dzis()); g.pelny = true end
 				if g.zapis then task.spawn(Zapis.zapisz, g.uid, g.pr); task.wait(0.4) end
 			end
 			pcall(znajomi)
@@ -771,7 +856,8 @@ function G.start()
 				elseif k == "koniec" then if g.faza == "trwa" then g.b.koniec = v end -- „wygrana” albo „przegrana” od razu
 				elseif k == "zlota" then D.ZLOTY.szansa = v
 				elseif k == "sasiad" then task.spawn(sasiad, v)
-				elseif k == "wydarzenie" then planWydarzen(os.time() + 4 - (v - 1) * D.WYDARZENIA.co) -- 1 deszcz, 2 złota minuta: za cztery sekundy
+				elseif k == "wydarzenie" then planWydarzen(os.time() + 4 - (v - 1) * D.WYDARZENIA.co) -- 1 deszcz, 2 najazd Króla, 3 złota minuta: za cztery sekundy
+				elseif k == "boty" then boty = v -- tylu udawanych sąsiadów rzuca w Króla
 				elseif k == "rzecz" then D.probaRzeczy = 2; if g.b then for _, h in g.b.bohaterowie do h.rzecz = v end end -- co drugi cios efekt tego przedmiotu
 				elseif k == "misje" then for i, m in g.pr.misje.l do if i <= v then m.ile = m.cel end end
 				else g.pr[k] = v end

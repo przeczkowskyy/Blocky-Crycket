@@ -20,6 +20,27 @@ function DAJ.pudla10(G, g) return { losowanie = G.losuj(g, G.najPudlo(g.pr), 10,
 function DAJ.rybkiM(G, g) return { rybki = G.dajRybki(g.pr, G.wygrana(g.pr) * 25) } end
 function DAJ.rybkiD(G, g) return { rybki = G.dajRybki(g.pr, G.wygrana(g.pr) * 120) } end
 function DAJ.serwer(G, g) G.wlaczSzczescieSerwera(15, g.plr.DisplayName); return { serwer = true } end
+-- kot dnia: raz dziennie, bez losowania. Paragon może przyjść już po północy, wtedy dajemy innego kota tej samej rzadkości
+for rzadkosc, id in D.KOT_DNIA.produkt do
+	DAJ[id] = function(G, g)
+		local pr = g.pr
+		local o = pr.oferta
+		if o.kupiony or R.produktOferty(o) ~= id then
+			o = { kot = nil, pudlo = 1 }
+			for i, s in D.skrzynki do
+				for _, q in s.koty do if D.koty[q.kot].rzadkosc == rzadkosc and (o.kot == nil or not pr.ksiega[q.kot .. D.KOT_DNIA.odmiana]) then o = { kot = q.kot, pudlo = i } end end
+			end
+		else
+			o.kupiony = true
+		end
+		local war = D.KOT_DNIA.odmiana
+		local nowy, ile, gw = R.zPudla(pr, o.kot, war)
+		if pr.ustaw.najlepsze ~= false then pr.talia = R.najlepszaTalia(pr) else R.poprawTalie(pr) end
+		local ks = 0
+		for _ in pr.ksiega do ks += 1 end
+		return { losowanie = { pudlo = o.pudlo, kupiony = true, ksiega = ks, koty = { { kot = o.kot, war = war, nowy = nowy, ile = ile, gw = gw, szansa = D.koty[o.kot].szansa * D.odmiany[war].szansa } } } }
+	end
+end
 
 local function znajdz(id)
 	for _, x in D.karnety do if x.id == id then return x, true end end
@@ -27,12 +48,15 @@ local function znajdz(id)
 	return nil
 end
 -- rzeczy z losem za Robuxy są ukryte tam, gdzie Roblox tego wymaga
+local KOT_ID = {}
+for _, id in D.KOT_DNIA.produkt do table.insert(KOT_ID, id) end
 K.LOSOWE = { pudla3 = true, pudla10 = true, luck2 = true, serwer = true, rybkiM = true, rybkiD = true, zestaw = true }
 function K.kup(G, g, id)
 	if type(id) ~= "string" then return nil end
 	local x, karnet = znajdz(id)
 	if not x or (not g.losowaniaOk and K.LOSOWE[id]) then return nil end
 	if karnet and g.pr.karnety[id] then return { mam = true } end
+	if table.find(KOT_ID, id) and (g.pr.oferta.kupiony or R.produktOferty(g.pr.oferta) ~= id) then return { mam = true } end
 	if x.nr == 0 then
 		if not D.PROBA then return nil end
 		local w

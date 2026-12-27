@@ -43,6 +43,7 @@ function R.nowyProfil()
 		wersja = 1, rybki = 0, etap = 1, rekord = 0, zycia = 0, zdobyte = 0, wygrane = 0,
 		ulep = {}, koty = {}, talia = {}, ksiega = {}, otwarte = {}, licznik = {}, przedmioty = {}, przedmiot = nil, pchniecia = 0, bezPolki = 0,
 		dzien = { nr = 0, data = 0 }, prezenty = { data = 0, ile = 0 }, kody = {}, darmowe = {}, karnety = {}, szczescieDo = 0,
+		oferta = { data = 0, kot = "chef", pudlo = 2, kupiony = false },
 		ostatnio = 0, czas = 0, wstep = false, krok = 1, swiat = 1, przyj = 0, misje = { data = 0, runda = 0, l = {} }, ustaw = { muzyka = true, dzwiek = true, auto = false, najlepsze = true },
 	}
 end
@@ -121,6 +122,26 @@ function R.noweMisje(pr, uid: number, dzien: number, runda: number)
 	end
 	pr.misje = { data = dzien, runda = runda, l = l }
 end
+-- kot dnia: ten sam przez cały dzień, z jednego z dwóch pudeł przed graczem, czyli lepszy niż wszystko, co może teraz wylosować
+function R.nowaOferta(pr, dzien: number)
+	local nr = 1
+	for i = 1, #D.skrzynki do if R.odblokowana(pr, i) then nr = i end end
+	nr = min(#D.skrzynki, nr + 1)
+	local nowe, wsz = {}, {}
+	for i = nr, min(#D.skrzynki, nr + 1) do
+		for j = 3, 5 do
+			local q = D.skrzynki[i].koty[j]
+			if q and D.KOT_DNIA.produkt[D.koty[q.kot].rzadkosc] then
+				local x = { data = dzien, kot = q.kot, pudlo = i, kupiony = false }
+				table.insert(wsz, x)
+				if not pr.ksiega[q.kot .. D.KOT_DNIA.odmiana] then table.insert(nowe, x) end
+			end
+		end
+	end
+	local l = if #nowe > 0 then nowe else wsz
+	pr.oferta = l[dzien * 7 % #l + 1]
+end
+function R.produktOferty(o): string return D.KOT_DNIA.produkt[D.koty[o.kot].rzadkosc] end
 function R.szczescie(pr, teraz: number?, serwer: number?): number
 	local s = 1 + 0.06 * R.lvl(pr, "szczescie")
 	if pr.karnety.luck2 then s *= 2 end
@@ -138,6 +159,20 @@ function R.wydarzenie(teraz: number, start: number?)
 	local r = t - k * W.co
 	if r < W.trwa then return W.lista[k % #W.lista + 1], true, W.trwa - r end
 	return W.lista[(k + 1) % #W.lista + 1], false, W.co - r
+end
+
+-- najazd Króla: co robi po t sekundach (nil = stoi), ile ta faza jeszcze potrwa i ile trwa cała
+function R.fazaKrola(t: number): (string?, number, number)
+	local N = D.NAJAZD
+	if t < N.start then return "spada", N.start - t, N.start end
+	local u = (t - N.start) % N.okno
+	if u < 6 then return nil, 6 - u, 6 end
+	if u < 7.2 then return "wdech", 7.2 - u, 1.2 end
+	if u < 8.6 then return "ssie", 8.6 - u, 1.4 end
+	return "kaszel", N.okno - u, N.okno - 8.6
+end
+function R.punktyRzutu(id: string, war: number, faza: string?): number
+	return D.NAJAZD.pkt[D.koty[id].rzadkosc] * D.NAJAZD.odmiany[war] * (if faza == "kaszel" then 2 else 1)
 end
 
 ------------------------------------------------------------------ klucze kotów: „box:2:1” = Box Cat, dwie gwiazdki, zwykły

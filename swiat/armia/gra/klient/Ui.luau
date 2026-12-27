@@ -114,7 +114,7 @@ function U.klik(x, fn, bez)
 	local s = x:FindFirstChildOfClass("UIScale") or n("UIScale", {}, x)
 	x.MouseEnter:Connect(function() if not U.dotyk() then U.ruch(s, 0.1, { Scale = 1.05 }) end end)
 	x.MouseLeave:Connect(function() U.ruch(s, 0.12, { Scale = 1 }) end)
-	x.MouseButton1Down:Connect(function() U.ruch(s, 0.05, { Scale = 0.91 }) end)
+	x.MouseButton1Down:Connect(function() U.ruch(s, 0.05, { Scale = 0.95 }) end)
 	x.MouseButton1Up:Connect(function() U.ruch(s, 0.22, { Scale = 1 }, Enum.EasingStyle.Back) end)
 	x.Activated:Connect(function()
 		if not bez then Dz.graj("klik") end

@@ -40,6 +40,7 @@ local function uzupelnij(p)
 	local misje = {}
 	for _, x in D.MISJE do misje[x.id] = true end
 	for _, m in if type(p.misje.l) == "table" then p.misje.l else { 0 } do if type(m) ~= "table" or not misje[m.id] then p.misje = n.misje; break end end
+	if D.koty[p.oferta.kot] == nil or D.skrzynki[p.oferta.pudlo] == nil or D.KOT_DNIA.produkt[D.koty[p.oferta.kot].rzadkosc] == nil then p.oferta = n.oferta end
 	p.etap = math.clamp(math.floor(p.etap), 1, D.OSTATNI + 1)
 	p.rekord = math.clamp(math.floor(p.rekord), 0, D.OSTATNI)
 	return p

@@ -500,6 +500,23 @@ local function budujSklep()
 		local te = U.tekst(z, q[3], 19, { size = UDim2.fromOffset(118, 24), pos = UDim2.new(q[2], 0, 1, -6), kotw = Vector2.new(0.5, 1), z = 6 })
 		skl.wzest[i] = { ik = ik, t = te }
 	end
+	-- kot dnia: bez losowania, zawsze złoty, z odliczaniem do północy
+	local kd = U.pudlo(s, { size = UDim2.fromOffset(846, 136), kolor = hex("#FFB92E"), rog = 18, obrys = 4, z = 3, tnij = true })
+	kd.LayoutOrder = 2
+	n("UIGradient", { Rotation = 90, Color = ColorSequence.new(Color3.new(1, 1, 1), hex("#F2A08A")) }, kd)
+	skl.kd = { k = kd }
+	skl.kd.karta = n("Frame", { Size = UDim2.fromOffset(112, 116), Position = UDim2.fromOffset(10, 8), BackgroundTransparency = 1, ZIndex = 4 }, kd)
+	skl.kd.tyt = U.tekst(kd, "CAT OF THE DAY", 20, { size = UDim2.fromOffset(430, 24), pos = UDim2.fromOffset(136, 8), z = 5, x = lewa, kolor = K.zolty })
+	skl.kd.nazwa = U.tekst(kd, "", 34, { size = UDim2.fromOffset(440, 38), pos = UDim2.fromOffset(136, 31), z = 5, maks = true, x = lewa })
+	skl.kd.rzad = U.tekst(kd, "", 19, { size = UDim2.fromOffset(440, 22), pos = UDim2.fromOffset(136, 70), z = 5, maks = true, x = lewa, rich = true })
+	skl.kd.umie = U.tekst(kd, "", 17, { size = UDim2.fromOffset(440, 22), pos = UDim2.fromOffset(136, 95), z = 5, maks = true, obrys = 2, pismo = true, x = lewa })
+	skl.kd.czas = U.tekst(kd, "", 20, { size = UDim2.fromOffset(236, 26), pos = UDim2.new(1, -14, 0, 14), kotw = Vector2.new(1, 0), z = 5, maks = true })
+	skl.kd.b = U.przycisk(kd, { size = UDim2.fromOffset(190, 62), pos = UDim2.new(1, -36, 1, -18), kotw = Vector2.new(1, 1), kolor = K.ziel, tekst = "", roz = 32, rog = 16, z = 6, fn = function()
+		local o = G.p.oferta
+		if not o or o.kupiony then Dz.graj("odmowa"); return end
+		P.kup(R.produktOferty(o))
+	end })
+	skl.kd.c = U.tekst(kd, "", 17, { size = UDim2.fromOffset(190, 18), pos = UDim2.new(1, -36, 1, -84), kotw = Vector2.new(1, 1), z = 6, rich = true, obrys = 2 })
 	local function sekcja(tyt, ids, nr, wys, szer)
 		local t = U.tekst(s, tyt, 26, { size = UDim2.new(1, 0, 0, 30), x = lewa })
 		t.LayoutOrder = nr
@@ -509,9 +526,43 @@ local function budujSklep()
 		table.insert(skl.sekcje, { t = t, r = r, ids = ids })
 	end
 	skl.sekcje = {}
-	sekcja("LUCKY BOXES", { "pudla3", "pudla10", "serwer" }, 2, 128, 276)
-	sekcja("FOREVER PASSES", { "luck2", "vip", "rybki2", "wiecej", "auto" }, 4, 128, 276)
-	sekcja("FISH", { "rybkiM", "rybkiD" }, 6, 116, 418)
+	sekcja("LUCKY BOXES", { "pudla3", "pudla10", "serwer" }, 3, 128, 276)
+	sekcja("FOREVER PASSES", { "luck2", "vip", "rybki2", "wiecej", "auto" }, 5, 128, 276)
+	sekcja("FISH", { "rybkiM", "rybkiD" }, 7, 116, 418)
+	task.spawn(function()
+		while true do
+			task.wait(0.5)
+			if U.otwarte and U.otwarte.nazwa == "sklep" then P.odliczKota() end
+		end
+	end)
+end
+-- do północy (UTC) zostało tyle; ten sam zegar co na serwerze
+function P.odliczKota()
+	local o = G.p.oferta
+	local t = 86400 - math.floor(workspace:GetServerTimeNow()) % 86400
+	skl.kd.czas.Text = (if o and o.kupiony then "NEW CAT IN " else "GONE IN ") .. R.czas(t)
+end
+local function odswiezKotaDnia()
+	local p, q = G.p, skl.kd
+	local o = p.oferta
+	q.k.Visible = o ~= nil
+	if not o then return end
+	local k = D.koty[o.kot]
+	local r = D.rzadkosci[k.rzadkosc]
+	if q.jaki ~= o.kot then
+		q.jaki = o.kot
+		q.karta:ClearAllChildren()
+		U.kartaKota(q.karta, o.kot, { size = UDim2.fromScale(1, 1), war = D.KOT_DNIA.odmiana, nazwa = false, z = 4 })
+	end
+	q.nazwa.Text = "GOLDEN " .. string.upper(k.nazwa)
+	q.rzad.Text = '<font color="' .. r.kolor .. '">' .. r.nazwa .. '</font>   <font color="#FFF1B8">x' .. D.odmiany[D.KOT_DNIA.odmiana].moc .. " POWER. NO LUCK NEEDED!</font>"
+	q.umie.Text = k.umie
+	local cena = 0
+	for _, x in D.produkty do if x.id == R.produktOferty(o) then cena = x.cena end end
+	q.b.t.Text = if o.kupiony then "YOURS!" elseif p.probny then "FREE" else cena .. " R$"
+	q.b.kolor(if o.kupiony then K.szary else K.ziel)
+	q.c.Text = if p.probny and not o.kupiony then "<s>" .. cena .. " R$</s>" else ""
+	P.odliczKota()
 end
 function P.odswiezSklep()
 	local p = G.p
@@ -528,6 +579,7 @@ function P.odswiezSklep()
 	U.zmienIkone(skl.wzest[2].ik, D.skrzynki[naj].id)
 	skl.wzest[2].t.Text = "5 BOXES"
 	skl.wzest[3].t.Text = "+" .. R.skrot(math.max(2500, B.skala(math.min(D.OSTATNI, math.max(1, p.rekord))).rybki * R.mnoznikRybek(p) * 8)) .. " FISH"
+	odswiezKotaDnia()
 	for _, q in skl.sekcje do
 		local sa = false
 		for _, id in q.ids do sa = sa or skl.b[id].k.Visible end

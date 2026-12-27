@@ -213,6 +213,8 @@ end
 local OFERTY = { { "zestaw", "kot_bucket", "STARTER PACK" }, { "rybki2", "ryba", "x2 FISH" }, { "vip", "korona", "VIP" }, { "luck2", "i_koniczyna", "x2 LUCK" }, { "wiecej", "i_armia", "+6 CATS" }, { "auto", "i_otworz", "AUTO OPEN" } }
 local function oferta(p)
 	if p.rekord < 2 then return nil end
+	-- kot dnia zaraz po pakiecie startowym, dopóki dziś nie kupiony
+	if (p.zestaw or not G.losowaniaOk) and p.oferta and not p.oferta.kupiony then return { "kot_" .. p.oferta.kot, "kot_" .. p.oferta.kot, "CAT OF THE DAY" } end
 	for _, q in OFERTY do
 		local mam = p.karnety[q[1]] or (q[1] == "zestaw" and p.zestaw)
 		if not mam and (G.losowaniaOk or (q[1] ~= "zestaw" and q[1] ~= "luck2")) then return q end
@@ -228,13 +230,13 @@ function H.zapros()
 	if not ok then H.komunikat("Every friend on this server gives you +10% fish!", K.bialy, 3.5, "i_koty") end
 end
 local function misje(p)
-	local dalej = false
+	local l = {}
 	for i, q in e.misje do
 		local m = p.misje and p.misje.l[i]
-		q.f.Visible = m ~= nil and not m.wziete
+		q.f.Visible = false
 		q.gotowa = m ~= nil and not m.wziete and m.ile >= m.cel
 		if m and not m.wziete then
-			dalej = true
+			table.insert(l, { i = i, q = q })
 			local op
 			for _, x in D.MISJE do if x.id == m.id then op = x end end
 			U.zmienIkone(q.ik, op.ikona)
@@ -244,7 +246,13 @@ local function misje(p)
 			q.f.BackgroundColor3, q.f.BackgroundTransparency = if q.gotowa then hex("#2FA84A") else hex("#3A2147"), if q.gotowa then 0 else 0.12
 		end
 	end
-	e.misjeR.Visible = dalej and p.rekord >= 1
+	-- gotowe do odebrania na górze; na telefonie najwyżej dwie, bo niżej jest przycisk skoku
+	table.sort(l, function(a, b) if a.q.gotowa ~= b.q.gotowa then return a.q.gotowa end; return a.i < b.i end)
+	for nr, x in l do
+		x.q.f.Visible = nr <= (if U.dotyk() then 2 else 3)
+		x.q.f.Position = UDim2.fromOffset(0, (nr - 1) * 46)
+	end
+	e.misjeR.Visible = #l > 0 and p.rekord >= 1
 end
 function H.nastepnyPrezent(p)
 	local s = G.sekDnia()
@@ -574,7 +582,14 @@ function H.krok(dt: number, teraz: number)
 			e.prezZ.Visible, e.prezT.TextColor3 = wez, if wez then hex("#9CF58C") else K.bialy
 			local of = oferta(p)
 			e.ofer.b.Visible = of ~= nil
-			if of and e.oferId ~= of[1] then e.oferId = of[1]; U.zmienIkone(e.ofer.ikona, of[2]); e.oferT.Text = of[3] end
+			if of and e.oferId ~= of[1] then
+				e.oferId = of[1]
+				U.zmienIkone(e.ofer.ikona, of[2])
+				e.oferT.Text = of[3]
+				local zloty = of[3] == "CAT OF THE DAY"
+				e.ofer.ikona.ImageColor3 = if zloty then hex("#FFE27A") else Color3.new(1, 1, 1)
+				e.ofer.kolor(if zloty then hex("#FFA41F") else K.roz)
+			end
 			e.zapros.b.Visible = p.rekord >= 1
 			local zn = min(D.ZNAJOMI.maks, p.przyj or 0)
 			e.zapros.pod.Text = if zn > 0 then "+" .. zn * 10 .. "% FISH ON" else "+10% FISH EACH"

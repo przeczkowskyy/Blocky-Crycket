@@ -584,12 +584,14 @@ local function barwaKota(x): Color3
 	return if r == "secret" then hex("#FF9A2E") else hex(D.rzadkosci[r].kolor)
 end
 -- krok: funkcja wołana przy każdym skoku tablicy (numer, ile wszystkich, kolor); wlk = wielkość przedstawienia
-local function tablica(x: number, rz: string, krok: ((number, number, Color3) -> ())?, wlk: number?)
+-- napisy: zamiast szansy (kot dnia jest kupiony, a nie wylosowany)
+local function tablica(x: number, rz: string, krok: ((number, number, Color3) -> ())?, wlk: number?, napisy: { string }?)
 	e.znak.Position = UDim2.fromScale(0.5, ZN_Y)
 	e.znak.Visible = true
 	local lista = {}
 	for _, s in STOPNIE do if s < x * 0.8 then table.insert(lista, s) end end
 	table.insert(lista, x)
+	if napisy then lista = { 40, 400, 4000 } end
 	local ile = #lista
 	-- przy rzadkich tablica czasem staje, jakby to był koniec, a po chwili skacze dalej
 	local w = wlk or 1
@@ -597,7 +599,7 @@ local function tablica(x: number, rz: string, krok: ((number, number, Color3) ->
 	e.halo.ImageTransparency, e.haloS.Scale = 1, 0.3
 	for i, s in lista do
 		local ost = i == ile
-		local txt = U.szansa(s)
+		local txt = if napisy then napisy[i] else U.szansa(s)
 		local roz = if #txt <= 7 then 98 elseif #txt <= 9 then 90 elseif #txt <= 11 then 76 else 62
 		e.szansa.Text, e.szansa.TextSize = txt, roz
 		e.szansa.Position = UDim2.fromOffset(0, floor(roz * 0.13)) -- litery tego pisma siedzą wysoko w wierszu
@@ -1075,7 +1077,7 @@ local function jedno(w)
 	if x.x5 then e.x5.Text = "10th BOX: 5x LUCK!"; Dz.graj("szczescie"); E.pyl("leczenie", SC + V3(0, 7, 1), { skala = 1.8, ile = 3 }) end
 	local rz = D.koty[x.kot].rzadkosc
 	local wlk = wielkosc(x)
-	local st = tablica(x.szansa, rz, nil, wlk)
+	local st = tablica(x.szansa, rz, nil, wlk, if w.kupiony then { "3", "2", "1" } else nil)
 	box.drz, kam.zbliz = (if wlk >= 4 then 0.15 + wlk * 0.06 else 0), if wlk >= 4 then 2.2 else 0
 	local otworz = if staleSceny then OTWARCIE[s.id] else pokaz(s.id, 2, OTWARCIE, INNE_O, ostatnieO)
 	otworz(box, st, kolorSzansy(x.szansa, rz))
@@ -1453,31 +1455,35 @@ function O.pokaz(w, o)
 	if O.naStart then O.naStart() end
 	Kam.ustaw("scena", kamera)
 	schowajNapisy()
-	while w do
-		szybko, pomin, jeszcze = o.auto == true, false, false
-		sprzataj()
-		e.siatka.Visible = true
-		e.jeszcze.t.Text = if w.polka then "PUSH AGAIN" else "OPEN AGAIN"
-		local ok, blad = pcall(if w.polka then (if #w.rzeczy > 1 then polkaWiele else polkaJeden) elseif #w.koty > 1 then wiele else jedno, w)
-		if not ok then warn("[otwieranie]", blad) end
-		pomin = false
-		if not O.auto then
-			task.wait(0.35)
-			local cena = not o.pierwsze and O.mozna and O.mozna(o.nr, o.ile)
-			if e.umie.Position.Y.Offset < -50 then e.dal.Visible = true end
-			if cena then
-				e.jeszcze.pod.Text = cena
-				e.jeszcze.b.Visible = true
+	-- cokolwiek pójdzie nie tak, scena musi się zamknąć i oddać graczowi ekran
+	local cale, blad = pcall(function()
+		while w do
+			szybko, pomin, jeszcze = o.auto == true, false, false
+			sprzataj()
+			e.siatka.Visible = true
+			e.jeszcze.t.Text = if w.polka then "PUSH AGAIN" else "OPEN AGAIN"
+			local ok, blad = pcall(if w.polka then (if #w.rzeczy > 1 then polkaWiele else polkaJeden) elseif #w.koty > 1 then wiele else jedno, w)
+			if not ok then warn("[otwieranie]", blad) end
+			pomin = false
+			if not O.auto then
+				task.wait(0.35)
+				local cena = not o.pierwsze and o.ile ~= nil and O.mozna and O.mozna(o.nr, o.ile) -- kupione w sklepie nie mają „jeszcze raz”
+				if e.umie.Position.Y.Offset < -50 then e.dal.Visible = true end
+				if cena then
+					e.jeszcze.pod.Text = cena
+					e.jeszcze.b.Visible = true
+				end
+				local t = 0
+				while not pomin and t < 25 do t += task.wait() end
+				w = if jeszcze and O.nastepne then O.nastepne(o.nr, o.ile) else nil
+			else
+				local t = 0
+				while t < 0.9 and O.auto do t += task.wait() end
+				w = if O.auto and O.nastepne then O.nastepne(o.nr, o.ile) else nil
 			end
-			local t = 0
-			while not pomin and t < 25 do t += task.wait() end
-			w = if jeszcze and O.nastepne then O.nastepne(o.nr, o.ile) else nil
-		else
-			local t = 0
-			while t < 0.9 and O.auto do t += task.wait() end
-			w = if O.auto and O.nastepne then O.nastepne(o.nr, o.ile) else nil
 		end
-	end
+	end)
+	if not cale then warn("[otwieranie]", blad) end
 	Dz.graj("okno")
 	sprzataj()
 	gui.Visible = false

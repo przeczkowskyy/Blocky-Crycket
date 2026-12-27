@@ -17,12 +17,13 @@ local DALEKO = CFrame.new(0, -400, 0)
 
 ------------------------------------------------------------------ typ = kot w jednej odmianie
 local typy = {}
-local function typ(id, war)
-	local kl = id .. war
+-- wiekszy: ten sam kot w innej skali (najazd Króla: z daleka zwykły byłby za mały)
+local function typ(id, war, wiekszy: number?)
+	local kl = id .. war .. (wiekszy or "")
 	local t = typy[kl]
 	if t then return t end
 	local m, d = M.dane.armia[id], D.koty[id]
-	local s = d.skala or 1
+	local s = (d.skala or 1) * (wiekszy or 1)
 	t = { id = id, war = war, d = d, s = s, m = m, cz = {}, dod = {}, stawy = Sz.stawy(m, s), pozy = {}, wolne = {} }
 	for nazwa, o in m.cz do
 		local k = KOSC[nazwa]
@@ -78,6 +79,30 @@ local function oddaj(t, l)
 	else
 		for _, c in l do c.p:Destroy() end
 	end
+end
+-- pojedynczy kot poza bitwą, z tej samej puli części: lista do E.odlamek jest w q.cz
+function A.sam(id: string, war: number, wiekszy: number?, rodzic: Instance)
+	local t = typ(id, war, wiekszy)
+	return { t = t, cz = wez(t, rodzic), s = t.s }
+end
+function A.samKrok(q, cf: CFrame, klip: string, f: number, lista, cele)
+	local p = poza(q.t, klip, f)
+	local n = #p
+	for i = 1, n do
+		q.cz[i].off = p[i]
+		table.insert(lista, q.cz[i].p)
+		table.insert(cele, cf * p[i])
+	end
+	for i, c in q.t.dod do
+		local e = q.cz[n + i]
+		e.off = CFrame.new(c.poz) * c.off
+		table.insert(lista, e.p)
+		table.insert(cele, cf * e.off)
+	end
+end
+function A.samKoniec(q)
+	for _, c in q.cz do c.p.LocalTransparencyModifier = 0 end
+	oddaj(q.t, q.cz)
 end
 -- wczytuje siatki i pierwszą pozę typów z talii, zanim wejdą na tor
 function A.przygotuj(lista)
