@@ -10,8 +10,9 @@ local ziarno, MIN, cicho = tonumber(arg1) or 1, tonumber(arg2) or 60, arg3 == "c
 -- „cena8=” i „moc8=” zmieniają ósme pudło
 -- „zycia=1” = gracz, który utknął, bierze nowe życie; „sen=1” = gdy utknie, idzie do snu bez końca; „s_x=0.6” zmienia D.SEN.x
 local DO, ZYCIA, SEN = math.huge, false, false
+local PO = 3 -- „po=1”: po ilu porażkach bez nowej bazy gracz bierze nowe życie (0 = od razu)
 for k, v in string.gmatch(arg4 or "", "([%w_]+)=([%d%.]+)") do
-	if k == "do" then DO = tonumber(v) :: number elseif k == "losowo" then Gr.losowo = v == "1" elseif k == "zycia" then ZYCIA = v == "1" elseif k == "sen" then SEN = v == "1"
+	if k == "do" then DO = tonumber(v) :: number elseif k == "po" then PO = tonumber(v) :: number elseif k == "losowo" then Gr.losowo = v == "1" elseif k == "zycia" then ZYCIA = v == "1" elseif k == "sen" then SEN = v == "1"
 	elseif string.sub(k, 1, 2) == "s_" then (D.SEN :: any)[string.sub(k, 3)] = tonumber(v)
 	elseif string.sub(k, 1, 2) == "z_" then (D.ZYCIA :: any)[string.sub(k, 3)] = tonumber(v)
 	elseif string.match(k, "^cena%d+$") then D.skrzynki[tonumber(string.sub(k, 5)) :: number].cena = tonumber(v) :: number
@@ -45,7 +46,7 @@ local function gra(minuty, umie)
 	kamienie, sny = {}, {}
 	pr.karnety = pr.karnety or {}
 	while t < minuty * 60 and pr.etap < DO do
-		if ZYCIA and utknal >= 3 and R.odrodz(pr) then
+		if ZYCIA and utknal >= PO and R.odrodz(pr) then
 			utknal, seria, pr.kSkrz, pr.kUlep = 0, 0, 0, 0
 			table.insert(zycT, string.format("%d:%.0f", pr.zycia, t / 60))
 			zapisz("NOWE ZYCIE %d", pr.zycia)

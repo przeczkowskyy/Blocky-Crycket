@@ -23,12 +23,12 @@ tags: [wytwórnia, pomysł]
 > - **Nazwa robocza:** Cat Army (w Roblox: „Cat Army [TEST]”).
 > - **Gra działa** w prywatnym miejscu Roblox od nocy 26/27.12 (D-358): https://www.roblox.com/games/96470881820072. Wchodzi tylko konto Karola.
 > - **Karol zagrał 27.12** (wersja 74): „gra ma ogromny potencjał”. Zlecił nowy wygląd, więcej różnorodności, bossów i zakupy za Robuxy (D-359).
-> - **Dziś w grze:** wersja 111 z 27.12, godz. 15:30.
+> - **Dziś w grze:** wersja 116 z 27.12, godz. 15:55.
 > - **Czeka na:** Karola, druga runda grania i dwa zdania, co było fun, a co nudzi.
 
 Pewne jest tylko to, co zapisują D-357, D-358 i D-359. Reszta tej notatki, z liczbami, szansami i cenami, to propozycja agenta. Sekcja „Co jest w grze” opisuje stan prawdziwy, a dalsze sekcje to plan z 26.12, od którego gra w kilku miejscach odeszła.
 
-## Co jest w grze (27.12.2026, wersja prywatna 111)
+## Co jest w grze (27.12.2026, wersja prywatna 116)
 **Pętla:** baza (1–2 minuty) → rybki i pudło → nowy kot → ulepszenia → mocniejsza baza. Gracz biegnie kotem, wysyła pięć kart i zbiera serię za rozwalanie wszystkiego po drodze.
 
 | Część | Co jest |
@@ -43,7 +43,7 @@ Pewne jest tylko to, co zapisują D-357, D-358 i D-359. Reszta tej notatki, z li
 | **Gwiazdki** | trzy takie same koty łączą się w mocniejszego, do pięciu gwiazdek |
 | **Półka** | od bazy 4 kot zrzuca kubki, a w nich 7 przedmiotów, które zmieniają sposób bicia |
 | **Ulepszenia** | 8 rodzajów za rybki |
-| **Dziewięć żyć** | od bazy 10 nowe życie: wszystko od początku, ale mocniej na stałe |
+| **Dziewięć żyć** | od bazy 10 nowe życie: bazy, rybki i ulepszenia od początku, a koty i zarobek x1,6 na stałe; po porażce gra sama je podpowiada |
 | **Wydarzenia** | co 6 minut dla całego serwera: deszcz ryb, najazd Króla, złota minuta |
 | **Powroty** | nagroda dnia przez 7 dni, trzy misje w czterech rundach, prezenty za czas gry, kot dnia, koty zarabiają podczas snu |
 | **Sklep** | działa za prawdziwe Robuxy: 5 karnetów (149–399 R$), pakiet startowy, pudła, rybki, szczęście dla serwera, kot dnia za stałą cenę (99–499 R$) |
@@ -62,10 +62,10 @@ Pewne jest tylko to, co zapisują D-357, D-358 i D-359. Reszta tej notatki, z li
 | Karol powiedział | Co jest teraz |
 |---|---|
 | „UI troszkę nieczytelne… trochę za dużo się dzieje” | nowy wygląd z kartonu i taśmy, w stylu gry; jedna rosnąca liczba na wieżę zamiast deszczu liczb; pochwały pod licznikiem COMBO; jeden napis naraz |
-| „nie wiem, co mi daje klikanie jednej postaci, a co drugiej” | na każdej karcie rola i jej obrazek; po przegranej gra radzi, kogo zabrać |
+| „nie wiem, co mi daje klikanie jednej postaci, a co drugiej” | na każdej karcie rola i jej obrazek; po przegranej gra radzi, kogo zabrać, a duży przycisk prowadzi do tego, co najbardziej wzmocni (nowe życie, ulepszenia, pudła) |
 | „jakieś kotki są healujące, niektóre walą kryta, niektóre są do kolaboracji” | siedem ról, 34 pary, łączenie w MEGA i GIGA |
 | „dlaczego miałbym używać czasem innych kotów” | każda wieża i każdy boss boi się innej roli (obrażenia x2), a boss zmienia słabość w trakcie walki |
-| „dużo większą ilość bossów… żeby gra się nie kończyła tak szybko” | dziesięciu bossów i 50 baz zamiast 30; w symulacji baza 30 po ok. 2 godzinach samej gry, 50 po ok. 9 |
+| „dużo większą ilość bossów… żeby gra się nie kończyła tak szybko” | dziesięciu bossów i 50 baz zamiast 30; w symulacji baza 30 po 1,5–2 godzinach samej gry, 50 po 4,5–9, zależnie od tego, jak szybko gracz bierze nowe życia |
 | „co jeżeli gracz skończy grę” | Endless Dream bez ostatniego piętra, z rankingiem tygodnia |
 | „Za Robux odpal” | 5 karnetów i 10 produktów założonych w Roblox; każdy zakup daje nagrodę dokładnie raz |
 
@@ -73,6 +73,7 @@ Pewne jest tylko to, co zapisują D-357, D-358 i D-359. Reszta tej notatki, z li
 - **Szczęście nie działało** powyżej 2,6 raza: karnet „2x Luck” i skrzynki „Lucky” prawie nic nie zmieniały. Teraz x5 naprawdę daje pięć razy większą szansę na rzadkie koty.
 - **Śpiące koty** od dwudziestej bazy zarabiały mniej niż jedną wygraną. Teraz noc snu jest warta od kilku do stu kilkudziesięciu wygranych, zależnie od ulepszenia NAP TIME.
 - **Koniec bossa** był niewidoczny, bo kamera uciekała w chwili wybuchu.
+- **Nowe życie było za słabo widoczne.** W symulacji gracz, który go nie bierze, stoi na bazie 29 całymi godzinami. Brane od razu po porażce daje całą grę w ok. 4,5 godziny i 10 porażek. Dlatego po porażce duży przycisk to teraz „NEW LIFE”, a po drugiej łapa pokazuje „LIVES”.
 
 ## Przyjęte w nocy przez agenta (D-301, do cofnięcia)
 Karol zlecił pracę do rana bez odpowiedzi, więc wybrałem swoje zalecane warianty. Każdy z nich da się odwrócić.

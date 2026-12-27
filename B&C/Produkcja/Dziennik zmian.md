@@ -6,6 +6,14 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-27 15:57 · Claude Code u Karola (Kocia armia: wersja 116, po porażce gra mówi, co najbardziej wzmocni; w Blocky & Crycket nic się nie zmieniło)
+- **Skąd zmiana:** Karol po graniu: „nie wiem, jak zmaksymalizować swój damage”. Bot na bazie 36 utknął, bo gra nie mówiła mu o nowym życiu.
+- **Pomiar w symulacji:** bez nowych żyć gracz stoi na bazie 28–30 przez 5 godzin. Z życiem branym po pierwszej porażce kończy 50 baz w ok. 4,6 godziny i 10 porażkach, a branym po trzeciej w 8,7 godziny i ponad 20 porażkach.
+- **Ekran po porażce:** duży przycisk to najlepszy ruch: nowe życie, darmowe pudła, ulepszenia z liczbą już możliwych do kupienia albo silniejsza drużyna. Po drugiej porażce łapa pokazuje „LIVES”.
+- **Drobne:** największe koty w wersji GIGA nie zasłaniają pola walki; napis „LIFE 10 OF 9” poprawiony; dymki mają jednakowe litery.
+- **Sprawdzone:** 9 minut bota na bazie 36 bez błędów i z 60 klatkami, nowe ekrany w widoku telefonu, wejście zapisem z wersji 74 (gracz trafia do ogrodu), testy zapisu (35), sklepu (116) i sieci.
+- **Pliki:** `swiat/armia/gra/`, `swiat/armia/testy/`, [[Kocia armia]], [[Zadania]].
+
 ## 2026-12-27 15:53 · Claude Code u Pawła (cieplejsze złoto i piasek na 34 nakryciach głowy, przygaszony księżyc ninja)
 - **Paweł na czacie:** „Popraw to żeby było dobrze”, po uwadze, że w grze złoto wychodzi oliwkowe, a piasek szary.
 - **Pomiar w Play:** światło gry przepuszcza 0,43 czerwieni, 0,80 zieleni i 1,07 błękitu z barwy modelu. Stąd oliwka i szarość.

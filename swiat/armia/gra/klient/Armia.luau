@@ -40,6 +40,11 @@ local function typ(id, war, wiekszy: number?)
 	typy[kl] = t
 	return t
 end
+-- MEGA i GIGA: duży kot (smok, jednorożec) rośnie mniej, bo stałby tuż przed kamerą i zasłaniał pół pola
+local function wzrost(id: string, lvl: number): number?
+	local m = D.MEGA.skala[lvl]
+	return if m then min(m, 2.9 / (D.koty[id].skala or 1)) else nil
+end
 local swiat = table.create(Sz.N, CFrame.identity)
 local function poza(t, klip, f)
 	local k = t.pozy[klip]
@@ -155,12 +160,12 @@ function A:migawka(koty, wrogowie, teraz: number, dur: number)
 		if u and lvl ~= u.lvl then
 			-- trzy w jednym: te same części w większej skali
 			oddaj(u.t, u.cz)
-			u.t = typ(k.kot, k.war, D.MEGA.skala[lvl])
+			u.t = typ(k.kot, k.war, wzrost(k.kot, lvl))
 			u.cz, u.s, u.lvl, u.rosnie = wez(u.t, self.rodzic), u.t.s, lvl, 0.5
 			urosl[k.kot] = u
 		end
 		if not u then
-			local t = typ(k.kot, k.war, D.MEGA.skala[lvl])
+			local t = typ(k.kot, k.war, wzrost(k.kot, lvl))
 			local s = t.s
 			u = { id = k.id, t = t, cz = wez(t, self.rodzic), x = x, z = z, fx = x, fz = z, tx = x, tz = z, t0 = teraz, dur = dur, yaw = 0, cy = 0, y = 0, ciosy = k.ciosy, at = 9, kt = rnd() * 0.4, v = 0, wiek = if nr == 1 then 1 else 0, stan = k.stan, hp = k.hp, gw = k.gw, faza = rnd() * 6, s = s, lvl = lvl }
 			self.u[k.id] = u

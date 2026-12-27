@@ -111,6 +111,7 @@ e.przerwijKom = function()
 	q.czas = 0
 end
 function H.komunikat(txt: string, kolor: Color3?, czas: number?, ikona: string?)
+	txt = string.upper(txt) -- w tym kroju małe litery m, n, e wyglądają inaczej niż reszta napisu
 	if trwaK and trwaK.txt == txt then return end
 	for _, q in kolejka do if q.txt == txt then return end end
 	table.insert(kolejka, { txt = txt, kolor = kolor, czas = czas or 4, ikona = ikona })
@@ -209,6 +210,7 @@ local function cel(p): string
 		if p.rekord < s.baza then return "BASE " .. s.baza .. " UNLOCKS THE " .. s.nazwa end
 	end
 	if p.etap > D.OSTATNI then return if (p.sen.naj or 0) > 0 then "HOW DEEP CAN YOU DREAM? BEST: FLOOR " .. p.sen.naj else "YOU WON! NOW TRY THE ENDLESS DREAM" end
+	if p.zycia >= D.ZYCIA.max then return "ALL NINE LIVES USED. FINISH BASE " .. D.OSTATNI .. "!" end
 	return "BASE " .. (R.doZycia(p)) .. " UNLOCKS LIFE " .. (p.zycia + 1) .. " OF 9"
 end
 -- przycisk, który dochodzi dopiero w trakcie gry: wyskakuje i przez chwilę ma napis NEW!
@@ -651,13 +653,13 @@ function H.pokazWynik(w, akcje)
 	if #dr == 0 and w.moce and #w.moce > 0 then for _, s in H.rzadMocy(e.wD, w.moce, 72, 700) do s.Scale = 0; table.insert(kafle, { s }) end end
 	-- jedna wiadomość: nowość, a jak jej nie ma, to rada po przegranej
 	local kl = w.rada and D.klasy[w.rada]
-	e.wO.Text = if w.sam then "THE DREAM WAITS FOR YOU. COME BACK ANY TIME!" elseif finalO then "NOW TRY THE ENDLESS DREAM. IT NEVER ENDS!" elseif w.odblok then "NEW BOX: " .. D.skrzynki[w.odblok].nazwa .. "!" elseif w.polkaNowa then "NEW: THE SHELF! PUSH MUGS OFF IT!" elseif w.deszcz then "FISH RAIN: x2 FISH!" elseif not wyg and kl then string.upper(kl.rada) elseif wyg and (w.premia or 0) >= 0.05 then "COMBO BONUS: +" .. floor(w.premia * 100 + 0.5) .. "% FISH!" elseif wyg then "" else "UPGRADE YOUR CATS AND TRY AGAIN!"
-	local ik = if not wyg and kl then kl.ikona elseif w.odblok and wyg then D.skrzynki[w.odblok].id elseif w.polkaNowa then "duck" else nil
+	e.wO.Text = if w.sam then "THE DREAM WAITS FOR YOU. COME BACK ANY TIME!" elseif finalO then "NOW TRY THE ENDLESS DREAM. IT NEVER ENDS!" elseif w.odblok then "NEW BOX: " .. D.skrzynki[w.odblok].nazwa .. "!" elseif w.polkaNowa then "NEW: THE SHELF! PUSH MUGS OFF IT!" elseif w.deszcz then "FISH RAIN: x2 FISH!" elseif not wyg and w.ruch then w.ruch.tekst elseif not wyg and kl then string.upper(kl.rada) elseif wyg and (w.premia or 0) >= 0.05 then "COMBO BONUS: +" .. floor(w.premia * 100 + 0.5) .. "% FISH!" elseif wyg then "" else "UPGRADE YOUR CATS AND TRY AGAIN!"
+	local ik = if not wyg and w.ruch then w.ruch.ikona elseif not wyg and kl then kl.ikona elseif w.odblok and wyg then D.skrzynki[w.odblok].id elseif w.polkaNowa then "duck" else nil
 	e.wRi.Visible = ik ~= nil
 	if ik then U.zmienIkone(e.wRi, ik) end
 	e.wO.Position, e.wO.Size = UDim2.fromOffset(if ik then 48 else 0, 0), UDim2.new(1, if ik then -48 else 0, 1, 0)
 	for i, a in akcje do
-		local b = U.przycisk(e.wB, { size = UDim2.fromOffset(if i == 1 then 252 else 178, 80), kolor = a.kolor, tekst = a.tekst, roz = if i == 1 then 40 else 28, fn = a.fn, z = 5 })
+		local b = U.przycisk(e.wB, { size = UDim2.fromOffset(if i == 1 then 252 else 178, 80), kolor = a.kolor, tekst = a.tekst, roz = if i > 1 then 28 elseif a.pod then 34 else 40, pod = a.pod, podRoz = if i == 1 then 20 else 17, fn = a.fn, z = 5 })
 		b.b.LayoutOrder = i
 	end
 	-- po wygranej okno siada niżej, żeby nad nim było widać tańczące koty
@@ -919,7 +921,7 @@ function H.krok(dt: number, teraz: number)
 end
 -- łapa pokazuje, co kliknąć (pierwsze minuty)
 function H.palec(co: any)
-	e.palecCel = if co == "start" then e.start.b elseif co == "pudla" then e.pudla.b.b elseif co == "ulep" then e.ulep.b.b else nil
+	e.palecCel = if co == "start" then e.start.b elseif co == "pudla" then e.pudla.b.b elseif co == "ulep" then e.ulep.b.b elseif co == "zycia" then e.przyc.zycia.b.b else nil
 	e.palec.Visible = e.palecCel ~= nil
 	e.palec.Rotation = -30
 end

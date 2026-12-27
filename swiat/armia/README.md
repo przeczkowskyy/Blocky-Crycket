@@ -61,6 +61,7 @@ Z folderu `swiat/armia`, potrzebny program `luau` (interpreter Luau):
 - `luau --codegen testy/sen.luau -a 1` — sen bez końca: układ pięter, moce, całe sny.
 - `luau --codegen testy/uklady.luau -a 26 50 0.12` — czy żadna baza nie jest trudna samym układem wież.
 - `python -B testy/dlugo.py <ścieżka do luau> 900 '' 4` — 15 godzin gry czterech sztucznych graczy: po ilu godzinach która baza.
+  Trzeci argument zmienia gracza: `'po=1'` bierze nowe życie po pierwszej porażce (tak radzi gra, 50 baz w ok. 4,6 h), domyślnie po trzeciej (8,7 h).
 - `luau --codegen testy/profil.luau -a <od> <do> "kot:gw:war …" "sila=78,…" 9` — jak gotowy zestaw kotów radzi sobie na kolejnych bazach.
 - `python -B testy/tempo_mediana.py <ścieżka do luau> 200 '' 8` — ile trwa gra od zera, z wielu prób.
 

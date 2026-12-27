@@ -185,10 +185,23 @@ local function otworzNagrode(nr: number, ile: number)
 end
 Naj.wyjscie = function() domowo(); Dom.radosc(G.tor) end
 Naj.otworz = otworzNagrode
+-- po przegranej: ruch, który najbardziej wzmocni gracza, od razu na dużym przycisku
+local RUCHY = {
+	zycie = { okno = "zycia", tekst = "NEW LIFE", pod = "ALL CATS x1.6", kolor = U.K.czer, ikona = "i_zycie", rada = "STUCK? A NEW LIFE MAKES ALL CATS x1.6 STRONGER!" },
+	talia = { okno = "koty", tekst = "MY CATS", pod = "PICK STRONGER ONES", kolor = U.K.nieb, ikona = "i_koty", rada = "YOU OWN STRONGER CATS. PUT THEM IN YOUR TEAM!" },
+	darmowe = { okno = "pudla", tekst = "OPEN BOXES", pod = "%d FREE", kolor = U.K.pom, ikona = "karton", rada = "FREE BOXES ARE WAITING. FIND A STRONGER CAT!" },
+	ulep = { okno = "ulep", tekst = "UPGRADE", pod = "%d READY", kolor = U.K.nieb },
+	pudlo = { okno = "pudla", tekst = "OPEN BOXES", pod = "STRONGER CATS", kolor = U.K.pom },
+}
+local porazki, porazkaNa = 0, 0 -- przegrane na tej samej bazie, dopóki jej nie zdobędzie
 local function pokazWynik(w)
 	if w.sen then Sen.wynik(w); return end
 	local a = {}
 	local p = G.p
+	if w.wygrana then
+		if w.etap >= porazkaNa then porazki, porazkaNa = 0, 0 end
+	elseif w.etap == porazkaNa then porazki += 1
+	else porazki, porazkaNa = 1, w.etap end
 	if w.wygrana then
 		if w.pudlo then
 			local ile = min(w.pudla or 1, 8)
@@ -200,8 +213,17 @@ local function pokazWynik(w)
 		end
 		table.insert(a, { tekst = "HOME", kolor = U.K.nieb, fn = function() Hud.naDom() end })
 	else
-		table.insert(a, { tekst = "UPGRADE", kolor = U.K.nieb, fn = function() Hud.naDom(); task.wait(0.2); U.otworz("ulep") end })
-		table.insert(a, { tekst = "TRY AGAIN", kolor = U.K.ziel, fn = function() bitwa(w.etap) end })
+		local ruch, ile = nil, 0
+		if p then ruch, ile = R.najlepszyRuch(p, porazki, w.postep) end
+		local q = ruch and RUCHY[ruch]
+		if q then
+			if q.rada then w.ruch = { tekst = q.rada, ikona = q.ikona } end
+			table.insert(a, { tekst = q.tekst, pod = string.format(q.pod, ile), kolor = q.kolor, fn = function() Hud.naDom(); task.wait(0.2); U.otworz(q.okno, if ruch == "pudlo" then ile else nil) end })
+		else
+			w.ruch = { tekst = "NEED MORE FISH? SMASH AN EASIER BASE AGAIN!", ikona = "ryba" }
+		end
+		-- prawie się udało albo nie ma czego kupić: duży przycisk to TRY AGAIN
+		table.insert(a, if q and w.postep <= 0.8 then 2 else 1, { tekst = "TRY AGAIN", kolor = U.K.ziel, fn = function() bitwa(w.etap) end })
 		table.insert(a, { tekst = "HOME", kolor = U.K.szary, fn = function() Hud.naDom() end })
 	end
 	Hud.ustaw("wynik")
@@ -557,6 +579,7 @@ local function podpowiedz()
 		for _, u in D.ulepszenia do if p.rybki >= R.cenaUlepszenia(u.id, R.lvl(p, u.id)) then stac = true end end
 		Hud.palec(if stac then "ulep" else "start")
 	elseif p.rekord <= 2 then Hud.palec("start")
+	elseif porazki >= 2 and R.mozeZycie(p) then Hud.palec("zycia") -- drugi raz ta sama ściana: łapa pokazuje dziewięć żyć
 	else Hud.palec(nil) end
 end
 

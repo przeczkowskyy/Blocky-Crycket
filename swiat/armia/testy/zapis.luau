@@ -139,4 +139,31 @@ sprawdz(zapisany and baza[K].p.rybki == 0 and baza[K].p.etap == 1 and baza[K].se
 uruchom(function() sprawdz(C.Z.zapisz(7, v) == false, "spóźniony autozapis starego profilu odbity") end); krec(5)
 uruchom(function() v, wolno = B.Z.wczytaj(7) end); krec(8)
 sprawdz(wolno and v.rybki == 0 and v.wstep ~= true, "po powrocie gracz zaczyna od wstępu")
+------------------------------------------------------------------ 10. zapis z wersji 74 (30 baz, bez par i bez snu) w nowej grze
+local w74 = { wersja = 1, rybki = 5e9, etap = 31, rekord = 30, zycia = 2, zdobyte = 9e9, wygrane = 140, ulep = { sila = 50, armia = 22, pazury = 50, energia = 16, rybki = 20, szczescie = 12 },
+	koty = { ["shark:1:1"] = 1, ["galaxy:1:1"] = 1, ["donut:2:1"] = 2, ["box:4:2"] = 1 }, talia = { "shark:1:1", "galaxy:1:1", "donut:2:1" }, ksiega = { box1 = true }, otwarte = { razem = 90, karton = 40 }, licznik = {}, przedmioty = { duck = 2 },
+	przedmiot = "duck", pchniecia = 12, bezPolki = 3, dzien = { nr = 1, data = 5 }, prezenty = { data = 5, ile = 2 }, kody = { MEOW = true }, darmowe = {}, karnety = {}, szczescieDo = 0, oferta = { data = 5, kot = "chef", pudlo = 2, kupiony = false },
+	ostatnio = 1, czas = 7000, wstep = true, krok = 20, swiat = 3, przyj = 0, misje = { data = 0, runda = 0, l = {} }, ustaw = { muzyka = false, dzwiek = true, auto = true, najlepsze = true } }
+baza[K] = { p = kopia(w74) }
+uruchom(function() v, wolno = B.Z.wczytaj(7) end); krec(8)
+sprawdz(wolno and v.rybki == 5e9 and v.etap == 31 and v.rekord == 30 and v.zycia == 2 and v.koty["donut:2:1"] == 2 and v.przedmiot == "duck" and v.ustaw.muzyka == false, "postęp z wersji 74 zostaje")
+sprawdz(type(v.pary) == "table" and v.sen.naj == 0 and v.sen.ile == 0, "nowe pola dopisane")
+R0.poprawTalie(v)
+sprawdz(#v.talia >= 3 and R0.mocArmii(v) > 0 and R0.dochod(v) > 0 and D0.swiat(v.etap) == 4, "stary gracz może iść do ogrodu")
+------------------------------------------------------------------ 11. rada po przegranej: ruch, który najbardziej wzmocni gracza
+local g = kopia(w74)
+g.zycia, g.etap, g.rekord, g.rybki, g.ustaw = 0, 36, 35, 0, { najlepsze = true }
+sprawdz(R0.najlepszyRuch(g, 1, 0.1) == "zycie" and R0.najlepszyRuch(g, 1, 0.9) ~= "zycie" and R0.najlepszyRuch(g, 2, 0.9) == "zycie", "utknął bez nowego życia: gra je proponuje, a gdy prawie wygrał, dopiero za drugim razem")
+g.zycia = 9
+sprawdz(R0.najlepszyRuch(g, 5, 0.1) == nil, "wszystkie życia zużyte i zero rybek: nie ma czego radzić")
+local najP = 1
+for i = 1, #D0.skrzynki do if R0.odblokowana(g, i) then najP = i end end
+g.darmowe = { karton = 2, [D0.skrzynki[najP].id] = 3 }
+local ruch, ileR = R0.najlepszyRuch(g, 1, 0.1)
+sprawdz(ruch == "darmowe" and ileR == 3, "darmowe pudła przed ulepszeniami, ale tylko te na poziomie gracza")
+g.darmowe, g.rybki = {}, R0.cenaUlepszenia("sila", 50) * 2.5
+ruch, ileR = R0.najlepszyRuch(g, 1, 0.1)
+sprawdz(ruch == "ulep" and ileR >= 2, "liczy, ile ulepszeń już można kupić")
+g.ustaw.najlepsze, g.talia = false, { "box:4:2" }
+sprawdz(R0.najlepszyRuch(g, 1, 0.1) == "talia", "słaba talia ułożona ręcznie: rada, żeby wziąć mocniejsze koty")
 print("zapis: " .. ile .. " sprawdzeń, wszystko dobrze")

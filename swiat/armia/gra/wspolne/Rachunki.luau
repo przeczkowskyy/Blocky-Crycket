@@ -396,4 +396,49 @@ function R.odrodz(pr): boolean
 	return true
 end
 
+------------------------------------------------------------------ co teraz najbardziej wzmocni gracza (rada po przegranej)
+-- ile ulepszeń walki można kupić za to, co gracz ma teraz
+local WALKA = { "sila", "armia", "pazury", "energia" }
+function R.ileUlepszen(pr): number
+	local r, l, ile = pr.rybki, {}, 0
+	for _, id in WALKA do l[id] = R.lvl(pr, id) end
+	while ile < 99 do
+		local naj, c = nil, math.huge
+		for _, id in WALKA do
+			if l[id] < (R.ulep(id) :: any).max then
+				local q = R.cenaUlepszenia(id, l[id])
+				if q < c then naj, c = id, q end
+			end
+		end
+		if not naj or c > r then break end
+		r -= c
+		l[naj] += 1
+		ile += 1
+	end
+	return ile
+end
+-- porazki = przegrane z rzędu na tej samej bazie, postep = 0..1.
+-- Zwraca "zycie" | "talia" | "darmowe" | "ulep" | "pudlo" | nil oraz liczbę (przy „pudlo” numer pudła).
+-- Życie jest pierwsze i od razu po porażce. Symulacja (testy/tempo.luau, zycia=1,po=…): brane po jednej porażce daje całą grę w 4,5 h i 10 porażek,
+-- po trzech 6 h i 45 porażek, a gracz, który nie bierze go wcale, stoi na bazie 29 całymi godzinami.
+function R.najlepszyRuch(pr, porazki: number, postep: number): (string?, number)
+	if R.mozeZycie(pr) and (porazki >= 2 or postep <= 0.8) then return "zycie", 0 end
+	if pr.ustaw and pr.ustaw.najlepsze == false then
+		local naj, moja = 0, 0
+		for _, k in R.najlepszaTalia(pr) do naj += R.mocKlucza(k) end
+		for _, k in pr.talia do moja += R.mocKlucza(k) end
+		if naj > moja * 1.3 then return "talia", 0 end
+	end
+	local naj = 1
+	for nr = 1, #D.skrzynki do if R.odblokowana(pr, nr) then naj = nr end end
+	-- darmowe pudła liczą się tylko z dwóch najnowszych: starsze nie dadzą mocniejszego kota
+	local ile = 0
+	for nr = max(1, naj - 1), naj do ile += pr.darmowe[D.skrzynki[nr].id] or 0 end
+	if ile > 0 then return "darmowe", ile end
+	ile = R.ileUlepszen(pr)
+	if ile > 0 then return "ulep", ile end
+	if pr.rybki >= D.skrzynki[naj].cena then return "pudlo", naj end
+	return nil, 0
+end
+
 return R
