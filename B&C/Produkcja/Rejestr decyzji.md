@@ -2634,3 +2634,11 @@ Gra: wspolne
 - **Czego nie obejmuje:** fabuły odcinków 5–10 (pytanie 290), dat, liczby filmów i głosu w serii. To dalej propozycje agenta.
 - **Gra piłkarska Pawła:** Karol chwali ją w tej samej wiadomości („fajną dynamiczną grę z filmikami w stylu pixel art […] z zajebistym lorze”), a o 20:35 zapowiedział wrzucanie klipów z niej. Czekamy na nagrania; przed pierwszym filmem trzeba ustalić, czy pokazujemy nazwę gry.
 - Uwaga agenta (D-114): **z serią się zgadzam**, ma najwięcej komentarzy w całym badaniu. **Do serialu mam zastrzeżenie:** odcinek to ok. 10 godzin pracy, a bez promocji odcinki 2 i 3 mają po kilkaset wyświetleń. Zysk z dokończenia: z całości da się złożyć jeden film na ok. 12 minut. Dlatego pierwszeństwo ma krótka seria, a serial idzie w nocy.
+
+### D-363 Kocia armia: własne repozytorium na GitHubie i gra w grupie studia
+✅ zatwierdzona · nowa gra · 2026-12-27 · źródło: Karol na czacie 27.12 ok. 21:52: „Pushuj tez nasza gierkę do naszego teamu Blocy and crictiet studio” i ok. 21:54: „I utwórz repo na gicie i tam publikujemy wszystko na temat tej gry” · zdecydował: Karol 2026-12-27
+Gra: armia
+- **Repozytorium:** kod, modele, testy i dokumentacja gry przechodzą do osobnego repozytorium. W tym sejfie zostaje karta [[Kocia armia]] z linkiem.
+- **Grupa:** prywatne miejsce „Cat Army [TEST]” przechodzi na grupę „Blocky & Crycket Studio”. Kliknąć może tylko właściciel gry, czyli Karol. Adres gry się nie zmienia.
+- **Czego nie obejmuje:** publicznego otwarcia, nazwy i cen. Repozytorium zakładamy jako prywatne; to propozycja agenta, bo jest w nim kod gry, która ma zarabiać.
+- Uwaga agenta (D-114): **zgadzam się.** Osobne repozytorium kończy mieszanie dwóch gier w jednym folderze. Przeniesienia do grupy nie da się cofnąć, a następne jest możliwe po 30 dniach, dlatego robimy je po wydaniu nowej wersji, nie w trakcie pracy.

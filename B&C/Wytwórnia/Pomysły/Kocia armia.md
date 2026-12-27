@@ -23,13 +23,33 @@ tags: [wytwórnia, pomysł]
 > - **Nazwa robocza:** Cat Army (w Roblox: „Cat Army [TEST]”).
 > - **Gra działa** w prywatnym miejscu Roblox od nocy 26/27.12 (D-358): https://www.roblox.com/games/96470881820072. Wchodzi tylko konto Karola.
 > - **Karol zagrał 27.12** (wersja 74): „gra ma ogromny potencjał”. Zlecił nowy wygląd, więcej różnorodności, bossów i zakupy za Robuxy (D-359).
-> - **Dziś w grze:** wersja 120 z 27.12, godz. 16:14.
+> - **Dziś w grze:** wersja 139 z 27.12, godz. 22:59: nowa walka, drużyna, drzewko, kampania i nowe okna. Czeka na granie Karola.
 > - **Karol zagrał drugi raz 27.12** (wersja 120): „jesteśmy na dobrej drodze, ale liczę na coś więcej”. Zlecił czytelną walkę, drużynę z miejscami, drzewko, kampanię i dużo lepsze okna.
-> - **Wstrzymana 27.12 o 18:55** na słowo Karola: najpierw premiera CatCraftii. Wersja 3 jest w połowie, a wracamy do niej na jego słowo.
+> - **Przerwa 27.12 od 18:55 do 20:53** na premierę CatCraftii, potem Karol: „Okej kontynuuj prace”.
+> - **Osobne repozytorium i grupa studia:** Karol zdecydował 27.12 (D-363 w [[Rejestr decyzji]]). Szczegóły gry będą w jej repozytorium, tu zostaje karta.
 
 Pewne jest tylko to, co zapisują D-357, D-358 i D-359. Reszta tej notatki, z liczbami, szansami i cenami, to propozycja agenta. Sekcja „Co jest w grze” opisuje stan prawdziwy, a dalsze sekcje to plan z 26.12, od którego gra w kilku miejscach odeszła.
 
-## Co jest w grze (27.12.2026, wersja prywatna 120)
+## Co jest w grze (27.12.2026, wersja prywatna 139)
+**Pętla:** PLAY (15–60 sekund walki) → rybki, gwiazdki i uratowany kociak → nowy kot, broń albo gałąź drzewka → następny poziom.
+
+| Część | Co jest |
+|---|---|
+| **Walka** | widok z boku, do sześciu kotów; pod każdym jego przycisk: stuknięcie odpala sztuczkę, potem odliczanie 6–13 sekund; bez kart i energii |
+| **Miejsca w drużynie** | YOU, BRUISER, SHOOTER, TANK, HEALER, CRIT; na start dwa koty, kolejne miejsca otwiera drzewko |
+| **Koty** | 54, każdy z jednym miejscem i jedną z 24 sztuczek; 34 pary przyjaciół dają premię |
+| **Bronie** | 42 na sześciu półkach; każdy kot trzyma swoją |
+| **Drzewko** | 39 gałęzi za 302 gwiazdki z poziomów |
+| **Kampania** | 100 poziomów w 10 rozdziałach, na końcu każdego klatka z kociakiem; 20 walk z dużymi bossami |
+| **Otwieranie** | gracz wybiera jedno z trzech pudeł albo jeden z pięciu kubków i rozbija je stuknięciami |
+| **Powroty** | nagroda dnia, misje, prezenty za czas gry, kot dnia, kociaki zbierają rybki, gdy gracz nie gra |
+| **Sklep** | 5 karnetów i 10 produktów za prawdziwe Robuxy, z banerami |
+
+**Czego jeszcze nie ma:** nic nowego po poziomie 100 (Endless Dream wypadł razem ze starą walką i ma wrócić), 18 kolejnych kotów, najazdy na bazę innego gracza.
+
+**Zmierzone (bot grający od zera, 27.12):** poziomy 1–9 wygrane w ok. 9 minut, pierwsza przegrana na poziomie 10, 60 klatek na sekundę. Symulacja: poziom 30 po ok. 32 minutach, 100 po ok. 4,5 godziny.
+
+### Wersja 120 (stara walka, już jej nie ma)
 **Pętla:** baza (1–2 minuty) → rybki i pudło → nowy kot → ulepszenia → mocniejsza baza. Gracz biegnie kotem, wysyła pięć kart i zbiera serię za rozwalanie wszystkiego po drodze.
 
 | Część | Co jest |
@@ -77,7 +97,7 @@ Pewne jest tylko to, co zapisują D-357, D-358 i D-359. Reszta tej notatki, z li
 - **Nowe życie było za słabo widoczne.** W symulacji gracz, który go nie bierze, stoi na bazie 29 całymi godzinami. Brane od razu po porażce daje całą grę w ok. 4,5 godziny i 10 porażek. Dlatego po porażce duży przycisk to teraz „NEW LIFE”, a po drugiej łapa pokazuje „LIVES”.
 
 ## Po graniu Karola w wersję 120 (27.12, ok. 17:20)
-Prawa kolumna to plan wersji 3, czyli propozycja agenta. W grze nic z tego jeszcze nie ma.
+Prawa kolumna to wersja 3, czyli propozycja agenta. Od wersji 139 jest w grze, poza osiemnastoma nowymi kotami i najazdami.
 
 | Karol powiedział | Plan wersji 3 |
 |---|---|
@@ -92,7 +112,7 @@ Prawa kolumna to plan wersji 3, czyli propozycja agenta. W grze nic z tego jeszc
 | „Pozwól graczowi… wybierać, który kubek chce zrzucić” | wybór z pięciu kubków albo trzech pudeł i napięcie, które rośnie do końca |
 | „wszystkie ikony UI, rybki i inne rzeczy też do poprawy” | 64 nowe ikony, nowa rybka, baner przy każdym zestawie w sklepie |
 
-**Stan przy wstrzymaniu:** silnik walki, dane i liczby działają w testach poza Studio. Ekrany i nowa walka są napisane, ale nikt ich jeszcze nie widział w grze. Brakuje sklepu, otwierania z wyborem i wstępu.
+**Sprawdzone przed wydaniem:** bot grający od zera, telefon duży i mały, tablet, testy walki, zapisu i zakupów. **Niesprawdzone:** prawdziwy telefon, zapis na prawdziwym serwerze, dwie osoby naraz, prawdziwy zakup.
 
 ## Przyjęte w nocy przez agenta (D-301, do cofnięcia)
 Karol zlecił pracę do rana bez odpowiedzi, więc wybrałem swoje zalecane warianty. Każdy z nich da się odwrócić.

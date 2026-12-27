@@ -6,6 +6,14 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-27 22:59 · Claude Code u Karola (Kocia armia: nowa walka w prywatnej grze, wersja 139; w CatCraftii nic się nie zmieniło)
+- **Karol na czacie o 20:53:** „Okej kontynuuj prace”. Przerwa na premierę CatCraftii skończona.
+- **Nowa wersja:** przycisk pod każdym kotem z odliczaniem, drużyna z miejscami, 42 bronie, drzewko, kampania na 100 poziomów, nowe okna, wybór pudła i kubka. Postęp zaczyna się od zera.
+- **Decyzja D-363:** gra dostaje własne repozytorium na GitHubie i przechodzi do grupy studia. Oba kroki czekają na kliknięcie Karola.
+- **Sprawdzone:** bot grający od zera, dwa telefony i tablet w symulatorze, testy walki, zapisu i zakupów.
+- **Niesprawdzone:** prawdziwy telefon, zapis na prawdziwym serwerze, dwie osoby naraz, prawdziwy zakup.
+- **Pliki:** [[Kocia armia]], [[Rejestr decyzji]], [[Zadania]]. Kod wersji leży w `swiat/armia/` i trafi od razu do nowego repozytorium.
+
 ## 2026-12-27 22:55 · Claude Code u Karola (strona gry uzupełniona, zakup sprawdzony, pierwsza reklama w Roblox ustawiona; w grze nic się nie zmieniło)
 - **Strona gry (Karol):** 8 zdjęć widać publicznie. Film z rozgrywki czeka na sprawdzenie przez Robloxa, do 48 godzin.
 - **Zakup za Robuxy działa** w otwartej grze (Karol na czacie: „Działa”).
