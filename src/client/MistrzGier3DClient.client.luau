@@ -1330,7 +1330,7 @@ local function rysuj()
 	planszaL.Text = "BOARD " .. tostring(stan.plansza)
 end
 
--- Karol 27.12.2026: rzut jest tylko darmowy (co 4 h) — pigułka pokazuje FREE ROLL albo czas do następnego, ROLL szarzeje
+-- Karol 27.12.2026: rzut jest tylko darmowy (co 15 min) — pigułka pokazuje FREE ROLL albo czas do następnego, ROLL szarzeje
 local function czasTekst(z: number): string
 	return if z >= 3600 then string.format("%d:%02d:%02d", z // 3600, z % 3600 // 60, z % 60)
 		else string.format("%d:%02d", z // 60, z % 60)

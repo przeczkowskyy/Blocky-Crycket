@@ -533,7 +533,7 @@ class TestStykow(unittest.TestCase):
             self.assertIn("%s = " % pole, q, pole)
         mg = czytaj(REPO, "src", "server", "MistrzGier.server.luau")
         self.assertIn('SetAttribute("%s"' % D["etapy"]["mistrz"]["koniec"]["atrybut"], mg)
-        # Karol 27.12.2026: rzut tylko darmowy (co 4 h), a w kroku „mistrz” zawsze dostępny — bez opłaty w żadnej walucie
+        # Karol 27.12.2026: rzut tylko darmowy (co 15 min), a w kroku „mistrz” zawsze dostępny — bez opłaty w żadnej walucie
         self.assertNotIn("WydajZloto", mg)
         self.assertIn('GetAttribute("%s") == "mistrz"' % D["atrybuty"]["krok"], mg)
         self.assertIn('D.kuznia.sygnal', serw)

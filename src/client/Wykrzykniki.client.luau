@@ -192,11 +192,31 @@ local function darmowyRzut(): boolean
 	local kiedy = player:GetAttribute("MistrzDarmowy")
 	return (if type(kiedy) == "number" then kiedy else 0) <= workspace:GetServerTimeNow()
 end
+-- Karol 27.12.2026 („dawaj alert jak mamy otwarte”): gdy podczas gry mija czas do rzutu, u góry ekranu pojawia się
+-- komunikat z kostką. Czeka na HUD (koniec walki, scenki, okna planszy); gdy gracz w tym czasie rzucił — bez komunikatu.
+-- Rzut gotowy już przy wejściu do gry pokazuje tylko „!” (nad mistrzem i na szyldzie DICE).
 task.spawn(function()
+	local czekal, doPokazania = false, false
 	while true do
 		local jest = darmowyRzut()
 		if player:GetAttribute("Wykrzyknik_Mistrz") ~= jest then
 			player:SetAttribute("Wykrzyknik_Mistrz", jest)
+		end
+		local kiedy = player:GetAttribute("MistrzDarmowy")
+		if not jest then
+			doPokazania = false
+			czekal = type(kiedy) == "number" and kiedy > workspace:GetServerTimeNow()
+		elseif czekal then
+			czekal, doPokazania = false, true
+		end
+		local hud = playerGui:FindFirstChild("HUD")
+		if doPokazania and hud and hud:IsA("ScreenGui") and hud.Enabled then
+			doPokazania = false
+			task.spawn(function() -- osobno: błąd komunikatu nie może zatrzymać „!”
+				local Kom = require(script.Parent:WaitForChild("CandyKomunikaty")) :: any
+				local Kit = require(game:GetService("ReplicatedStorage"):WaitForChild("Shared"):WaitForChild("CandyKit")) :: any
+				Kom.pokaz("FREE ROLL IS READY!", { rodzaj = "nagroda", ikona = Kit.Male.Kostka[1], klucz = "darmowy_rzut", czas = 5 })
+			end)
 		end
 		task.wait(1)
 	end

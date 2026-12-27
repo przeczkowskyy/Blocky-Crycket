@@ -124,7 +124,7 @@ local NAGRODY: { [string]: { any } } = {
 local DZIENNE: { any } = { -- Def bez nagroda/waluta (dopisuje przygotuj)
 	{ id = "d_walki", nazwa = "FOREST PATROL", opis = "Win fights", licznik = "walki", cel = 5 },
 	{ id = "d_jajka", nazwa = "EGG HUNTER", opis = "Hatch eggs", licznik = "jajka", cel = 3 },
-	{ id = "d_kostka", nazwa = "LUCKY ROLL", opis = "Roll the dice", licznik = "kostka", cel = 1 }, -- Karol 27.12.2026: rzut tylko darmowy, co 4 h (było 5)
+	{ id = "d_kostka", nazwa = "LUCKY ROLL", opis = "Roll the dice", licznik = "kostka", cel = 3 }, -- Karol 27.12.2026: rzut tylko darmowy, co 15 min (było 5)
 	{ id = "d_rybki", nazwa = "FISH MARKET", opis = "Earn fish", licznik = "rybki", cel = 500 },
 	{ id = "d_drzewko", nazwa = "STUDENT", opis = "Buy skill tree upgrades", licznik = "drzewko", cel = 1 },
 	{ id = "d_kuznia", nazwa = "HOT IRON", opis = "Forge items at the forge", licznik = "wykucia", cel = 3 },

@@ -31,9 +31,10 @@ local RS = game:GetService("ReplicatedStorage")
 -- układ nagród do potwierdzenia — Pytania otwarte).
 local POL = 37
 local PETLA, BOK = 36, 9 -- pól w pętli; pól na bok razem z narożnikiem
--- Karol 27.12.2026: jeden darmowy rzut co 4 h (także po ponownym wejściu), bez płatnych. Dlatego jeden rzut jest teraz
--- wart ok. 8–10 wygranych walk na poziomie gracza i średnio ok. 5 Diamentów; plansza (ok. 10 rzutów) to 2–4 dni gry.
-local DARMOWY_CO = 4 * 60 * 60
+-- Karol 27.12.2026: jeden darmowy rzut co 15 minut (także po ponownym wejściu, nie zbiera się na zapas), bez płatnych.
+-- Rzut jest wart ok. 3–4 wygranych walk na poziomie gracza i ok. 2 Diamentów — cztery rzuty na godzinę to miły dodatek,
+-- nie lepszy zarobek niż walki; plansza (ok. 11 rzutów) to niecałe 3 godziny gry.
+local DARMOWY_CO = 15 * 60
 local LIMIT = 0.6 -- s między zapytaniami
 local ZASIEG = 18 -- studów od punktu E mistrza gier
 
@@ -76,7 +77,11 @@ local function stan(gracz: Player): Stan
 		end
 	end
 	-- nigdy dalej niż DARMOWY_CO od teraz (gdy kiedyś skrócimy czas albo zegar poprzedniego serwera się spieszył)
-	s.nastepnyDarmowy = math.min(liczba(gracz, "MistrzDarmowy"), os.time() + DARMOWY_CO)
+	local zapisany, najdalej = liczba(gracz, "MistrzDarmowy"), os.time() + DARMOWY_CO
+	s.nastepnyDarmowy = math.min(zapisany, najdalej)
+	if zapisany > najdalej then
+		zachowaj(gracz, s) -- raz przycięty czas zostaje w atrybucie, inaczej odliczanie stałoby w miejscu
+	end
 	return s
 end
 
@@ -88,8 +93,8 @@ end
 -- rodzaje pól jak w artefakcie: wzór ośmiu pól na bok, przesuwany o 3 na kolejnym boku (ryba = Rybki, diament =
 -- Diamenty, skrzynka = przedmiot), złote narożniki = skarb (więcej Rybek), gwiazda = Rybki + Diamenty.
 -- Karol 27.12.2026 (nowy balans po usunięciu płatnych rzutów): Rybki liczone w wygranych walkach na poziomie gracza
--- (Dzienne.rybki, jak w nagrodach dziennych), żeby rzut był coś wart i na 5., i na 50. poziomie. Zwykłe pole 5–14 walk,
--- złoty narożnik 15–22, gwiazda 40 walk i 25 Diamentów, pole z Diamentami 4–12. Każda plansza +10%, najwyżej × 2.
+-- (Dzienne.rybki, jak w nagrodach dziennych), żeby rzut był coś wart i na 5., i na 50. poziomie. Zwykłe pole 2–5 walk,
+-- złoty narożnik 6–8, gwiazda 15 walk i 10 Diamentów, pole z Diamentami 1–3. Każda plansza +10%, najwyżej × 2.
 local WZOR = { "rybki", "diamenty", "rybki", "przedmiot", "diamenty", "rybki", "diamenty", "rybki" }
 
 type Nagroda = { typ: string, ile: number, gemy: number? }
@@ -97,20 +102,20 @@ type Nagroda = { typ: string, ile: number, gemy: number? }
 local function nagroda(plansza: number, pole: number, poziom: any): Nagroda
 	local mn = math.min(2, 1 + 0.1 * (plansza - 1))
 	if pole >= POL then
-		return { typ = "gwiazda", ile = Dzienne.rybki(40 * mn, poziom), gemy = math.floor(25 * mn + 0.5) }
+		return { typ = "gwiazda", ile = Dzienne.rybki(15 * mn, poziom), gemy = math.floor(10 * mn + 0.5) }
 	end
 	local j = (pole - 1) % PETLA
 	local bok, k = j // BOK, j % BOK
 	if k == 0 then
-		return { typ = "skarb", ile = Dzienne.rybki((12 + 0.35 * pole) * mn, poziom) }
+		return { typ = "skarb", ile = Dzienne.rybki((5 + 0.1 * pole) * mn, poziom) }
 	end
 	local rodzaj = WZOR[(k - 1 + bok * 3) % #WZOR + 1]
 	if rodzaj == "diamenty" then
-		return { typ = "diamenty", ile = math.floor((4 + 2 * (pole // 9)) * mn + 0.5) }
+		return { typ = "diamenty", ile = math.floor((1 + pole // 13) * mn + 0.5) }
 	elseif rodzaj == "przedmiot" then
 		return { typ = "przedmiot", ile = 1 }
 	end
-	return { typ = "rybki", ile = Dzienne.rybki((5 + 0.25 * pole) * mn, poziom) }
+	return { typ = "rybki", ile = Dzienne.rybki((1.5 + 0.1 * pole) * mn, poziom) }
 end
 
 local function nagrody(plansza: number, poziom: any): { Nagroda }
@@ -144,7 +149,7 @@ local function przyMistrzu(gracz: Player): boolean
 	return Vector3.new(d.X, 0, d.Z).Magnitude <= ZASIEG
 end
 
--- krok samouczka „mistrz” kończy się rzutem: kto rzucił wcześniej (albo wrócił do gry), nie może czekać w nim 4 h
+-- krok samouczka „mistrz” kończy się rzutem: kto rzucił wcześniej (albo wrócił do gry), nie może w nim czekać
 local function rzutSamouczka(gracz: Player): boolean
 	return gracz:GetAttribute("PoradnikTrwa") == true and gracz:GetAttribute("PoradnikKrok") == "mistrz"
 end

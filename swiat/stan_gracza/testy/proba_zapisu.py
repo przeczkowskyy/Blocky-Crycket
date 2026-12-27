@@ -415,7 +415,7 @@ def main():
             stroj = a.get("StrojProba_" + KLASA_STROJU) or ""
             rz = kroki.get("rzuty") if isinstance(kroki.get("rzuty"), list) else [{}, {}, {}]
             braki = [n for n, ok in (
-                ("darmowy rzut u Mistrza Gier", rz[0].get("ok") and rz[0].get("darmowyZa", 0) > 14000),
+                ("darmowy rzut u Mistrza Gier", rz[0].get("ok") and 890 < rz[0].get("darmowyZa", 0) <= 900),
                 ("odmowa drugiego darmowego", rz[1].get("ok") is False), ("płatnego rzutu nie ma (27.12.2026)", rz[2].get("ok") is False),
                 ("klasa", kroki.get("klasa") is True), ("łup", kroki["lup"].get("ok")), ("awans", (a.get("Level") or 1) > 1),
                 ("sklep", kroki["sklep"].get("ok") and kroki["sklep"].get("stopien") not in (None, "start")),
