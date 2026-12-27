@@ -47,6 +47,29 @@ for nr = 1, #D.skrzynki do for _, l in { 1, 2, 5, 60, 5000 } do local s = 0; for
 local pr = R.nowyProfil(); for _ = 1, 10 do R.dodaj(pr, "box", 1) end; R.polacz(pr)
 assert(pr.koty["box:0:1"] == 1 and pr.koty["box:2:1"] == 1 and not pr.koty["box:1:1"], "laczenie")
 local ile = {}; for _ = 1, 200000 do local k = R.losujKota(1, 1, math.random); ile[k] = (ile[k] or 0) + 1 end
+-- odmiany i półka: to, co gra pokazuje jako „1 na ile”, musi się zgadzać z losowaniem
+do
+	local od = { 0, 0, 0 }
+	for _ = 1, 400000 do local w = R.losujOdmiane(1, math.random); od[w] += 1 end
+	assert(math.abs(od[2] / 400000 * D.odmiany[2].szansa - 1) < 0.05, "zlote")
+	assert(math.abs(od[3] / 400000 * D.odmiany[3].szansa - 1) < 0.12, "teczowe")
+	for _, szcz in { 1, 2, 5, 10, 30 } do
+		local s = 0
+		for _, x in R.szansePolki(szcz) do assert(x > 0 and x <= 1, "polka"); s += x end
+		assert(math.abs(s - 1) < 1e-9, "suma polki")
+		for nr in D.skrzynki do
+			local q = 0
+			for _, x in R.szanse(nr, szcz) do assert(x > 0 and x <= 1, "pudlo"); q += x end
+			assert(math.abs(q - 1) < 1e-9, "suma pudla")
+		end
+	end
+	local rz = {}
+	for _ = 1, 400000 do local x = R.losujPrzedmiot(1, math.random); rz[x.id] = (rz[x.id] or 0) + 1 end
+	for i, x in D.przedmioty do
+		if i > 1 and x.szansa <= 200 then assert(math.abs((rz[x.id] or 0) / 400000 * x.szansa - 1) < 0.12, "polka " .. x.id) end
+	end
+	print("odmiany 1 na", string.format("%.1f %.1f", 400000 / od[2], 400000 / od[3]), "- polka i pudla sumuja sie do 100%")
+end
 local l = {}; for k, v in zd do table.insert(l, k .. " " .. v) end; table.sort(l); print(table.concat(l, ", "))
 for _, k in { "banka", "pekla", "powodz", "strzal rolka", "strzal pasta", "strzal banka", "strzal deszcz", "strzal skarpeta", "strzal kaczka", "strzal wiatr", "spiew", "chaps", "fala", "impreza", "taco", "placi" } do assert(zd[k], "brak: " .. k) end
 print(string.format("migawek %d, najwieksza %d B | karton: box %.3f loaf %.3f sock %.3f bucket %.3f yarn %.4f", n, maks, ile.box / 2e5, ile.loaf / 2e5, ile.sock / 2e5, ile.bucket / 2e5, (ile.yarn or 0) / 2e5))

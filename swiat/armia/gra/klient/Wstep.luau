@@ -8,6 +8,7 @@ local U = require(script.Parent.Ui)
 local H = require(script.Parent.Hud)
 local K = require(script.Parent.Kamera)
 local E = require(script.Parent.Efekty)
+local M = require(script.Parent.Modele)
 local Dz = require(script.Parent.Dzwiek)
 local I = { trwa = false }
 local V3, CF, min = Vector3.new, CFrame.new, math.min
@@ -41,11 +42,15 @@ local function predkosc(v)
 	if h then h.WalkSpeed = v end
 end
 
--- kamera odjeżdża od Króla płynnie
-local function oddal(cel: number)
+-- kamera odjeżdża od Króla płynnie i podnosi wzrok na jego twarz
+local function oddal(cel: number, wyzej: number)
 	task.spawn(function()
-		local od, t0 = K.boss, os.clock()
-		while os.clock() - t0 < 0.7 and I.trwa do K.boss = od + (cel - od) * (os.clock() - t0) / 0.7; task.wait() end
+		local od, odW, t0 = K.boss, K.wyzej, os.clock()
+		while os.clock() - t0 < 0.7 and I.trwa do
+			local u = (os.clock() - t0) / 0.7
+			K.boss, K.wyzej = od + (cel - od) * u, odW + (wyzej - odW) * u
+			task.wait()
+		end
 	end)
 end
 
@@ -82,7 +87,7 @@ function I.graj(tor)
 	H.nowaBitwa(opis)
 	H.prosto(true)
 	H.ustaw("walka")
-	K.boss = 0.35
+	K.boss, K.wyzej = 0.3, 3
 	K.ustaw("walka")
 	Dz.muzyka("wstep")
 	H.blysk(Color3.new(1, 1, 1), 0.6, 1)
@@ -114,7 +119,7 @@ function I.graj(tor)
 		end
 		local hp = krol.hp / krol.max
 		if etapik >= 2 then
-			H.migawka({ postep = 0, czas = 99, energia = 0, koty = b.koty, limit = 30, rybki = 0, szalT = b.szalT, szal = b.szal, hp = 1, ko = 0, stop = false }, opis, hp)
+			H.migawka({ postep = 0, czas = 99, energia = 0, koty = b.koty, limit = 30, rybki = 0, szalT = b.szalT, szal = b.szal, hp = 1, ko = 0, stop = false, seria = b.seria, seriaT = b.seriaT }, opis, hp)
 		end
 		if etapik == 1 and b.rzad >= 2 then
 			etapik, tKrol = 2, t
@@ -122,13 +127,13 @@ function I.graj(tor)
 			Dz.graj("ryk")
 			K.wstrzasnij(1.8, 0.8)
 			K.kop(8)
-			H.duzy("VACUUM KING", { roz = 100, kolor = hex("#FF6B81"), pod = "HIT HIM!", czas = 1.8, y = 0.3, od = 3 })
-			oddal(1)
+			H.duzy("VACUUM KING", { roz = 100, kolor = hex("#FF6B81"), pod = "HIT HIM!", czas = 1.8, y = 0.62, od = 3 })
+			oddal(0.5, 9)
 		elseif etapik == 2 and hp < 0.8 then
 			etapik = 3
 			b.szal = 100
 			e.szal.b.Visible = true
-			H.duzy("ZOOMIES READY!", { roz = 66, kolor = hex("#FFE46B"), czas = 1.4, y = 0.34 })
+			H.duzy("ZOOMIES READY!", { roz = 66, kolor = hex("#FFE46B"), czas = 1.4, y = 0.66 })
 		elseif etapik == 3 and b.szalT <= 0 and b.szal >= 100 and hp < 0.62 then
 			b:szalStart()
 		end
@@ -141,7 +146,7 @@ function I.graj(tor)
 			tor.armia.szal = false
 			Dz.muzyka(nil)
 			Dz.graj("narasta")
-			H.duzy("OH NO...", { roz = 96, kolor = hex("#FF6B81"), czas = 1.7, y = 0.3 })
+			H.duzy("OH NO...", { roz = 96, kolor = hex("#FF6B81"), czas = 1.7, y = 0.66 })
 			H.czerwien(1)
 			predkosc(9)
 		elseif faza == "wdech" and krol.faza == "ssie" then
@@ -195,12 +200,62 @@ function I.graj(tor)
 	e.atak.b.Visible = true
 	H.prosto(false)
 	H.ustaw("nic")
-	K.boss = 0
+	K.boss, K.wyzej = 0, 0
 	tor:zdarzenia({ { "pusty" } })
 	postaw(tor, 30)
 	predkosc(D.BOHATER.pred)
 	b = nil
 	I.trwa, I.koniecRuchu = false, false
 	return pomin
+end
+-- kot został sam na dywanie; obok niego spada z góry pierwsze pudło i trzęsie się, dopóki ktoś go nie otworzy.
+-- h = kot gracza (Bohaterowie). Zwraca funkcję, która zabiera pudło
+function I.pudlo(x0: number, h)
+	local w = M.rzecz("karton", 1.05, workspace)
+	local x, z, obrot, jest, ladowanie = x0 + 8.4, 27, 0.5, true, false
+	M.ustaw(w, CF(x, 60, z) * CFrame.Angles(0, obrot, 0))
+	local u0 = 0
+	K.ustaw("scena", function(dt)
+		u0 += dt
+		local bl = 1 - math.exp(-u0 * 1.4)
+		return CFrame.lookAt(V3(x0 + 0.5 + bl * 1.2, 6.4 - bl * 0.8, 11 + bl * 2.4), V3(x0 + 3.6, 4.9, 29)), 45
+	end)
+	task.spawn(function()
+		local t = 0
+		Dz.graj("spada", { glosnosc = 0.7 })
+		while jest do
+			t += min(0.05, RunService.Heartbeat:Wait())
+			local y, rz, rx = 0, 0, 0
+			if t < 0.42 then
+				local u = t / 0.42
+				y, rz, rx = 52 * (1 - u * u), (1 - u) * 1.4, (1 - u) * 0.8
+			else
+				if not ladowanie then
+					ladowanie = true
+					K.wstrzasnij(1.5, 0.3)
+					K.kop(5)
+					Dz.graj("runiecie", { tempo = 1.1 })
+					E.pyl("fala", V3(x, 0.5, z), { skala = 1.6, kolor = hex("#FFF3DC") })
+					for i = 0, 5 do local a = i * 1.05; E.pyl("kurz", V3(x + math.cos(a) * 5, 1, z + math.sin(a) * 4), { skala = 1.3 }) end
+					-- kot aż podskakuje
+					if h then h.klip = "skok"; task.delay(0.5, function() h.klip = nil end) end
+				end
+				local q = t - 0.42
+				if q < 0.34 then
+					-- jedno odbicie
+					local u = q / 0.34
+					y, rz = 4.4 * 4 * u * (1 - u), math.sin(u * math.pi) * 0.16
+				else
+					-- coś w środku chce wyjść: trzy szarpnięcia i chwila ciszy
+					local c = (q - 0.34) % 0.95
+					local s = math.max(0, 1 - c / 0.55)
+					y, rz, rx = math.abs(math.sin(c * 26)) * 0.7 * s, math.sin(c * 34) * 0.09 * s, math.sin(c * 21) * 0.05 * s
+				end
+			end
+			M.ustaw(w, CF(x, y + 0.7, z) * CFrame.Angles(rx, obrot, rz)) -- (dywan ma grubość: niżej prześwituje przez wejście)
+		end
+		M.zniszcz(w)
+	end)
+	return function() jest = false end
 end
 return I

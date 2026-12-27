@@ -48,6 +48,13 @@ function G.wlaczSzczescieSerwera(min_, kto)
 	workspace:SetAttribute("SzczescieSerwera", serwerSzczescie)
 	Z.Ogloszenie:FireAllClients({ typ = "serwer", kto = kto })
 end
+-- wydarzenie, które właśnie trwa (deszcz rybek, złota minuta); plan zna też klient z atrybutu „Wydarzenia”
+local wydStart = os.time() + D.WYDARZENIA.pierwsze
+local function wydarzenie(): any
+	local w, trwa = R.wydarzenie(os.time(), wydStart)
+	return if trwa then w else nil
+end
+local function planWydarzen(start) wydStart = start; workspace:SetAttribute("Wydarzenia", start) end
 
 ------------------------------------------------------------------ wysyłanie
 local POLA = { "rybki", "etap", "rekord", "zycia", "ulep", "koty", "talia", "ksiega", "otwarte", "licznik", "przedmioty", "przedmiot", "pchniecia", "dzien", "prezenty", "darmowe", "karnety", "szczescieDo", "ustaw", "wstep", "wygrane", "kody", "zestaw", "krok", "swiat", "przyj", "misje" }
@@ -104,7 +111,7 @@ local function nowaBitwa(g, etap)
 	local h = g.b:bohater(g.uid)
 	h.max, h.dmg, h.rzecz = R.bohaterHp(g.pr), R.bohaterDmg(g.pr), g.pr.przedmiot
 	h.hp = h.max
-	g.cd, g.ostCios = 0.5, 0
+	g.cd, g.ostCios, g.wDeszczu = 0.5, 0, false
 end
 local function postaw(g, p, naTorze)
 	local c = g.plr.Character
@@ -146,7 +153,7 @@ local function koniecBitwy(g)
 	misja(g, "szal", b.szalow)
 	misja(g, "graty", b.rozbite)
 	misja(g, "seria", b.seriaMaks, true)
-	local w = { co = "wynik", wygrana = wyg, etap = b.etap, rybki = dajRybki(pr, b.rybki * R.mnoznikRybek(pr) * (if wyg then 1 else 0.7)), postep = b:postep(), czas = b.t, wyslane = b.wyslane, boss = b.opis.boss, seria = b.seriaMaks, premia = if wyg then B.premiaSerii(b.seriaMaks) else 0 }
+	local w = { co = "wynik", wygrana = wyg, etap = b.etap, deszcz = g.wDeszczu, rybki = dajRybki(pr, b.rybki * R.mnoznikRybek(pr) * (if wyg then 1 else 0.7) * (if g.wDeszczu then D.WYDARZENIA.lista[1].rybki else 1)), postep = b:postep(), czas = b.t, wyslane = b.wyslane, boss = b.opis.boss, seria = b.seriaMaks, premia = if wyg then B.premiaSerii(b.seriaMaks) else 0 }
 	if wyg then
 		pr.wygrane += 1
 		local pierwszy = pr.rekord < b.etap
@@ -180,6 +187,46 @@ local function koniecBitwy(g)
 	wyglad(g)
 	Z.Zdarzenia:FireClient(g.plr, g.tor, { { "wynik", w } })
 	for _, q in gracze do if q ~= g then Z.Zdarzenia:FireClient(q.plr, g.tor, { { "koniecToru", wyg } }) end end
+end
+
+-- deszcz rybek: serwer zrzuca je koło kota i sam sprawdza, na którą kot wbiegł
+local PODUSZKI = { { -13.5, 9 }, { 13.5, 9 }, { -19, 23 }, { 19, 23 }, { 0, 5.5 } } -- tu leżą koty (klient/Dom.luau)
+local function deszcz(g, dt, pada)
+	local l, E = g.deszcz, D.DESZCZ
+	if not pada and #l == 0 then return end
+	local c = g.plr.Character
+	local h = c and c:FindFirstChild("HumanoidRootPart")
+	if not h or not g.gotowy then return end
+	local x, z, x0 = h.Position.X, h.Position.Z, xToru(g.tor)
+	g.deszczT -= dt
+	if pada and g.deszczT <= 0 and #l < E.naraz and g.faza ~= "koniec" then
+		g.deszczT, g.deszczNr = E.co, g.deszczNr % 999 + 1
+		local rx, rz
+		if g.faza == "trwa" then -- na torze przed kotem, żeby zbierał w biegu
+			rx, rz = x0 + (math.random() - 0.5) * 22, max(-(T.baza - 14), z - 8 - math.random() * 26)
+		else -- w domu na dywanie i przed nim, nigdy na poduszce
+			for _ = 1, 8 do
+				rx, rz = x0 + (math.random() - 0.5) * 32, 11 + math.random() * 27
+				local wolne = true
+				for _, p in PODUSZKI do if (rx - x0 - p[1]) ^ 2 + (rz - p[2]) ^ 2 < 49 then wolne = false end end
+				if wolne then break end
+			end
+		end
+		local los = math.random()
+		local r = if los < 1 / E.rodzaje[3].szansa then 3 elseif los < 1 / E.rodzaje[2].szansa then 2 else 1
+		table.insert(l, { nr = g.deszczNr, x = rx, z = rz, t = 0, r = r })
+		Z.Ogloszenie:FireClient(g.plr, { typ = "rybka", nr = g.deszczNr, x = rx, z = rz, r = r })
+	end
+	for i = #l, 1, -1 do
+		local r = l[i]
+		r.t += dt
+		if r.t >= E.spada * 0.85 and (r.x - x) ^ 2 + (r.z - z) ^ 2 < E.zasieg ^ 2 then
+			local ile = dajRybki(g.pr, max(2, wygrana(g.pr) * E.wart) * E.rodzaje[r.r].x)
+			table.remove(l, i)
+			Z.Ogloszenie:FireClient(g.plr, { typ = "zlapana", nr = r.nr, ile = ile })
+			wyslijStan(g, false)
+		elseif r.t > E.spada + E.lezy then table.remove(l, i) end
+	end
 end
 
 local function krokBitwy(g, dt)
@@ -322,6 +369,7 @@ end
 -- losowanie z pudła; dodatkowe = mnożnik szczęścia (np. pudła 5x ze sklepu)
 function G.losuj(g, nr, ile, dodatkowe)
 	local pr, s, w = g.pr, D.skrzynki[nr], {}
+	local wyd = wydarzenie()
 	for _ = 1, ile do
 		local l = (pr.licznik[s.id] or 0) + 1
 		pr.licznik[s.id] = l
@@ -335,7 +383,8 @@ function G.losuj(g, nr, ile, dodatkowe)
 				kot = R.losujKota(nr, szcz, math.random)
 			end
 		end
-		local war = R.losujOdmiane(szcz, math.random)
+		local war = R.losujOdmiane(szcz * (if wyd then wyd.odmiany else 1), math.random)
+		if (pr.otwarte.razem or 0) + 1 == D.ZLOTE_PUDLO then war = max(war, 2) end
 		local nowy, ktory, gw = R.zPudla(pr, kot, war)
 		pr.otwarte.razem = (pr.otwarte.razem or 0) + 1
 		local szansa = D.koty[kot].szansa * D.odmiany[war].szansa
@@ -348,7 +397,9 @@ function G.losuj(g, nr, ile, dodatkowe)
 	g.pelny = true
 	local ks = 0
 	for _ in pr.ksiega do ks += 1 end
-	return { pudlo = nr, koty = w, ksiega = ks, licznik = pr.licznik[s.id] }
+	-- zloto = ile pudeł zostało do pewnego złotego kota (0 = właśnie wypadł)
+	local do_ = D.ZLOTE_PUDLO - pr.otwarte.razem
+	return { pudlo = nr, koty = w, ksiega = ks, licznik = pr.licznik[s.id], zloto = if do_ + ile > 0 then max(0, do_) else nil }
 end
 -- półka: jeden kubek albo cały rząd naraz
 function P.polka(g, ile)
@@ -440,6 +491,7 @@ function P.dzien(g)
 	if n.co == "rybki" then w.ile = dajRybki(pr, max(n.ile, wygrana(pr) * n.ile / 300))
 	elseif n.co == "skrzynka" then w.pudlo = najPudlo(pr); dajPudlo(pr, w.pudlo, n.ile)
 	else pr.szczescieDo = max(pr.szczescieDo, os.time()) + n.ile * 60 end
+	if pr.karnety.vip then w.vip = najPudlo(pr); dajPudlo(pr, w.vip, 1) end -- VIP: codziennie dodatkowe pudło
 	g.pelny = true
 	return w
 end
@@ -559,7 +611,7 @@ function G.wejdz(plr)
 	if gracze[plr] then return end
 	local tor = wolnyTor()
 	if not tor then plr:Kick("This house is full. Please join again."); return end
-	local g = { plr = plr, uid = plr.UserId, tor = tor, faza = "dom", sekDnia = 0, cd = 0, ostCios = 0, losowaniaOk = true, zna = {} }
+	local g = { plr = plr, uid = plr.UserId, tor = tor, faza = "dom", sekDnia = 0, cd = 0, ostCios = 0, losowaniaOk = true, zna = {}, deszcz = {}, deszczT = 0, deszczNr = 0 }
 	tory[tor] = g
 	local pr, wolno, powod = Zapis.wczytaj(plr.UserId)
 	if not plr.Parent then
@@ -620,6 +672,7 @@ end
 ------------------------------------------------------------------ pętle
 function G.start()
 	Players.CharacterAutoLoads = false
+	planWydarzen(wydStart)
 	Players.PlayerAdded:Connect(G.wejdz)
 	Players.PlayerRemoving:Connect(G.wyjdz)
 	for _, p in Players:GetPlayers() do task.spawn(G.wejdz, p) end
@@ -628,7 +681,11 @@ function G.start()
 		akum += min(dt, 0.5)
 		while akum >= 0.1 do
 			akum -= 0.1
+			local wyd = wydarzenie()
+			local pada = wyd ~= nil and wyd.id == "deszcz"
 			for _, g in gracze do
+				if pada and g.faza == "trwa" then g.wDeszczu = true end
+				deszcz(g, 0.1, pada)
 				if g.faza == "trwa" then
 					local ok, blad = pcall(krokBitwy, g, 0.1)
 					if not ok then warn("[bitwa]", blad); g.b.koniec = "przegrana"; g.faza = "koniec" end
@@ -672,6 +729,36 @@ function G.start()
 		end
 	end)
 	if RunService:IsStudio() then -- próby: ustawienie stanu gracza jednym wywołaniem
+		-- udawany sąsiad: prawdziwa walka i prawdziwe migawki na obcym torze, tylko bez postaci
+		local function sasiad(o)
+			local x: any = { tor = o.tor, uid = o.tor, plr = { UserId = o.tor, DisplayName = "Neighbour" .. o.tor }, pr = R.nowyProfil(), faza = "dom" }
+			for _, k in o.koty do R.dodaj(x.pr, k[1], k[2]) end
+			x.pr.ulep, x.pr.talia, x.pr.karnety = { sila = o.moc, armia = 12, pazury = o.moc, energia = 8 }, R.najlepszaTalia(x.pr), { vip = true }
+			nowaBitwa(x, o.baza)
+			Z.Zdarzenia:FireAllClients(o.tor, { { "czeka", opisToru(x) } })
+			task.wait(o.czeka or 3)
+			x.faza = "trwa"
+			x.b:oddzial()
+			Z.Zdarzenia:FireAllClients(o.tor, { { "start", opisToru(x) } })
+			local p = 2
+			while not x.b.koniec do
+				task.wait(0.1)
+				local cel = T.baza - 8
+				for _, w in x.b.budynki do if w.hp > 0 then cel = min(cel, w.p - 5) end end
+				p = min(cel, p + 2.2)
+				x.b:bohater(x.uid, p, 0)
+				x.b:cios(x.uid)
+				for i = 1, D.TALIA do x.b:wyslij(i) end
+				x.b:szalStart()
+				x.b:krok(0.1)
+				Z.Migawka:FireAllClients(S.koduj(x.b, o.tor, x.uid))
+				if #x.b.zd > 0 then Z.Zdarzenia:FireAllClients(o.tor, x.b.zd); x.b.zd = {} end
+				table.clear(x.b.traf)
+			end
+			Z.Zdarzenia:FireAllClients(o.tor, { { "koniecToru", x.b.koniec == "wygrana" } })
+			task.wait(4)
+			Z.Zdarzenia:FireAllClients(o.tor, { { "pusty" } })
+		end
 		local f = Instance.new("BindableFunction")
 		f.Name = "ArmiaProba"
 		f.OnInvoke = function(zmiany)
@@ -683,6 +770,8 @@ function G.start()
 				elseif k == "darmowe" then for u, l in v do g.pr.darmowe[u] = l end
 				elseif k == "koniec" then if g.faza == "trwa" then g.b.koniec = v end -- „wygrana” albo „przegrana” od razu
 				elseif k == "zlota" then D.ZLOTY.szansa = v
+				elseif k == "sasiad" then task.spawn(sasiad, v)
+				elseif k == "wydarzenie" then planWydarzen(os.time() + 4 - (v - 1) * D.WYDARZENIA.co) -- 1 deszcz, 2 złota minuta: za cztery sekundy
 				elseif k == "rzecz" then D.probaRzeczy = 2; if g.b then for _, h in g.b.bohaterowie do h.rzecz = v end end -- co drugi cios efekt tego przedmiotu
 				elseif k == "misje" then for i, m in g.pr.misje.l do if i <= v then m.ile = m.cel end end
 				else g.pr[k] = v end

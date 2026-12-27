@@ -12,6 +12,7 @@ local Kot = require(script.Parent.Kot)
 local Dz = require(script.Parent.Dzwiek)
 local Zas = require(script.Parent.Zasoby) :: any
 local Sc = require(script.Parent.Scena)
+local B = require(script.Parent.Bum)
 local O = { trwa = false }
 local V3, CF, ANG = Vector3.new, CFrame.new, CFrame.Angles
 local sin, cos, pi, abs, min, max, floor, rnd, exp, clamp = math.sin, math.cos, math.pi, math.abs, math.min, math.max, math.floor, math.random, math.exp, math.clamp
@@ -23,6 +24,7 @@ local scena -- część z tłem
 local kolejka = {} -- funkcje klatki
 local teraz = 0
 local szybko, pomin = false, false
+local chron = false -- wielkiej odsłony nie da się przypadkiem przeskoczyć dotknięciem
 
 ------------------------------------------------------------------ scena i napisy
 local TLA = {
@@ -74,6 +76,7 @@ local function budujGui()
 	-- przyciski i plakietki w rogach siedzą na osobnym ekranie: pod paskiem Robloksa i poza wycięciem telefonu
 	local rogi = U.ekran("ArmiaOtwieranieRogi", 21)
 	rogi.Visible = false
+	e.rogi = rogi
 	gui:GetPropertyChangedSignal("Visible"):Connect(function() rogi.Visible = gui.Visible end)
 	e.znak = n("Frame", { Size = UDim2.fromOffset(470, 108), Position = UDim2.fromScale(0.5, ZN_Y), AnchorPoint = Vector2.new(0.5, 0.5) }, gui)
 	e.znakS = n("UIScale", {}, e.znak)
@@ -84,6 +87,7 @@ local function budujGui()
 	e.nazwaS = n("UIScale", {}, e.nazwa)
 	e.rzad = U.tekst(gui, "", 40, { size = UDim2.new(1, -60, 0, 46), pos = UDim2.new(0.5, 0, 1, -112), kotw = Vector2.new(0.5, 0.5), z = 7 })
 	e.rzadS = n("UIScale", {}, e.rzad)
+	e.rzadG = n("UIGradient", { Enabled = false }, e.rzad)
 	e.umie = U.tekst(gui, "", 22, { size = UDim2.new(1, -60, 0, 28), pos = UDim2.new(0.5, 0, 1, -74), kotw = Vector2.new(0.5, 0.5), z = 4 })
 	e.now = U.tekst(gui, "NEW!", 70, { size = UDim2.fromOffset(240, 90), pos = UDim2.new(0.5, 268, 0.5, -70), kotw = Vector2.new(0.5, 0.5), z = 6, kolor = K.zolty })
 	e.now.Rotation = 14
@@ -98,12 +102,12 @@ local function budujGui()
 	-- postęp w lewym górnym rogu: księga kotów i dziesiąte pudło ze szczęściem
 	local function plakietka(y: number, ikona: string, kolor: Color3)
 		local f = U.pudlo(rogi, { size = UDim2.fromOffset(212, 50), pos = UDim2.fromOffset(26, y), kolor = hex("#3A2147"), rog = 25, obrys = 4, z = 3 })
-		U.ikona(f, ikona, { size = UDim2.fromOffset(62, 62), pos = UDim2.new(0, -14, 0.5, 0), kotw = Vector2.new(0, 0.5), z = 6 })
+		local ik = U.ikona(f, ikona, { size = UDim2.fromOffset(62, 62), pos = UDim2.new(0, -14, 0.5, 0), kotw = Vector2.new(0, 0.5), z = 6 })
 		local t = U.tekst(f, "", 22, { size = UDim2.new(1, -66, 0, 24), pos = UDim2.fromOffset(52, 4), z = 5, maks = true })
 		local tor = U.pudlo(f, { size = UDim2.new(1, -72, 0, 11), pos = UDim2.fromOffset(54, 31), kolor = hex("#1F0F29"), rog = 6, obrys = 0, z = 4 })
 		local w = n("Frame", { Size = UDim2.fromScale(0, 1), BackgroundColor3 = kolor, ZIndex = 5 }, tor)
 		U.rog(w, 6)
-		return { f = f, t = t, w = w, s = n("UIScale", {}, f) }
+		return { f = f, t = t, w = w, i = ik, s = n("UIScale", {}, f) }
 	end
 	e.ks = plakietka(10, "i_ksiega", hex("#C77BFF"))
 	e.lic = plakietka(72, "i_koniczyna", hex("#7BE07A"))
@@ -112,18 +116,26 @@ local function budujGui()
 	e.siatka = n("Frame", { Size = UDim2.fromOffset(780, 340), Position = UDim2.fromScale(0.5, 0.47), AnchorPoint = Vector2.new(0.5, 0.5), ZIndex = 4 }, gui)
 	n("UIGridLayout", { CellSize = UDim2.fromOffset(176, 160), CellPadding = UDim2.fromOffset(14, 14), HorizontalAlignment = Enum.HorizontalAlignment.Center, VerticalAlignment = Enum.VerticalAlignment.Center, SortOrder = Enum.SortOrder.LayoutOrder }, e.siatka)
 end
-function O.dotknij() pomin = true end
+function O.dotknij() if not chron then pomin = true end end
 local WSZYSTKIE = #D.kolejnosc * #D.odmiany
 local function licznikKsiegi(ile: number, skok: boolean?)
 	e.ks.t.Text = "INDEX " .. ile .. "/" .. WSZYSTKIE
 	U.ruch(e.ks.w, 0.25, { Size = UDim2.fromScale(clamp(ile / WSZYSTKIE, 0.04, 1), 1) })
 	if skok then e.ks.s.Scale = 1.3; U.ruch(e.ks.s, 0.25, { Scale = 1 }, Enum.EasingStyle.Back) end
 end
-local function licznikSzczescia(ile: number)
+-- zloto = ile pudeł do pewnego złotego kota (tylko siedem pierwszych pudeł w życiu), potem liczy się dziesiąte pudło ze szczęściem
+local function licznikSzczescia(ile: number, zloto: number?)
 	local r = (ile - 1) % 10 + 1
-	e.lic.t.Text = if r == 10 then "5x LUCK!" else "5x LUCK IN " .. (10 - r)
-	U.ruch(e.lic.w, 0.25, { Size = UDim2.fromScale(r / 10, 1) })
-	e.lic.s.Scale = if r >= 9 then 1.25 else 1.08
+	U.zmienIkone(e.lic.i, if zloto then "i_gwiazda" else "i_koniczyna")
+	e.lic.w.BackgroundColor3 = if zloto then K.zolty else hex("#7BE07A")
+	if zloto then
+		e.lic.t.Text = if zloto == 0 then "GOLDEN CAT!" elseif zloto == 1 then "GOLDEN CAT NEXT!" else "GOLDEN CAT IN " .. zloto
+		U.ruch(e.lic.w, 0.25, { Size = UDim2.fromScale(clamp(1 - zloto / D.ZLOTE_PUDLO, 0.05, 1), 1) })
+	else
+		e.lic.t.Text = if r == 10 then "5x LUCK!" else "5x LUCK IN " .. (10 - r)
+		U.ruch(e.lic.w, 0.25, { Size = UDim2.fromScale(r / 10, 1) })
+	end
+	e.lic.s.Scale = if r >= 9 or (zloto and zloto <= 1) then 1.25 else 1.08
 	U.ruch(e.lic.s, 0.25, { Scale = 1 }, Enum.EasingStyle.Back)
 end
 
@@ -146,7 +158,7 @@ local function wygl(u) return u * u * (3 - 2 * u) end
 local function spr(u) return 1 - cos(u * pi * 2.6) * exp(-5 * u) end -- sprężynka do 1
 
 ------------------------------------------------------------------ pudła
-local kam = { poz = SC + V3(0, 8, 24), cel = SC + V3(0, 4.5, 0), pole = 50, obr = 0 }
+local kam = { poz = SC + V3(0, 8, 24), cel = SC + V3(0, 4.5, 0), pole = 50, obr = 0, prz = 0 }
 local function kamera(dt)
 	local a = kam.obr
 	local d = kam.poz - SC
@@ -154,7 +166,7 @@ local function kamera(dt)
 	-- wąski ekran: patrzymy z trochę dalszej odległości
 	local v = workspace.CurrentCamera.ViewportSize
 	local asp = v.X / max(1, v.Y)
-	return CFrame.lookAt(p, kam.cel), kam.pole * (if asp < 1.5 then 1.18 else 1)
+	return CFrame.lookAt(p, kam.cel) * ANG(0, 0, kam.prz), kam.pole * (if asp < 1.5 then 1.18 else 1)
 end
 local box -- { w, cf, id, dod = rzeczy pomocnicze }
 local function noweP(id: string, cf: CFrame, s: number?)
@@ -479,6 +491,73 @@ OTWARCIE.lodowka = function(b, r, kol)
 	e.pro.ImageTransparency = 0.62
 end
 
+------------------------------------------------------------------ inne wejścia i otwarcia
+-- losowane na zmianę ze stałymi, żeby to samo pudło nie grało w kółko tej samej scenki
+local INNE_W, INNE_O = {}, {}
+-- spada z góry, odbija się i robi salto
+function INNE_W.zrzut(b)
+	Dz.graj("spada", { tempo = 1.3 })
+	ruch(0.32, function(u) b.cf = CF(SC + V3(0, 27 * (1 - u * u), 0)) * ANG(0, u * 3, 0.3 * (1 - u)) end)
+	Dz.graj("laduj", { tempo = 0.9 })
+	tup(1)
+	ruch(0.44, function(u) b.cf = CF(SC + V3(0, 3 + sin(u * pi) * 6.5, 0)) * ANG(0, 3 * (1 - u), wygl(u) * pi * 2) * CF(0, -3, 0) end)
+	Dz.graj("drewno")
+	tup(0.6)
+	ruch(0.18, function(u) b.cf = CF(SC + V3(0, sin(u * pi) * 1.1, 0)) end)
+end
+-- wjeżdża z lewej jak po lodzie, hamuje i o mało się nie przewraca
+function INNE_W.slizg(b)
+	Dz.graj("wiatr", { tempo = 1.2 })
+	ruch(0.55, function(u, dt)
+		b.cf = CF(SC + V3(-21 * (1 - u) ^ 2, 0, 0)) * ANG(0, (1 - u) ^ 2 * -7, 0)
+		if rnd() < dt * 22 then E.pyl("kurz", b.cf.Position + V3(-2, 0.4, 1), { ile = 0.35 }) end
+	end)
+	Dz.graj("skrzyp", { tempo = 1.2 })
+	ruch(0.62, function(u)
+		local a = sin(min(1, u * 1.35) * pi) * 0.62 * (if u > 0.74 then 0 else 1)
+		b.cf = CF(SC + V3(3.2, 0, 0)) * ANG(0, 0, -a) * CF(-3.2, 0, 0)
+	end)
+	b.cf = CF(SC)
+	tup(0.8)
+	Dz.graj("drewno")
+end
+-- kręci się jak bączek i unosi, aż się rozleci
+function INNE_O.wir(b, r)
+	Dz.graj("narasta", { tempo = 1.25 })
+	local a = 0
+	ruch(0.95 + min(5, r) * 0.06, function(u, dt)
+		a += dt * (3 + u * u * 36)
+		b.cf = CF(SC + V3(0, u * u * 3.6, 0)) * ANG(sin(u * 22) * 0.1 * u, a, 0)
+		if rnd() < dt * 22 then E.pyl("kurz", SC + V3(cos(a) * 4.5, 0.5, sin(a) * 4.5), { ile = 0.4 }) end
+		Kam.wstrzasnij(0.1 + u * 0.6, 0.1)
+	end)
+end
+-- puchnie na trzy wdechy, aż nie wytrzyma
+function INNE_O.balon(b)
+	for i = 1, 3 do
+		Dz.graj("wdech", { tempo = 0.85 + i * 0.17, co = 0 })
+		ruch(0.26, function(u) b.f = 1 + (i - 1) * 0.14 + 0.14 * spr(u) end)
+		Kam.wstrzasnij(0.2 + i * 0.15, 0.12)
+		czekaj(0.07)
+	end
+	Dz.graj("skrzyp", { tempo = 1.7, co = 0 })
+	ruch(0.34, function(u)
+		b.f = 1.42 + sin(u * 62) * 0.06
+		b.cf = CF(SC + V3(sin(u * 80) * 0.2, 0, 0)) * ANG(0, 0, sin(u * 71) * 0.06)
+	end)
+end
+local INNE = { karton = { { "zrzut", "slizg" }, { "wir", "balon" } }, puszka = { { "zrzut", "slizg" }, { "balon", "wir" } }, zabawki = { { "slizg" }, { "balon" } }, sejf = { {}, { "wir" } }, kosmos = { {}, { "balon" } } }
+local ostatnieW, ostatnieO = {}, {}
+-- stałe pokazy pudła i te losowane; nigdy dwa razy z rzędu to samo
+local function pokaz(id: string, ktory: number, staly, inne, ostatnie)
+	local l = INNE[id] and INNE[id][ktory] or {}
+	local nr = rnd(0, #l)
+	if nr == ostatnie[id] then nr = (nr + 1) % (#l + 1) end
+	ostatnie[id] = nr
+	return if nr == 0 then staly[id] else inne[l[nr]]
+end
+local staleSceny = false -- pierwsze pudło w życiu zawsze dostaje swoją główną scenę
+
 ------------------------------------------------------------------ tablica szans
 local STOPNIE = { 2, 4, 9, 25, 60, 150, 500, 2500, 10000, 100000, 1000000 }
 local PROGI, BARWY = { 5, 20, 60, 400, 5000, 80000 }, { "#FFFFFF", "#7BE07A", "#4FB4FF", "#C77BFF", "#FFC23D", "#FF5FA8", "#FF9A2E" }
@@ -488,14 +567,34 @@ local function kolorSzansy(x: number, rz: string?): Color3
 	for i, g in PROGI do if x < g then s = i; break end end
 	return hex(BARWY[max(s, if rz then D.rzadkosci[rz].stopien else 1)])
 end
--- krok: funkcja wołana przy każdym skoku tablicy (numer, ile wszystkich, kolor)
-local function tablica(x: number, rz: string, krok: ((number, number, Color3) -> ())?)
+-- pudło podskakuje przy każdym skoku tablicy, coraz mocniej
+local function podskok(sila: number) if box then box.hopT, box.hopS = teraz, sila end end
+-- wielkość przedstawienia 1..7: decyduje szansa, a pierwszy taki kot w kolekcji dostaje scenę swojej rzadkości
+local function wielkosc(x): number
+	local s = 7
+	for i, g in PROGI do if x.szansa < g then s = i; break end end
+	local r = D.rzadkosci[D.koty[x.kot].rzadkosc].stopien
+	s = max(s, if x.nowy then r else min(r, 3))
+	return if x.war == 2 then max(s, 4) elseif x.war == 3 then max(s, 5) else s
+end
+local function barwaKota(x): Color3
+	if x.war == 2 then return hex("#FFC23D") elseif x.war == 3 then return hex("#FF7FC8") end
+	local r = D.koty[x.kot].rzadkosc
+	if r == "common" and e.tlA then return e.tlA:Lerp(Color3.new(1, 1, 1), 0.2) end -- zwykły kot zostaje w barwach swojego pudła, szarość gasiła scenę
+	return if r == "secret" then hex("#FF9A2E") else hex(D.rzadkosci[r].kolor)
+end
+-- krok: funkcja wołana przy każdym skoku tablicy (numer, ile wszystkich, kolor); wlk = wielkość przedstawienia
+local function tablica(x: number, rz: string, krok: ((number, number, Color3) -> ())?, wlk: number?)
 	e.znak.Position = UDim2.fromScale(0.5, ZN_Y)
 	e.znak.Visible = true
 	local lista = {}
 	for _, s in STOPNIE do if s < x * 0.8 then table.insert(lista, s) end end
 	table.insert(lista, x)
 	local ile = #lista
+	-- przy rzadkich tablica czasem staje, jakby to był koniec, a po chwili skacze dalej
+	local w = wlk or 1
+	local udaje = if w >= 5 and ile >= 6 and (w >= 6 or rnd() < 0.6) then rnd(4, ile - 2) else 0
+	e.halo.ImageTransparency, e.haloS.Scale = 1, 0.3
 	for i, s in lista do
 		local ost = i == ile
 		local txt = U.szansa(s)
@@ -512,11 +611,54 @@ local function tablica(x: number, rz: string, krok: ((number, number, Color3) ->
 		Dz.graj("skok", { tempo = 0.75 + i * 0.13, co = 0, glosnosc = 0.8 })
 		Kam.wstrzasnij(0.1 + i * 0.12, 0.14)
 		e.sw.Color, e.sw.Brightness = k, 0.7 + i * 0.1
+		-- cała scena rośnie razem z szansą: łuna za pudłem, tło, promienie, iskry, a od piątego skoku także brzegi ekranu
+		podskok(0.3 + i * 0.13)
+		e.halo.ImageColor3 = k
+		U.ruch(e.halo, 0.12, { ImageTransparency = max(0.18, 0.86 - i * 0.075) })
+		e.haloS.Scale = 0.3 + i * 0.075
+		U.ruch(e.haloS, 0.24, { Scale = 0.26 + i * 0.055 }, Enum.EasingStyle.Back)
+		if i >= 3 and e.tlA then
+			local m = min(0.62, (i - 2) * 0.11)
+			e.tloG.Color = ColorSequence.new(e.tlA:Lerp(k, m), e.tlB:Lerp(U.ciemniej(k, 0.55), m))
+			e.pro.ImageTransparency = max(0.3, 0.62 - i * 0.04)
+		end
+		if i >= 2 then
+			E.pyl("trafienie", SC + V3((rnd() - 0.5) * 7, 3 + rnd() * 4, 4), { skala = 0.5 + i * 0.07, kolor = k })
+			if i % 2 == 0 or ost then E.pyl("fala", SC + V3(0, 0.6, 0), { skala = 0.6 + i * 0.1, kolor = k }) end
+		end
+		if i >= 5 then B.ramka(k, min(0.85, (i - 4) * 0.17), 2) end
+		if box then box.drz = max(0, (i - 3) * 0.13) end
+		if ost and w >= 3 then B.pierscien(k, { y = ZN_Y, do_ = 900, gr = 18, czas = 0.4 }) end
 		if krok then krok(i, ile, k) end
-		if not ost then czekaj(if i < 3 then 0.16 else 0.16 + i * 0.045) end
+		if i == udaje then
+			-- „to już?” pudło opada, światło gaśnie, a potem wszystko rusza od nowa
+			if box then box.drz = 0 end
+			B.ramka(nil, 0)
+			U.ruch(e.halo, 0.4, { ImageTransparency = 0.92 })
+			Dz.graj("okno", { tempo = 0.6, co = 0 })
+			czekaj(0.62)
+			e.x5.TextColor3, e.x5.Text = K.bialy, "WAIT..."
+			Dz.graj("wdech", { tempo = 0.8, co = 0 })
+			if box then box.drz = 1.1 end
+			U.ruch(e.halo, 0.5, { ImageTransparency = 0.4 })
+			ruch(0.55, function(u) kam.pole = 50 - 5 * u; Kam.wstrzasnij(0.2 + u * 0.7, 0.1) end)
+			e.x5.Text = ""
+			Kam.kop(5)
+			kam.pole = 50
+		elseif not ost then
+			czekaj(if i < 3 then 0.16 else 0.16 + i * 0.04)
+		end
 	end
-	-- chwila ciszy, zanim pokażemy kota
-	czekaj(0.12 + ile * 0.05)
+	-- chwila ciszy, zanim pokażemy kota; przy rzadkich bije serce
+	if w >= 4 then
+		for i = 1, min(3, w - 3) do
+			Dz.graj("bum", { tempo = 0.55, glosnosc = 0.55, co = 0 })
+			podskok(0.5 + i * 0.12)
+			ruch(0.3, function(u) kam.pole = 50 - 1.6 * (i - 1) - 1.6 * wygl(u) end)
+		end
+	else
+		czekaj(0.1 + ile * 0.03)
+	end
 	return ile
 end
 
@@ -525,11 +667,32 @@ end
 local WYS = { 9, 9.3, 9.8, 10.5, 11.3, 12, 12.8 }
 local SZER = { 12, 12.5, 13, 14, 15, 17, 21 }
 local kot
+-- kot czeka za tłem sceny: jego siatki wczytują się, zanim przyjdzie chwila odsłony
+local gotowy
+local function przygotuj(x)
+	if gotowy then gotowy:zniszcz() end
+	local k = Kot.nowy(x.kot, { war = x.war, skala = 2, rodzic = scena, klip = "idle", model = true })
+	k.klucz = x.kot .. x.war
+	local wys, szer = k:granice()
+	local s = D.rzadkosci[D.koty[x.kot].rzadkosc].stopien
+	k.docel = min(WYS[s] / wys, SZER[s] / szer)
+	k.wys = wys * k.docel
+	k:krok(0, CF(SC + V3(0, 6, -124)) * ANG(0, pi, 0))
+	gotowy = k
+	task.spawn(M.wczytaj, M.nazwyKota("koty", x.kot))
+end
+local function wezKota(x)
+	if not gotowy or gotowy.klucz ~= x.kot .. x.war then przygotuj(x) end
+	local k = gotowy
+	gotowy = nil
+	return k
+end
 local function schowajNapisy()
 	e.znak.Visible, e.nazwa.Text, e.rzad.Text, e.umie.Text, e.now.Visible, e.x5.Text, e.dal.Visible = false, "", "", "", false, "", false
 	e.jeszcze.b.Visible = false
 	e.now.Text = "NEW!"
 	e.halo.ImageTransparency = 1
+	e.rzadG.Enabled, e.rzad.MaxVisibleGraphemes, e.x5.TextColor3 = false, -1, hex("#9CF58C")
 	for _, c in e.gwr:GetChildren() do if c:IsA("GuiObject") then c:Destroy() end end
 end
 local RZAD_POZ = UDim2.new(0.5, 0, 1, -112)
@@ -593,116 +756,253 @@ local function zlacz(x, kol: Color3)
 	fajerwerki(5, 0.14)
 	czekaj(0.3)
 end
+-- wielkie słowo na ekranie; przy najrzadszych wbija się litera po literze
+local function slowo(txt: string, kol: Color3, y: number, wlk: number, tecza: boolean)
+	e.rzad.Text, e.rzad.TextColor3, e.rzadG.Enabled = txt, if tecza then K.bialy else kol, tecza
+	e.rzad.Position = UDim2.fromScale(0.5, y)
+	local w = min(3.4, 1000 / (26 * #txt)) -- długie słowa mieszczą się na ekranie
+	if tecza then
+		-- pole napisu ma szerokość ekranu, więc cała tęcza musi się zmieścić na samych literach
+		local f = clamp(24 * #txt / max(1, gui.AbsoluteSize.X / U.skala - 60), 0.1, 0.9)
+		local l = { ColorSequenceKeypoint.new(0, hex("#FF6B8B")) }
+		for i, h in { "#FF6B8B", "#FFC83D", "#6BE585", "#4FC3FF", "#D08CFF" } do table.insert(l, ColorSequenceKeypoint.new(0.5 - f / 2 + f * (i - 1) / 4, hex(h))) end
+		table.insert(l, ColorSequenceKeypoint.new(1, hex("#D08CFF")))
+		e.rzadG.Color = ColorSequence.new(l)
+	end
+	if wlk >= 6 then
+		e.rzadS.Scale = w
+		for i = 1, #txt do
+			e.rzad.MaxVisibleGraphemes = i
+			e.rzadS.Scale = w * 1.12
+			U.ruch(e.rzadS, 0.08, { Scale = w })
+			Dz.graj("stempel", { tempo = 0.7 + i * 0.05, co = 0 })
+			Kam.wstrzasnij(0.7, 0.08)
+			ruch(0.075, function() end)
+		end
+		e.rzad.MaxVisibleGraphemes = -1
+	else
+		e.rzadS.Scale = w * 1.8
+		U.ruch(e.rzadS, 0.2, { Scale = w }, Enum.EasingStyle.Back)
+		Dz.graj("stempel", { tempo = 0.7 })
+	end
+end
+-- odsłona. Wielkość 1–2: pudło pęka i kot wyskakuje; 3: krótkie wstrzymanie oddechu; 4: słowo na cały ekran i kot z nieba;
+-- 5–7: ciemność, słup światła, czarna sylwetka i dopiero potem kolor
 local function pokazKota(x, b, stop: number)
 	local k = D.koty[x.kot]
 	local r = D.rzadkosci[k.rzadkosc]
-	local kol = if k.rzadkosc == "secret" then hex("#FF9A2E") else hex(r.kolor)
-	local rzadki = x.szansa >= 60
-	local wielki = r.stopien >= 4 or x.szansa >= 400 -- wielkie wejście: najpierw słowo na cały ekran, potem kot z nieba
-	if rzadki then
-		-- wszystko staje, tablica znika, potem wybucha kolorem
-		H.pasy(70, 0.2)
-		Dz.graj("cisza")
-		U.ruch(e.znakS, 0.16, { Scale = 0 })
-		ruch(0.5 + min(0.9, stop * 0.075), function(u) kam.pole = 50 - 13 * wygl(u); e.blask.ImageTransparency = 0.25 + u * 0.6; e.tlo.BackgroundColor3 = Color3.new(1, 1, 1):Lerp(hex("#3A2147"), u) end)
-	end
-	e.tlo.BackgroundColor3 = Color3.new(1, 1, 1)
-	H.blysk(if rzadki then kol else Color3.new(1, 1, 1), if rzadki then 0.6 else 0.3, if rzadki then 1 else 0.7)
-	Kam.wstrzasnij(0.8 + stop * 0.25, 0.4)
-	Kam.kop(5 + stop)
-	E.pyl("wybuch", SC + V3(0, 5, 0), { skala = 1.2 + stop * 0.12, kolor = kol })
-	E.pyl("fala", SC + V3(0, 0.6, 0), { skala = 1.2 + stop * 0.15, kolor = kol })
-	if rzadki then E.pyl("gwiazdozbior", SC + V3(0, 6, 0), { kolor = kol, skala = 1.2 }); E.pyl("swiatlo", SC + V3(0, 6, 0), { skala = 1.6, kolor = kol }) end
-	Dz.graj(if x.szansa >= 5000 then "fanfara4" elseif x.szansa >= 400 then "fanfara3" elseif x.szansa >= 20 then "fanfara2" else "fanfara1")
-	e.tloG.Color = ColorSequence.new(kol, U.ciemniej(kol, 0.55))
-	if kot then kot:zniszcz(); kot = nil end
-	if b then usunP(b); box = nil end
-	-- poświata w kolorze rzadkości, mocniejsza przy rzadszych
-	e.halo.ImageColor3 = if x.war == 2 then hex("#FFE27A") else kol:Lerp(Color3.new(1, 1, 1), 0.35)
-	e.halo.ImageTransparency = 0.72 - r.stopien * 0.08
-	e.haloS.Scale = 0.2
-	U.ruch(e.haloS, 0.45, { Scale = 0.72 + r.stopien * 0.045 }, Enum.EasingStyle.Back)
-	if wielki then
-		e.rzad.Text, e.rzad.TextColor3 = (if x.war > 1 then D.odmiany[x.war].nazwa .. " " else "") .. r.nazwa .. "!", kol
-		e.rzad.Position = UDim2.fromScale(0.5, 0.45)
-		local w = min(3.4, 1000 / (26 * #e.rzad.Text)) -- długie słowa mieszczą się na ekranie
-		e.rzadS.Scale = w * 1.7
-		U.ruch(e.rzadS, 0.2, { Scale = w }, Enum.EasingStyle.Back)
-		Dz.graj("stempel", { tempo = 0.7 })
-		ruch(0.62, function(u, dt) e.rzad.Rotation = sin(u * 34) * 3 * (1 - u); kam.pole = 37 + 8 * wygl(u) end)
-		e.rzad.Rotation = 0
-	end
-	kot = Kot.nowy(x.kot, { war = x.war, skala = 2, rodzic = scena, klip = "idle" })
-	local wys, szer = kot:granice()
-	kot.docel = min(WYS[r.stopien] / wys, SZER[r.stopien] / szer)
-	kot:klip(if wielki then "spadanie" else "skok", { od = 1 })
-	Dz.graj("miau", { tempo = if (k.skala or 1) > 1.2 then 0.72 else 0.95 + rnd() * 0.25 })
-	local t0, ob, lad = teraz, pi, false
-	local lot = if wielki then 0.42 else 0.62
-	local kat = if wielki then 0.6 elseif rzadki then 0.35 else 0
+	local wlk, kol = wielkosc(x), barwaKota(x)
+	local kolR = if k.rzadkosc == "secret" then hex("#FF9A2E") else hex(r.kolor)
+	local wielki, cien, tecza = wlk >= 4, wlk >= 5, x.war == 3
+	local haslo = (if x.war > 1 then D.odmiany[x.war].nazwa .. (if r.stopien >= 4 then " " else "!") else "") .. (if x.war == 1 or r.stopien >= 4 then r.nazwa .. "!" else "")
+	kam.zbliz = 0
+	if cien then chron, pomin, szybko = true, false, false end
+	if kot then kot:zniszcz() end
+	kot = wezKota(x)
+	local wys = kot.wys
+	-- fazy: czeka → (cien) → lot → stoi
+	local faza, t0, lot, lad = "czeka", teraz, 0.62, false
+	local kat = if cien then 0.75 elseif wielki then 0.6 elseif wlk == 3 then 0.35 else 0
+	local CIENC = 1.05 + wlk * 0.05
 	kolejka.kot = function(dt)
-		if not kot then return end
+		if not kot or faza == "czeka" then return end
 		local t = teraz - t0
-		local y, m
-		if t < lot then
+		local y, m, ob = 0, 1, pi
+		local off = CFrame.identity
+		if faza == "cien" then
+			-- sylwetka rośnie w słupie światła i coraz wolniej się obraca
+			local u = min(1, t / CIENC)
+			m = 0.08 + 0.62 * wygl(min(1, u * 1.25))
+			y, ob = 0.3 + 1.7 * wygl(u) + sin(teraz * 5) * 0.12, pi + (1 - u) ^ 2 * 6.28 * 2.4
+		elseif t < lot then
 			local u = t / lot
-			if wielki then
-				y, m, ob = 30 * (1 - u * u), 1, pi
+			if faza == "zgory" then
+				y = 30 * (1 - u * u)
+			elseif faza == "wyskok" then
+				y, m = 2 * (1 - u) + sin(u * pi) * 5, 0.7 + 0.3 * spr(min(1, u * 1.1))
 			else
 				y, m = sin(u * pi) * 7 + (1 - u) * 3, min(1, u * 2.4)
 				ob = pi + (1 - u) * 6.28 * 2
 			end
 		else
-			y, m = 0, 1
-			ob = pi + sin((t - lot) * 0.9) * 0.42
+			local q = t - lot
+			ob = pi + sin(q * 0.9) * 0.42
 			if not lad then
 				lad = true
 				kot:klip("wiwat")
 				E.pyl("kurz", SC + V3(0, 0.4, 0), { skala = if wielki then 2.6 else 1.6 })
-				Kam.wstrzasnij(if wielki then 2 else 0.5, if wielki then 0.5 else 0.2)
+				Kam.wstrzasnij(if wielki then 1.4 + wlk * 0.15 else 0.5, if wielki then 0.5 else 0.2)
 				Dz.graj("laduj")
 				if wielki then
-					Dz.graj("bum", { tempo = 0.8 })
+					Dz.graj("bum", { tempo = 0.8, co = 0 })
+					Kam.kop(-4)
 					E.pyl("fala", SC + V3(0, 0.6, 0), { skala = 2.2, kolor = kol })
 					E.pyl("wybuch", SC + V3(0, 1, 0), { skala = 1.6, kolor = kol })
+					B.konfetti(min(4, wlk - 2), if x.war == 2 then kol else nil)
 				end
 			end
-			-- lądowanie: przysiad i sprężynka
-			local q = t - lot
+			-- lądowanie: przysiad i sprężynka, potem popis
 			if q < 0.5 then m = 1 + sin(q * 20) * exp(-q * 9) * -0.16 end
+			if not kot.popisany and q > (if x.gw and x.gw > 0 then 2.4 else 0.75) then kot.popisany = true; B.popis(kot, wys) end
+			local mp
+			off, mp = B.popisKrok(kot, dt)
+			m *= mp
 		end
 		if kot.podbicie then
 			local q = teraz - kot.podbicie
 			if q < 0.7 then m *= 1 + sin(min(1, q / 0.16) * pi / 2) * exp(-q * 5) * 0.45 end
 		end
 		kot:skaluj(m * kot.docel)
-		kot:krok(dt, CF(SC + V3(0, y, 0)) * ANG(0, ob, 0))
-		-- kamera okrąża rzadkiego kota i wraca na przód
-		local a = min(1, t / 1.5)
-		kam.obr = kat * (1 - a) ^ 3 + sin(t * 0.55) * 0.06
-		if x.war == 2 and rnd() < dt * 6 then E.pyl("zloto", SC + V3((rnd() - 0.5) * 6, 2 + rnd() * 6, 2)) end
-		if x.war == 3 then e.halo.ImageColor3 = Color3.fromHSV(teraz * 0.35 % 1, 0.5, 1) end
+		kot:krok(dt, CF(SC + V3(0, y, 0)) * off * ANG(0, ob, 0))
+		if faza ~= "cien" then
+			-- kamera okrąża rzadkiego kota i wraca na przód
+			local a = min(1, t / 1.6)
+			kam.obr = kat * (1 - a) ^ 3 + sin(t * 0.55) * 0.06
+			if x.war == 2 and rnd() < dt * 9 then E.pyl("zloto", SC + V3((rnd() - 0.5) * 7, 1 + rnd() * 8, 2)) end
+			if tecza then
+				local h = teraz * 0.35 % 1
+				e.halo.ImageColor3 = Color3.fromHSV(h, 0.5, 1)
+				e.tloG.Color = ColorSequence.new(Color3.fromHSV(h, 0.55, 1), Color3.fromHSV((h + 0.22) % 1, 0.75, 0.7))
+			end
+		end
 	end
+	local function start(f: string, czas: number, klip: string)
+		faza, t0, lot = f, teraz, czas
+		kot:klip(klip, { od = 1 })
+	end
+	local function tlem()
+		e.tlo.BackgroundColor3 = Color3.new(1, 1, 1)
+		e.tloG.Color = ColorSequence.new(kol, U.ciemniej(kol, 0.55))
+		e.pro.ImageTransparency = max(0.25, 0.62 - wlk * 0.05)
+		e.halo.ImageColor3 = if x.war == 2 then hex("#FFE27A") else kol:Lerp(Color3.new(1, 1, 1), 0.35)
+		e.halo.ImageTransparency = max(0.1, 0.72 - wlk * 0.09)
+		e.haloS.Scale = 0.2
+		U.ruch(e.haloS, 0.45, { Scale = 0.72 + wlk * 0.045 }, Enum.EasingStyle.Back)
+	end
+	local fanf = if wlk >= 6 then "fanfara4" elseif wlk == 5 then "fanfara3" elseif wlk >= 3 then "fanfara2" else "fanfara1"
 	kam.cel = SC + V3(0, 4.7, 0)
-	local p0 = kam.pole
-	ruch(0.4, function(u) kam.pole = p0 + (54 - p0) * wygl(u) end)
+	U.ruch(e.znakS, 0.16, { Scale = 0 })
+	e.x5.Text = ""
+	if cien then
+		-- 1. wszystko gaśnie
+		H.pasy(70, 0.2)
+		Dz.graj("cisza")
+		B.ramka(nil, 0)
+		if b then b.drz, b.krok = 0, nil end
+		U.ruch(e.halo, 0.2, { ImageTransparency = 1 })
+		local p0 = kam.pole
+		ruch(0.4, function(u)
+			B.ciemno(u)
+			kam.pole = p0 + (45 - p0) * wygl(u)
+			e.blask.ImageTransparency = 0.25 + u * 0.75
+			e.tlo.BackgroundColor3 = Color3.new(1, 1, 1):Lerp(hex("#24122F"), u)
+		end)
+		if wlk >= 7 then
+			-- sam środek nocy: otwiera się dwoje oczu, rozgląda się i mruga
+			e.rogi.Visible = false
+			ruch(0.25, function(u) B.noc(u); B.oczy(0, 0) end)
+			Dz.graj("miau", { tempo = 0.45, glosnosc = 1.2, co = 0 })
+			ruch(0.3, function(u) B.oczy(spr(u), 0) end)
+			ruch(0.36, function(u) B.oczy(1, -wygl(min(1, u * 2))) end)
+			ruch(0.42, function(u) B.oczy(1, -1 + 2 * wygl(min(1, u * 1.8))) end)
+			ruch(0.3, function(u) B.oczy(abs(cos(u * pi)), 1 - wygl(u)) end)
+			Dz.graj("narasta", { tempo = 1.3 })
+			ruch(0.34, function(u) B.oczy(1, 0, 1 + u * u * 1.7); Kam.wstrzasnij(u, 0.1) end)
+			B.oczy(0, 0)
+			B.noc(0)
+			e.rogi.Visible = true
+		end
+		-- 2. pudło pęka, bucha słup światła, a w nim rośnie czarny kształt
+		if b then B.pekniecie(b, 3) usunP(b); box = nil end
+		B.ciemno(0.55)
+		H.blysk(kol, 0.35, 0.8)
+		B.pierscien(kol, { gr = 40 })
+		B.slup(kol, 4.4)
+		Kam.wstrzasnij(1.5, 0.35)
+		Kam.kop(7)
+		E.pyl("wybuch", SC + V3(0, 4, 0), { skala = 1.3, kolor = kol })
+		E.pyl("fala", SC + V3(0, 0.6, 0), { skala = 2, kolor = kol })
+		Dz.graj("bum", { tempo = 0.6, co = 0 })
+		Dz.graj("narasta", { tempo = 0.85, co = 0 })
+		e.sw.Color, e.sw.Brightness = kol, 1.2
+		e.halo.ImageColor3, e.haloS.Scale, e.halo.ImageTransparency = kol, 0.5, 0.35
+		B.cien(kot, kol)
+		start("cien", 1, "idle")
+		B.ramka(kol, 0.7, 4)
+		local ff = 0
+		ruch(CIENC, function(u, dt)
+			kam.pole = 45 - 8 * wygl(u)
+			kam.prz = sin(u * pi * 3) * 0.02 * u
+			e.haloS.Scale = 0.5 + u * 0.5
+			Kam.wstrzasnij(0.15 + u * 0.8, 0.1)
+			ff += dt
+			if ff > 0.13 then
+				ff = 0
+				E.pyl("fala", SC + V3(0, 0.5, 0), { skala = 0.9 + u, kolor = kol:Lerp(Color3.new(1, 1, 1), rnd() * 0.6) })
+				E.pyl("gwiazdki", SC + V3((rnd() - 0.5) * 9, 1, 1), { skala = 1.6, ile = 1.5, kolor = if tecza then Color3.fromHSV(rnd(), 0.5, 1) else kol, kier = V3(0, 1, 0) })
+			end
+		end)
+		-- 3. mgnienie bezruchu
+		B.slupNa(0.8)
+		B.ramka(nil, 0)
+		ruch(0.16, function() end)
+		-- 4. BUM
+		kam.prz = 0
+		B.cien(kot, nil)
+		B.slupNa(11, true)
+		tlem()
+		B.bum(kol, wlk)
+		Dz.graj(fanf, { co = 0 })
+		Dz.graj("miau", { tempo = if (k.skala or 1) > 1.2 then 0.72 else 1 })
+		start("wyskok", if wlk >= 6 then 0.75 else 0.62, "skok")
+		if wlk >= 6 then B.deszcz(if wlk >= 7 then 7 else 4, kol, tecza or wlk >= 7) end
+		task.spawn(slowo, haslo, kol, 0.77, wlk, tecza)
+		local p1 = kam.pole
+		ruch(0.55, function(u) kam.pole = p1 + (54 - p1) * wygl(u) end)
+		chron = false
+		ruch(if wlk >= 6 then 0.8 else 0.45, function(u) e.rzad.Rotation = sin(u * 30) * 2.4 * (1 - u) end)
+		e.rzad.Rotation = 0
+	else
+		if wlk >= 3 then
+			-- krótki wdech przed wybuchem
+			if wielki then H.pasy(70, 0.2); Dz.graj("cisza") end
+			Dz.graj("wdech", { tempo = 1.3 })
+			B.ramka(nil, 0)
+			local p0 = kam.pole
+			ruch(if wielki then 0.42 else 0.22, function(u) B.ciemno(u * (if wielki then 0.9 else 0.5)); kam.pole = p0 + (39 - p0) * wygl(u); e.blask.ImageTransparency = 0.25 + u * 0.6 end)
+		end
+		if b then B.pekniecie(b, wlk) usunP(b); box = nil end
+		tlem()
+		B.bum(kol, wlk)
+		if x.nowy or wlk >= 3 then B.konfetti(if wlk >= 3 then 2 else 1, if x.war == 2 then kol else nil) end
+		Dz.graj(fanf, { co = 0 })
+		Dz.graj("miau", { tempo = if (k.skala or 1) > 1.2 then 0.72 else 0.95 + rnd() * 0.25 })
+		if wielki then
+			slowo(haslo, kol, 0.45, wlk, tecza)
+			ruch(0.55, function(u) e.rzad.Rotation = sin(u * 34) * 3 * (1 - u); kam.pole = 39 + 8 * wygl(u) end)
+			e.rzad.Rotation = 0
+		end
+		start(if wielki then "zgory" else "skok", if wielki then 0.42 else 0.62, if wielki then "spadanie" else "skok")
+		local p0 = kam.pole
+		ruch(0.4, function(u) kam.pole = p0 + (54 - p0) * wygl(u) end)
+	end
 	if wielki then
 		U.ruch(e.rzad, 0.24, { Position = RZAD_POZ })
 		U.ruch(e.rzadS, 0.24, { Scale = 1 })
 		czekaj(0.1)
 	end
-	if rzadki then H.pasy(0, 0.4) end
+	if wlk >= 3 then H.pasy(0, 0.4) end
 	-- tablica z szansą wraca mała, nad głową kota
 	e.znak.Position = UDim2.fromScale(0.5, 0.078)
 	U.ruch(e.znakS, 0.22, { Scale = 0.62 }, Enum.EasingStyle.Back)
 	e.nazwa.Text = (if x.war > 1 then D.odmiany[x.war].nazwa .. " " else "") .. string.upper(k.nazwa)
-	e.nazwa.TextColor3 = if x.war == 2 then K.zolty elseif x.war == 3 then hex("#FF9AC4") else K.bialy
+	e.nazwa.TextColor3 = if x.war == 2 then K.zolty elseif tecza then hex("#FF9AC4") else K.bialy
 	e.nazwaS.Scale = 2
 	U.ruch(e.nazwaS, 0.2, { Scale = 1 }, Enum.EasingStyle.Back)
 	Dz.graj("stempel")
-	if x.szansa >= 150 then fajerwerki(if x.szansa >= 5000 then 26 elseif x.szansa >= 400 then 15 else 8, 0.17) end
+	if wlk >= 4 then fajerwerki(if wlk >= 6 then 30 elseif wlk == 5 then 16 else 7, 0.17) end
 	czekaj(0.16)
-	e.rzad.Text, e.rzad.TextColor3, e.rzad.Position = r.nazwa, kol, RZAD_POZ
+	e.rzad.Text, e.rzad.TextColor3, e.rzad.Position, e.rzadG.Enabled = r.nazwa, kolR, RZAD_POZ, false
 	e.umie.Position, e.umie.TextColor3 = UDim2.new(0.5, 0, 1, -74), K.bialy
 	if x.nowy then
 		e.umie.Text = k.umie
@@ -724,7 +1024,12 @@ end
 
 ------------------------------------------------------------------ całość
 local function sprzataj()
+	chron = false
+	B.czysc()
+	kam.prz, kam.zbliz = 0, 0
+	if e.rogi then e.rogi.Visible = gui.Visible end
 	if kot then kot:zniszcz(); kot = nil end
+	if gotowy then gotowy:zniszcz(); gotowy = nil end
 	if box then usunP(box); box = nil end
 	for _, q in O.male or {} do usunP(q) end
 	O.male = nil
@@ -736,7 +1041,9 @@ end
 local function tlo(id: string)
 	local t = TLA[id]
 	e.pro.ImageTransparency = 0.62
-	e.tloG.Color = ColorSequence.new(hex(t[1]), hex(t[2]))
+	e.tlo.BackgroundColor3 = Color3.new(1, 1, 1)
+	e.tlA, e.tlB = hex(t[1]), hex(t[2])
+	e.tloG.Color = ColorSequence.new(e.tlA, e.tlB)
 	e.podl.Color, e.podl2.Color = hex(t[3]), hex(t[4])
 	Sc.pokaz(id, SC, scena)
 	e.sw.Color, e.sw.Brightness = Color3.new(1, 1, 1), 0.7
@@ -751,22 +1058,27 @@ local function liczniki(w)
 	O.ksiega = w.ksiega
 	e.ks.f.Visible, e.lic.f.Visible = w.ksiega ~= nil, w.licznik ~= nil
 	if w.ksiega then licznikKsiegi(w.ksiega - nowe) end
-	if w.licznik then licznikSzczescia(w.licznik) end
+	if w.licznik then licznikSzczescia(w.licznik, w.zloto) end
 end
 local function jedno(w)
 	local x = w.koty[1]
 	local s = D.skrzynki[w.pudlo]
 	tlo(s.id)
 	liczniki(w)
+	przygotuj(x)
 	box = noweP(s.id, CF(SC + V3(0, 90, 0)), SKALA_P[s.id] or 1.05)
 	-- wysokie sceny: kamera patrzy wyżej, żeby tablica z szansą nie zasłaniała pudła
 	if s.id == "lodowka" or s.id == "bomba" then kam.cel = SC + V3(0, 6.9, 0) end
-	WEJSCIE[s.id](box)
+	local wejdz = if staleSceny then WEJSCIE[s.id] else pokaz(s.id, 1, WEJSCIE, INNE_W, ostatnieW)
+	wejdz(box)
+	box.cf = if s.id == "bomba" then box.cf else CF(box.cf.Position) * (if s.id == "lodowka" then box.cf.Rotation else CFrame.identity)
 	if x.x5 then e.x5.Text = "10th BOX: 5x LUCK!"; Dz.graj("szczescie"); E.pyl("leczenie", SC + V3(0, 7, 1), { skala = 1.8, ile = 3 }) end
 	local rz = D.koty[x.kot].rzadkosc
-	local st = tablica(x.szansa, rz)
-	OTWARCIE[s.id](box, st, kolorSzansy(x.szansa, rz))
-	e.x5.Text = ""
+	local wlk = wielkosc(x)
+	local st = tablica(x.szansa, rz, nil, wlk)
+	box.drz, kam.zbliz = (if wlk >= 4 then 0.15 + wlk * 0.06 else 0), if wlk >= 4 then 2.2 else 0
+	local otworz = if staleSceny then OTWARCIE[s.id] else pokaz(s.id, 2, OTWARCIE, INNE_O, ostatnieO)
+	otworz(box, st, kolorSzansy(x.szansa, rz))
 	pokazKota(x, box, st)
 end
 -- wiele pudeł naraz: rządek, seria wybuchów, karty, a na koniec najrzadszy kot osobno
@@ -801,6 +1113,7 @@ local function wiele(w)
 	for i, x in w.koty do if x.szansa > w.koty[naj].szansa then naj = i end end
 	-- najrzadszy kot siedzi w pudle, które nie chce się otworzyć: na jego karcie stoi „?”, a potem ma własną scenę
 	local osobno = w.koty[naj].szansa >= 60 or (w.koty[naj].nowy and w.koty[naj].szansa >= 16)
+	if osobno then przygotuj(w.koty[naj]) end
 	for i, x in w.koty do
 		local b = O.male[i]
 		local k = D.koty[x.kot]
@@ -872,18 +1185,10 @@ local function wiele(w)
 		box.f, box.cf = 1, CF(SC)
 		tup(1)
 		Dz.graj("laduj", { tempo = 0.8 })
-		local ud, sila = -9, 0
-		box.puk = function(i) ud, sila = teraz, 0.35 + i * 0.1 end
-		box.krok = function(t)
-			local q = t - ud
-			local a = sila * exp(-q * 7)
-			box.cf = CF(SC + V3(0, abs(sin(q * 15)) * a * 1.5, 0)) * ANG(0, 0, sin(q * 40) * a * 0.16)
-		end
 	end
-	local st = tablica(x.szansa, rz, function(i, _, kol)
-		if box.puk then box.puk(i) end
-		E.pyl("trafienie", SC + V3((rnd() - 0.5) * 6, 3 + rnd() * 4, 4), { skala = 0.6 + i * 0.06, kolor = kol })
-	end)
+	local wlk = wielkosc(x)
+	local st = tablica(x.szansa, rz, nil, wlk)
+	box.drz, kam.zbliz = (if wlk >= 4 then 0.15 + wlk * 0.06 else 0), if wlk >= 4 then 2.2 else 0
 	if s.id ~= "bomba" then box.krok = nil; box.cf = CF(SC) end
 	OTWARCIE[s.id](box, st, kolorSzansy(x.szansa, rz))
 	pokazKota(x, box, st)
@@ -962,13 +1267,15 @@ local function barwaR(x): Color3
 	local d = U.rzeczP(x.rzecz)
 	return if d.rzadkosc == "secret" then hex("#FF9A2E") else hex(D.rzadkosci[d.rzadkosc].kolor)
 end
-local function pokazRzecz(x, q, stop: number, od: Vector3)
+local function pokazRzecz(x, q, _stop: number, od: Vector3)
 	local d = U.rzeczP(x.rzecz)
 	local r, kol = D.rzadkosci[d.rzadkosc], barwaR(x)
-	local wielki = r.stopien >= 5
-	H.blysk(kol, if x.szansa >= 25 then 0.55 else 0.3, if x.szansa >= 25 then 0.95 else 0.7)
-	Kam.wstrzasnij(0.6 + stop * 0.25, 0.4)
-	Kam.kop(4 + stop)
+	local wlk = if x.nowy then r.stopien else 1
+	for i, g in PROGI do if x.szansa >= g then wlk = max(wlk, i + 1) end end
+	local wielki = wlk >= 5
+	B.bum(kol, wlk, { poz = od + V3(0, 2, 0) })
+	if x.nowy or wlk >= 3 then B.konfetti(min(4, wlk)) end
+	if wlk >= 6 then B.deszcz(4, kol) end
 	Dz.graj(if x.szansa >= 5000 then "fanfara4" elseif x.szansa >= 400 then "fanfara3" elseif x.szansa >= 20 then "fanfara2" else "fanfara1")
 	e.tloG.Color = ColorSequence.new(kol, U.ciemniej(kol, 0.55))
 	e.sw.Color, e.sw.Brightness = kol:Lerp(BIEL, 0.6), 0.4
@@ -993,14 +1300,11 @@ local function pokazRzecz(x, q, stop: number, od: Vector3)
 	end }
 	E.pyl("gwiazdozbior", SC + V3(0, 5, 2), { skala = 0.6 + r.stopien * 0.07, ile = 0.5, kolor = kol })
 	if wielki then
-		e.rzad.Text, e.rzad.TextColor3, e.rzad.Position = r.nazwa .. "!", kol, UDim2.fromScale(0.5, 0.45)
-		local ws = min(3.4, 1000 / (26 * #e.rzad.Text))
-		e.rzadS.Scale = ws * 1.7
-		U.ruch(e.rzadS, 0.2, { Scale = ws }, Enum.EasingStyle.Back)
-		Dz.graj("stempel", { tempo = 0.7 })
+		slowo(r.nazwa .. "!", kol, 0.45, wlk, false)
 		ruch(0.7, function(u) e.rzad.Rotation = sin(u * 34) * 3 * (1 - u) end)
 		e.rzad.Rotation = 0
 		U.ruch(e.rzadS, 0.24, { Scale = 1 })
+		U.ruch(e.rzad, 0.24, { Position = RZAD_POZ })
 	end
 	local p0, c0, f0 = kam.poz, kam.cel, kam.pole
 	ruch(0.4, function(u) local s = wygl(u); kam.poz, kam.cel, kam.pole = p0:Lerp(SC + V3(0, 6.6, 29), s), c0:Lerp(SC + V3(0, 5, 6), s), f0 + (47 - f0) * s end)
@@ -1140,6 +1444,8 @@ function O.pokaz(w, o)
 	if O.trwa then return end
 	o = o or {}
 	O.trwa, O.auto = true, o.auto
+	staleSceny = o.pierwsze == true
+	B.zaslona(hex(TLA[if w.polka then "polka" else D.skrzynki[w.pudlo].id][2]), not Sc.byla(if w.polka then "polka" else D.skrzynki[w.pudlo].id))
 	gui.Visible = true
 	scena.Parent = workspace
 	e.siatka.Visible = true
@@ -1187,9 +1493,16 @@ function O.krok(dt: number)
 	-- przód pudła patrzy na gracza
 	if box then
 		if box.krok then box.krok(teraz, dt) end
-		M.ustaw(box.w, box.cf * TYL)
+		local cfp = box.cf
+		if box.hopS then -- podskok przy skoku tablicy
+			local q = teraz - box.hopT
+			local a = box.hopS * exp(-q * 7)
+			cfp = CF(0, abs(sin(q * 15)) * a * 1.5, 0) * cfp * ANG(0, 0, sin(q * 40) * a * 0.16)
+		end
+		if (box.drz or 0) > 0 then cfp *= CF(sin(teraz * 83) * box.drz * 0.07, 0, 0) * ANG(sin(teraz * 61) * box.drz * 0.02, 0, sin(teraz * 73) * box.drz * 0.03) end
+		M.ustaw(box.w, cfp * TYL)
 		if box.f then -- pudło rosnące na środek sceny
-			local c0 = box.cf * TYL
+			local c0 = cfp * TYL
 			for _, c in box.w.cz do
 				local r = c0:ToObjectSpace(c.p.CFrame)
 				c.p.CFrame = c0 * CF(r.Position * box.f) * r.Rotation
@@ -1218,6 +1531,8 @@ function O.krok(dt: number)
 		end
 	end
 	if kolejka.kot then kolejka.kot(dt) end
+	if (kam.zbliz or 0) > 0 then kam.pole = max(41, kam.pole - kam.zbliz * dt) end
+	B.krok(dt)
 	e.pro.Rotation = teraz * 14
 	e.halo.Rotation = teraz * 22
 	if e.dal.Visible then e.dal.TextTransparency = 0.25 + 0.25 * sin(teraz * 5) end
@@ -1225,6 +1540,7 @@ end
 function O.buduj()
 	budujScene()
 	budujGui()
+	B.buduj(gui, scena, SC)
 end
 O.klatki = klatki
 O.SC = SC

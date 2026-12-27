@@ -29,6 +29,7 @@ D.odmiany = {
 	{ id = "teczowy", nazwa = "RAINBOW", moc = 5, szansa = 200 },
 }
 D.GWIAZDKA = 1.6 -- każda gwiazdka mnoży moc
+D.ZLOTE_PUDLO = 7 -- siódme pudło w życiu gracza zawsze daje złotego kota; gra pokazuje odliczanie
 D.GWIAZDKI = 5
 D.DO_LACZENIA = 3 -- tyle takich samych kotów daje jedną gwiazdkę
 
@@ -253,6 +254,17 @@ D.GRATY = {
 } :: { { string } }
 D.SERIA = { czas = 2.4, naPelna = 100, premia = 0.5 } -- seria 100 = +50% rybek z bazy
 D.ZLOTY = { szansa = 0.14, odBazy = 2, ile = 1 } -- złota puszka z boku toru: rozbija ją tylko własny kot gracza
+
+-- wydarzenia dla całego serwera, na zmianę: pierwsze po „pierwsze” sekundach życia serwera, potem co „co” (od początku do początku)
+-- rybki = mnożnik zarobku z walk, odmiany = mnożnik szansy na złote i tęczowe koty
+export type Wydarzenie = { id: string, nazwa: string, pod: string, krotko: string, ikona: string, kolor: string, rybki: number, odmiany: number }
+D.WYDARZENIA = { pierwsze = 150, co = 360, trwa = 60, lista = {
+	{ id = "deszcz", nazwa = "FISH RAIN", pod = "RUN AND CATCH THEM! FIGHTS PAY x2", krotko = "x2 FISH", ikona = "ryba", kolor = "#8CE8FF", rybki = 2, odmiany = 1 },
+	{ id = "zloto", nazwa = "GOLDEN MINUTE", pod = "GOLDEN AND RAINBOW CATS: 3x MORE OFTEN", krotko = "x3 GOLDEN", ikona = "i_gwiazda", kolor = "#FFD23F", rybki = 1, odmiany = 3 },
+} :: { Wydarzenie } }
+-- spadające rybki: co ile sekund, czas lotu, ile leżą, zasięg łapy, ile wygranych jest warta jedna, ile naraz
+-- rodzaje: zwykła, złota i tęczowa; „szansa” = jedna na tyle, x = ile razy więcej warta
+D.DESZCZ = { co = 0.8, spada = 0.9, lezy = 7, zasieg = 5.5, wart = 0.03, naraz = 10, rodzaje = { { szansa = 1, x = 1 }, { szansa = 9, x = 5 }, { szansa = 70, x = 30 } } }
 
 D.ARMIA0 = 6 -- koty naraz na polu bez ulepszeń
 D.TALIA = 5

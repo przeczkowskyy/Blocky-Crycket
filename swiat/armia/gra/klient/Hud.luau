@@ -124,7 +124,8 @@ local function budujDom()
 	e.szcz = sz
 	-- misje: zawsze trzy następne cele na widoku, gotowa świeci na zielono
 	e.misje = {}
-	e.misjeR = n("Frame", { Size = UDim2.fromOffset(226, 140), Position = UDim2.new(1, -16, 0, 204), AnchorPoint = Vector2.new(1, 0) }, dom)
+	-- (nad nimi, na wysokości 204, siedzi pasek wydarzeń: klient/Wydarzenia.luau)
+	e.misjeR = n("Frame", { Size = UDim2.fromOffset(226, 140), Position = UDim2.new(1, -16, 0, 256), AnchorPoint = Vector2.new(1, 0) }, dom)
 	for i = 1, 3 do
 		local f = U.pudlo(e.misjeR, { size = UDim2.fromOffset(226, 40), pos = UDim2.fromOffset(0, (i - 1) * 46), kolor = hex("#3A2147"), rog = 13, obrys = 3, przezr = 0.12, przycisk = true })
 		local ik = U.ikona(f, "i_miecz", { size = UDim2.fromOffset(38, 38), pos = UDim2.new(0, 2, 0.5, 0), kotw = Vector2.new(0, 0.5), z = 5 })
@@ -393,6 +394,12 @@ function H.podskocz(i: number, dobrze: boolean)
 	end
 end
 function H.elementy() return e end
+-- wydarzenie, które trwa (nil = żadne): deszcz podwaja rybki z całej walki, złota minuta wyróżnia przycisk pudeł
+function H.wydarzenie(w)
+	H.wyd = w
+	if w and w.id == "deszcz" and walka.Visible then H.deszczowa = true end
+	e.pudla.b.kolor(if w and w.id == "zloto" then hex("#FFC928") else K.pom)
+end
 
 ------------------------------------------------------------------ wynik bitwy
 local function budujWynik()
@@ -433,7 +440,7 @@ function H.pokazWynik(w, akcje)
 	if w.pudlo then local _, _, s2 = kafel(D.skrzynki[w.pudlo].id, "+" .. w.pudla .. (if w.pudla > 1 then " BOXES" else " BOX"), hex("#FFD0A0")); table.insert(kafle, { s2 }) end
 	if w.pchniecia then local _, _, s3 = kafel("duck", "+" .. w.pchniecia .. (if w.pchniecia > 1 then " PUSHES" else " PUSH"), hex("#9FF0E4")); table.insert(kafle, { s3 }) end
 	if wyg and (w.seria or 0) >= 10 then local _, _, s4 = kafel("i_piorun", "x" .. w.seria .. " COMBO", hex("#E9C9FF")); table.insert(kafle, { s4 }) end
-	e.wO.Text = if w.odblok then "NEW BOX UNLOCKED: " .. D.skrzynki[w.odblok].nazwa .. "!" elseif w.polkaNowa then "NEW: THE SHELF! PUSH MUGS TO FIND ITEMS!" elseif wyg and (w.premia or 0) >= 0.05 then "COMBO BONUS: +" .. floor(w.premia * 100 + 0.5) .. "% FISH!" elseif wyg then "" else "UPGRADE YOUR CATS AND SMASH IT!"
+	e.wO.Text = if w.odblok then "NEW BOX UNLOCKED: " .. D.skrzynki[w.odblok].nazwa .. "!" elseif w.polkaNowa then "NEW: THE SHELF! PUSH MUGS TO FIND ITEMS!" elseif w.deszcz then "FISH RAIN: x2 FISH FROM THIS FIGHT!" elseif wyg and (w.premia or 0) >= 0.05 then "COMBO BONUS: +" .. floor(w.premia * 100 + 0.5) .. "% FISH!" elseif wyg then "" else "UPGRADE YOUR CATS AND SMASH IT!"
 	for i, a in akcje do
 		local b = U.przycisk(e.wB, { size = UDim2.fromOffset(if i == 1 then 240 else 168, 78), kolor = a.kolor, tekst = a.tekst, roz = if i == 1 then 36 else 26, fn = a.fn, z = 5 })
 		b.b.LayoutOrder = i
@@ -491,7 +498,7 @@ function H.migawka(m, etapOpis, boss)
 		e.bezKart = if moze then (e.bezKart or 0) + 0.1 else min(e.bezKart or 0, 0)
 		e.palecW.Visible = moze and e.bezKart > 2 and G.p ~= nil and (G.p.wygrane or 0) < 4
 	end
-	local ry = floor(m.rybki * (if G.p then R.mnoznikRybek(G.p) else 1))
+	local ry = floor(m.rybki * (if G.p then R.mnoznikRybek(G.p) else 1) * (if H.deszczowa then D.WYDARZENIA.lista[1].rybki else 1))
 	if ry ~= stare.lup then
 		if ry > (stare.lup or 0) + 1 then e.lupS.Scale = 1.18; U.ruch(e.lupS, 0.18, { Scale = 1 }) end
 		stare.lup = ry
@@ -514,8 +521,10 @@ function H.pelny() e.pC, e.pV = 1, 0.97 end
 function H.boss(nazwa: string?, typ: string?)
 	e.boss.Visible = nazwa ~= nil
 	e.postR.Visible = nazwa == nil and not e.prosto
-	e.boss.Position = UDim2.new(0.5, 0, 0, if e.prosto then 74 else 30)
-	e.zegarR.Position = UDim2.new(0.5, if nazwa then 292 else 246, 0, 27)
+	-- pasek bossa stoi na samej górze i sam mówi, z kim walczymy: pod nim ma być widać twarz bossa
+	e.baza.Visible = nazwa == nil and not e.prosto
+	e.boss.Position = UDim2.new(0.5, 0, 0, -12)
+	e.zegarR.Position = if nazwa then UDim2.new(0.5, 292, 0, -12) else UDim2.new(0.5, 246, 0, 27)
 	if nazwa then U.zmienIkone(e.bossI, typ or "krol") end
 	if nazwa then e.bossT.Text = nazwa; e.bossV, e.bossC = 1, 1 end
 end
@@ -524,6 +533,7 @@ function H.nowaBitwa(opis)
 	e.baza.Text = "BASE " .. opis.etap .. " · " .. string.upper(o.nazwa)
 	e.pC, e.pV = 0, 0
 	stare.lup, stare.hp = 0, 1
+	H.deszczowa = H.wyd ~= nil and H.wyd.id == "deszcz"
 	e.serN, e.serTecza, e.serGasnie = 0, false, false
 	e.seria.Visible = false
 	e.lup.Text = "0"
@@ -549,6 +559,7 @@ function H.krok(dt: number, teraz: number)
 			if d > max(20, r * 0.02) and not e.bum then e.bum = true; e.rybkiS.Scale = 1.25; U.ruch(e.rybkiS, 0.25, { Scale = 1 }); task.delay(0.3, function() e.bum = false end) end
 		end
 		e.startS.Scale = 1 + abs(sin(teraz * 3)) * 0.028
+		if H.wyd and H.wyd.id == "zloto" then e.pudla.b.s.Scale = 1 + abs(sin(teraz * 5)) * 0.07 end
 		for i, q in e.misje do if q.gotowa then q.ik.Rotation = sin(teraz * 9 + i) * 14 elseif q.ik.Rotation ~= 0 then q.ik.Rotation = 0 end end
 		stare.t = (stare.t or 0) - dt
 		if stare.t <= 0 then
@@ -613,6 +624,7 @@ function H.palec(co: any)
 end
 function H.buduj()
 	korzen = U.ekran("ArmiaHud", 2)
+	e.korzen = korzen
 	e.kom = n("Frame", { Size = UDim2.new(0, 560, 0, 150), Position = UDim2.new(0.5, 0, 0, 118), AnchorPoint = Vector2.new(0.5, 0), ZIndex = 6 }, korzen)
 	n("UIListLayout", { Padding = UDim.new(0, 6), HorizontalAlignment = Enum.HorizontalAlignment.Center }, e.kom)
 	budujDom()

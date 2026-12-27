@@ -28,6 +28,7 @@ local Ruch = require(script.Parent.Ruch)
 local Szt = require(script.Parent.Sztuczki)
 local Pokoje = require(script.Parent.Pokoje)
 local Swiat = require(script.Parent.Swiat)
+local Wy = require(script.Parent.Wydarzenia)
 local hex, V3 = Color3.fromHex, Vector3.new
 local min, abs = math.min, math.abs
 
@@ -46,10 +47,24 @@ pcall(function()
 	local c = TextChatService:FindFirstChildOfClass("ChatWindowConfiguration")
 	if c then c.VerticalAlignment, c.HeightScale = Enum.VerticalAlignment.Bottom, 0.6 end
 end)
+-- gałka Robloxa na telefonie zaczyna od ciemnego prostokąta na pół ekranu: gałka zostaje, prostokąt znika
+task.spawn(function()
+	local f = gui:WaitForChild("TouchGui", 30)
+	f = f and f:WaitForChild("TouchControlFrame", 10)
+	f = f and f:WaitForChild("DynamicThumbstickFrame", 10)
+	if f and not f:FindFirstChildOfClass("UIGradient") then
+		local g = Instance.new("UIGradient")
+		g.Transparency = NumberSequence.new(1)
+		g.Parent = f
+	end
+end)
 
 Hud.buduj()
 P.buduj() -- buduje też okna
 O.buduj()
+Wy.buduj()
+Wy.naZmiane = P.odswiezPudla
+Wy.kot = function() return Boh.moj and Boh.moj.poz end
 Dom.tablice()
 Dz.wczytaj()
 
@@ -123,7 +138,7 @@ local function domowo(etap: number?)
 	Dom.brama(G.tor, true)
 	Dom.widac(G.tor, true)
 	Hud.boss(nil)
-	K.boss = 0
+	K.boss, K.wyzej = 0, 0
 	K.ustaw("dom")
 	Hud.ustaw("dom")
 	local nr = nowySwiat()
@@ -209,7 +224,7 @@ local function podepnij(t)
 			Hud.nowaBitwa(x)
 			Hud.ustaw("walka")
 			Dom.brama(G.tor, false)
-			K.boss = 0
+			K.boss, K.wyzej = 0, 0
 			K.ustaw("walka")
 			Hud.blysk(Color3.new(1, 1, 1), 0.3, 0.7)
 			local sw = Pokoje.dla(x.etap, true)
@@ -457,13 +472,21 @@ G.Migawka.OnClientEvent:Connect(function(u)
 				if q and q.typ == o.boss then s += x.hp; ile += 1 end
 			end
 			bh = if ile > 0 then s / ile else 0
-			if D.jak(o.boss) == "krol" then K.boss += ((if m.rzad >= 2 then 1 else 0.5) - K.boss) * 0.08 end
+			if D.jak(o.boss) == "krol" then
+				local blisko = m.rzad >= 2
+				K.boss += ((if blisko then 1 else 0.5) - K.boss) * 0.08
+				K.wyzej += ((if blisko then 6 else 0) - K.wyzej) * 0.08
+			end
 		end
 		Hud.migawka(m, mojOpis, bh)
 	end
 end)
 G.Ogloszenie.OnClientEvent:Connect(function(x)
-	if x.typ == "kot" then
+	if x.typ == "rybka" then Wy.rybka(x)
+	elseif x.typ == "zlapana" then Wy.zlapana(x)
+	elseif (x.typ == "kot" or x.typ == "przedmiot") and (O.trwa or x.kto == ja.DisplayName) then
+		return -- swoje trafienie gracz widzi na scenie, a cudze nie może zasłaniać jego pudła
+	elseif x.typ == "kot" then
 		local k = D.koty[x.kot]
 		local r = D.rzadkosci[k.rzadkosc]
 		Hud.komunikat(x.kto .. " got " .. (if x.war == 3 then "RAINBOW " elseif x.war == 2 then "GOLDEN " else "") .. k.nazwa .. "!  1 in " .. R.skrot(x.szansa), hex(r.napis or r.kolor), 5, "kot_" .. x.kot)
@@ -526,6 +549,7 @@ RunService:BindToRenderStep("Armia", Enum.RenderPriority.Camera.Value + 1, funct
 	Dom.krok(dt, teraz, G.tor, lista, cele)
 	Szt.krok(d, lista, cele)
 	Pokoje.krok(dt, Boh.moj and Boh.moj.poz)
+	Wy.krok(d, teraz, (Hud.tryb == "dom" or Hud.tryb == "walka" or Hud.tryb == "wynik") and not O.trwa and not Swiat.trwa and not Wstep.trwa, lista, cele)
 	O.krok(dt)
 	Hud.krok(dt, teraz)
 	M.krok(teraz)
@@ -613,9 +637,11 @@ if not G.p.wstep then
 	obsluz(G.tor, czekajace or { { "czeka", mojStart } })
 	Hud.ustaw("nic")
 	Dz.muzyka("dom")
-	Hud.duzy("GET THEM BACK!", { roz = 92, kolor = hex("#FFE46B"), pod = "OPEN YOUR FIRST BOX", czas = 1.9, y = 0.36, od = 3 })
+	Hud.duzy("GET THEM BACK!", { roz = 92, kolor = hex("#FFE46B"), pod = "OPEN YOUR FIRST BOX", czas = 2.1, y = 0.2, od = 3 })
+	local zabierz = Wstep.pudlo(G.x0, Boh.moj)
+	task.delay(3.4, zabierz)
 	G.prosba("wstep")
-	task.wait(2)
+	task.wait(2.2)
 	local q = G.prosba("otworz", 1, 1)
 	if q and q.koty then P.pokazLosowanie(q, { nr = 1, ile = 1, pierwsze = true }) else domowo() end
 else
@@ -629,7 +655,12 @@ else
 	end
 	if G.p.dzien.data < G.p.dzis and G.p.rekord >= 1 and Hud.tryb == "dom" and not U.otwarte then U.otworz("nagrody") end
 end
-if w.zapis == false then Hud.komunikat("Saving is off right now. Progress may not be kept.", hex("#FF8FA0"), 8) end
+if w.zapis == false then
+	task.spawn(function()
+		while Hud.tryb ~= "dom" do task.wait(0.5) end
+		Hud.komunikat("Saving is off right now. Progress may not be kept.", hex("#FF8FA0"), 8)
+	end)
+end
 task.spawn(function()
 	while true do
 		Dom.ranking(G.prosba("ranking") or {})

@@ -291,5 +291,6 @@ function Sc.pokaz(nr: string, S: Vector3, rodzic: Instance)
 	end
 	Sc.teraz = gotowe[nr]
 end
+function Sc.byla(nr: string): boolean return gotowe[nr] ~= nil end
 function Sc.krok(dt: number, t: number) if Sc.teraz and Sc.teraz.krok then Sc.teraz.krok(dt, t) end end
 return Sc

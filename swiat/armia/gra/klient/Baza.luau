@@ -123,8 +123,10 @@ function B:trafienia(traf)
 			local teraz = os.clock()
 			if self.wlasna and teraz > (x.iskraT or 0) then
 				-- przy tłumie kotów najwyżej kilkanaście rozbłysków na sekundę, żeby było widać cel
-				x.iskraT = teraz + 0.05 + rnd() * 0.06
-				E.pyl("trafienie", x.poz + V3((rnd() - 0.5) * r * 1.5, 1.5 + rnd() * min(8, x.wys * 0.6), r * 0.8), { skala = if t[3] then 1.5 else 0.8 })
+				-- (Król jest wielki: rozbłyski rzadziej i po całym pancerzu, bo inaczej nie widać mu twarzy)
+				local k = x.jak == "krol"
+				x.iskraT = teraz + (if k then 0.1 else 0.05) + rnd() * 0.06
+				E.pyl("trafienie", x.poz + V3((rnd() - 0.5) * r * (if k then 2.2 else 1.5), if k then 2 + rnd() * 17 else 1.5 + rnd() * min(8, x.wys * 0.6), r * (if k then 1.15 else 0.8)), { skala = if t[3] then 1.5 else 0.8 })
 				Dz.graj("lup", { tempo = 0.85 + rnd() * 0.4, glosnosc = 0.5, co = 0.09 })
 			end
 		end

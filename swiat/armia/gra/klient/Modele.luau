@@ -60,6 +60,13 @@ function M.czesc(opis, war: number?, s: number?, rodzic: Instance?): BasePart
 	if rodzic then p.Parent = rodzic end
 	return p
 end
+-- ta sama siatka w jednym jasnym kolorze (jasna paleta tęczowych kotów z wybraną barwą); t = kolor zmienia się sam
+function M.barwna(opis, kolor: Color3?, s: number?, rodzic: Instance?): BasePart
+	local p = M.czesc(opis, 3, s, rodzic)
+	local sa: any = p:FindFirstChildOfClass("SurfaceAppearance")
+	if sa and kolor then teczowe[sa] = nil; sa.Color = kolor end
+	return p
+end
 -- gładki krążek jednego koloru: podesty, woda, dywany
 function M.krag(srednica: number, gr: number, kolor: Color3, rodzic: Instance?): BasePart
 	local t = siatki and siatki:FindFirstChild("krag")

@@ -15,6 +15,11 @@ local function szczescie(p): number
 	local teraz = workspace:GetServerTimeNow()
 	return R.szczescie(p, teraz, if (workspace:GetAttribute("SzczescieSerwera") or 0) > teraz then 2 else 1)
 end
+-- złota minuta mnoży szanse na odmiany; okno zawsze pokazuje prawdziwe szanse następnego pudła
+local function odmiany(): (number, any)
+	local w, trwa = R.wydarzenie(workspace:GetServerTimeNow(), workspace:GetAttribute("Wydarzenia"))
+	return if trwa then w.odmiany else 1, w
+end
 local function czysc(x) for _, c in x:GetChildren() do if c:IsA("GuiObject") then c:Destroy() end end end
 
 ------------------------------------------------------------------ PUDŁA: każde z własną tablicą szans
@@ -87,7 +92,8 @@ function P.odswiezPudla()
 	local sz = szczescie(p)
 	local l = (p.licznik[s.id] or 0) % 10
 	pud.szcz.Text = "YOUR LUCK x" .. string.format("%.2g", sz)
-	pud.dzies.Text = if l == 9 then "NEXT BOX: 5x LUCK!" else "5x LUCK BOX IN " .. (10 - l)
+	local zl = D.ZLOTE_PUDLO - (p.otwarte.razem or 0) -- siódme pudło w życiu: pewny złoty kot
+	pud.dzies.Text = if zl == 1 then "NEXT BOX: GOLDEN CAT, 100%!" elseif zl > 1 then "SURE GOLDEN CAT IN " .. zl .. " BOXES" elseif l == 9 then "NEXT BOX: 5x LUCK!" else "5x LUCK BOX IN " .. (10 - l)
 	local szanse = R.szanse(pud.nr, sz * (if l == 9 then 5 else 1))
 	czysc(pud.karty)
 	for i, q in s.koty do
@@ -105,8 +111,11 @@ function P.odswiezPudla()
 		U.tekst(f, r.nazwa, 13, { size = UDim2.new(1, -8, 0, 16), pos = UDim2.new(0, 4, 1, -20), z = 5, maks = true, kolor = hex(r.napis or r.kolor) })
 		if not znam then local nw = U.tekst(f, "NEW", 18, { size = UDim2.fromOffset(50, 22), pos = UDim2.fromOffset(-4, -4), z = 8, kolor = K.zolty }); nw.Rotation = -12 end
 	end
-	local z, t = min(0.96, sz / D.odmiany[2].szansa), min(0.5, sz / D.odmiany[3].szansa)
-	pud.odm.Text = '<font color="#FFD53D">GOLDEN x2 POWER: ' .. R.procent(z) .. '</font>   <font color="#FF9AC4">RAINBOW x5 POWER: ' .. R.procent(t) .. "</font>"
+	local mo, wyd = odmiany()
+	local so = sz * mo * (if l == 9 then 5 else 1)
+	local t = min(1, so / D.odmiany[3].szansa)
+	local z = if zl == 1 then 1 - t else min(1 - t, so / D.odmiany[2].szansa)
+	pud.odm.Text = (if mo > 1 then '<font color="#8CE8FF">' .. wyd.nazwa .. " x" .. mo .. "!</font>   " else "") .. '<font color="#FFD53D">GOLDEN x2 POWER: ' .. R.procent(z) .. '</font>   <font color="#FF9AC4">RAINBOW x5 POWER: ' .. R.procent(t) .. "</font>"
 	local dar = p.darmowe[s.id] or 0
 	local function cena(ile) local c = max(0, ile - dar) * s.cena; return if c == 0 then "FREE" else R.skrot(c) .. " FISH", p.rybki >= c end
 	for _, q in { { pud.b1, 1, 0, K.ziel }, { pud.b3, 3, 3, K.pom }, { pud.b8, 8, 8, K.roz } } do
@@ -589,6 +598,7 @@ local function pokazNagrode(w)
 	if w.byl then Dz.graj("odmowa"); H.komunikat("You already used this code", K.bialy, 2.5); return end
 	Dz.graj("kasa")
 	H.komunikat("+" .. nazwaNagrody(w.co, w.ile) .. "!", K.zolty, 3, if w.pudlo then D.skrzynki[w.pudlo].id else IKN[w.co])
+	if w.vip then H.komunikat("VIP: +1 " .. D.skrzynki[w.vip].nazwa .. " EVERY DAY!", hex("#FFC23D"), 3.5, D.skrzynki[w.vip].id) end
 	P.odswiezNagrody()
 end
 H.naMisje = function(i: number)

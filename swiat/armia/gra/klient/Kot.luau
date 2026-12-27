@@ -19,7 +19,7 @@ function Kot.nowy(id: string, o)
 	o = o or {}
 	local d = M.dane.koty[id]
 	local s = o.skala or 1
-	local folder = Instance.new("Folder")
+	local folder = Instance.new(if o.model then "Model" else "Folder")
 	folder.Name = "kot_" .. id
 	local k = setmetatable({
 		id = id, s = s, d = d, folder = folder, cz = {}, stawy = Sz.stawy(d, s), w = table.create(N, CFrame.identity), poza = table.create(N, CFrame.identity),

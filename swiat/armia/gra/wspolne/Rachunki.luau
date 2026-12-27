@@ -129,6 +129,17 @@ function R.szczescie(pr, teraz: number?, serwer: number?): number
 	return s * (serwer or 1)
 end
 
+------------------------------------------------------------------ wydarzenia serwera: które trwa albo będzie następne i ile sekund zostało
+function R.wydarzenie(teraz: number, start: number?)
+	local W = D.WYDARZENIA
+	local t = teraz - (start or 0)
+	if t < 0 then return W.lista[1], false, -t end
+	local k = floor(t / W.co)
+	local r = t - k * W.co
+	if r < W.trwa then return W.lista[k % #W.lista + 1], true, W.trwa - r end
+	return W.lista[(k + 1) % #W.lista + 1], false, W.co - r
+end
+
 ------------------------------------------------------------------ klucze kotów: „box:2:1” = Box Cat, dwie gwiazdki, zwykły
 function R.klucz(id: string, gw: number, war: number): string
 	return id .. ":" .. gw .. ":" .. war
