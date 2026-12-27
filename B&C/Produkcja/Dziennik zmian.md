@@ -6,6 +6,14 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-27 03:20 · Claude Code u Pawła (33 stare hełmy zbudowane od nowa, czekają na ocenę Pawła; w grze nic się nie zmieniło)
+- **Zlecenie Pawła (czat, 26.12):** przebudować też stare hełmy („wiadra” i dwa z klocków).
+- **Gotowe:** 31 modeli zbudował agent, Unique smoka i ninja mocniejszy model. Plansza: `swiat/postacie/wynik/_zgodnosc_z_ikonami/porownanie_33_komplet.jpg`.
+- **Sprawdzone w Blenderze na 7 rasach:** nic nie przebija, prześwity nie większe niż dziś.
+- **Niesprawdzone:** barwy w świetle gry i wygląd w Play. To po zgodzie Pawła na podmianę.
+- **Kapelusz Ucznia i Kaptur Tropiciela:** dziś z klocków, po wstawieniu staną się siatkami. Kod gry sam wybiera siatkę przed klockami, plik `StrojeKota` bez zmian.
+- **Pliki:** `swiat/postacie/helmy_ikony.py`, `helmy_ikony_3.py`, `helmy_ikony_3_b.py`, `helmy_ikony_3_c.py`, `helmy_ikony_3_unique.py`, [[Zadania]].
+
 ## 2026-12-27 01:55 · Claude Code u Pawła (26 nowych kapeluszy jest w Studio; wersja 2424 bez zmian)
 - **Zgoda Pawła (czat, 27.12):** „tak wgraj” po obejrzeniu planszy `kapelusze_26.jpg`.
 - **Zrobione:** 26 modeli wgranych do Roblox i podmienionych w `ReplicatedStorage/ZbrojeKota`. Testerzy zobaczą je z następną wersją gry.

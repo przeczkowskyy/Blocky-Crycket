@@ -8,7 +8,7 @@ tags: [produkcja, zadania]
 
 ## 🔥 Teraz (Sprint 1 — fundament Fazy 1)
 - [x] 26 kapeluszy według ikon od nowa: 20 z rondem i 6 nakryć głowy z Pustyni · agent Pawła · #gra/bc · ✅ 2026-12-27 01:55 (Paweł: „tak wgraj”; w Studio, sprawdzone w Play, do testerów z następną wersją)
-- [ ] 33 hełmy ze starą formą („wiadro” albo klocki; w tym 2 Unique, 6 legendarnych, 6 epickich) od nowa według ikon, po 26 kapeluszach (Paweł 26.12); najpierw plansza do oceny · agent Pawła · #gra/bc
+- [ ] 33 hełmy ze starą formą („wiadro” albo klocki; w tym 2 Unique, 6 legendarnych, 6 epickich) od nowa według ikon, po 26 kapeluszach (Paweł 26.12); modele gotowe 27.12, plansza czeka na ocenę Pawła, w grze nic bez „tak” · agent Pawła · #gra/bc
 - [x] Ulepszarka pokazuje te same liczby co karta przedmiotu (zgłoszenie Pawła) · agent Pawła · #gra/bc · ✅ 2026-12-26
 - [ ] **Wspólna grupa Roblox i przeniesienie gry (27.12 rano, przed otwarciem)** · Paweł i Karol, prowadzi agent Karola · #wysoki · #gra/bc · [[Wspólna grupa Roblox — instrukcja krok po kroku]]
 - [ ] **Ostatnie poprawki przed premierą (Karol 26.12, 20:45)** · agent Karola · #wysoki · #gra/bc
