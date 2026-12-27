@@ -2,22 +2,8 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-27T07:07:45+01:00",
+ "aktualizacja": "2026-12-27T07:11:44+01:00",
  "prace": [
-  {
-   "id": "kocia-armia-gra",
-   "tytul": "Kocia armia: pierwsza wersja w Roblox (prywatna)",
-   "stan": "w_toku",
-   "etap": "drugi swiat: wrogowie gotowi, dwa nowe pudla i 10 kotow w robocie",
-   "start": "2026-12-26T23:22:33+01:00",
-   "koniec_szacowany": "2026-12-27T07:15:00+01:00",
-   "aktualizacja": "2026-12-27T02:32:29+01:00",
-   "obszary": [
-    "swiat/armia/**"
-   ],
-   "kto": "Claude (Karol)",
-   "komputer": "3f925810"
-  },
   {
    "id": "kocia-armia-studio",
    "tytul": "Kocia armia: budowa miejsca w Studio (osobna, prywatna gra)",
