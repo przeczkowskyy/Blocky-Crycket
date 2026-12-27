@@ -95,6 +95,12 @@ function Z.zapisz(uid: number, p, zwolnij: boolean?): boolean
 	end
 	return false
 end
+-- gra od zera w prywatnej próbie: czysty profil przejmuje prawo do zapisu, a stary je traci
+function Z.odNowa(stary)
+	local p = R.nowyProfil()
+	numer[p], oddane[stary] = numer[stary], true
+	return p
+end
 -- ranking: rekord bazy i życia w jednej liczbie
 local rank
 pcall(function() rank = DataStoreService:GetOrderedDataStore("KociaArmiaRanking", "v1") end)

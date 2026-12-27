@@ -1,5 +1,7 @@
 --!nonstrict
--- Kocia armia: dźwięki i muzyka z oficjalnej biblioteki Roblox (AudioPlayer → przewód → suwak grupy → głośnik).
+-- Kocia armia: dźwięki i muzyka z oficjalnej biblioteki Roblox.
+-- Droga dźwięku: odtwarzacz → suwak grupy → sprężarka → głośność całości → ogranicznik → głośnik.
+-- Głośność mierzymy z nagrania (testy/studio/glosnosc.py): dom ok. -23 dB, walka ok. -19, największa odsłona ok. -12 i zero obciętych próbek, bo telefon na przesterze trzeszczy.
 local SoundService = game:GetService("SoundService")
 local TweenService = game:GetService("TweenService")
 local ContentProvider = game:GetService("ContentProvider")
@@ -12,21 +14,31 @@ korzen.Name = "Armia"
 korzen.Parent = SoundService
 local wyjscie = Instance.new("AudioDeviceOutput")
 wyjscie.Parent = korzen
-local function przewod(z, na)
+local function przewod(z, na, wejscie: string?)
 	local w = Instance.new("Wire")
 	w.SourceInstance, w.TargetInstance = z, na
+	if wejscie then w.TargetName = wejscie end
 	w.Parent = korzen
 	return w
 end
-local function suwak(nazwa, glosnosc)
-	local f = Instance.new("AudioFader")
-	f.Name, f.Volume = nazwa, glosnosc
+local function klocek(klasa: string, nazwa: string, wlasnosci, na)
+	local f: any = Instance.new(klasa :: any)
+	f.Name = nazwa
+	for k, v in wlasnosci do f[k] = v end
 	f.Parent = korzen
-	przewod(f, wyjscie)
+	przewod(f, na)
 	return f
 end
-local GL_EFEKTY, GL_MUZYKA = 0.9, 0.42
-local efekty, muzyka = suwak("Efekty", GL_EFEKTY), suwak("Muzyka", GL_MUZYKA)
+local GL_EFEKTY, GL_MUZYKA = 0.8, 0.5
+local ogranicznik = klocek("AudioLimiter", "Ogranicznik", { MaxLevel = -1.5, Release = 0.12 }, wyjscie)
+local calosc = klocek("AudioFader", "Calosc", { Volume = 1.35 }, ogranicznik)
+-- kilka wybuchów naraz: sprężarka zbija szczyty, więc duża scena jest pełna, a nie przesterowana
+local scisk = klocek("AudioCompressor", "Scisk", { Threshold = -12, Ratio = 2.5, Attack = 0.004, Release = 0.12 }, calosc)
+-- muzyka sama ustępuje głośnym efektom i wraca po pół sekundy
+local ustep = klocek("AudioCompressor", "Ustep", { Threshold = -20, Ratio = 2, Attack = 0.03, Release = 0.5 }, calosc)
+local efekty = klocek("AudioFader", "Efekty", { Volume = GL_EFEKTY }, scisk)
+local muzyka = klocek("AudioFader", "Muzyka", { Volume = GL_MUZYKA }, ustep)
+przewod(efekty, ustep, "Sidechain")
 
 local function odtwarzacz(numer, cel)
 	local a = Instance.new("AudioPlayer")

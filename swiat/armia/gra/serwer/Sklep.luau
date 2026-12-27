@@ -11,14 +11,14 @@ function DAJ.zestaw(G, g)
 	g.pr.zestaw = true
 	R.dodaj(g.pr, "bucket", 1)
 	G.dajPudlo(g.pr, G.najPudlo(g.pr), 5)
-	G.dajRybki(g.pr, math.max(2500, G.wygrana(g.pr) * 8))
+	G.dajRybki(g.pr, math.max(2500, G.wygrana(g.pr) * 8), "IAP")
 	if g.pr.ustaw.najlepsze ~= false then g.pr.talia = R.najlepszaTalia(g.pr) end
 	return { zestaw = true }
 end
 function DAJ.pudla3(G, g) return { losowanie = G.losuj(g, G.najPudlo(g.pr), 3, 5) } end
 function DAJ.pudla10(G, g) return { losowanie = G.losuj(g, G.najPudlo(g.pr), 10, 5) } end
-function DAJ.rybkiM(G, g) return { rybki = G.dajRybki(g.pr, G.wygrana(g.pr) * 25) } end
-function DAJ.rybkiD(G, g) return { rybki = G.dajRybki(g.pr, G.wygrana(g.pr) * 120) } end
+function DAJ.rybkiM(G, g) return { rybki = G.dajRybki(g.pr, G.wygrana(g.pr) * 25, "IAP") } end
+function DAJ.rybkiD(G, g) return { rybki = G.dajRybki(g.pr, G.wygrana(g.pr) * 120, "IAP") } end
 function DAJ.serwer(G, g) G.wlaczSzczescieSerwera(15, g.plr.DisplayName); return { serwer = true } end
 -- kot dnia: raz dziennie, bez losowania. Paragon może przyjść już po północy, wtedy dajemy innego kota tej samej rzadkości
 for rzadkosc, id in D.KOT_DNIA.produkt do

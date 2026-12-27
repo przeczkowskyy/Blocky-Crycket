@@ -62,6 +62,11 @@ function H.duzy(txt: string, o)
 	end)
 end
 
+-- otwarcie okna gasi wielki napis, bo zasłaniałby jego treść
+U.naOkno = function(otwarte: boolean)
+	if otwarte and e.duzy then nrDuzy += 1; e.duzy.Text, e.duzy2.Text = "", "" end
+end
+
 ------------------------------------------------------------------ komunikaty u góry
 local kom = {}
 function H.komunikat(txt: string, kolor: Color3?, czas: number?, ikona: string?)

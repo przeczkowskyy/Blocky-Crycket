@@ -46,9 +46,13 @@ tags: [produkcja, zadania]
   - [x] Karol: zagrać w pokaz na telefonie i powiedzieć, co bawi, a co poprawić (uwagi w D-358) · #gra/armia · ✅ 2026-12-26
   - [ ] Karol: 15–20 minut w Reverse Tower Defense i dwa zdania, co wciąga, a co nudzi · #gra/armia
   - [x] „Tak” Karola na budowę w Roblox, prywatnie (D-358, pytanie 296) · #gra/armia · ✅ 2026-12-26
-  - [ ] Pierwsza grywalna wersja w prywatnym miejscu Roblox: walka z bazami i odkurzaczem, skrzynki w pięciu stopniach, ulepszenia, kolekcja, zapis · agent Karola · #gra/armia
-  - [ ] Karol: zalogować się w Roblox Studio na swoim komputerze (Roblox wylogował konto 26.12 o 22:13) · #gra/armia
-  - [ ] Próba telefonu: 40 kotów i 20 przeciwników, co najmniej 30 klatek na sekundę · #gra/armia
+  - [x] Karol: zalogować się w Roblox Studio na swoim komputerze · #gra/armia · ✅ 2026-12-26
+  - [x] Pierwsza grywalna wersja w prywatnym miejscu Roblox: 30 baz w trzech światach, 35 kotów w siedmiu pudłach, półka z przedmiotami, ulepszenia, dziewięć żyć, wydarzenia dla serwera, sklep próbny, zapis · agent Karola · #gra/armia · ✅ 2026-12-27
+  - [x] Próba na symulowanym telefonie: iPhone 16 i słaby Samsung, ok. 60 klatek na sekundę · #gra/armia · ✅ 2026-12-27
+  - [ ] Karol: 15 minut w prywatnej wersji na telefonie i dwa zdania, co było fun, a co nudzi · #gra/armia
+  - [ ] Karol: wyjść i wejść jeszcze raz, żeby sprawdzić, czy postęp się zapisał (na prawdziwym serwerze nikt tego jeszcze nie próbował) · #gra/armia
+  - [ ] Próba z dwiema prawdziwymi osobami na jednym serwerze · #gra/armia
+  - [ ] Przed publicznym otwarciem: wyłączyć darmowy sklep, założyć 5 karnetów i 10 produktów, ustawić 8 graczy na serwer, nazwa, ikona i miniatury (lista w `swiat/armia/README.md`) · #gra/armia
 - [ ] **Event świąteczny (D-335)** · agent: Karol · #wysoki · #gra/bc
   - [x] Śnieg, choinka na placu, czapki u mieszkańców — w Studio, próba w Play 7/7 · #gra/bc · ✅ 2026-12-24
   - [x] Czapki od nowa: gładki model z Blendera zamiast klocków (uwaga Karola) — w Studio · #gra/bc · ✅ 2026-12-24

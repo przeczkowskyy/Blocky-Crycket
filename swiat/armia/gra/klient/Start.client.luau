@@ -197,6 +197,8 @@ local function pokazWynik(w)
 	end
 	Hud.ustaw("wynik")
 	Hud.pokazWynik(w, a)
+	-- po fanfarze wraca muzyka, żeby ekran wyniku nie był niemy
+	task.delay(if w.wygrana then 3.4 else 1.6, function() if Hud.tryb == "wynik" then Dz.muzyka("dom") end end)
 end
 -- po wygranej kamera staje przed kotami, a one tańczą
 local function kadrWygranej(t)

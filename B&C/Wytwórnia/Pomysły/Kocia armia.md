@@ -5,14 +5,14 @@ gra: Kocia armia
 etap: budowa
 zdanie: "The Vacuum King took every cat. Raise an army and get them back."
 ocena_agenta: 
-werdykt_agenta: "kierunek dobry, najsłabsze miejsce to sama walka; rozstrzyga próbka trzech baz na telefonie"
+werdykt_agenta: "kierunek dobry; gra działa w prywatnej wersji, rozstrzyga 15 minut Karola na telefonie"
 ocena_karol: 
 ocena_pawel: 
 d1: 
 d7: 
 sesja_min: 
 ccu: 
-miejsce: 
+miejsce: 96470881820072
 tags: [wytwórnia, pomysł]
 ---
 # Kocia armia
@@ -20,11 +20,52 @@ tags: [wytwórnia, pomysł]
 > [!info] W skrócie
 > Król Odkurzacz zabrał ci wszystkie koty. Otwierasz pudła, zbierasz nową armię i odbijasz dom pokój po pokoju. To odwrócona obrona wież: bazę mają przeciwnicy, a atakujesz ty.
 > - **Prowadzi:** Karol. Kierunek wybrał 26.12.2026 (D-357 w [[Rejestr decyzji]]).
-> - **Nazwa robocza:** Raise a Cat Army. 26.12 nie było takiej gry na Roblox.
-> - **Jest:** pokaz pierwszej minuty w przeglądarce, także na telefonie (`swiat/armia/pokaz/`).
-> - **W budowie:** gra w prywatnym miejscu Roblox (D-358, Karol 26.12). Najpierw walka, potem skrzynki w stopniach.
+> - **Nazwa robocza:** Cat Army (w Roblox: „Cat Army [TEST]”).
+> - **Gra działa** w prywatnym miejscu Roblox od nocy 26/27.12 (D-358): https://www.roblox.com/games/96470881820072. Wchodzi tylko konto Karola.
+> - **Czeka na:** Karola, 15 minut na telefonie i dwa zdania, co było fun, a co nudzi.
 
-Pewne jest tylko to, co zapisują D-357 i D-358. Reszta tej notatki, z liczbami, szansami i cenami, to propozycja agenta.
+Pewne jest tylko to, co zapisują D-357 i D-358. Reszta tej notatki, z liczbami, szansami i cenami, to propozycja agenta. Sekcja „Co jest w grze” opisuje stan prawdziwy, a dalsze sekcje to plan z 26.12, od którego gra w kilku miejscach odeszła.
+
+## Co jest w grze (27.12.2026, wersja prywatna)
+**Pętla:** baza (1–2 minuty) → rybki i pudło → nowy kot → ulepszenia → mocniejsza baza. Gracz biegnie kotem, wysyła pięć kart i zbiera serię za rozwalanie wszystkiego po drodze.
+
+| Część | Co jest |
+|---|---|
+| **Światy** | kuchnia (bazy 1–10), łazienka (11–20), kuchnia nocą (21–30); boss co pięć baz |
+| **Koty** | 35, każdy ma własną umiejętność i własny popis przy otwieraniu; wersja złota 1 na 20 (moc x2), tęczowa 1 na 200 (moc x5) |
+| **Pudła** | 7 stopni, kolejne odblokowują bazy; od 1 na 2 do 1 na 1 000 000, szanse zawsze widoczne |
+| **Gwiazdki** | trzy takie same koty łączą się w mocniejszego, do pięciu gwiazdek |
+| **Półka** | od bazy 4 kot zrzuca kubki, a w nich 7 przedmiotów, które zmieniają sposób bicia |
+| **Ulepszenia** | 8 rodzajów za rybki |
+| **Dziewięć żyć** | od bazy 10 nowe życie: wszystko od początku, ale mocniej na stałe |
+| **Wydarzenia** | co 6 minut dla całego serwera: deszcz ryb, najazd Króla, złota minuta |
+| **Powroty** | nagroda dnia przez 7 dni, trzy misje w czterech rundach, prezenty za czas gry, kot dnia, koty zarabiają podczas snu |
+| **Sklep** | 5 karnetów (149–399 R$), pakiet startowy, pudła, rybki, szczęście dla serwera, kot dnia za stałą cenę (99–499 R$) |
+
+**Odpowiedź na uwagi Karola po pokazie:**
+- **„Od początku mogę dropnąć coś”** → najlepszy kot z pierwszego pudła ma szansę 1 na 60. Lepsze koty są dopiero w kolejnych pudłach, a te odblokowują bazy.
+- **„Gra wydaje się mieć te same openingi”** → pudło zachowuje się na kilka sposobów, każdy kot ma własny popis, a im rzadszy kot, tym większa scena.
+- **„Z większym boom”** → od legendarnych w górę cały pokój bierze udział w scenie. Takiej sceny nie da się przypadkiem pominąć.
+- **„Nie udało mi się zaatakować odkurzacza”** → Król jest bossem baz 10 i 30, a co kilkanaście minut rzuca w niego kotami cały serwer.
+
+**Zmierzone (bot grający od zera, 27.12):** baza 1 po 55 s, trzecia po 3,5 min, pierwszy boss pokonany po 6,5 min, siódma po 10,5 min, pierwsza przegrana dopiero na ósmej. 60 klatek na sekundę, także na symulowanym słabym telefonie.
+
+**Czego jeszcze nikt nie sprawdził:** zapisu na prawdziwym serwerze (testy zapisu przechodzą), gry dwóch prawdziwych osób naraz i prawdziwego telefonu.
+
+## Przyjęte w nocy przez agenta (D-301, do cofnięcia)
+Karol zlecił pracę do rana bez odpowiedzi, więc wybrałem swoje zalecane warianty. Każdy z nich da się odwrócić.
+- **Trzy pierwsze pudła** zawsze dają nowego kota, a **siódme w życiu gracza** pewnego złotego. Gra pokazuje odliczanie.
+- **Kot biega sam**, gdy nikt nie steruje. Przełącznik jest w ustawieniach.
+- **Atak z daleka to skok** na cel z potrójną siłą.
+- **Najazd Króla:** życie Króla rośnie z liczbą rzucających. Nagroda to rybki z czterech wygranych i najlepsze pudło, najlepszy rzucający dostaje dwa.
+- **Kot dnia** jest złoty, bez losowania, jeden dziennie. Mogą go kupić także gracze, którym Roblox chowa płatne losowania.
+- **Znajomi:** +10% rybek za każdego na serwerze, najwyżej +50%.
+- **Oferty w sklepie** pokazują się dopiero od drugiej bazy.
+- **Tylko poziomo**, bez listy graczy, z darmowymi dźwiękami z biblioteki Roblox.
+- **Następny świat** zapowiedziany w grze: ogród.
+
+## Zanim gra będzie publiczna
+Lista techniczna jest w `swiat/armia/README.md`. Najważniejsze: wyłączyć darmowy sklep próbny, założyć produkty, ustawić 8 graczy na serwer, wybrać nazwę i ikonę. Otwarcie to osobna decyzja Karola.
 
 ## Czego chce Karol (26.12)
 - Kot biegnie po polu, a gracz podejmuje decyzje.

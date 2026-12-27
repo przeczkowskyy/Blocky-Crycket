@@ -208,7 +208,9 @@ function Wy.krok(dt: number, teraz: number, wolny: boolean, lista, cele)
 		local widac = wolny and G.p ~= nil and G.p.rekord >= 1 and (trwa or not walka)
 		p.f.Visible = widac
 		if widac then
-			p.f.Size, p.f.Position = UDim2.fromOffset(if walka then 178 else 226, 44), UDim2.new(1, -16, 0, if walka then 72 else 204)
+			-- w walce po lewej, pod życiem kota: po prawej wchodziłby na licznik serii
+			p.f.AnchorPoint = Vector2.new(if walka then 0 else 1, 0)
+			p.f.Size, p.f.Position = UDim2.fromOffset(if walka then 170 else 226, 44), if walka then UDim2.fromOffset(16, 198) else UDim2.new(1, -16, 0, 204)
 			U.zmienIkone(p.ik, w.ikona)
 			p.f.BackgroundColor3 = if trwa then hex(w.kolor):Lerp(TLO, 0.25) else TLO
 			p.f.BackgroundTransparency = if trwa then 0 else 0.12

@@ -291,8 +291,9 @@ function N.wiesc(w)
 			local x = w.l[i]
 			f.f.Visible = x ~= nil and not q.koniec
 			if x then
-				f.a.Text, f.b.Text = x[1], R.skrot(x[2] * 10)
-				f.f.BackgroundColor3 = if x[1] == ja.DisplayName then hex("#7A4BC4") else TLO
+				local moj = x[1] == ja.DisplayName
+				f.a.Text, f.b.Text = if moj then "YOU" else x[1], R.skrot(x[2] * 10)
+				f.f.BackgroundColor3 = if moj then hex("#7A4BC4") else TLO
 			end
 		end
 	elseif w.typ == "krolN" then
@@ -329,13 +330,15 @@ function N.wiesc(w)
 				elseif w.mvp then Hud.duzy("BEST THROWER: " .. string.upper(w.mvp), { roz = 54, kolor = hex("#FFE46B"), czas = 2, y = 0.12 }) end
 			end)
 			task.delay(3.9, function() if q == s then pokazNagrode(w) end end)
+			task.delay(6.6, function() if q == s then Dz.muzyka("dom") end end)
 		else
 			-- uciekł: podskakuje i odlatuje w górę
 			s.ucieka = 0
 			Dz.graj("ryk", { tempo = 1.2 })
 			Dz.graj("przegrana")
 			Hud.duzy("HE GOT AWAY!", { roz = 84, kolor = hex("#C9B6FF"), pod = floor((w.zostalo or 0) * 100 + 0.5) .. "% LEFT. HE WILL BE BACK!", czas = 2, y = 0.3 })
-			task.delay(2, function() if q == s then pokazNagrode(w) end end)
+			Dz.muzyka(nil)
+			task.delay(2, function() if q == s then pokazNagrode(w); Dz.muzyka("dom") end end)
 		end
 	end
 end

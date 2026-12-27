@@ -1,30 +1,78 @@
-# Kocia armia (nazwa robocza: Raise a Cat Army)
+# Kocia armia (nazwa robocza: Cat Army)
 
-Następna gra Karola (D-357). Pomysł, zasady i plan: `B&C/Wytwórnia/Pomysły/Kocia armia.md`. W Roblox Studio nie ma jeszcze nic.
+Następna gra Karola (D-357, D-358). Odwrócona obrona wież: gracz biegnie własnym kotem, wysyła armię i rozbija bazy domowych sprzętów. Opis, liczby i decyzje: `B&C/Wytwórnia/Pomysły/Kocia armia.md`.
 
-## `pokaz/` — pierwsza minuta gry w przeglądarce
-Szarża na twierdzę, Król Odkurzacz wciąga koty, a potem otwieranie: 10 kotów z pudeł i 7 przedmiotów z półki.
+**Stan:** gra działa w prywatnym miejscu Roblox „Cat Army [TEST]” (placeId `96470881820072`). To osobna gra, bez związku z miejscem CatCraftii.
 
-- **Uruchomienie:** `python -m http.server 8899 -d swiat/armia/pokaz`, potem `http://127.0.0.1:8899`. Bez instalowania czegokolwiek.
-- **Sterowanie:** jeden duży przycisk. Pod trzema kreskami w prawym górnym rogu jest lista wszystkich wejść i opis pomysłu.
-- **Skąd kot:** model ciała, szkielet i ruchy (`clips.json`) pochodzą z naszego kota (`swiat/postacie`, `src/shared/KlipyKota`). Cała reszta jest narysowana kodem od nowa.
-- **Dźwięki** są robocze, liczone w przeglądarce.
-
-| Plik | Co w nim jest |
+| Folder | Co w nim jest |
 |---|---|
-| `main.js` | interfejs, kolejność scen, losowanie |
-| `battle.js` | szarża i Król Odkurzacz |
-| `box.js`, `cats.js` | pudło, dziesięć kotów, szanse (`w` = losy na milion) |
-| `shelf.js` | półka, siedem przedmiotów, szanse |
-| `world.js` | kuchnia, twierdza, armia, Król, efekty |
-| `toys.js` | bryły i kot |
-| `stage.js`, `sound.js`, `sheet.js` | kamera i światło, dźwięki, arkusz „O pomyśle” |
+| `gra/` | cały kod gry (Luau), jedyne źródło prawdy; w Studio nic nie poprawiamy ręcznie |
+| `modele/` | wszystkie modele i ikony opisane kodem (three.js): koty, pudła, kuchnia, łazienka, przeciwnicy |
+| `narzedzia/` | zamiana modeli na pliki do Robloxa, wysyłanie do Studio, budowa pokoi, tabela dźwięków |
+| `testy/` | testy bez Studio: zasady, zapis, tempo gry |
+| `testy/studio/` | bot i próby w prawdziwej grze (Play), filmy, telefon |
+| `pokaz/` | stary pokaz pierwszej minuty w przeglądarce |
 
-## `narzedzia/` — próby bez człowieka
-Potrzebny Python z `playwright` i Edge. Zrzuty trafiają do `swiat/armia/narzedzia/kadry/` (poza gitem).
+## Kod gry (`gra/`)
 
-- `python seria.py <szer> <wys> <plik> <kolumn> <skala> "<js>" …` — wiele scen w jednej przeglądarce, każda jako klatka arkusza. W trybie `#test` strona daje obiekt `demo` (np. `demo.boxes(demo.CATS[0]); await demo.run(6)`).
-- `python naczas.py <szer> <wys> <plik> gra 4 0 nic` — gra w czasie rzeczywistym prawdziwymi kliknięciami i mierzy płynność.
+| Folder | Gdzie trafia w Studio |
+|---|---|
+| `wspolne/` | `ReplicatedStorage.Armia` |
+| `serwer/` | `ServerScriptService.Armia` |
+| `klient/` | `StarterPlayerScripts.Armia` |
+| `pierwsze/` | `ReplicatedFirst.Armia` (ekran ładowania) |
+
+- **`wspolne/Dane.luau`** — wszystkie liczby: koty, pudła, szanse, bazy, ulepszenia, sklep, wydarzenia. Balans zmieniamy tylko tu.
+- **`wspolne/Rachunki.luau`** — wzory: szanse po szczęściu, ceny, nagrody, kot dnia, fazy najazdu.
+- **`wspolne/Bitwa.luau`** — walka, 10 kroków na sekundę. Liczy ją serwer; klient dostaje obrazki stanu przez `wspolne/Siec.luau`.
+- **`serwer/Gra.luau`** — gracze, tory, otwieranie pudeł, wydarzenia, haki do prób. `Zapis.luau` — zapis postępu z blokadą sesji. `Sklep.luau` — zakupy.
+- **`klient/Start.client.luau`** — łączy wszystko i prowadzi pętlę klatek.
+- **Świat:** `Swiat`, `Pokoje`, `Scena`, `Tor`, `Dom`, `Kamera`.
+- **Postacie i sprzęty:** `Kot`, `Armia`, `Baza`, `Bohaterowie`, `Szkielet`, `Ruch`, `Sztuczki`, `Modele`.
+- **Ekrany:** `Ui`, `Hud`, `Panele`.
+- **Sceny:** `Wstep` (początek z Królem), `Otwieranie` i `Bum` (pudła, półka, popisy kotów), `Wydarzenia` (deszcz ryb, złota minuta), `Najazd` (Król dla całego serwera).
+
+## Jak wdrożyć zmianę
+1. W Studio musi być otwarta tylko ta gra i zatrzymany Play.
+2. `python -B swiat/armia/narzedzia/wdroz.py` wysyła skrypty i sprawdza, czy Studio ma to samo co dysk.
+3. Zapisać miejsce (Ctrl+S) i opublikować (Alt+P). Dowodem publikacji jest nowa wersja miejsca z polem `published`.
+
+**Nowe modele:** opis w `modele/*.js` → `narzedzia/koty2.py` (koty i pudła), `lazienka.py` albo `dodatki.py` → wgranie pliku GLB → numer do `narzedzia/zasoby.json` → `wdroz.py dodatki`. Podgląd bez Studio: `modele/podglad.html`. Po zmianie układu pokoju (`narzedzia/miejsce.luau`) trzeba `wdroz.py miejsce`.
+
+> Uwaga: nazwa `lodowka` należy do pudła Midnight Fridge **i** do mebla w kuchni. Pełny `eksport.py` nadpisałby mebel pudłem, dlatego nowe rzeczy dokładają osobne skrypty.
+
+## Testy
+Z folderu `swiat/armia`, potrzebny program `luau` (interpreter Luau):
+
+- `luau testy/siec.luau` — sieć, szanse sumują się do 100%, umiejętności kotów w walce.
+- `python -B testy/zapis.py <ścieżka do luau>` — zapis: awarie, dwa serwery naraz, przerwane zakupy.
+- `python -B testy/tempo_mediana.py <ścieżka do luau> 200 '' 8` — ile trwa gra od zera, z wielu prób.
+
+**W Studio (tylko Play):** gra wystawia haki `PlayerGui.ArmiaProba` (klient) i `ServerScriptService.Armia.ArmiaProba` (serwer). Działają wyłącznie w Studio. Przykłady: serwer `{ wydarzenie = 2, boty = 5 }` woła Króla z pięcioma udawanymi graczami, `{ etap = 11, rekord = 10, swiat = 2 }` przenosi do łazienki.
+
+**Narzędzia prób** (`testy/studio/`, wynik w `testy/studio/wynik/`, poza gitem, bo zrzuty pokazują nazwę konta):
+
+| Polecenie | Co robi |
+|---|---|
+| `play.py start czekaj`, `play.py stop`, `play.py stan '<json>'` | Play z wyciszonym Studio, start od podanego postępu |
+| `bot.py <nazwa> <minuty>` | bot gra od zera prawdziwymi kliknięciami, arkusze zrzutów i dziennik |
+| `kroki.py <nazwa> krok …` | kliknięcia po napisach i zrzuty na jeden arkusz |
+| `film.py`, `odcinki.py`, `najazd_film.py` | nagrania z dźwiękiem i arkusze klatek |
+| `glosnosc.py <film>` | głośność nagrania i przester; cel: ok. -16 LUFS, 0% obciętych |
+| `plynnosc.py <urządzenie> <jakość>` | klatki na sekundę na symulowanym telefonie |
+| `studio.py luau telefon.luau` / `komputer.luau` | symulowany iPhone i powrót; na telefonie `PRZES=59` |
+
+**Bez dostępu do zapisu:** w Studio gra pisze „Saving is off”. To normalne, w opublikowanej grze zapis działa.
+
+## Przed publicznym otwarciem
+- [ ] `D.PROBA = false` w `Dane.luau`; dziś sklep rozdaje wszystko za darmo.
+- [ ] Założyć 5 karnetów i 10 produktów, wpisać numery w `Dane.luau`.
+- [ ] Ustawić 8 graczy na serwer (jest 8 torów, a miejsce wpuszcza dziś 60).
+- [ ] Próba z dwiema prawdziwymi osobami i próba zakupu.
+- [ ] Nazwa, ikona, miniatury, opis i ankieta wiekowa (losowania płatne).
+
+## Pokaz w przeglądarce (`pokaz/`)
+`python -m http.server 8899 -d swiat/armia/pokaz`, potem `http://127.0.0.1:8899`. Zrzuty bez człowieka: `narzedzia/seria.py` i `narzedzia/naczas.py` (Python z `playwright` i Edge).
 
 ## Licencje
-three.js r170 (MIT), Luckiest Guy (Apache 2.0), Nunito (OFL 1.1).
+three.js r170 (MIT), Luckiest Guy (Apache 2.0), Nunito (OFL 1.1). Dźwięki w grze: darmowa biblioteka Roblox (spis w `gra/klient/DaneDzwiekow.luau`).

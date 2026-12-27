@@ -6,6 +6,16 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-27 06:05 · Claude Code u Karola (Kocia armia działa w prywatnym miejscu Roblox, wersja 62; w Blocky & Crycket nic się nie zmieniło)
+- **Zlecenie Karola (czat, 26.12):** zbudować grę prywatnie w Roblox, z większym boom i typowymi zasadami gier Roblox (D-358). Noc bez odpowiedzi, więc drobne wybory zrobiłem sam (D-301). Lista jest w [[Kocia armia]], każdy da się cofnąć.
+- **Jest w grze:** 30 baz w trzech światach, 35 kotów z własnymi umiejętnościami i popisami, 7 pudeł z widocznymi szansami, półka z 7 przedmiotami, 8 ulepszeń, dziewięć żyć, misje, nagroda dnia, wydarzenia dla całego serwera i sklep w trybie próbnym (wszystko za Robuxy jest darmowe).
+- **Dźwięk:** największe sceny trzeszczały, teraz gra jest równo głośna i bez przesteru.
+- **Pomiar:** gra zapisuje, na którym kroku gracze odchodzą i na co wydają rybki. Przyda się od pierwszego dnia po otwarciu.
+- **Sprawdzone:** bot przeszedł od zera do szóstej bazy na symulowanym iPhonie, 60 klatek na sekundę, testy zapisu i walki przechodzą, wersja potwierdzona w Roblox.
+- **Niesprawdzone:** zapis na prawdziwym serwerze, dwóch prawdziwych graczy naraz, prawdziwy telefon.
+- **Czeka na Karola:** 15 minut gry na telefonie i dwa zdania, co było fun, a co nudzi. Otwarcie dla wszystkich to osobna decyzja.
+- **Pliki:** `swiat/armia/` (gra, testy, narzędzia, opis w `README.md`), [[Kocia armia]], [[Zadania]], [[00 Wytwórnia pomysłów]], `DOKUMENTACJA.md`.
+
 ## 2026-12-27 03:20 · Claude Code u Pawła (33 stare hełmy zbudowane od nowa, czekają na ocenę Pawła; w grze nic się nie zmieniło)
 - **Zlecenie Pawła (czat, 26.12):** przebudować też stare hełmy („wiadra” i dwa z klocków).
 - **Gotowe:** 31 modeli zbudował agent, Unique smoka i ninja mocniejszy model. Plansza: `swiat/postacie/wynik/_zgodnosc_z_ikonami/porownanie_33_komplet.jpg`.

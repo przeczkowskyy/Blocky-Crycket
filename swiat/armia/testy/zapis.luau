@@ -131,4 +131,12 @@ sprawdz(v.przedmiot == nil and v.przedmioty.spoon == 2 and v.przedmioty.stary ==
 sprawdz(v.rybki == 0 and v.etap == D0.OSTATNI + 1 and v.ustaw.muzyka == true and v.misje.data == 0, "liczby i ustawienia naprawione")
 R0.poprawTalie(v)
 sprawdz(#v.talia == 1 and R0.mocArmii(v) > 0 and R0.dochod(v) > 0, "talia i dochód liczą się bez błędu")
+------------------------------------------------------------------ 9. „od nowa”: czysty profil naprawdę zastępuje stary
+v.rybki = 777
+local czysty, zapisany = C.Z.odNowa(v), false
+uruchom(function() zapisany = C.Z.zapisz(7, czysty, true) end); krec(2)
+sprawdz(zapisany and baza[K].p.rybki == 0 and baza[K].p.etap == 1 and baza[K].sesja == nil, "gra od nowa kasuje stary postęp i oddaje blokadę")
+uruchom(function() sprawdz(C.Z.zapisz(7, v) == false, "spóźniony autozapis starego profilu odbity") end); krec(5)
+uruchom(function() v, wolno = B.Z.wczytaj(7) end); krec(8)
+sprawdz(wolno and v.rybki == 0 and v.wstep ~= true, "po powrocie gracz zaczyna od wstępu")
 print("zapis: " .. ile .. " sprawdzeń, wszystko dobrze")

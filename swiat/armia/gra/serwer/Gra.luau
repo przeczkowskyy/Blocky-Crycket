@@ -8,6 +8,7 @@ local W = RS:WaitForChild("Armia")
 local D, R, B, S = require(W:WaitForChild("Dane")), require(W:WaitForChild("Rachunki")), require(W:WaitForChild("Bitwa")), require(W:WaitForChild("Siec"))
 local Zapis = require(script.Parent.Zapis)
 local Sklep = require(script.Parent.Sklep)
+local Pomiar = require(script.Parent.Pomiar)
 local T = D.TOR
 local floor, min, max, clamp = math.floor, math.min, math.max, math.clamp
 
@@ -37,7 +38,7 @@ end
 G.najPudlo = najPudlo
 local function dajPudlo(pr, nr, ile) local id = D.skrzynki[nr].id; pr.darmowe[id] = (pr.darmowe[id] or 0) + ile end
 G.dajPudlo = dajPudlo
-local function dajRybki(pr, n) n = floor(n); pr.rybki += n; pr.zdobyte += n; return n end
+local function dajRybki(pr, n, skad: string?) n = floor(n); pr.rybki += n; pr.zdobyte += n; Pomiar.zrodlo(pr, skad or "Gameplay", n); return n end
 G.dajRybki = dajRybki
 -- wartość jednej wygranej na obecnym etapie: miara wszystkich nagród
 local function wygrana(pr) return B.skala(min(D.OSTATNI, max(1, pr.rekord))).rybki * R.mnoznikRybek(pr) end
@@ -161,6 +162,7 @@ local function koniecBitwy(g)
 		if b.etap == pr.etap then pr.etap = min(pr.etap + 1, D.OSTATNI + 1) end
 		if pierwszy then
 			pr.rekord = b.etap
+			if pr.zycia == 0 then Pomiar.baza(g.plr, b.etap) end
 			local nr = najPudlo(pr)
 			local ile = if b.opis.boss then 3 else 1
 			dajPudlo(pr, nr, ile)
@@ -182,6 +184,7 @@ local function koniecBitwy(g)
 	else
 		pr.przegrane = (pr.przegrane or 0) + 1
 	end
+	Pomiar.walka(g.plr, wyg, b.etap, b.t, pr.zycia)
 	g.pelny = true
 	predkosc(g)
 	wyglad(g)
@@ -221,7 +224,7 @@ local function deszcz(g, dt, pada)
 		local r = l[i]
 		r.t += dt
 		if r.t >= E.spada * 0.85 and (r.x - x) ^ 2 + (r.z - z) ^ 2 < E.zasieg ^ 2 then
-			local ile = dajRybki(g.pr, max(2, wygrana(g.pr) * E.wart) * E.rodzaje[r.r].x)
+			local ile = dajRybki(g.pr, max(2, wygrana(g.pr) * E.wart) * E.rodzaje[r.r].x, "FishRain")
 			table.remove(l, i)
 			Z.Ogloszenie:FireClient(g.plr, { typ = "zlapana", nr = r.nr, ile = ile })
 			wyslijStan(g, false)
@@ -286,6 +289,7 @@ end
 function P.wstep(g)
 	if g.pr.wstep then return false end
 	g.pr.wstep = true
+	Pomiar.krok(g.plr, 2)
 	dajPudlo(g.pr, 1, 1)
 	g.pelny = true
 	return true
@@ -315,7 +319,7 @@ function P.proba(g, co)
 		return true
 	elseif co == "nowa" then
 		local k = g.pr.karnety
-		g.pr = R.nowyProfil()
+		g.pr = Zapis.odNowa(g.pr)
 		g.pr.karnety = k
 		if g.zapis then Zapis.zapisz(g.uid, g.pr, true) end
 		g.zapis = false
@@ -339,6 +343,7 @@ function P.bitwa(g, etap)
 	predkosc(g)
 	g.stoi = false
 	g.b:oddzial()
+	if pr.rekord == 0 and pr.zycia == 0 then Pomiar.krok(g.plr, 4) end
 	Z.Zdarzenia:FireAllClients(g.tor, { { "start", opisToru(g) } })
 	return true
 end
@@ -363,6 +368,7 @@ function P.otworz(g, nr, ile)
 	if pr.rybki < koszt then return { brak = koszt - pr.rybki } end
 	if mam > 0 then pr.darmowe[s.id] -= mam; if pr.darmowe[s.id] <= 0 then pr.darmowe[s.id] = nil end end
 	pr.rybki -= koszt
+	Pomiar.wydatek(pr, "box_" .. s.id, koszt)
 	misja(g, "otworz", ile)
 	return G.losuj(g, nr, ile, 1)
 end
@@ -370,6 +376,8 @@ end
 function G.losuj(g, nr, ile, dodatkowe)
 	local pr, s, w = g.pr, D.skrzynki[nr], {}
 	local wyd = wydarzenie()
+	if (pr.otwarte.razem or 0) == 0 then Pomiar.krok(g.plr, 3) end
+	Pomiar.pudlo(pr, s.id, ile)
 	for _ = 1, ile do
 		local l = (pr.licznik[s.id] or 0) + 1
 		pr.licznik[s.id] = l
@@ -411,6 +419,7 @@ function P.polka(g, ile)
 	if pr.rybki < koszt then return { brak = koszt - pr.rybki } end
 	pr.pchniecia = (pr.pchniecia or 0) - mam
 	pr.rybki -= koszt
+	Pomiar.wydatek(pr, "shelf", koszt)
 	local w = {}
 	for _ = 1, ile do
 		local x = R.losujPrzedmiot(G.szczescie(pr), math.random)
@@ -437,6 +446,7 @@ function P.ulepsz(g, id, ile)
 		local c = R.cenaUlepszenia(id, l)
 		if l >= u.max or pr.rybki < c then break end
 		pr.rybki -= c
+		Pomiar.wydatek(pr, "up_" .. id, c)
 		pr.ulep[id] = l + 1
 		n += 1
 	end
@@ -474,6 +484,7 @@ function P.przedmiot(g, id)
 end
 function P.zycie(g)
 	if g.faza == "trwa" or not R.odrodz(g.pr) then return false end
+	Pomiar.zycie(g.plr, g.pr.zycia)
 	Z.Ogloszenie:FireAllClients({ typ = "zycie", kto = g.plr.DisplayName, uid = g.uid, ile = g.pr.zycia })
 	P.dom(g)
 	predkosc(g)
@@ -488,7 +499,7 @@ function P.dzien(g)
 	pr.dzien.nr = (pr.dzien.nr or 0) % #D.dni + 1
 	local n = D.dni[pr.dzien.nr]
 	local w = { co = n.co, ile = n.ile }
-	if n.co == "rybki" then w.ile = dajRybki(pr, max(n.ile, wygrana(pr) * n.ile / 300))
+	if n.co == "rybki" then w.ile = dajRybki(pr, max(n.ile, wygrana(pr) * n.ile / 300), "TimedReward")
 	elseif n.co == "skrzynka" then w.pudlo = najPudlo(pr); dajPudlo(pr, w.pudlo, n.ile)
 	else pr.szczescieDo = max(pr.szczescieDo, os.time()) + n.ile * 60 end
 	if pr.karnety.vip then w.vip = najPudlo(pr); dajPudlo(pr, w.vip, 1) end -- VIP: codziennie dodatkowe pudło
@@ -505,7 +516,7 @@ function P.prezent(g, i)
 	if pr.prezenty.wziete[kl] or g.sekDnia < n.min * 60 then return nil end
 	pr.prezenty.wziete[kl] = true
 	local w = { co = n.co, ile = n.x }
-	if n.co == "rybki" then w.ile = dajRybki(pr, wygrana(pr) * n.x)
+	if n.co == "rybki" then w.ile = dajRybki(pr, wygrana(pr) * n.x, "TimedReward")
 	elseif n.co == "skrzynka" then w.pudlo = najPudlo(pr); dajPudlo(pr, w.pudlo, n.x)
 	else pr.szczescieDo = max(pr.szczescieDo, os.time()) + n.x * 60 end
 	g.pelny = true
@@ -520,7 +531,7 @@ function P.misja(g, i)
 	m.wziete = true
 	local n = D.NAGRODY_MISJI[i]
 	local w = { co = n.co, ile = n.ile }
-	if n.co == "rybki" then w.ile = dajRybki(pr, max(60, wygrana(pr) * n.ile)) else w.pudlo = najPudlo(pr); dajPudlo(pr, w.pudlo, n.ile) end
+	if n.co == "rybki" then w.ile = dajRybki(pr, max(60, wygrana(pr) * n.ile), "Quest") else w.pudlo = najPudlo(pr); dajPudlo(pr, w.pudlo, n.ile) end
 	local komplet = true
 	for _, q in pr.misje.l do komplet = komplet and q.wziete end
 	if komplet then
@@ -539,7 +550,7 @@ function P.kod(g, t)
 	if g.pr.kody[t] then return { byl = true } end
 	g.pr.kody[t] = true
 	local w = {}
-	if k.rybki then w.co, w.ile = "rybki", dajRybki(g.pr, max(k.rybki, wygrana(g.pr) * 3)) end
+	if k.rybki then w.co, w.ile = "rybki", dajRybki(g.pr, max(k.rybki, wygrana(g.pr) * 3), "Code") end
 	if k.szczescie then w.co, w.ile = "szczescie", k.szczescie; g.pr.szczescieDo = max(g.pr.szczescieDo, os.time()) + k.szczescie * 60 end
 	if k.skrzynka then w.co, w.ile, w.pudlo = "skrzynka", k.skrzynka, najPudlo(g.pr); dajPudlo(g.pr, w.pudlo, k.skrzynka) end
 	g.pelny = true
@@ -572,17 +583,22 @@ end
 local function krolKoniec(padl: boolean)
 	krol.koniec = true
 	local naj
-	for _, u in krol.udzial do if not naj or u.pkt > naj.pkt then naj = u end end
+	local ilu = 0
+	for _, u in krol.udzial do
+		ilu += 1
+		if not naj or u.pkt > naj.pkt then naj = u end
+	end
 	workspace:SetAttribute("Krol", if padl then 0 else max(0.001, krol.hp / krol.max))
 	for _, u in krol.udzial do
 		local g = u.g
 		if not g or gracze[g.plr] ~= g then continue end
 		local w = { typ = "krolN", padl = padl, mvp = naj.nazwa, ja = u == naj, pkt = floor(u.pkt + 0.5), zostalo = max(0, krol.hp / krol.max) } :: any
 		if u.pkt >= D.NAJAZD.minimum then
-			w.rybki = dajRybki(g.pr, wygrana(g.pr) * D.NAJAZD.rybki * (if padl then 1 else 0.35))
+			w.rybki = dajRybki(g.pr, wygrana(g.pr) * D.NAJAZD.rybki * (if padl then 1 else 0.35), "KingInvasion")
 			if padl then w.pudlo, w.ile = najPudlo(g.pr), if u == naj then 2 else 1; dajPudlo(g.pr, w.pudlo, w.ile) end
 			g.pelny = true
 		end
+		Pomiar.krol(g.plr, padl, u.pkt, ilu)
 		Z.Ogloszenie:FireClient(g.plr, w)
 	end
 end
@@ -718,7 +734,7 @@ function G.wejdz(plr)
 		local sek = min(R.maksSen(pr), os.time() - pr.ostatnio)
 		if sek > 60 then
 			local n = floor(R.dochod(pr) * sek * 0.6)
-			if n > 0 then dajRybki(pr, n); g.sen = { rybki = n, sek = sek } end
+			if n > 0 then dajRybki(pr, n, "Idle"); g.sen = { rybki = n, sek = sek } end
 		end
 	end
 	pcall(function()
@@ -734,6 +750,7 @@ function G.wejdz(plr)
 	end
 	ls.Parent = plr
 	gracze[plr] = g
+	if not pr.wstep then Pomiar.krok(plr, 1) end
 	nowaBitwa(g, min(pr.etap, D.OSTATNI))
 	plr.CharacterAdded:Connect(function(c) postacGotowa(g, c) end)
 	plr:LoadCharacterAsync()
@@ -748,6 +765,7 @@ function G.wyjdz(plr)
 	if tory[g.tor] == g then tory[g.tor] = nil end
 	Z.Zdarzenia:FireAllClients(g.tor, { { "pusty" } })
 	g.pr.ostatnio = os.time()
+	Pomiar.wyslij(plr, g.pr)
 	if g.zapis then Zapis.zapisz(g.uid, g.pr, true) end
 	znajomi()
 end
@@ -785,7 +803,7 @@ function G.start()
 				g.pr.czas += 1
 				local n = R.dochod(g.pr) + (g.reszta or 0)
 				g.reszta = n % 1
-				if n >= 1 then dajRybki(g.pr, n) end
+				if n >= 1 then dajRybki(g.pr, n, "Idle") end
 				wyslijStan(g, false)
 			end
 		end
@@ -795,6 +813,7 @@ function G.start()
 			task.wait(60)
 			for _, g in gracze do
 				g.pr.ostatnio = os.time()
+				Pomiar.wyslij(g.plr, g.pr)
 				if g.pr.misje.data ~= dzis() then R.noweMisje(g.pr, g.uid, dzis(), 1); g.pelny = true end
 				if g.pr.oferta.data ~= dzis() then R.nowaOferta(g.pr, dzis()); g.pelny = true end
 				if g.zapis then task.spawn(Zapis.zapisz, g.uid, g.pr); task.wait(0.4) end
