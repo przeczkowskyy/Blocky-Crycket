@@ -524,7 +524,7 @@ class TestStykow(unittest.TestCase):
         kl = czytaj(ZR, "KlientPoradnika.client.luau")
         self.assertIn('R.warunek == "wezel_nie_kupiony"', kl)
         self.assertIn("elseif S.wezel then", kl)
-        # druga runda 14.12: questy (pakiet profilu), mistrz gier (atrybut pionka, płatny rzut przez WydajZloto),
+        # druga runda 14.12: questy (pakiet profilu), mistrz gier (atrybut pionka, darmowy rzut),
         # pierwsza broń (haczyki kuźni), łup kowala wstrzymany na czas poradnika
         kq = D["etapy"]["karczmarz"]["koniec"]
         q = czytaj(REPO, "src", "server", "Questy.server.luau")
@@ -533,8 +533,9 @@ class TestStykow(unittest.TestCase):
             self.assertIn("%s = " % pole, q, pole)
         mg = czytaj(REPO, "src", "server", "MistrzGier.server.luau")
         self.assertIn('SetAttribute("%s"' % D["etapy"]["mistrz"]["koniec"]["atrybut"], mg)
-        b = D["etapy"]["mistrz"]["wydatek"]
-        self.assertIn('zrodlo = "%s", cel = "%s"' % (b["zrodlo"], b["cel"]), mg)
+        # Karol 27.12.2026: rzut tylko darmowy (co 4 h), a w kroku „mistrz” zawsze dostępny — bez opłaty w żadnej walucie
+        self.assertNotIn("WydajZloto", mg)
+        self.assertIn('GetAttribute("%s") == "mistrz"' % D["atrybuty"]["krok"], mg)
         self.assertIn('D.kuznia.sygnal', serw)
         kow = json.loads(czytaj(REPO, "swiat", "kowal_proba", "ustawienia.json"))
         self.assertEqual(kow["lup"]["wstrzymanie_atrybut"], D["atrybuty"]["trwa"])

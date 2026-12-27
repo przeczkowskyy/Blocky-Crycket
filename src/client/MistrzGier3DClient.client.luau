@@ -30,6 +30,7 @@ local PPS = game:GetService("ProximityPromptService")
 
 local player = Players.LocalPlayer
 local F = RS:WaitForChild("MistrzGier") :: RemoteFunction
+local Liczby = require(RS:WaitForChild("Shared"):WaitForChild("Liczby")) :: any
 
 ------------------------------------------------------------ wymiary z artefaktu
 local U = 0.33 -- studów na kratkę planszy
@@ -866,7 +867,7 @@ local function ustawNagrode(t: any, n: any, plansza: number)
 	if n.typ == "przedmiot" then
 		t.napis.Text = "ITEM"
 	else
-		t.napis.Text = "+" .. tostring(n.ile)
+		t.napis.Text = "+" .. Liczby.skrot(n.ile)
 	end
 	if t.ikona then
 		t.ikona.Image = IKONY[n.typ] or ""
@@ -1193,7 +1194,6 @@ end
 -- strzałką, biała pigułka ceny z rybką, zielony ROLL z kostką, pod nim czas do darmowego rzutu; części z Higgsfield
 -- (Shared.CandyKit.Male, src/client/CandyMale). Położenie i szerokość w ułamkach ekranu, wysokość z proporcji.
 local C = require(script.Parent:WaitForChild("CandyMale")) :: any
-local Liczby = require(RS:WaitForChild("Shared"):WaitForChild("Liczby")) :: any
 local ZIELONY_TXT = Color3.fromRGB(96, 214, 72)
 
 local function pig(kolor: string, nazwa: string, x: number, y: number, szer: number, proporcje: number, klasa: string?): any
@@ -1216,14 +1216,8 @@ local leaveBtn = pig("Czerwona", "LeaveButton", 0.838, 0.05, 0.145, 3.6, "ImageB
 ikona(leaveBtn, "Powrot", 0.08, 0.66)
 napis(leaveBtn, "LEAVE", 0.32, 0.17, 0.56, 0.6, BIALY, 40, 3)
 local cenaRama = pig("Biala", "Price", 0.762, 0.665, 0.218, 5.6)
-local cenaIkona = Instance.new("ImageLabel")
-cenaIkona.Name = "Icon"
-cenaIkona.BackgroundTransparency = 1
-cenaIkona.AnchorPoint = Vector2.new(0, 0.5)
-cenaIkona.Position, cenaIkona.Size = UDim2.fromScale(0.05, 0.46), UDim2.fromScale(0.2, 0.7)
-cenaIkona.ScaleType, cenaIkona.Image = Enum.ScaleType.Fit, IKONY.rybki
-cenaIkona.Parent = cenaRama
-local cenaL = napis(cenaRama, "FREE ROLL", 0.26, 0.17, 0.68, 0.62, ZIELONY_TXT, 40, 3)
+-- Karol 27.12.2026: bez rybki w pigułce (rzut nic nie kosztuje), napis na środku
+local cenaL = napis(cenaRama, "FREE ROLL", 0.08, 0.17, 0.84, 0.62, ZIELONY_TXT, 40, 3)
 local rollBtn = pig("Zielona", "RollButton", 0.755, 0.765, 0.228, 3.05, "ImageButton") :: ImageButton
 ikona(rollBtn, "Kostka", 0.07, 0.74)
 local rollNapis = napis(rollBtn, "ROLL", 0.36, 0.14, 0.56, 0.66, BIALY, 64, 4)
@@ -1336,19 +1330,21 @@ local function rysuj()
 	planszaL.Text = "BOARD " .. tostring(stan.plansza)
 end
 
+-- Karol 27.12.2026: rzut jest tylko darmowy (co 4 h) — pigułka pokazuje FREE ROLL albo czas do następnego, ROLL szarzeje
+local function czasTekst(z: number): string
+	return if z >= 3600 then string.format("%d:%02d:%02d", z // 3600, z % 3600 // 60, z % 60)
+		else string.format("%d:%02d", z // 60, z % 60)
+end
 local function rysujCene()
 	if not stan then
 		return
 	end
-	if stan.darmowyZa <= 0 then
-		cenaL.Text = "FREE ROLL"
-		zegarL.Text = ""
-	else
-		cenaL.Text = Liczby.skrot(stan.cena)
-		local z = stan.darmowyZa
-		zegarL.Text = if z >= 3600
-			then string.format("NEXT FREE ROLL IN %d:%02d:%02d", z // 3600, z % 3600 // 60, z % 60)
-			else string.format("NEXT FREE ROLL IN %d:%02d", z // 60, z % 60)
+	local gotowy = stan.darmowyZa <= 0
+	cenaL.Text = if gotowy then "FREE ROLL" else czasTekst(stan.darmowyZa)
+	zegarL.Text = if gotowy then "" else "NEXT FREE ROLL"
+	if not toczy then
+		rollBtn.ImageColor3 = if gotowy then Color3.new(1, 1, 1) else Color3.fromRGB(150, 150, 150)
+		rollNapis.TextTransparency = if gotowy then 0 else 0.4
 	end
 end
 
@@ -1750,6 +1746,10 @@ local function rzuc()
 	if toczy or not stan or not otwarte then
 		return
 	end
+	if stan.darmowyZa > 0 then
+		komunikat("Next free roll in " .. czasTekst(stan.darmowyZa))
+		return
+	end
 	toczy = true
 	pokazOknoKostki(true) -- Paweł 28.11: okienko z kostką zamiast zmiany kamery
 	komunikat("")
@@ -1762,7 +1762,7 @@ local function rzuc()
 	end
 	pokazDymek(nil)
 	local ok, w = pcall(function()
-		return F:InvokeServer("rzut", stan.darmowyZa > 0)
+		return F:InvokeServer("rzut")
 	end)
 	if not ok or type(w) ~= "table" or not w.ok then
 		komunikat(if ok and type(w) == "table" and w.tekst then w.tekst else "…")
@@ -1782,14 +1782,14 @@ local function rzuc()
 		task.wait(0.55)
 		pokazDymek(nil)
 		if w.nowaPlansza then
-			pokazNagrode(t, "STAR! +" .. w.nagroda, "rybki")
+			pokazNagrode(t, "STAR! +" .. Liczby.skrot(w.nagroda), "rybki")
 			komunikat(string.format("Board %d done! New, better board.", w.planszaRzutu))
 			ulepszPola(w)
 		elseif w.typ == "przedmiot" then
 			pokazNagrode(t, "ITEM!", "przedmiot")
 			task.wait(0.35)
 		else
-			pokazNagrode(t, "+" .. w.nagroda, w.typ)
+			pokazNagrode(t, "+" .. Liczby.skrot(w.nagroda), w.typ)
 			task.wait(0.35)
 		end
 		if not w.wyplacono and w.nagroda > 0 then
@@ -1799,9 +1799,10 @@ local function rzuc()
 		rysuj()
 		rysujCene()
 	end
+	toczy = false
 	rollBtn.ImageColor3 = Color3.new(1, 1, 1)
 	rollNapis.TextTransparency = 0
-	toczy = false
+	rysujCene() -- po rzucie ROLL od razu szary, z czasem do następnego
 end
 
 -- pola w ruchu, połysk złotych narożników, portal, gwiazdki i mgiełka nad stawem

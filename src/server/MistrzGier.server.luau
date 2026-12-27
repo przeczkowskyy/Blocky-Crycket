@@ -5,24 +5,22 @@
 
 	Zasady (D-053): rzut kostką sześcienną, pionek idzie po 25 polach planszy (od startu, razem 26), każde pole ma stałą, zawsze dodatnią
 	nagrodę w Rybkach (D-146) — im dalej, tym lepszą; złota gwiazda na końcu = duża nagroda i nowa, lepsza plansza
-	(nagrody × 1,5 za każdą). Bez stawek i bez ryzyka. Darmowy rzut co DARMOWY_CO sekund; kolejne rzuty płatne, cena
-	rośnie z każdym płatnym rzutem (wraca do startu przy darmowym).
+	(+10% nagród za każdą). Bez stawek i bez ryzyka. Rzut jest TYLKO darmowy, raz na DARMOWY_CO sekund.
+	Karol 27.12.2026 (zadanie: ankieta treści przed premierą): płatne rzuty usunięte — rzut za Rybki, w którym można
+	wygrać Rybki, Roblox i IARC liczą jako symulowany hazard. NIE przywracać opłaty za rzut w żadnej walucie.
 
 	Decyduje serwer (klient wysyła tylko „stan” i „rzut”). Stan planszy i licznik rzutów są w atrybutach gracza
-	(MistrzPole, MistrzPlansza, MistrzDarmowy, MistrzPlatnych, MistrzPlatnyCzas); między sesjami przenosi je
+	(MistrzPole, MistrzPlansza, MistrzDarmowy); między sesjami przenosi je
 	src/server/MistrzGierZapis (pakiet „mistrz” w zapisie gracza).
 	Rybki (atrybut Gold) zmienia wyłącznie stan gracza Karola (Workspace/StanGracza):
 	  - nagroda pola (Rybki / Diamenty): Sygnaly/SterowanieSerwera("przyznaj", gracz, lup); przedmiot: haczyk kowala
 	    KowalProba/Sygnaly/SterowanieSerwera("lup", gracz, "zwykly") — w bazie to haczyk testowy Karola; docelowo
 	    mistrz gier powinien mieć własne źródło nagród (pytanie dla Karola w Pytania otwarte);
-	  - płatny rzut: Sygnaly/WydajZloto(gracz, { ile, zrodlo = "MistrzGier", cel = "rzut" }) — dopóki Karol nie dopisze
-	    „MistrzGier” do listy źródeł wydatków (DaneStanu.wydatki.zrodla), stan gracza odmawia, a okno mówi, że płatne
-	    rzuty czekają na podpięcie.
 	Bez StanGracza plansza działa, ale nic nie wypłaca (komunikat w oknie).
 
 	Zdalne: ReplicatedStorage.MistrzGier (RemoteFunction)
-		"stan"           → { ok, pole, plansza, nagrody = {26}, darmowyZa, cena, pol }
-		"rzut", platny   → { ok, kostka, z, do, nagroda, wyplacono, nowaPlansza, ...stan } | { ok = false, tekst }
+		"stan"           → { ok, pole, plansza, nagrody = {37}, darmowyZa, pol }
+		"rzut"           → { ok, kostka, z, do, nagroda, wyplacono, nowaPlansza, ...stan } | { ok = false, tekst }
 ]]
 
 local Players = game:GetService("Players")
@@ -33,21 +31,9 @@ local RS = game:GetService("ReplicatedStorage")
 -- układ nagród do potwierdzenia — Pytania otwarte).
 local POL = 37
 local PETLA, BOK = 36, 9 -- pól w pętli; pól na bok razem z narożnikiem
--- Paweł 24.11 wieczorem: „usuwamy cooldown na rzucanie” — każdy rzut darmowy (0 = bez odliczania). Uwaga agenta
--- (D-114): bez odliczania i bez opłaty plansza daje nieskończenie dużo Rybek — przed wydaniem wrócić do D-053
--- (darmowy rzut na czas + płatne rzuty).
--- Karol 5.12.2026 (pierwszy przejazd): „Mistrz gier — jego gry nie powinny być darmowe” → wracamy do D-053: jeden
--- darmowy rzut co 4 h (także po ponownym wejściu; wartość robocza z komentarza Pawła 24.11), pozostałe rzuty za Rybki
--- z rosnącą ceną. Zapłata idzie przez stan gracza (Sygnaly/WydajZloto, źródło „MistrzGier” dopisane 5.12).
+-- Karol 27.12.2026: jeden darmowy rzut co 4 h (także po ponownym wejściu), bez płatnych. Dlatego jeden rzut jest teraz
+-- wart ok. 8–10 wygranych walk na poziomie gracza i średnio ok. 5 Diamentów; plansza (ok. 10 rzutów) to 2–4 dni gry.
 local DARMOWY_CO = 4 * 60 * 60
--- Karol 16.12 (D-292): „mistrz gier jest bardzo drogi” — było 50 × 1,6^n (50, 80, 128, 205, 328 …, do 2000), a licznik
--- płatnych rzutów zerował się dopiero z darmowym rzutem co 4 h. Teraz 25 × 1,35^n (25, 34, 46, 62, 83, 112 …, do 1000),
--- licznik spada o jeden co 15 min bez płatnego rzutu, a cena rośnie z planszą tak jak nagrody (× 1,5 na planszę) —
--- inaczej na dalszych planszach płatny rzut dawałby więcej, niż kosztuje (rzut daje średnio ok. 100 Rybek × 1,5^(plansza−1)
--- i ok. 2 Diamenty). Uwaga agenta (D-114): pierwsze 3–4 rzuty po przerwie są na plusie — plansza staje się małym,
--- stałym źródłem Rybek i Diamentów (ok. 4 tanie rzuty na godzinę); jeśli to za dużo, podnieść CENA_START albo SPADEK_CO.
-local CENA_START, CENA_KROK, CENA_MAKS = 25, 1.35, 1000
-local SPADEK_CO = 15 * 60 -- s: co tyle bez płatnego rzutu licznik płatnych spada o jeden
 local LIMIT = 0.6 -- s między zapytaniami
 local ZASIEG = 18 -- studów od punktu E mistrza gier
 
@@ -60,14 +46,14 @@ if not zdalne then
 end
 local F = zdalne :: RemoteFunction
 
-type Stan = { nastepnyDarmowy: number, platnych: number, ostatnie: number, ostatniPlatny: number }
+type Stan = { nastepnyDarmowy: number, ostatnie: number }
 local stany: { [Player]: Stan } = {}
 local los = Random.new()
+local Dzienne = require(RS:WaitForChild("Shared"):WaitForChild("NagrodyDzienneDane")) :: any -- Rybki za N walk na poziomie
 
--- Karol 25.12.2026 (zadanie: poprawki przed premierą): licznik darmowego rzutu i cena żyły tylko w pamięci serwera, więc
--- wyjście i ponowne wejście dawało nowy darmowy rzut (a nagrody rosną × 1,5 na planszę). Teraz leżą w atrybutach gracza
--- MistrzDarmowy, MistrzPlatnych i MistrzPlatnyCzas (czas = os.time(), wspólny dla serwerów), a MistrzGierZapis przenosi je
--- między sesjami w pakiecie „mistrz” razem z pionkiem. Atrybuty są źródłem prawdy, tabela `stany` to ich kopia.
+-- Karol 25.12.2026 (zadanie: poprawki przed premierą): czas następnego rzutu leży w atrybucie gracza MistrzDarmowy
+-- (os.time(), wspólny dla serwerów), a MistrzGierZapis przenosi go między sesjami w pakiecie „mistrz” razem z pionkiem —
+-- wyjście i ponowne wejście nie daje nowego rzutu. Atrybut jest źródłem prawdy, tabela `stany` to jego kopia.
 local function liczba(gracz: Player, nazwa: string): number
 	local v = gracz:GetAttribute(nazwa)
 	return if type(v) == "number" and v == v then v else 0
@@ -75,14 +61,12 @@ end
 
 local function zachowaj(gracz: Player, s: Stan)
 	gracz:SetAttribute("MistrzDarmowy", s.nastepnyDarmowy)
-	gracz:SetAttribute("MistrzPlatnych", s.platnych)
-	gracz:SetAttribute("MistrzPlatnyCzas", s.ostatniPlatny)
 end
 
 local function stan(gracz: Player): Stan
 	local s = stany[gracz]
 	if not s then
-		s = { nastepnyDarmowy = 0, platnych = 0, ostatnie = 0, ostatniPlatny = 0 }
+		s = { nastepnyDarmowy = 0, ostatnie = 0 }
 		stany[gracz] = s
 		if gracz:GetAttribute("MistrzPole") == nil then
 			gracz:SetAttribute("MistrzPole", 1)
@@ -93,8 +77,6 @@ local function stan(gracz: Player): Stan
 	end
 	-- nigdy dalej niż DARMOWY_CO od teraz (gdy kiedyś skrócimy czas albo zegar poprzedniego serwera się spieszył)
 	s.nastepnyDarmowy = math.min(liczba(gracz, "MistrzDarmowy"), os.time() + DARMOWY_CO)
-	s.platnych = liczba(gracz, "MistrzPlatnych")
-	s.ostatniPlatny = liczba(gracz, "MistrzPlatnyCzas")
 	return s
 end
 
@@ -105,51 +87,38 @@ end
 
 -- rodzaje pól jak w artefakcie: wzór ośmiu pól na bok, przesuwany o 3 na kolejnym boku (ryba = Rybki, diament =
 -- Diamenty, skrzynka = przedmiot), złote narożniki = skarb (więcej Rybek), gwiazda = Rybki + Diamenty.
--- Kwoty dobrane tak, by na jeden rzut wypadało tyle samo co na planszy 26 pól (Rybki ok. 100, Diamenty ok. 2,
--- przedmiot co ok. 9 rzutów) — pól z Diamentami jest więcej, więc każde daje mniej.
+-- Karol 27.12.2026 (nowy balans po usunięciu płatnych rzutów): Rybki liczone w wygranych walkach na poziomie gracza
+-- (Dzienne.rybki, jak w nagrodach dziennych), żeby rzut był coś wart i na 5., i na 50. poziomie. Zwykłe pole 5–14 walk,
+-- złoty narożnik 15–22, gwiazda 40 walk i 25 Diamentów, pole z Diamentami 4–12. Każda plansza +10%, najwyżej × 2.
 local WZOR = { "rybki", "diamenty", "rybki", "przedmiot", "diamenty", "rybki", "diamenty", "rybki" }
 
 type Nagroda = { typ: string, ile: number, gemy: number? }
 
-local function nagroda(plansza: number, pole: number): Nagroda
-	local mn = 1.5 ^ (plansza - 1)
+local function nagroda(plansza: number, pole: number, poziom: any): Nagroda
+	local mn = math.min(2, 1 + 0.1 * (plansza - 1))
 	if pole >= POL then
-		return { typ = "gwiazda", ile = math.floor(300 * mn + 0.5), gemy = 10 * plansza }
+		return { typ = "gwiazda", ile = Dzienne.rybki(40 * mn, poziom), gemy = math.floor(25 * mn + 0.5) }
 	end
 	local j = (pole - 1) % PETLA
 	local bok, k = j // BOK, j % BOK
 	if k == 0 then
-		return { typ = "skarb", ile = math.floor((100 + 5 * pole) * mn + 0.5) }
+		return { typ = "skarb", ile = Dzienne.rybki((12 + 0.35 * pole) * mn, poziom) }
 	end
 	local rodzaj = WZOR[(k - 1 + bok * 3) % #WZOR + 1]
 	if rodzaj == "diamenty" then
-		return { typ = "diamenty", ile = (1 + pole // 8) * plansza }
+		return { typ = "diamenty", ile = math.floor((4 + 2 * (pole // 9)) * mn + 0.5) }
 	elseif rodzaj == "przedmiot" then
 		return { typ = "przedmiot", ile = 1 }
 	end
-	return { typ = "rybki", ile = math.floor((10 + 6 * pole) * mn + 0.5) }
+	return { typ = "rybki", ile = Dzienne.rybki((5 + 0.25 * pole) * mn, poziom) }
 end
 
-local function nagrody(plansza: number): { Nagroda }
+local function nagrody(plansza: number, poziom: any): { Nagroda }
 	local t = {}
 	for i = 1, POL do
-		t[i] = if i == 1 then { typ = "start", ile = 0 } else nagroda(plansza, i)
+		t[i] = if i == 1 then { typ = "start", ile = 0 } else nagroda(plansza, i, poziom)
 	end
 	return t
-end
-
-local function cena(gracz: Player, s: Stan, plansza: number): number
-	-- D-292: licznik płatnych rzutów słabnie z czasem (krok co SPADEK_CO od ostatniego płatnego rzutu)
-	if s.platnych > 0 then
-		local kroki = math.floor((os.time() - s.ostatniPlatny) / SPADEK_CO)
-		if kroki > 0 then
-			s.platnych = math.max(0, s.platnych - kroki)
-			s.ostatniPlatny += kroki * SPADEK_CO
-			zachowaj(gracz, s)
-		end
-	end
-	local mn = 1.5 ^ (math.max(1, plansza) - 1)
-	return math.min(math.floor(CENA_MAKS * mn + 0.5), math.floor(CENA_START * mn * CENA_KROK ^ s.platnych + 0.5))
 end
 
 local function sygnal(nazwa: string): BindableFunction?
@@ -175,14 +144,20 @@ local function przyMistrzu(gracz: Player): boolean
 	return Vector3.new(d.X, 0, d.Z).Magnitude <= ZASIEG
 end
 
+-- krok samouczka „mistrz” kończy się rzutem: kto rzucił wcześniej (albo wrócił do gry), nie może czekać w nim 4 h
+local function rzutSamouczka(gracz: Player): boolean
+	return gracz:GetAttribute("PoradnikTrwa") == true and gracz:GetAttribute("PoradnikKrok") == "mistrz"
+end
+
 local function widok(gracz: Player, s: Stan)
 	local plansza = gracz:GetAttribute("MistrzPlansza") or 1
-	return { ok = true, pole = gracz:GetAttribute("MistrzPole") or 1, plansza = plansza, nagrody = nagrody(plansza),
-		darmowyZa = math.max(0, math.ceil(s.nastepnyDarmowy - os.time())), cena = cena(gracz, s, plansza), pol = POL,
+	return { ok = true, pole = gracz:GetAttribute("MistrzPole") or 1, plansza = plansza,
+		nagrody = nagrody(plansza, gracz:GetAttribute("Level")),
+		darmowyZa = if rzutSamouczka(gracz) then 0 else math.max(0, math.ceil(s.nastepnyDarmowy - os.time())), pol = POL,
 		stanGracza = sygnal("SterowanieSerwera") ~= nil }
 end
 
-local function rzut(gracz: Player, platny: boolean)
+local function rzut(gracz: Player)
 	local s = stan(gracz)
 	if not przyMistrzu(gracz) then
 		return { ok = false, tekst = "Come closer to the Game Master" }
@@ -190,43 +165,16 @@ local function rzut(gracz: Player, platny: boolean)
 	if zapisWToku(gracz) then
 		return { ok = false, tekst = "Your save is still loading. Try again in a moment." }
 	end
-	local darmowy = os.time() >= s.nastepnyDarmowy
-	local zaplacono = 0
-	if not darmowy then
-		if not platny then
-			return { ok = false, tekst = "Your free roll is not ready yet" }
-		end
-		local wyd = sygnal("WydajZloto")
-		if not wyd then
-			return { ok = false, tekst = "Paid rolls are not available right now" }
-		end
-		local c = cena(gracz, s, gracz:GetAttribute("MistrzPlansza") or 1)
-		local okW, w = pcall(function()
-			return wyd:Invoke(gracz, { ile = c, zrodlo = "MistrzGier", cel = "rzut" })
-		end)
-		if not okW or type(w) ~= "table" or not w.ok then
-			local powod = if okW and type(w) == "table" then tostring(w.powod) else "blad"
-			if powod == "za_malo" then
-				return { ok = false, tekst = string.format("You need %d more fish", (w :: any).brakuje or c) }
-			elseif powod == "zle_zrodlo" then
-				return { ok = false, tekst = "Paid rolls are not available right now" }
-			end
-			warn("[MistrzGier] zapłata odrzucona: " .. powod)
-			return { ok = false, tekst = "The payment did not go through. Try again." }
-		end
-		zaplacono = c
-		s.platnych += 1
-		s.ostatniPlatny = os.time()
-	else
-		s.nastepnyDarmowy = os.time() + DARMOWY_CO
-		s.platnych = 0
+	if os.time() < s.nastepnyDarmowy and not rzutSamouczka(gracz) then
+		return { ok = false, tekst = "Your free roll is not ready yet" }
 	end
-	zachowaj(gracz, s) -- przed ruchem pionka: zapis pionka niesie już nowy licznik
+	s.nastepnyDarmowy = os.time() + DARMOWY_CO
+	zachowaj(gracz, s) -- przed ruchem pionka: zapis pionka niesie już nowy czas
 	local plansza = gracz:GetAttribute("MistrzPlansza") or 1
 	local z = gracz:GetAttribute("MistrzPole") or 1
 	local kostka = los:NextInteger(1, 6)
 	local na = math.min(POL, z + kostka)
-	local n = nagroda(plansza, na)
+	local n = nagroda(plansza, na, gracz:GetAttribute("Level"))
 	local wyplacono = false
 	local przyznaj = sygnal("SterowanieSerwera")
 	if n.typ == "przedmiot" then
@@ -263,14 +211,14 @@ local function rzut(gracz: Player, platny: boolean)
 		gracz:SetAttribute("MistrzPole", na)
 	end
 	local w = widok(gracz, s) :: any
-	w.kostka, w.z, w.na, w.nagroda, w.wyplacono, w.nowaPlansza, w.zaplacono = kostka, z, na, ile, wyplacono, nowaPlansza,
-		zaplacono
+	w.kostka, w.z, w.na, w.nagroda, w.wyplacono, w.nowaPlansza = kostka, z, na, ile, wyplacono, nowaPlansza
 	w.planszaRzutu = plansza
+	w.darmowyZa = math.max(0, math.ceil(s.nastepnyDarmowy - os.time())) -- po rzucie zawsze czas do następnego
 	w.typ, w.gemy = n.typ, n.gemy
 	return w
 end
 
-F.OnServerInvoke = function(gracz: Player, akcja: any, arg: any)
+F.OnServerInvoke = function(gracz: Player, akcja: any)
 	local s = stan(gracz)
 	local t = os.clock()
 	if t - s.ostatnie < LIMIT then
@@ -280,7 +228,7 @@ F.OnServerInvoke = function(gracz: Player, akcja: any, arg: any)
 	if akcja == "stan" then
 		return widok(gracz, s)
 	elseif akcja == "rzut" then
-		local ok, w = pcall(rzut, gracz, arg == true)
+		local ok, w = pcall(rzut, gracz)
 		if ok then
 			return w
 		end

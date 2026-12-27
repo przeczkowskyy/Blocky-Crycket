@@ -115,8 +115,7 @@ local function rysujCene()
 		price.Text = "FREE ROLL"
 		timer.Text = "" -- bez odliczania (Paweł 24.11)
 	else
-		price.Text = tostring(stan.cena) .. " FISH"
-		-- darmowy rzut co 4 h (5.12.2026, D-053): powyżej godziny licznik pokazuje godziny
+		price.Text = "NEXT FREE ROLL" -- Karol 27.12.2026: płatnych rzutów nie ma
 		local z = stan.darmowyZa
 		timer.Text = if z >= 3600
 			then string.format("%d:%02d:%02d", z // 3600, (z // 60) % 60, z % 60)
@@ -185,7 +184,7 @@ local function rzuc()
 	toczy = true
 	komunikat("")
 	local ok, w = pcall(function()
-		return F:InvokeServer("rzut", stan.darmowyZa > 0)
+		return F:InvokeServer("rzut")
 	end)
 	if not ok or type(w) ~= "table" or not w.ok then
 		komunikat(if ok and type(w) == "table" and w.tekst then w.tekst else "…")

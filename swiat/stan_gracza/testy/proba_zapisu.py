@@ -136,7 +136,7 @@ KOD = {
                    'end) end local k = workspace:FindFirstChild("KowalProba") if k then k.AttributeChanged:Connect(function(n) '
                    'table.insert(_G.__probaStroju, string.format("%%.2f kowal.%%s=%%s", os.clock() - t0, n, tostring(k:GetAttribute(n)))) '
                    'end) end return "ok"'),
-    # 25.12.2026: prawdziwe rzuty u Mistrza Gier (darmowy; drugi darmowy = odmowa; płatny) i licznik po ponownym wejściu —
+    # 25.12.2026: prawdziwe rzuty u Mistrza Gier (darmowy; drugi = odmowa; próba płatnego = odmowa, od 27.12 płatnych nie ma) i licznik po ponownym wejściu —
     # do 25.12 wyjście i wejście dawało nowy darmowy rzut (licznik żył tylko w pamięci serwera)
     "do_mistrza": GR + ('local g = workspace:FindFirstChild("MiasteczkoBazarGra") '
                         'local e = g and g:FindFirstChild("Punkty") and g.Punkty:FindFirstChild("E mistrz_gier") '
@@ -416,7 +416,7 @@ def main():
             rz = kroki.get("rzuty") if isinstance(kroki.get("rzuty"), list) else [{}, {}, {}]
             braki = [n for n, ok in (
                 ("darmowy rzut u Mistrza Gier", rz[0].get("ok") and rz[0].get("darmowyZa", 0) > 14000),
-                ("odmowa drugiego darmowego", rz[1].get("ok") is False), ("płatny rzut", rz[2].get("ok") and rz[2].get("zaplacono") == 25),
+                ("odmowa drugiego darmowego", rz[1].get("ok") is False), ("płatnego rzutu nie ma (27.12.2026)", rz[2].get("ok") is False),
                 ("klasa", kroki.get("klasa") is True), ("łup", kroki["lup"].get("ok")), ("awans", (a.get("Level") or 1) > 1),
                 ("sklep", kroki["sklep"].get("ok") and kroki["sklep"].get("stopien") not in (None, "start")),
                 ("ulepszenie", (kroki.get("ulepsz") or {}).get("ok")), ("strój", (kroki.get("stroj") or {}).get("ok")),
