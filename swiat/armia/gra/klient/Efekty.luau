@@ -148,14 +148,17 @@ local function wpusc(txt: string, w: number): boolean
 	kiedy[txt] = t
 	return true
 end
--- napis z dalekiego końca toru wchodził pod pasek bossa: zjeżdża niżej (albo wyżej), w tej samej odległości od kamery
-local function wPasie(poz: Vector3, gora: number, dol: number): Vector3
+-- napis z dalekiego końca toru wchodził pod pasek bossa, a słowo kota tuż przy kamerze na karty i ATTACK:
+-- przesuwamy go w wolne miejsce ekranu, w tej samej odległości od kamery (bok = najdalej jak na boki: 0 lewo, 1 prawo)
+local function wPasie(poz: Vector3, gora: number, dol: number, lewo: number?, prawo: number?): Vector3
 	local kam = workspace.CurrentCamera
 	local e, widac = kam:WorldToViewportPoint(poz)
-	local wys = kam.ViewportSize.Y
-	local y = math.clamp(e.Y, gora * wys, dol * wys)
-	if not widac or y == e.Y then return poz end
-	return poz - kam.CFrame.UpVector * ((y - e.Y) / wys * 2 * e.Z * math.tan(math.rad(kam.FieldOfView / 2)))
+	if e.Z < 1 or not (widac or lewo) then return poz end
+	local v = kam.ViewportSize
+	local x, y = math.clamp(e.X, (lewo or 0.08) * v.X, (prawo or 0.92) * v.X), math.clamp(e.Y, gora * v.Y, dol * v.Y)
+	if x == e.X and y == e.Y then return poz end
+	local j = 2 * e.Z * math.tan(math.rad(kam.FieldOfView / 2)) / v.Y
+	return poz + kam.CFrame.RightVector * ((x - e.X) * j) - kam.CFrame.UpVector * ((y - e.Y) * j)
 end
 -- wielkości podajemy dla telefonu; na większym ekranie napisy rosną razem z całym interfejsem (ten sam wzór co U.skala)
 local function naEkran(): number
@@ -169,7 +172,7 @@ function E.napis(poz: Vector3, txt: string, o)
 	local n = table.remove(wolneN) or nowyNapis()
 	-- piętra: liczby wież pod paskiem bossa, słowa niżej, nad kotami; tylko boss (5) mówi z góry
 	local slowko = E.podPaskiem and o.waga ~= nil and o.waga < 5
-	if E.podPaskiem or o.gora then poz = wPasie(poz, o.gora or if slowko then 0.5 else 0.29, if slowko then 0.57 else 9) end
+	if slowko then poz = wPasie(poz, 0.5, 0.57, 0.2, 0.66) elseif E.podPaskiem or o.gora then poz = wPasie(poz, o.gora or 0.29, 9) end
 	n.a.WorldPosition = poz
 	local r = naEkran()
 	local roz = (o.wielkosc or 26) * r
@@ -190,10 +193,17 @@ end
 -- koniec walki: wiszące liczby i słowa szybko gasną, żeby nie zasłaniały finału
 function E.bezNapisow() for _, n in napisy do n.t0 = max(n.t0, n.czas * 0.72) end end
 -- jedna liczba na cel: przy kolejnych ciosach rośnie w miejscu, a odpływa, gdy ciosy ustaną (zamiast deszczu liczb zakrywającego koty)
-function E.licznik(x, poz: Vector3, ile: number, tekst: (number) -> string, kolor: Color3, wielkosc: number, gora: number?)
+-- pas = gdzie wisi pasek życia: liczba staje nad nim, a gdy z bliska brakuje tam miejsca, to pod nim, nigdy na nim
+function E.licznik(x, poz: Vector3, ile: number, tekst: (number) -> string, kolor: Color3, wielkosc: number, gora: number?, pas: Vector3?)
 	local n = x.napis
+	local g = gora or 0.39
+	if pas then
+		local kam = workspace.CurrentCamera
+		local v = kam.ViewportSize.Y
+		if kam:WorldToViewportPoint(poz).Y < g * v then g = max(g, kam:WorldToViewportPoint(pas).Y / v + 0.068) end
+	end
 	if n and n.czyj == x then
-		n.poz = wPasie(poz, gora or 0.39, 9) -- kamera jedzie za armią, więc piętro liczymy przy każdym ciosie od nowa
+		n.poz = wPasie(poz, g, 9) -- kamera jedzie za armią, więc piętro liczymy przy każdym ciosie od nowa
 		x.razem += ile
 		x.serii += 1
 		n.t0 = 0
@@ -202,7 +212,7 @@ function E.licznik(x, poz: Vector3, ile: number, tekst: (number) -> string, kolo
 		return
 	end
 	x.razem, x.serii = ile, 0
-	n = E.napis(poz, tekst(ile), { kolor = kolor, wielkosc = wielkosc, czas = 1, wznos = 0, obrot = rnd() * 8 - 4, gora = gora or 0.39 })
+	n = E.napis(poz, tekst(ile), { kolor = kolor, wielkosc = wielkosc, czas = 1, wznos = 0, obrot = rnd() * 8 - 4, gora = g })
 	if n then n.czyj, n.wx = x, 0 end
 	x.napis = n
 end
