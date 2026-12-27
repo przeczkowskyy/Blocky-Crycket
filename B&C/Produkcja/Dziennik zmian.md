@@ -6,6 +6,14 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-27 06:30 · Claude Code u Karola (Kocia armia: wersja 66, propozycje ikon i miniatur; w Blocky & Crycket nic się nie zmieniło)
+- **Ikony i miniatury:** dwie ikony i dwie miniatury ułożone z prawdziwych modeli z gry, bez generatora obrazów. Szanse na miniaturze są takie jak w grze. Nic z nich nie jest wgrane do Roblox.
+- **Popisy kotów:** obejrzałem z bliska wszystkie 35. U ośmiu laska, garnek albo miecz zasłaniały pyszczek, poprawione.
+- **Finał:** po trzydziestej bazie gra mówi „YOU BEAT THE KING!” i zapowiada ogród.
+- **Sprawdzone:** wszystkie modele i obrazy są z konta Karola, a dźwięki z publicznej biblioteki Roblox, więc wczytają się też poza Studio. Testy walki i zapisu przechodzą.
+- **Czeka na Karola:** wybór ikony (raport w panelu) i 15 minut gry na telefonie.
+- **Pliki:** `swiat/armia/grafika/`, `swiat/armia/modele/plakat.js`, `swiat/armia/gra/klient/`, `swiat/armia/testy/studio/popisy.py`, [[Kocia armia]].
+
 ## 2026-12-27 06:05 · Claude Code u Karola (Kocia armia działa w prywatnym miejscu Roblox, wersja 62; w Blocky & Crycket nic się nie zmieniło)
 - **Zlecenie Karola (czat, 26.12):** zbudować grę prywatnie w Roblox, z większym boom i typowymi zasadami gier Roblox (D-358). Noc bez odpowiedzi, więc drobne wybory zrobiłem sam (D-301). Lista jest w [[Kocia armia]], każdy da się cofnąć.
 - **Jest w grze:** 30 baz w trzech światach, 35 kotów z własnymi umiejętnościami i popisami, 7 pudeł z widocznymi szansami, półka z 7 przedmiotami, 8 ulepszeń, dziewięć żyć, misje, nagroda dnia, wydarzenia dla całego serwera i sklep w trybie próbnym (wszystko za Robuxy jest darmowe).

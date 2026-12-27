@@ -442,7 +442,8 @@ function H.pokazWynik(w, akcje)
 	for _, x in e.wB:GetChildren() do if x:IsA("GuiObject") then x:Destroy() end end
 	local wyg = w.wygrana
 	e.wW.BackgroundColor3 = if wyg then K.ziel else K.fiol
-	e.wT.Text = if wyg then (if w.boss then "BOSS DOWN!" else "BASE " .. w.etap .. " SMASHED!") else (if w.postep > 0.8 then "SO CLOSE! " .. floor(w.postep * 100) .. "%" else floor(w.postep * 100) .. "% SMASHED")
+	local finalO = wyg and w.etap >= D.OSTATNI -- ostatnia baza w grze: własny napis i zapowiedź
+	e.wT.Text = if finalO then "YOU BEAT THE KING!" elseif wyg then (if w.boss then "BOSS DOWN!" else "BASE " .. w.etap .. " SMASHED!") else (if w.postep > 0.8 then "SO CLOSE! " .. floor(w.postep * 100) .. "%" else floor(w.postep * 100) .. "% SMASHED")
 	local kafle = {}
 	local _, t, s = kafel("ryba", "+0", hex("#FFE6A8"))
 	table.insert(kafle, { s, function()
@@ -453,7 +454,7 @@ function H.pokazWynik(w, akcje)
 	if w.pudlo then local _, _, s2 = kafel(D.skrzynki[w.pudlo].id, "+" .. w.pudla .. (if w.pudla > 1 then " BOXES" else " BOX"), hex("#FFD0A0")); table.insert(kafle, { s2 }) end
 	if w.pchniecia then local _, _, s3 = kafel("duck", "+" .. w.pchniecia .. (if w.pchniecia > 1 then " PUSHES" else " PUSH"), hex("#9FF0E4")); table.insert(kafle, { s3 }) end
 	if wyg and (w.seria or 0) >= 10 then local _, _, s4 = kafel("i_piorun", "x" .. w.seria .. " COMBO", hex("#E9C9FF")); table.insert(kafle, { s4 }) end
-	e.wO.Text = if w.odblok then "NEW BOX UNLOCKED: " .. D.skrzynki[w.odblok].nazwa .. "!" elseif w.polkaNowa then "NEW: THE SHELF! PUSH MUGS TO FIND ITEMS!" elseif w.deszcz then "FISH RAIN: x2 FISH FROM THIS FIGHT!" elseif wyg and (w.premia or 0) >= 0.05 then "COMBO BONUS: +" .. floor(w.premia * 100 + 0.5) .. "% FISH!" elseif wyg then "" else "UPGRADE YOUR CATS AND SMASH IT!"
+	e.wO.Text = if finalO then D.WKROTCE .. " OPENS SOON. COLLECT MORE LIVES!" elseif w.odblok then "NEW BOX UNLOCKED: " .. D.skrzynki[w.odblok].nazwa .. "!" elseif w.polkaNowa then "NEW: THE SHELF! PUSH MUGS TO FIND ITEMS!" elseif w.deszcz then "FISH RAIN: x2 FISH FROM THIS FIGHT!" elseif wyg and (w.premia or 0) >= 0.05 then "COMBO BONUS: +" .. floor(w.premia * 100 + 0.5) .. "% FISH!" elseif wyg then "" else "UPGRADE YOUR CATS AND SMASH IT!"
 	for i, a in akcje do
 		local b = U.przycisk(e.wB, { size = UDim2.fromOffset(if i == 1 then 240 else 168, 78), kolor = a.kolor, tekst = a.tekst, roz = if i == 1 then 36 else 26, fn = a.fn, z = 5 })
 		b.b.LayoutOrder = i

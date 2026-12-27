@@ -50,7 +50,7 @@ local function budujPudla()
 		local ik = U.ikona(k, s.id, { size = UDim2.fromOffset(68, 68), pos = UDim2.new(0, -4, 0.5, 0), kotw = Vector2.new(0, 0.5), z = 4 })
 		U.tekst(k, s.nazwa, 18, { size = UDim2.new(1, -70, 0, 24), pos = UDim2.fromOffset(64, 8), x = Enum.TextXAlignment.Left, maks = true, z = 5 })
 		local c = U.tekst(k, "", 19, { size = UDim2.new(1, -70, 0, 24), pos = UDim2.fromOffset(64, 32), x = Enum.TextXAlignment.Left, z = 5, kolor = K.zolty, maks = true })
-		local z, zt = U.znaczek(k, { pos = UDim2.new(1, -8, 0, 10) })
+		local z, zt = U.znaczek(k, { pos = UDim2.fromOffset(54, 12) }) -- na rogu obrazka, żeby nie zasłaniał nazwy
 		pud.kafle[i] = { k = k, ik = ik, c = c, z = z, zt = zt }
 	end
 	local pr = n("Frame", { Size = UDim2.new(1, -220, 1, -12), Position = UDim2.fromOffset(212, 6), ZIndex = 3 }, w.t)

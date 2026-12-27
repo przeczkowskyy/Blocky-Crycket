@@ -50,6 +50,7 @@ tags: [produkcja, zadania]
   - [x] Pierwsza grywalna wersja w prywatnym miejscu Roblox: 30 baz w trzech światach, 35 kotów w siedmiu pudłach, półka z przedmiotami, ulepszenia, dziewięć żyć, wydarzenia dla serwera, sklep próbny, zapis · agent Karola · #gra/armia · ✅ 2026-12-27
   - [x] Próba na symulowanym telefonie: iPhone 16 i słaby Samsung, ok. 60 klatek na sekundę · #gra/armia · ✅ 2026-12-27
   - [ ] Karol: 15 minut w prywatnej wersji na telefonie i dwa zdania, co było fun, a co nudzi · #gra/armia
+  - [ ] Karol: wybrać ikonę na start (raport w panelu: paszcza odkurzacza albo czarna dziura) · #gra/armia
   - [ ] Karol: wyjść i wejść jeszcze raz, żeby sprawdzić, czy postęp się zapisał (na prawdziwym serwerze nikt tego jeszcze nie próbował) · #gra/armia
   - [ ] Próba z dwiema prawdziwymi osobami na jednym serwerze · #gra/armia
   - [ ] Przed publicznym otwarciem: wyłączyć darmowy sklep, założyć 5 karnetów i 10 produktów, ustawić 8 graczy na serwer, nazwa, ikona i miniatury (lista w `swiat/armia/README.md`) · #gra/armia

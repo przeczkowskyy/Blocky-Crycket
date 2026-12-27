@@ -27,7 +27,7 @@ for i, k in Sz.KOSCI do Sz.nr[k[1]] = i end
 
 local I = CFrame.identity
 local klipy = {}
-export type Klip = { nazwa: string, dl: number, petla: boolean, pozy: { [number]: { CFrame } }, kij: { [number]: { CFrame } }, surowe: any }
+export type Klip = { nazwa: string, dl: number, petla: boolean, pozy: { [number]: { CFrame } }, kij: { [string]: { [number]: { CFrame } } }, surowe: any }
 
 function Sz.klip(nazwa: string): Klip
 	local k = klipy[nazwa]
@@ -64,20 +64,40 @@ function Sz.poza(k: Klip, f: number): { CFrame }
 	k.pozy[f] = p
 	return p
 end
--- koty z długim kijem w prawej łapie: przy cieszeniu się i w locie ta łapa zostaje przy boku, a kij stoi pionowo.
--- Bez tego trójząb albo laska przechodziły przez ciało
-local KIJ = { triton = true, wizard = true, mermaid = true }
-local ZKIJEM = { wiwat = true, skok = true, spadanie = true }
+-- Koty z rzeczą w prawej łapie: gdy się cieszą, czarują albo lecą, ta łapa zostaje z boku, a rzecz celuje w górę i na zewnątrz.
+-- Bez tego patelnia, miecz albo trójząb zasłaniały pyszczek i wchodziły w czapkę.
+local KIJ = { wizard = 0.64, triton = 0.3, mermaid = 0.3 } -- kij trzymany w połowie, wzdłuż łapy: wychylenie na zewnątrz
+local RZECZ = { chef = true, ninja = true, bucket = true, knight = true, towel = true, angel = true } -- trzymana za koniec, w poprzek łapy
+local ZRZECZA = { wiwat = true, skok = true, spadanie = true, czar = true }
 local RUA, RLA, RH = Sz.nr.RightUpperArm, Sz.nr.RightLowerArm, Sz.nr.RightHand
+-- przedramię: koniec rzeczy idzie w górę i na zewnątrz, a jej wierzch (jajko na patelni, płaz miecza) patrzy na kamerę
+local GORA_BOK
+do
+	local z = -Vector3.new(0.46, 0.86, -0.22).Unit
+	local x = Vector3.new(-0.62, 0.34, -0.7):Cross(z).Unit
+	GORA_BOK = CFrame.fromMatrix(Vector3.zero, x, z:Cross(x), z)
+end
 function Sz.pozaKota(id: string, k: Klip, f: number): { CFrame }
 	local p = Sz.poza(k, f)
-	if not KIJ[id] or not ZKIJEM[k.nazwa] then return p end
-	local q = k.kij[f]
+	local kij = KIJ[id]
+	if not (kij or RZECZ[id]) or not ZRZECZA[k.nazwa] then return p end
+	local zb = k.kij[id]
+	if not zb then zb = {}; k.kij[id] = zb end
+	local q = zb[f]
 	if not q then
 		q = table.clone(p)
-		local pomp = if k.nazwa == "wiwat" then math.abs(math.sin(f / k.dl * math.pi * 2)) * 0.24 else 0.1
-		q[RUA], q[RLA], q[RH] = CFrame.new(0, pomp, 0) * CFrame.Angles(0, 0, 0.95), CFrame.Angles(0, 0, -0.68), I
-		k.kij[f] = q
+		local faza = f / k.dl * math.pi * 2
+		local wiwat = k.nazwa == "wiwat" or k.nazwa == "czar"
+		local pomp = if wiwat then math.abs(math.sin(faza)) * 0.24 else 0.1
+		if kij then
+			q[RUA], q[RLA] = CFrame.new(0, pomp, 0) * CFrame.Angles(0, 0, 1.2), CFrame.Angles(0, 0, -1.2 - kij - (if k.nazwa == "czar" then math.sin(faza) * 0.16 else 0))
+		else
+			local ramie = CFrame.Angles(0, 0, 0.9)
+			q[RUA] = CFrame.new(0, pomp, 0) * ramie
+			q[RLA] = ramie:Inverse() * CFrame.Angles(0, 0, if wiwat then math.sin(faza) * 0.14 else 0) * GORA_BOK -- lekko nią wymachuje
+		end
+		q[RH] = I
+		zb[f] = q
 	end
 	return q
 end

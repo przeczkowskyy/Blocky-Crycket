@@ -67,6 +67,8 @@ Karol zlecił pracę do rana bez odpowiedzi, więc wybrałem swoje zalecane wari
 ## Zanim gra będzie publiczna
 Lista techniczna jest w `swiat/armia/README.md`. Najważniejsze: wyłączyć darmowy sklep próbny, założyć produkty, ustawić 8 graczy na serwer, wybrać nazwę i ikonę. Otwarcie to osobna decyzja Karola.
 
+**Propozycje grafik (27.12):** dwie ikony (paszcza odkurzacza, czarna dziura) i dwie miniatury w `swiat/armia/grafika/`, ułożone z modeli gry. Zalecam na start ikonę z paszczą i obie miniatury.
+
 ## Czego chce Karol (26.12)
 - Kot biegnie po polu, a gracz podejmuje decyzje.
 - Losowania także za Robuxy i jak najszersza grupa graczy. „Musimy maksymalizować zysk”.

@@ -1,0 +1,25 @@
+{
+ "id": "r-20261227-062626-03b8",
+ "tytul": "Kocia armia: gra działa prywatnie w Roblox, można zagrać na telefonie",
+ "opis_md": "Gra działa w Roblox jako **prywatna**: wejść może tylko Karol. Można w nią zagrać na telefonie i na komputerze.\n\n**O co chodzi:** Król Odkurzacz zjada twoją kocią armię. Biegniesz własnym kotem po kuchennym blacie, wysyłasz koty z kart, rozbijasz wieże i odbijasz przyjaciół.\n\n**Co jest w środku:**\n- trzy światy po dziesięć baz: kuchnia, łazienka i kuchnia nocą,\n- 35 kotów w siedmiu pudłach, każdy z własnym popisem; im rzadszy, tym większy pokaz, aż do 1 na 1 000 000,\n- przedmioty na półce: też losowane, każdy z innym ciosem,\n- co sześć minut coś dla całego serwera: deszcz ryb, najazd Króla albo złota minuta,\n- powód, żeby wrócić jutro: nagrody dnia, zadania, kot dnia i ryby zbierane, gdy koty śpią.\n\n**Czego jeszcze nie wiem:** jak gra chodzi na prawdziwym telefonie, jak gra się we dwie osoby i czy zapis działa na prawdziwym serwerze. Zapis przeszedł 27 prób, ale tylko na komputerze.\n\nW wersji prywatnej wszystko, co normalnie kosztuje Robuxy, jest **za darmo**, żeby dało się obejrzeć całość.",
+ "kto": "Claude (Karol)",
+ "czas": "2026-12-27T06:26:26+01:00",
+ "rodzaj": "informacja",
+ "komponenty": [
+  {
+   "typ": "notatka",
+   "cel": "B&C/Wytwórnia/Pomysły/Kocia armia.md",
+   "etykieta": "Opis gry"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg",
+  "zrzut_2.jpg",
+  "zrzut_3.jpg",
+  "zrzut_4.jpg"
+ ],
+ "filmy": [
+  "film_1.mp4"
+ ],
+ "gra": "armia"
+}

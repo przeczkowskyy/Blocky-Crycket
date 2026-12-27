@@ -1,0 +1,22 @@
+{
+ "id": "r-20261227-062627-a9cd",
+ "tytul": "Kocia armia: dwie ikony i dwie miniatury do wyboru",
+ "opis_md": "Zrobione z prawdziwych modeli z gry, bez generatora obrazów. Szanse na miniaturze są takie same jak w grze.\n\n**Ikona:**\n- **Paszcza odkurzacza:** od razu widać, kto jest zły i kogo goni. Mój wybór na start.\n- **Czarna dziura:** pokazuje najrzadszego kota z kosmicznego pudła. Dobra na podmianę po pierwszej aktualizacji.\n\n**Miniatury:** proponuję obie naraz. Pierwsza mówi, o co chodzi w grze, druga kusi losowaniem.\n\nNazwa gry jest robocza, dlatego nie ma jej na obrazach. Nic nie jest jeszcze wgrane do Roblox.",
+ "kto": "Claude (Karol)",
+ "czas": "2026-12-27T06:26:27+01:00",
+ "rodzaj": "pytanie",
+ "komponenty": [
+  {
+   "typ": "notatka",
+   "cel": "B&C/Wytwórnia/Pomysły/Kocia armia.md",
+   "etykieta": "Opis gry"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg",
+  "zrzut_2.jpg",
+  "zrzut_3.jpg"
+ ],
+ "pytanie": "Która ikona na start: paszcza odkurzacza czy czarna dziura?",
+ "gra": "armia"
+}
