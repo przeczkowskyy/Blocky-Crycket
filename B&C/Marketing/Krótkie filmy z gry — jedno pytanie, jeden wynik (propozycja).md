@@ -38,9 +38,10 @@ tags: [marketing, klipy, tiktok, trendy, formaty]
 |---|---|---|---|
 | 1 | What does 0.5% look like... | bęben kuźni, hełm Unique, jeden cios na Strażnika | **gotowy 26.12** (13 s), czeka na Karola |
 | 2 | LV 7 vs LV 999, same boss... | dwa okna naraz: u góry kot LV 7 walczy ze Strażnikiem i przegrywa, na dole kot LV 999 kończy tę samą walkę jednym ciosem i już tańczy | **gotowy 27.12** (11 s), czeka na Karola |
-| 3 | What is inside this egg... | jajko drży, pęka, w środku legendarny pet | gotowe nagrania z 26.12 |
+| 3 | What is inside this egg... | jajko drży, u góry pięć cieni petów z prawdziwymi szansami; odpadają po kolei, zostaje 2% i jajko pęka | **gotowy 27.12** (8,5 s), czeka na Karola |
 | 4 | Forging until I get UNIQUE... | licznik prób z prawdziwym losowaniem gry | do nagrania, ok. godziny w Studio |
 | 5 | Worst helmet vs best helmet... | startowy garnek kontra hełm Unique | do nagrania |
+| 6 | Screenshot to hatch your pet... | płynnie przewija się taśma 25 petów z szansami; widz robi zrzut i pisze w komentarzu, co mu wypadło | ikony z gry, bez nagrywania, ok. pół godziny |
 
 Liczby w tytułach muszą być prawdziwe. W filmie 1 wynik Unique jest ustawiony próbą, dlatego tytuł pyta, jak wygląda 0,5%, a nie chwali się szczęściem.
 

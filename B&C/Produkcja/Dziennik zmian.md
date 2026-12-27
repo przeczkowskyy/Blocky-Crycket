@@ -6,6 +6,12 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-27 01:09 · Claude Code u Karola (marketing: trzeci krótki film z gry gotowy; w grze nic się nie zmieniło)
+- **Trzeci krótki film:** „What is inside this egg...” (8,5 s). Leśne Jajko drży, u góry stoi pięć cieni petów z prawdziwymi szansami. Kolejne odpadają, zostaje 2% i jajko pęka. Prawdziwe nagranie, wynik ustawiony do nagrania, 0 kredytów.
+- **Gdzie:** folder filmów Karola (`Gameplay/Krotkie filmy`) i zakładka Marketing, wersja z muzyką i bez, okładka i opisy. Nic nie jest opublikowane; trzy filmy czekają na odpowiedź Karola, czy krótkie filmy z gry wchodzą codziennie (pytanie 295).
+- **Nowy pomysł na liście:** „Screenshot to hatch your pet...” (widz robi zrzut i pisze, jaki pet mu wypadł).
+- **Pliki:** `tools/marketing/reklama_gra/klip_jajko.py`, `tools/marketing/reklama_gra/README.md`, [[Krótkie filmy z gry — jedno pytanie, jeden wynik (propozycja)]], [[Zadania]].
+
 ## 2026-12-27 00:55 · Claude Code u Karola (marketing: drugi krótki film z gry gotowy, odcinek 4 serialu się liczy; w grze nic się nie zmieniło)
 - **Drugi krótki film:** „LV 7 vs LV 999, same boss...” (11 s). Dwa okna naraz: u góry kot LV 7 walczy ze Strażnikiem i przegrywa, na dole kot LV 999 kończy tę samą walkę jednym ciosem i już tańczy. Prawdziwe nagrania i liczby z gry, poziomy ustawione do nagrania, 0 kredytów.
 - **Gdzie:** folder filmów Karola (`Gameplay/Krotkie filmy`) i zakładka Marketing, wersja z muzyką i bez, okładka i opisy.

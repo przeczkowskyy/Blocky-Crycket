@@ -67,6 +67,15 @@ python -B klip_poziomy.py dzwiek ; python -B klip_poziomy.py dzwiek --muzyka
 BC_EDL=klip_poziomy python -B montaz_gra.py film.mp4 --procesy 1      # ok. 3 min na jednym rdzeniu, obok renderu w Blenderze
 ```
 
+Trzeci film: „What is inside this egg...” (8,5 s, `klip_jajko.py`): jedno nagranie wyklucia, a u góry pięć cieni petów z szansami z gry.
+Kafle odpadają po kolei, zostaje 2% i jajko pęka. Cienie powstają z ikon petów z `assets/processed`, a szanse z `DanePetow.luau`.
+```
+python -B klip_jajko.py dzwiek ; python -B klip_jajko.py dzwiek --muzyka
+BC_EDL=klip_jajko python -B montaz_gra.py film.mp4 --procesy 1        # ok. 3 min na jednym rdzeniu
+```
+Gra ma przy wykluciu dwa białe błyski na jedną klatkę. Cięcie musi wypadać **między** klatkami filmu (np. `peka + 0,3585`), inaczej jedna klatka
+trafia w błysk; po każdym złożeniu puścić `migniecia.py`.
+
 ## Na czym łatwo się potknąć
 - **Kolory.** Studio zapisuje obraz w BT.709 bez oznaczenia w pliku, a ffmpeg bez oznaczenia czyta go jak BT.601: rudy kot robi się
   oliwkowy, a trawa żółta. Odczyt wymusza `montaz_gra.BARWY`. Sprawdzian: wstążka „VICTORY!” ma w kodzie barwę 200, 132, 24.
