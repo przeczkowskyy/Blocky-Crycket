@@ -20,6 +20,8 @@ Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i n
 - **Nagrody:** rosną z poziomem gracza. Rzut daje średnio tyle Rybek co 3–4 wygrane walki i ok. 2 Diamenty, gwiazda na końcu 15 walk i 10 Diamentów.
 - **Samouczek:** kto rzucił kostką przed krokiem u mistrza gier, musiałby w nim czekać. W tym kroku rzut jest teraz zawsze dostępny.
 - **Sprawdzone w Play:** 12 punktów na 12: okno, odliczanie, odmowa drugiego rzutu, wypłata każdego rodzaju pola, alert, samouczek, konsola bez błędów. Próba walki 111 na 111. Testy samouczka 23 na 23.
+- **Opublikowane:** wersja 2438, 27.12 o 20:50, na polecenie Karola („Okej wgrajh natychmiast tą zmiane, bo chcemy już publikować gre”). Są w niej też nowe hełmy i czapki Pawła. Próba wersji premierowej 14 na 14. Gra nadal prywatna.
+- **Uwaga:** zmiany z jednego okna Studia nie pojawiły się w drugim otwartym na tym samym komputerze. Przed publikacją zamykajcie starsze okna bez zapisywania, żeby nie nadpisały nowej wersji.
 - **Grupa:** Paweł założył wspólną grupę, a gra jest w niej od 27.12, 19:12. Zapisów i zakupów po przeniesieniu nikt jeszcze nie sprawdził w opublikowanej grze.
 - **Czeka na Karola i Pawła:** ankieta treści (dział o hazardzie „No”) dopiero po wydaniu nowej wersji, próba na telefonie, otwarcie gry.
 - **Pliki:** `src/server/MistrzGier.server.luau`, `src/server/Questy.server.luau`, `src/client/MistrzGier3DClient.client.luau`, `src/client/OknoMistrzaGierClient.client.luau`, `src/client/Wykrzykniki.client.luau`, [[Rejestr decyzji]], [[Karczma (Questy)]], [[Zadania]].
