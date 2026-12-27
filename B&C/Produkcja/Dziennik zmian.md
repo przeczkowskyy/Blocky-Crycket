@@ -6,6 +6,15 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-27 22:55 · Claude Code u Karola (strona gry uzupełniona, zakup sprawdzony, pierwsza reklama w Roblox ustawiona; w grze nic się nie zmieniło)
+- **Strona gry (Karol):** 8 zdjęć widać publicznie. Film z rozgrywki czeka na sprawdzenie przez Robloxa, do 48 godzin.
+- **Zakup za Robuxy działa** w otwartej grze (Karol na czacie: „Działa”).
+- **Reklama (ustawił Karol):** cel „Roblox Kids and Select”, wszyscy gracze, 30 USD na całość, od 27.12 godz. 23:30 do 1.01 rano, jedna miniatura „LVL 1 → LVL 999”. Obrazek jest już zatwierdzony.
+- **Status „Błąd” na liście kampanii to błąd wyświetlania.** Odczyt z Robloxa o 22:53: kampania zaplanowana, płatność gotowa, gra dopuszczona do reklamy. Menedżer reklam liczy godziny według Los Angeles (Polska minus 9 godzin).
+- **Podział zarobków czeka:** Roblox blokuje jeszcze wypłaty nowej grupy, sprawdzić ok. 10.01.2027.
+- **Dalej:** po 3–5 dniach sprawdzić, ilu graczy z brakującej setki przybyło. Wejście ze zwykłego konta spoza zespołu nadal nie jest potwierdzone.
+- **Pliki:** [[Zadania]].
+
 ## 2026-12-27 22:35 · Claude Code u Pawła (kolory zbroi i karta wyniku kuźni; w Studio, bez publikacji)
 - **Paweł na czacie:** „To popraw zbroje jescze tylko szybko i lecimy dalej”, potem „dodaj te zbroje i popraw karty”.
 - **Kolory zbroi:** 34 zestawy mają ciepłe złoto i piasek takie jak ich hełmy. Zmieniło się 48 obrazków z kolorami w 123 częściach, kształty bez zmian. Zbroje spoza tych zestawów zostały po staremu.
