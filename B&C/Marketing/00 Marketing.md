@@ -27,7 +27,7 @@ tags: [marketing, hub]
 - [[Zwiastun premierowy — One Hit (scenariusz, propozycja)]] — reklama na dzień premiery z prawdziwych nagrań gry (Karol 25.12): kot przegrywa ze Strażnikiem, rośnie w siłę i wraca, żeby wygrać jednym ciosem. Druga wersja po uwagach Karola gotowa 26.12 po południu. W tej samej notatce film na stronę gry w Roblox.
 - [[Krótkie filmy z gry — jedno pytanie, jeden wynik (propozycja)]] — co robi profil „Fishing Deeper!” i dlaczego działa, przepis na krótki film z gry i pięć gotowych filmów. Od 27.12 próba: jeden dziennie na TikToku, potem decyzja po liczbach (D-360).
 - [[Serial — Dad Went to Get Milk (scenariusz, propozycja)]] — serial „The Gate Took My Dad” z naszymi kotami: obsada, zasady świata, sezon w dziesięciu odcinkach, plan i koszt (kierunek zatwierdzony 24.12.2026, D-331; odcinki 1–3 przyjęte, scenariusze 4–10 to propozycja z 25.12.2026). Każdy odcinek od 2 do 10 ma własną notatkę.
-- [[Dzień premiery — kroki marketingu (propozycja)]] — jedna lista na dzień, w którym gra staje się publiczna: bio, reklama „OUT NOW — One Hit”, promocja, twórcy, odcinek 4. Najwcześniej 28.12.
+- [[Dzień premiery — kroki marketingu (propozycja)]] — jedna lista na dzień, w którym gra staje się publiczna: bio, reklama „OUT NOW — One Hit”, promocja, twórcy, krótki film. Najwcześniej 28.12.
 - [[Twórcy i streamerzy — plan (propozycja)]] — kogo zapraszamy do zagrania w CatCraftię, kiedy, na jakich zasadach i za ile (24.12.2026; lista osób poza repozytorium).
 - [[Odpowiedzi w komentarzach — ściąga]] — gotowe odpowiedzi pod filmami serialu, w roli Crycketa.
 - [[Konta — zestaw startowy]] — nazwa, uchwyt, bio i zdjęcie profilowe do wklejenia, rozgrzewanie kont.

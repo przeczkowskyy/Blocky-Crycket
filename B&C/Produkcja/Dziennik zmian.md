@@ -10,7 +10,8 @@ Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i n
 - **Karol na czacie:** „czy dosięgamy na amerykański rynek? Bo podobno trzeba mieć spejalną karte SIM”.
 - **Ustalenia:** TikTok bierze pod uwagę kraj, z którego wrzucono film, a nasze są oznaczone jako polskie. Amerykańska karta wymagałaby nowego konta i osobnego telefonu, więc agent jej nie poleca.
 - **Następny krok:** Karol sprawdza w TikTok Studio, z jakich krajów są widzowie odcinków 1 i 2.
-- **Pliki:** [[Konta — zestaw startowy]].
+- **Zmiana o 20:37:** Karol wrzuca dziś dwa filmy, „Pause to hatch your pet...” i odcinek 4. W dniu otwarcia gry idą więc reklama i krótki film z planu. Później mają dojść klipy z gry Pawła.
+- **Pliki:** [[Konta — zestaw startowy]], [[Dzień premiery — kroki marketingu (propozycja)]], [[Krótkie filmy z gry — jedno pytanie, jeden wynik (propozycja)]], [[Serial — odcinek 4, My Grandma Is Level 99 (scenariusz, propozycja)]], [[Zadania]].
 
 ## 2026-12-27 20:25 · Claude Code u Karola (mistrz gier: koniec płatnych rzutów, nowe nagrody; gra należy już do grupy)
 - **Karol na czacie:** „Okej od razu zrób taką zmiane - balansuj na nowo mistrza gier.” Zapisane jako D-361.

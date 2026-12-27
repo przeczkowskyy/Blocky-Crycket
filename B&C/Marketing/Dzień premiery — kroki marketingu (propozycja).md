@@ -18,7 +18,7 @@ tags: [marketing, premiera, plan]
 - [x] film na stronę gry leży w folderze filmów, podfolder „Gameplay” (agent, 26.12 rano)
 - [ ] **Karol albo Paweł:** film na stronę gry wgrany w Creator Dashboard, zaraz po przeniesieniu gry. Roblox ogląda go przed pokazaniem i nie podaje, ile to trwa. Droga i zasady: [[Zwiastun premierowy — One Hit (scenariusz, propozycja)]]
 - [x] odcinek 3 jest na TikToku (26.12 wieczorem)
-- [x] odcinek 4 w wersji z nazwą gry leży w folderze filmów (agent, 27.12); czeka na ocenę Karola
+- [ ] **Karol:** odcinek 4 na TikToku i Instagramie 27.12 wieczorem (tak wybrał Karol), w wersji bez nazwy gry
 - Teksty z adresem gry leżą w folderze filmów („PREMIERA - teksty z adresem gry.txt”).
 
 ## Gdy gra jest publiczna
@@ -31,8 +31,8 @@ tags: [marketing, premiera, plan]
 | ok. 18:00 | promocja tej reklamy: cel „więcej wizyt na stronie”, link do gry, 5–10 € | [[Wyniki klipów]] |
 | kilka godzin po otwarciu, bez poważnych błędów | start reklamy w Roblox, mały budżet, cel „Only longer plays” | [[Wielki przegląd przed premierą (propozycja)]] |
 | ok. 18:00 | trzy pierwsze wiadomości do twórców | [[Twórcy i streamerzy — plan (propozycja)]] |
-| 21:00–23:00 | odcinek 4 serialu: plik „(po premierze gry)” i opisy w wersji B | plik opisów obok filmu |
-| tego dnia | bez krótkiego filmu z próby; pozostałe przesuwają się o dzień | [[Krótkie filmy z gry — jedno pytanie, jeden wynik (propozycja)]] |
+| ok. 21:00 | krótki film, który wypada tego dnia; w opisie, przed hashtagami, zdanie „CatCraftia: play free on Roblox” | [[Krótkie filmy z gry — jedno pytanie, jeden wynik (propozycja)]] |
+| po otwarciu | nowy przypięty komentarz pod odcinkami 2 i 4, że gra jest prawdziwa | „PREMIERA - teksty z adresem gry.txt” w folderze filmów |
 | godzina po każdym filmie | odpowiedzi na komentarze | [[Odpowiedzi w komentarzach — ściąga]] |
 | po dwóch dniach | liczby z filmów i promocji, licznik graczy 16+ z Creator Hub; druga fala twórców, jeśli nie ma poważnych błędów | [[Wyniki klipów]] |
 
