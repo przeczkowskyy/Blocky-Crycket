@@ -247,6 +247,7 @@ Stajnia (sklep z Petami) stoi w mieście, nie na działce Twierdzy (obaj). Pety 
 ### D-053 Mistrz gier planszowych: plansza i kostka bez stawek, płatne rzuty i darmowy rzut na czas
 ✅ zatwierdzona · game design / zgodność · 2026-11-14 · źródło: [[Sesja główna 2026-11-14 (2) — zapis ustaleń]] (temat 3) · zdecydował: Karol Balucki 2026-11-14 · potwierdził: Paweł 2026-11-14
 Doprecyzowuje zatwierdzoną D-037 i zmienia ją w jednym punkcie: **bez stawiania monet i bez utraty połowy**. Mistrz gier siedzi w karczmie; podejście odpala cutscenkę. Gracz rzuca kostką sześcienną, pionek idzie po polach, każde pole ma stałą, zawsze dodatnią nagrodę — im dalej, tym lepszą; szanse są jawne, bo to kostka (Paweł: „żeby uniknąć gamble”). Rzut co jakiś czas darmowy (Paweł), każdy kolejny kosztuje Złoto i gracz decyduje, czy iść dalej (Karol); cena rzutów rośnie. Plansza ma np. 100 pól; po przejściu pojawia się nowa, lepsza (pierwsze pole nowej lepsze od ostatniego starej — „jak biomy”); planszę da się też ominąć płacąc. Karol woli osobne plansze (zmiana widoczna w 3D) od pętli z ulepszającymi się polami (pomysł Pawła). Na premierę tylko plansza, inne gry u mistrza później (Karol). Nagroda zawsze dodatnia, więc zgodne z D-015 i zasadami Roblox z pytania 30; Złoto jest wymienialne z Diamentów (D-038), więc nagrody pól muszą być widoczne przed rzutem. Bilety za Robuxy z D-037 nie padły. Zob. [[Karczma (Questy)]], [[Pytania otwarte]] #37.
+Zmiana 27.12.2026: płatne rzuty usunięte, zostaje darmowy rzut co 4 godziny — D-361.
 
 ### D-054 Klasy postaci: Wojownik, Zwiadowca, Mag; specjalizacje jako rozgałęzienia drzewka
 ✅ zatwierdzona · game design · 2026-11-14 · źródło: [[Sesja główna 2026-11-14 (2) — zapis ustaleń]] (temat 4) · zdecydował: Karol Balucki 2026-11-14 · potwierdził: Paweł 2026-11-14
@@ -2611,3 +2612,13 @@ Gra: wspolne
 - **Po próbie:** 1 stycznia patrzymy na liczby. Średnio ponad 5 tys. wyświetleń → robimy je codziennie, poniżej 500 → zmieniamy pytanie albo układ (progi z D-126).
 - **Co się zmienia:** na czas próby wolno wrzucać filmy prosto z gry, czego nie dopuszczała zasada z 14 grudnia (D-273). O zasadzie na stałe zdecyduje Karol po liczbach.
 - Uwaga agenta (D-114): **zgadzam się.** Krótki film to ok. godziny pracy, odcinek serialu ok. dziesięciu. Zastrzeżenie: gra jest jeszcze zamknięta, więc nawet udany film nie da teraz graczy.
+
+### D-361 Mistrz gier: tylko darmowy rzut co 4 godziny, bez opłaty w żadnej walucie, nagrody liczone od nowa
+✅ zatwierdzona · game design / zgodność · 2026-12-27 · źródło: Karol na czacie 27.12 ok. 20:09: „Okej od razu zrób taką zmiane - balansuj na nowo mistrza gier.”, w odpowiedzi na pytanie agenta o usunięcie płatnych rzutów i publikację · zdecydował: Karol 2026-12-27
+Gra: bc
+- **Dlaczego:** ankieta treści Roblox (dział o hazardzie) pyta o gry za walutę z gry, w których wygrywa się tę samą walutę. Rzut za Rybki, w którym wygrywa się Rybki, dokładnie tak wygląda i podniósłby ograniczenie wiekowe gry.
+- **Co się zmienia:** płatnych rzutów nie ma. Zostaje jeden darmowy rzut co 4 godziny, liczony także po wyjściu z gry. Zastępuje część o płatnych rzutach w D-053 i ceny rzutów z D-292.
+- **Nagrody:** rosną z poziomem gracza. Jeden rzut daje średnio tyle Rybek co ok. 9 wygranych walk oraz 4–9 Diamentów. Zwykłe pole to 5–14 walk, złoty narożnik 15–22, gwiazda na końcu 40 walk i 25 Diamentów. Każda następna plansza daje o 10% więcej, najwyżej dwa razy tyle.
+- **Zadanie dzienne LUCKY ROLL:** jeden rzut zamiast pięciu.
+- **Samouczek:** w kroku u mistrza gier rzut jest zawsze dostępny, żeby nikt nie czekał 4 godzin.
+- **Na przyszłość:** opłaty za rzut nie przywracamy w żadnej walucie, bo ankieta przestałaby być prawdziwa.

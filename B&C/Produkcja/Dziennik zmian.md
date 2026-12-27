@@ -6,6 +6,16 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-27 20:25 · Claude Code u Karola (mistrz gier: koniec płatnych rzutów, nowe nagrody; gra należy już do grupy)
+- **Karol na czacie:** „Okej od razu zrób taką zmiane - balansuj na nowo mistrza gier.” Zapisane jako D-361.
+- **Skąd zmiana:** ankieta treści Roblox liczy rzut za Rybki, w którym wygrywa się Rybki, jak grę hazardową. Zostaje jeden darmowy rzut co 4 godziny.
+- **Nagrody:** rosną z poziomem gracza. Rzut daje średnio tyle Rybek co ok. 9 wygranych walk i 4–9 Diamentów, gwiazda na końcu 40 walk i 25 Diamentów.
+- **Samouczek:** kto rzucił kostką przed krokiem u mistrza gier, czekałby w nim 4 godziny. W tym kroku rzut jest teraz zawsze dostępny.
+- **Sprawdzone w Play:** 9 punktów na 9: okno, odliczanie, odmowa drugiego rzutu, wypłata każdego rodzaju pola, samouczek, konsola bez błędów. Testy samouczka 23 na 23.
+- **Grupa:** Paweł założył wspólną grupę, a gra jest w niej od 27.12, 19:12. Zapisów i zakupów po przeniesieniu nikt jeszcze nie sprawdził w opublikowanej grze.
+- **Czeka na Karola i Pawła:** ankieta treści (dział o hazardzie „No”) dopiero po wydaniu nowej wersji, próba na telefonie, otwarcie gry.
+- **Pliki:** `src/server/MistrzGier.server.luau`, `src/server/Questy.server.luau`, `src/client/MistrzGier3DClient.client.luau`, `src/client/OknoMistrzaGierClient.client.luau`, [[Rejestr decyzji]], [[Karczma (Questy)]], [[Zadania]].
+
 ## 2026-12-27 18:58 · Claude Code u Karola (marketing: nowe filmy stoją do premiery, lista na dzień otwarcia poprawiona; w grze nic się nie zmieniło)
 - **Karol o 18:53, w oknie głównym:** „Zastopuj wszystko na razie - skupiamy się na wypuszczeniu Craftmani”. Do otwarcia gry marketing nie zaczyna nowych filmów ani renderów.
 - **Próba krótkich filmów (D-360):** wszystkie pięć jest gotowych, a wrzuca je Karol. Próba idzie więc dalej, chyba że Karol powie inaczej.

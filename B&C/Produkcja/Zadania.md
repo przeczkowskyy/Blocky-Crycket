@@ -7,6 +7,8 @@ tags: [produkcja, zadania]
 > Format: `- [ ] Zadanie — kontekst · #priorytet`. Ukończone przenoś do sekcji „Zrobione” z datą.
 
 ## 🔥 Teraz (Sprint 1 — fundament Fazy 1)
+- [x] Mistrz gier: tylko darmowy rzut co 4 godziny, nowe nagrody (D-361) — w Studio, sprawdzone w Play 9 na 9 · agent Karola · #gra/bc · ✅ 2026-12-27
+- [ ] **Ankieta treści: dział o hazardzie „No” i wysłanie, dopiero po wydaniu wersji z nowym mistrzem gier** · Karol i Paweł · #wysoki · #gra/bc
 - [x] 26 kapeluszy według ikon od nowa: 20 z rondem i 6 nakryć głowy z Pustyni · agent Pawła · #gra/bc · ✅ 2026-12-27 01:55 (Paweł: „tak wgraj”; w Studio, sprawdzone w Play, do testerów z następną wersją)
 - [x] Cieplejsze złoto i piasek na 34 nakryciach głowy, przygaszony księżyc ninja · agent Pawła · #gra/bc · ✅ 2026-12-27 15:53 (Paweł: „Popraw to żeby było dobrze”; w Studio, sprawdzone w Play, do testerów z następną wersją)
 - [x] 33 hełmy ze starą formą („wiadro” albo klocki) od nowa według ikon · agent Pawła · #gra/bc · ✅ 2026-12-27 11:09 (Paweł: „tak”; w Studio, sprawdzone w Play, do testerów z następną wersją)
