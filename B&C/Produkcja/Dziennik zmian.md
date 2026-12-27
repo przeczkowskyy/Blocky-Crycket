@@ -6,6 +6,15 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-27 11:09 · Claude Code u Pawła (33 stare hełmy podmienione w Studio; wersja 2424 bez zmian)
+- **Zgoda Pawła (czat, 27.12):** „tak” na wgranie i podmianę wszystkich 33 po planszy `porownanie_33_komplet.jpg`.
+- **Zrobione:** 33 modele w Roblox i w `ReplicatedStorage/ZbrojeKota`. Kapelusz Ucznia i Kaptur Tropiciela są teraz siatkami, nie klockami.
+- **Sprawdzone w Play:** wszystkie 33 na człowieku i 7 na elfie: zakładają się, uszy wracają, gromy smoka i szal ninja się ruszają, konsola bez błędów. Zdjęcia: `swiat/postacie/wynik/_zgodnosc_z_ikonami/porownanie_33_w_grze.jpg`.
+- **Niesprawdzone:** pozostałe rasy w Play (w Blenderze na 7 rasach bez przebić), telefon.
+- **Uwaga:** w świetle miasta złoto wychodzi oliwkowo, a biel błękitnie, jak przy kapeluszach.
+- **Do przeniesienia gry do grupy:** razem z kapeluszami doszło 59 nowych zasobów Model na koncie Pawła.
+- **Pliki:** `swiat/postacie/zbroje_gladkie_zasoby.json`, [[Zadania]].
+
 ## 2026-12-27 07:12 · Claude Code u Karola (Kocia armia: wersja 74, pełna armia rzuca kotami, nowy ekran ładowania; w Blocky & Crycket nic się nie zmieniło)
 - **Znalezione w próbie:** od piątej bazy armia była cały czas pełna, więc karty stały szare przez dwie minuty walki i gracz nie miał o czym decydować.
 - **Rzut kotem:** przy pełnej armii karta świeci napisem „THROW”. Stuknięcie rzuca kotem w wieżę, jest wybuch, a kot odbija się przez ekran.
