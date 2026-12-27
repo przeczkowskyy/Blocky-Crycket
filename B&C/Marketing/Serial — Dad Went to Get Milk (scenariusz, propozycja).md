@@ -141,6 +141,7 @@ Znaleźć siostrę i znowu zacząć od 1. poziomu, razem z tatą. Pytanie sezonu
 - **Krótsza wersja, cztery filmy zamiast siedmiu:** odcinek 4 bez zmian; 5 i 6 razem (miecz, Strażnik, drzewo z rysunkami); 8 bez wydry; 9 i 10 razem. Odcinek 7 wypada.
 
 **Koszt odcinków 4–10 razem (szacunek):** ok. 590 s filmu; dźwięk ok. 200–230 kredytów (na wspólnym koncie jest ok. 290); praca agenta ok. 37–44 godzin; karta graficzna ok. 21–27 godzin, nocami. Obraz bez kredytów.
+**Poprawka 28.12.2026:** dźwięk będzie dużo tańszy, ok. 10 kredytów na odcinek, czyli ok. 60 za odcinki 5–10. Kupujemy tylko głosy, a efekty liczy skrypt.
 
 ## Zdanie agenta (D-114)
 **Zgadzam się z kierunkiem Karola.** „Kto odpukał?” to mocniejszy hak niż żart o mleku, bo widz chce odpowiedzi, a nie puenty.

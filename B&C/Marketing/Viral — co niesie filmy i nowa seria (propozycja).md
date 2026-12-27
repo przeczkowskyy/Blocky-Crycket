@@ -69,14 +69,23 @@ Bez udawanych komentarzy. Zaczynamy od typów graczy, które zna każdy na Roblo
 ### Film 2 i następne (20–25 s)
 Trzy osoby po 6 sekund: nick i prośba na ekranie, postać gracza, puf, kot w swojej roli z jednym żartem. Najlepszy na końcu.
 
-**Gdy pod filmem 1 nikt nie poda nicku:** „Day 2. Nobody commented, so I turned the developer into a cat.” Tylko jeśli to prawda i Karol albo Paweł zgodzi się pokazać swoją postać.
+**Gdy pod filmem 1 nikt nie poda nicku,** film 2 pokazuje trzy następne typy graczy (18 s, przygotowany 28.12.2026):
+
+| Czas | Obraz | Napis |
+|---|---|---|
+| 0–5 s | gracz z lagiem przeskakuje po polanie, Crycket raz chybia, za drugim razem trafia; kot pojawia się po kawałku, a fryzura dolatuje na końcu | „999 ping → cat”, potem „his hair is still loading 😭” |
+| 5–10 s | żebrak z tabliczką „PLS DONATE”; kot obraca tabliczkę i dostaje deszcz ryb | „robux beggar → cat”, potem „begging works now 😭” |
+| 10–15 s | gracz, który ciągle tańczy; kot tańczy dalej, dołączają koty, a na końcu boss | „emote spammer → cat”, potem „he got the BOSS dancing 😭” |
+| 15–18 s | to samo zakończenie co w filmie 1 | „comment your username 👇” |
+
+Gdy ktoś poda nick, jego film idzie pierwszy, a ten czeka. W zapasie zostaje „Day 2. Nobody commented, so I turned the developer into a cat.”, tylko jeśli to prawda i Karol albo Paweł zgodzi się pokazać swoją postać.
 
 ### Czego potrzeba
 | Kto | Co | Ile |
 |---|---|---|
 | Karol | dwa zdania nagrane raz telefonem (bez nagrania film 1 idzie z głosem AI i etykietą AI) | 5 minut, raz |
 | Karol | wrzucenie filmu i odpowiedzi pod komentarzami | ok. 10 minut dziennie |
-| agent | narzędzie „postać gracza → kot” w Studio (fryzura, czapki, kolory ubrania) i film 1 | ok. 3 godziny, raz; szacunek, pewny po pierwszej próbie |
+| agent | narzędzie „postać gracza → kot” w Studio (fryzura, czapki, kolory ubrania) i film 1 | ok. 3 godziny, raz; szacunek, pewny po pierwszej próbie. **Stan 28.12.2026, 00:20:** kod, dźwięk i opisy filmów 1 i 2 gotowe, w Studio jeszcze nic nie sprawdzone. Nagranie 28.12 od południa, publikacja filmu 1 ok. 17:00 |
 | agent | każdy następny film | 30–45 minut, 0 kredytów |
 | gra | koty widzów w miasteczku CatCraftii | dopiero gdy pierwsze filmy zbiorą nicki |
 

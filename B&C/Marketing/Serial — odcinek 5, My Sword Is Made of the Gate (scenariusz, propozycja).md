@@ -7,7 +7,7 @@ tags: [marketing, serial, scenariusz, tiktok, instagram, blender]
 
 > [!info] W skrócie
 > Babcia obiecała tacie milczeć, ale nikt nie zabronił jej mierzyć: dostajesz dziesięć kroków włóczki, nie jedenaście. Kowal robi z wygryzionej deski miecz i każdy, kto grał w Roblox, zna to losowanie: LEGENDARY… LEGENDARY… COMMON. Druga walka ze Strażnikiem kończy się tak, jak prosił tata: delikatnie. Okazuje się, że Strażnik nigdy nie pilnował bramy.
-> **Tytuł na ekranie:** MY SWORD IS MADE OF THE GATE. **Długość:** ok. 72 s, 13 ujęć. **Stan (25.12.2026):** scenariusz do oceny Karola; dźwięku i obrazu jeszcze nie ma.
+> **Tytuł na ekranie:** MY SWORD IS MADE OF THE GATE. **Długość:** ok. 72 s, 13 ujęć. **Stan (28.12.2026):** odcinek powstaje (D-362). Dźwięk jest złożony, brakuje głosów (ok. 10 kredytów). Obraz ma kod wszystkich 13 ujęć i małe klatki próbne, pełnego renderu jeszcze nie ma. Kowal jest kotem, jak w grze.
 
 ## Po co ten odcinek
 | | |
@@ -85,7 +85,7 @@ Czasy są policzone z długości kwestii; dokładne wyjdą ze ścieżki dźwięk
 - Bez namawiania do wydawania czegokolwiek. Losowanie jest żartem z bohatera, a nie zachętą.
 
 ## Szacunki
-- **Dźwięk:** ok. 30 kredytów. **Praca agenta:** ok. 5–6 godzin, najwięcej kuźnia i pętla z włóczki. **Render:** ok. 2,5–3,5 godziny karty (1716 klatek).
+- **Dźwięk:** ok. 10 kredytów, same głosy (sprawdzona cena: 6,64 plus powtórki). Kuźnię, bęben, upadek i drzwiczki policzył skrypt za darmo, muzyka jest z odcinków 1–4. **Praca agenta:** ok. 5–6 godzin, najwięcej kuźnia i pętla z włóczki. **Render:** ok. 2,5–3,5 godziny karty (1716 klatek).
 
 ## Opisy do publikacji (szkic, po angielsku)
 - **TikTok:** It's not a plank. It's a SWORD ⚔️🐱 The Gate Took My Dad, ep. 5 #roblox #robloxstory #animation #storytime #catcraftia

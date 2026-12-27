@@ -6,6 +6,14 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-28 00:20 · Claude Code u Karola (marketing: przygotowane filmy 1 i 2 nowej serii oraz dźwięk odcinka 5 serialu; w grze nic się nie zmieniło)
+- **Nowa seria „Day N of turning you into a cat”:** gotowy kod, dźwięk i opisy filmów 1 i 2. Film 2 pokazuje trzy następne typy graczy: „999 ping”, „robux beggar”, „emote spammer”.
+- **Nagranie przesunięte na dzień:** w nocy komputer zajmuje inna praca Karola. Studio jest umówione na 28.12 od południa, publikacja filmu 1 zostaje ok. 17:00.
+- **Serial, odcinek 5:** dźwięk złożony, brakuje samych głosów. Kuźnię, bęben rzadkości, upadek Strażnika i drzwiczki policzył skrypt, bez kredytów.
+- **Czeka na Karola:** ok. 10 kredytów na głosy i odpowiedź, czy historia serialu zostaje bez zmian. Do tego czasu agent trzyma się obecnego scenariusza.
+- **Niesprawdzone:** nic z nowej serii nie było jeszcze odtworzone w Studio. Kod trafi na GitHub po tej próbie.
+- **Pliki:** [[Viral — co niesie filmy i nowa seria (propozycja)]], [[Serial — odcinek 5, My Sword Is Made of the Gate (scenariusz, propozycja)]], [[Serial — Dad Went to Get Milk (scenariusz, propozycja)]], [[Pytania otwarte]], [[Zadania]].
+
 ## 2026-12-27 22:59 · Claude Code u Karola (Kocia armia: nowa walka w prywatnej grze, wersja 139; w CatCraftii nic się nie zmieniło)
 - **Karol na czacie o 20:53:** „Okej kontynuuj prace”. Przerwa na premierę CatCraftii skończona.
 - **Nowa wersja:** przycisk pod każdym kotem z odliczaniem, drużyna z miejscami, 42 bronie, drzewko, kampania na 100 poziomów, nowe okna, wybór pudła i kubka. Postęp zaczyna się od zera.
@@ -41,7 +49,7 @@ Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i n
 - **Rada w sprawie reklamy (propozycja agenta):** cel „Roblox Kids and Select” zamiast „Only longer plays”, bo tylko ci pierwsi liczą się do brakującej setki.
 - **Pliki:** [[Zadania]], [[Pytania otwarte]] (31), [[Wspólna grupa Roblox — instrukcja krok po kroku]].
 
-## 2026-12-27 22:30 · Claude Code u Karola (marketing: Karol przyjął nową serię i chce dokończyć serial; w grze nic się nie zmieniło)
+## 2026-12-27 22:17 · Claude Code u Karola (marketing: Karol przyjął nową serię i chce dokończyć serial; w grze nic się nie zmieniło)
 - **Karol na czacie (ok. 22:07):** „Okej. Zgadzam się z czymś takim punktem widzenia. Ale i tam musimy dokończyć serię naszą z blendera. Paweł robi fajną dynamiczną grę z filmikami w stylu pixel art troche z imazuma eleven z zajebistym lorze”.
 - **Decyzja D-362:** rusza codzienna seria „Day N of turning you into a cat”, a serial „The Gate Took My Dad” robimy do końca. Agent radził serial wstrzymać i zapisał to zastrzeżenie.
 - **Plan (propozycja agenta):** film 1 serii powstaje w nocy z 27 na 28 grudnia w osobnym pliku filmowym, nie w grze. Odcinki 5–10 serialu wychodzą od 2 do 20 stycznia, dwa tygodniowo.
