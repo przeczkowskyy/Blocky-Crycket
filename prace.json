@@ -2,16 +2,16 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-27T15:32:53+01:00",
+ "aktualizacja": "2026-12-27T15:56:08+01:00",
  "prace": [
   {
    "id": "kocia-armia-v2",
    "tytul": "Kocia armia: role kotow, nowy wyglad okien, wiecej bossow, koncowka gry",
    "stan": "w_toku",
-   "etap": "wersja 111 wydana, dłuższa próba",
+   "etap": "wersja 116 wydana, sprawdzanie na innych ekranach",
    "start": "2026-12-27T11:31:37+01:00",
    "koniec_szacowany": "2026-12-27T16:30:00+01:00",
-   "aktualizacja": "2026-12-27T15:32:52+01:00",
+   "aktualizacja": "2026-12-27T15:56:07+01:00",
    "obszary": [
     "swiat/armia/**",
     "studio:KociaArmia"
