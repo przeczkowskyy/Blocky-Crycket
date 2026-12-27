@@ -4,7 +4,7 @@ import sys, io, time, base64, json
 from wspolne import StudioMCP, SID, WYNIK, maska  # noqa: F401
 from PIL import Image, ImageDraw
 import os, okno; PRZES = float(os.environ.get('PRZES', '0')); kl = []; t0 = time.time()  # PRZES=59 na symulowanym iPhonie
-SZ = int(os.environ.get('SZ', '800')); WY = SZ * 440 // 800; KOL = int(os.environ.get('KOL', '3'))  # SZ=1200 KOL=2: większe kadry
+SZ = int(os.environ.get('SZ', '800')); WY = int(SZ / float(os.environ.get('PROP', '1.818'))); KOL = int(os.environ.get('KOL', '3'))  # SZ=1200 KOL=2: większe kadry; PROP=1.34: proporcje ekranu (tablet)
 with StudioMCP() as s:
     def lu(kod, dm): return s.call('execute_luau', dict(studio_id=SID, code=kod, datamodel_type=dm))['text']
     for k in sys.argv[2:]:
