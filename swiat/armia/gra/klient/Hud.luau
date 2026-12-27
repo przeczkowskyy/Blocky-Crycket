@@ -175,6 +175,20 @@ local function cel(p): string
 	if p.etap > D.OSTATNI then return D.WKROTCE .. " OPENS SOON. COLLECT MORE LIVES!" end
 	return "BEAT BASE " .. (R.doZycia(p)) .. " TO GET LIFE " .. (p.zycia + 1) .. " OF 9"
 end
+-- przycisk, który dochodzi dopiero w trakcie gry: wyskakuje i przez chwilę ma napis NEW!
+local function odslon(q, tak: boolean)
+	if q.b.b.Visible == tak and q.juz then return end
+	local pokaz = tak and q.juz and dom.Visible
+	q.b.b.Visible, q.juz = tak, true
+	if not pokaz then return end
+	q.s = q.s or n("UIScale", {}, q.b.b)
+	q.s.Scale = 0.1
+	U.ruch(q.s, 0.55, { Scale = 1 }, Enum.EasingStyle.Back)
+	Dz.graj("ulepsz", { tempo = 1.15 })
+	local t = U.tekst(q.b.b, "NEW!", 28, { size = UDim2.fromOffset(100, 32), pos = UDim2.new(0.5, 0, 0, -6), kotw = Vector2.new(0.5, 0.5), z = 12, kolor = K.zolty })
+	t.Rotation = -8
+	task.delay(9, function() t:Destroy() end)
+end
 -- co można teraz kupić, żeby zapalić czerwone znaczki
 function H.znaczki(p)
 	local ul = false
@@ -187,7 +201,8 @@ function H.znaczki(p)
 	for _, x in p.darmowe do ile += x end
 	e.pudla.b.t.Text = if ile > 0 then "OPEN " .. ile else "BOXES"
 	e.przyc.zycia.znak.Visible = R.mozeZycie(p)
-	e.przyc.polka.b.b.Visible = p.rekord >= D.POLKA.baza
+	odslon(e.przyc.polka, p.rekord >= D.POLKA.baza)
+	odslon(e.przyc.zycia, p.zycia > 0 or p.rekord >= D.ZYCIA.baza - 3)
 	e.przyc.polka.znak.Visible = (p.pchniecia or 0) > 0
 	local lacz = false
 	for _, x in p.koty do if x >= D.DO_LACZENIA then lacz = true end end
@@ -397,7 +412,7 @@ end
 local function kafel(ikona, txt, kolor)
 	local k = U.pudlo(e.wL, { size = UDim2.fromOffset(150, 116), kolor = kolor, rog = 18, obrys = 4, z = 4 })
 	U.ikona(k, ikona, { size = UDim2.new(1, -20, 0.78, 0), pos = UDim2.new(0.5, 0, 0, -4), kotw = Vector2.new(0.5, 0), z = 5 })
-	local t = U.tekst(k, txt, 24, { size = UDim2.new(1, -10, 0, 28), pos = UDim2.new(0, 5, 1, -32), z = 6, maks = true })
+	local t = U.tekst(k, txt, 24, { size = UDim2.new(1, -20, 0, 28), pos = UDim2.new(0, 10, 1, -32), z = 6, maks = true })
 	local s = n("UIScale", { Scale = 0 }, k)
 	return k, t, s
 end

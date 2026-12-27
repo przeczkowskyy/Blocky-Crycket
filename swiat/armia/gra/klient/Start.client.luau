@@ -543,6 +543,7 @@ RunService:BindToRenderStep("Armia", Enum.RenderPriority.Camera.Value + 1, funct
 	end
 	if h and mt then Ruch.krok(dt, mt, h, Hud.tryb == "walka" and mt.faza == "trwa" and not Wstep.koniecRuchu, if mt.m then mt.m.hp else 1) end
 	K.krok(dt, h and h.poz, G.x0)
+	U.sterowanie(((Wstep.trwa and not Wstep.koniecRuchu) or Hud.tryb == "dom" or Hud.tryb == "walka") and not U.otwarte and not O.trwa and not Swiat.trwa)
 	podT -= dt
 	if podT <= 0 then
 		podT = 0.3

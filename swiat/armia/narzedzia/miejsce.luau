@@ -112,9 +112,9 @@ local function pokoj(o)
 		local g = klocek("Glab", V3(sw, sh, 0.6), CF(x0, sh / 2 + 5, zg), fMeble, { Color = hex(o.glab.tlo) })
 		local d = Instance.new("Decal")
 		d.Texture, d.Face, d.Color3, d.Transparency, d.Parent = url("cz_promienie_tlo"), Enum.NormalId.Back, hex(o.glab.promien), 0.2, g
-		local gl = -224 - zg
+		local gl = -224 - (o.glab.cofnij or 0) - zg
 		for bok = -1, 1, 2 do klocek("GlabBok", V3(0.6, sh, gl), CF(x0 + bok * (sw / 2 - 0.4), sh / 2 + 5, zg + gl / 2), fMeble, neon) end
-		klocek("GlabGora", V3(sw, 0.6, gl), CF(x0, 61.8, zg + gl / 2), fMeble, neon)
+		klocek("GlabGora", V3(sw, 0.6, gl), CF(x0, if o.glab.h then sh + 5.3 else 61.8, zg + gl / 2), fMeble, neon)
 	end
 	for _, i in { 1, 2, 7, 8 } do rzecz(o.gorna, (i - 4.5) * 64, 132, ZP + 26.6, pi, 1, { rodzic = fMeble }) end
 	for _, q in o.meble do rzecz(q[1], q[2], q[3], q[4], q[5], q[6] or 1, { rodzic = fMeble }) end
@@ -173,7 +173,7 @@ if DL and DL.kuchnia and next(DL.kuchnia) then
 	local laz = pokoj({
 		ziarno = 77, podloga = "#DDF1F6", sciana = "#BFE9F2", sufit = "#F4FCFF", kafelek = "#F2FBFF", listwa = "#FFFFFF", tor = "#8FD3EA", akcent = "#FF8FB1", kafelki = { 9, 150 }, dookola = true, polysk = 0.04,
 		t_podloga = "podloga_l", t_tapeta = "tapeta_l", t_sciana = "sciana_l", t_tor = "tor_l",
-		glab = { tlo = "#2E9BD6", bok = "#2578AE", promien = "#C9F4FF" },
+		glab = { tlo = "#5CCBFF", bok = "#46A6E8", promien = "#E2FAFF", w = 46, h = 69.8, cofnij = 3.4 },
 		szafka = "sciana_l", gorna = "gorna_l", dywan = "dywan_l", krag = { "#4FB8E8", "#E3F6FF", "#7FD2F5" }, plot = { "szczoteczka", "grzebien", "patyczek", "tubka" },
 		meble = {
 			{ "lustro", 0, 122, ZP + 3.4, pi }, { "umywalka", -307, 0, ZP + 62, pi }, { "kabina", 307, 0, ZP + 71, pi },

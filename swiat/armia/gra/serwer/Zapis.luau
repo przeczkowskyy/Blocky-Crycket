@@ -1,12 +1,17 @@
 --!nonstrict
 -- Zapis gracza z blokadą sesji. Gdy wczytanie się nie uda, gramy bez zapisu i niczego nie nadpisujemy.
+-- Próba bez magazynu Roblox: testy/zapis.luau (udawany magazyn, awarie, dwa serwery naraz).
 local DataStoreService = game:GetService("DataStoreService")
 local RunService = game:GetService("RunService")
 local W = game:GetService("ReplicatedStorage"):WaitForChild("Armia")
-local R = require(W:WaitForChild("Rachunki"))
+local D, R = require(W:WaitForChild("Dane")), require(W:WaitForChild("Rachunki"))
 local Z = {}
-local BLOKADA = 420 -- po tylu sekundach bez odświeżenia cudza blokada wygasa
+local BLOKADA = 150 -- po tylu sekundach bez odświeżenia cudza blokada wygasa (autozapis jest co minutę)
+local PROBY = 6 -- tyle razy czekamy na serwer, z którego gracz właśnie wyszedł; potem przejmujemy zapis
 local JOB = if game.JobId ~= "" then game.JobId else "studio"
+-- numer sesji profilu: każde wczytanie podbija go w magazynie, więc spóźniony zapis ze starego serwera nigdy nie nadpisze nowszego postępu
+local numer = setmetatable({} :: any, { __mode = "k" })
+local oddane = setmetatable({} :: any, { __mode = "k" }) -- gracz wyszedł: spóźniony autozapis nie może znowu założyć blokady
 
 local magazyn
 do
@@ -14,48 +19,73 @@ do
 	if ok then magazyn = m end
 end
 local function klucz(uid) return "gracz_" .. uid end
--- uzupełnia stary zapis o nowe pola
+local function calk(x) return type(x) == "number" and x == x and x >= 1 and x < 1e15 end
+-- uzupełnia stary zapis o nowe pola i wyrzuca to, czego gra już nie zna (np. kota usuniętego w aktualizacji)
 local function uzupelnij(p)
 	local n = R.nowyProfil()
 	if type(p) ~= "table" then return n end
 	for k, v in n do
-		if p[k] == nil or (type(v) == "table" and type(p[k]) ~= "table") then p[k] = v end
+		if p[k] == nil or type(p[k]) ~= type(v) then p[k] = v end
 	end
 	for k, v in n.ustaw do if p.ustaw[k] == nil then p.ustaw[k] = v end end
+	for k, ile in p.koty do
+		local id, gw, war = R.rozbij(tostring(k))
+		if D.koty[id] == nil or D.odmiany[war] == nil or R.klucz(id, gw, war) ~= k or not calk(ile) then p.koty[k] = nil end
+	end
+	local zna = {}
+	for _, x in D.przedmioty do zna[x.id] = true end
+	for id, ile in p.przedmioty do if not zna[id] or not calk(ile) then p.przedmioty[id] = nil end end
+	if p.przedmiot ~= nil and p.przedmioty[p.przedmiot] == nil then p.przedmiot = nil end
+	for _, pole in { "rybki", "zdobyte" } do if p[pole] ~= p[pole] or p[pole] < 0 or p[pole] == math.huge then p[pole] = 0 end end
+	local misje = {}
+	for _, x in D.MISJE do misje[x.id] = true end
+	for _, m in if type(p.misje.l) == "table" then p.misje.l else { 0 } do if type(m) ~= "table" or not misje[m.id] then p.misje = n.misje; break end end
+	p.etap = math.clamp(math.floor(p.etap), 1, D.OSTATNI + 1)
+	p.rekord = math.clamp(math.floor(p.rekord), 0, D.OSTATNI)
 	return p
+end
+Z.uzupelnij = uzupelnij
+local function cudza(s): boolean
+	return type(s) == "table" and s.job ~= JOB and os.time() - (tonumber(s.t) or 0) < BLOKADA
 end
 
 -- zwraca: profil, czyWolnoZapisywac, powod
 function Z.wczytaj(uid: number)
 	if not magazyn then return R.nowyProfil(), false, "brak magazynu" end
-	for proba = 1, 6 do
-		local zajety, dane = false, nil
+	for proba = 1, PROBY do
+		local zajety, dane, nr = false, nil, 0
 		local ok, blad = pcall(function()
 			magazyn:UpdateAsync(klucz(uid), function(stary)
-				zajety = false
-				local s = type(stary) == "table" and stary.sesja
-				if type(s) == "table" and s.job ~= JOB and os.time() - (tonumber(s.t) or 0) < BLOKADA then zajety = true; return nil end
+				zajety, dane = false, nil
+				-- ostatnia próba: gracz jest już tutaj, więc tamten serwer najpewniej padł; jego spóźniony zapis odbije się od naszej blokady
+				if type(stary) == "table" and cudza(stary.sesja) and proba < PROBY then zajety = true; return nil end
 				dane = if type(stary) == "table" and type(stary.p) == "table" then stary.p else R.nowyProfil()
-				return { p = dane, sesja = { job = JOB, t = os.time() } }, { uid }
+				nr = (if type(stary) == "table" then tonumber(stary.nr) or 0 else 0) + 1
+				return { p = dane, nr = nr, sesja = { job = JOB, t = os.time() } }, { uid }
 			end)
 		end)
-		if ok and not zajety and dane then return uzupelnij(dane), true end
+		if ok and not zajety and dane then
+			dane = uzupelnij(dane)
+			numer[dane] = nr
+			return dane, true
+		end
 		if not ok and RunService:IsStudio() then return R.nowyProfil(), false, tostring(blad) end
 		if not ok then warn("[zapis] wczytanie", proba, blad) end
-		task.wait(if zajety then 4 else 2 * proba)
+		if proba < PROBY then task.wait(if zajety then 4 else 2 * proba) end
 	end
 	return R.nowyProfil(), false, "nie udało się wczytać"
 end
 function Z.zapisz(uid: number, p, zwolnij: boolean?): boolean
-	if not magazyn then return false end
+	local nr = numer[p]
+	if not magazyn or not nr then return false end
+	if zwolnij then oddane[p] = true elseif oddane[p] then return false end
 	for proba = 1, 3 do
 		local obcy = false
 		local ok, blad = pcall(function()
 			magazyn:UpdateAsync(klucz(uid), function(stary)
-				obcy = false
-				local s = type(stary) == "table" and stary.sesja
-				if type(s) == "table" and s.job ~= JOB and os.time() - (tonumber(s.t) or 0) < BLOKADA then obcy = true; return nil end
-				return { p = p, sesja = if zwolnij then nil else { job = JOB, t = os.time() } }, { uid }
+				obcy = type(stary) == "table" and (tonumber(stary.nr) or 0) ~= nr or (not zwolnij and oddane[p] == true)
+				if obcy then return nil end
+				return { p = p, nr = nr, sesja = if zwolnij then nil else { job = JOB, t = os.time() } }, { uid }
 			end)
 		end)
 		if ok then return not obcy end

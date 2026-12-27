@@ -71,6 +71,10 @@ local jeszcze = false
 local function budujGui()
 	gui = U.ekran("ArmiaOtwieranie", 20, true)
 	gui.Visible = false
+	-- przyciski i plakietki w rogach siedzą na osobnym ekranie: pod paskiem Robloksa i poza wycięciem telefonu
+	local rogi = U.ekran("ArmiaOtwieranieRogi", 21)
+	rogi.Visible = false
+	gui:GetPropertyChangedSignal("Visible"):Connect(function() rogi.Visible = gui.Visible end)
 	e.znak = n("Frame", { Size = UDim2.fromOffset(470, 108), Position = UDim2.fromScale(0.5, ZN_Y), AnchorPoint = Vector2.new(0.5, 0.5) }, gui)
 	e.znakS = n("UIScale", {}, e.znak)
 	e.tab = U.pudlo(e.znak, { size = UDim2.fromScale(1, 1), kolor = hex("#3A2147"), rog = 34, obrys = 8 })
@@ -89,11 +93,11 @@ local function budujGui()
 	n("UIListLayout", { FillDirection = Enum.FillDirection.Horizontal, HorizontalAlignment = Enum.HorizontalAlignment.Center, VerticalAlignment = Enum.VerticalAlignment.Center, Padding = UDim.new(0, 2), SortOrder = Enum.SortOrder.LayoutOrder }, e.gwr)
 	e.x5 = U.tekst(gui, "", 34, { size = UDim2.new(1, 0, 0, 40), pos = UDim2.fromScale(0.5, 0.275), kotw = Vector2.new(0.5, 0.5), z = 5, kolor = hex("#9CF58C") })
 	e.dal = U.tekst(gui, "TAP TO CONTINUE", 24, { size = UDim2.new(1, 0, 0, 30), pos = UDim2.new(0.5, 0, 1, -30), kotw = Vector2.new(0.5, 0.5), z = 5 })
-	e.stop = U.przycisk(gui, { size = UDim2.fromOffset(150, 58), pos = UDim2.new(1, -24, 0, 24), kotw = Vector2.new(1, 0), kolor = K.czer, tekst = "STOP", roz = 28, z = 9, fn = function() O.auto = false; e.stop.b.Visible = false end })
-	e.jeszcze = U.przycisk(gui, { size = UDim2.fromOffset(236, 88), pos = UDim2.new(1, -26, 1, -26), kotw = Vector2.new(1, 1), kolor = K.ziel, tekst = "OPEN AGAIN", roz = 32, pod = "", podRoz = 18, z = 9, fn = function() jeszcze, pomin = true, true end })
+	e.stop = U.przycisk(rogi, { size = UDim2.fromOffset(150, 58), pos = UDim2.new(1, -16, 0, 10), kotw = Vector2.new(1, 0), kolor = K.czer, tekst = "STOP", roz = 28, z = 9, fn = function() O.auto = false; e.stop.b.Visible = false end })
+	e.jeszcze = U.przycisk(rogi, { size = UDim2.fromOffset(236, 88), pos = UDim2.new(1, -20, 1, -20), kotw = Vector2.new(1, 1), kolor = K.ziel, tekst = "OPEN AGAIN", roz = 32, pod = "", podRoz = 18, z = 9, fn = function() jeszcze, pomin = true, true end })
 	-- postęp w lewym górnym rogu: księga kotów i dziesiąte pudło ze szczęściem
 	local function plakietka(y: number, ikona: string, kolor: Color3)
-		local f = U.pudlo(gui, { size = UDim2.fromOffset(212, 50), pos = UDim2.fromOffset(34, y), kolor = hex("#3A2147"), rog = 25, obrys = 4, z = 3 })
+		local f = U.pudlo(rogi, { size = UDim2.fromOffset(212, 50), pos = UDim2.fromOffset(26, y), kolor = hex("#3A2147"), rog = 25, obrys = 4, z = 3 })
 		U.ikona(f, ikona, { size = UDim2.fromOffset(62, 62), pos = UDim2.new(0, -14, 0.5, 0), kotw = Vector2.new(0, 0.5), z = 6 })
 		local t = U.tekst(f, "", 22, { size = UDim2.new(1, -66, 0, 24), pos = UDim2.fromOffset(52, 4), z = 5, maks = true })
 		local tor = U.pudlo(f, { size = UDim2.new(1, -72, 0, 11), pos = UDim2.fromOffset(54, 31), kolor = hex("#1F0F29"), rog = 6, obrys = 0, z = 4 })
@@ -101,8 +105,8 @@ local function budujGui()
 		U.rog(w, 6)
 		return { f = f, t = t, w = w, s = n("UIScale", {}, f) }
 	end
-	e.ks = plakietka(24, "i_ksiega", hex("#C77BFF"))
-	e.lic = plakietka(86, "i_koniczyna", hex("#7BE07A"))
+	e.ks = plakietka(10, "i_ksiega", hex("#C77BFF"))
+	e.lic = plakietka(72, "i_koniczyna", hex("#7BE07A"))
 	e.klik = n("TextButton", { Size = UDim2.fromScale(1, 1), Text = "", BackgroundTransparency = 1, ZIndex = 1, AutoButtonColor = false }, gui)
 	e.klik.Activated:Connect(function() O.dotknij() end)
 	e.siatka = n("Frame", { Size = UDim2.fromOffset(780, 340), Position = UDim2.fromScale(0.5, 0.47), AnchorPoint = Vector2.new(0.5, 0.5), ZIndex = 4 }, gui)

@@ -27,7 +27,12 @@ local function budujPudla()
 			for i = #D.skrzynki, 1, -1 do if (p.darmowe[D.skrzynki[i].id] or 0) > 0 then pud.nr = i; break end end
 		end
 		-- wybrane pudło na środku listy, żeby było widać też następne zamknięte
-		pud.lista.CanvasPosition = Vector2.new(0, max(0, (pud.nr - 3) * 73))
+		local function przewin(czas: number)
+			local ce = Vector2.new(0, max(0, (pud.nr - 3) * 73 * U.skala))
+			if czas > 0 then U.ruch(pud.lista, czas, { CanvasPosition = ce }) else pud.lista.CanvasPosition = ce end
+		end
+		przewin(0)
+		task.delay(0.27, przewin, 0.3) -- długość listy znana jest dopiero, gdy okno urośnie do pełnej wielkości
 		P.odswiezPudla()
 	end })
 	pud.lista = U.przewijaj(w.t, { size = UDim2.new(0, 210, 1, -8), pos = UDim2.fromOffset(2, 4) })
@@ -417,7 +422,8 @@ local function budujKsiege()
 	for i, q in { { "NORMAL", K.krem }, { "GOLDEN", K.zolty }, { "RAINBOW", K.roz } } do
 		ks.zak[i] = U.przycisk(w.t, { size = UDim2.fromOffset(150, 46), pos = UDim2.fromOffset(10 + (i - 1) * 160, 8), kolor = q[2], tekst = q[1], roz = 22, rog = 14, warga = 5, z = 4, fn = function() ks.war = i; P.odswiezKsiege() end })
 	end
-	ks.ile = U.tekst(w.t, "", 26, { size = UDim2.fromOffset(360, 40), pos = UDim2.new(1, -14, 0, 10), kotw = Vector2.new(1, 0), x = Enum.TextXAlignment.Right, z = 4, kolor = K.zolty })
+	ks.ile = U.tekst(w.t, "", 26, { size = UDim2.fromOffset(360, 30), pos = UDim2.new(1, -14, 0, 4), kotw = Vector2.new(1, 0), x = Enum.TextXAlignment.Right, z = 4, kolor = K.zolty })
+	ks.prem = U.tekst(w.t, "", 17, { size = UDim2.fromOffset(360, 22), pos = UDim2.new(1, -14, 0, 33), kotw = Vector2.new(1, 0), x = Enum.TextXAlignment.Right, z = 4 })
 	ks.lista = U.przewijaj(w.t, { size = UDim2.new(1, -16, 1, -66), pos = UDim2.fromOffset(8, 60) })
 	n("UIListLayout", { Padding = UDim.new(0, 12), SortOrder = Enum.SortOrder.LayoutOrder }, ks.lista)
 end
@@ -429,7 +435,8 @@ function P.odswiezKsiege()
 	ks.ile.Text = "FOUND " .. mam .. " / " .. #D.kolejnosc * 3
 	for i, z in ks.zak do z.f.BackgroundTransparency = if i == w then 0 else 0.45 end
 	local kn = R.komplety(p)
-	if kn > 0 then ks.ile.Text = "SETS " .. kn .. ": +" .. kn * 10 .. "% FISH   " .. ks.ile.Text end
+	ks.prem.Text = if kn > 0 then (if kn > 1 then kn .. " SETS DONE: +" else "1 SET DONE: +") .. floor(kn * D.KOMPLET.rybki * 100 + 0.5) .. "% FISH, +" .. floor(kn * D.KOMPLET.sila * 100 + 0.5) .. "% POWER" else "FULL SET = BONUS FOREVER"
+	ks.prem.TextColor3 = if kn > 0 then hex("#9CF58C") else hex("#E9DDF2")
 	for nr, s in D.skrzynki do
 		local r = n("Frame", { Size = UDim2.new(1, 0, 0, 148), LayoutOrder = nr, ZIndex = 3 }, ks.lista)
 		local ma, z = R.komplet(p, nr, w)

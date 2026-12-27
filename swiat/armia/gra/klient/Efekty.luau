@@ -232,6 +232,7 @@ function E.krok(dt: number)
 			n.t.TextTransparency, n.s.Transparency = z, z
 		end
 	end
+	local kam = workspace.CurrentCamera.CFrame.Position
 	for i = #odl, 1, -1 do
 		local q = odl[i]
 		q.t += dt
@@ -249,6 +250,12 @@ function E.krok(dt: number)
 			end
 			q.cf = CFrame.new(poz) * CFrame.Angles(q.av.X * dt, q.av.Y * dt, q.av.Z * dt) * q.cf.Rotation
 			local z = if q.zmniejsz then min(1, (q.czas - q.t) / 0.28) else 1
+			-- odłamek tuż przed kamerą robi się przezroczysty, żeby nie zasłonił napisu ani kota
+			local bl = math.clamp((16 - (poz - kam).Magnitude) / 6, 0, 1)
+			if bl ~= (q.bl or 0) then
+				q.bl = bl
+				for _, c in q.cz do c.p.LocalTransparencyModifier = bl end
+			end
 			for _, c in q.cz do
 				if z < 1 then
 					c.s0 = c.s0 or c.p.Size

@@ -55,6 +55,9 @@ function U.ekran(nazwa: string, warstwa: number, calosc: boolean?)
 	return r, g
 end
 workspace.CurrentCamera:GetPropertyChangedSignal("ViewportSize"):Connect(licz)
+-- gałka ruchu i skok na telefonie: chowamy je w scenach i pod oknami, bo tam nic nie robią
+local GS = game:GetService("GuiService")
+function U.sterowanie(tak: boolean) if GS.TouchControlsEnabled ~= tak then GS.TouchControlsEnabled = tak end end
 function U.dotyk(): boolean return game:GetService("UserInputService").PreferredInput == Enum.PreferredInput.Touch end
 
 ------------------------------------------------------------------ drobne
@@ -77,7 +80,7 @@ function U.tekst(rodzic, txt: string, roz: number, o)
 	if g > 0 then n("UIStroke", { Thickness = g, Color = o.kolorObrysu or U.K.obrys, LineJoinMode = Enum.LineJoinMode.Round }, t) end
 	if o.maks then
 		local naTablicy = rodzic:IsA("SurfaceGui")
-		local c = n("UITextSizeConstraint", { MaxTextSize = if naTablicy then math.min(100, roz) else math.clamp(roz * U.skala, 9, 100), MinTextSize = 8 }, t)
+		local c = n("UITextSizeConstraint", { MaxTextSize = if naTablicy then math.min(100, roz) else math.clamp(roz * U.skala, 9, 100), MinTextSize = 5 }, t)
 		if not naTablicy then c:SetAttribute("Roz", roz); CS:AddTag(c, MAKS) end
 		t.TextScaled = true
 	end
