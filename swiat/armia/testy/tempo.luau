@@ -5,7 +5,9 @@ local R = require("../gra/wspolne/Rachunki")
 local B = require("../gra/wspolne/Bitwa")
 local arg1, arg2, arg3, arg4 = ...
 local ziarno, MIN, cicho = tonumber(arg1) or 1, tonumber(arg2) or 60, arg3 == "cicho"
-for k, v in string.gmatch(arg4 or "", "(%w+)=([%d%.]+)") do (D.SKALA :: any)[k] = tonumber(v) end
+-- „do=11” kończy przy tej bazie i wypisuje stan gracza (do prób w Studio); inne klucze zmieniają D.SKALA
+local DO = math.huge
+for k, v in string.gmatch(arg4 or "", "(%w+)=([%d%.]+)") do if k == "do" then DO = tonumber(v) :: number else (D.SKALA :: any)[k] = tonumber(v) end end
 math.randomseed(ziarno)
 local los = math.random
 
@@ -55,7 +57,7 @@ local function gra(minuty, umie)
 	local function zapisz(...) table.insert(dz, string.format("%5.1f min  ", t / 60) .. string.format(...)) end
 	local seria = 0
 	kamienie = {}
-	while t < minuty * 60 do
+	while t < minuty * 60 and pr.etap < DO do
 		local etap = math.min(pr.etap, D.OSTATNI)
 		if seria >= 2 and etap > 1 then etap -= 1; seria = 0 end -- po dwóch porażkach gracz zbiera na łatwiejszej bazie
 		local ok, ile, ryb, post, maks = bitwa(pr, etap, umie)
@@ -113,8 +115,14 @@ end
 local pr, dz, por, otw, t = gra(MIN, 0.6)
 if not cicho then for _, l in dz do print(l) end end
 local ka = {}
-for _, i in { 1, 2, 3, 4, 5, 6, 8, 10, 12, 15, 18, 20 } do local k = kamienie[i]; table.insert(ka, if k then string.format("%d:%.0f(%.0fs,%d)", i, k[1], k[2], k[3]) else i .. ":-") end
+for _, i in { 1, 2, 3, 5, 6, 8, 10, 11, 13, 15, 17, 20, 22, 25, 28, 30 } do local k = kamienie[i]; table.insert(ka, if k then string.format("%d:%.0f(%.0fs,%d)", i, k[1], k[2], k[3]) else i .. ":-") end
 print(table.concat(ka, "  "))
 local ul = {}
 for _, u in D.ulepszenia do table.insert(ul, u.id .. " " .. R.lvl(pr, u.id)) end
 print(string.format("ziarno %d: %.0f min, baza %d, porazki %d, skrzynki %d, rybki/s %.1f | %s | talia %s", ziarno, t / 60, pr.etap, por, otw, R.dochod(pr), table.concat(ul, ", "), table.concat(pr.talia, " ")))
+if DO < math.huge then
+	local ko, ul2 = {}, {}
+	for k, ile in pr.koty do table.insert(ko, string.format('["%s"]=%d', k, ile)) end
+	for k, l in pr.ulep do table.insert(ul2, k .. "=" .. l) end
+	print("koty { " .. table.concat(ko, ", ") .. " }  ulep { " .. table.concat(ul2, ", ") .. " }  rybki " .. math.floor(pr.rybki))
+end

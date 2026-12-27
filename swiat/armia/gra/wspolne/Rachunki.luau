@@ -41,9 +41,9 @@ end
 function R.nowyProfil()
 	return {
 		wersja = 1, rybki = 0, etap = 1, rekord = 0, zycia = 0, zdobyte = 0, wygrane = 0,
-		ulep = {}, koty = {}, talia = {}, ksiega = {}, otwarte = {}, licznik = {}, przedmioty = {}, przedmiot = nil,
+		ulep = {}, koty = {}, talia = {}, ksiega = {}, otwarte = {}, licznik = {}, przedmioty = {}, przedmiot = nil, pchniecia = 0, bezPolki = 0,
 		dzien = { nr = 0, data = 0 }, prezenty = { data = 0, ile = 0 }, kody = {}, darmowe = {}, karnety = {}, szczescieDo = 0,
-		ostatnio = 0, czas = 0, wstep = false, krok = 1, ustaw = { muzyka = true, dzwiek = true, auto = false, najlepsze = true },
+		ostatnio = 0, czas = 0, wstep = false, krok = 1, swiat = 1, przyj = 0, misje = { data = 0, runda = 0, l = {} }, ustaw = { muzyka = true, dzwiek = true, auto = false, najlepsze = true },
 	}
 end
 function R.lvl(pr, id: string): number
@@ -60,9 +60,23 @@ function R.cenaUlepszenia(id: string, lvl: number): number
 	return floor(c / z + 0.5) * z
 end
 
+------------------------------------------------------------------ pełne zestawy: koty z jednego pudła w jednej odmianie
+function R.komplet(pr, nr: number, war: number): (number, number)
+	local mam = 0
+	for _, q in D.skrzynki[nr].koty do if pr.ksiega[q.kot .. war] then mam += 1 end end
+	return mam, #D.skrzynki[nr].koty
+end
+function R.komplety(pr): number
+	local n = 0
+	for nr = 1, #D.skrzynki do
+		for war = 1, #D.odmiany do local a, b = R.komplet(pr, nr, war); if a == b then n += 1 end end
+	end
+	return n
+end
+
 ------------------------------------------------------------------ siła gracza
 function R.sila(pr): number
-	return 1.12 ^ R.lvl(pr, "sila") * D.ZYCIA.moc ^ pr.zycia
+	return 1.12 ^ R.lvl(pr, "sila") * D.ZYCIA.moc ^ pr.zycia * (1 + D.KOMPLET.sila * R.komplety(pr))
 end
 function R.limit(pr): number
 	return D.ARMIA0 + R.lvl(pr, "armia") + (if pr.karnety.wiecej then 6 else 0)
@@ -74,9 +88,12 @@ function R.przedmiot(pr)
 	for _, x in D.przedmioty do if x.id == pr.przedmiot then return x end end
 	return nil
 end
+-- poziom przedmiotu = ile takich samych sztuk spadło z półki
+function R.lvlPrzedmiotu(pr, id: string): number return min(D.POLKA.maks, pr.przedmioty[id] or 0) end
+function R.mocPrzedmiotu(pr, x): number return x.moc * (1 + D.POLKA.poziom * max(0, R.lvlPrzedmiotu(pr, x.id) - 1)) end
 function R.bohaterDmg(pr): number
 	local p = R.przedmiot(pr)
-	return D.BOHATER.dmg * 1.14 ^ R.lvl(pr, "pazury") * D.ZYCIA.moc ^ pr.zycia * (if p then p.moc else 1)
+	return D.BOHATER.dmg * 1.14 ^ R.lvl(pr, "pazury") * D.ZYCIA.moc ^ pr.zycia * (if p then R.mocPrzedmiotu(pr, p) else 1)
 end
 function R.bohaterHp(pr): number
 	return D.BOHATER.hp * 1.14 ^ R.lvl(pr, "pazury") * D.ZYCIA.moc ^ pr.zycia
@@ -85,7 +102,24 @@ function R.bohaterPred(pr): number
 	return D.BOHATER.pred + 0.8 * R.lvl(pr, "szybkosc")
 end
 function R.mnoznikRybek(pr): number
-	return (1 + 0.1 * R.lvl(pr, "rybki")) * D.ZYCIA.rybki ^ pr.zycia * (if pr.karnety.rybki2 then 2 else 1) * (if pr.karnety.vip then 1.25 else 1)
+	return (1 + 0.1 * R.lvl(pr, "rybki")) * D.ZYCIA.rybki ^ pr.zycia * (if pr.karnety.rybki2 then 2 else 1) * (if pr.karnety.vip then 1.25 else 1) * (1 + D.ZNAJOMI.naOsobe * min(D.ZNAJOMI.maks, pr.przyj or 0)) * (1 + D.KOMPLET.rybki * R.komplety(pr))
+end
+-- trzy różne misje na daną rundę dnia; te same dla tego samego gracza, dnia i rundy
+function R.noweMisje(pr, uid: number, dzien: number, runda: number)
+	local x = (uid % 1000003) * 31 + dzien * 7919 + runda * 104729 + 1
+	local function los(n: number): number x = x * 48271 % 2147483647; return x % n + 1 end
+	los(9)
+	local prog = min(3, (if pr.rekord < 3 then 1 elseif pr.rekord < 10 then 2 else 3) + (if runda > 2 then 1 else 0))
+	local l, juz = {}, {}
+	while #l < 3 do
+		local m = D.MISJE[los(#D.MISJE)]
+		-- na sam początek tylko to, co nowy gracz i tak robi
+		if not juz[m.id] and not (pr.rekord < 1 and (m.id == "szal" or m.id == "seria")) then
+			juz[m.id] = true
+			table.insert(l, { id = m.id, cel = m.ile[prog], ile = 0, wziete = false })
+		end
+	end
+	pr.misje = { data = dzien, runda = runda, l = l }
 end
 function R.szczescie(pr, teraz: number?, serwer: number?): number
 	local s = 1 + 0.06 * R.lvl(pr, "szczescie")
@@ -147,13 +181,29 @@ function R.losujOdmiane(szczescie: number, los: () -> number): number
 	if x < t then return 3 elseif x < t + z then return 2 end
 	return 1
 end
-function R.losujPrzedmiot(los: () -> number): string
-	local suma, x = 0, los()
-	for i = #D.przedmioty, 2, -1 do
-		suma += 1 / D.przedmioty[i].szansa
-		if x < suma then return D.przedmioty[i].id end
+-- półka: szanse przedmiotów przy danym szczęściu (jak w pudłach) i jeden kubek
+local function wagi(l, szczescie: number)
+	local w, suma = {}, 0
+	for i = 2, #l do
+		w[i] = szczescie / l[i].szansa
+		suma += w[i]
 	end
-	return D.przedmioty[1].id
+	if suma > 0.96 then
+		for i = 2, #l do w[i] *= 0.96 / suma end
+		suma = 0.96
+	end
+	w[1] = 1 - suma
+	return w
+end
+function R.szansePolki(szczescie: number) return wagi(D.przedmioty, szczescie) end
+function R.losujPrzedmiot(szczescie: number, los: () -> number)
+	local w = R.szansePolki(szczescie)
+	local x = los()
+	for i = #w, 1, -1 do
+		if x < w[i] then return D.przedmioty[i] end
+		x -= w[i]
+	end
+	return D.przedmioty[1]
 end
 
 ------------------------------------------------------------------ kolekcja

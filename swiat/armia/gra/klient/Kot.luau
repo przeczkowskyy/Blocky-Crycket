@@ -97,11 +97,11 @@ function Kot:skaluj(m: number)
 	for _, c in self.cz do c.p.Size = c.size * math.max(m, 0.02) end
 	if self.rzecz then self.rzecz.size = self.rzecz.size or self.rzecz.p.Size; self.rzecz.p.Size = self.rzecz.size * math.max(m, 0.02) end
 end
-local function klatka(k, t)
+local function klatka(id, k, t)
 	local f = t * 30
 	if k.petla then f %= k.dl else f = math.min(f, k.dl) end
 	local a = floor(f)
-	return Sz.poza(k, a), Sz.poza(k, math.min(a + 1, k.dl)), f - a
+	return Sz.pozaKota(id, k, a), Sz.pozaKota(id, k, math.min(a + 1, k.dl)), f - a
 end
 -- cf = miejsce na podłodze pod kotem, przód −Z. Listy zbiorczego przesuwania są opcjonalne
 function Kot:krok(dt: number, cf: CFrame, lista, cele)
@@ -112,12 +112,12 @@ function Kot:krok(dt: number, cf: CFrame, lista, cele)
 		self.koniecKlipu = true
 		if self.potem then self:klip(self.potem); kl = self.klipN end
 	end
-	local a, b, u = klatka(kl, self.t)
+	local a, b, u = klatka(self.id, kl, self.t)
 	local poza = self.poza
 	if self.przejscie < 1 then
 		self.przejscie = math.min(1, self.przejscie + dt / self.czasP)
 		self.tP += dt
-		local e, g, v = klatka(self.klipP, self.tP)
+		local e, g, v = klatka(self.id, self.klipP, self.tP)
 		local m = self.przejscie
 		m = m * m * (3 - 2 * m)
 		for i = 1, N do poza[i] = e[i]:Lerp(g[i], v):Lerp(a[i]:Lerp(b[i], u), m) end
@@ -131,7 +131,7 @@ function Kot:krok(dt: number, cf: CFrame, lista, cele)
 		if nk.t >= dl then
 			self.nakl = nil
 		else
-			local e, g, v = klatka(nk.k, nk.t)
+			local e, g, v = klatka(self.id, nk.k, nk.t)
 			local m = math.min(1, nk.t / 0.05, (dl - nk.t) / 0.12)
 			for _, i in GORA do poza[i] = poza[i]:Lerp(e[i :: any]:Lerp(g[i :: any], v), m) end
 		end

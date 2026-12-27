@@ -4,6 +4,10 @@ local TweenService = game:GetService("TweenService")
 local Players = game:GetService("Players")
 local Zas = require(script.Parent.Zasoby) :: any
 local IK = require(script.Parent.DaneIkon) :: any
+local lazienka = script.Parent:FindFirstChild("DaneLazienki")
+if lazienka then for k, v in (require(lazienka) :: any).ikony do IK[k] = v end end
+local koty2 = script.Parent:FindFirstChild("DaneKotow2")
+if koty2 then for k, v in (require(koty2) :: any).ikony or {} do IK[k] = v end end
 local Dz = require(script.Parent.Dzwiek)
 local U = {}
 local hex = Color3.fromHex
@@ -172,7 +176,8 @@ end
 -- o: tytul, kolor, ikona, w, h, naOtwarcie, naZamkniecie
 function U.okno(nazwa: string, o)
 	local w = { nazwa = nazwa, o = o }
-	local f = n("Frame", { Name = nazwa, Size = UDim2.fromOffset(o.w, o.h), AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.new(0.5, 0, 0.5, 14), BackgroundColor3 = o.kolor, Visible = false, ZIndex = 5, Active = true }, warstwa)
+	-- tło okna jest przyciskiem: zwykła ramka przepuszcza dotyk do przyciemnienia i puste miejsce zamykałoby okno
+	local f = n("TextButton", { Name = nazwa, Text = "", AutoButtonColor = false, Selectable = false, Size = UDim2.fromOffset(o.w, o.h), AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.new(0.5, 0, 0.5, 14), BackgroundColor3 = o.kolor, Visible = false, ZIndex = 5 }, warstwa)
 	U.rog(f, 26)
 	U.obrys(f, 6)
 	local pasy = n("Frame", { Size = UDim2.new(1, 0, 0, 74), BackgroundColor3 = Color3.new(1, 1, 1), BackgroundTransparency = 0.78, ZIndex = 1 }, f)
@@ -238,6 +243,24 @@ function U.kartaKota(rodzic, id: string, o)
 		n("UIListLayout", { FillDirection = Enum.FillDirection.Horizontal, Padding = UDim.new(0, -3) }, g)
 		for _ = 1, o.gw do U.ikona(g, "i_gwiazda", { size = UDim2.fromOffset(19, 19), z = 6 }) end
 	end
+	return f, i
+end
+-- karta przedmiotu. o: size, pos, kotw, lvl (0 = jeszcze nie znaleziony), przycisk, wys (wysokość ikony), podpis, podpisKolor, podpisRoz, nazwaRoz, z
+function U.rzeczP(id: string): any
+	for _, x in D.przedmioty do if x.id == id then return x end end
+	return D.przedmioty[1]
+end
+function U.ikonaRzeczy(id: string): string return if id == "laser" then "laserek" else id end
+function U.kartaRzeczy(rodzic, id: string, o)
+	local x = U.rzeczP(id)
+	local r = D.rzadkosci[x.rzadkosc]
+	local znam = (o.lvl or 0) > 0
+	local f = U.pudlo(rodzic, { size = o.size, pos = o.pos, kotw = o.kotw, kolor = if not znam then hex("#7D6B87") elseif x.rzadkosc == "secret" then hex("#4A2A5E") else hex(r.kolor), przycisk = o.przycisk, rog = 14, obrys = o.obrys or 4, z = o.z })
+	n("UIGradient", { Rotation = 90, Color = ColorSequence.new(Color3.new(1, 1, 1), hex("#C9BBD0")) }, f)
+	local i = U.ikona(f, U.ikonaRzeczy(id), { size = if o.wys then UDim2.new(1, -10, 0, o.wys) else UDim2.new(1, -8, 0.72, 0), pos = UDim2.new(0.5, 0, 0, 4), kotw = Vector2.new(0.5, 0), obrot = if id == "duck" or id == "dot" then 0 else 14 })
+	if not znam then i.ImageColor3 = hex("#2A1633") end
+	if o.nazwa ~= false then U.tekst(f, x.nazwa, o.nazwaRoz or 15, { size = UDim2.new(1, -6, 0, 22), pos = UDim2.new(0, 3, 1, if o.podpis then -42 else -25), maks = true, z = 4 }) end
+	if o.podpis then U.tekst(f, o.podpis, o.podpisRoz or 15, { size = UDim2.new(1, -6, 0, 20), pos = UDim2.new(0, 3, 1, -23), maks = true, z = 4, kolor = o.podpisKolor or U.K.zolty }) end
 	return f, i
 end
 function U.szansa(x: number): string

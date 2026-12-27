@@ -107,8 +107,10 @@ for _, m in workspace:GetChildren() do
 				c.Anchored, c.CanCollide, c.CanQuery, c.CanTouch, c.CastShadow, c.Massless = true, false, false, false, false, true
 				c.CollisionFidelity = Enum.CollisionFidelity.Box
 				c.CFrame, c.PivotOffset, c.Color, c.Material = CFrame.identity, CFrame.identity, Color3.new(1, 1, 1), Enum.Material.SmoothPlastic
-				-- krążek ma zwykły kolor, reszta bierze paletę
-				if string.sub(x.Name, 1, 4) ~= "krag" then wzor:FindFirstChildOfClass("SurfaceAppearance"):Clone().Parent = c end
+				-- krążek ma zwykły kolor, szkło jest przezroczyste, reszta bierze paletę
+				if string.find(x.Name, "_szklo") then
+					c.Material, c.Transparency, c.Color, c.Reflectance = Enum.Material.Glass, 0.62, Color3.fromRGB(190, 232, 255), 0.12
+				elseif string.sub(x.Name, 1, 4) ~= "krag" then wzor:FindFirstChildOfClass("SurfaceAppearance"):Clone().Parent = c end
 				c.Parent = S
 				n += 1
 			end

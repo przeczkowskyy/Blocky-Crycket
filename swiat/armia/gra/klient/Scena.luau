@@ -1,5 +1,5 @@
 --!nonstrict
--- Kocia armia: dekoracje sceny otwierania. Każde kolejne pudło ma bogatszą scenę: magazyn, morze, pokój zabawek, skarbiec, kosmos.
+-- Kocia armia: dekoracje sceny otwierania. Każde kolejne pudło ma bogatszą scenę: magazyn, morze, pokój zabawek, skarbiec, łazienka, kosmos, kuchnia nocą.
 local M = require(script.Parent.Modele)
 local E = require(script.Parent.Efekty)
 local Zas = require(script.Parent.Zasoby) :: any
@@ -7,7 +7,7 @@ local V3, CF, ANG = Vector3.new, CFrame.new, CFrame.Angles
 local sin, cos, pi, rnd = math.sin, math.cos, math.pi, math.random
 local hex = Color3.fromHex
 local Sc = {}
-local gotowe: { [number]: any } = {}
+local gotowe: { [string]: any } = {}
 
 local function czesc(f, rozmiar: Vector3, kolor: Color3, cf: CFrame, o)
 	o = o or {}
@@ -36,7 +36,7 @@ end
 
 local BUDUJ = {}
 -- 1. magazyn: sterty kartonów, włóczka i kurzowe króliki
-BUDUJ[1] = function(f, S)
+BUDUJ.karton = function(f, S)
 	for _, q in { { -14.5, 0, -9, 0.5, 1.7 }, { -13.6, 7.8, -9.4, 0.1, 1.15 }, { -21.5, 0, -13, 0.9, 1.3 }, { 14.5, 0, -9.5, -0.55, 1.5 }, { 21, 0, -12, -0.1, 1.9 }, { 20.6, 8.7, -12, -0.7, 1.2 } } do
 		rzecz(f, "karton", CF(S + V3(q[1], q[2] - (if q[1] * q[1] + q[3] * q[3] < 400 then 1.25 else 2.6), q[3])) * ANG(0, q[4] + pi, 0), q[5])
 	end
@@ -52,7 +52,7 @@ BUDUJ[1] = function(f, S)
 	end
 end
 -- 2. morze: woda dookoła, kaczki, puszki i skaczące rybki
-BUDUJ[2] = function(f, S)
+BUDUJ.puszka = function(f, S)
 	local wo = M.krag(260, 1, hex("#2FA4E8"), f)
 	wo.CFrame, wo.Reflectance = CF(S + V3(0, -3.6, -30)), 0.12
 	local piana = {}
@@ -82,7 +82,7 @@ BUDUJ[2] = function(f, S)
 	end
 end
 -- 3. pokój zabawek: klocki z literami, balony i odkurzacz z kaczką na dachu
-BUDUJ[3] = function(f, S)
+BUDUJ.zabawki = function(f, S)
 	local function klocek(lit: string, kolor: string, cf: CFrame, r: number)
 		local p = czesc(f, V3(r, r, r), hex(kolor), cf, { cien = true })
 		local g = Instance.new("SurfaceGui")
@@ -128,7 +128,7 @@ BUDUJ[3] = function(f, S)
 	end
 end
 -- 4. skarbiec: kurtyny, złote kolumny, góry rybek i reflektory
-BUDUJ[4] = function(f, S)
+BUDUJ.sejf = function(f, S)
 	for i = 0, 7 do
 		for _, st in { -1, 1 } do
 			czesc(f, V3(46, 5.4, 5.4), hex(if i % 2 == 0 then "#B3202F" else "#8E1524"), CF(S + V3(st * (15 + i * 4.3), 18, -27 + (i % 2) * 1.2)) * STOJ, { ksztalt = WALEC })
@@ -165,8 +165,39 @@ BUDUJ[4] = function(f, S)
 		for i, q in sm do q.b.WorldPosition = S + V3(q.x * 0.25 + sin(t * 1.1 + i * 1.7) * 13, -3, -4 + cos(t * 0.8 + i) * 6) end
 	end
 end
--- 5. kosmos: gwiazdy, planety na orbitach i świecący brzeg sceny
-BUDUJ[5] = function(f, S)
+-- 5. łazienka: kafelki, wieże z kosmetyków, wielka kaczka i bańki unoszące się w górę
+BUDUJ.bomba = function(f, S)
+	-- ściana z kafelków w dwóch odcieniach, za nią promienie tła
+	for i = 0, 15 do
+		for j = 0, 3 do
+			if (i + j) % 2 == 0 then czesc(f, V3(6.6, 6.6, 0.8), hex(if j == 3 then "#FF9AC4" else "#C9F5F2"), CF(S + V3((i - 7.5) * 7, 0.4 + j * 7, -30)), {}) else czesc(f, V3(6.6, 6.6, 0.8), hex(if j == 3 then "#FFFFFF" else "#8FE0DD"), CF(S + V3((i - 7.5) * 7, 0.4 + j * 7, -30)), {}) end
+		end
+	end
+	for _, q in { { "szampon", -15.5, -9, 0.3, 0.92 }, { "zel", -22, -12, 0.6, 1 }, { "reczniki", -19.5, -4.5, 0.7, 0.62 }, { "perfumy", 15.8, -9, -0.35, 0.9 }, { "krem", 21.5, -7, -0.7, 0.75 }, { "rolka_papieru", 23, -14, -0.2, 1 } } do
+		rzecz(f, q[1], CF(S + V3(q[2], -2.6, q[3])) * ANG(0, pi + q[4], 0), q[5])
+	end
+	local ka = rzecz(f, "kaczka_l", CF(S), 1.1)
+	local ml = { rzecz(f, "kaczuszka", CF(S), 1), rzecz(f, "kaczuszka", CF(S), 0.8) }
+	local ba = {}
+	for i = 1, 14 do
+		local r = 0.9 + (i * 5 % 7) * 0.32
+		local p = czesc(f, V3(r, r, r) * 2, hex(({ "#BFF1FF", "#FFD3EA", "#E3D5FF" })[i % 3 + 1]), CF(S), { ksztalt = KULA, przezr = 0.45, odbicie = 0.15 })
+		ba[i] = { p = p, x = (if i % 2 == 0 then 1 else -1) * (9 + (i * 11 % 17)), z = -8 - (i * 7 % 13), f = i * 0.61, v = 0.08 + (i % 4) * 0.02 }
+	end
+	return function(_, t)
+		M.ustaw(ka, CF(S + V3(33, -2.4 + sin(t * 1.4) * 0.4, -20)) * ANG(0, pi - 0.55 + sin(t * 0.6) * 0.15, sin(t * 1.7) * 0.05))
+		for i, k in ml do
+			local a = t * 1.3 + i * 2.2
+			M.ustaw(k, CF(S + V3((if i == 1 then -9.6 else 10.4) + sin(a * 0.5) * 1.6, -2.4 + math.abs(sin(a * 3)) * 0.9, -4 - i)) * ANG(0, pi + sin(a) * 0.7, sin(a * 3) * 0.18))
+		end
+		for _, q in ba do
+			local u = (t * q.v + q.f) % 1
+			q.p.CFrame = CF(S + V3(q.x + sin(t * 1.2 + q.f * 9) * 1.3, -4 + u * 34, q.z))
+		end
+	end
+end
+-- 6. kosmos: gwiazdy, planety na orbitach i świecący brzeg sceny
+BUDUJ.kosmos = function(f, S)
 	local ls = Random.new(9)
 	for _ = 1, 54 do
 		local r = ls:NextNumber(0.25, 0.8)
@@ -195,8 +226,60 @@ BUDUJ[5] = function(f, S)
 	end
 end
 
--- pokazuje dekoracje pudła nr (resztę chowa)
-function Sc.pokaz(nr: number, S: Vector3, rodzic: Instance)
+-- 7. kuchnia nocą: okno z księżycem, śpiące sprzęty i przekąski latające we śnie lodówki
+BUDUJ.lodowka = function(f, S)
+	local ls = Random.new(4)
+	-- okno: ciemne niebo w ramie, księżyc i gwiazdy
+	local O = S + V3(-24, 19, -34)
+	czesc(f, V3(27, 24, 0.6), hex("#1B2C66"), CF(O), {})
+	for _, q in { { 0, 12.6, 29, 1.6 }, { 0, -12.6, 31, 2 }, { 0, 0, 27, 0.9 } } do czesc(f, V3(q[3], q[4], 1.6), hex("#C9A98C"), CF(O + V3(q[1], q[2], 0.4)), {}) end
+	for _, x in { -14, 0, 14 } do czesc(f, V3(if x == 0 then 0.9 else 1.6, 26, 1.6), hex("#C9A98C"), CF(O + V3(x, 0, 0.4)), {}) end
+	czesc(f, V3(7, 7, 1), hex("#FFF3C4"), CF(O + V3(6, 5, 0.2)), { kula = true, material = Enum.Material.Neon })
+	for _ = 1, 12 do local r = ls:NextNumber(0.25, 0.5); czesc(f, V3(r, r, r), hex("#FFFFFF"), CF(O + V3(ls:NextNumber(-12, 12), ls:NextNumber(-10, 10), 0.4)), { ksztalt = KULA, material = Enum.Material.Neon }) end
+	-- blat i drzemiące rzeczy
+	for _, q in { { "mleko", -15.5, -9, 0.25, 0.9 }, { "platki", -21.5, -11, 0.5, 1 }, { "kubek", 14.6, -8, -0.4, 0.8 }, { "ciastka", 21, -10, -0.5, 0.95 }, { "jablko", -12, -4, 0, 0.42 } } do
+		rzecz(f, q[1], CF(S + V3(q[2], -2.6, q[3])) * ANG(0, pi + q[4], if q[1] == "mleko" then 0.1 else 0), q[5])
+	end
+	-- sen lodówki: przekąski płyną w powietrzu
+	local sny = {}
+	for i, id in { "ryba", "ser", "ryba", "ciastka", "ryba", "jablko", "osc" } do
+		sny[i] = { w = rzecz(f, id, CF(S), if id == "ryba" then 2.4 else 0.42), f = i * 0.9, r = 17 + (i % 3) * 5, y = 13 + (i * 5 % 9) }
+	end
+	-- świetliki magnesów na brzegu podestu
+	local br = {}
+	for i = 1, 30 do
+		local a = i / 30 * pi * 2
+		br[i] = czesc(f, V3(1.9, 0.5, 0.5), hex("#8FD8FF"), CF(S + V3(cos(a) * 15.6, -0.35, sin(a) * 15.6)) * ANG(0, -a + pi / 2, 0), { material = Enum.Material.Neon })
+	end
+	return function(_, t)
+		for i, q in sny do
+			local a = t * 0.22 + q.f
+			M.ustaw(q.w, CF(S + V3(sin(a) * q.r, q.y + sin(t * 0.9 + q.f * 3) * 1.6, -14 - math.abs(cos(a)) * 9)) * ANG(sin(t * 0.5 + i) * 0.5, t * 0.5 + i, 0.3))
+		end
+		for i, p in br do p.Color = Color3.fromHSV(0.56, 0.25 + 0.3 * (0.5 + 0.5 * sin(t * 2 + i * 0.42)), 1) end
+	end
+end
+
+-- pokazuje dekoracje pudła o danym id (resztę chowa)
+-- półka z kubkami: deska na linach, dookoła kuchenne graty (kubki i kota stawia samo przedstawienie)
+BUDUJ.polka = function(f, S)
+	local drewno, jasne, lina = hex("#C07C3F"), hex("#E3A661"), hex("#FFE9C4")
+	czesc(f, V3(32, 0.9, 6.2), drewno, CF(S + V3(0, 6.65, -0.7)), { cien = true })
+	czesc(f, V3(32, 0.98, 0.98), jasne, CF(S + V3(0, 6.65, 2.4)), { ksztalt = WALEC, cien = true })
+	czesc(f, V3(32, 0.98, 0.98), jasne, CF(S + V3(0, 6.65, -3.8)), { ksztalt = WALEC })
+	for _, x in { -12.6, 12.6 } do
+		for _, z in { 2, -3.4 } do czesc(f, V3(40, 0.34, 0.34), lina, CF(S + V3(x, 27, z)) * STOJ, { ksztalt = WALEC }) end
+		czesc(f, V3(0.9, 0.34, 7.2), lina, CF(S + V3(x, 6.05, -0.7)), {})
+	end
+	for _, q in { { "mleko", -15.8, -9, 0.25, 0.9 }, { "platki", -22, -12, 0.5, 1 }, { "miska", 14.8, -7, -0.4, 0.5 }, { "ciastka", 21.5, -11, -0.5, 0.95 } } do
+		rzecz(f, q[1], CF(S + V3(q[2], -2.6, q[3])) * ANG(0, q[4], 0), q[5])
+	end
+	local ze = rzecz(f, "zegar", CF(S), 0.24)
+	return function(_, t)
+		M.ustaw(ze, CF(S + V3(-20.5, 13.5 + sin(t * 1.3) * 0.4, -14)) * ANG(0, pi, sin(t * 2.2) * 0.09))
+	end
+end
+function Sc.pokaz(nr: string, S: Vector3, rodzic: Instance)
 	for i, q in gotowe do q.f.Parent = if i == nr then rodzic else nil end
 	if not gotowe[nr] then
 		local f = Instance.new("Folder")

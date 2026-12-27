@@ -26,18 +26,21 @@ local function budujPudla()
 			for i = 1, #D.skrzynki do if R.odblokowana(p, i) then pud.nr = i end end
 			for i = #D.skrzynki, 1, -1 do if (p.darmowe[D.skrzynki[i].id] or 0) > 0 then pud.nr = i; break end end
 		end
+		-- wybrane pudło na środku listy, żeby było widać też następne zamknięte
+		pud.lista.CanvasPosition = Vector2.new(0, max(0, (pud.nr - 3) * 73))
 		P.odswiezPudla()
 	end })
-	pud.lista = n("Frame", { Size = UDim2.new(0, 196, 1, -12), Position = UDim2.fromOffset(8, 6), ZIndex = 3 }, w.t)
-	n("UIListLayout", { Padding = UDim.new(0, 6) }, pud.lista)
+	pud.lista = U.przewijaj(w.t, { size = UDim2.new(0, 210, 1, -8), pos = UDim2.fromOffset(2, 4) })
+	n("UIListLayout", { Padding = UDim.new(0, 7), SortOrder = Enum.SortOrder.LayoutOrder }, pud.lista)
 	pud.kafle = {}
 	for i, s in D.skrzynki do
-		local k = U.pudlo(pud.lista, { size = UDim2.new(1, 0, 0, 72), kolor = K.krem, przycisk = true, rog = 16, obrys = 4, z = 3 })
+		local k = U.pudlo(pud.lista, { size = UDim2.new(1, 0, 0, 66), kolor = K.krem, przycisk = true, rog = 16, obrys = 4, z = 3 })
+		k.LayoutOrder = i
 		U.klik(k, function() pud.nr = i; P.odswiezPudla() end)
-		local ik = U.ikona(k, s.id, { size = UDim2.fromOffset(72, 72), pos = UDim2.new(0, -4, 0.5, 0), kotw = Vector2.new(0, 0.5), z = 4 })
-		U.tekst(k, s.nazwa, 18, { size = UDim2.new(1, -72, 0, 24), pos = UDim2.fromOffset(66, 10), x = Enum.TextXAlignment.Left, maks = true, z = 5 })
-		local c = U.tekst(k, "", 19, { size = UDim2.new(1, -72, 0, 24), pos = UDim2.fromOffset(66, 36), x = Enum.TextXAlignment.Left, z = 5, kolor = K.zolty, maks = true })
-		local z, zt = U.znaczek(k)
+		local ik = U.ikona(k, s.id, { size = UDim2.fromOffset(68, 68), pos = UDim2.new(0, -4, 0.5, 0), kotw = Vector2.new(0, 0.5), z = 4 })
+		U.tekst(k, s.nazwa, 18, { size = UDim2.new(1, -70, 0, 24), pos = UDim2.fromOffset(64, 8), x = Enum.TextXAlignment.Left, maks = true, z = 5 })
+		local c = U.tekst(k, "", 19, { size = UDim2.new(1, -70, 0, 24), pos = UDim2.fromOffset(64, 32), x = Enum.TextXAlignment.Left, z = 5, kolor = K.zolty, maks = true })
+		local z, zt = U.znaczek(k, { pos = UDim2.new(1, -8, 0, 10) })
 		pud.kafle[i] = { k = k, ik = ik, c = c, z = z, zt = zt }
 	end
 	local pr = n("Frame", { Size = UDim2.new(1, -220, 1, -12), Position = UDim2.fromOffset(212, 6), ZIndex = 3 }, w.t)
@@ -94,7 +97,7 @@ function P.odswiezPudla()
 		U.tekst(f, if znam or ot then string.upper(k.nazwa) else "???", 16, { size = UDim2.new(1, -8, 0, 20), pos = UDim2.new(0, 4, 1, -90), z = 5, maks = true })
 		U.tekst(f, U.szansa(math.max(1, floor(1 / szanse[i] + 0.5))), 24, { size = UDim2.new(1, -6, 0, 28), pos = UDim2.new(0, 3, 1, -70), z = 5, maks = true, kolor = if k.rzadkosc == "secret" then hex("#FF9A2E") else hex(r.kolor) })
 		U.tekst(f, R.procent(szanse[i]), 18, { size = UDim2.new(1, -8, 0, 20), pos = UDim2.new(0, 4, 1, -43), z = 5, maks = true })
-		U.tekst(f, r.nazwa, 13, { size = UDim2.new(1, -8, 0, 16), pos = UDim2.new(0, 4, 1, -20), z = 5, maks = true, kolor = hex(r.kolor) })
+		U.tekst(f, r.nazwa, 13, { size = UDim2.new(1, -8, 0, 16), pos = UDim2.new(0, 4, 1, -20), z = 5, maks = true, kolor = hex(r.napis or r.kolor) })
 		if not znam then local nw = U.tekst(f, "NEW", 18, { size = UDim2.fromOffset(50, 22), pos = UDim2.fromOffset(-4, -4), z = 8, kolor = K.zolty }); nw.Rotation = -12 end
 	end
 	local z, t = min(0.96, sz / D.odmiany[2].szansa), min(0.5, sz / D.odmiany[3].szansa)
@@ -133,6 +136,92 @@ function P.otworz(ile: number, auto: boolean?)
 	P.pokazLosowanie(w, { auto = auto, nr = pud.nr, ile = ile })
 end
 P.pokazLosowanie = function() end -- podstawia Start (Otwieranie)
+
+------------------------------------------------------------------ PÓŁKA: przedmioty dla własnego kota gracza
+local po = {}
+local function mocTxt(x: number): string return "x" .. (string.gsub(string.gsub(string.format("%.2f", x), "0+$", ""), "%.$", "")) end
+local function budujPolke()
+	local w = U.okno("polka", { tytul = "KNOCK IT OFF!", kolor = hex("#1FB5A3"), ikona = "duck", w = 900, h = 478, naOtwarcie = function() po.wyb = nil; P.odswiezPolke() end })
+	po.karty = n("Frame", { Size = UDim2.new(1, -8, 0, 200), Position = UDim2.fromOffset(4, 8), ZIndex = 3 }, w.t)
+	n("UIListLayout", { FillDirection = Enum.FillDirection.Horizontal, HorizontalAlignment = Enum.HorizontalAlignment.Center, Padding = UDim.new(0, 7), SortOrder = Enum.SortOrder.LayoutOrder }, po.karty)
+	po.info = U.pudlo(w.t, { size = UDim2.new(1, -16, 0, 82), pos = UDim2.fromOffset(8, 216), kolor = hex("#3A2147"), rog = 16, obrys = 3, z = 3 })
+	po.infoI = U.ikona(po.info, "spoon", { size = UDim2.fromOffset(84, 84), pos = UDim2.new(0, 0, 0.5, 0), kotw = Vector2.new(0, 0.5), z = 5 })
+	po.infoN = U.tekst(po.info, "", 22, { size = UDim2.new(1, -270, 0, 26), pos = UDim2.fromOffset(92, 6), x = Enum.TextXAlignment.Left, z = 5, maks = true, rich = true })
+	po.infoO = U.tekst(po.info, "", 18, { size = UDim2.new(1, -270, 0, 21), pos = UDim2.fromOffset(92, 32), x = Enum.TextXAlignment.Left, z = 5, maks = true, kolor = hex("#9CF58C") })
+	po.infoS = U.tekst(po.info, "", 17, { size = UDim2.new(1, -270, 0, 20), pos = UDim2.fromOffset(92, 55), x = Enum.TextXAlignment.Left, z = 5, maks = true, kolor = hex("#FFE6BF") })
+	po.b = U.przycisk(po.info, { size = UDim2.fromOffset(156, 60), pos = UDim2.new(1, -10, 0.5, 0), kotw = Vector2.new(1, 0.5), kolor = K.ziel, tekst = "EQUIP", roz = 24, z = 5, fn = function()
+		local p = G.p
+		if not po.wyb or p.przedmiot == po.wyb or (p.przedmioty[po.wyb] or 0) < 1 then Dz.graj("odmowa"); return end
+		p.przedmiot = po.wyb
+		P.odswiezPolke()
+		G.prosba("przedmiot", po.wyb)
+	end })
+	po.b1 = U.przycisk(w.t, { size = UDim2.fromOffset(292, 88), pos = UDim2.new(0, 8, 1, -96), kolor = K.ziel, tekst = "PUSH ONE", roz = 38, pod = "", podRoz = 20, z = 4, fn = function() P.polka(1) end })
+	po.b5 = U.przycisk(w.t, { size = UDim2.fromOffset(270, 88), pos = UDim2.new(0, 312, 1, -96), kolor = K.pom, tekst = "PUSH ALL " .. D.POLKA.ile, roz = 34, pod = "", podRoz = 18, z = 4, fn = function() P.polka(D.POLKA.ile) end })
+	local l = U.pudlo(w.t, { size = UDim2.fromOffset(262, 58), pos = UDim2.new(1, -8, 1, -80), kotw = Vector2.new(1, 0), kolor = K.ziel, rog = 16, obrys = 3, z = 3 })
+	U.ikona(l, "i_koniczyna", { size = UDim2.fromOffset(66, 66), pos = UDim2.new(0, -8, 0.5, 0), kotw = Vector2.new(0, 0.5), z = 5 })
+	po.szcz = U.tekst(l, "", 21, { size = UDim2.new(1, -64, 0, 28), pos = UDim2.fromOffset(56, 4), z = 5, maks = true })
+	U.tekst(l, "SAME ITEM = +1 LEVEL", 16, { size = UDim2.new(1, -64, 0, 20), pos = UDim2.fromOffset(56, 32), z = 5, maks = true, kolor = K.zolty })
+end
+function P.odswiezPolke()
+	local p = G.p
+	if not p or not po.karty then return end
+	local sz = szczescie(p)
+	local szanse = R.szansePolki(sz)
+	if not po.wyb then po.wyb = p.przedmiot or "spoon" end
+	czysc(po.karty)
+	for i, x in D.przedmioty do
+		local r = D.rzadkosci[x.rzadkosc]
+		local lvl = R.lvlPrzedmiotu(p, x.id)
+		local kol = if x.rzadkosc == "secret" then hex("#FF9A2E") else hex(r.kolor)
+		local f = U.kartaRzeczy(po.karty, x.id, { size = UDim2.fromOffset(115, 196), lvl = lvl, nazwa = false, wys = 100, przycisk = true, z = 3 })
+		f.LayoutOrder = i
+		if po.wyb == x.id then f.UIStroke.Color = Color3.new(1, 1, 1) end
+		local pas = n("Frame", { Size = UDim2.new(1, 0, 0, 92), Position = UDim2.new(0, 0, 1, -92), BackgroundColor3 = hex("#2A1633"), BackgroundTransparency = 0.25, ZIndex = 3 }, f)
+		U.rog(pas, 12)
+		U.tekst(f, string.upper(x.nazwa), 15, { size = UDim2.new(1, -8, 0, 20), pos = UDim2.new(0, 4, 1, -90), z = 5, maks = true })
+		U.tekst(f, U.szansa(max(1, floor(1 / szanse[i] + 0.5))), 24, { size = UDim2.new(1, -6, 0, 28), pos = UDim2.new(0, 3, 1, -70), z = 5, maks = true, kolor = kol })
+		U.tekst(f, R.procent(szanse[i]), 16, { size = UDim2.new(1, -8, 0, 18), pos = UDim2.new(0, 4, 1, -43), z = 5, maks = true })
+		U.tekst(f, if lvl > 0 then "LEVEL " .. lvl else r.nazwa, 14, { size = UDim2.new(1, -8, 0, 17), pos = UDim2.new(0, 4, 1, -22), z = 5, maks = true, kolor = if lvl > 0 then hex("#9CF58C") else hex(r.napis or r.kolor) })
+		if p.przedmiot == x.id then
+			local z = U.pudlo(f, { size = UDim2.fromOffset(74, 22), pos = UDim2.new(1, 4, 0, -5), kotw = Vector2.new(1, 0), kolor = K.ziel, rog = 9, obrys = 3, z = 8 })
+			U.tekst(z, "IN PAW", 14, { z = 9 })
+		end
+		U.klik(f, function() po.wyb = x.id; P.odswiezPolke() end)
+	end
+	local x = U.rzeczP(po.wyb)
+	local r, lvl = D.rzadkosci[x.rzadkosc], R.lvlPrzedmiotu(p, x.id)
+	U.zmienIkone(po.infoI, U.ikonaRzeczy(x.id))
+	po.infoI.ImageColor3 = if lvl > 0 then Color3.new(1, 1, 1) else hex("#120818")
+	po.infoN.Text = string.upper(x.nazwa) .. '  <font color="' .. (if x.rzadkosc == "secret" then "#FF9A2E" else r.kolor) .. '">' .. r.nazwa .. "</font>"
+	po.infoO.Text = x.opis
+	po.infoS.Text = "YOUR CAT HITS " .. mocTxt(if lvl > 0 then R.mocPrzedmiotu(p, x) else x.moc) .. " HARDER" .. (if lvl >= D.POLKA.maks then "   MAX LEVEL" elseif lvl > 0 then "   LEVEL " .. lvl .. "/" .. D.POLKA.maks else "")
+	po.b.t.Text = if lvl == 0 then "NOT FOUND" elseif p.przedmiot == x.id then "IN PAW" else "EQUIP"
+	po.b.kolor(if lvl == 0 then K.szary elseif p.przedmiot == x.id then K.zolty else K.ziel)
+	po.szcz.Text = "YOUR LUCK x" .. string.format("%.2g", sz)
+	local c, dar = B.cenaPolki(p.rekord), p.pchniecia or 0
+	for _, q in { { po.b1, 1, K.ziel }, { po.b5, D.POLKA.ile, K.pom } } do
+		local koszt = max(0, q[2] - dar) * c
+		q[1].pod.Text = if koszt == 0 then (if q[2] == 1 then "FREE x" .. dar else "FREE") else R.skrot(koszt) .. " FISH"
+		q[1].kolor(if p.rybki >= koszt then q[3] else K.szary)
+	end
+end
+function P.polka(ile: number)
+	if zajete then return end
+	local p = G.p
+	local koszt = max(0, ile - (p.pchniecia or 0)) * B.cenaPolki(p.rekord)
+	if p.rybki < koszt then
+		Dz.graj("odmowa")
+		H.komunikat("You need " .. R.skrot(koszt - p.rybki) .. " more fish. Smash a base!", K.zolty, 2.5, "ryba")
+		return
+	end
+	zajete = true
+	local w = G.prosba("polka", ile)
+	zajete = false
+	if not w or not w.rzeczy then Dz.graj("odmowa"); return end
+	U.zamknij(true)
+	P.pokazLosowanie(w, { nr = "polka", ile = ile })
+end
 
 ------------------------------------------------------------------ ULEPSZENIA
 local ul = { k = {} }
@@ -319,7 +408,7 @@ function P.odswiezKoty()
 	if w then wybierzKota(w) end
 end
 
------------------------------------------------------------------- KSIĘGA: 25 kotów w trzech odmianach, nieznane jako cienie
+------------------------------------------------------------------ KSIĘGA: zestawy po pięć kotów z jednego pudła, nieznane jako cienie; pełny zestaw daje premię na zawsze
 local ks = {}
 local function budujKsiege()
 	local w = U.okno("ksiega", { tytul = "CAT INDEX", kolor = K.fiol, ikona = "i_ksiega", w = 900, h = 478, naOtwarcie = function() P.odswiezKsiege() end })
@@ -330,7 +419,7 @@ local function budujKsiege()
 	end
 	ks.ile = U.tekst(w.t, "", 26, { size = UDim2.fromOffset(360, 40), pos = UDim2.new(1, -14, 0, 10), kotw = Vector2.new(1, 0), x = Enum.TextXAlignment.Right, z = 4, kolor = K.zolty })
 	ks.lista = U.przewijaj(w.t, { size = UDim2.new(1, -16, 1, -66), pos = UDim2.fromOffset(8, 60) })
-	n("UIGridLayout", { CellSize = UDim2.fromOffset(118, 144), CellPadding = UDim2.fromOffset(12, 12), SortOrder = Enum.SortOrder.LayoutOrder }, ks.lista)
+	n("UIListLayout", { Padding = UDim.new(0, 12), SortOrder = Enum.SortOrder.LayoutOrder }, ks.lista)
 end
 function P.odswiezKsiege()
 	local p = G.p
@@ -339,18 +428,27 @@ function P.odswiezKsiege()
 	for _ in p.ksiega do mam += 1 end
 	ks.ile.Text = "FOUND " .. mam .. " / " .. #D.kolejnosc * 3
 	for i, z in ks.zak do z.f.BackgroundTransparency = if i == w then 0 else 0.45 end
-	for i, id in D.kolejnosc do
-		local k = D.koty[id]
-		local jest = p.ksiega[id .. w]
-		local sz = k.szansa * D.odmiany[w].szansa
-		local f = U.kartaKota(ks.lista, id, { size = UDim2.new(), war = w, cien = not jest, podpis = U.szansa(sz), podpisKolor = if jest then K.zolty else hex("#D9C7FF"), podpisRoz = 16 })
-		f.LayoutOrder = i
+	local kn = R.komplety(p)
+	if kn > 0 then ks.ile.Text = "SETS " .. kn .. ": +" .. kn * 10 .. "% FISH   " .. ks.ile.Text end
+	for nr, s in D.skrzynki do
+		local r = n("Frame", { Size = UDim2.new(1, 0, 0, 148), LayoutOrder = nr, ZIndex = 3 }, ks.lista)
+		local ma, z = R.komplet(p, nr, w)
+		local pelny = ma == z
+		local k = U.pudlo(r, { size = UDim2.fromOffset(184, 144), kolor = if pelny then K.ziel else K.krem, rog = 16, z = 3 })
+		U.ikona(k, s.id, { size = UDim2.fromOffset(72, 72), pos = UDim2.new(0.5, 0, 0, 2), kotw = Vector2.new(0.5, 0), z = 4 })
+		U.tekst(k, s.nazwa, 17, { size = UDim2.new(1, -10, 0, 20), pos = UDim2.fromOffset(5, 72), z = 5, maks = true })
+		U.tekst(k, if pelny then "SET COMPLETE!" else ma .. " / " .. z, if pelny then 17 else 22, { size = UDim2.new(1, -10, 0, 24), pos = UDim2.fromOffset(5, 92), z = 5, maks = true, kolor = K.zolty })
+		U.tekst(k, "+10% FISH, +5% POWER", 14, { size = UDim2.new(1, -10, 0, 18), pos = UDim2.fromOffset(5, 119), z = 5, maks = true, kolor = if pelny then K.bialy else hex("#E9DDF2") })
+		for i, q in s.koty do
+			local jest = p.ksiega[q.kot .. w]
+			U.kartaKota(r, q.kot, { size = UDim2.fromOffset(120, 144), pos = UDim2.fromOffset(196 + (i - 1) * 129, 0), war = w, cien = not jest, podpis = U.szansa(D.koty[q.kot].szansa * D.odmiany[w].szansa), podpisKolor = if jest then K.zolty else hex("#D9C7FF"), podpisRoz = 16 })
+		end
 	end
 end
 
 ------------------------------------------------------------------ SKLEP
 local skl = { b = {} }
-local IKS = { rybki2 = "ryba", vip = "korona", luck2 = "i_koniczyna", auto = "i_otworz", wiecej = "i_armia", zestaw = "kot_bucket", pudla3 = "zabawki", pudla10 = "sejf", rybkiM = "ryba", rybkiD = "ryba", serwer = "i_koniczyna" }
+local IKS = { rybki2 = "ryba", vip = "korona", luck2 = "i_koniczyna", auto = "i_otworz", wiecej = "i_armia", zestaw = "i_prezent", pudla3 = "zabawki", pudla10 = "sejf", rybkiM = "ryba", rybkiD = "ryba", serwer = "i_koniczyna" }
 local KOLS = { rybki2 = hex("#FFD98A"), vip = hex("#FFC23D"), luck2 = hex("#8FE58B"), auto = hex("#8FD3FF"), wiecej = hex("#C9A2FF"), zestaw = hex("#FF9FC4"), pudla3 = hex("#FFB06B"), pudla10 = hex("#FF8C6B"), rybkiM = hex("#8FD3FF"), rybkiD = hex("#6BB8FF"), serwer = hex("#8FE58B") }
 local LOSOWE = { pudla3 = true, pudla10 = true, luck2 = true, serwer = true, rybkiM = true, rybkiD = true, zestaw = true }
 local function budujSklep()
@@ -362,22 +460,23 @@ local function budujSklep()
 	local po = {}
 	for _, l in { D.produkty, D.karnety } do for _, x in l do po[x.id] = x end end
 	local lewa = Enum.TextXAlignment.Left
-	local function karta(r, x, i, szer, wys)
+	local function karta(r, x, i, szer, wys, szerT)
 		local k = U.pudlo(r, { size = UDim2.fromOffset(szer, wys), kolor = KOLS[x.id], rog = 18, obrys = 4, z = 3 })
 		k.LayoutOrder = i
 		n("UIGradient", { Rotation = 90, Color = ColorSequence.new(Color3.new(1, 1, 1), hex("#CDBBD2")) }, k)
 		local ik = math.min(wys - 24, 98)
 		U.ikona(k, IKS[x.id], { size = UDim2.fromOffset(ik, ik), pos = UDim2.new(0, 8, 0.5, 0), kotw = Vector2.new(0, 0.5), z = 4 })
 		local l = ik + 16
-		U.tekst(k, x.nazwa, 24, { size = UDim2.new(1, -l - 10, 0, 28), pos = UDim2.fromOffset(l, 6), z = 5, maks = true, x = lewa })
-		U.tekst(k, x.opis, 16, { size = UDim2.new(1, -l - 10, 0, 38), pos = UDim2.fromOffset(l, 34), z = 6, zawijaj = true, obrys = 2, pismo = true, x = lewa, y = Enum.TextYAlignment.Top })
+		local st = if szerT then UDim2.fromOffset(szerT, 0) else UDim2.new(1, -l - 10, 0, 0)
+		U.tekst(k, x.nazwa, 24, { size = st + UDim2.fromOffset(0, 28), pos = UDim2.fromOffset(l, 6), z = 5, maks = true, x = lewa })
+		U.tekst(k, x.opis, 16, { size = st + UDim2.fromOffset(0, 38), pos = UDim2.fromOffset(l, 34), z = 6, zawijaj = true, obrys = 2, pismo = true, x = lewa, y = Enum.TextYAlignment.Top })
 		local b = U.przycisk(k, { size = UDim2.new(0, 100, 0, 42), pos = UDim2.new(0, l, 1, -8), kotw = Vector2.new(0, 1), kolor = K.ziel, tekst = "", roz = 24, rog = 13, warga = 5, z = 6, fn = function() P.kup(x.id) end })
 		local c = U.tekst(k, "", 15, { size = UDim2.new(1, -l - 112, 0, 36), pos = UDim2.new(0, l + 107, 1, -10), kotw = Vector2.new(0, 1), z = 6, x = lewa, rich = true, obrys = 2 })
 		skl.b[x.id] = { b = b, x = x, k = k, c = c }
 		return k
 	end
 	-- pakiet startowy na samej górze, na całą szerokość
-	local z = karta(s, po.zestaw, 1, 846, 128)
+	local z = karta(s, po.zestaw, 1, 846, 128, 300)
 	skl.zestaw = z
 	skl.wzest = {}
 	for i, q in { { "kot_bucket", 0.6, "BUCKET CAT" }, { "karton", 0.745, "5 BOXES" }, { "ryba", 0.89, "FISH" } } do
@@ -454,10 +553,11 @@ local function budujZycia()
 		if zy.pewny then
 			zy.pewny = false
 			U.zamknij(true)
-			if G.prosba("zycie") then P.poZyciu() end
+			local nr = G.prosba("zycie")
+			if nr then P.poZyciu(nr) end
 		else
 			zy.pewny = true
-			zy.b.t.Text = "TAP AGAIN TO START OVER"
+			zy.b.t.Text = "TAP AGAIN!"
 			task.delay(3, function() zy.pewny = false; P.odswiezZycia() end)
 		end
 	end })
@@ -483,6 +583,16 @@ local function pokazNagrode(w)
 	Dz.graj("kasa")
 	H.komunikat("+" .. nazwaNagrody(w.co, w.ile) .. "!", K.zolty, 3, if w.pudlo then D.skrzynki[w.pudlo].id else IKN[w.co])
 	P.odswiezNagrody()
+end
+H.naMisje = function(i: number)
+	local w = G.prosba("misja", i)
+	if not w then Dz.graj("odmowa"); return end
+	pokazNagrode(w)
+	if w.premia then
+		task.wait(0.9)
+		Dz.graj("fanfara2")
+		H.duzy("ALL QUESTS DONE!", { roz = 84, kolor = hex("#9CF58C"), pod = "+" .. w.premia .. " " .. D.skrzynki[w.premiaPudlo].nazwa .. " AND NEW QUESTS", czas = 2.2, y = 0.34, od = 3 })
+	end
 end
 local function budujNagrody()
 	local w = U.okno("nagrody", { tytul = "REWARDS", kolor = K.zolty, ikona = "i_prezent", w = 900, h = 478, naOtwarcie = function() P.odswiezNagrody() end })
@@ -536,7 +646,7 @@ local us = {}
 local function budujUstaw()
 	local w = U.okno("ustaw", { tytul = "SETTINGS", kolor = K.szary, ikona = "i_zebatka", w = 560, h = 458, naOtwarcie = function() P.odswiezUstaw() end })
 	for i, q in { { "muzyka", "MUSIC" }, { "dzwiek", "SOUND" }, { "bieg", "AUTO RUN IN FIGHTS" }, { "najlepsze", "ALWAYS EQUIP BEST" } } do
-		local y = 14 + (i - 1) * 78
+		local y = 12 + (i - 1) * 70
 		U.tekst(w.t, q[2], 28, { size = UDim2.new(1, -190, 0, 60), pos = UDim2.fromOffset(20, y), x = Enum.TextXAlignment.Left, z = 4 })
 		us[q[1]] = U.przycisk(w.t, { size = UDim2.fromOffset(140, 60), pos = UDim2.new(1, -16, 0, y), kotw = Vector2.new(1, 0), kolor = K.ziel, tekst = "ON", roz = 28, z = 4, fn = function()
 			local u = G.p.ustaw
@@ -545,6 +655,17 @@ local function budujUstaw()
 			G.prosba("ustaw", q[1], u[q[1]])
 		end })
 	end
+	-- skróty dla nas; w otwartej grze ich nie ma
+	us.lazienka = U.przycisk(w.t, { size = UDim2.new(0.5, -18, 0, 62), pos = UDim2.new(0, 12, 1, -10), kotw = Vector2.new(0, 1), kolor = K.nieb, tekst = "TEST: BATHROOM", roz = 22, z = 4, fn = function()
+		U.zamknij(true)
+		if G.prosba("proba", "lazienka") then H.naDom() end
+	end })
+	us.nowa = U.przycisk(w.t, { size = UDim2.new(0.5, -18, 0, 62), pos = UDim2.new(1, -12, 1, -10), kotw = Vector2.new(1, 1), kolor = K.czer, tekst = "TEST: START OVER", roz = 22, z = 4, fn = function(q)
+		if us.pewny then G.prosba("proba", "nowa"); return end
+		us.pewny = true
+		q.t.Text = "TAP AGAIN: ALL GONE"
+		task.delay(3, function() us.pewny = false; q.t.Text = "TEST: START OVER" end)
+	end })
 end
 function P.odswiezUstaw()
 	local u = G.p.ustaw
@@ -553,12 +674,14 @@ function P.odswiezUstaw()
 		us[k].t.Text = if jest then "ON" else "OFF"
 		us[k].kolor(if jest then K.ziel else K.czer)
 	end
+	us.lazienka.b.Visible, us.nowa.b.Visible = G.p.probny == true, G.p.probny == true
 	Dz.ustaw(u.dzwiek ~= false, u.muzyka ~= false)
 end
 
 function P.buduj()
 	U.budujOkna()
 	budujPudla()
+	budujPolke()
 	budujUlep()
 	budujKoty()
 	budujKsiege()
@@ -569,7 +692,7 @@ function P.buduj()
 	G.naZmiane(function(_, pelna)
 		local o = U.otwarte and U.otwarte.nazwa
 		if o == "ulep" then P.odswiezUlep() elseif pelna then
-			if o == "pudla" then P.odswiezPudla() elseif o == "koty" then P.odswiezKoty() elseif o == "sklep" then P.odswiezSklep() elseif o == "zycia" then P.odswiezZycia() elseif o == "nagrody" then P.odswiezNagrody() end
+			if o == "pudla" then P.odswiezPudla() elseif o == "polka" then P.odswiezPolke() elseif o == "koty" then P.odswiezKoty() elseif o == "sklep" then P.odswiezSklep() elseif o == "zycia" then P.odswiezZycia() elseif o == "nagrody" then P.odswiezNagrody() end
 		end
 	end)
 	G.naZakup(function(w) P.nagroda(w) end)

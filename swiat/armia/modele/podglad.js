@@ -5,7 +5,11 @@ import { KOTY, kot } from './koty.js';
 import { RZECZY } from './rzeczy.js';
 import { KUCHNIA } from './kuchnia.js';
 import { IKONY } from './ikony.js';
-const RZ = { RZECZY: { ...RZECZY, ...KUCHNIA, ...Object.fromEntries(Object.entries(IKONY).map(([n, f]) => ['i_' + n, f])) } };
+import { WROGOWIE2 } from './lazienka_wrogowie.js';
+import { SWIAT2 } from './lazienka_swiat.js';
+import { KOTY2, PUDLA2 } from './koty2.js';
+Object.assign(KOTY, KOTY2); // na końcu, żeby losowe drobiazgi starych kotów się nie zmieniły
+const RZ = { RZECZY: { ...RZECZY, ...KUCHNIA, ...Object.fromEntries(Object.entries(IKONY).map(([n, f]) => ['i_' + n, f])), ...WROGOWIE2, ...SWIAT2, ...PUDLA2 } };
 
 const R = new THREE.WebGLRenderer({ canvas: document.getElementById('c'), antialias: true, preserveDrawingBuffer: true }); R.toneMapping = THREE.NeutralToneMapping; R.shadowMap.enabled = true;
 const S = new THREE.Scene(); S.background = new THREE.Color('#CFEAE6'); S.add(new THREE.HemisphereLight('#EAF7FF', '#E2A673', 1.5)); const sun = new THREE.DirectionalLight('#FFEBC8', 2.6); sun.position.set(20, 46, 34); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); for (const [k, v] of Object.entries({ left: -60, right: 60, top: 60, bottom: -60, far: 160 })) sun.shadow.camera[k] = v; S.add(sun);
@@ -69,4 +73,4 @@ window.ikona = (typ, id, px, o = {}) => {
   for (let n = 0; n < 6; n++) { C.position.copy(c).addScaledVector(dir, d); C.near = d * .02; C.far = d * 6; C.updateProjectionMatrix(); C.lookAt(c); C.updateMatrixWorld(); let a = [9, 9, -9, -9]; const v = new THREE.Vector3(); for (const p of P) { v.copy(p).project(C); a[0] = Math.min(a[0], v.x); a[1] = Math.min(a[1], v.y); a[2] = Math.max(a[2], v.x); a[3] = Math.max(a[3], v.y); } const q = Math.max(a[2] - a[0], a[3] - a[1]) / 2, h = d * Math.tan(11 * RAD); c.addScaledVector(new THREE.Vector3(1, 0, 0).applyQuaternion(C.quaternion), (a[0] + a[2]) / 2 * h).addScaledVector(new THREE.Vector3(0, 1, 0).applyQuaternion(C.quaternion), (a[1] + a[3]) / 2 * h); d *= q / (o.pelnia || .86); }
   napisy.textContent = ''; R.setPixelRatio(1); R.setSize(px, px, false); R.render(S, C); const url = R.domElement.toDataURL('image/png'); S.background = tlo; fl.visible = true; R.shadowMap.enabled = true; return url;
 };
-window.listy = () => ({ koty: Object.keys(KOTY), rzeczy: Object.keys(RZECZY), kuchnia: Object.keys(KUCHNIA), ikony: Object.keys(IKONY).map(n => 'i_' + n) }); window.gotowe = true;
+window.listy = () => ({ koty: Object.keys(KOTY).filter(n => !KOTY2[n]), koty2: Object.keys(KOTY2), pudla2: Object.keys(PUDLA2), rzeczy: Object.keys(RZECZY), kuchnia: Object.keys(KUCHNIA), ikony: Object.keys(IKONY).map(n => 'i_' + n), wrogowie2: Object.keys(WROGOWIE2), swiat2: Object.keys(SWIAT2) }); window.gotowe = true;

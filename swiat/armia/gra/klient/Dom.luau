@@ -40,7 +40,7 @@ local function plansza(nr: number)
 	local g = tabliczka(CF(x0, 16.6, 2.65) * ANG(0, pi, 0), 32, 6.8, 22)
 	q.t1 = U.tekst(g, "", 92, { size = UDim2.new(1, -20, 0.62, 0), pos = UDim2.fromOffset(10, 2), maks = true })
 	q.t2 = U.tekst(g, "", 44, { size = UDim2.new(1, -20, 0.34, 0), pos = UDim2.new(0, 10, 0.62, 0), maks = true, kolor = hex("#FFE46B") })
-	q.brama = kuchnia and kuchnia.Tory:FindFirstChild("Brama" .. nr)
+	q.brama = kuchnia and kuchnia.Bramy:FindFirstChild("Brama" .. nr)
 	q.gui = g
 	plansze[nr] = q
 	return q
@@ -49,7 +49,7 @@ end
 function Dom.ustaw(nr: number, opis)
 	local q = plansza(nr)
 	if not opis then
-		q.t1.Text, q.t2.Text = "FREE KITCHEN", ""
+		q.t1.Text, q.t2.Text = "FREE HOME", ""
 		for _, k in q.koty do k.k:zniszcz() end
 		q.koty, q.klucz = {}, ""
 		for _, p in q.poduszki do p:Destroy() end

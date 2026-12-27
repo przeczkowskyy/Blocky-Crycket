@@ -3,6 +3,23 @@
 local RS = game:GetService("ReplicatedStorage")
 local ContentProvider = game:GetService("ContentProvider")
 local DM = require(script.Parent.DaneModeli) :: any
+local D = require(RS:WaitForChild("Armia"):WaitForChild("Dane"))
+-- drugi świat ma osobny plik z danymi (narzedzia/lazienka.py)
+local lazienka = script.Parent:FindFirstChild("DaneLazienki")
+if lazienka then
+	for _, kat in { "rzeczy", "kuchnia" } do for id, d in (require(lazienka) :: any)[kat] do DM[kat][id] = d end end
+end
+-- koty z dwóch późniejszych pudeł (narzedzia/koty2.py)
+local koty2 = script.Parent:FindFirstChild("DaneKotow2")
+if koty2 then
+	for _, kat in { "koty", "armia", "rzeczy" } do for id, d in (require(koty2) :: any)[kat] or {} do DM[kat][id] = d end end
+end
+-- kot albo pudło bez modelu pożycza cudzy, żeby gra nigdy nie stanęła
+for _, id in D.kolejnosc do
+	if not DM.koty[id] then warn("[modele] brak kota", id); DM.koty[id] = DM.koty.loaf end
+	if not DM.armia[id] then DM.armia[id] = DM.armia.loaf end
+end
+for _, s in D.skrzynki do if not DM.rzeczy[s.id] then warn("[modele] brak pudla", s.id); DM.rzeczy[s.id] = DM.rzeczy.kosmos end end
 local M = {}
 local zrodlo = RS:WaitForChild("ArmiaModele", 30)
 local siatki = zrodlo and zrodlo:WaitForChild("Siatki", 30)
@@ -62,7 +79,8 @@ function M.przesun(opis, s: number?): CFrame
 end
 -- cała rzecz złożona w spoczynku: { czesci = { nazwa = {p, kosc, off} }, kosci = { nazwa = {rodzic, CFrame} } }
 function M.rzecz(id: string, s: number?, rodzic: Instance?, war: number?)
-	local d = DM.rzeczy[id] or DM.kuchnia[id]
+	-- sprzęt bez własnego modelu wygląda jak jego wzór, a reszta jak kubek, żeby gra nigdy nie stanęła
+	local d = DM.rzeczy[id] or DM.kuchnia[id] or DM.rzeczy[D.jak(id)] or DM.kuchnia.kubek
 	local q = s or 1
 	local w = { id = id, s = q, cz = {}, kosci = {}, war = war or 1 }
 	for nazwa, k in d.kosci or {} do
@@ -125,7 +143,7 @@ function M.wczytaj(nazwy: { string })
 end
 function M.nazwyKota(kat: string, id: string): { string }
 	local l = {}
-	for _, o in DM[kat][id].cz do table.insert(l, o[1]) end
+	for _, o in (DM[kat][id] or { cz = {} }).cz do table.insert(l, o[1]) end
 	return l
 end
 return M

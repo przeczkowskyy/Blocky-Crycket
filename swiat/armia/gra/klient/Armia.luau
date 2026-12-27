@@ -6,6 +6,7 @@ local Sz = require(script.Parent.Szkielet)
 local M = require(script.Parent.Modele)
 local E = require(script.Parent.Efekty)
 local Dz = require(script.Parent.Dzwiek)
+local Szt = require(script.Parent.Sztuczki)
 local S = B.S
 local A = {}
 A.__index = A
@@ -43,7 +44,7 @@ local function poza(t, klip, f)
 	if not k then k = {}; t.pozy[klip] = k end
 	local w = k[f]
 	if w then return w end
-	Sz.policz(swiat, CFrame.identity, t.stawy, Sz.poza(Sz.klip(klip), f), t.s)
+	Sz.policz(swiat, CFrame.identity, t.stawy, Sz.pozaKota(t.id, Sz.klip(klip), f), t.s)
 	w = {}
 	for i, c in t.cz do
 		local b = swiat[c.k]
@@ -87,6 +88,32 @@ function A.nowa(x0: number, rodzic: Instance, wlasna: boolean)
 	return setmetatable({ x0 = x0, u = {}, w = {}, nr = 0, rodzic = rodzic, wlasna = wlasna, stop = 0, szal = false, wiwat = false, cel = nil, polk = {}, wyb = {}, ile = 0 }, A)
 end
 
+-- potwór, którego model jeszcze się nie wgrał, wygląda jak kuchenny krewny
+local ZASTEPCA = { kaczuszka = "kurz", krab = "gabka" }
+------------------------------------------------------------------ bańki na kotach
+function A:wBanke(id)
+	local u = self.u[id]
+	if not u or u.banka then return end
+	u.banka = { p = Szt.banka(self.rodzic), t = 0, y = 0 }
+	E.pyl("mydlo", V3(u.x, u.y + 2, u.z))
+	if self.wlasna then Dz.graj("sprezyna", { tempo = 1.5, glosnosc = 0.6, co = 0.06 }) end
+end
+local function pusc(u) if u.banka then u.banka.p:Destroy(); u.banka = nil end end
+-- pękła: kot spada na łapy; gracz = przebita ciosem
+function A:pekaBanka(id, gracz)
+	local u = self.u[id]
+	if not u then return end
+	local z = V3(u.x, u.y + 2 * u.s, u.z)
+	E.pyl("mydlo", z, { skala = 1.5 * u.s })
+	if self.wlasna then
+		Dz.graj("pop", { tempo = if gracz then 0.75 else 1.1, glosnosc = 1.2 })
+		if gracz then
+			E.napis(z + V3(0, 2.5, 0), "POP!", { kolor = Color3.fromHex("#8CE8FF"), wielkosc = 44, czas = 0.8, wznos = 5 })
+			E.pyl("fala", V3(u.x, 0.4, u.z), { skala = 0.55, kolor = Color3.fromHex("#BFF1FF") })
+		end
+	end
+	if u.banka then u.spada = max(0.5, u.banka.y); pusc(u) end
+end
 ------------------------------------------------------------------ migawka
 function A:migawka(koty, wrogowie, teraz: number, dur: number)
 	self.nr += 1
@@ -105,7 +132,7 @@ function A:migawka(koty, wrogowie, teraz: number, dur: number)
 				if self.wlasna then Dz.graj("wyslij", { tempo = 1.25 - 0.3 * min(1, (s - 1) * 1.6) }) end
 			end
 		else
-			u.fx, u.fz, u.tx, u.tz, u.t0, u.dur = u.x, u.z, x, z, teraz, dur
+			u.fx, u.fz, u.tx, u.tz, u.t0, u.dur = u.sx or u.x, u.sz or u.z, x, z, teraz, dur
 			if k.ciosy ~= u.ciosy then u.ciosy, u.at = k.ciosy, 0 end
 			if k.hp < u.hp - 0.02 then u.bol = 0.16 end
 			if k.stan == S.ogluszony and u.stan ~= S.ogluszony then E.pyl("gwiazdki", V3(u.x, 5 * u.s, u.z)) end
@@ -130,7 +157,7 @@ function A:migawka(koty, wrogowie, teraz: number, dur: number)
 		local w = self.w[k.id]
 		local x, z = x0 + k.b, -k.p
 		if not w then
-			local o = M.dane.rzeczy[k.co].cz.Cialo
+			local o = (M.dane.rzeczy[k.co] or M.dane.rzeczy[ZASTEPCA[k.co]]).cz.Cialo
 			w = { id = k.id, co = k.co, p = M.czesc(o, nil, 1, self.rodzic), off = M.przesun(o), x = x, z = z, fx = x, fz = z, tx = x, tz = z, t0 = teraz, dur = dur, yaw = pi, cy = pi, ciosy = k.ciosy, at = 9, faza = rnd() * 6, stan = k.stan, wiek = 0 }
 			self.w[k.id] = w
 			E.pyl("kurz", V3(x, 1, z))
@@ -149,6 +176,7 @@ end
 function A:polegl(u)
 	local cf = CFrame.new(u.x, u.y, u.z) * CFrame.Angles(0, u.yaw, 0)
 	local t = u.t
+	pusc(u)
 	local koniec = function() E.pyl("pop", V3(u.x + (u.lx or 0), 1.5, u.z + (u.lz or 0)), { skala = u.s }); oddaj(t, u.cz) end
 	if self.polk[u.id] then
 		-- wciągnięty przez Króla: leci prosto w paszczę
@@ -171,19 +199,65 @@ function A:polegl(u)
 end
 function A:pekl(w)
 	local p = V3(w.x, 2, w.z)
-	E.pyl("pop", p, { skala = if w.co == "robot" then 1.8 elseif w.co == "gabka" then 1.4 else 1 })
-	if self.wlasna then Dz.graj("pop", { tempo = if w.co == "kurz" then 1.5 else 1 }) end
+	E.pyl("pop", p, { skala = if w.co == "robot" then 1.8 elseif w.co == "gabka" or w.co == "krab" then 1.4 else 1, kolor = if w.co == "kaczuszka" then Color3.fromHex("#FFE46B") elseif w.co == "krab" then Color3.fromHex("#FF8A6B") else nil })
+	if self.wlasna then
+		if w.co == "kaczuszka" then Dz.graj("boing", { tempo = 2, glosnosc = 0.5, co = 0.05 }) end
+		Dz.graj("pop", { tempo = if w.co == "kurz" or w.co == "kaczuszka" then 1.5 else 1 })
+	end
 	E.odlamek({ { p = w.p, off = w.off } }, CFrame.new(w.x, 0, w.z), { v = V3((rnd() - 0.5) * 24, 28, -18 - rnd() * 16), czas = 0.7 })
 end
 
+------------------------------------------------------------------ rozstaw: kto stoi w kimś, ten odsuwa się na bok (tylko obraz, walka liczy się po staremu)
+local lu = {}
+function A:rozsun(dt: number)
+	self.rt = (self.rt or 0) + dt
+	if self.rt < 0.033 then return end
+	local d = min(0.1, self.rt)
+	self.rt = 0
+	table.clear(lu)
+	for _, u in self.u do
+		if u.stan ~= S.lot and u.stan ~= S.wciagany and not u.banka and not u.szereg and not u.spada and u.sx then table.insert(lu, u) end
+	end
+	local a, luz = min(1, d * 9), 1 - min(1, d * 1.6)
+	for i, u in lu do
+		local x, z, px, pz = u.sx + (u.ox or 0), u.sz + (u.oz or 0), 0, 0
+		for j, w in lu do
+			if j ~= i then
+				local dx, dz = x - w.sx - (w.ox or 0), z - w.sz - (w.oz or 0)
+				local m = 1.35 * (u.s + w.s)
+				local o = dx * dx + dz * dz
+				if o < m * m then
+					o = math.sqrt(o)
+					if o < 0.1 then dx, dz, o = if u.id > w.id then 0.1 else -0.1, 0, 0.1 end
+					local sila = (m - o) / o * w.s / (u.s + w.s)
+					px += dx * sila
+					pz += dz * sila * 0.55
+				end
+			end
+		end
+		-- gdy zrobi się luźno, wraca na swoje miejsce; nie wychodzi poza tor
+		local brzeg = 15.5 - abs(u.sx - self.x0)
+		u.nx = math.clamp((u.ox or 0) * luz + px * a, if u.sx < self.x0 then -max(0, brzeg) else -6, if u.sx > self.x0 then max(0, brzeg) else 6)
+		u.nz = math.clamp((u.oz or 0) * luz + pz * a, -4, 4)
+	end
+	for _, u in lu do u.ox, u.oz = u.nx, u.nz end
+end
 ------------------------------------------------------------------ klatka
 local KROK = 30
 function A:krok(dt: number, teraz: number, lista, cele)
 	local a9 = 1 - exp(-12 * dt)
+	if self.wlasna then self:rozsun(dt) end
 	for _, u in self.u do
 		local t = u.t
 		local q = min(if u.szereg then 1 else 1.25, (teraz - u.t0) / u.dur)
-		u.x, u.z = u.fx + (u.tx - u.fx) * q, u.fz + (u.tz - u.fz) * q
+		u.sx, u.sz = u.fx + (u.tx - u.fx) * q, u.fz + (u.tz - u.fz) * q
+		if u.ox then
+			local w = min(1, dt * 14)
+			u.wx, u.wz2 = (u.wx or 0) + (u.ox - (u.wx or 0)) * w, (u.wz2 or 0) + (u.oz - (u.wz2 or 0)) * w
+			u.x, u.z = u.sx + u.wx, u.sz + u.wz2
+		else
+			u.x, u.z = u.sx, u.sz
+		end
 		if u.szereg then if q < 1 then u.v = u.szereg else u.v, u.cy = 0, 0 end end
 		local r = (u.cy - u.yaw + pi) % (2 * pi) - pi
 		u.yaw += r * a9
@@ -237,6 +311,16 @@ function A:krok(dt: number, teraz: number, lista, cele)
 				klip, f = "spadanie", floor(teraz * 30) % 12
 			end
 		end
+		local bn = u.banka
+		if bn then
+			-- wisi w bańce i powoli się przekręca
+			bn.t += dt
+			bn.y = 4.6 * (1 - exp(-5 * bn.t)) + sin(teraz * 2.1 + u.faza) * 0.5
+			dy += bn.y
+			klip, f = "spadanie", floor(teraz * 9 + u.id) % 12
+			pochyl += sin(teraz * 1.5 + u.faza) * 0.55
+			u.yaw += dt * 1.6
+		end
 		if t.wys > 0 and st ~= S.wciagany then
 			dy += t.wys + sin(teraz * 3.2 + u.faza) * 0.5
 			pochyl += -r * 0.35
@@ -245,9 +329,37 @@ function A:krok(dt: number, teraz: number, lista, cele)
 			dy += 0.6 + sin(teraz * 2.6 + u.faza) * 0.35
 		end
 		if u.bol then u.bol -= dt; pochyl += sin(u.bol * 60) * 0.18; if u.bol <= 0 then u.bol = nil end end
+		-- przyjęcie urodzinowe: podskoki; taco: salto po nokaucie; rekin: kłapnięcie
+		if u.impreza then
+			u.impreza -= dt
+			dy += abs(sin(teraz * 9 + u.faza)) * 1.1
+			if rnd() < dt * 1.6 then E.pyl("konfetti", V3(u.x, u.y + 3 * u.s, u.z), { ile = 0.15, kolor = Color3.fromHSV(rnd(), 0.6, 1) }) end
+			if u.impreza <= 0 then u.impreza = nil end
+		end
+		local obrot
+		if u.wstaje then
+			u.wstaje -= dt
+			local v = 1 - max(0, u.wstaje) / 0.6
+			dy += sin(v * pi) * 7
+			obrot = CFrame.new(0, 1.8 * u.s, 0) * CFrame.Angles(-v * 2 * pi, 0, 0) * CFrame.new(0, -1.8 * u.s, 0)
+			if u.wstaje <= 0 then u.wstaje = nil end
+		elseif u.chaps then
+			u.chaps -= dt
+			local v = 1 - max(0, u.chaps) / 0.35
+			przod += sin(v * pi) * 3.4
+			obrot = CFrame.Angles(-sin(v * pi) * 0.55, 0, 0)
+			if u.chaps <= 0 then u.chaps = nil end
+		end
 		u.y = dy
 		local cf = CFrame.new(u.x, dy, u.z) * CFrame.Angles(0, u.yaw, pochyl)
 		if przod ~= 0 then cf *= CFrame.new(0, 0, -przod) end
+		if obrot then cf *= obrot end
+		if bn then
+			local sr = (5.9 + sin(teraz * 7 + u.faza) * 0.22) * u.s * min(1, 0.3 + bn.t * 5)
+			bn.p.Size = V3(sr, sr * (1 + sin(teraz * 5 + u.faza) * 0.04), sr)
+			table.insert(lista, bn.p)
+			table.insert(cele, CFrame.new(u.x, dy + 1.9 * u.s, u.z))
+		end
 		local p = poza(t, klip, f)
 		local cz = u.cz
 		local n = #p
@@ -277,22 +389,26 @@ function A:krok(dt: number, teraz: number, lista, cele)
 		w.yaw += ((w.cy - w.yaw + pi) % (2 * pi) - pi) * a9
 		w.at += dt
 		w.wiek += dt
-		local y, rz, rx, pr = 0, 0, 0, 0
+		local y, rz, rx, pr, bok = 0, 0, 0, 0, 0
 		local f = teraz * 10 + w.faza
 		if w.stan == S.ogluszony then rz = sin(teraz * 20) * 0.25; rx = 0.3
 		elseif w.co == "kurz" then y = abs(sin(f)) * 1.3; rz = sin(f) * 0.18; rx = cos(f * 2) * 0.12
+		elseif w.co == "kaczuszka" then y = abs(sin(f * 1.1)) * 0.7; rz = sin(f * 1.1) * 0.3
+		elseif w.co == "krab" then y = abs(sin(f * 1.6)) * 0.25; rz = sin(f * 1.6) * 0.09; bok = 0.9 + sin(teraz * 1.3 + w.faza) * 0.25 -- kraby chodzą bokiem
 		elseif w.co == "gabka" then y = abs(sin(f * 0.6)) * 0.8; rz = sin(f * 0.6) * 0.16
 		else rz = sin(f * 3) * 0.02; w.obr = (w.obr or 0) + dt * 0 end
 		if w.at < 0.3 then pr = sin(w.at / 0.3 * pi) * 2; rx -= sin(w.at / 0.3 * pi) * 0.4 end
 		local m = min(1, w.wiek / 0.25)
 		table.insert(lista, w.p)
-		table.insert(cele, CFrame.new(w.x, y - (1 - m) * 3, w.z) * CFrame.Angles(0, w.yaw, 0) * CFrame.new(0, 0, -pr) * CFrame.Angles(rx, 0, rz) * w.off)
+		table.insert(cele, CFrame.new(w.x, y - (1 - m) * 3, w.z) * CFrame.Angles(0, w.yaw, 0) * CFrame.new(0, 0, -pr) * CFrame.Angles(rx, bok, rz) * w.off)
 	end
 end
 -- wygrana: koty ustawiają się w szeregach za kotem gracza, przodem do kamery; małe z przodu, wielkie z tyłu
 function A:szereg(x: number, z: number, teraz: number)
 	local l = {}
-	for _, u in self.u do table.insert(l, u) end
+	-- niedobitki pękają, żeby nie stały wśród zwycięzców
+	for id, w in self.w do self.w[id] = nil; self:pekl(w) end
+	for id, u in self.u do if u.banka then self:pekaBanka(id) end; table.insert(l, u) end
 	table.sort(l, function(a, b) if a.s ~= b.s then return a.s < b.s end; return a.id < b.id end)
 	local rz, wRz, zR = 0, 0, z + 5.5
 	for i, u in l do
@@ -302,7 +418,7 @@ function A:szereg(x: number, z: number, teraz: number)
 		local zostalo = min(ileW, #l - i + 1 + wRz)
 		local tx = x + (wRz - (zostalo - 1) / 2) * (if ileW == 4 then 7 else 5.2) + (if zR > z + 6 and zostalo == ileW then ((i // 5) % 2) * 1.4 else 0)
 		wRz += 1
-		u.fx, u.fz, u.tx, u.tz = u.x, u.z, tx, zR
+		u.fx, u.fz, u.tx, u.tz, u.ox, u.wx, u.wz2 = u.x, u.z, tx, zR, nil, nil, nil
 		local d = math.sqrt((u.tx - u.fx) ^ 2 + (u.tz - u.fz) ^ 2)
 		u.t0, u.dur, u.szereg, u.stan, u.spada = teraz, 0.25 + d / 40, d / (0.25 + d / 40), S.bieg, nil
 		u.cy = if d > 1.5 then atan2(-(u.tx - u.fx), -(u.tz - u.fz)) else 0
@@ -312,6 +428,7 @@ end
 function A:odlec()
 	for id, u in self.u do
 		self.u[id] = nil
+		pusc(u)
 		local t, cz = u.t, u.cz
 		E.odlamek(cz, CFrame.new(u.x, u.y, u.z) * CFrame.Angles(0, u.yaw, 0), { v = V3((self.x0 - u.x) * 0.6, 34 + rnd() * 16, -46 - rnd() * 30), g = 14, av = V3(rnd() * 14, rnd() * 9, rnd() * 9), czas = 1.1 + rnd() * 0.4, ziemia = -9, koniec = function() oddaj(t, cz) end })
 	end
@@ -335,7 +452,7 @@ function A:potworObok(poz: Vector3, r: number)
 	return naj, o
 end
 function A:wyczysc()
-	for _, u in self.u do oddaj(u.t, u.cz) end
+	for _, u in self.u do pusc(u); oddaj(u.t, u.cz) end
 	for _, w in self.w do w.p:Destroy() end
 	table.clear(self.u)
 	table.clear(self.w)

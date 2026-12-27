@@ -27,13 +27,13 @@ for i, k in Sz.KOSCI do Sz.nr[k[1]] = i end
 
 local I = CFrame.identity
 local klipy = {}
-export type Klip = { dl: number, petla: boolean, pozy: { [number]: { CFrame } }, surowe: any }
+export type Klip = { nazwa: string, dl: number, petla: boolean, pozy: { [number]: { CFrame } }, kij: { [number]: { CFrame } }, surowe: any }
 
 function Sz.klip(nazwa: string): Klip
 	local k = klipy[nazwa]
 	if not k then
 		local d = require(KLIPY:WaitForChild(nazwa)) :: any
-		k = { dl = d.dl, petla = d.petla, pozy = {}, surowe = d }
+		k = { nazwa = nazwa, dl = d.dl, petla = d.petla, pozy = {}, kij = {}, surowe = d }
 		klipy[nazwa] = k
 	end
 	return k
@@ -63,6 +63,23 @@ function Sz.poza(k: Klip, f: number): { CFrame }
 	end
 	k.pozy[f] = p
 	return p
+end
+-- koty z długim kijem w prawej łapie: przy cieszeniu się i w locie ta łapa zostaje przy boku, a kij stoi pionowo.
+-- Bez tego trójząb albo laska przechodziły przez ciało
+local KIJ = { triton = true, wizard = true, mermaid = true }
+local ZKIJEM = { wiwat = true, skok = true, spadanie = true }
+local RUA, RLA, RH = Sz.nr.RightUpperArm, Sz.nr.RightLowerArm, Sz.nr.RightHand
+function Sz.pozaKota(id: string, k: Klip, f: number): { CFrame }
+	local p = Sz.poza(k, f)
+	if not KIJ[id] or not ZKIJEM[k.nazwa] then return p end
+	local q = k.kij[f]
+	if not q then
+		q = table.clone(p)
+		local pomp = if k.nazwa == "wiwat" then math.abs(math.sin(f / k.dl * math.pi * 2)) * 0.24 else 0.1
+		q[RUA], q[RLA], q[RH] = CFrame.new(0, pomp, 0) * CFrame.Angles(0, 0, 0.95), CFrame.Angles(0, 0, -0.68), I
+		k.kij[f] = q
+	end
+	return q
 end
 -- stawy konkretnego kota: wspólny szkielet z jego poprawkami (rest) i skalą
 function Sz.stawy(model, s: number): { Vector3 }

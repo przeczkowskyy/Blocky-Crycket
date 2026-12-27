@@ -5,7 +5,7 @@ local S = {}
 local min, max, floor = math.min, math.max, math.floor
 
 S.REMOTY = { { "RemoteEvent", "Stan" }, { "RemoteEvent", "Zdarzenia" }, { "RemoteEvent", "Ogloszenie" }, { "RemoteEvent", "Akcja" }, { "UnreliableRemoteEvent", "Migawka" }, { "RemoteFunction", "Prosba" } }
-S.POTWORY = { "kurz", "gabka", "robot" }
+S.POTWORY = { "kurz", "gabka", "robot", "kaczuszka", "krab" } -- najwyżej 7: trzy bity w migawce
 local NRK, NRP = {}, {}
 for i, id in D.kolejnosc do NRK[id] = i end
 for i, id in S.POTWORY do NRP[id] = i end
@@ -56,7 +56,7 @@ function S.koduj(b, tor: number, uid: number): buffer
 	for i = 1, nW do
 		local w = b.wrogowie[i]
 		buffer.writeu16(u, o, w.id)
-		buffer.writeu8(u, o + 2, NRP[w.co] + w.stan * 4 + w.ciosy * 32)
+		buffer.writeu8(u, o + 2, NRP[w.co] + w.stan * 8 + w.ciosy * 64)
 		buffer.writeu8(u, o + 3, ulamek(w.hp, w.max))
 		buffer.writeu16(u, o + 4, floor(max(0, w.p) * 200))
 		buffer.writeu8(u, o + 6, floor(w.b * 7 + 127.5))
@@ -65,7 +65,7 @@ function S.koduj(b, tor: number, uid: number): buffer
 	for _, x in b.budynki do
 		buffer.writeu16(u, o, x.id)
 		buffer.writeu16(u, o + 2, if x.hp <= 0 then 0 else max(1, floor(x.hp / x.max * 65535)))
-		buffer.writeu8(u, o + 4, (if x.faza then NRF[x.faza] or 0 else 0) + (if x.ogl > 0 then 8 else 0))
+		buffer.writeu8(u, o + 4, (if x.faza then NRF[x.faza] or 0 else 0) + (if x.ogl > 0 then 8 else 0) + (if x.sen and x.sen > 0 then 16 else 0) + (if x.ser and x.ser > 0 then 32 else 0))
 		buffer.writeu8(u, o + 5, 0)
 		o += 6
 	end
@@ -100,12 +100,12 @@ function S.dekoduj(u: buffer)
 	end
 	for i = 1, nW do
 		local a = buffer.readu8(u, o + 2)
-		m.wrogowie[i] = { id = buffer.readu16(u, o), co = S.POTWORY[a % 4], stan = a // 4 % 8, ciosy = a // 32 % 4, hp = buffer.readu8(u, o + 3) / 255, p = buffer.readu16(u, o + 4) / 200, b = (buffer.readu8(u, o + 6) - 127) / 7 }
+		m.wrogowie[i] = { id = buffer.readu16(u, o), co = S.POTWORY[a % 8], stan = a // 8 % 8, ciosy = a // 64, hp = buffer.readu8(u, o + 3) / 255, p = buffer.readu16(u, o + 4) / 200, b = (buffer.readu8(u, o + 6) - 127) / 7 }
 		o += 7
 	end
 	for i = 1, nB do
 		local f = buffer.readu8(u, o + 4)
-		m.budynki[i] = { id = buffer.readu16(u, o), hp = buffer.readu16(u, o + 2) / 65535, faza = S.FAZY[f % 8], ogl = f >= 8 }
+		m.budynki[i] = { id = buffer.readu16(u, o), hp = buffer.readu16(u, o + 2) / 65535, faza = S.FAZY[f % 8], ogl = f // 8 % 2 == 1, sen = f // 16 % 2 == 1, ser = f // 32 % 2 == 1 }
 		o += 6
 	end
 	for i = 1, nT do

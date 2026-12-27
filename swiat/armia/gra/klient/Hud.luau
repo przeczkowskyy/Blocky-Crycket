@@ -96,27 +96,49 @@ local function budujDom()
 	U.ikona(s, "i_miecz", { size = UDim2.fromOffset(44, 44), pos = UDim2.new(0, -6, 0.5, 0), kotw = Vector2.new(0, 0.5), z = 4 })
 	e.moc = U.tekst(s, "", 22, { size = UDim2.new(1, -46, 1, 0), pos = UDim2.fromOffset(40, 0), x = Enum.TextXAlignment.Left, z = 4, kolor = K.zolty })
 	-- lewa kolumna
-	local lewa = n("Frame", { Size = UDim2.fromOffset(170, 300), Position = UDim2.new(0, 14, 0, 102) }, dom)
+	-- (tylko dwa rzędy: niżej na telefonie jest gałka ruchu)
+	local lewa = n("Frame", { Size = UDim2.fromOffset(256, 190), Position = UDim2.new(0, 14, 0, 102) }, dom)
 	n("UIGridLayout", { CellSize = UDim2.fromOffset(74, 74), CellPadding = UDim2.fromOffset(10, 16), SortOrder = Enum.SortOrder.LayoutOrder }, lewa)
 	e.przyc = {}
-	for i, q in { { "sklep", "i_sklep", "SHOP", K.roz }, { "koty", "i_koty", "CATS", K.nieb }, { "ksiega", "i_ksiega", "INDEX", K.fiol }, { "zycia", "i_zycie", "LIVES", K.czer }, { "nagrody", "i_prezent", "REWARDS", K.zolty }, { "ustaw", "i_zebatka", "SETTINGS", K.szary } } do
+	for i, q in { { "sklep", "i_sklep", "SHOP", K.roz }, { "koty", "i_koty", "CATS", K.nieb }, { "ksiega", "i_ksiega", "INDEX", K.fiol }, { "zycia", "i_zycie", "LIVES", K.czer }, { "polka", "duck", "ITEMS", hex("#1FB5A3") } } do
 		local b = U.przycisk(lewa, { size = UDim2.fromOffset(74, 74), kolor = q[4], ikona = q[2], ikonaRoz = 0.92, rog = 20, fn = function() U.otworz(q[1]) end })
 		b.b.LayoutOrder = i
 		U.tekst(b.b, q[3], 16, { size = UDim2.new(1, 20, 0, 20), pos = UDim2.new(0.5, 0, 1, -6), kotw = Vector2.new(0.5, 0), z = 8 })
 		e.przyc[q[1]] = { b = b, znak = U.znaczek(b.b) }
 	end
-	-- prawa strona: następny prezent i szczęście
-	local pr = U.przycisk(dom, { size = UDim2.fromOffset(92, 92), pos = UDim2.new(1, -16, 0, 120), kotw = Vector2.new(1, 0), kolor = K.zolty, ikona = "i_prezent", ikonaRoz = 0.95, rog = 24, fn = function() U.otworz("nagrody", "prezenty") end })
+	-- prawy górny róg: ustawienia i zaproszenie znajomych
+	U.przycisk(dom, { size = UDim2.fromOffset(54, 54), pos = UDim2.new(1, -16, 0, 10), kotw = Vector2.new(1, 0), kolor = K.szary, ikona = "i_zebatka", ikonaRoz = 0.86, rog = 16, warga = 5, fn = function() U.otworz("ustaw") end })
+	local za = U.przycisk(dom, { size = UDim2.fromOffset(168, 54), pos = UDim2.new(1, -80, 0, 10), kotw = Vector2.new(1, 0), kolor = K.nieb, tekst = "INVITE", ikona = "i_koty", ikonaRoz = 1, roz = 24, pod = "+10% FISH EACH", podRoz = 13, wciecie = 48, rog = 16, warga = 5, fn = function() H.zapros() end })
+	e.zapros = za
+	-- prawa strona: nagrody, obok oferta, pod nimi szczęście
+	local pr = U.przycisk(dom, { size = UDim2.fromOffset(92, 92), pos = UDim2.new(1, -16, 0, 80), kotw = Vector2.new(1, 0), kolor = K.zolty, ikona = "i_prezent", ikonaRoz = 0.95, rog = 24, fn = function() U.otworz("nagrody") end })
 	e.prezT = U.tekst(pr.b, "", 20, { size = UDim2.new(1, 40, 0, 24), pos = UDim2.new(0.5, 0, 1, -8), kotw = Vector2.new(0.5, 0), z = 8 })
 	e.prezZ = U.znaczek(pr.b)
 	e.prez = pr
-	local sz = U.pudlo(dom, { size = UDim2.fromOffset(132, 40), pos = UDim2.new(1, -16, 0, 242), kotw = Vector2.new(1, 0), kolor = K.ziel, rog = 20, obrys = 3 })
+	local of = U.przycisk(dom, { size = UDim2.fromOffset(92, 92), pos = UDim2.new(1, -122, 0, 80), kotw = Vector2.new(1, 0), kolor = K.roz, ikona = "kot_bucket", ikonaRoz = 1.02, rog = 24, fn = function() U.otworz("sklep") end })
+	e.oferT = U.tekst(of.b, "", 17, { size = UDim2.new(1, 34, 0, 24), pos = UDim2.new(0.5, 0, 1, -8), kotw = Vector2.new(0.5, 0), z = 8, kolor = K.zolty })
+	e.ofer = of
+	local sz = U.pudlo(dom, { size = UDim2.fromOffset(132, 38), pos = UDim2.fromOffset(446, 20), kolor = K.ziel, rog = 19, obrys = 3 })
 	U.ikona(sz, "i_koniczyna", { size = UDim2.fromOffset(46, 46), pos = UDim2.new(0, -8, 0.5, 0), kotw = Vector2.new(0, 0.5), z = 4 })
 	e.szczT = U.tekst(sz, "", 19, { size = UDim2.new(1, -44, 1, 0), pos = UDim2.fromOffset(38, 0), z = 4 })
 	e.szcz = sz
+	-- misje: zawsze trzy następne cele na widoku, gotowa świeci na zielono
+	e.misje = {}
+	e.misjeR = n("Frame", { Size = UDim2.fromOffset(226, 140), Position = UDim2.new(1, -16, 0, 204), AnchorPoint = Vector2.new(1, 0) }, dom)
+	for i = 1, 3 do
+		local f = U.pudlo(e.misjeR, { size = UDim2.fromOffset(226, 40), pos = UDim2.fromOffset(0, (i - 1) * 46), kolor = hex("#3A2147"), rog = 13, obrys = 3, przezr = 0.12, przycisk = true })
+		local ik = U.ikona(f, "i_miecz", { size = UDim2.fromOffset(38, 38), pos = UDim2.new(0, 2, 0.5, 0), kotw = Vector2.new(0, 0.5), z = 5 })
+		local t = U.tekst(f, "", 16, { size = UDim2.new(1, -52, 0, 20), pos = UDim2.fromOffset(43, 3), z = 5, maks = true, x = Enum.TextXAlignment.Left })
+		local tor = n("Frame", { Size = UDim2.new(1, -56, 0, 11), Position = UDim2.new(0, 44, 1, -16), BackgroundColor3 = hex("#1E0F28"), ZIndex = 4 }, f)
+		U.rog(tor, 6)
+		local pas = n("Frame", { Size = UDim2.fromScale(0, 1), BackgroundColor3 = K.ziel, ZIndex = 5 }, tor)
+		U.rog(pas, 6)
+		local l = U.tekst(tor, "", 13, { z = 6 })
+		e.misje[i] = { f = f, ik = ik, t = t, tor = tor, pas = pas, l = l, s = U.klik(f, function() if H.naMisje then H.naMisje(i) end end) }
+	end
 	-- dół: pudła, atak, ulepszenia
 	local dol = n("Frame", { Size = UDim2.fromOffset(700, 128), Position = UDim2.new(0.5, 0, 1, -12), AnchorPoint = Vector2.new(0.5, 1) }, dom)
-	local p1 = U.przycisk(dol, { size = UDim2.fromOffset(184, 96), pos = UDim2.new(0, 0, 1, 0), kotw = Vector2.new(0, 1), kolor = K.pom, tekst = "BOXES", ikona = "karton", roz = 32, wciecie = 76, ikonaRoz = 0.95, fn = function() U.otworz("pudla") end })
+	local p1 = U.przycisk(dol, { size = UDim2.fromOffset(184, 96), pos = UDim2.new(0, 0, 1, 0), kotw = Vector2.new(0, 1), kolor = K.pom, tekst = "BOXES", ikona = "karton", roz = 29, wciecie = 72, ikonaRoz = 0.95, fn = function() U.otworz("pudla") end })
 	e.pudla = { b = p1, znak = U.znaczek(p1.b) }
 	local p2 = U.przycisk(dol, { size = UDim2.fromOffset(300, 118), pos = UDim2.new(0.5, 0, 1, 0), kotw = Vector2.new(0.5, 1), kolor = K.ziel, tekst = "CHARGE!", roz = 58, pod = "BASE 1", podRoz = 22, warga = 10, rog = 26, fn = function() if H.naBitwe then H.naBitwe(H.etap) end end })
 	e.start = p2
@@ -124,8 +146,8 @@ local function budujDom()
 	local p3 = U.przycisk(dol, { size = UDim2.fromOffset(184, 96), pos = UDim2.new(1, 0, 1, 0), kotw = Vector2.new(1, 1), kolor = K.nieb, tekst = "UPGRADE", ikona = "i_wyzej", roz = 30, wciecie = 66, ikonaRoz = 0.82, fn = function() U.otworz("ulep") end })
 	e.ulep = { b = p3, znak = U.znaczek(p3.b) }
 	-- wybór wcześniejszej bazy
-	e.mniej = U.przycisk(dol, { size = UDim2.fromOffset(46, 46), pos = UDim2.new(0.5, -138, 1, -4), kotw = Vector2.new(0.5, 1), kolor = K.papier, tekst = "<", roz = 26, rog = 14, warga = 4, fn = function() H.wybierz((H.etap or 1) - 1) end, z = 6 })
-	e.wiecej = U.przycisk(dol, { size = UDim2.fromOffset(46, 46), pos = UDim2.new(0.5, 138, 1, -4), kotw = Vector2.new(0.5, 1), kolor = K.papier, tekst = ">", roz = 26, rog = 14, warga = 4, fn = function() H.wybierz((H.etap or 1) + 1) end, z = 6 })
+	e.mniej = U.przycisk(dol, { size = UDim2.fromOffset(46, 46), pos = UDim2.new(0.5, -140, 1, -50), kotw = Vector2.new(0.5, 1), kolor = K.papier, tekst = "<", roz = 26, rog = 14, warga = 4, fn = function() H.wybierz((H.etap or 1) - 1) end, z = 6 })
+	e.wiecej = U.przycisk(dol, { size = UDim2.fromOffset(46, 46), pos = UDim2.new(0.5, 140, 1, -50), kotw = Vector2.new(0.5, 1), kolor = K.papier, tekst = ">", roz = 26, rog = 14, warga = 4, fn = function() H.wybierz((H.etap or 1) + 1) end, z = 6 })
 	e.cel = U.pudlo(dom, { size = UDim2.fromOffset(430, 34), pos = UDim2.new(0.5, 0, 1, -140), kotw = Vector2.new(0.5, 1), kolor = hex("#3A2147"), rog = 17, obrys = 3, przezr = 0.15 })
 	e.celT = U.tekst(e.cel, "", 18, { size = UDim2.new(1, -20, 1, 0), pos = UDim2.fromOffset(10, 0), maks = true })
 	e.palec = U.ikona(dom, "i_lapa", { size = UDim2.fromOffset(90, 90), kotw = Vector2.new(0.5, 0.5), z = 20 })
@@ -143,11 +165,14 @@ function H.wybierz(i: number)
 end
 -- podpowiedź „co dalej”: następne pudło, boss albo życie
 local function cel(p): string
-	if R.mozeZycie(p) then return "NEW LIFE READY! ALL CATS x1.6 STRONGER" end
+	-- nowe życie podpowiadamy dopiero, gdy świat zdąży się pokazać (sam przycisk LIVES świeci od razu)
+	if R.mozeZycie(p) and p.etap > R.doZycia(p) + 3 then return "NEW LIFE READY! ALL CATS x1.6 STRONGER" end
+	local nast = D.SWIATY[D.swiat(min(p.etap, D.OSTATNI)) + 1]
+	if nast and p.etap >= nast.od - 3 then return "BEAT BASE " .. nast.od - 1 .. " TO ENTER " .. nast.nazwa .. "!" end
 	for i, s in D.skrzynki do
 		if p.rekord < s.baza then return "BEAT BASE " .. s.baza .. " TO UNLOCK THE " .. s.nazwa end
 	end
-	if p.etap > D.OSTATNI then return "THE BATHROOM OPENS SOON. COLLECT MORE LIVES!" end
+	if p.etap > D.OSTATNI then return D.WKROTCE .. " OPENS SOON. COLLECT MORE LIVES!" end
 	return "BEAT BASE " .. (R.doZycia(p)) .. " TO GET LIFE " .. (p.zycia + 1) .. " OF 9"
 end
 -- co można teraz kupić, żeby zapalić czerwone znaczki
@@ -162,9 +187,48 @@ function H.znaczki(p)
 	for _, x in p.darmowe do ile += x end
 	e.pudla.b.t.Text = if ile > 0 then "OPEN " .. ile else "BOXES"
 	e.przyc.zycia.znak.Visible = R.mozeZycie(p)
+	e.przyc.polka.b.b.Visible = p.rekord >= D.POLKA.baza
+	e.przyc.polka.znak.Visible = (p.pchniecia or 0) > 0
 	local lacz = false
 	for _, x in p.koty do if x >= D.DO_LACZENIA then lacz = true end end
 	e.przyc.koty.znak.Visible = lacz
+end
+-- jedna oferta naraz, dopiero po drugiej bazie: najpierw zabawa, potem sklep
+local OFERTY = { { "zestaw", "kot_bucket", "STARTER PACK" }, { "rybki2", "ryba", "x2 FISH" }, { "vip", "korona", "VIP" }, { "luck2", "i_koniczyna", "x2 LUCK" }, { "wiecej", "i_armia", "+6 CATS" }, { "auto", "i_otworz", "AUTO OPEN" } }
+local function oferta(p)
+	if p.rekord < 2 then return nil end
+	for _, q in OFERTY do
+		local mam = p.karnety[q[1]] or (q[1] == "zestaw" and p.zestaw)
+		if not mam and (G.losowaniaOk or (q[1] ~= "zestaw" and q[1] ~= "luck2")) then return q end
+	end
+	return nil
+end
+function H.zapros()
+	local ok = pcall(function()
+		local SS = game:GetService("SocialService")
+		local ja = game:GetService("Players").LocalPlayer
+		if SS:CanSendGameInviteAsync(ja) then SS:PromptGameInvite(ja) else error("nie") end
+	end)
+	if not ok then H.komunikat("Every friend on this server gives you +10% fish!", K.bialy, 3.5, "i_koty") end
+end
+local function misje(p)
+	local dalej = false
+	for i, q in e.misje do
+		local m = p.misje and p.misje.l[i]
+		q.f.Visible = m ~= nil and not m.wziete
+		q.gotowa = m ~= nil and not m.wziete and m.ile >= m.cel
+		if m and not m.wziete then
+			dalej = true
+			local op
+			for _, x in D.MISJE do if x.id == m.id then op = x end end
+			U.zmienIkone(q.ik, op.ikona)
+			q.t.Text = if q.gotowa then "CLAIM YOUR REWARD!" else string.format(op.tekst, m.cel)
+			q.l.Text = m.ile .. " / " .. m.cel
+			q.pas.Size = UDim2.fromScale(clamp(m.ile / m.cel, 0.02, 1), 1)
+			q.f.BackgroundColor3, q.f.BackgroundTransparency = if q.gotowa then hex("#2FA84A") else hex("#3A2147"), if q.gotowa then 0 else 0.12
+		end
+	end
+	e.misjeR.Visible = dalej and p.rekord >= 1
 end
 function H.nastepnyPrezent(p)
 	local s = G.sekDnia()
@@ -337,7 +401,7 @@ local function kafel(ikona, txt, kolor)
 	local s = n("UIScale", { Scale = 0 }, k)
 	return k, t, s
 end
--- co: { wygrana, etap, rybki, postep, pudlo, pudla, odblok, przedmiot, przedmiotNowy }, akcje = { { tekst, kolor, fn } }
+-- co: { wygrana, etap, rybki, postep, pudlo, pudla, odblok, pchniecia, polkaNowa }, akcje = { { tekst, kolor, fn } }
 function H.pokazWynik(w, akcje)
 	for _, x in e.wL:GetChildren() do if x:IsA("GuiObject") then x:Destroy() end end
 	for _, x in e.wB:GetChildren() do if x:IsA("GuiObject") then x:Destroy() end end
@@ -352,21 +416,14 @@ function H.pokazWynik(w, akcje)
 		t.Text = "+" .. R.skrot(w.rybki)
 	end })
 	if w.pudlo then local _, _, s2 = kafel(D.skrzynki[w.pudlo].id, "+" .. w.pudla .. (if w.pudla > 1 then " BOXES" else " BOX"), hex("#FFD0A0")); table.insert(kafle, { s2 }) end
-	if w.przedmiot then
-		for _, x in D.przedmioty do
-			if x.id == w.przedmiot then
-				local r = D.rzadkosci[x.rzadkosc]
-				local _, _, s3 = kafel(if x.id == "laser" then "laserek" else x.id, x.nazwa, hex(r.kolor))
-				table.insert(kafle, { s3 })
-			end
-		end
-	end
+	if w.pchniecia then local _, _, s3 = kafel("duck", "+" .. w.pchniecia .. (if w.pchniecia > 1 then " PUSHES" else " PUSH"), hex("#9FF0E4")); table.insert(kafle, { s3 }) end
 	if wyg and (w.seria or 0) >= 10 then local _, _, s4 = kafel("i_piorun", "x" .. w.seria .. " COMBO", hex("#E9C9FF")); table.insert(kafle, { s4 }) end
-	e.wO.Text = if w.odblok then "NEW BOX UNLOCKED: " .. D.skrzynki[w.odblok].nazwa .. "!" elseif wyg and (w.premia or 0) >= 0.05 then "COMBO BONUS: +" .. floor(w.premia * 100 + 0.5) .. "% FISH!" elseif wyg then "" else "UPGRADE YOUR CATS AND SMASH IT!"
+	e.wO.Text = if w.odblok then "NEW BOX UNLOCKED: " .. D.skrzynki[w.odblok].nazwa .. "!" elseif w.polkaNowa then "NEW: THE SHELF! PUSH MUGS TO FIND ITEMS!" elseif wyg and (w.premia or 0) >= 0.05 then "COMBO BONUS: +" .. floor(w.premia * 100 + 0.5) .. "% FISH!" elseif wyg then "" else "UPGRADE YOUR CATS AND SMASH IT!"
 	for i, a in akcje do
 		local b = U.przycisk(e.wB, { size = UDim2.fromOffset(if i == 1 then 240 else 168, 78), kolor = a.kolor, tekst = a.tekst, roz = if i == 1 then 36 else 26, fn = a.fn, z = 5 })
 		b.b.LayoutOrder = i
 	end
+	e.wF.Size = UDim2.fromOffset(if #kafle > 3 then 724 else 620, 372)
 	-- po wygranej okno siada niżej, żeby nad nim było widać tańczące koty
 	e.wF.AnchorPoint = Vector2.new(0.5, if wyg then 1 else 0.5)
 	e.wF.Position = if wyg then UDim2.new(0.5, 0, 1, -8) else UDim2.fromScale(0.5, 0.5)
@@ -477,20 +534,30 @@ function H.krok(dt: number, teraz: number)
 			if d > max(20, r * 0.02) and not e.bum then e.bum = true; e.rybkiS.Scale = 1.25; U.ruch(e.rybkiS, 0.25, { Scale = 1 }); task.delay(0.3, function() e.bum = false end) end
 		end
 		e.startS.Scale = 1 + abs(sin(teraz * 3)) * 0.028
+		for i, q in e.misje do if q.gotowa then q.ik.Rotation = sin(teraz * 9 + i) * 14 elseif q.ik.Rotation ~= 0 then q.ik.Rotation = 0 end end
 		stare.t = (stare.t or 0) - dt
 		if stare.t <= 0 then
 			stare.t = 0.5
 			local p = G.p
 			H.znaczki(p)
 			local i, s = H.nastepnyPrezent(p)
-			e.prez.b.Visible = i ~= nil
-			if i then e.prezT.Text = if s <= 0 then "CLAIM!" else R.czas(s); e.prezZ.Visible = s <= 0; e.prezT.TextColor3 = if s <= 0 then hex("#9CF58C") else K.bialy end
+			-- jeden przycisk na nagrodę dnia i prezenty za grę
+			local dzis = p.dzien.data < p.dzis
+			local wez = dzis or (i ~= nil and s <= 0)
+			e.prezT.Text = if wez then "CLAIM!" elseif i then R.czas(s) else "REWARDS"
+			e.prezZ.Visible, e.prezT.TextColor3 = wez, if wez then hex("#9CF58C") else K.bialy
+			local of = oferta(p)
+			e.ofer.b.Visible = of ~= nil
+			if of and e.oferId ~= of[1] then e.oferId = of[1]; U.zmienIkone(e.ofer.ikona, of[2]); e.oferT.Text = of[3] end
+			e.zapros.b.Visible = p.rekord >= 1
+			local zn = min(D.ZNAJOMI.maks, p.przyj or 0)
+			e.zapros.pod.Text = if zn > 0 then "+" .. zn * 10 .. "% FISH ON" else "+10% FISH EACH"
+			e.zapros.kolor(if zn > 0 then K.ziel else K.nieb)
 			local lu = p.szczescieDo - workspace:GetServerTimeNow()
 			local sr = (workspace:GetAttribute("SzczescieSerwera") or 0) - workspace:GetServerTimeNow()
 			local l = max(lu, sr)
 			e.szcz.Visible = l > 0
 			if l > 0 then e.szczT.Text = (if lu > 0 and sr > 0 then "x4 " else "x2 ") .. R.czas(l) end
-			e.przyc.nagrody.znak.Visible = p.dzien.data < p.dzis
 		end
 	elseif walka.Visible then
 		if e.pC then
@@ -543,6 +610,7 @@ function H.buduj()
 		e.dochod.Text = if p.dochod <= 0 then "" elseif p.dochod < 1 then "+" .. max(1, floor(p.dochod * 60)) .. " /MIN WHILE CATS NAP" else "+" .. (if p.dochod < 10 then string.format("%.1f", p.dochod) else R.skrot(p.dochod)) .. " /S WHILE CATS NAP"
 		e.moc.Text = R.skrot(p.moc)
 		e.celT.Text = cel(p)
+		misje(p)
 		if dom.Visible then H.wybierz(min(H.etap or 99, min(p.etap, D.OSTATNI))) end
 	end)
 end

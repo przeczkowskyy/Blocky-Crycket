@@ -42,6 +42,11 @@ local WZORY = {
 		{ "banka", 8, { Size = ns(0, 0.9, 1, 0.1), Lifetime = NR(0.3, 0.55), Speed = NR(10, 20), SpreadAngle = Vector2.new(75, 75), Color = kol("#DDF6FF", "#5CC4FF"), Transparency = ZNIKA, Acceleration = V3(0, -50, 0), LightEmission = 0.2 } },
 		{ "dym", 2, { Size = ns(0, 1, 1, 3.2), Lifetime = NR(0.25, 0.35), Speed = NR(1, 3), Color = kol("#CFF1FF"), Transparency = ns(0, 0.4, 1, 1) } },
 	},
+	deszcz = { { "banka", 5, { Size = ns(0, 0.5, 1, 0.35), Lifetime = NR(0.3, 0.36), Speed = NR(36, 44), SpreadAngle = Vector2.new(7, 7), Color = kol("#DDF6FF", "#5CC4FF"), Transparency = ZNIKA, LightEmission = 0.25 } } },
+	krople = { { "banka", 2, { Size = ns(0, 0.5, 0.3, 1.5, 1, 1.1), Lifetime = NR(0.5, 0.8), Speed = NR(0, 1), SpreadAngle = Vector2.new(40, 40), Color = kol("#FFC83D"), Transparency = ns(0, 0, 0.8, 0.05, 1, 1), Acceleration = V3(0, -9, 0), LightEmission = 0.1 } } },
+	konfetti = { { "gwiazda", 9, { Size = ns(0, 0.6, 0.8, 0.5, 1, 0), Lifetime = NR(0.9, 1.6), Speed = NR(16, 34), SpreadAngle = Vector2.new(60, 60), Color = kol("#FFFFFF"), Drag = 2.5, RotSpeed = NR(-400, 400), Rotation = NR(0, 360), Acceleration = V3(0, -20, 0), LightEmission = 0.2 } } },
+	banki = { { "banka", 3, { Size = ns(0, 0.2, 0.3, 1, 0.92, 1.35, 1, 0), Lifetime = NR(1.1, 2.1), Speed = NR(1.5, 4), SpreadAngle = Vector2.new(50, 50), Color = kol("#FFFFFF", "#BFF1FF"), Transparency = ns(0, 0.15, 0.9, 0.3, 1, 1), Acceleration = V3(0, 2.2, 0), LightEmission = 0.3 } } },
+	mydlo = { { "banka", 11, { Size = ns(0, 1.2, 1, 0.15), Lifetime = NR(0.3, 0.6), Speed = NR(9, 20), SpreadAngle = Vector2.new(180, 180), Color = kol("#FFFFFF", "#8FE8FF"), Transparency = ZNIKA, Drag = 3, LightEmission = 0.4 } }, { "krag", 1, { Size = ns(0, 2, 1, 7), Lifetime = NR(0.2, 0.22), Speed = NR(0, 0), Color = kol("#E6FBFF"), Transparency = ns(0, 0.2, 1, 1), LightEmission = 0.5, ZOffset = 1 } } },
 	para = { { "dym", 12, { Size = ns(0, 2.5, 1, 9), Lifetime = NR(0.7, 1.2), Speed = NR(12, 24), SpreadAngle = Vector2.new(180, 180), Color = kol("#FFFFFF", "#E4DDF2"), Transparency = ns(0, 0.3, 1, 1), Drag = 3, Rotation = NR(0, 360), RotSpeed = NR(-40, 40), Acceleration = V3(0, 8, 0) } } },
 	leczenie = { { "serce", 5, { Size = ns(0, 0.4, 0.3, 1.2, 1, 0.5), Lifetime = NR(0.6, 1), Speed = NR(3, 6), SpreadAngle = Vector2.new(40, 40), Color = kol("#8CFFB0", "#3DDC78"), Transparency = ZNIKA, Acceleration = V3(0, 5, 0), LightEmission = 0.3 } } },
 	gwiazdki = { { "gwiazda", 3, { Size = ns(0, 0.3, 0.3, 1, 1, 0), Lifetime = NR(0.5, 0.8), Speed = NR(3, 6), SpreadAngle = Vector2.new(70, 70), Color = kol("#FFE46B"), Transparency = ZNIKA, RotSpeed = NR(-200, 200), LightEmission = 0.4 } } },
@@ -164,8 +169,9 @@ local pociski = {}
 -- siatka z rzeczy (p_woda, p_tost…), lot po łuku. o: luk, skala, obrot, koniec, slad, celFn
 function E.pocisk(id: string, od: Vector3, doo: Vector3, lot: number, o)
 	o = o or {}
-	local c = M.dane.rzeczy[id].cz.Rzecz
-	local p = M.czesc(c, nil, o.skala or 1, workspace)
+	local cz = (M.dane.rzeczy[id] or M.dane.rzeczy.p_kurz).cz
+	local p = M.czesc(cz.Rzecz_szklo or cz.Rzecz, nil, o.skala or 1, workspace)
+	if cz.Rzecz_szklo then p.Transparency, p.Color = 0.3, Color3.fromHex("#8FD8FF") end
 	p.CastShadow = false
 	table.insert(pociski, { p = p, od = od, doo = doo, t = 0, lot = max(0.05, lot), luk = o.luk or 0, obrot = o.obrot or 0, koniec = o.koniec, slad = o.slad, sl = 0, cel = o.cel, osc = o.os or V3(1, 0, 0), przod = o.przod })
 end
@@ -179,14 +185,14 @@ function E.znak(poz: Vector3, r: number, czas: number, kolor: Color3?)
 		z.Shape, z.Anchored, z.CanCollide, z.CanQuery, z.CanTouch, z.CastShadow, z.Material = Enum.PartType.Cylinder, true, false, false, false, false, Enum.Material.Neon
 	end
 	z.Color = kolor or Color3.fromHex("#FF3B4E")
-	z.CFrame = CFrame.new(poz.X, if poz.Y > 100 then poz.Y + 0.1 else 0.16, poz.Z) * CFrame.Angles(0, 0, pi / 2)
+	z.CFrame = CFrame.new(poz.X, if poz.Y > 100 then poz.Y + 0.1 else 0.37, poz.Z) * CFrame.Angles(0, 0, pi / 2)
 	z.Parent = workspace
 	table.insert(znaki, { p = z, r = r, t = 0, czas = czas })
 end
 
 ------------------------------------------------------------------ promień lasera i kropka
 local promienie = {}
-function E.promien(id, od: () -> Vector3?, doo: () -> Vector3?, czas: number)
+function E.promien(id, od: () -> Vector3?, doo: () -> Vector3?, czas: number, grube: number?)
 	local p = Instance.new("Part")
 	p.Anchored, p.CanCollide, p.CanQuery, p.CanTouch, p.CastShadow, p.Material, p.Color, p.Transparency = true, false, false, false, false, Enum.Material.Neon, Color3.fromHex("#FF2E4C"), 0.25
 	p.Size = V3(0.22, 0.22, 1)
@@ -195,7 +201,14 @@ function E.promien(id, od: () -> Vector3?, doo: () -> Vector3?, czas: number)
 	k.Shape, k.Anchored, k.CanCollide, k.CanQuery, k.CanTouch, k.CastShadow, k.Material, k.Color = Enum.PartType.Ball, true, false, false, false, false, Enum.Material.Neon, Color3.fromHex("#FF2E4C")
 	k.Size = V3(1.6, 1.6, 1.6)
 	k.Parent = workspace
-	table.insert(promienie, { p = p, k = k, od = od, doo = doo, t = 0, czas = czas })
+	local r -- bialy srodek: tylko przy grubym promieniu (laser z polki)
+	if grube then
+		r = p:Clone()
+		r.Color, r.Transparency = Color3.new(1, 1, 1), 0.05
+		r.Parent = workspace
+		p.Transparency = 0.45
+	end
+	table.insert(promienie, { p = p, k = k, r = r, g = grube or 1, od = od, doo = doo, t = 0, czas = czas })
 end
 
 ------------------------------------------------------------------ krok
@@ -328,15 +341,20 @@ function E.krok(dt: number)
 		if q.t >= q.czas or not a or not b then
 			q.p:Destroy()
 			q.k:Destroy()
+			if q.r then q.r:Destroy() end
 			promienie[i] = promienie[#promienie]
 			promienie[#promienie] = nil
 		else
 			local o = (b - a).Magnitude
-			local g = 0.16 + 0.14 * math.abs(sin(q.t * 40))
+			local g = (0.16 + 0.14 * math.abs(sin(q.t * 40))) * q.g * min(1, (q.czas - q.t) / 0.12)
 			q.p.Size = V3(g, g, max(0.1, o))
 			q.p.CFrame = CFrame.lookAt(a:Lerp(b, 0.5), b)
 			q.k.CFrame = CFrame.new(b)
-			local r = 1.3 + 0.6 * math.abs(sin(q.t * 11))
+			if q.r then
+				q.r.Size = V3(g * 0.4, g * 0.4, max(0.1, o))
+				q.r.CFrame = q.p.CFrame
+			end
+			local r = (1.3 + 0.6 * math.abs(sin(q.t * 11))) * (if q.r then 1.7 else 1)
 			q.k.Size = V3(r, r, r)
 		end
 	end

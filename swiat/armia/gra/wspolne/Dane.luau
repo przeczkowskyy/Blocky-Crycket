@@ -10,7 +10,8 @@ D.PROBA = true -- prywatna próba: sklep rozdaje wszystko za darmo; przed otwarc
 D.SKALA = { hp = 150, hpX = 2.05, hpSwiat = 2.8, hpX2 = 2, sila = 9, silaX = 1.42, ryb = 45, rybX = 1.55 }
 
 ------------------------------------------------------------------ rzadkości
-export type Rzadkosc = { nazwa: string, kolor: string, ciemny: string, stopien: number }
+-- napis = kolor liter, gdy kolor karty jest za ciemny na tekst
+export type Rzadkosc = { nazwa: string, kolor: string, ciemny: string, stopien: number, napis: string? }
 D.rzadkosci = {
 	common = { nazwa = "COMMON", kolor = "#D9D3CE", ciemny = "#8D8480", stopien = 1 },
 	uncommon = { nazwa = "UNCOMMON", kolor = "#7BE07A", ciemny = "#2E9E4B", stopien = 2 },
@@ -18,7 +19,7 @@ D.rzadkosci = {
 	epic = { nazwa = "EPIC", kolor = "#C77BFF", ciemny = "#7A35D8", stopien = 4 },
 	legendary = { nazwa = "LEGENDARY", kolor = "#FFC23D", ciemny = "#F07A1D", stopien = 5 },
 	mythic = { nazwa = "MYTHIC", kolor = "#FF5FA8", ciemny = "#B01469", stopien = 6 },
-	secret = { nazwa = "SECRET", kolor = "#1B1022", ciemny = "#FF9A2E", stopien = 7 },
+	secret = { nazwa = "SECRET", kolor = "#1B1022", ciemny = "#FF9A2E", stopien = 7, napis = "#FF9A2E" },
 } :: { [string]: Rzadkosc }
 
 ------------------------------------------------------------------ odmiany tego samego kota
@@ -57,8 +58,12 @@ D.skrzynki = {
 		koty = { { kot = "cactus", szansa = 2 }, { kot = "banana", szansa = 3 }, { kot = "ninja", szansa = 8 }, { kot = "disco", szansa = 60 }, { kot = "rocket", szansa = 500 } } },
 	{ id = "sejf", nazwa = "ROYAL SAFE", cena = 5000, baza = 10, moc = 20, opis = "The King's own snacks.",
 		koty = { { kot = "knight", szansa = 2 }, { kot = "wizard", szansa = 3 }, { kot = "long", szansa = 10 }, { kot = "astro", szansa = 100 }, { kot = "volcano", szansa = 2500 } } },
-	{ id = "kosmos", nazwa = "COSMIC BOX", cena = 60000, baza = 15, moc = 60, opis = "Fell from the top shelf of space.",
+	{ id = "bomba", nazwa = "BATH BOMB", cena = 15000, baza = 13, moc = 42, opis = "Just add water. Then run.",
+		koty = { { kot = "towel", szansa = 2 }, { kot = "snorkel", szansa = 3 }, { kot = "mermaid", szansa = 12 }, { kot = "shark", szansa = 150 }, { kot = "triton", szansa = 5000 } } },
+	{ id = "kosmos", nazwa = "COSMIC BOX", cena = 90000, baza = 17, moc = 95, opis = "Fell from the top shelf of space.",
 		koty = { { kot = "ghost", szansa = 2 }, { kot = "dragon", szansa = 3 }, { kot = "angel", szansa = 20 }, { kot = "galaxy", szansa = 1000 }, { kot = "blackhole", szansa = 100000 } } },
+	{ id = "lodowka", nazwa = "MIDNIGHT FRIDGE", cena = 1000000, baza = 22, moc = 280, opis = "It snores. Do not wake it.",
+		koty = { { kot = "taco", szansa = 2 }, { kot = "donut", szansa = 3 }, { kot = "pizza", szansa = 25 }, { kot = "cake", szansa = 2000 }, { kot = "tuna", szansa = 1000000 } } },
 } :: { Skrzynka }
 
 ------------------------------------------------------------------ koty
@@ -93,11 +98,23 @@ local spis = {
 	{ id = "astro", nazwa = "Astronaut Cat", rzadkosc = "legendary", rola = "giant", koszt = 5, waga = 3.4, siersc = "orange", skala = 1.3, ciezki = true, opis = "One small step for a cat.", umie = "Big moon jump that shakes the floor" },
 	{ id = "volcano", nazwa = "Volcano Cat", rzadkosc = "mythic", rola = "giant", koszt = 7, waga = 9, siersc = "lava", skala = 1.55, ciezki = true, opis = "Your floor was in the way.", umie = "Erupts every 6 seconds" },
 
+	{ id = "towel", nazwa = "Towel Cat", rzadkosc = "uncommon", rola = "fighter", koszt = 2, waga = 1, siersc = "orange", opis = "Bath? He prefers the weapon.", umie = "Towel whip: enemies fly far back" },
+	{ id = "snorkel", nazwa = "Snorkel Cat", rzadkosc = "rare", rola = "runner", koszt = 2, waga = 1.25, siersc = "grey", opis = "Ready for one drop of rain.", umie = "Water, bubbles and floods do nothing to him" },
+	{ id = "mermaid", nazwa = "Purrmaid", rzadkosc = "epic", rola = "helper", koszt = 4, waga = 1.8, siersc = "calico", opis = "Half fish. She is conflicted.", umie = "Sings the closest tower to sleep" },
+	{ id = "shark", nazwa = "Shark Cat", rzadkosc = "legendary", rola = "giant", koszt = 5, waga = 3.2, siersc = "white", skala = 1.4, ciezki = true, opis = "Only the fin is a costume.", umie = "Eats monsters whole. CHOMP!" },
+	{ id = "triton", nazwa = "King Triton Cat", rzadkosc = "mythic", rola = "giant", koszt = 7, waga = 8, siersc = "cream", skala = 1.6, ciezki = true, opis = "Ruler of all seven bathtubs.", umie = "Giant wave hits every tower ahead" },
+
 	{ id = "ghost", nazwa = "Ghost Cat", rzadkosc = "epic", rola = "fighter", koszt = 3, waga = 1, siersc = "ghost", opis = "On life number ten.", umie = "Half of all shots go right through" },
 	{ id = "dragon", nazwa = "Dragon Cat", rzadkosc = "legendary", rola = "giant", koszt = 5, waga = 1.7, siersc = "dragon", skala = 1.45, ciezki = true, opis = "Hoards socks, not gold.", umie = "Breathes fire over the whole lane" },
 	{ id = "angel", nazwa = "Angel Cat", rzadkosc = "mythic", rola = "helper", koszt = 5, waga = 3, siersc = "white", lata = true, opis = "Knocks things off clouds.", umie = "Saves fallen cats and heals everyone" },
 	{ id = "galaxy", nazwa = "Galaxy Cat", rzadkosc = "mythic", rola = "shooter", koszt = 7, waga = 8, siersc = "galaxy", skala = 1.4, opis = "Older than the kitchen.", umie = "Stops time for every tower" },
 	{ id = "blackhole", nazwa = "Black Hole Cat", rzadkosc = "secret", rola = "giant", koszt = 9, waga = 30, siersc = "void", skala = 1.7, ciezki = true, opis = "Ate the last button.", umie = "Eats a piece of every tower, whole" },
+
+	{ id = "taco", nazwa = "Taco Cat", rzadkosc = "rare", rola = "fighter", koszt = 3, waga = 1, siersc = "orange", opis = "Backwards he is still Taco Cat.", umie = "Knock him out and he comes right back" },
+	{ id = "donut", nazwa = "Donut Cat", rzadkosc = "epic", rola = "tank", koszt = 4, waga = 1.3, siersc = "white", ciezki = true, opis = "The hole is the best part.", umie = "4 in 10 shots fly through the hole" },
+	{ id = "pizza", nazwa = "Pizza Cat", rzadkosc = "legendary", rola = "fighter", koszt = 4, waga = 2.4, siersc = "calico", opis = "Pineapple is a war crime.", umie = "Melted cheese: towers shoot half as fast" },
+	{ id = "cake", nazwa = "Birthday Cat", rzadkosc = "mythic", rola = "helper", koszt = 6, waga = 5, siersc = "cream", opis = "It is his birthday. Every day.", umie = "Party! All cats nearby go wild" },
+	{ id = "tuna", nazwa = "Golden Tuna Cat", rzadkosc = "secret", rola = "giant", koszt = 9, waga = 30, siersc = "grey", skala = 1.7, ciezki = true, opis = "What all the other cats dream of.", umie = "Every hit pays you fish" },
 }
 
 D.koty = {} :: { [string]: Kot }
@@ -123,10 +140,12 @@ do -- wyjątki od roli
 	local k: any = D.koty
 	k.long.zasieg, k.disco.zasieg, k.dragon.zasieg, k.galaxy.zasieg = 17, 5, 15, 34
 	k.umbrella.pred, k.angel.zasieg = 18, 20
+	k.towel.zasieg, k.mermaid.zasieg, k.triton.zasieg, k.cake.zasieg = 7, 22, 12, 9
 end
 
------------------------------------------------------------------- przeciwnicy: sprzęty z kuchni (życie i siła mnożone przez etap)
-export type Budynek = { nazwa: string, hp: number, sila: number, co: number, zasieg: number, r: number, trik: string? }
+------------------------------------------------------------------ przeciwnicy: sprzęty z kuchni i łazienki (życie i siła mnożone przez etap)
+-- „jak” = typ, którego kości, ruch i zachowanie dziedziczy sprzęt; bez niego sprzęt jest sam dla siebie wzorem
+export type Budynek = { nazwa: string, jak: string?, hp: number, sila: number, co: number, zasieg: number, r: number, trik: string? }
 D.budynki = {
 	butelka = { nazwa = "Spray Bottle", hp = 1, sila = 1, co = 1.15, zasieg = 46, r = 4.2, trik = "WATER pushes cats back" },
 	laser = { nazwa = "Laser", hp = 0.85, sila = 0.5, co = 5.5, zasieg = 52, r = 4, trik = "Cats must chase the red dot" },
@@ -137,16 +156,31 @@ D.budynki = {
 	baza = { nazwa = "Cat Cage", hp = 2.4, sila = 0, co = 99, zasieg = 0, r = 6 },
 	blizniak = { nazwa = "Toaster Twin", hp = 3.6, sila = 1.5, co = 2.6, zasieg = 70, r = 7, trik = "Two toasters. One very bad mood" },
 	krol = { nazwa = "Vacuum King", hp = 11, sila = 1.6, co = 4.2, zasieg = 90, r = 12.5, trik = "When he coughs, hit him!" },
+	-- łazienka
+	kaczka = { nazwa = "Duck Squirter", jak = "butelka", hp = 1, sila = 1, co = 1.15, zasieg = 46, r = 4.2, trik = "WATER pushes cats back" },
+	banki = { nazwa = "Bubble Machine", jak = "laser", hp = 0.95, sila = 0.8, co = 4.6, zasieg = 54, r = 4.2, trik = "Cats float away. POP the bubbles!" },
+	rolka = { nazwa = "Paper Roller", jak = "toster", hp = 1.25, sila = 1.3, co = 3.4, zasieg = 60, r = 5, trik = "Giant rolls bowl your cats over" },
+	pasta = { nazwa = "Toothpaste Cannon", jak = "ogorek", hp = 1.15, sila = 0.7, co = 4.4, zasieg = 55, r = 4.6, trik = "Sticky puddles! Cats can hardly walk" },
+	suszarka = { nazwa = "Hair Dryer", jak = "wiatrak", hp = 1.35, sila = 0.3, co = 5.2, zasieg = 42, r = 4.8, trik = "Hot wind blows light cats back" },
+	prysznic = { nazwa = "Angry Shower", jak = "czajnik", hp = 1.6, sila = 0.55, co = 4.2, zasieg = 22, r = 4.8, trik = "Cats HATE showers. Hit it fast" },
+	pralka = { nazwa = "Laundry Twin", jak = "blizniak", hp = 3.6, sila = 1.5, co = 2.6, zasieg = 70, r = 7, trik = "So THAT is where the socks go" },
+	tron = { nazwa = "King Flush", jak = "krol", hp = 11, sila = 1.6, co = 4.2, zasieg = 90, r = 12.5, trik = "Clogged? Hit him! Then run from the flood" },
 } :: { [string]: Budynek }
+function D.jak(typ: string): string
+	local d = D.budynki[typ]
+	return d and d.jak or typ
+end
 
 export type Potwor = { nazwa: string, hp: number, sila: number, tempo: number, pred: number, r: number, zasieg: number }
 D.potwory = {
 	kurz = { nazwa = "Dust Bunny", hp = 0.14, sila = 0.35, tempo = 0.9, pred = 15, r = 1.6, zasieg = 3.4 },
 	gabka = { nazwa = "Angry Soap", hp = 0.42, sila = 0.6, tempo = 1.3, pred = 10, r = 2.4, zasieg = 4 },
 	robot = { nazwa = "Robot Vacuum", hp = 1, sila = 1.1, tempo = 1.6, pred = 12, r = 3.2, zasieg = 4.6 },
+	kaczuszka = { nazwa = "Angry Ducky", hp = 0.16, sila = 0.35, tempo = 0.85, pred = 16, r = 1.6, zasieg = 3.4 },
+	krab = { nazwa = "Bath Crab", hp = 0.6, sila = 0.8, tempo = 1, pred = 13, r = 2.6, zasieg = 4.2 },
 } :: { [string]: Potwor }
 
------------------------------------------------------------------- bazy: po dziesięć w świecie, piąta i dziesiąta to bossowie
+------------------------------------------------------------------ bazy: po dziesięć w świecie, piąta i dziesiąta to bossowie; numer na liście = numer bazy
 export type Etap = { nazwa: string, rzedy: { { string } }, potwory: { { co: string, ile: number, odstep: number } }, boss: string?, trik: string? }
 D.etapy = {
 	{ nazwa = "The Soggy Corner", rzedy = { { "butelka" } }, potwory = {} },
@@ -159,13 +193,44 @@ D.etapy = {
 	{ nazwa = "The Spice Rack", rzedy = { { "ogorek", "butelka" }, { "laser", "toster" }, { "wiatrak" } }, potwory = { { co = "kurz", ile = 5, odstep = 8 }, { co = "robot", ile = 1, odstep = 24 } } },
 	{ nazwa = "Steam Works", rzedy = { { "butelka", "butelka" }, { "czajnik" }, { "toster", "ogorek" } }, potwory = { { co = "gabka", ile = 2, odstep = 12 }, { co = "robot", ile = 1, odstep = 20 } }, trik = "czajnik" },
 	{ nazwa = "VACUUM KING", rzedy = { { "butelka", "laser", "butelka" }, { "krol" } }, potwory = { { co = "kurz", ile = 4, odstep = 9 } }, boss = "krol", trik = "krol" },
+	-- 11–20 łazienka
+	{ nazwa = "Bath Day", rzedy = { { "kaczka", "kaczka" }, { "kaczka" } }, potwory = { { co = "kaczuszka", ile = 4, odstep = 9 } } },
+	{ nazwa = "Bubble Trouble", rzedy = { { "kaczka" }, { "banki" }, { "kaczka", "kaczka" } }, potwory = { { co = "kaczuszka", ile = 4, odstep = 9 } }, trik = "banki" },
+	{ nazwa = "Paper Jam", rzedy = { { "kaczka", "kaczka" }, { "rolka" }, { "banki" } }, potwory = { { co = "gabka", ile = 2, odstep = 13 } }, trik = "rolka" },
+	{ nazwa = "The Duck Pond", rzedy = { { "kaczka", "kaczka", "kaczka" }, { "banki", "banki" }, { "rolka" } }, potwory = { { co = "kaczuszka", ile = 6, odstep = 8 } } },
+	{ nazwa = "LAUNDRY TWINS", rzedy = { { "kaczka", "banki" }, { "pralka", "pralka" } }, potwory = { { co = "kaczuszka", ile = 4, odstep = 9 } }, boss = "pralka", trik = "pralka" },
+	{ nazwa = "Toothpaste Alley", rzedy = { { "kaczka", "kaczka" }, { "pasta" }, { "rolka", "banki" } }, potwory = { { co = "krab", ile = 2, odstep = 13 } }, trik = "pasta" },
+	{ nazwa = "Blow Dry Bay", rzedy = { { "pasta", "kaczka" }, { "suszarka" }, { "rolka", "kaczka" } }, potwory = { { co = "gabka", ile = 2, odstep = 12 }, { co = "krab", ile = 1, odstep = 18 } }, trik = "suszarka" },
+	{ nazwa = "The Soap Shelf", rzedy = { { "banki", "rolka" }, { "pasta", "suszarka" }, { "kaczka", "kaczka", "kaczka" } }, potwory = { { co = "gabka", ile = 3, odstep = 11 }, { co = "kaczuszka", ile = 4, odstep = 10 } } },
+	{ nazwa = "Shower Power", rzedy = { { "kaczka", "banki", "kaczka" }, { "prysznic" }, { "rolka", "pasta" } }, potwory = { { co = "krab", ile = 2, odstep = 11 }, { co = "kaczuszka", ile = 4, odstep = 10 } }, trik = "prysznic" },
+	{ nazwa = "KING FLUSH", rzedy = { { "kaczka", "banki", "kaczka" }, { "tron" } }, potwory = { { co = "kaczuszka", ile = 4, odstep = 9 } }, boss = "tron", trik = "tron" },
+	-- 21–30 kuchnia nocą: sprzęty z obu światów naraz
+	{ nazwa = "Midnight Snack", rzedy = { { "butelka", "kaczka" }, { "toster" }, { "butelka", "butelka" } }, potwory = { { co = "kurz", ile = 5, odstep = 8 } } },
+	{ nazwa = "Things That Drip", rzedy = { { "kaczka", "kaczka" }, { "czajnik" }, { "butelka", "banki", "butelka" } }, potwory = { { co = "kaczuszka", ile = 4, odstep = 9 }, { co = "gabka", ile = 1, odstep = 14 } } },
+	{ nazwa = "Red Eyes In The Dark", rzedy = { { "laser", "laser" }, { "rolka" }, { "laser", "toster" } }, potwory = { { co = "kurz", ile = 5, odstep = 9 }, { co = "robot", ile = 1, odstep = 18 } } },
+	{ nazwa = "Burnt Toast", rzedy = { { "toster", "toster" }, { "banki" }, { "toster", "ogorek" } }, potwory = { { co = "kurz", ile = 5, odstep = 8 }, { co = "krab", ile = 1, odstep = 15 } } },
+	{ nazwa = "TOASTER TWINS RETURN", rzedy = { { "banki", "laser" }, { "blizniak", "blizniak" } }, potwory = { { co = "kurz", ile = 5, odstep = 8 } }, boss = "blizniak" },
+	{ nazwa = "The Cold Cucumber", rzedy = { { "ogorek", "kaczka" }, { "pasta" }, { "ogorek", "rolka" } }, potwory = { { co = "gabka", ile = 3, odstep = 11 }, { co = "kurz", ile = 4, odstep = 10 } } },
+	{ nazwa = "Night Breeze", rzedy = { { "wiatrak", "butelka" }, { "suszarka", "pasta" }, { "rolka", "butelka" } }, potwory = { { co = "krab", ile = 2, odstep = 12 }, { co = "kurz", ile = 4, odstep = 9 } } },
+	{ nazwa = "Lights Out", rzedy = { { "laser", "banki", "laser" }, { "toster", "rolka" }, { "wiatrak", "ogorek" } }, potwory = { { co = "robot", ile = 2, odstep = 18 }, { co = "kaczuszka", ile = 5, odstep = 9 } } },
+	{ nazwa = "Boiling Point", rzedy = { { "czajnik", "butelka" }, { "prysznic" }, { "toster", "pasta", "ogorek" } }, potwory = { { co = "krab", ile = 2, odstep = 11 }, { co = "robot", ile = 1, odstep = 17 } } },
+	{ nazwa = "THE KING'S REVENGE", rzedy = { { "laser", "banki", "laser" }, { "krol" } }, potwory = { { co = "kurz", ile = 5, odstep = 8 }, { co = "robot", ile = 1, odstep = 20 } }, boss = "krol" },
 } :: { Etap }
+-- pokoj = folder z wystrojem (narzedzia/miejsce.luau i lazienka_miejsce.luau); swiatlo = oświetlenie (klient/Pokoje.luau)
+export type Swiat = { nazwa: string, od: number, pokoj: string, swiatlo: string, muzyka: string }
 D.SWIATY = {
-	{ nazwa = "THE KITCHEN", od = 1 },
-	{ nazwa = "MIDNIGHT KITCHEN", od = 11 },
-	{ nazwa = "THE BATHROOM", od = 21, wkrotce = true },
-}
-D.OSTATNI = 20
+	{ nazwa = "THE KITCHEN", od = 1, pokoj = "Kuchnia", swiatlo = "dzien", muzyka = "walka" },
+	{ nazwa = "THE BATHROOM", od = 11, pokoj = "Lazienka", swiatlo = "lazienka", muzyka = "walka" },
+	{ nazwa = "MIDNIGHT KITCHEN", od = 21, pokoj = "Kuchnia", swiatlo = "noc", muzyka = "noc" },
+} :: { Swiat }
+D.WKROTCE = "THE GARDEN"
+D.ZNAJOMI = { naOsobe = 0.1, maks = 5 } -- za każdego znajomego na tym samym serwerze +10% rybek, najwyżej +50%
+D.OSTATNI = 30
+function D.swiat(etap: number): number
+	local w = 1
+	for i, s in D.SWIATY do if etap >= s.od then w = i end end
+	return w
+end
 
 ------------------------------------------------------------------ ulepszenia za rybki
 export type Ulepszenie = { id: string, nazwa: string, opis: string, cena: number, wzrost: number, max: number }
@@ -183,7 +248,8 @@ D.ulepszenia = {
 -- graty na drodze: rozsypują się pod łapami, dają trochę rybek i podbijają serię (rodzaje dla kolejnych światów)
 D.GRATY = {
 	{ "kubek", "ciastka", "jablko", "nakretki", "mleko", "miska", "platki", "puszka_psia" },
-	{ "kubek", "ciastka", "jablko", "nakretki", "mleko", "miska", "platki", "puszka_psia" },
+	{ "mydelniczka", "rolka_papieru", "szampon", "kula", "krem", "zel", "duck", "kubek_szczotek" },
+	{ "kubek", "rolka_papieru", "jablko", "nakretki", "mleko", "duck", "platki", "szampon" },
 } :: { { string } }
 D.SERIA = { czas = 2.4, naPelna = 100, premia = 0.5 } -- seria 100 = +50% rybek z bazy
 D.ZLOTY = { szansa = 0.14, odBazy = 2, ile = 1 } -- złota puszka z boku toru: rozbija ją tylko własny kot gracza
@@ -199,20 +265,37 @@ D.ZYCIA = { max = 9, baza = 10, coBaz = 2, moc = 1.6, rybki = 1.6 }
 ------------------------------------------------------------------ przedmioty z półki: zmieniają sposób bicia
 export type Przedmiot = { id: string, nazwa: string, szansa: number, rzadkosc: string, moc: number, opis: string }
 D.przedmioty = {
-	{ id = "spoon", nazwa = "Wooden Spoon", szansa = 2, rzadkosc = "common", moc = 1.25, opis = "Bonk." },
-	{ id = "slipper", nazwa = "Slipper", szansa = 3, rzadkosc = "uncommon", moc = 1.6, opis = "Flies out and comes back" },
-	{ id = "duck", nazwa = "Rubber Duck", szansa = 8, rzadkosc = "rare", moc = 2, opis = "Towers shoot the duck, not the cats" },
-	{ id = "fish", nazwa = "Fish Sword", szansa = 25, rzadkosc = "epic", moc = 3, opis = "Every third hit stuns" },
-	{ id = "laser", nazwa = "Laser Pointer", szansa = 1000, rzadkosc = "legendary", moc = 5, opis = "Your cats run where you point" },
-	{ id = "opener", nazwa = "Golden Can Opener", szansa = 25000, rzadkosc = "mythic", moc = 9, opis = "Calls your whole collection for a moment" },
-	{ id = "dot", nazwa = "The Red Dot", szansa = 1000000, rzadkosc = "secret", moc = 20, opis = "Towers chase it and stop shooting" },
+	{ id = "spoon", nazwa = "Wooden Spoon", szansa = 2, rzadkosc = "common", moc = 1.25, opis = "Every 4th hit: BONK! x3 damage" },
+	{ id = "slipper", nazwa = "Slipper", szansa = 3, rzadkosc = "uncommon", moc = 1.6, opis = "Flies to a second target and comes back" },
+	{ id = "duck", nazwa = "Rubber Duck", szansa = 8, rzadkosc = "rare", moc = 2, opis = "Every 5th hit: QUACK! Towers get dizzy" },
+	{ id = "fish", nazwa = "Fish Sword", szansa = 25, rzadkosc = "epic", moc = 3, opis = "Every 3rd hit slaps the target silly" },
+	{ id = "laser", nazwa = "Laser Pointer", szansa = 1000, rzadkosc = "legendary", moc = 5, opis = "Every 6th hit burns the whole lane" },
+	{ id = "opener", nazwa = "Golden Can Opener", szansa = 25000, rzadkosc = "mythic", moc = 9, opis = "Every 12th hit: a free cat jumps in" },
+	{ id = "dot", nazwa = "The Red Dot", szansa = 1000000, rzadkosc = "secret", moc = 20, opis = "Every 8th hit all towers chase it" },
 } :: { Przedmiot }
+-- półka: kot spycha kubki, w każdym jest przedmiot. cena = ile wart jest jeden kubek w wygranych; każda kolejna taka sama sztuka to poziom wyżej
+D.POLKA = { baza = 4, ile = 5, cena = 2.5, maks = 10, poziom = 0.1, coWygranych = 5 }
 
 ------------------------------------------------------------------ powroty: dzień po dniu, prezenty za grę, kody
 D.dni = {
 	{ co = "rybki", ile = 300 }, { co = "skrzynka", ile = 1 }, { co = "rybki", ile = 1500 }, { co = "szczescie", ile = 15 },
 	{ co = "skrzynka", ile = 2 }, { co = "rybki", ile = 8000 }, { co = "skrzynka", ile = 3 },
 }
+-- misje: trzy naraz, zawsze widać następny cel; „ile” to trzy progi zależne od postępu, każda następna runda dnia o próg wyżej
+export type Misja = { id: string, tekst: string, ile: { number }, ikona: string }
+D.MISJE = {
+	{ id = "wygraj", tekst = "WIN %d FIGHTS", ile = { 3, 5, 8 }, ikona = "i_miecz" },
+	{ id = "wieze", tekst = "SMASH %d TOWERS", ile = { 12, 30, 55 }, ikona = "butelka" },
+	{ id = "otworz", tekst = "OPEN %d BOXES", ile = { 3, 8, 15 }, ikona = "karton" },
+	{ id = "wyslij", tekst = "SEND %d CATS", ile = { 20, 60, 120 }, ikona = "i_armia" },
+	{ id = "szal", tekst = "USE ZOOMIES %d TIMES", ile = { 2, 4, 7 }, ikona = "i_piorun" },
+	{ id = "seria", tekst = "REACH A x%d COMBO", ile = { 40, 80, 140 }, ikona = "i_gwiazda" },
+	{ id = "ulepsz", tekst = "BUY %d UPGRADES", ile = { 5, 10, 16 }, ikona = "i_wyzej" },
+	{ id = "graty", tekst = "KNOCK OVER %d THINGS", ile = { 30, 70, 130 }, ikona = "i_lapa" },
+} :: { Misja }
+D.NAGRODY_MISJI = { { co = "skrzynka", ile = 1 }, { co = "rybki", ile = 4 }, { co = "skrzynka", ile = 2 } } -- rybki: tyle wygranych
+D.RUNDY_MISJI = { ile = 4, premia = 3 } -- cztery rundy dziennie; za każdą pełną trójkę dodatkowe pudła
+D.KOMPLET = { rybki = 0.1, sila = 0.05 } -- pięć kotów z jednego pudła w jednej odmianie: premia na zawsze
 D.prezenty = { { min = 1, co = "rybki", x = 2 }, { min = 4, co = "skrzynka", x = 1 }, { min = 8, co = "rybki", x = 5 }, { min = 13, co = "szczescie", x = 10 }, { min = 20, co = "skrzynka", x = 2 }, { min = 30, co = "rybki", x = 12 } }
 D.kody = { MEOW = { rybki = 500 }, ROOMBA = { szczescie = 10 }, KING = { skrzynka = 1 } } :: { [string]: { [string]: number } }
 

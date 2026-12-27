@@ -3,7 +3,7 @@
 -- Tor: p = postęp (0 = start, 236 = Król), b = bok. Serwer woła krok(dt) 10 razy na sekundę i zbiera b.zd (zdarzenia).
 local D = require("./Dane")
 local T = D.TOR
-local min, max, abs, sqrt, floor = math.min, math.max, math.abs, math.sqrt, math.floor
+local min, max, abs, sqrt, floor, cos = math.min, math.max, math.abs, math.sqrt, math.floor, math.cos
 local B = {}
 B.__index = B
 
@@ -14,12 +14,18 @@ local S = B.S
 ------------------------------------------------------------------ siła etapu
 function B.skala(etap: number)
 	local n, z = etap - 1, D.SKALA
-	local pozno = max(0, etap - 10) -- drugi świat rośnie wolniej na bazę, ale zaczyna wyżej
+	local pozno = max(0, etap - 10) -- od drugiego świata bazy rosną wolniej, ale zaczynają wyżej
 	return {
 		hp = z.hp * z.hpX ^ (n - pozno) * (if pozno > 0 then z.hpSwiat * z.hpX2 ^ (pozno - 1) else 1),
 		sila = z.sila * z.silaX ^ n,
 		rybki = z.ryb * z.rybX ^ n,
 	}
+end
+-- cena jednego kubka z półki zależy od tego, jak daleko gracz doszedł, więc zawsze kosztuje tyle samo grania
+function B.cenaPolki(rekord: number): number
+	local c = B.skala(min(D.OSTATNI, max(1, rekord))).rybki * D.POLKA.cena
+	local z = 10 ^ max(0, floor(math.log10(c)) - 1)
+	return floor(c / z + 0.5) * z
 end
 function B.opis(etap: number)
 	local i = (etap - 1) % #D.etapy + 1
@@ -32,9 +38,9 @@ function B.graty(etap: number)
 	local l, z = {}, etap * 7919 + 17
 	local function los() z = z * 16807 % 2147483647; return z / 2147483647 end
 	for _ = 1, 4 do los() end
-	local opis, swiat = B.opis(etap), floor((etap - 1) / #D.etapy) + 1
-	local rodzaje = D.GRATY[min(swiat, #D.GRATY)]
-	local koniec = if opis.boss == "krol" then T.baza - 32 else T.baza - 15
+	local opis = B.opis(etap)
+	local rodzaje = D.GRATY[min(D.swiat(etap), #D.GRATY)]
+	local koniec = if opis.boss and D.jak(opis.boss) == "krol" then T.baza - 32 else T.baza - 15
 	local p, ost = 24, 0
 	while p < koniec do
 		local wolne = true
@@ -67,8 +73,9 @@ function B.nowa(o)
 		talia = o.talia, sila = o.sila or 1, limit = o.limit or D.ARMIA0, regen = o.regen or D.ENERGIA.regen,
 		energia = D.ENERGIA.start, szal = 0, szalT = 0,
 		koty = {}, wrogowie = {}, budynki = {}, pociski = {}, bohaterowie = {}, zd = {}, traf = {},
-		id = 0, rzad = 1, fala = {}, razemHp = 0, zadane = 0, rybki = 0, wyslane = 0, polegle = 0, cel = nil, celT = 0,
+		id = 0, rzad = 1, fala = {}, razemHp = 0, zadane = 0, rybki = 0, wyslane = 0, polegle = 0, zbite = 0, rozbite = 0, szalow = 0, cel = nil, celT = 0,
 		kropka = nil, stop = 0, -- stop: zatrzymany czas wież (Galaxy Cat)
+		kaluze = {}, -- plamy pasty do zębów: { p, b, r, t }
 		graty = B.graty(o.etap), gratow = 0, seria = 0, seriaT = 0, seriaMaks = 0, zloty = nil,
 	}, B)
 	b.gratow = #b.graty
@@ -84,10 +91,10 @@ function B.nowa(o)
 		end
 	end
 	b.ostatni = #opis.rzedy + 1
-	if opis.boss == "krol" then
+	if opis.boss and D.jak(opis.boss) == "krol" then
 		b.ostatni = #opis.rzedy
 		for _, x in b.budynki do
-			if x.typ == "krol" then x.p = T.baza - 14 end
+			if x.jak == "krol" then x.p = T.baza - 14 end
 		end
 	else
 		b:budynek("baza", T.baza, 0, b.ostatni)
@@ -106,7 +113,7 @@ end
 function B:budynek(typ, p, bok, rzad)
 	local d = D.budynki[typ]
 	local hp = d.hp * self.sk.hp
-	local x = { id = self:nr(), typ = typ, p = p, b = bok, r = d.r, hp = hp, max = hp, sila = d.sila * self.sk.sila, co = d.co, zasieg = d.zasieg, rzad = rzad, cd = 1 + self.los() * 1.2, ogl = 0, bud = true, faza = nil, ft = 0 }
+	local x = { id = self:nr(), typ = typ, jak = D.jak(typ), p = p, b = bok, r = d.r, hp = hp, max = hp, sila = d.sila * self.sk.sila, co = d.co, zasieg = d.zasieg, rzad = rzad, cd = 1 + self.los() * 1.2, ogl = 0, bud = true, faza = nil, ft = 0 }
 	table.insert(self.budynki, x)
 	self.razemHp += hp
 	return x
@@ -156,7 +163,11 @@ end
 function B:szalStart()
 	if self.szal < 100 or self.szalT > 0 or self.koniec then return false end
 	self.szal, self.szalT = 0, 6
-	for _, k in self.koty do k.ogl, k.strach = 0, 0 end
+	self.szalow += 1
+	for _, k in self.koty do
+		k.ogl, k.strach = 0, 0
+		if k.banka then self:pekaBanka(k) end
+	end
 	self:zdarz("szal")
 	return true
 end
@@ -177,6 +188,7 @@ function B:zbij(p: number, bok: number, r: number): number
 				g.padl = true
 				n += 1
 				self.gratow -= 1
+				self.rozbite += 1
 				self.rybki += self.sk.rybki * 0.1 / #self.graty
 				self.szal = min(100, self.szal + 0.7)
 				self:seriaPlus(1)
@@ -195,7 +207,7 @@ end
 ------------------------------------------------------------------ obrażenia
 function B:rani(x, ile, kryt)
 	if x.hp <= 0 or self.koniec then return 0 end
-	if x.typ == "krol" then ile *= if x.faza == "kaszel" then 2 else 1 end
+	if x.jak == "krol" then ile *= if x.faza == "kaszel" then 2 else 1 end
 	ile = min(ile, x.hp)
 	x.hp -= ile
 	local t = self.traf[x.id]
@@ -219,6 +231,7 @@ function B:rani(x, ile, kryt)
 end
 function B:padl(x)
 	self:zdarz("runelo", x.id)
+	self.zbite += 1
 	self:seriaPlus(5)
 	self:zbij(x.p, x.b, 17)
 	self.energia = min(D.ENERGIA.max, self.energia + D.ENERGIA.zaWieze)
@@ -226,7 +239,7 @@ function B:padl(x)
 	local zywe = false
 	for _, y in self.budynki do
 		if y.rzad == self.rzad and y.hp > 0 then zywe = true end
-		if x.typ == "blizniak" and y ~= x and y.typ == "blizniak" and y.hp > 0 then
+		if x.jak == "blizniak" and y ~= x and y.jak == "blizniak" and y.hp > 0 then
 			y.co *= 0.55
 			y.faza = "zly"
 			self:zdarz("zly", y.id)
@@ -249,11 +262,30 @@ function B:oslona(k)
 	end
 	return false
 end
--- rodzaj: "woda", "tost", "ogorek", "para", "kurz" (z daleka) albo "lapa" (z bliska)
+-- bańka: kot wisi w niej i nic nie robi, ale nic też go nie rani; pęka po czasie, od strzału albo od ciosu gracza
+function B:wBanke(k, czas)
+	if k.banka or k.lotT or k.hp <= 0 or self.szalT > 0 or k.kot == "snorkel" then return end
+	k.banka = czas
+	self:zdarz("banka", k.id, czas)
+end
+function B:pekaBanka(k, gracz)
+	k.banka, k.stan = nil, S.bieg
+	self:zdarz("pekla", k.id, gracz)
+	if gracz then
+		self:seriaPlus(2)
+		self.rybki += self.sk.rybki * 0.008
+		self.szal = min(100, self.szal + 1.5)
+		self:blisko(self.wrogowie, k.p, k.b, 8, function(w) w.ogl = 1; self:rani(w, k.dmg * 3) end)
+	end
+end
+-- rodzaj: "woda", "tost", "ogorek", "para", "kurz", "rolka", "pasta" (z daleka) albo "lapa" (z bliska)
+local MOKRE = { woda = true, para = true, pasta = true }
 function B:raniKota(k, ile, rodzaj, od)
 	if k.hp <= 0 then return end
+	if k.banka then self:pekaBanka(k); return end
 	if rodzaj ~= "lapa" then
-		if k.kot == "ghost" and self.los() < 0.5 then self:zdarz("unik", k.id); return end
+		if (k.kot == "ghost" and self.los() < 0.5) or (k.kot == "donut" and self.los() < 0.4) then self:zdarz("unik", k.id); return end
+		if k.kot == "snorkel" and MOKRE[rodzaj] then return end
 		if k.kot == "box" then ile *= 0.6 end
 		if k.kot == "cone" and od and od.hp > 0 then self:rani(od, ile * 0.3 + k.dmg * 0.4) end
 		if (rodzaj == "woda" or rodzaj == "para") and self:oslona(k) then ile *= 0.35 end
@@ -262,6 +294,12 @@ function B:raniKota(k, ile, rodzaj, od)
 	end
 	k.hp -= ile
 	if k.hp <= 0 then
+		-- taco: raz na bitwę wstaje jak gdyby nigdy nic
+		if k.kot == "taco" and not k.wrocil then
+			k.wrocil, k.hp, k.p = true, k.max * 0.6, max(T.start, k.p - 6)
+			self:zdarz("taco", k.id)
+			return
+		end
 		for _, a in self.koty do
 			if a.kot == "angel" and a.hp > 0 and (a.zycia or 3) > 0 and k ~= a then
 				a.zycia = (a.zycia or 3) - 1
@@ -274,7 +312,7 @@ function B:raniKota(k, ile, rodzaj, od)
 	end
 end
 function B:pchnij(k, dp, db)
-	if self.szalT > 0 then return end
+	if self.szalT > 0 or k.kot == "snorkel" then return end
 	local w = if k.d.ciezki then 0.25 else 1
 	k.p = max(0, k.p + dp * w)
 	k.b = min(T.bok, max(-T.bok, k.b + (db or 0) * w))
@@ -311,16 +349,63 @@ function B:raniBohatera(h, ile)
 		self:zdarz("ko", h.uid)
 	end
 end
+-- przedmiot w łapie: co któryś celny cios robi coś po swojemu (b, bohater, trafiony cel, obrażenia)
+local function wDol(y, ile: number) y.ogl = max(y.ogl, if y.jak == "krol" then ile * 0.35 else ile) end
+local RZECZ = {
+	spoon = { 4, function(b, _, x, ile) b:rani(x, ile * 2, true); return x.p, x.b end },
+	-- kapeć odbija się do następnego celu
+	slipper = { 2, function(b, h, x, ile)
+		local naj, o = nil, 36
+		for _, y in b.budynki do
+			if y ~= x and y.hp > 0 and y.rzad <= b.rzad then local q = b:doBudynku(h, y); if q < o then naj, o = y, q end end
+		end
+		for _, w in b.wrogowie do
+			if w ~= x and w.hp > 0 then local q = sqrt((w.p - h.p) ^ 2 + (w.b - h.b) ^ 2); if q < o then naj, o = w, q end end
+		end
+		if not naj then return nil end
+		b:rani(naj, ile * 0.8)
+		return naj.p, naj.b
+	end },
+	duck = { 5, function(b, h)
+		local n = 0
+		for _, y in b.budynki do if y.hp > 0 and y.rzad <= b.rzad + 1 and b:doBudynku(h, y) < 32 then wDol(y, 1.2); n += 1 end end
+		return if n > 0 then h.p else nil, h.b
+	end },
+	fish = { 3, function(b, h, x)
+		wDol(x, 1)
+		b:blisko(b.wrogowie, h.p, h.b, 14, function(w) w.ogl = 1; w.p = min(T.baza, w.p + 5) end)
+		return x.p, x.b
+	end },
+	laser = { 6, function(b, h, _, ile)
+		for _, y in b.budynki do if y.hp > 0 and y.rzad <= b.rzad and y.p > h.p - 4 and abs(y.b - h.b) < 11 then b:rani(y, ile * 2) end end
+		for _, w in b.wrogowie do if w.hp > 0 and w.p > h.p - 4 and abs(w.b - h.b) < 6 then b:rani(w, ile * 2) end end
+		return h.p + 60, h.b
+	end },
+	opener = { 12, function(b, h)
+		if #b.talia == 0 then return nil end
+		local k = b:wstawKota(b.talia[floor(b.los() * #b.talia) + 1], max(0, h.p - 3), h.b + 3)
+		if not k then return nil end
+		return k.p, k.b
+	end },
+	dot = { 8, function(b, h)
+		for _, y in b.budynki do if y.hp > 0 and y.rzad <= b.rzad + 1 then wDol(y, 2.5) end end
+		return h.p + 14, h.b
+	end },
+}
 -- cios bohatera: wszystko, co stoi blisko; zwraca liczbę trafionych
 function B:cios(uid, mnoznik)
 	local h = self.bohaterowie[uid]
 	if not h or h.ko > 0 or self.koniec then return 0 end
 	local ile, n, naj, najO = h.dmg * (mnoznik or 1), 0, nil, math.huge
-	h.licz += 1
+	local ostW
+	for _, k in self.koty do
+		if k.banka and (k.p - h.p) ^ 2 + (k.b - h.b) ^ 2 < 150 then self:pekaBanka(k, true); n += 1 end
+	end
 	for _, w in self.wrogowie do
 		if w.hp > 0 and (w.p - h.p) ^ 2 + (w.b - h.b) ^ 2 < (D.BOHATER.zasieg + w.r) ^ 2 then
 			self:rani(w, ile)
 			w.p = min(T.baza, w.p + 2.2)
+			ostW = w
 			n += 1
 		end
 	end
@@ -337,6 +422,14 @@ function B:cios(uid, mnoznik)
 		n += 1
 	end
 	if n > 0 then self:seriaPlus(1) end
+	local rz, cel = h.rzecz and RZECZ[h.rzecz], naj or ostW
+	if rz and cel and not self.koniec then
+		h.licz += 1
+		if h.licz % (D.probaRzeczy or rz[1]) == 0 then
+			local p, bok = rz[2](self, h, cel, ile)
+			if p then self:zdarz("rzecz", uid, h.rzecz, p, bok) end
+		end
+	end
 	n += self:zbij(h.p, h.b, 7.5)
 	local z = self.zloty
 	if z and not z.padl and (z.p - h.p) ^ 2 + (z.b - h.b) ^ 2 < 100 then
@@ -350,8 +443,8 @@ function B:cios(uid, mnoznik)
 	return n
 end
 function B:doBudynku(k, x)
-	if x.typ == "baza" or x.typ == "krol" then
-		local bok = max(0, abs(k.b - x.b) - (if x.typ == "baza" then 13 else 8))
+	if x.jak == "baza" or x.jak == "krol" then
+		local bok = max(0, abs(k.b - x.b) - (if x.jak == "baza" then 13 else 8))
 		return max(0, sqrt((k.p - x.p) ^ 2 + bok * bok) - x.r)
 	end
 	return max(0, sqrt((k.p - x.p) ^ 2 + (k.b - x.b) ^ 2) - x.r)
@@ -413,7 +506,7 @@ MOCE.blackhole = function(b, k)
 	if not x or b:doBudynku(k, x) > 30 then return 0.6 end
 	b:zdarz("dziura", k.id, x.p, x.b)
 	b:pocisk(1, function()
-		b:rani(x, x.max * (if x.typ == "krol" then 0.06 else 0.22) + k.dmg * 3, true)
+		b:rani(x, x.max * (if x.jak == "krol" then 0.06 else 0.22) + k.dmg * 3, true)
 		b:blisko(b.wrogowie, x.p, x.b, 40, function(w) b:rani(w, w.max) end)
 	end)
 	return 8
@@ -430,6 +523,66 @@ MOCE.dragon = function(b, k)
 	b:blisko(b.wrogowie, k.p + 9, k.b, 14, function(w) b:rani(w, k.dmg * 2.2); n += 1 end)
 	if n > 0 then b:zdarz("ogien", k.id); return 3 end
 	return 0.4
+end
+
+-- syrena: najbliższa wieża zasypia; bossów usypia tylko na chwilę
+MOCE.mermaid = function(b, k)
+	local x = b:celBudynek(k)
+	if not x or b:doBudynku(k, x) > 30 or x.jak == "baza" or x.faza == "ssie" or x.faza == "wdech" then return 0.5 end
+	local czas = if x.jak == "krol" then 1 elseif x.jak == "blizniak" then 1.8 else 3
+	x.sen = max(x.sen or 0, czas)
+	b:zdarz("spiew", k.id, x.id, czas)
+	return 5
+end
+-- rekin: połyka najbliższego potwora w całości i trochę się leczy
+MOCE.shark = function(b, k)
+	local naj, o = nil, 15
+	for _, w in b.wrogowie do
+		if w.hp > 0 then
+			local q = sqrt((w.p - k.p) ^ 2 + (w.b - k.b) ^ 2)
+			if q < o then naj, o = w, q end
+		end
+	end
+	if not naj then return 0.3 end
+	b:zdarz("chaps", k.id, naj.id)
+	b:rani(naj, naj.hp)
+	k.hp = min(k.max, k.hp + k.max * 0.12)
+	return 2.2
+end
+-- tryton: fala idzie przez tor w stronę bazy, bije wieże po kolei i zmiata potwory oraz pastę
+MOCE.triton = function(b, k)
+	local x = b:celBudynek(k)
+	if not x or b:doBudynku(k, x) > 46 then return 0.6 end
+	local p0, czas = k.p + 5, 1.3
+	b:zdarz("fala", k.id, p0, czas)
+	local byly = {}
+	for i = 1, 13 do
+		b:pocisk(0.35 + i * 0.1, function()
+			local front = p0 + i * 6
+			for _, y in b.budynki do
+				if y.hp > 0 and y.rzad <= b.rzad + 1 and not byly[y] and y.p - y.r < front then byly[y] = true; b:rani(y, k.dmg * 4.5, true) end
+			end
+			for _, w in b.wrogowie do
+				if w.hp > 0 and not byly[w] and w.p > p0 - 4 and w.p < front + 3 then byly[w] = true; w.p = min(T.baza, w.p + 14); w.ogl = 1.2; b:rani(w, k.dmg * 4) end
+			end
+			for j = #b.kaluze, 1, -1 do if b.kaluze[j].p < front then b.kaluze[j].t = 0 end end
+		end)
+	end
+	return 7
+end
+-- tort: przyjęcie dla wszystkich dookoła
+MOCE.cake = function(b, k)
+	local n = 0
+	b:blisko(b.koty, k.p, k.b, 30, function(o)
+		o.impreza = 4
+		o.strach, o.ogl = 0, 0
+		o.hp = min(o.max, o.hp + o.max * 0.1)
+		if o.banka then b:pekaBanka(o) end
+		n += 1
+	end)
+	if n < 2 then k.impreza = 0; return 1 end
+	b:zdarz("impreza", k.id, k.p, k.b)
+	return 6.5
 end
 
 function B:celBudynek(k)
@@ -453,6 +606,19 @@ function B:krokKota(k, dt, szybciej)
 		if k.lotT <= 0 then k.lotT = nil; k.stan = S.bieg end
 		return
 	end
+	if k.banka then
+		k.banka -= dt
+		k.stan = S.ogluszony
+		if k.banka <= 0 then self:pekaBanka(k) end
+		return
+	end
+	if k.niesie then -- fala Króla Sedesa niesie kota w stronę startu
+		k.niesie -= dt
+		k.stan = S.ogluszony
+		k.p = max(0, k.p - (if d.ciezki then 9 else 36) * dt)
+		if k.niesie <= 0 then k.niesie = nil end
+		return
+	end
 	if k.ogl > 0 then k.ogl -= dt; k.stan = S.ogluszony; return end
 	if k.strach > 0 then
 		k.strach -= dt
@@ -460,7 +626,13 @@ function B:krokKota(k, dt, szybciej)
 		k.p = max(0, k.p - d.pred * 0.9 * dt)
 		return
 	end
+	if k.impreza and k.impreza > 0 then k.impreza -= dt; szybciej *= 1.5 end
 	local pred = d.pred * szybciej * (if self.szalT > 0 then 1.7 else 1)
+	if self.kaluze[1] and not d.lata and self.szalT <= 0 and k.kot ~= "snorkel" then
+		for _, q in self.kaluze do
+			if (q.p - k.p) ^ 2 + (q.b - k.b) ^ 2 < q.r * q.r then pred *= if d.ciezki then 0.55 else 0.2; break end
+		end
+	end
 	if k.kropkaT and k.kropkaT > 0 and self.kropka then
 		k.kropkaT -= dt
 		k.stan = S.kropka
@@ -520,6 +692,9 @@ function B:krokKota(k, dt, szybciej)
 				k.hp = 0
 			else
 				self:rani(cel, ile, kryt)
+				if k.kot == "towel" and not cel.bud and cel.hp > 0 then cel.p = min(T.baza, cel.p + 8); cel.ogl = max(cel.ogl, 0.5)
+				elseif k.kot == "pizza" and cel.bud then cel.ser = 4
+				elseif k.kot == "tuna" then self:placi(k) end
 				if d.rola == "giant" then
 					self:blisko(self.wrogowie, k.p, k.b, 9, function(w) if w ~= cel then self:rani(w, ile * 0.7) end end)
 				end
@@ -528,12 +703,21 @@ function B:krokKota(k, dt, szybciej)
 	else
 		k.stan = S.bieg
 		local x, y = cel.p - k.p, cel.b - k.b
-		if cel.typ == "baza" or cel.typ == "krol" then y *= 0.25 end
+		if cel.jak == "baza" or cel.jak == "krol" then y *= 0.25 end
 		local o = max(0.01, sqrt(x * x + y * y))
 		k.p += x / o * pred * dt
 		k.b += y / o * pred * dt
 	end
 	if d.id == "loaf" and k.stan == S.cios then k.hp = min(k.max, k.hp + k.max * 0.02 * dt) end
+end
+-- złoty tuńczyk: każdy cios to rybki, razem najwyżej tyle, ile daje cała baza
+function B:placi(k)
+	local reszta = self.sk.rybki - (self.tunczyk or 0)
+	if reszta <= 0 then return end
+	local ile = min(reszta, self.sk.rybki * 0.03)
+	self.tunczyk = (self.tunczyk or 0) + ile
+	self.rybki += ile
+	self:zdarz("placi", k.id, ile)
 end
 function B:dyskoteka(k)
 	for _, u in self.koty do
@@ -547,7 +731,7 @@ function B:krokPotwora(w, dt)
 	if w.ogl > 0 then w.ogl -= dt; w.stan = S.ogluszony; return end
 	local cel, odl = nil, 16
 	for _, k in self.koty do
-		if k.hp > 0 and not k.d.lata then
+		if k.hp > 0 and not k.d.lata and not k.banka then
 			local o = sqrt((w.p - k.p) ^ 2 + (w.b - k.b) ^ 2)
 			if o < odl then cel, odl = k, o end
 		end
@@ -586,7 +770,7 @@ end
 function B:celStrzalu(x)
 	local naj, ocena = nil, math.huge
 	for _, k in self.koty do
-		if k.hp > 0 then
+		if k.hp > 0 and not k.banka then
 			local o = sqrt((x.p - k.p) ^ 2 + (x.b - k.b) ^ 2)
 			if o < x.zasieg then
 				if k.kot == "knight" then o -= 1000 end
@@ -625,9 +809,9 @@ end
 STRZAL.toster = function(b, x)
 	local c = b:celStrzalu(x)
 	if not c then return false end
-	for i = 1, (if x.typ == "blizniak" then 2 else 1) do
+	for i = 1, (if x.jak == "blizniak" then 2 else 1) do
 		local p, bok = c.p + b.los() * 6 - 3, c.b + b.los() * 8 - 4
-		b:zdarz("strzal", x.id, "tost", p, bok, 0.95 + i * 0.12)
+		b:zdarz("strzal", x.id, if x.typ == "pralka" then "skarpeta" else "tost", p, bok, 0.95 + i * 0.12)
 		b:pocisk(0.95 + i * 0.12, function() b:obszar(p, bok, 7, x.sila, "tost", x) end)
 	end
 	return true
@@ -669,7 +853,10 @@ STRZAL.wiatrak = function(b, x)
 		b:pocisk(0.45 + i * 0.13, function()
 			if x.hp <= 0 then return end
 			for _, k in b.koty do
-				if k.hp > 0 and k.p < x.p + 4 and x.p - k.p < x.zasieg and not b:oslona(k) then b:pchnij(k, -2.7, 0) end
+				if k.hp > 0 and not k.banka and k.p < x.p + 4 and x.p - k.p < x.zasieg and not b:oslona(k) then
+					b:pchnij(k, -2.7, 0)
+					if x.typ == "suszarka" then b:raniKota(k, x.sila * 0.35, "para", x) end
+				end
 			end
 		end)
 	end
@@ -680,24 +867,99 @@ STRZAL.czajnik = function(b, x)
 	b:blisko(b.koty, x.p, x.b, x.zasieg, function() jest = true end)
 	for _, h in b.bohaterowie do if h.jest and h.ko <= 0 and (h.p - x.p) ^ 2 + (h.b - x.b) ^ 2 < x.zasieg ^ 2 then jest = true end end
 	if not jest then return false end
-	b:zdarz("strzal", x.id, "para", x.p, x.b, 1.6)
+	b:zdarz("strzal", x.id, if x.typ == "prysznic" then "deszcz" else "para", x.p, x.b, 1.6)
 	for i = 1, 4 do
 		b:pocisk(0.5 + i * 0.27, function() if x.hp > 0 then b:obszar(x.p - 4, x.b, x.zasieg - 3, x.sila, "para", x) end end)
 	end
 	return true
 end
--- Król: pluje kurzem, co jakiś czas wciąga wszystko przed sobą, a potem kaszle i wtedy boli go podwójnie
+-- maszyna do baniek: do trzech kotów naraz; ciężkie przebijają bańkę samym ciężarem, kaktus kolcami
+STRZAL.banki = function(b, x)
+	local l = {}
+	for _, k in b.koty do
+		if k.hp > 0 and not k.banka and not k.lotT and x.p - k.p < x.zasieg and x.p - k.p > -8 then table.insert(l, k) end
+	end
+	if #l == 0 or b.szalT > 0 then
+		local c = b:celStrzalu(x)
+		if not c or not c.uid then return false end
+		b:zdarz("strzal", x.id, "banka", c.p, c.b, 0.7, -c.uid)
+		b:pocisk(0.7, function() b:raniBohatera(c, x.sila) end)
+		return true
+	end
+	for i = 1, min(3, #l) do
+		local k = table.remove(l, floor(b.los() * #l) + 1)
+		local lot = 0.45 + i * 0.16 + abs(x.p - k.p) / 75
+		b:zdarz("strzal", x.id, "banka", k.p, k.b, lot, k.id)
+		b:pocisk(lot, function()
+			if k.hp <= 0 or k.banka then return end
+			if k.d.ciezki or k.kot == "cactus" then b:zdarz("pekla", k.id); b:raniKota(k, x.sila, "woda", x) else b:wBanke(k, 3.2) end
+		end)
+	end
+	return true
+end
+-- rolka papieru: toczy się przez cały tor jak kula do kręgli
+STRZAL.rolka = function(b, x)
+	local c = b:celStrzalu(x)
+	if not c then return false end
+	local droga, czas = min(x.p - 2, 64), 1.7
+	local bok, byly = min(T.bok - 3, max(3 - T.bok, c.b)), {}
+	b:zdarz("strzal", x.id, "rolka", x.p - droga, bok, czas)
+	for i = 1, 16 do
+		b:pocisk(0.3 + (czas - 0.3) * i / 16, function()
+			b:obszar(x.p - 4 - (droga - 4) * i / 16, bok, 5.4, 0, "rolka", x, function(k)
+				if byly[k] then return end
+				byly[k] = true
+				b:raniKota(k, x.sila, "rolka", x)
+				if not k.d.lata and b.szalT <= 0 then k.ogl = max(k.ogl, if k.d.ciezki then 0.35 else 1.1) end
+			end)
+			for _, h in b.bohaterowie do
+				if h.jest and not byly[h] and (h.p - (x.p - 4 - (droga - 4) * i / 16)) ^ 2 + (h.b - bok) ^ 2 < 30 then byly[h] = true; b:raniBohatera(h, x.sila) end
+			end
+		end)
+	end
+	return true
+end
+-- pasta do zębów: kleks zostaje na podłodze i kotom kleją się łapy
+STRZAL.pasta = function(b, x)
+	local c = b:celStrzalu(x)
+	if not c then return false end
+	local p, bok = min(x.p - 8, c.p + 3), c.b
+	b:zdarz("strzal", x.id, "pasta", p, bok, 0.85)
+	b:pocisk(0.85, function()
+		b:obszar(p, bok, 8, x.sila, "pasta", x)
+		table.insert(b.kaluze, { p = p, b = bok, r = 8.5, t = 4.2 })
+	end)
+	return true
+end
+-- Król: pluje kurzem (Król Sedes kaczkami), co jakiś czas wciąga wszystko przed sobą, a potem kaszle i wtedy boli go podwójnie
 STRZAL.krol = function(b, x)
 	local c = b:celStrzalu(x)
 	if not c then return false end
 	for i = -1, 1 do
 		local p, bok = c.p + b.los() * 6 - 3, min(T.bok, max(-T.bok, c.b + i * 9))
-		b:zdarz("strzal", x.id, "kurz", p, bok, 0.8)
+		b:zdarz("strzal", x.id, if x.typ == "tron" then "kaczka" else "kurz", p, bok, 0.8)
 		b:pocisk(0.8, function() b:obszar(p, bok, 5.5, x.sila, "kurz", x) end)
 	end
 	return true
 end
+-- powódź po zapchaniu: fala idzie przez tor i niesie koty z powrotem; parasol chroni
+function B:powodz(x)
+	self:zdarz("powodz", x.id, 1.7)
+	local byly = {}
+	for i = 1, 17 do
+		self:pocisk(i * 0.1, function()
+			local front = x.p - 6 - i * 6
+			for _, k in self.koty do
+				if k.hp > 0 and not byly[k] and not k.banka and not k.d.lata and k.p > front - 2 and k.p < front + 10 then
+					byly[k] = true
+					if self.szalT <= 0 and k.kot ~= "snorkel" and not self:oslona(k) then k.niesie = 0.75 end
+				end
+			end
+		end)
+	end
+end
 function B:krokKrola(x, dt)
+	local tron = x.typ == "tron"
 	x.ft -= dt
 	if not x.faza then
 		if not x.start then x.start = true; x.ft = 7 end
@@ -710,10 +972,12 @@ function B:krokKrola(x, dt)
 		self:zdarz("krol", "ssie", 2.6)
 	elseif x.faza == "ssie" then
 		for _, k in self.koty do
-			if k.hp > 0 and x.p - k.p < 70 and self.szalT <= 0 then
+			if k.hp > 0 and not k.banka and x.p - k.p < 70 and self.szalT <= 0 then
 				k.stan = S.wciagany
 				k.p += (if k.d.ciezki then 3 else 21) * dt
 				k.b += (x.b - k.b) * 0.9 * dt
+				-- wir Króla Sedesa: koty krążą, zanim wpadną
+				if tron and not k.d.ciezki then k.b = min(T.bok, max(-T.bok, k.b + cos(self.t * 6 + k.id) * 34 * dt)) end
 				if x.p - k.p < x.r + 1.5 and not k.d.ciezki then
 					k.hp = 0
 					self.polegle += 1
@@ -728,7 +992,8 @@ function B:krokKrola(x, dt)
 	elseif x.faza == "kaszel" and x.ft <= 0 then
 		x.faza, x.ft = nil, 8
 		self:zdarz("krol", "wraca", 8)
-		for i = 1, 3 do self:wstawPotwora("kurz", x.p - 12, (i - 2) * 8) end
+		for i = 1, 3 do self:wstawPotwora(if tron then "kaczuszka" else "kurz", x.p - 12, (i - 2) * 8) end
+		if tron then self:powodz(x) end
 	end
 end
 
@@ -746,6 +1011,11 @@ function B:krok(dt)
 		self.kropka.t -= dt
 		self.kropka.b += (if self.kropka.b > 0 then -1 else 1) * 0
 		if self.kropka.t <= 0 then self.kropka = nil end
+	end
+	for i = #self.kaluze, 1, -1 do
+		local q = self.kaluze[i]
+		q.t -= dt
+		if q.t <= 0 then table.remove(self.kaluze, i) end
 	end
 	-- pociski w drodze
 	for i = #self.pociski, 1, -1 do
@@ -770,11 +1040,14 @@ function B:krok(dt)
 	if self.stop <= 0 then
 		for _, x in self.budynki do
 			if x.hp > 0 and x.rzad <= self.rzad + 1 then
-				if x.typ == "krol" then self:krokKrola(x, dt) end
-				if x.ogl > 0 then x.ogl -= dt
-				elseif STRZAL[x.typ] and x.faza ~= "wdech" and x.faza ~= "ssie" and x.faza ~= "kaszel" then
-					x.cd -= dt
-					if x.cd <= 0 then x.cd = if STRZAL[x.typ](self, x) then x.co else 0.3 end
+				local strzal = STRZAL[x.typ] or STRZAL[x.jak]
+				if x.jak == "krol" then self:krokKrola(x, dt) end
+				if x.ser and x.ser > 0 then x.ser -= dt end
+				if x.sen and x.sen > 0 then x.sen -= dt
+				elseif x.ogl > 0 then x.ogl -= dt
+				elseif strzal and x.faza ~= "wdech" and x.faza ~= "ssie" and x.faza ~= "kaszel" then
+					x.cd -= dt * (if x.ser and x.ser > 0 then 0.5 else 1)
+					if x.cd <= 0 then x.cd = if strzal(self, x) then x.co else 0.3 end
 				end
 			end
 			if self.koniec then return end

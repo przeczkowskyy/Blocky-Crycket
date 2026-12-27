@@ -22,6 +22,14 @@ local RODZAJE = {
 	platki = { s = 0.42, pyl = "pop", kolor = hex("#FFD27A"), dzwiek = "szelest", tempo = 0.95 },
 	puszka_psia = { s = 0.4, pyl = "trafienie", dzwiek = "puszka", tempo = 1.3 },
 	duck = { s = 0.9, pyl = "banka", dzwiek = "boing", tempo = 1.6 },
+	-- łazienka
+	mydelniczka = { s = 0.46, pyl = "banki", dzwiek = "plusk", tempo = 1.4 },
+	rolka_papieru = { s = 0.44, pyl = "pop", kolor = Color3.new(1, 1, 1), dzwiek = "szelest", tempo = 1 },
+	szampon = { s = 0.42, pyl = "banki", kolor = hex("#FF9ECF"), dzwiek = "plusk", tempo = 0.9 },
+	kula = { s = 0.44, pyl = "banki", kolor = hex("#B58CFF"), dzwiek = "para", tempo = 1.3 },
+	krem = { s = 0.42, pyl = "pop", kolor = hex("#FFF3F7"), dzwiek = "plucie", tempo = 1.2 },
+	zel = { s = 0.42, pyl = "banki", kolor = hex("#7FE3FF"), dzwiek = "plusk", tempo = 1.2 },
+	kubek_szczotek = { s = 0.44, pyl = "gwiazdki", dzwiek = "lup", tempo = 1.6 },
 }
 local ZWYKLY = { s = 0.42, pyl = "pop", dzwiek = "pop", tempo = 1 }
 local TEKSTY = { "OOPS!", "NOT ME!", "SORRY!", "NOT SORRY!", "CRASH!", "CLINK!", "IT FELL!", "BONK!", "WHO DID THAT?", "YEET!" }

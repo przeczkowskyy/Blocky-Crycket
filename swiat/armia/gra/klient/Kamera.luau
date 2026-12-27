@@ -20,6 +20,11 @@ function K.ustaw(tryb: string, scena)
 	local c = workspace.CurrentCamera
 	K.tryb, K.scena = tryb, scena
 	if tryb == "dom" then
+		-- kamera domu bierze kierunek z ostatniego kadru, a po tańcu zwycięzców patrzyła tyłem do toru
+		if c.CameraType ~= Enum.CameraType.Custom then
+			local q = c.CFrame.Position
+			c.CFrame = CFrame.lookAt(q, q + Vector3.new(0, -0.36, -1))
+		end
 		c.CameraType = Enum.CameraType.Custom
 		local p = game:GetService("Players").LocalPlayer
 		local h = p.Character and p.Character:FindFirstChildOfClass("Humanoid")
