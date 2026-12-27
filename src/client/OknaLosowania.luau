@@ -465,6 +465,43 @@ local function wierszKarty(parent: GuiObject, l: any, y: number, h: number, z: n
 	end
 end
 
+-- Paweł 27.12 („popraw karty”): pasek jak na karcie przedmiotu — plakietka i skrót z lewej, liczba i ikonka
+-- z prawej, wszystko na jednej osi; przy jednej lub dwóch statystykach wiersze są większe (L.karta, duze)
+function M.wierszStatystyki(ocena: string?, skrot: string, liczba: string, wy: any): any
+	return { zbuduj = function(row: Frame, h: number)
+		local z = row.ZIndex + 1
+		local pas = new("Frame", { Name = "Pasek", BackgroundColor3 = Color3.fromHex("DCEEFF"), BorderSizePixel = 0,
+			Size = UDim2.fromScale(1, 1), ZIndex = z }, row)
+		new("UICorner", { CornerRadius = UDim.new(0, math.floor(h * 0.24)) }, pas)
+		local lewy, SRODEK_L = math.floor(h * 0.14), Vector2.new(0, 0.5)
+		local pl = Kit.Kuznia.Ocena and Kit.Kuznia.Ocena[ocena or ""]
+		if pl then
+			local hp = math.floor(h * 0.72)
+			local wp = math.floor(hp * pl[2] / pl[3])
+			new("ImageLabel", { Name = "Ocena", BackgroundTransparency = 1, Image = pl[1], ScaleType = Enum.ScaleType.Fit,
+				AnchorPoint = SRODEK_L, Position = UDim2.new(0, lewy, 0.5, 0), Size = UDim2.fromOffset(wp, hp), ZIndex = z + 1 }, pas)
+			lewy += wp + math.floor(h * 0.14)
+		end
+		local px = math.floor(h * 0.5)
+		local szer = math.ceil(TextService:GetTextSize(skrot, px, Enum.Font.FredokaOne, Vector2.new(1000, 1000)).X) + 6
+		Rama.tresc(pas, skrot, { Name = "Skrot", AnchorPoint = SRODEK_L, Position = UDim2.new(0, lewy, 0.5, 0), Size = UDim2.new(0, szer, 0.8, 0),
+			TextXAlignment = Enum.TextXAlignment.Left, ZIndex = z + 1 }, px)
+		lewy += szer + math.floor(h * 0.14)
+		local prawy = math.floor(h * 0.16)
+		if wy and wy.obraz then
+			local ik = math.floor(h * 0.7)
+			new("ImageLabel", { Name = "Ikona", BackgroundTransparency = 1, Image = wy.obraz, ImageRectOffset = wy.wycinek, ImageRectSize = wy.rozmiar,
+				ScaleType = Enum.ScaleType.Fit, AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.new(1, -prawy, 0.5, 0),
+				Size = UDim2.fromOffset(ik, ik), ZIndex = z + 1 }, pas)
+			prawy += ik + math.floor(h * 0.12)
+		end
+		-- LuckiestGuy siedzi w linii odrobinę wyżej niż Fredoka
+		Rama.napis(pas, liczba, { Name = "Liczba", AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.new(1, -prawy, 0.54, 0),
+			Size = UDim2.new(1, -(lewy + prawy), 0.8, 0), TextXAlignment = Enum.TextXAlignment.Right, ZIndex = z + 1 },
+			math.floor(h * 0.58), math.max(1.5, h * 0.045))
+	end }
+end
+
 function M.karta(warstwa: GuiObject, _plytaImg: any, dane: any, onClose: (() -> ())?)
 	-- Paweł 10.12: karty wyniku „cieńsze lekko, nie takie grube” — węższa płyta (było 600) i cieńsze obwódki
 	local W, H = 560, 820
@@ -478,7 +515,10 @@ function M.karta(warstwa: GuiObject, _plytaImg: any, dane: any, onClose: (() -> 
 	local LX = if tel then 275 else W / 2 -- środek ramki przedmiotu i OK
 	local RX = if tel then 785 else W / 2 -- środek nazwy, pigułki i karty statystyk
 	local RW = if tel then 480 else W - 70 -- szerokość karty statystyk
-	local POLE_Y, POLE_H = if tel then 196 else 500, if tel then 318 else 188
+	-- kuźnia, cztery i więcej statystyk na komputerze: mniejsza ramka przedmiotu, wyższe pole, wiersze zostają czytelne
+	local ciasno = dane.duze and not tel and #dane.linie >= 4
+	local RAMKA = if ciasno then 220 else 300
+	local POLE_Y, POLE_H = if tel then 196 elseif ciasno then 404 else 500, if tel then 318 elseif ciasno then 284 else 188
 	local dim, card = M.okienko(warstwa, W, H, { ramka = 0.62 })
 	local kolor: Color3 = dane.kolor or Color3.new(1, 1, 1)
 	local promienie = new("ImageLabel", { BackgroundTransparency = 1, Image = Kit.Kuznia.Promienie[1], ImageColor3 = kolor:Lerp(Color3.new(1, 1, 1), 0.3),
@@ -487,7 +527,7 @@ function M.karta(warstwa: GuiObject, _plytaImg: any, dane: any, onClose: (() -> 
 	TS:Create(promienie, TweenInfo.new(14, Enum.EasingStyle.Linear, Enum.EasingDirection.InOut, -1), { Rotation = 360 }):Play()
 	-- przedmiot „wypada” w ramce swojej rzadkości: ramka wjeżdża z obrotem i rośnie
 	local tile = M.ramkaPrzedmiotu(card, dane.rzadkosc, kolor, dane.ikona, { AnchorPoint = Vector2.new(0.5, 0.5),
-		Position = UDim2.fromOffset(LX, if tel then 245 else 205), Size = UDim2.fromOffset(300, 300), ZIndex = 52 })
+		Position = UDim2.fromOffset(LX, if tel then 245 elseif ciasno then 160 else 205), Size = UDim2.fromOffset(RAMKA, RAMKA), ZIndex = 52 })
 	local tsc = new("UIScale", { Scale = 0.3 }, tile)
 	tile.Rotation = -25
 	TS:Create(tsc, TweenInfo.new(0.5, Enum.EasingStyle.Back, Enum.EasingDirection.Out), { Scale = 1 }):Play()
@@ -495,22 +535,22 @@ function M.karta(warstwa: GuiObject, _plytaImg: any, dane: any, onClose: (() -> 
 	if dane.nowy then
 		local N = Kit.Kuznia.Naklejka
 		local znak = new("ImageLabel", { BackgroundTransparency = 1, Image = N[1], ScaleType = Enum.ScaleType.Fit, AnchorPoint = Vector2.new(0.5, 0.5),
-			Position = UDim2.fromOffset(LX + 150, if tel then 110 else 70), Size = UDim2.fromOffset(170, 112), Rotation = 4, ZIndex = 55 }, card)
+			Position = UDim2.fromOffset(LX + RAMKA / 2, if tel then 110 else 70), Size = UDim2.fromOffset(170, 112), Rotation = 4, ZIndex = 55 }, card)
 		Rama.napis(znak, "NEW!", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.47), Size = UDim2.fromScale(0.72, 0.5),
 			Rotation = 8, ZIndex = 56 }, 40, 3)
 		local zs = new("UIScale", { Scale = 0 }, znak)
 		TS:Create(zs, TweenInfo.new(0.35, Enum.EasingStyle.Back, Enum.EasingDirection.Out, 0, false, 0.45), { Scale = 1 }):Play()
 	end
-	Rama.napis(card, dane.nazwa or "", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(RX, if tel then 92 else 405),
+	Rama.napis(card, dane.nazwa or "", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(RX, if tel then 92 elseif ciasno then 312 else 405),
 		Size = UDim2.fromOffset(if tel then RW else W - 80, 64), TextColor3 = kolor:Lerp(Color3.new(1, 1, 1), 0.2), ZIndex = 52 }, 58, 4.5)
-	M.pigulkaKolor(card, string.upper(dane.podtytul or ""), kolor, { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(RX, if tel then 154 else 466),
+	M.pigulkaKolor(card, string.upper(dane.podtytul or ""), kolor, { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(RX, if tel then 154 elseif ciasno then 370 else 466),
 		Size = UDim2.fromOffset(if tel then 400 else 340, if tel then 50 else 42), ZIndex = 52 }, if tel then 30 else 24)
 	local pole = M.bialaKarta(card, { AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.fromOffset(RX, POLE_Y), Size = UDim2.fromOffset(RW, POLE_H), ZIndex = 52 }, 0.32)
 	local n = #dane.linie
 	if n == 1 and type(dane.linie[1]) == "string" then
 		wierszKarty(pole, dane.linie[1], 30, POLE_H - 60, 53)
 	else
-		local h = math.min(if tel then 58 else 50, (POLE_H - 28) / math.max(n, 1))
+		local h = math.min(if dane.duze then (if n <= 1 then 92 else 74) elseif tel then 58 else 50, (POLE_H - 28) / math.max(n, 1))
 		local gora = (POLE_H - n * h) / 2
 		for i, l in ipairs(dane.linie) do
 			wierszKarty(pole, l, gora + (i - 1) * h + h * 0.06, h * 0.88, 53)

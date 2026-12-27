@@ -5,6 +5,7 @@
     python -B tools/proba_tab_i_helmow.py <folder wyników POZA repo> [--studio <id>]
     python -B tools/proba_tab_i_helmow.py <folder> --helmy <id,id,...> [--rasa Goblin]    (same hełmy, bez prób Tab)
       + --probnik <plik.json>  [[hex, …], …] — kulki w tych barwach w świetle gry („*hex” = świecące), zrzut „probnik”
+      + --komplet            do hełmu reszta zestawu; --tekstury <barwy_zbroi.json>  nowe palety zbroi tylko w tym Play
       + --z-klata            do hełmu napierśnik z tego samego zestawu (czy barwy pasują)
 
   T01 lista graczy Robloxa ukryta (Tab wolny), na przycisku EQUIPMENT klawisz „TAB”, napis ≥ 10 px (zrzut t1)
@@ -228,11 +229,22 @@ def main():
                 time.sleep(4)
             luau(LP + 'lp:SetAttribute("Race", "%s") lp.PlayerGui.HUD.Enabled = false return "ok"' % rasa, "Client")
             time.sleep(1.5)
+            if "--tekstury" in argv:
+                st = json.load(open(argv[argv.index("--tekstury") + 1], encoding="utf-8"))
+                print("tekstury:", luau(H + '''local z = H:JSONDecode([==[%s]==]) local n = 0
+for _, d in game.ReplicatedStorage.ZbrojeKota:GetDescendants() do local t = d:IsA("MeshPart") and z[string.match(d.TextureID, "%%d+") or ""]
+if t then d.TextureID = "rbxassetid://" .. t n += 1 end end
+local l = {} for _, t in z do table.insert(l, "rbxassetid://" .. t) end -- wynik PreloadAsync dla samych id bywa błędny: liczy się zdjęcie
+game:GetService("ContentProvider"):PreloadAsync(l) return tostring(n)''' % json.dumps({k: v["nowa"] for k, v in st.items()}), "Client"))
             bez = js(UBIERZ % ("", "-"), "Client")
             brak, uszy_zle, zakrywa, stoi = [], [], [], []
             for i in lista:
                 ubior = i + "," + i[:-5] + "_klata" if "--z-klata" in argv and i.endswith("_helm") else i
+                if "--komplet" in argv:
+                    ubior = ",".join(q["id"] for q in Z.opis_zestawu(HI.HELMY[i][0])["przedmioty"])
                 w = js(UBIERZ % (ubior, i), "Client")
+                if "--komplet" in argv:
+                    time.sleep(4)                           # świeże tekstury dochodzą po chwili
                 if not w["siatki"]:
                     brak.append(i)
                 if i in ruchome:

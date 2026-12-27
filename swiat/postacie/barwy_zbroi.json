@@ -1,0 +1,365 @@
+{
+ "99184064690563": {
+  "rzeczy": [
+   "bagno_flisak_klata"
+  ],
+  "nowa": "73179832515079"
+ },
+ "70682003897687": {
+  "rzeczy": [
+   "bagno_flisak_buty",
+   "bagno_flisak_pas"
+  ],
+  "nowa": "129606012653371"
+ },
+ "116344712644499": {
+  "rzeczy": [
+   "bagno_klodoklap_klata"
+  ],
+  "nowa": "116028967335489"
+ },
+ "140669641897190": {
+  "rzeczy": [
+   "bagno_klodoklap_buty",
+   "bagno_klodoklap_pas",
+   "bagno_klodoklap_rekawice"
+  ],
+  "nowa": "100123042095903"
+ },
+ "91578007404697": {
+  "rzeczy": [
+   "bagno_trzcinowy_klata"
+  ],
+  "nowa": "106391061757492"
+ },
+ "98102189626919": {
+  "rzeczy": [
+   "bagno_trzcinowy_buty",
+   "bagno_trzcinowy_pas",
+   "bagno_trzcinowy_rekawice"
+  ],
+  "nowa": "115283487964918"
+ },
+ "120294310669689": {
+  "rzeczy": [
+   "bagno_wedkarz_pas",
+   "bagno_wedkarz_rekawice"
+  ],
+  "nowa": "138267422693829"
+ },
+ "135140193796038": {
+  "rzeczy": [
+   "dzungla_ananas_klata"
+  ],
+  "nowa": "72497510855249"
+ },
+ "101536846313572": {
+  "rzeczy": [
+   "dzungla_ananas_buty",
+   "dzungla_ananas_pas"
+  ],
+  "nowa": "119684386536377"
+ },
+ "80320102352270": {
+  "rzeczy": [
+   "dzungla_influencer_klata"
+  ],
+  "nowa": "73059493309630"
+ },
+ "104441792464899": {
+  "rzeczy": [
+   "dzungla_influencer_pas"
+  ],
+  "nowa": "91537844581449"
+ },
+ "93039330786256": {
+  "rzeczy": [
+   "dzungla_kaplan_slonca_klata"
+  ],
+  "nowa": "127701063355610"
+ },
+ "100338363155056": {
+  "rzeczy": [
+   "dzungla_kaplan_slonca_buty",
+   "dzungla_kaplan_slonca_pas",
+   "dzungla_kaplan_slonca_rekawice"
+  ],
+  "nowa": "70740790755232"
+ },
+ "113898172821273": {
+  "rzeczy": [
+   "dzungla_kokos_klata"
+  ],
+  "nowa": "130498216993034"
+ },
+ "76167095325389": {
+  "rzeczy": [
+   "dzungla_kokos_buty",
+   "dzungla_kokos_pas",
+   "dzungla_kokos_rekawice"
+  ],
+  "nowa": "71190021502002"
+ },
+ "80782115785026": {
+  "rzeczy": [
+   "dzungla_pirat_klata"
+  ],
+  "nowa": "128965381544273"
+ },
+ "77930409145417": {
+  "rzeczy": [
+   "dzungla_pirat_buty",
+   "dzungla_pirat_pas",
+   "dzungla_pirat_rekawice"
+  ],
+  "nowa": "85011885013510"
+ },
+ "125956330346348": {
+  "rzeczy": [
+   "dzungla_poszukiwacz_klata"
+  ],
+  "nowa": "74907823704148"
+ },
+ "76536830813877": {
+  "rzeczy": [
+   "dzungla_poszukiwacz_buty",
+   "dzungla_poszukiwacz_pas"
+  ],
+  "nowa": "127024003018652"
+ },
+ "107727092991824": {
+  "rzeczy": [
+   "dzungla_straznik_slonca_buty",
+   "dzungla_straznik_slonca_klata",
+   "dzungla_straznik_slonca_pas",
+   "dzungla_straznik_slonca_rekawice"
+  ],
+  "nowa": "113467808988366"
+ },
+ "122971647561442": {
+  "rzeczy": [
+   "dzungla_turysta_klata"
+  ],
+  "nowa": "108141261602825"
+ },
+ "112378125994548": {
+  "rzeczy": [
+   "dzungla_turysta_buty",
+   "dzungla_turysta_pas",
+   "dzungla_turysta_rekawice"
+  ],
+  "nowa": "131223782456501"
+ },
+ "131443392117646": {
+  "rzeczy": [
+   "dzungla_wrozbita_klata"
+  ],
+  "nowa": "127103113459252"
+ },
+ "101162402886116": {
+  "rzeczy": [
+   "dzungla_wrozbita_buty",
+   "dzungla_wrozbita_pas",
+   "dzungla_wrozbita_rekawice"
+  ],
+  "nowa": "100366552335927"
+ },
+ "125213128265713": {
+  "rzeczy": [
+   "las_legenda_jelen_buty",
+   "las_legenda_jelen_klata",
+   "las_legenda_jelen_pas",
+   "las_legenda_jelen_rekawice"
+  ],
+  "nowa": "113589996678837"
+ },
+ "70686922493663": {
+  "rzeczy": [
+   "kot_rycerz_giermek_zbroja"
+  ],
+  "nowa": "80610452210653"
+ },
+ "79121139393353": {
+  "rzeczy": [
+   "kot_rycerz_giermek_buty",
+   "kot_rycerz_giermek_pas",
+   "kot_rycerz_giermek_rekawice"
+  ],
+  "nowa": "124970424058389"
+ },
+ "72925039680480": {
+  "rzeczy": [
+   "legenda_jaguar_klata"
+  ],
+  "nowa": "74826637477348"
+ },
+ "83335985060135": {
+  "rzeczy": [
+   "legenda_jaguar_buty",
+   "legenda_jaguar_pas",
+   "legenda_jaguar_rekawice"
+  ],
+  "nowa": "98618286728586"
+ },
+ "82169118777731": {
+  "rzeczy": [
+   "legenda_kaplan_zacmienia_klata"
+  ],
+  "nowa": "111105808859198"
+ },
+ "107003703504498": {
+  "rzeczy": [
+   "legenda_kaplan_zacmienia_buty",
+   "legenda_kaplan_zacmienia_pas",
+   "legenda_kaplan_zacmienia_rekawice"
+  ],
+  "nowa": "118360131177257"
+ },
+ "78981190123679": {
+  "rzeczy": [
+   "pustynia_epik_piaskowir_buty",
+   "pustynia_epik_piaskowir_klata",
+   "pustynia_epik_piaskowir_pas",
+   "pustynia_epik_piaskowir_rekawice"
+  ],
+  "nowa": "140541753577078"
+ },
+ "129210726681279": {
+  "rzeczy": [
+   "pustynia_epik_skarabeusz_buty",
+   "pustynia_epik_skarabeusz_klata",
+   "pustynia_epik_skarabeusz_pas",
+   "pustynia_epik_skarabeusz_rekawice"
+  ],
+  "nowa": "72049390377950"
+ },
+ "100169451704581": {
+  "rzeczy": [
+   "pustynia_legenda_faraon_buty",
+   "pustynia_legenda_faraon_klata",
+   "pustynia_legenda_faraon_pas",
+   "pustynia_legenda_faraon_rekawice"
+  ],
+  "nowa": "122603945777437"
+ },
+ "77833589140642": {
+  "rzeczy": [
+   "pustynia_legenda_klepsydra_buty",
+   "pustynia_legenda_klepsydra_klata",
+   "pustynia_legenda_klepsydra_pas",
+   "pustynia_legenda_klepsydra_rekawice"
+  ],
+  "nowa": "72181528723237"
+ },
+ "129660156025980": {
+  "rzeczy": [
+   "pustynia_legenda_sfinks_buty",
+   "pustynia_legenda_sfinks_klata",
+   "pustynia_legenda_sfinks_pas",
+   "pustynia_legenda_sfinks_rekawice"
+  ],
+  "nowa": "118545977500129"
+ },
+ "73190424471999": {
+  "rzeczy": [
+   "pustynia_rzadki_astronom_buty",
+   "pustynia_rzadki_astronom_klata",
+   "pustynia_rzadki_astronom_pas",
+   "pustynia_rzadki_astronom_rekawice"
+  ],
+  "nowa": "133019807991988"
+ },
+ "94650178207812": {
+  "rzeczy": [
+   "pustynia_rzadki_karawana_buty",
+   "pustynia_rzadki_karawana_klata",
+   "pustynia_rzadki_karawana_pas",
+   "pustynia_rzadki_karawana_rekawice"
+  ],
+  "nowa": "125616038737824"
+ },
+ "118504175211945": {
+  "rzeczy": [
+   "pustynia_rzadki_wydmy_buty",
+   "pustynia_rzadki_wydmy_klata",
+   "pustynia_rzadki_wydmy_pas",
+   "pustynia_rzadki_wydmy_rekawice"
+  ],
+  "nowa": "126564473702869"
+ },
+ "81203299578416": {
+  "rzeczy": [
+   "pustynia_zwykly_daktyle_buty",
+   "pustynia_zwykly_daktyle_klata",
+   "pustynia_zwykly_daktyle_pas",
+   "pustynia_zwykly_daktyle_rekawice"
+  ],
+  "nowa": "100855224631747"
+ },
+ "115697819358055": {
+  "rzeczy": [
+   "pustynia_zwykly_latawiec_buty",
+   "pustynia_zwykly_latawiec_klata",
+   "pustynia_zwykly_latawiec_pas",
+   "pustynia_zwykly_latawiec_rekawice"
+  ],
+  "nowa": "91311449246850"
+ },
+ "115502910481806": {
+  "rzeczy": [
+   "pustynia_zwykly_piaskownica_buty",
+   "pustynia_zwykly_piaskownica_klata",
+   "pustynia_zwykly_piaskownica_pas"
+  ],
+  "nowa": "71907304440703"
+ },
+ "117950737708945": {
+  "rzeczy": [
+   "pustynia_zwykly_plazowicz_buty",
+   "pustynia_zwykly_plazowicz_klata",
+   "pustynia_zwykly_plazowicz_rekawice"
+  ],
+  "nowa": "89108048605184"
+ },
+ "110895848852131": {
+  "rzeczy": [
+   "pustynia_zwykly_zaklinacz_buty",
+   "pustynia_zwykly_zaklinacz_klata",
+   "pustynia_zwykly_zaklinacz_pas",
+   "pustynia_zwykly_zaklinacz_rekawice"
+  ],
+  "nowa": "129666211020407"
+ },
+ "132962913961399": {
+  "rzeczy": [
+   "sala_mag_klata",
+   "sala_mag_pas",
+   "sala_mag_rekawice"
+  ],
+  "nowa": "124793382296740"
+ },
+ "125259778600675": {
+  "rzeczy": [
+   "sala_wojownik_buty",
+   "sala_wojownik_klata",
+   "sala_wojownik_pas",
+   "sala_wojownik_rekawice"
+  ],
+  "nowa": "115609420060088"
+ },
+ "95782467671995": {
+  "rzeczy": [
+   "sala_zwiadowca_buty",
+   "sala_zwiadowca_klata",
+   "sala_zwiadowca_pas",
+   "sala_zwiadowca_rekawice"
+  ],
+  "nowa": "114422058406945"
+ },
+ "88281597347211": {
+  "rzeczy": [
+   "unique_smok_rekawice"
+  ],
+  "nowa": "75859725126961"
+ }
+}

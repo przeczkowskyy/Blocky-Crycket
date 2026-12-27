@@ -6,6 +6,14 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-27 22:35 · Claude Code u Pawła (kolory zbroi i karta wyniku kuźni; w Studio, bez publikacji)
+- **Paweł na czacie:** „To popraw zbroje jescze tylko szybko i lecimy dalej”, potem „dodaj te zbroje i popraw karty”.
+- **Kolory zbroi:** 34 zestawy mają ciepłe złoto i piasek takie jak ich hełmy. Zmieniło się 48 obrazków z kolorami w 123 częściach, kształty bez zmian. Zbroje spoza tych zestawów zostały po staremu.
+- **Karta wyniku kuźni:** każda statystyka ma własny pasek: ocena i skrót po lewej, liczba i ikonka po prawej. Karty z biżuterii i zaklęć bez zmian.
+- **Sprawdzone w Play:** 33 z 34 zestawów na kocie-człowieku (zestaw jaguara zasłoniło okno nagród), karta z 1, 2, 3 i 5 statystykami, układ telefonu z 1 i 5, jedno prawdziwe kucie. Niesprawdzone: inne rasy i prawdziwy telefon.
+- **Uwaga:** gracze zobaczą to dopiero w następnej wersji, opublikowana 2438 tego nie ma. Po ponownym wstawieniu zbroi do Studio trzeba powtórzyć `barwy_zbroi.py podmien`.
+- **Pliki:** `swiat/postacie/barwy_zbroi.py`, `swiat/postacie/barwy_zbroi.json`, `src/client/OknaLosowania.luau`, `src/client/OknoKuzniClient.client.luau`, `tools/proba_tab_i_helmow.py`, [[Zadania]].
+
 ## 2026-12-27 22:25 · Claude Code u Karola (CatCraftia otwarta dla graczy 16+; w grze nic się nie zmieniło)
 - **Otwarcie:** gra jest publiczna od 22:04, w wersji 2438. Wchodzą gracze od 16 lat ze sprawdzonym wiekiem.
 - **Droga do młodszych graczy:** ankieta treści, tożsamość właściciela, weryfikacja dwuetapowa i zwrotna opłata 1000 R$ są zrobione (zrzut Karola). Brakuje 100 zaangażowanych graczy 16+, na razie jest ich 0. Płatnego przyspieszenia za 50 000 R$ nie polecam.
