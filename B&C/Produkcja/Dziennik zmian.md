@@ -6,6 +6,15 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-27 15:53 · Claude Code u Pawła (cieplejsze złoto i piasek na 34 nakryciach głowy, przygaszony księżyc ninja)
+- **Paweł na czacie:** „Popraw to żeby było dobrze”, po uwadze, że w grze złoto wychodzi oliwkowe, a piasek szary.
+- **Pomiar w Play:** światło gry przepuszcza 0,43 czerwieni, 0,80 zieleni i 1,07 błękitu z barwy modelu. Stąd oliwka i szarość.
+- **Zmiana:** 34 nakrycia z barwami przeliczonymi pod to światło. Bryły bez zmian. W hełmie ninja sierp cieńszy, z większym wycięciem i ciemniejszym świeceniem.
+- **Sprawdzone w Play na człowieku:** 35 z 35 zakłada się, uszy wracają, gromy i szal się ruszają, konsola czysta. Zdjęcia: `barwy_35_w_grze.jpg`.
+- **Zostaje:** napierśniki i reszta zbroi mają dawne, oliwkowe złoto (widać u Kapłana Słońca).
+- **Wersja testerów (2424) bez zmian**, nowe barwy pójdą z następną publikacją. Poprzednie zasoby są w `zbroje_gladkie_zasoby.json`.
+- **Pliki:** `swiat/postacie/helmy_swiatlo.py`, `helmy_ikony.py`, `helmy_ikony_3_unique.py`, `tools/proba_tab_i_helmow.py` (opcje `--probnik`, `--z-klata`), [[Zadania]].
+
 ## 2026-12-27 15:16 · Claude Code u Karola (Kocia armia: wersja 108, 50 baz, dziesięciu bossów, tryb bez końca, zakupy za Robuxy; w Blocky & Crycket nic się nie zmieniło)
 - **Zlecenie Karola po graniu (D-359):** nowy wygląd, różne role kotów, więcej bossów, Robuxy i coś po zakończeniu gry.
 - **Wygląd:** ramki z kartonu, taśmy i przyciski z uszami. Dwa arkusze z Higgsfield, 1,5 kredytu.

@@ -4,8 +4,8 @@
   "unique_ninja_helm": {
     "etap": "zasob",
     "plik": "swiat/postacie/wynik/_zgodnosc_z_ikonami/modele/unique_ninja_helm.glb",
-    "sha256": "7253b28281cd7ae701a64b3e9708f663eaa4a67e71434b8dcc57b200929bc8bf",
-    "czas": "2026-12-27 11:02",
+    "sha256": "7792b113bccd22dcfe69d4c837f3adab92bedef2758b35371aaa51921d25140b",
+    "czas": "2026-12-27 15:46",
     "poprzednie": [
       {
         "etap": "zasob",
@@ -34,10 +34,30 @@
         "asset": "81644749459412",
         "moderacja": "Approved",
         "use": true
+      },
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/_zgodnosc_z_ikonami/modele/unique_ninja_helm.glb",
+        "sha256": "7253b28281cd7ae701a64b3e9708f663eaa4a67e71434b8dcc57b200929bc8bf",
+        "czas": "2026-12-27 11:02",
+        "operacja": "c3c13498-aa99-4640-adc0-a24b64dba8c3",
+        "asset": "92269755089097",
+        "moderacja": "Approved",
+        "use": true
+      },
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/_zgodnosc_z_ikonami/modele/unique_ninja_helm.glb",
+        "sha256": "12db98eafb2ab532a8c04038ff88df60ca29adc9971fd67739717a59d7f3bdf4",
+        "czas": "2026-12-27 15:38",
+        "operacja": "0a83d679-1f1d-4d0e-aecd-f47a39703f82",
+        "asset": "128040540716965",
+        "moderacja": "Approved",
+        "use": true
       }
     ],
-    "operacja": "c3c13498-aa99-4640-adc0-a24b64dba8c3",
-    "asset": "92269755089097",
+    "operacja": "88244f2c-62ad-42ab-a392-092242cfaa6b",
+    "asset": "77056617981953",
     "moderacja": "Approved",
     "use": true
   },
@@ -466,8 +486,8 @@
   "legenda_jaguar_helm": {
     "etap": "zasob",
     "plik": "swiat/postacie/wynik/_zgodnosc_z_ikonami/modele/legenda_jaguar_helm.glb",
-    "sha256": "c23075319dee3e0863d3db334a3b16e5c30b93fccb1f28f969f43b4c1f08315e",
-    "czas": "2026-12-27 10:59",
+    "sha256": "b0b2ee5f04c7c1d4a786105462418d9d22edaad1311ebf696f524c56b382de64",
+    "czas": "2026-12-27 15:42",
     "poprzednie": [
       {
         "etap": "zasob",
@@ -477,10 +497,20 @@
         "operacja": "d1d20285-672a-43b0-852d-8590e1bc99be",
         "asset": "127334437955251",
         "moderacja": "Approved"
+      },
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/_zgodnosc_z_ikonami/modele/legenda_jaguar_helm.glb",
+        "sha256": "c23075319dee3e0863d3db334a3b16e5c30b93fccb1f28f969f43b4c1f08315e",
+        "czas": "2026-12-27 10:59",
+        "operacja": "03be341e-7e7e-4205-a0f2-9c8ed66bac8f",
+        "asset": "110896177530516",
+        "moderacja": "Approved",
+        "use": true
       }
     ],
-    "operacja": "03be341e-7e7e-4205-a0f2-9c8ed66bac8f",
-    "asset": "110896177530516",
+    "operacja": "6b0422d7-5aa9-4274-bb67-a318555d37ba",
+    "asset": "127684434256985",
     "moderacja": "Approved",
     "use": true
   },
@@ -544,8 +574,8 @@
   "legenda_kaplan_zacmienia_helm": {
     "etap": "zasob",
     "plik": "swiat/postacie/wynik/_zgodnosc_z_ikonami/modele/legenda_kaplan_zacmienia_helm.glb",
-    "sha256": "ed39ed97884618bf9d5a0d3b8f87710535eeab52e2f0313dac957f490d1dbc00",
-    "czas": "2026-12-27 10:59",
+    "sha256": "3b99d7742b8ec3f27078284a73245737eb002472c7aac8f589529937fb4361ae",
+    "czas": "2026-12-27 15:42",
     "poprzednie": [
       {
         "etap": "zasob",
@@ -555,10 +585,20 @@
         "operacja": "1181fa95-4042-4aa0-b5aa-1079b02d83d8",
         "asset": "108483061146008",
         "moderacja": "Approved"
+      },
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/_zgodnosc_z_ikonami/modele/legenda_kaplan_zacmienia_helm.glb",
+        "sha256": "ed39ed97884618bf9d5a0d3b8f87710535eeab52e2f0313dac957f490d1dbc00",
+        "czas": "2026-12-27 10:59",
+        "operacja": "20ebe9d8-b074-426a-bc07-23e3c9f6d86b",
+        "asset": "137443118968264",
+        "moderacja": "Approved",
+        "use": true
       }
     ],
-    "operacja": "20ebe9d8-b074-426a-bc07-23e3c9f6d86b",
-    "asset": "137443118968264",
+    "operacja": "ed606ca7-02e5-4886-9c3b-5e1a91cdf764",
+    "asset": "133064170843435",
     "moderacja": "Approved",
     "use": true
   },
@@ -613,8 +653,8 @@
   "unique_smok_helm": {
     "etap": "zasob",
     "plik": "swiat/postacie/wynik/_zgodnosc_z_ikonami/modele/unique_smok_helm.glb",
-    "sha256": "ab27738cc7ac21a0a897a30a71cbdaa68663a9895bea7eeffe22e76073f70713",
-    "czas": "2026-12-27 11:02",
+    "sha256": "efb3162a1638aa9ccd3d09f64945b52b2cd6b577396fffa2dfad02d3527f7d4d",
+    "czas": "2026-12-27 15:44",
     "poprzednie": [
       {
         "etap": "zasob",
@@ -624,10 +664,20 @@
         "operacja": "cde698d0-c9c7-4a0e-ad90-1fd1855d962a",
         "asset": "120146138239074",
         "moderacja": "Approved"
+      },
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/_zgodnosc_z_ikonami/modele/unique_smok_helm.glb",
+        "sha256": "ab27738cc7ac21a0a897a30a71cbdaa68663a9895bea7eeffe22e76073f70713",
+        "czas": "2026-12-27 11:02",
+        "operacja": "82f6b406-afc4-491e-9b7f-aac08f7959d8",
+        "asset": "124982296262984",
+        "moderacja": "Approved",
+        "use": true
       }
     ],
-    "operacja": "82f6b406-afc4-491e-9b7f-aac08f7959d8",
-    "asset": "124982296262984",
+    "operacja": "6632d235-901b-4d86-998d-accc0672a13e",
+    "asset": "85217891500831",
     "moderacja": "Approved",
     "use": true
   },
@@ -691,8 +741,8 @@
   "bagno_flisak_helm": {
     "etap": "zasob",
     "plik": "swiat/postacie/wynik/_zgodnosc_z_ikonami/modele/bagno_flisak_helm.glb",
-    "sha256": "72ac060c689fab3e0a52f53e00c411cfb450e7c34dbc8a01f905342e8f6faa83",
-    "czas": "2026-12-27 01:38",
+    "sha256": "7f15fe6bc0f73f7f5c3c9038163eaa0267ae78c21938d16c636a780f12e083cb",
+    "czas": "2026-12-27 15:45",
     "poprzednie": [
       {
         "etap": "zasob",
@@ -702,10 +752,20 @@
         "operacja": "4a530ef2-58c0-4049-b9c3-77bd181236b4",
         "asset": "104788318320919",
         "moderacja": "Approved"
+      },
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/_zgodnosc_z_ikonami/modele/bagno_flisak_helm.glb",
+        "sha256": "72ac060c689fab3e0a52f53e00c411cfb450e7c34dbc8a01f905342e8f6faa83",
+        "czas": "2026-12-27 01:38",
+        "operacja": "9c39fad1-2cc9-43db-8c49-28915ad9e67e",
+        "asset": "87554818382027",
+        "moderacja": "Approved",
+        "use": true
       }
     ],
-    "operacja": "9c39fad1-2cc9-43db-8c49-28915ad9e67e",
-    "asset": "87554818382027",
+    "operacja": "3b55855f-5f22-40e6-8d75-c73c715f0486",
+    "asset": "125498228141494",
     "moderacja": "Approved",
     "use": true
   },
@@ -898,8 +958,8 @@
   "bagno_klodoklap_helm": {
     "etap": "zasob",
     "plik": "swiat/postacie/wynik/_zgodnosc_z_ikonami/modele/bagno_klodoklap_helm.glb",
-    "sha256": "0e779da0b7188a708b4d09cc0066bc1a549341b13913e298858991c84adb0f50",
-    "czas": "2026-12-27 11:00",
+    "sha256": "8ba42f642e38b6b71ebbc3ec9d23927a4226eec706220cb3d7c22deec73dca84",
+    "czas": "2026-12-27 15:43",
     "poprzednie": [
       {
         "etap": "zasob",
@@ -918,10 +978,20 @@
         "operacja": "d199f4e6-be5a-4d29-a89b-b293694c88c5",
         "asset": "123774810885568",
         "moderacja": "Approved"
+      },
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/_zgodnosc_z_ikonami/modele/bagno_klodoklap_helm.glb",
+        "sha256": "0e779da0b7188a708b4d09cc0066bc1a549341b13913e298858991c84adb0f50",
+        "czas": "2026-12-27 11:00",
+        "operacja": "6d70f373-ef56-4eb0-be76-9ec743a915df",
+        "asset": "132931651408198",
+        "moderacja": "Approved",
+        "use": true
       }
     ],
-    "operacja": "6d70f373-ef56-4eb0-be76-9ec743a915df",
-    "asset": "132931651408198",
+    "operacja": "1cc3d5d8-7585-4d4e-9037-b740b10737a2",
+    "asset": "105134230233768",
     "moderacja": "Approved",
     "use": true
   },
@@ -1055,8 +1125,8 @@
   "bagno_trzcinowy_helm": {
     "etap": "zasob",
     "plik": "swiat/postacie/wynik/_zgodnosc_z_ikonami/modele/bagno_trzcinowy_helm.glb",
-    "sha256": "e34539f3061db6539b512582b32e67421d3b44538e6be6a2048f2fb84240b383",
-    "czas": "2026-12-27 01:38",
+    "sha256": "ed87d77b090dbc5d676f96605592b09a8d81d61bd4a97817b02a2c274c773a9b",
+    "czas": "2026-12-27 15:45",
     "poprzednie": [
       {
         "etap": "zasob",
@@ -1075,10 +1145,20 @@
         "operacja": "26aa1449-e6e4-4217-9ad5-005374f706a9",
         "asset": "100365495504869",
         "moderacja": "Approved"
+      },
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/_zgodnosc_z_ikonami/modele/bagno_trzcinowy_helm.glb",
+        "sha256": "e34539f3061db6539b512582b32e67421d3b44538e6be6a2048f2fb84240b383",
+        "czas": "2026-12-27 01:38",
+        "operacja": "69864a2f-36ed-4cd8-a6a2-d64088d8db5b",
+        "asset": "71407915063565",
+        "moderacja": "Approved",
+        "use": true
       }
     ],
-    "operacja": "69864a2f-36ed-4cd8-a6a2-d64088d8db5b",
-    "asset": "71407915063565",
+    "operacja": "0bab2d30-7bdc-4045-87df-555a52edf658",
+    "asset": "114606727443138",
     "moderacja": "Approved",
     "use": true
   },
@@ -1290,8 +1370,8 @@
   "bagno_wedkarz_helm": {
     "etap": "zasob",
     "plik": "swiat/postacie/wynik/_zgodnosc_z_ikonami/modele/bagno_wedkarz_helm.glb",
-    "sha256": "4315828a828a3ff3949a59c9d8908b3b9eb9dccf5821ef87271102dfbb034105",
-    "czas": "2026-12-27 01:38",
+    "sha256": "59a2b9b2eae2598038fc4565460b7e29350a7eb8a73a1157dc3f2f05be317aff",
+    "czas": "2026-12-27 15:45",
     "poprzednie": [
       {
         "etap": "zasob",
@@ -1301,10 +1381,20 @@
         "operacja": "306e583f-9a2f-4bfc-af8b-f27736b8cbdb",
         "asset": "109397725643762",
         "moderacja": "Approved"
+      },
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/_zgodnosc_z_ikonami/modele/bagno_wedkarz_helm.glb",
+        "sha256": "4315828a828a3ff3949a59c9d8908b3b9eb9dccf5821ef87271102dfbb034105",
+        "czas": "2026-12-27 01:38",
+        "operacja": "c05010f7-507e-4585-adf9-b1e6eca548dd",
+        "asset": "71710041742259",
+        "moderacja": "Approved",
+        "use": true
       }
     ],
-    "operacja": "c05010f7-507e-4585-adf9-b1e6eca548dd",
-    "asset": "71710041742259",
+    "operacja": "b84e0117-2e14-4a88-bdcb-d86932fc21c8",
+    "asset": "117731657430013",
     "moderacja": "Approved",
     "use": true
   },
@@ -1586,8 +1676,8 @@
   "dzungla_turysta_helm": {
     "etap": "zasob",
     "plik": "swiat/postacie/wynik/_zgodnosc_z_ikonami/modele/dzungla_turysta_helm.glb",
-    "sha256": "3786550a2c780c8f469f7d6f54310a48cc5eb1cafe48e82c8c01471c9258c934",
-    "czas": "2026-12-27 11:01",
+    "sha256": "6d5151f4337e3db0f9f7879854bf9fc6a6dd9dfc7aca27f831d0d66cb60aabab",
+    "czas": "2026-12-27 15:43",
     "poprzednie": [
       {
         "etap": "zasob",
@@ -1597,10 +1687,30 @@
         "operacja": "83dbb1b6-cf42-490b-bae2-59ac85ff2ada",
         "asset": "110578781726659",
         "moderacja": "Approved"
+      },
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/_zgodnosc_z_ikonami/modele/dzungla_turysta_helm.glb",
+        "sha256": "3786550a2c780c8f469f7d6f54310a48cc5eb1cafe48e82c8c01471c9258c934",
+        "czas": "2026-12-27 11:01",
+        "operacja": "8e8cf954-388a-4e05-aa95-c5298f07c742",
+        "asset": "90913419602398",
+        "moderacja": "Approved",
+        "use": true
+      },
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/_zgodnosc_z_ikonami/modele/dzungla_turysta_helm.glb",
+        "sha256": "b4e8e272b4c4703e25d31e28f1e3e82bccd915314f4067e7f09a4f44363442d0",
+        "czas": "2026-12-27 15:38",
+        "operacja": "13346d1b-0320-4de8-a3b0-8f7aa9ea3703",
+        "asset": "91853837895819",
+        "moderacja": "Approved",
+        "use": true
       }
     ],
-    "operacja": "8e8cf954-388a-4e05-aa95-c5298f07c742",
-    "asset": "90913419602398",
+    "operacja": "8d127290-04f8-4f1d-a0ca-22fb17303156",
+    "asset": "102694557587757",
     "moderacja": "Approved",
     "use": true
   },
@@ -1655,8 +1765,8 @@
   "dzungla_ananas_helm": {
     "etap": "zasob",
     "plik": "swiat/postacie/wynik/_zgodnosc_z_ikonami/modele/dzungla_ananas_helm.glb",
-    "sha256": "f214b06c7cdeba0cf1e874257adc12b2caa02fc9eb0d8360006aaf39e9922e23",
-    "czas": "2026-12-27 11:01",
+    "sha256": "490af5431cbf9d9019446649d36ecbc0a110af15e528adac654477134c1c926c",
+    "czas": "2026-12-27 15:44",
     "poprzednie": [
       {
         "etap": "zasob",
@@ -1675,10 +1785,20 @@
         "operacja": "1080519e-7d79-4111-8060-acae5c109367",
         "asset": "109249601375050",
         "moderacja": "Approved"
+      },
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/_zgodnosc_z_ikonami/modele/dzungla_ananas_helm.glb",
+        "sha256": "f214b06c7cdeba0cf1e874257adc12b2caa02fc9eb0d8360006aaf39e9922e23",
+        "czas": "2026-12-27 11:01",
+        "operacja": "df0ef3f4-392e-46b1-ad0f-e000f78e15ae",
+        "asset": "87054113780646",
+        "moderacja": "Approved",
+        "use": true
       }
     ],
-    "operacja": "df0ef3f4-392e-46b1-ad0f-e000f78e15ae",
-    "asset": "87054113780646",
+    "operacja": "2d803837-d841-4cbc-962a-8bba2232bb5b",
+    "asset": "95869485811457",
     "moderacja": "Approved",
     "use": true
   },
@@ -1744,8 +1864,8 @@
   "dzungla_poszukiwacz_helm": {
     "etap": "zasob",
     "plik": "swiat/postacie/wynik/_zgodnosc_z_ikonami/modele/dzungla_poszukiwacz_helm.glb",
-    "sha256": "0573b5a6b3a966f55cb4ea6606cf00f00f6a6208c6abf1228568eecb428fef9e",
-    "czas": "2026-12-27 01:39",
+    "sha256": "f790656e0e8f1661b1e55e4cc3bd149301e54a37e728606b15c17fc916ba7e40",
+    "czas": "2026-12-27 15:45",
     "poprzednie": [
       {
         "etap": "zasob",
@@ -1755,10 +1875,20 @@
         "operacja": "b896961a-548c-4198-9145-4eb939294720",
         "asset": "72546462594270",
         "moderacja": "Approved"
+      },
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/_zgodnosc_z_ikonami/modele/dzungla_poszukiwacz_helm.glb",
+        "sha256": "0573b5a6b3a966f55cb4ea6606cf00f00f6a6208c6abf1228568eecb428fef9e",
+        "czas": "2026-12-27 01:39",
+        "operacja": "ac3f8b7a-19ad-4479-a01f-348d00db2786",
+        "asset": "103840234945894",
+        "moderacja": "Approved",
+        "use": true
       }
     ],
-    "operacja": "ac3f8b7a-19ad-4479-a01f-348d00db2786",
-    "asset": "103840234945894",
+    "operacja": "6ebd0068-355e-4d3c-a8b6-f48a7cada69b",
+    "asset": "128892297003924",
     "moderacja": "Approved",
     "use": true
   },
@@ -1813,8 +1943,8 @@
   "dzungla_influencer_helm": {
     "etap": "zasob",
     "plik": "swiat/postacie/wynik/_zgodnosc_z_ikonami/modele/dzungla_influencer_helm.glb",
-    "sha256": "ec7b8cae70c3e8ed18a39f4f32662faa811787ad0564a884623d5e86c28c3a75",
-    "czas": "2026-12-27 01:39",
+    "sha256": "d652f7dc4e8e965594dc564c3916e163dff81f79dcb6bcb7663438ea591da924",
+    "czas": "2026-12-27 15:45",
     "poprzednie": [
       {
         "etap": "zasob",
@@ -1824,10 +1954,20 @@
         "operacja": "7d1b1fab-6a5b-44ab-ad48-8eadd0097a39",
         "asset": "118803958845221",
         "moderacja": "Approved"
+      },
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/_zgodnosc_z_ikonami/modele/dzungla_influencer_helm.glb",
+        "sha256": "ec7b8cae70c3e8ed18a39f4f32662faa811787ad0564a884623d5e86c28c3a75",
+        "czas": "2026-12-27 01:39",
+        "operacja": "8b1f19ed-253f-4daa-b283-f0f8e090e658",
+        "asset": "115327946096840",
+        "moderacja": "Approved",
+        "use": true
       }
     ],
-    "operacja": "8b1f19ed-253f-4daa-b283-f0f8e090e658",
-    "asset": "115327946096840",
+    "operacja": "d272a3da-66c6-48d4-aa9a-0520fed814ab",
+    "asset": "75589596347150",
     "moderacja": "Approved",
     "use": true
   },
@@ -1903,8 +2043,8 @@
   "dzungla_kokos_helm": {
     "etap": "zasob",
     "plik": "swiat/postacie/wynik/_zgodnosc_z_ikonami/modele/dzungla_kokos_helm.glb",
-    "sha256": "568f40ad0471b956cb91fc143b308befd622e2bd078d818fb079dd560cfd112c",
-    "czas": "2026-12-27 11:01",
+    "sha256": "0cc7a1d3c25518a6d03f30c0fad7ba7c7ac8602aecbc06dba875b6eaf3a4c5f0",
+    "czas": "2026-12-27 15:44",
     "poprzednie": [
       {
         "etap": "zasob",
@@ -1923,10 +2063,20 @@
         "operacja": "5a4a4f17-b034-4ad6-bb1b-31e4c37aa492",
         "asset": "133814198900274",
         "moderacja": "Approved"
+      },
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/_zgodnosc_z_ikonami/modele/dzungla_kokos_helm.glb",
+        "sha256": "568f40ad0471b956cb91fc143b308befd622e2bd078d818fb079dd560cfd112c",
+        "czas": "2026-12-27 11:01",
+        "operacja": "86f39c0f-5225-465a-a618-e6a32c6c6b5f",
+        "asset": "89951398075249",
+        "moderacja": "Approved",
+        "use": true
       }
     ],
-    "operacja": "86f39c0f-5225-465a-a618-e6a32c6c6b5f",
-    "asset": "89951398075249",
+    "operacja": "afb1630b-716d-4118-9572-02c4fe47f02c",
+    "asset": "125283488867679",
     "moderacja": "Approved",
     "use": true
   },
@@ -2001,8 +2151,8 @@
   "dzungla_wrozbita_helm": {
     "etap": "zasob",
     "plik": "swiat/postacie/wynik/_zgodnosc_z_ikonami/modele/dzungla_wrozbita_helm.glb",
-    "sha256": "276fc25b4a996c16e92d174e419688b6b50391ae875b65a3f50b969fa062e558",
-    "czas": "2026-12-27 11:01",
+    "sha256": "ac70e3fa6906f5dc8d145aa0769b6a60ef34cdcdc077ee6ce2f9b20f1cae1ed9",
+    "czas": "2026-12-27 15:44",
     "poprzednie": [
       {
         "etap": "zasob",
@@ -2021,10 +2171,20 @@
         "operacja": "280b697c-e93c-4acb-bce7-20dda2194c23",
         "asset": "104671599377085",
         "moderacja": "Approved"
+      },
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/_zgodnosc_z_ikonami/modele/dzungla_wrozbita_helm.glb",
+        "sha256": "276fc25b4a996c16e92d174e419688b6b50391ae875b65a3f50b969fa062e558",
+        "czas": "2026-12-27 11:01",
+        "operacja": "85689568-2025-4b4c-a2e0-f72ee0e3b970",
+        "asset": "82782313850417",
+        "moderacja": "Approved",
+        "use": true
       }
     ],
-    "operacja": "85689568-2025-4b4c-a2e0-f72ee0e3b970",
-    "asset": "82782313850417",
+    "operacja": "8082eaea-d034-4c08-a45e-6250dfe1a31a",
+    "asset": "101982692387574",
     "moderacja": "Approved",
     "use": true
   },
@@ -2101,8 +2261,8 @@
   "dzungla_kaplan_slonca_helm": {
     "etap": "zasob",
     "plik": "swiat/postacie/wynik/_zgodnosc_z_ikonami/modele/dzungla_kaplan_slonca_helm.glb",
-    "sha256": "263878281b689b35decfff782faf2de82c632e66ac4a3243ca45bd5c772db241",
-    "czas": "2026-12-27 11:00",
+    "sha256": "1c6f31a3c2b56f0f8c6979fb1a21f215848bad4478a1771ecc6673ee7fd5a3b0",
+    "czas": "2026-12-27 15:43",
     "poprzednie": [
       {
         "etap": "zasob",
@@ -2121,10 +2281,30 @@
         "operacja": "0631927c-1b5d-4b93-b28e-77ad0896e353",
         "asset": "128598522722768",
         "moderacja": "Approved"
+      },
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/_zgodnosc_z_ikonami/modele/dzungla_kaplan_slonca_helm.glb",
+        "sha256": "263878281b689b35decfff782faf2de82c632e66ac4a3243ca45bd5c772db241",
+        "czas": "2026-12-27 11:00",
+        "operacja": "46e77f25-b6b6-4532-9c92-b934e49f9735",
+        "asset": "104839217324492",
+        "moderacja": "Approved",
+        "use": true
+      },
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/_zgodnosc_z_ikonami/modele/dzungla_kaplan_slonca_helm.glb",
+        "sha256": "860e6fdf59591b9363ca532a0e9fb8d07e15d645f7fd8b5cdfef6671a24b2024",
+        "czas": "2026-12-27 15:38",
+        "operacja": "61369165-f39d-4629-8a83-4b65f6d3fdf5",
+        "asset": "114468634982190",
+        "moderacja": "Approved",
+        "use": true
       }
     ],
-    "operacja": "46e77f25-b6b6-4532-9c92-b934e49f9735",
-    "asset": "104839217324492",
+    "operacja": "fc6daf61-d935-4d74-9cb9-36e4069d74bf",
+    "asset": "104601301321467",
     "moderacja": "Approved",
     "use": true
   },
@@ -2188,8 +2368,8 @@
   "dzungla_pirat_helm": {
     "etap": "zasob",
     "plik": "swiat/postacie/wynik/_zgodnosc_z_ikonami/modele/dzungla_pirat_helm.glb",
-    "sha256": "a7ffbce3ceab5c33f9bfac95923185b6d51472837ded90a9afbbe44116a4d02b",
-    "czas": "2026-12-27 11:01",
+    "sha256": "a89eff55c6beb2e36bd0bc96cbe3d4702ad4977157114cc79b3df8320f8e68b9",
+    "czas": "2026-12-27 15:43",
     "poprzednie": [
       {
         "etap": "zasob",
@@ -2199,10 +2379,20 @@
         "operacja": "c82fc47e-66b6-470c-9b26-7cc571ba55ae",
         "asset": "107558817659916",
         "moderacja": "Approved"
+      },
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/_zgodnosc_z_ikonami/modele/dzungla_pirat_helm.glb",
+        "sha256": "a7ffbce3ceab5c33f9bfac95923185b6d51472837ded90a9afbbe44116a4d02b",
+        "czas": "2026-12-27 11:01",
+        "operacja": "8fca9189-e6f7-47bf-98be-be6d36bcb889",
+        "asset": "86422917938665",
+        "moderacja": "Approved",
+        "use": true
       }
     ],
-    "operacja": "8fca9189-e6f7-47bf-98be-be6d36bcb889",
-    "asset": "86422917938665",
+    "operacja": "879d8d8c-9420-4908-a1b0-a05fa56dd823",
+    "asset": "86070061939554",
     "moderacja": "Approved",
     "use": true
   },
@@ -3402,8 +3592,8 @@
   "kot_rycerz_giermek_helm": {
     "etap": "zasob",
     "plik": "swiat/postacie/wynik/_zgodnosc_z_ikonami/modele/kot_rycerz_giermek_helm.glb",
-    "sha256": "853b6b72a010c3ffbe640d1c083b96c1b68cd59308ece1c00c83448fb57f933e",
-    "czas": "2026-12-27 11:00",
+    "sha256": "e1771b8a0217d2c31a292d6fdba0158540017e4ef07b1bf7fcc78ea7765f5679",
+    "czas": "2026-12-27 15:43",
     "poprzednie": [
       {
         "etap": "zasob",
@@ -3413,10 +3603,20 @@
         "operacja": "8c1e3092-dbec-4bfd-a7fc-9c6aba2779e9",
         "asset": "98744748464322",
         "moderacja": "Approved"
+      },
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/_zgodnosc_z_ikonami/modele/kot_rycerz_giermek_helm.glb",
+        "sha256": "853b6b72a010c3ffbe640d1c083b96c1b68cd59308ece1c00c83448fb57f933e",
+        "czas": "2026-12-27 11:00",
+        "operacja": "cf1826bc-911b-44ef-9169-2a72c96b5ad1",
+        "asset": "133451567770957",
+        "moderacja": "Approved",
+        "use": true
       }
     ],
-    "operacja": "cf1826bc-911b-44ef-9169-2a72c96b5ad1",
-    "asset": "133451567770957",
+    "operacja": "104c8860-80c7-4c1a-99d4-dfacb3af172a",
+    "asset": "72004553461818",
     "moderacja": "Approved",
     "use": true
   },
@@ -3471,8 +3671,8 @@
   "sala_wojownik_helm": {
     "etap": "zasob",
     "plik": "swiat/postacie/wynik/_zgodnosc_z_ikonami/modele/sala_wojownik_helm.glb",
-    "sha256": "74b2d4b25a602a35c0064e7121c5339e5f4b1f5cc3afe4acbc91e7755557983d",
-    "czas": "2026-12-27 11:02",
+    "sha256": "a1a002a41a95b077ad5a7ff9a4535ba0e5e6543e8ae6dd77ed6c1f3613b153b5",
+    "czas": "2026-12-27 15:44",
     "poprzednie": [
       {
         "etap": "zasob",
@@ -3483,10 +3683,20 @@
         "asset": "112289748883443",
         "moderacja": "Approved",
         "use": true
+      },
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/_zgodnosc_z_ikonami/modele/sala_wojownik_helm.glb",
+        "sha256": "74b2d4b25a602a35c0064e7121c5339e5f4b1f5cc3afe4acbc91e7755557983d",
+        "czas": "2026-12-27 11:02",
+        "operacja": "58314136-ca20-460c-878a-e449a2b2a19d",
+        "asset": "117456084847099",
+        "moderacja": "Approved",
+        "use": true
       }
     ],
-    "operacja": "58314136-ca20-460c-878a-e449a2b2a19d",
-    "asset": "117456084847099",
+    "operacja": "a82ebe4f-52c3-46bb-83bd-96d7ae2fa17d",
+    "asset": "79930460207941",
     "moderacja": "Approved",
     "use": true
   },
@@ -3533,8 +3743,8 @@
   "sala_zwiadowca_helm": {
     "etap": "zasob",
     "plik": "swiat/postacie/wynik/_zgodnosc_z_ikonami/modele/sala_zwiadowca_helm.glb",
-    "sha256": "86a7fcf4853cf825d2427e4831a5debb1d63e97e9d7a9715067526135938e6c6",
-    "czas": "2026-12-27 11:02",
+    "sha256": "45fce21e0de884bd0ea1062043a10097b6dda10a6f99d67746aa826c475fcc26",
+    "czas": "2026-12-27 15:44",
     "poprzednie": [
       {
         "etap": "zasob",
@@ -3545,10 +3755,20 @@
         "asset": "138879142962975",
         "moderacja": "Approved",
         "use": true
+      },
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/_zgodnosc_z_ikonami/modele/sala_zwiadowca_helm.glb",
+        "sha256": "86a7fcf4853cf825d2427e4831a5debb1d63e97e9d7a9715067526135938e6c6",
+        "czas": "2026-12-27 11:02",
+        "operacja": "c0ebd2a0-56aa-4816-9151-d541a40eb2cf",
+        "asset": "92773552711515",
+        "moderacja": "Approved",
+        "use": true
       }
     ],
-    "operacja": "c0ebd2a0-56aa-4816-9151-d541a40eb2cf",
-    "asset": "92773552711515",
+    "operacja": "08355172-fbbe-47ff-b116-cd38b7d9fec9",
+    "asset": "123126579931028",
     "moderacja": "Approved",
     "use": true
   },
@@ -3595,8 +3815,8 @@
   "sala_mag_helm": {
     "etap": "zasob",
     "plik": "swiat/postacie/wynik/_zgodnosc_z_ikonami/modele/sala_mag_helm.glb",
-    "sha256": "0d23cf5c938010390f132d87964b8d5c48b8587828f01ae97b79a13f5d8733bc",
-    "czas": "2026-12-27 01:39",
+    "sha256": "94c7c5ca7433f74f96a19859dc5adb7698c363339fb1ab42cb7f3b38324c0914",
+    "czas": "2026-12-27 15:46",
     "poprzednie": [
       {
         "etap": "zasob",
@@ -3607,10 +3827,20 @@
         "asset": "90875078080450",
         "moderacja": "Approved",
         "use": true
+      },
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/_zgodnosc_z_ikonami/modele/sala_mag_helm.glb",
+        "sha256": "0d23cf5c938010390f132d87964b8d5c48b8587828f01ae97b79a13f5d8733bc",
+        "czas": "2026-12-27 01:39",
+        "operacja": "8c8bea2c-13e2-4d22-8bdb-d996279dd7ef",
+        "asset": "122079709712652",
+        "moderacja": "Approved",
+        "use": true
       }
     ],
-    "operacja": "8c8bea2c-13e2-4d22-8bdb-d996279dd7ef",
-    "asset": "122079709712652",
+    "operacja": "0220f64c-920c-4c06-ac9c-cd9e565ff1d7",
+    "asset": "77145469506890",
     "moderacja": "Approved",
     "use": true
   },
@@ -3859,8 +4089,8 @@
   "dzungla_straznik_slonca_helm": {
     "etap": "zasob",
     "plik": "swiat/postacie/wynik/_zgodnosc_z_ikonami/modele/dzungla_straznik_slonca_helm.glb",
-    "sha256": "d037177f91a179b3b76dbf1fac3144f3dc65671a0c3a408b9d816c514a1d9220",
-    "czas": "2026-12-27 11:00",
+    "sha256": "24d63325c6611d2913a82c0c6e8079cf4fd3e096a84a40a926706dc2379a13b7",
+    "czas": "2026-12-27 15:43",
     "poprzednie": [
       {
         "etap": "zasob",
@@ -3871,10 +4101,20 @@
         "asset": "98407411681404",
         "moderacja": "Approved",
         "use": true
+      },
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/_zgodnosc_z_ikonami/modele/dzungla_straznik_slonca_helm.glb",
+        "sha256": "d037177f91a179b3b76dbf1fac3144f3dc65671a0c3a408b9d816c514a1d9220",
+        "czas": "2026-12-27 11:00",
+        "operacja": "59501ab5-941f-4e5d-b4f3-1644546833a3",
+        "asset": "95686195919899",
+        "moderacja": "Approved",
+        "use": true
       }
     ],
-    "operacja": "59501ab5-941f-4e5d-b4f3-1644546833a3",
-    "asset": "95686195919899",
+    "operacja": "c044e10e-18d2-42cd-9487-3bb9be40ccb0",
+    "asset": "127637448095929",
     "moderacja": "Approved",
     "use": true
   },
@@ -4107,8 +4347,8 @@
   "las_legenda_jelen_helm": {
     "etap": "zasob",
     "plik": "swiat/postacie/wynik/_zgodnosc_z_ikonami/modele/las_legenda_jelen_helm.glb",
-    "sha256": "015f53a0b59b111d7d71ff09dba7fc61dbe816b5d77e48a1769b51c74527cdb5",
-    "czas": "2026-12-27 10:59",
+    "sha256": "e0dff093231f7d87e7c074277b74b416df00fdccae568228a08d540dfa6475f2",
+    "czas": "2026-12-27 15:42",
     "poprzednie": [
       {
         "etap": "zasob",
@@ -4119,10 +4359,20 @@
         "asset": "117860640150641",
         "moderacja": "Approved",
         "use": true
+      },
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/_zgodnosc_z_ikonami/modele/las_legenda_jelen_helm.glb",
+        "sha256": "015f53a0b59b111d7d71ff09dba7fc61dbe816b5d77e48a1769b51c74527cdb5",
+        "czas": "2026-12-27 10:59",
+        "operacja": "72d9a647-0ccd-4778-a6d3-cbfe1e7ed558",
+        "asset": "75105603181819",
+        "moderacja": "Approved",
+        "use": true
       }
     ],
-    "operacja": "72d9a647-0ccd-4778-a6d3-cbfe1e7ed558",
-    "asset": "75105603181819",
+    "operacja": "5900c0ff-49f8-4e30-8ee8-292315bd2916",
+    "asset": "86359412780229",
     "moderacja": "Approved",
     "use": true
   },
@@ -4231,8 +4481,8 @@
   "pustynia_legenda_klepsydra_helm": {
     "etap": "zasob",
     "plik": "swiat/postacie/wynik/_zgodnosc_z_ikonami/modele/pustynia_legenda_klepsydra_helm.glb",
-    "sha256": "a639ded5a25aa93f23142d804b0a51fff4523b063191a5409f603af021958abe",
-    "czas": "2026-12-27 10:59",
+    "sha256": "692c0f612fc6b388e8fc903e12a1c6e461da4dcf0e3a866b95ae93706e585e65",
+    "czas": "2026-12-27 15:43",
     "poprzednie": [
       {
         "etap": "zasob",
@@ -4243,10 +4493,30 @@
         "asset": "102663431546347",
         "moderacja": "Approved",
         "use": true
+      },
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/_zgodnosc_z_ikonami/modele/pustynia_legenda_klepsydra_helm.glb",
+        "sha256": "a639ded5a25aa93f23142d804b0a51fff4523b063191a5409f603af021958abe",
+        "czas": "2026-12-27 10:59",
+        "operacja": "e6a1c8eb-a319-41a0-bf1e-46d40a72446d",
+        "asset": "110199292209692",
+        "moderacja": "Approved",
+        "use": true
+      },
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/_zgodnosc_z_ikonami/modele/pustynia_legenda_klepsydra_helm.glb",
+        "sha256": "4967f2c848192f808a7b485b8e32da3ba2b572190bdbbf240608169e9c7d8013",
+        "czas": "2026-12-27 15:38",
+        "operacja": "7b2128fe-e45e-4625-9082-47ff42793cd1",
+        "asset": "122125775401831",
+        "moderacja": "Approved",
+        "use": true
       }
     ],
-    "operacja": "e6a1c8eb-a319-41a0-bf1e-46d40a72446d",
-    "asset": "110199292209692",
+    "operacja": "eb5de427-b25f-44fa-94e6-0cbb69162277",
+    "asset": "107848965537375",
     "moderacja": "Approved",
     "use": true
   },
@@ -4293,8 +4563,8 @@
   "pustynia_legenda_sfinks_helm": {
     "etap": "zasob",
     "plik": "swiat/postacie/wynik/_zgodnosc_z_ikonami/modele/pustynia_legenda_sfinks_helm.glb",
-    "sha256": "c1f9b02816cd5ef9dfe57d561f53fdfe7e4d8245ed55699cb49ae44206126b74",
-    "czas": "2026-12-27 10:59",
+    "sha256": "7379d979cdab2d9c2ef3d66f39e132408352c68cab235a9c6653929735700c96",
+    "czas": "2026-12-27 15:43",
     "poprzednie": [
       {
         "etap": "zasob",
@@ -4305,10 +4575,30 @@
         "asset": "82236962588994",
         "moderacja": "Approved",
         "use": true
+      },
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/_zgodnosc_z_ikonami/modele/pustynia_legenda_sfinks_helm.glb",
+        "sha256": "c1f9b02816cd5ef9dfe57d561f53fdfe7e4d8245ed55699cb49ae44206126b74",
+        "czas": "2026-12-27 10:59",
+        "operacja": "ae332a4a-fd48-4195-ae52-587849bb2484",
+        "asset": "135283970689466",
+        "moderacja": "Approved",
+        "use": true
+      },
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/_zgodnosc_z_ikonami/modele/pustynia_legenda_sfinks_helm.glb",
+        "sha256": "c9fb52053907c05405be53e9d646d23d75e1bed5f9786e482c7e30d1098b3728",
+        "czas": "2026-12-27 15:38",
+        "operacja": "61766488-46c5-40e2-aea0-adb83312c26b",
+        "asset": "88198801224378",
+        "moderacja": "Approved",
+        "use": true
       }
     ],
-    "operacja": "ae332a4a-fd48-4195-ae52-587849bb2484",
-    "asset": "135283970689466",
+    "operacja": "38f107e7-90ec-49f2-b3a2-2b8a8cb26c11",
+    "asset": "99071599255606",
     "moderacja": "Approved",
     "use": true
   },
@@ -4355,8 +4645,8 @@
   "pustynia_legenda_faraon_helm": {
     "etap": "zasob",
     "plik": "swiat/postacie/wynik/_zgodnosc_z_ikonami/modele/pustynia_legenda_faraon_helm.glb",
-    "sha256": "2746d80c9391104f7ee2a64261aa94349faf359c800d9d4763979f1f7316eab0",
-    "czas": "2026-12-27 10:59",
+    "sha256": "e373a99bdc9bf8f7563226d863072c3fd335815a08d417b7af717f9366ab5be3",
+    "czas": "2026-12-27 15:43",
     "poprzednie": [
       {
         "etap": "zasob",
@@ -4367,10 +4657,20 @@
         "asset": "78389690019495",
         "moderacja": "Approved",
         "use": true
+      },
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/_zgodnosc_z_ikonami/modele/pustynia_legenda_faraon_helm.glb",
+        "sha256": "2746d80c9391104f7ee2a64261aa94349faf359c800d9d4763979f1f7316eab0",
+        "czas": "2026-12-27 10:59",
+        "operacja": "c109dc68-e499-4ec9-9f82-5176913a7fde",
+        "asset": "116627435985649",
+        "moderacja": "Approved",
+        "use": true
       }
     ],
-    "operacja": "c109dc68-e499-4ec9-9f82-5176913a7fde",
-    "asset": "116627435985649",
+    "operacja": "9506894e-53aa-4ba1-8599-ae9c00318a4a",
+    "asset": "114087428615849",
     "moderacja": "Approved",
     "use": true
   },
@@ -4417,8 +4717,8 @@
   "pustynia_epik_skarabeusz_helm": {
     "etap": "zasob",
     "plik": "swiat/postacie/wynik/_zgodnosc_z_ikonami/modele/pustynia_epik_skarabeusz_helm.glb",
-    "sha256": "1aafe37fe8dc35ed8d387870e7e6f7873c8f23a24892692564b40d83baa3a00f",
-    "czas": "2026-12-27 01:37",
+    "sha256": "b540cae86ba29bba280b3b7f90a32a3a84458a0ea03cbaa6bbfc10cdd94f3da2",
+    "czas": "2026-12-27 15:44",
     "poprzednie": [
       {
         "etap": "zasob",
@@ -4439,10 +4739,20 @@
         "asset": "72896858892958",
         "moderacja": "Approved",
         "use": true
+      },
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/_zgodnosc_z_ikonami/modele/pustynia_epik_skarabeusz_helm.glb",
+        "sha256": "1aafe37fe8dc35ed8d387870e7e6f7873c8f23a24892692564b40d83baa3a00f",
+        "czas": "2026-12-27 01:37",
+        "operacja": "a4060a26-cde3-4ce9-8971-f16e2a34b77d",
+        "asset": "108404974794391",
+        "moderacja": "Approved",
+        "use": true
       }
     ],
-    "operacja": "a4060a26-cde3-4ce9-8971-f16e2a34b77d",
-    "asset": "108404974794391",
+    "operacja": "397b1fa6-34f1-4009-9ea7-e36bcdbae4b8",
+    "asset": "89100847666960",
     "moderacja": "Approved",
     "use": true
   },
@@ -4561,8 +4871,8 @@
   "pustynia_epik_piaskowir_helm": {
     "etap": "zasob",
     "plik": "swiat/postacie/wynik/_zgodnosc_z_ikonami/modele/pustynia_epik_piaskowir_helm.glb",
-    "sha256": "e07a68a1155116174774ae912ff5413322cbbe75077826dc3a14490efdef8e89",
-    "czas": "2026-12-27 01:37",
+    "sha256": "f08227e3f9181fb7890698b28b80d564baa6160a363bd27f1c5c02452912c0d2",
+    "czas": "2026-12-27 15:44",
     "poprzednie": [
       {
         "etap": "zasob",
@@ -4573,10 +4883,20 @@
         "asset": "100817249680347",
         "moderacja": "Approved",
         "use": true
+      },
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/_zgodnosc_z_ikonami/modele/pustynia_epik_piaskowir_helm.glb",
+        "sha256": "e07a68a1155116174774ae912ff5413322cbbe75077826dc3a14490efdef8e89",
+        "czas": "2026-12-27 01:37",
+        "operacja": "dfb999a2-c0e7-4aa2-b11f-13ede4a44b63",
+        "asset": "95010432221847",
+        "moderacja": "Approved",
+        "use": true
       }
     ],
-    "operacja": "dfb999a2-c0e7-4aa2-b11f-13ede4a44b63",
-    "asset": "95010432221847",
+    "operacja": "3bfe751c-1084-4043-9239-9d651b0ee422",
+    "asset": "112828569005702",
     "moderacja": "Approved",
     "use": true
   },
@@ -4623,8 +4943,8 @@
   "pustynia_rzadki_karawana_helm": {
     "etap": "zasob",
     "plik": "swiat/postacie/wynik/_zgodnosc_z_ikonami/modele/pustynia_rzadki_karawana_helm.glb",
-    "sha256": "bef65fac77cdc1e48aca48e17009697af7b489007022283252916060018c9473",
-    "czas": "2026-12-27 01:37",
+    "sha256": "2595d34c9de17491cc88ee5a8f5a864fa40718eb208fff008fc55b4af13adf1a",
+    "czas": "2026-12-27 15:45",
     "poprzednie": [
       {
         "etap": "zasob",
@@ -4645,10 +4965,20 @@
         "asset": "106268106874703",
         "moderacja": "Approved",
         "use": true
+      },
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/_zgodnosc_z_ikonami/modele/pustynia_rzadki_karawana_helm.glb",
+        "sha256": "bef65fac77cdc1e48aca48e17009697af7b489007022283252916060018c9473",
+        "czas": "2026-12-27 01:37",
+        "operacja": "f0a48df1-409a-422c-beb3-5f7e37549458",
+        "asset": "88322545517738",
+        "moderacja": "Approved",
+        "use": true
       }
     ],
-    "operacja": "f0a48df1-409a-422c-beb3-5f7e37549458",
-    "asset": "88322545517738",
+    "operacja": "6e7c0c8a-7cdc-452a-ab0b-3bcea3ba31e8",
+    "asset": "118805203731416",
     "moderacja": "Approved",
     "use": true
   },
@@ -4695,8 +5025,8 @@
   "pustynia_rzadki_wydmy_helm": {
     "etap": "zasob",
     "plik": "swiat/postacie/wynik/_zgodnosc_z_ikonami/modele/pustynia_rzadki_wydmy_helm.glb",
-    "sha256": "c5d89730ddfe9e61f0c975d3d39f55865800d95b2085ec7a1d5f024ff4d6ec1e",
-    "czas": "2026-12-27 01:37",
+    "sha256": "3476ced196a82dadc3465b9da2fd4b5be5163e99e8b7de3d6b5f5374b3cbdcc0",
+    "czas": "2026-12-27 15:45",
     "poprzednie": [
       {
         "etap": "zasob",
@@ -4717,10 +5047,30 @@
         "asset": "81364806867972",
         "moderacja": "Approved",
         "use": true
+      },
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/_zgodnosc_z_ikonami/modele/pustynia_rzadki_wydmy_helm.glb",
+        "sha256": "c5d89730ddfe9e61f0c975d3d39f55865800d95b2085ec7a1d5f024ff4d6ec1e",
+        "czas": "2026-12-27 01:37",
+        "operacja": "015d7e1b-0e3f-4207-83ca-d42d1d0a2618",
+        "asset": "81807362755265",
+        "moderacja": "Approved",
+        "use": true
+      },
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/_zgodnosc_z_ikonami/modele/pustynia_rzadki_wydmy_helm.glb",
+        "sha256": "2b96ac731e93913ea0ad40898d8d90dd7601f73b651fd0b5530fa853110bdb3a",
+        "czas": "2026-12-27 15:38",
+        "operacja": "3e446f1a-687d-492a-b4da-60626709e4ec",
+        "asset": "125677777500068",
+        "moderacja": "Approved",
+        "use": true
       }
     ],
-    "operacja": "015d7e1b-0e3f-4207-83ca-d42d1d0a2618",
-    "asset": "81807362755265",
+    "operacja": "132e90f0-61f7-4053-8cb4-8940bc1cc9c4",
+    "asset": "104584104414899",
     "moderacja": "Approved",
     "use": true
   },
@@ -4767,8 +5117,8 @@
   "pustynia_rzadki_astronom_helm": {
     "etap": "zasob",
     "plik": "swiat/postacie/wynik/_zgodnosc_z_ikonami/modele/pustynia_rzadki_astronom_helm.glb",
-    "sha256": "11d7aad91d9bb2136a53ba76fa74003e780bc1ea1b4888c7df79454ab0e33c1b",
-    "czas": "2026-12-27 01:37",
+    "sha256": "0b1e94ce260a0998cbc97f09397c312c5e9375d48b8fd424ac1eac5136ac18d8",
+    "czas": "2026-12-27 15:45",
     "poprzednie": [
       {
         "etap": "zasob",
@@ -4779,10 +5129,20 @@
         "asset": "114788443047943",
         "moderacja": "Approved",
         "use": true
+      },
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/_zgodnosc_z_ikonami/modele/pustynia_rzadki_astronom_helm.glb",
+        "sha256": "11d7aad91d9bb2136a53ba76fa74003e780bc1ea1b4888c7df79454ab0e33c1b",
+        "czas": "2026-12-27 01:37",
+        "operacja": "6ced0a29-86d4-4c38-ae1e-b0f0afa47ebd",
+        "asset": "115877745433581",
+        "moderacja": "Approved",
+        "use": true
       }
     ],
-    "operacja": "6ced0a29-86d4-4c38-ae1e-b0f0afa47ebd",
-    "asset": "115877745433581",
+    "operacja": "4d5ccd27-c106-4fd6-a675-1e967d38a7e8",
+    "asset": "86673585019573",
     "moderacja": "Approved",
     "use": true
   },
@@ -4829,8 +5189,8 @@
   "pustynia_zwykly_piaskownica_helm": {
     "etap": "zasob",
     "plik": "swiat/postacie/wynik/_zgodnosc_z_ikonami/modele/pustynia_zwykly_piaskownica_helm.glb",
-    "sha256": "e0e5cbacc21e76e93e5824303edd60c1cb79a1b2909f31fa6592d8798d19f0fa",
-    "czas": "2026-12-27 11:01",
+    "sha256": "a372b22a5795983f292b38dc707a561f4d44d33b414097519c0babd77adefdf0",
+    "czas": "2026-12-27 15:44",
     "poprzednie": [
       {
         "etap": "zasob",
@@ -4841,10 +5201,20 @@
         "asset": "105351580904409",
         "moderacja": "Approved",
         "use": true
+      },
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/_zgodnosc_z_ikonami/modele/pustynia_zwykly_piaskownica_helm.glb",
+        "sha256": "e0e5cbacc21e76e93e5824303edd60c1cb79a1b2909f31fa6592d8798d19f0fa",
+        "czas": "2026-12-27 11:01",
+        "operacja": "55328f35-40df-44f3-9bb3-a6ad37b104a6",
+        "asset": "81281475582183",
+        "moderacja": "Approved",
+        "use": true
       }
     ],
-    "operacja": "55328f35-40df-44f3-9bb3-a6ad37b104a6",
-    "asset": "81281475582183",
+    "operacja": "e6e8b742-a6be-4d81-9850-3b51b65c16e6",
+    "asset": "104644888815412",
     "moderacja": "Approved",
     "use": true
   },
@@ -4953,8 +5323,8 @@
   "pustynia_zwykly_latawiec_helm": {
     "etap": "zasob",
     "plik": "swiat/postacie/wynik/_zgodnosc_z_ikonami/modele/pustynia_zwykly_latawiec_helm.glb",
-    "sha256": "57b6546d068dfbe660ebf1296c899dd8a2bef191f4942b9f1ef9b39c38c62341",
-    "czas": "2026-12-27 01:39",
+    "sha256": "9f2a3e3b822f193034a1e762498e03b0b42a28e7136d021a570bfa7cade0956c",
+    "czas": "2026-12-27 15:46",
     "poprzednie": [
       {
         "etap": "zasob",
@@ -4975,10 +5345,20 @@
         "asset": "95352220581169",
         "moderacja": "Approved",
         "use": true
+      },
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/_zgodnosc_z_ikonami/modele/pustynia_zwykly_latawiec_helm.glb",
+        "sha256": "57b6546d068dfbe660ebf1296c899dd8a2bef191f4942b9f1ef9b39c38c62341",
+        "czas": "2026-12-27 01:39",
+        "operacja": "3d169d9e-7d7a-4b56-8bc6-af6378247d92",
+        "asset": "74925343151228",
+        "moderacja": "Approved",
+        "use": true
       }
     ],
-    "operacja": "3d169d9e-7d7a-4b56-8bc6-af6378247d92",
-    "asset": "74925343151228",
+    "operacja": "9a6452ec-78b2-4fcd-a653-30a127fe9b4e",
+    "asset": "133373504812200",
     "moderacja": "Approved",
     "use": true
   },
@@ -5025,8 +5405,8 @@
   "pustynia_zwykly_daktyle_helm": {
     "etap": "zasob",
     "plik": "swiat/postacie/wynik/_zgodnosc_z_ikonami/modele/pustynia_zwykly_daktyle_helm.glb",
-    "sha256": "496a0f4bc1427dfc0c490b384b3e08ab2833f90522274d671f55dbd2096f1af7",
-    "czas": "2026-12-27 01:39",
+    "sha256": "285f1c488e91db04e1e9ded04b6417ed075c57db19f9652caa7b84073944b18d",
+    "czas": "2026-12-27 15:45",
     "poprzednie": [
       {
         "etap": "zasob",
@@ -5037,10 +5417,20 @@
         "asset": "128657940520884",
         "moderacja": "Approved",
         "use": true
+      },
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/_zgodnosc_z_ikonami/modele/pustynia_zwykly_daktyle_helm.glb",
+        "sha256": "496a0f4bc1427dfc0c490b384b3e08ab2833f90522274d671f55dbd2096f1af7",
+        "czas": "2026-12-27 01:39",
+        "operacja": "57bb18b8-34e0-407d-8d96-17fc8a96a4ca",
+        "asset": "135779854635593",
+        "moderacja": "Approved",
+        "use": true
       }
     ],
-    "operacja": "57bb18b8-34e0-407d-8d96-17fc8a96a4ca",
-    "asset": "135779854635593",
+    "operacja": "6e064d8f-ff42-4b94-a3db-c241763f86e2",
+    "asset": "95518226799856",
     "moderacja": "Approved",
     "use": true
   },
@@ -5087,8 +5477,8 @@
   "pustynia_zwykly_plazowicz_helm": {
     "etap": "zasob",
     "plik": "swiat/postacie/wynik/_zgodnosc_z_ikonami/modele/pustynia_zwykly_plazowicz_helm.glb",
-    "sha256": "b5bb2737c5b3d95ba49c69620fbf4835117c3971a9ad95d1d9aa8b80f7b3bd22",
-    "czas": "2026-12-27 01:39",
+    "sha256": "36d8661665c8195d7965f25888b8cedd463c86293f2a2487cdf95c856ef476d9",
+    "czas": "2026-12-27 15:45",
     "poprzednie": [
       {
         "etap": "zasob",
@@ -5099,10 +5489,20 @@
         "asset": "76461498601740",
         "moderacja": "Approved",
         "use": true
+      },
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/_zgodnosc_z_ikonami/modele/pustynia_zwykly_plazowicz_helm.glb",
+        "sha256": "b5bb2737c5b3d95ba49c69620fbf4835117c3971a9ad95d1d9aa8b80f7b3bd22",
+        "czas": "2026-12-27 01:39",
+        "operacja": "efef69b9-edff-447b-9bed-e5f149b01de2",
+        "asset": "111281873380141",
+        "moderacja": "Approved",
+        "use": true
       }
     ],
-    "operacja": "efef69b9-edff-447b-9bed-e5f149b01de2",
-    "asset": "111281873380141",
+    "operacja": "b71ff896-5ca5-4917-9f09-344d553553a6",
+    "asset": "122023978633425",
     "moderacja": "Approved",
     "use": true
   },
@@ -5149,8 +5549,8 @@
   "pustynia_zwykly_zaklinacz_helm": {
     "etap": "zasob",
     "plik": "swiat/postacie/wynik/_zgodnosc_z_ikonami/modele/pustynia_zwykly_zaklinacz_helm.glb",
-    "sha256": "19cc740b63e13ab1335a9f4d87cd06ab0fbe47946743bd5b15a25d3ddc3e8ee3",
-    "czas": "2026-12-27 01:39",
+    "sha256": "0f002d56a3c0635aaed14b4e36a9858ae2cb61a8867eff1d16aabc82a54a81ae",
+    "czas": "2026-12-27 15:46",
     "poprzednie": [
       {
         "etap": "zasob",
@@ -5171,10 +5571,20 @@
         "asset": "83908387975295",
         "moderacja": "Approved",
         "use": true
+      },
+      {
+        "etap": "zasob",
+        "plik": "swiat/postacie/wynik/_zgodnosc_z_ikonami/modele/pustynia_zwykly_zaklinacz_helm.glb",
+        "sha256": "19cc740b63e13ab1335a9f4d87cd06ab0fbe47946743bd5b15a25d3ddc3e8ee3",
+        "czas": "2026-12-27 01:39",
+        "operacja": "d4e8fb2d-b9ad-4bef-b63a-93f88e288992",
+        "asset": "70700015659489",
+        "moderacja": "Approved",
+        "use": true
       }
     ],
-    "operacja": "d4e8fb2d-b9ad-4bef-b63a-93f88e288992",
-    "asset": "70700015659489",
+    "operacja": "9b89fd86-c403-4861-94f3-91f96166a399",
+    "asset": "102719750487341",
     "moderacja": "Approved",
     "use": true
   },

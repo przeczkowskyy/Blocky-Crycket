@@ -8,6 +8,7 @@ tags: [produkcja, zadania]
 
 ## 🔥 Teraz (Sprint 1 — fundament Fazy 1)
 - [x] 26 kapeluszy według ikon od nowa: 20 z rondem i 6 nakryć głowy z Pustyni · agent Pawła · #gra/bc · ✅ 2026-12-27 01:55 (Paweł: „tak wgraj”; w Studio, sprawdzone w Play, do testerów z następną wersją)
+- [x] Cieplejsze złoto i piasek na 34 nakryciach głowy, przygaszony księżyc ninja · agent Pawła · #gra/bc · ✅ 2026-12-27 15:53 (Paweł: „Popraw to żeby było dobrze”; w Studio, sprawdzone w Play, do testerów z następną wersją)
 - [x] 33 hełmy ze starą formą („wiadro” albo klocki) od nowa według ikon · agent Pawła · #gra/bc · ✅ 2026-12-27 11:09 (Paweł: „tak”; w Studio, sprawdzone w Play, do testerów z następną wersją)
 - [x] Ulepszarka pokazuje te same liczby co karta przedmiotu (zgłoszenie Pawła) · agent Pawła · #gra/bc · ✅ 2026-12-26
 - [ ] **Wspólna grupa Roblox i przeniesienie gry (27.12 rano, przed otwarciem)** · Paweł i Karol, prowadzi agent Karola · #wysoki · #gra/bc · [[Wspólna grupa Roblox — instrukcja krok po kroku]]

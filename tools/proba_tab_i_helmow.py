@@ -4,6 +4,8 @@
 
     python -B tools/proba_tab_i_helmow.py <folder wyników POZA repo> [--studio <id>]
     python -B tools/proba_tab_i_helmow.py <folder> --helmy <id,id,...> [--rasa Goblin]    (same hełmy, bez prób Tab)
+      + --probnik <plik.json>  [[hex, …], …] — kulki w tych barwach w świetle gry („*hex” = świecące), zrzut „probnik”
+      + --z-klata            do hełmu napierśnik z tego samego zestawu (czy barwy pasują)
 
   T01 lista graczy Robloxa ukryta (Tab wolny), na przycisku EQUIPMENT klawisz „TAB”, napis ≥ 10 px (zrzut t1)
   T02 Tab otwiera ekwipunek (zrzut t2), drugi Tab zamyka
@@ -69,6 +71,16 @@ task.wait(0.7)
 for d, c in a do local n = g.CFrame:ToObjectSpace(d.CFrame) local _, k = (c:Inverse() * n):ToAxisAngle()
 w[d.Name] = math.floor(((n.Position - c.Position).Magnitude + math.abs(k)) * 1000) / 1000 end return H:JSONEncode(w)'''
 
+# próbnik barw: kulki obok kota w świetle gry (ten sam materiał co hełmy), żeby dobrać barwę bez wgrywania; tylko u klienta
+PROBNIK = H + LP + KOT + '''local rz = H:JSONDecode([==[%s]==]) local p = kot:FindFirstChild("Head", true).Position
+local l = lp.Character.HumanoidRootPart.CFrame local o = p + l.LookVector * 5 + l.RightVector * 2.5 + Vector3.new(0, 1, 0)
+local f = CFrame.lookAt(p + (o - p) * 0.3, o) local m = Instance.new("Model") m.Name = "ProbnikBarw"
+for y, r in rz do for x, h in r do local neon = string.sub(h, 1, 1) == "*" local k = Instance.new("Part") k.Anchored = true k.CanCollide = false
+k.Shape = if neon then Enum.PartType.Block else Enum.PartType.Ball k.Size = if neon then Vector3.new(0.3, 0.3, 0.1) else Vector3.one * 0.55
+k.Material = if neon then Enum.Material.Neon else Enum.Material.SmoothPlastic k.Color = Color3.fromHex(string.sub(h, if neon then 2 else 1))
+k.CFrame = f * CFrame.new((#r / 2 + 0.5 - x) * 0.6, (#rz / 2 + 0.5 - y) * 0.6, 0) k.Parent = m end end
+m.Parent = workspace task.wait(0.5) return "ok"'''
+
 
 def main():
     argv = sys.argv[1:]
@@ -91,6 +103,7 @@ def main():
         lista, opaski = tylko, set()
         cale = {i for i, o in opisy.items() if "LeftEar" in (o.get("zakrywa") or ())}
         ruchome = [i for i, o in opisy.items() if any(v.get("ruch") for v in o["siatki"].values())]
+    probnik = json.load(open(argv[argv.index("--probnik") + 1], encoding="utf-8")) if "--probnik" in argv else None
     studio = argv[argv.index("--studio") + 1] if "--studio" in argv else None
     os.makedirs(wyj, exist_ok=True)
     from cel_studio import wybierz_studio  # noqa: E402
@@ -218,7 +231,8 @@ def main():
             bez = js(UBIERZ % ("", "-"), "Client")
             brak, uszy_zle, zakrywa, stoi = [], [], [], []
             for i in lista:
-                w = js(UBIERZ % (i, i), "Client")
+                ubior = i + "," + i[:-5] + "_klata" if "--z-klata" in argv and i.endswith("_helm") else i
+                w = js(UBIERZ % (ubior, i), "Client")
                 if not w["siatki"]:
                     brak.append(i)
                 if i in ruchome:
@@ -234,6 +248,9 @@ def main():
                         uszy_zle.append([i, po["uszy"]])
                 else:
                     zrzut("h_" + i, w["kamera"])
+            if probnik:
+                luau(PROBNIK % json.dumps(probnik), "Client")
+                zrzut("probnik", w["kamera"])
             punkt("H01", bez["kot"] and not brak, "bez siatek: %s" % brak)
             punkt("H02", not (cale - set(zakrywa)) and not (opaski & set(zakrywa)) and any(not u.endswith("=1") for u in bez["uszy"]) and not uszy_zle,
                   "chowają uszy: %s; nie wróciły: %s; uszy bez hełmu %s" % (zakrywa, uszy_zle, bez["uszy"]))

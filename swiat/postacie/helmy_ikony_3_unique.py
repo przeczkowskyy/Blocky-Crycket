@@ -142,12 +142,13 @@ def ninja(o):
     cz.append(loft(S, pts, 0.135, 0.05, "m", segm=8, szer=(0, 1, 0), kopula=0.4, bez_decymacji=True,
                    tony=[{"ny": [0.45, 1.0], "ton": "mj"}, {"ny": [-1.0, -0.4], "ton": "md"}]))
     # duży świecący sierp na opasce
-    cz.append(sierp("Swiec_Ksiezyc", (0.0, 3.25, 1.12), 0.29, 0.2, 0.125, 22.0, 0.24))
+    cz.append(sierp("Swiec_Ksiezyc", (0.0, 3.25, 1.1), 0.30, 0.225, 0.14, 22.0, 0.13))
     # szal owinięty pod szyją; jego dwa ruchome końce za plecami zostają (Paweł 4.12)
     cz += D.szal("a", "aj", "ad", y0=1.76, y1=2.06, wask=True)
     cz += [c for c in o["czesci"] if c["siatka"].startswith("Szal_")]
     cz.append(kula(S, (-0.27, 2.03, -0.95), 0.18, "sz", skala=(1.25, 0.85, 0.7), segm=10, n=5, tony=[{"ny": [0.3, 1.0], "ton": "szj"}]))
-    w = D.wynik(pal, cz, ukryte_uszy=True, zaczep=(0.0, 3.25, 1.25), okrywa=SZ.GLOWA_OKRYWA)
+    w = D.wynik(pal, cz, ukryte_uszy=True, zaczep=(0.0, 3.25, 1.25), okrywa=SZ.GLOWA_OKRYWA,
+                neon={"Swiec_Ksiezyc": "6482BE"})                    # jaśniejszy w grze zalewał się na biało i gubił kształt
     return w
 
 

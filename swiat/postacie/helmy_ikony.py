@@ -702,6 +702,9 @@ HELMY = {
 
 
 # =========================================================================== budowa
+from swiat.postacie import helmy_swiatlo as HS  # noqa: E402
+
+
 def _z_gry():
     from swiat.postacie import przymiarka_v3 as P
     return P._zestawy_z_gry()[0]
@@ -733,7 +736,7 @@ def przedmiot_nowy(Z, iid):
     stary = next(q for q in Z.opis_zestawu(zid)["przedmioty"] if q["id"] == iid)
     nowy = copy.deepcopy(stary)
     d = fn(copy.deepcopy(stary))
-    nowy["paleta"] = d["paleta"]
+    nowy["paleta"] = HS.paleta(iid, d["paleta"])                 # ciepłe barwy pod światło gry
     zostaja = [] if d.get("swiec_nowe") else [c for c in nowy["czesci"] if c["siatka"] != S]
     nowy["czesci"] = _lzej(d["czesci"], d.get("lzej", 1.0)) + zostaja
     for n, kolor in d.get("neon", {}).items():                # barwa świecenia z ikony
@@ -801,7 +804,7 @@ def renderuj(rasa, pary, ujecia, rozmiar=520):
     B._blender({"wyj": B.CACHE, "tmp": tmp, "cialo": cialo, "tekstura": png, "koty": koty, "glb": os.path.join(tmp, "x.glb")}, tmp)
 
 
-def buduj(ids, stare=True):
+def buduj(ids, stare=True, zdjecia=True):
     Z = _z_gry()
     os.makedirs(MODELE, exist_ok=True)
     os.makedirs(CACHE, exist_ok=True)
@@ -814,6 +817,8 @@ def buduj(ids, stare=True):
             with open(os.path.join(MODELE, i + "_efekty.json"), "w", encoding="utf-8", newline="\n") as f:
                 json.dump(q["efekty"], f, ensure_ascii=False, indent=1)
     lista = []
+    if not zdjecia:                                        # sama zmiana barw: bryły te same, zdjęcia z gry
+        return print("zbudowane bez zdjęć:", len(pary))
     for i, (stary, q) in pary.items():
         if stare:
             lista.append((i, "teraz", stary, GRA))
@@ -1008,7 +1013,7 @@ def main(argv):
     cmd, arg = argv[0], [a for a in argv[1:] if a in HELMY]
     ids = arg or list(HELMY)
     if cmd == "buduj":
-        buduj(ids, stare="--bez-starych" not in argv)
+        buduj(ids, stare="--bez-starych" not in argv, zdjecia="--bez-zdjec" not in argv)
     elif cmd == "kontrola":
         kontrola(ids, "--tylko-nowe" in argv)
     elif cmd == "rasy":
