@@ -6,6 +6,14 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-27 01:23 · Claude Code u Karola (marketing: czwarty krótki film, w który widz „gra” pauzą; w grze nic się nie zmieniło)
+- **Czwarty krótki film:** „Pause to hatch your pet...” (13,3 s). Taśma petów kręci się nad jajkiem kolejnych krain. Widz zatrzymuje film i ma swojego peta.
+- **Prawdziwe szanse:** na taśmie jest dokładnie 100 petów (50, 25, 15, 8 i 2), każdy stoi tyle samo czasu, więc legendarny trafia się w 2% przypadków, tak jak w jajkach w grze. Samej taśmy w grze nie ma; dołożył ją montaż.
+- **Bezpieczne dla oczu:** nowe narzędzie `blyski.py` sprawdza, czy film nie miga groźnie (reguła telewizyjna: najwyżej 3 błyski na sekundę). Wszystkie cztery krótkie filmy ją spełniają.
+- **Etykieta AI:** w filmach 3 i 4 włączamy ją, bo rysunki petów z gry powstały w generatorze obrazów (D-126).
+- **Gdzie:** folder filmów Karola (`Gameplay/Krotkie filmy`) i zakładka Marketing. Nic nie jest opublikowane.
+- **Pliki:** `tools/marketing/reklama_gra/{klip_pauza.py,blyski.py,README.md}`, [[Krótkie filmy z gry — jedno pytanie, jeden wynik (propozycja)]], [[Zadania]].
+
 ## 2026-12-27 01:09 · Claude Code u Karola (marketing: trzeci krótki film z gry gotowy; w grze nic się nie zmieniło)
 - **Trzeci krótki film:** „What is inside this egg...” (8,5 s). Leśne Jajko drży, u góry stoi pięć cieni petów z prawdziwymi szansami. Kolejne odpadają, zostaje 2% i jajko pęka. Prawdziwe nagranie, wynik ustawiony do nagrania, 0 kredytów.
 - **Gdzie:** folder filmów Karola (`Gameplay/Krotkie filmy`) i zakładka Marketing, wersja z muzyką i bez, okładka i opisy. Nic nie jest opublikowane; trzy filmy czekają na odpowiedź Karola, czy krótkie filmy z gry wchodzą codziennie (pytanie 295).

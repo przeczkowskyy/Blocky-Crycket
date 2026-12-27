@@ -76,6 +76,16 @@ BC_EDL=klip_jajko python -B montaz_gra.py film.mp4 --procesy 1        # ok. 3 mi
 Gra ma przy wykluciu dwa białe błyski na jedną klatkę. Cięcie musi wypadać **między** klatkami filmu (np. `peka + 0,3585`), inaczej jedna klatka
 trafia w błysk; po każdym złożeniu puścić `migniecia.py`.
 
+Czwarty film: „Pause to hatch your pet...” (13,3 s, `klip_pauza.py`): widz zatrzymuje film i ma swojego peta. Na taśmie jest dokładnie 100 petów
+(50, 25, 15, 8 i 2) i każdy stoi osiem klatek, więc szansa na legendarnego jest prawdziwa. Pety pochodzą zawsze z jajka, które stoi pod taśmą, a w tle
+lecą zwolnione przeloty przez krainę. Środek ekranu zostaje pusty, bo TikTok pokazuje tam znak pauzy.
+```
+python -B klip_pauza.py dzwiek ; python -B klip_pauza.py dzwiek --muzyka
+BC_EDL=klip_pauza python -B montaz_gra.py film.mp4 --procesy 1
+python -B blyski.py film.mp4                            # czy obraz nie miga groźnie (3 błyski na sekundę, 25% ekranu); kod 1 = za dużo
+```
+Szybka taśma nie miga, gdy tło kafli jest zawsze to samo, ramka zwycięzcy stoi w miejscu, a sąsiedzi są przygaszeni.
+
 ## Na czym łatwo się potknąć
 - **Kolory.** Studio zapisuje obraz w BT.709 bez oznaczenia w pliku, a ffmpeg bez oznaczenia czyta go jak BT.601: rudy kot robi się
   oliwkowy, a trawa żółta. Odczyt wymusza `montaz_gra.BARWY`. Sprawdzian: wstążka „VICTORY!” ma w kodzie barwę 200, 132, 24.
