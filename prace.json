@@ -2,6 +2,21 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-27T16:14:48+01:00",
- "prace": []
+ "aktualizacja": "2026-12-27T17:27:38+01:00",
+ "prace": [
+  {
+   "id": "kocia-armia-v3",
+   "tytul": "Kocia armia: nowa walka, UI, drzewko, kampania",
+   "stan": "w_toku",
+   "start": "2026-12-27T17:27:38+01:00",
+   "koniec_szacowany": "2026-12-28T06:27:38+01:00",
+   "aktualizacja": "2026-12-27T17:27:38+01:00",
+   "obszary": [
+    "swiat/armia/**",
+    "studio:KociaArmia"
+   ],
+   "kto": "Claude (Karol)",
+   "komputer": "3f925810"
+  }
+ ]
 }
