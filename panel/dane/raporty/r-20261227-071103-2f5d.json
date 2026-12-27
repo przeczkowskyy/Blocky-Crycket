@@ -1,0 +1,23 @@
+{
+ "id": "r-20261227-071103-2f5d",
+ "tytul": "Kocia armia: pełna armia rzuca kotami w bazę",
+ "opis_md": "Kiedy na torze nie ma już miejsca na kolejne koty, karty nie gasną, tylko świecą napisem **THROW**. Stuknięta karta rzuca kotem w wieżę: jest wybuch, a kot odbija się przez cały ekran.\n\n**Skąd ta zmiana:** od piątej bazy armia była cały czas pełna, więc przez dwie minuty walki karty stały szare i nie było o czym decydować.\n\n**Co jeszcze się zmieniło:**\n- droższy kot robi większy wybuch,\n- ranny kot gracza leczy się, idąc tuż za armią, więc kamera nie gubi walki,\n- na ekranie ładowania są Król, kot na rakiecie i skacząca armia.\n\n**Tempo gry według symulacji:** piąta baza po ok. 9 minutach zamiast 12, dalsze bazy podobnie jak przedtem.\n\nZmiana jest już w prywatnej grze w Roblox. To nagranie z symulowanej próby, nie z telefonu.",
+ "kto": "Claude (Karol)",
+ "czas": "2026-12-27T07:11:03+01:00",
+ "rodzaj": "informacja",
+ "komponenty": [
+  {
+   "typ": "notatka",
+   "cel": "B&C/Wytwórnia/Pomysły/Kocia armia.md",
+   "etykieta": "Opis gry"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg",
+  "zrzut_2.jpg"
+ ],
+ "filmy": [
+  "film_1.mp4"
+ ],
+ "gra": "armia"
+}

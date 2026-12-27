@@ -32,6 +32,7 @@ Pewne jest tylko to, co zapisują D-357 i D-358. Reszta tej notatki, z liczbami,
 | Część | Co jest |
 |---|---|
 | **Światy** | kuchnia (bazy 1–10), łazienka (11–20), kuchnia nocą (21–30); boss co pięć baz |
+| **Walka** | własny kot bije i skacze na cel, pięć kart wysyła koty; gdy armia jest pełna, karta rzuca kotem w bazę |
 | **Koty** | 35, każdy ma własną umiejętność i własny popis przy otwieraniu; wersja złota 1 na 20 (moc x2), tęczowa 1 na 200 (moc x5) |
 | **Pudła** | 7 stopni, kolejne odblokowują bazy; od 1 na 2 do 1 na 1 000 000, szanse zawsze widoczne |
 | **Gwiazdki** | trzy takie same koty łączą się w mocniejszego, do pięciu gwiazdek |
@@ -57,6 +58,7 @@ Karol zlecił pracę do rana bez odpowiedzi, więc wybrałem swoje zalecane wari
 - **Trzy pierwsze pudła** zawsze dają nowego kota, a **siódme w życiu gracza** pewnego złotego. Gra pokazuje odliczanie.
 - **Kot biega sam**, gdy nikt nie steruje. Przełącznik jest w ustawieniach.
 - **Atak z daleka to skok** na cel z potrójną siłą.
+- **Pełna armia rzuca kotami.** W próbie od piątej bazy karty stały szare przez dwie minuty, bo na torze nie było miejsca. Teraz stuknięta karta rzuca kotem w wieżę, więc jest co robić do końca walki. Tempo gry prawie się nie zmieniło: piąta baza po ok. 9 minutach zamiast 12, dalsze bazy tak samo (symulacja).
 - **Najazd Króla:** życie Króla rośnie z liczbą rzucających. Nagroda to rybki z czterech wygranych i najlepsze pudło, najlepszy rzucający dostaje dwa.
 - **Kot dnia** jest złoty, bez losowania, jeden dziennie. Mogą go kupić także gracze, którym Roblox chowa płatne losowania.
 - **Znajomi:** +10% rybek za każdego na serwerze, najwyżej +50%.

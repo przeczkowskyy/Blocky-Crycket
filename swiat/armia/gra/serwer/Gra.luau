@@ -684,7 +684,7 @@ Z.Akcja.OnServerEvent:Connect(function(plr, co, a)
 		if c then c:SetAttribute("Cios", ((c:GetAttribute("Cios") or 0) + 1) % 1000) end
 	elseif co == "wyslij" then
 		local nr = liczba(a, 1, D.TALIA)
-		if nr then g.b:wyslij(nr) end
+		if nr then g.b:wyslij(nr, g.uid) end
 	elseif co == "szal" then
 		g.b:szalStart()
 	end

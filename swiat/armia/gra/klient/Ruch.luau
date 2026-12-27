@@ -89,8 +89,8 @@ function Q.krok(dt: number, tor, h, walka: boolean, hp: number)
 	if hp < 0.35 then wraca = true elseif hp > 0.8 then wraca = false end
 	local kx, kz = 0, 0
 	if wraca then
-		-- ranny kot czeka chwilę za armią
-		if p > max(6, przod - 20) then kz = 1 end
+		-- ranny kot leczy się tuż za armią: nie zostaje w tyle, żeby kamera nie zgubiła walki
+		if p > max(6, przod - 20) then kz = 1 elseif ile > 0 and p < przod - 26 then kz = -1 end
 	else
 		local x, o = tor.baza:najblizszy(r.Position)
 		local w = tor.armia:potworObok(r.Position, 15)

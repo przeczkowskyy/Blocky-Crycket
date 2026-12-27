@@ -73,3 +73,20 @@ end
 local l = {}; for k, v in zd do table.insert(l, k .. " " .. v) end; table.sort(l); print(table.concat(l, ", "))
 for _, k in { "banka", "pekla", "powodz", "strzal rolka", "strzal pasta", "strzal banka", "strzal deszcz", "strzal skarpeta", "strzal kaczka", "strzal wiatr", "spiew", "chaps", "fala", "impreza", "taco", "placi" } do assert(zd[k], "brak: " .. k) end
 print(string.format("migawek %d, najwieksza %d B | karton: box %.3f loaf %.3f sock %.3f bucket %.3f yarn %.4f", n, maks, ile.box / 2e5, ile.loaf / 2e5, ile.sock / 2e5, ile.bucket / 2e5, (ile.yarn or 0) / 2e5))
+
+-- pełna armia: karta rzuca kotem; liczba kotów się nie zmienia, energia schodzi, a wieża obrywa jeszcze zanim ktokolwiek do niej dobiegnie
+do
+	local b = B.nowa({ etap = 5, talia = { { id = "box" } }, limit = 1, los = function() return 0.5 end })
+	local function zycie() local s = 0; for _, x in b.budynki do s += x.hp end; return s end
+	b.energia = 10
+	assert(b:wyslij(1) and #b.koty == 1 and b.rzucone == 0, "pierwszy kot wchodzi na tor")
+	local e0, h0 = b.energia, zycie()
+	assert(b:wyslij(1) and #b.koty == 1 and b.rzucone == 1, "drugi leci jak kula")
+	assert(b.energia == e0 - D.koty.box.koszt, "rzut kosztuje energię")
+	assert(b.zd[#b.zd][1] == "armata", "klient dostaje zdarzenie")
+	for _ = 1, 8 do b:krok(0.1) end
+	assert(zycie() < h0, "wieża oberwała")
+	b.energia = 0
+	assert(not b:wyslij(1), "bez energii nie ma rzutu")
+	print("rzut kotem: dobrze")
+end

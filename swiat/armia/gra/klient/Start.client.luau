@@ -420,8 +420,8 @@ local function wyslij(i: number)
 	local q = tory[G.tor]
 	local k = mojOpis and mojOpis.talia[i]
 	if not k or not q or not q.m then return end
-	local ok = q.m.energia >= D.koty[k.id].koszt and #q.m.koty < q.m.limit
-	Hud.podskocz(i, ok)
+	local ok = q.m.energia >= D.koty[k.id].koszt
+	Hud.podskocz(i, ok, #q.m.koty >= q.m.limit)
 	if ok then G.akcja("wyslij", i) else Dz.graj("odmowa", { co = 0.3, glosnosc = 0.6 }) end
 end
 local function szal()

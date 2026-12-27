@@ -25,7 +25,7 @@ Następna gra Karola (D-357, D-358). Odwrócona obrona wież: gracz biegnie wła
 
 - **`wspolne/Dane.luau`** — wszystkie liczby: koty, pudła, szanse, bazy, ulepszenia, sklep, wydarzenia. Balans zmieniamy tylko tu.
 - **`wspolne/Rachunki.luau`** — wzory: szanse po szczęściu, ceny, nagrody, kot dnia, fazy najazdu.
-- **`wspolne/Bitwa.luau`** — walka, 10 kroków na sekundę. Liczy ją serwer; klient dostaje obrazki stanu przez `wspolne/Siec.luau`.
+- **`wspolne/Bitwa.luau`** — walka, 10 kroków na sekundę. Liczy ją serwer; klient dostaje obrazki stanu przez `wspolne/Siec.luau`. Pełna armia: `B:rzucKota` (karta rzuca kotem w wieżę, liczby w `D.RZUT`), lot rysuje `Tor.luau`.
 - **`serwer/Gra.luau`** — gracze, tory, otwieranie pudeł, wydarzenia, haki do prób. `Zapis.luau` — zapis postępu z blokadą sesji. `Sklep.luau` — zakupy.
 - **`klient/Start.client.luau`** — łączy wszystko i prowadzi pętlę klatek.
 - **Świat:** `Swiat`, `Pokoje`, `Scena`, `Tor`, `Dom`, `Kamera`.
@@ -72,6 +72,7 @@ Z folderu `swiat/armia`, potrzebny program `luau` (interpreter Luau):
 - [ ] Ustawić 8 graczy na serwer (jest 8 torów, a miejsce wpuszcza dziś 60).
 - [ ] Próba z dwiema prawdziwymi osobami i próba zakupu.
 - [ ] Nazwa, ikona, miniatury, opis i ankieta wiekowa (losowania płatne). Propozycje: `grafika/` i notatka „Kocia armia” w sejfie.
+- [ ] Udostępnić asystentowi Studio folder `swiat/armia/grafika` (Assistant Settings → MCP Permissions → Local file access). Bez tego nie może wgrać ikon, miniatur ani obrazu `ladowanie.jpg`, który ma zastąpić tło ekranu ładowania.
 - [ ] Włączyć automatyczne tłumaczenie w ustawieniach gry (Creator Hub), żeby grało więcej krajów.
 
 ## Pokaz w przeglądarce (`pokaz/`)

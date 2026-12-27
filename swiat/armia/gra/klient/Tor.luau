@@ -10,6 +10,7 @@ local K = require(script.Parent.Kamera)
 local H = require(script.Parent.Bohaterowie)
 local Dz = require(script.Parent.Dzwiek)
 local Szt = require(script.Parent.Sztuczki)
+local Sz = require(script.Parent.Szkielet)
 local S = B.S
 local T = {}
 T.__index = T
@@ -22,7 +23,7 @@ function T.nowy(nr: number, wlasny: boolean)
 	f.Name = "tor" .. nr
 	f.Parent = workspace
 	local x0 = (nr - 4.5) * 64
-	local t = setmetatable({ nr = nr, x0 = x0, wlasny = wlasny, folder = f, armia = Armia.nowa(x0, f, wlasny), baza = nil, opis = nil, faza = "pusty", m = nil, ostT = -9, bazaSwieza = false, wiesci = {} }, T)
+	local t = setmetatable({ nr = nr, x0 = x0, wlasny = wlasny, folder = f, armia = Armia.nowa(x0, f, wlasny), baza = nil, opis = nil, faza = "pusty", m = nil, ostT = -9, bazaSwieza = false, loty = {}, wiesci = {} }, T)
 	t.armia.cel = function(x, z)
 		local p = V3(x, 0, z)
 		local w = t.armia:potworObok(p, 9)
@@ -58,6 +59,8 @@ function T:postawGraty(opis)
 end
 function T:wyczysc()
 	self.armia:wyczysc()
+	for _, l in self.loty do Armia.samKoniec(l.u) end
+	table.clear(self.loty)
 	if self.baza then self.baza:zniszcz(); self.baza = nil end
 	if self.graty then self.graty:zniszcz(); self.graty = nil end
 	self.faza, self.opis = "pusty", nil
@@ -285,6 +288,33 @@ function Z.rzut(t, id, celId, lot)
 	local kot = u.t.id
 	E.pocisk(POCISK[kot] or "p_klebek", V3(u.x, u.y + 2.6 * u.s, u.z), cel, lot, { luk = if kot == "yarn" then 4 else 1.5, obrot = if kot == "yarn" then 9 else 0, przod = kot ~= "yarn", skala = 1.35 * u.s, slad = if kot == "wizard" or kot == "galaxy" then "zloto" else nil, koniec = function(z) E.pyl(if kot == "wizard" or kot == "galaxy" then "magia" else "trafienie", z, { skala = 0.8 }) end })
 end
+-- pełna armia: kot z karty leci od gracza jak kula, wali w wieżę i odbija się za kadr
+function Z.armata(t, id, war, celId, czas, uid, koszt)
+	local x = t.baza and t.baza.po[celId]
+	if not x or #t.loty >= (if t.wlasny then 8 else 2) then return end
+	local h = uid and H.gracz(uid)
+	local od = (h and h.poz or t:poz(0, 0)) + V3((rnd() - 0.5) * 3, 3.4, -1)
+	local cel = x.poz + V3((rnd() - 0.5) * x.d.r, min(x.wys * 0.55, 7), x.d.r * 0.7)
+	table.insert(t.loty, { u = Armia.sam(id, war, 1.35, t.folder), t = 0, czas = czas, od = od, cel = cel, koszt = koszt or 2, luk = 5 + (cel - od).Magnitude * 0.16, os = V3(rnd() - 0.5, rnd() - 0.5, (rnd() - 0.5) * 0.4).Unit, ob = 10 + rnd() * 8, slad = 0 })
+	E.pyl("pop", od, { skala = 1.2 })
+	if t.wlasny then
+		Dz.graj("wyslij", { tempo = 0.85 + rnd() * 0.4 })
+		if h and h.kot then h.kot:gora("atak", 2.6) end
+	end
+end
+function T:trafil(l, cf: CFrame)
+	local z, w = cf.Position, 0.8 + l.koszt * 0.17
+	E.pyl("wybuch", z, { skala = w })
+	E.pyl("trafienie", z, { skala = 1.4 + l.koszt * 0.2 })
+	E.pyl("fala", V3(z.X, 0.6, z.Z), { skala = 0.8 + l.koszt * 0.14 })
+	E.odlamek(l.u.cz, cf, { v = V3((rnd() - 0.5) * 46, 26 + rnd() * 16, 14 + rnd() * 18), czas = 0.8 + rnd() * 0.2, ziemia = 1.2, koniec = function() Armia.samKoniec(l.u) end })
+	if self.wlasny then
+		E.pyl("gwiazdki", z, { skala = 1.3 })
+		K.wstrzasnij(min(1.5, 0.45 + l.koszt * 0.13), 0.2)
+		Dz.graj("lup", { tempo = 0.8 + rnd() * 0.4, co = 0.05 })
+		Dz.graj("bum", { tempo = max(0.7, 1.35 - l.koszt * 0.08), glosnosc = min(0.9, 0.35 + l.koszt * 0.08), co = 0.08 })
+	end
+end
 function Z.wybuch(t, id, p, b)
 	t.armia.wyb[id] = true
 	local z = t:poz(p, b, 4)
@@ -353,6 +383,20 @@ function T:krok(dt: number, teraz: number, lista, cele)
 		self.baza:krok(dt, teraz, lista, cele)
 	end
 	if self.graty then self.graty:krok(dt, teraz, lista, cele) end
+	for i = #self.loty, 1, -1 do
+		local l = self.loty[i]
+		l.t += dt
+		local u = min(1, l.t / l.czas)
+		local p = l.od:Lerp(l.cel, u) + V3(0, math.sin(u * math.pi) * l.luk, 0)
+		local cf = CFrame.new(p) * CFrame.fromAxisAngle(l.os, l.ob * l.t) * CFrame.new(0, -1.6 * l.u.s, 0)
+		if u >= 1 then
+			table.remove(self.loty, i)
+			self:trafil(l, cf)
+		else
+			Armia.samKrok(l.u, cf, "spadanie", math.floor(l.t * 30) % Sz.klip("spadanie").dl, lista, cele)
+			if l.t > l.slad then l.slad = l.t + 0.05; E.pyl("kurz", p, { ile = 0.35, skala = 0.7 }) end
+		end
+	end
 	self.armia:krok(dt, teraz, lista, cele)
 	if self.armia.trzask then K.wstrzasnij(self.armia.trzask, 0.15); self.armia.trzask = nil end
 end

@@ -6,6 +6,16 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-27 07:12 · Claude Code u Karola (Kocia armia: wersja 74, pełna armia rzuca kotami, nowy ekran ładowania; w Blocky & Crycket nic się nie zmieniło)
+- **Znalezione w próbie:** od piątej bazy armia była cały czas pełna, więc karty stały szare przez dwie minuty walki i gracz nie miał o czym decydować.
+- **Rzut kotem:** przy pełnej armii karta świeci napisem „THROW”. Stuknięcie rzuca kotem w wieżę, jest wybuch, a kot odbija się przez ekran.
+- **Tempo gry (symulacja, 8 prób):** piąta baza po ok. 9 minutach zamiast 12, bazy od dziesiątej w górę w podobnym czasie jak przedtem.
+- **Kamera nie gubi walki:** ranny kot leczy się, idąc tuż za armią. Wcześniej stał w miejscu, a armia znikała w oddali.
+- **Ekran ładowania:** Król, kot na rakiecie i skacząca armia zamiast pustego tła.
+- **Czeka na Karola:** ładniejszy obraz ładowania jest gotowy (`swiat/armia/grafika/ladowanie.jpg`), ale asystent Studio nie ma dostępu do tego folderu. Jak go dać, opisuje lista w `swiat/armia/README.md`.
+- **Sprawdzone:** testy walki i zapisu przechodzą, bot grał od zera na symulowanym iPhonie, wersja potwierdzona w Roblox.
+- **Pliki:** `swiat/armia/gra/`, `swiat/armia/grafika/`, [[Kocia armia]].
+
 ## 2026-12-27 07:06 · Claude Code u Karola (marketing: odcinek 4 serialu gotowy do oceny; w grze nic się nie zmieniło)
 - **Odcinek 4 „My Grandma Is Level 99”:** 82 sekundy, pion, własna animacja w Blenderze. Trzy wilki lądują w jednym swetrze, a babcia otwiera skrzynię: to ona wyszkoliła tatę. Na zdjęciu obok taty stoi biała kotka.
 - **Gdzie:** folder filmów Karola (`Serial/Odcinek 4 - My Grandma Is Level 99`: film w dwóch wersjach, okładka, opisy) i zakładka Marketing. Nic nie jest opublikowane, publikuje Karol ok. 21:00.

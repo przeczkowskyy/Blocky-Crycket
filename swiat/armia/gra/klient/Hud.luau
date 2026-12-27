@@ -385,7 +385,12 @@ function H.karty(talia)
 		if not U.dotyk() then U.tekst(f, tostring(i), 16, { size = UDim2.fromOffset(20, 20), pos = UDim2.fromOffset(4, 2), z = 8, kolor = K.zolty }) end
 		local ciem = n("Frame", { Size = UDim2.fromScale(1, 1), BackgroundColor3 = hex("#2A1633"), BackgroundTransparency = 0.45, ZIndex = 6, Visible = false }, f)
 		U.rog(ciem, 14)
-		e.karty[i] = { f = f, koszt = k.koszt, ciem = ciem, s = U.klik(f, function() end, true), pelna = false }
+		-- pełna armia: karta nie gaśnie, tylko rzuca kotem w bazę
+		local rz = n("Frame", { Size = UDim2.new(1, 6, 0, 30), Position = UDim2.new(0.5, 0, 1, 3), AnchorPoint = Vector2.new(0.5, 1), BackgroundColor3 = K.pom, ZIndex = 5, Visible = false }, f)
+		U.rog(rz, 10)
+		U.obrys(rz, 3)
+		U.tekst(rz, "THROW", 21, { z = 8 })
+		e.karty[i] = { f = f, koszt = k.koszt, ciem = ciem, rz = rz, s = U.klik(f, function() end, true), pelna = false }
 	end
 	-- pierwsze bitwy: łapa pokazuje, że karty wysyłają koty
 	e.palecW = U.ikona(e.kartyR, "i_lapa", { size = UDim2.fromOffset(84, 84), pos = UDim2.new(0.5, (1 - (ile + 1) / 2) * 98 + 26, 1, -10), kotw = Vector2.new(0.5, 0.5), z = 20 })
@@ -394,11 +399,13 @@ function H.karty(talia)
 	e.bezKart = 0
 	if H.naKarty then H.naKarty(e.karty) end
 end
-function H.podskocz(i: number, dobrze: boolean)
+H.rzucone = 0 -- rzuty w tej sesji: po trzech łapa przestaje podpowiadać
+function H.podskocz(i: number, dobrze: boolean, rzut: boolean?)
 	local k = e.karty and e.karty[i]
 	if not k then return end
 	if dobrze then
 		e.bezKart = -6
+		if rzut then H.rzucone += 1 end
 		k.s.Scale = 0.86
 		U.ruch(k.s, 0.24, { Scale = 1 }, Enum.EasingStyle.Back)
 	else
@@ -498,7 +505,8 @@ function H.migawka(m, etapOpis, boss)
 	if e.karty then
 		local pelno = #m.koty >= m.limit
 		for _, k in e.karty do
-			local nie = m.energia < k.koszt or pelno
+			local nie = m.energia < k.koszt
+			if k.rz.Visible ~= pelno then k.rz.Visible = pelno end
 			if k.ciem.Visible ~= nie then
 				k.ciem.Visible = nie
 				if not nie then k.s.Scale = 1.12; U.ruch(k.s, 0.2, { Scale = 1 }) end
@@ -508,9 +516,15 @@ function H.migawka(m, etapOpis, boss)
 	H.seria(m.seria or 0, m.seriaT or 0)
 	-- ma energię i miejsce, a od paru sekund nie wysłał kota
 	if e.palecW then
-		local moze = #m.koty < m.limit and m.energia >= 6
+		local pelno = #m.koty >= m.limit
+		local moze = m.energia >= 6 and (not pelno or H.rzucone < 3)
+		if moze and pelno and not e.mowil and G.p and (G.p.wygrane or 0) < 12 then
+			e.mowil = true
+			H.komunikat("ARMY FULL! TAP A CAT TO THROW IT!", K.zolty, 3.5, "i_lapa")
+		end
 		e.bezKart = if moze then (e.bezKart or 0) + 0.1 else min(e.bezKart or 0, 0)
-		e.palecW.Visible = moze and e.bezKart > 2 and G.p ~= nil and (G.p.wygrane or 0) < 4
+		e.palecWY = if pelno then -46 else -14 -- nie zasłania napisu THROW
+		e.palecW.Visible = moze and e.bezKart > 2 and G.p ~= nil and (pelno or (G.p.wygrane or 0) < 4)
 	end
 	local ry = floor(m.rybki * (if G.p then R.mnoznikRybek(G.p) else 1) * (if H.deszczowa then D.WYDARZENIA.lista[1].rybki else 1))
 	if ry ~= stare.lup then
@@ -626,7 +640,7 @@ function H.krok(dt: number, teraz: number)
 			e.seriaP.Size = UDim2.fromScale(clamp(e.serT / D.SERIA.czas, 0.001, 1), 1)
 			if e.serTecza then local c = Color3.fromHSV(teraz * 0.9 % 1, 0.55, 1); e.seriaL.TextColor3, e.seriaN.TextColor3, e.seriaP.BackgroundColor3 = c, c, c end
 		end
-		if e.palecW and e.palecW.Visible then e.palecW.Position = UDim2.new(0.5, e.palecWX, 1, -14 + abs(sin(teraz * 6)) * 16) end
+		if e.palecW and e.palecW.Visible then e.palecW.Position = UDim2.new(0.5, e.palecWX, 1, (e.palecWY or -14) + abs(sin(teraz * 6)) * 16) end
 		if e.gotowySzal then e.szal.s.Scale = 1 + abs(sin(teraz * 7)) * 0.09 end
 	end
 	if e.palec.Visible and e.palecCel then

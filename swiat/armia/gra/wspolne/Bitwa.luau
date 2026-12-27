@@ -73,7 +73,7 @@ function B.nowa(o)
 		talia = o.talia, sila = o.sila or 1, limit = o.limit or D.ARMIA0, regen = o.regen or D.ENERGIA.regen,
 		energia = D.ENERGIA.start, szal = 0, szalT = 0,
 		koty = {}, wrogowie = {}, budynki = {}, pociski = {}, bohaterowie = {}, zd = {}, traf = {},
-		id = 0, rzad = 1, fala = {}, razemHp = 0, zadane = 0, rybki = 0, wyslane = 0, polegle = 0, zbite = 0, rozbite = 0, szalow = 0, cel = nil, celT = 0,
+		id = 0, rzad = 1, fala = {}, razemHp = 0, zadane = 0, rybki = 0, wyslane = 0, rzucone = 0, polegle = 0, zbite = 0, rozbite = 0, szalow = 0, cel = nil, celT = 0,
 		kropka = nil, stop = 0, -- stop: zatrzymany czas wież (Galaxy Cat)
 		kaluze = {}, -- plamy pasty do zębów: { p, b, r, t }
 		graty = B.graty(o.etap), gratow = 0, seria = 0, seriaT = 0, seriaMaks = 0, zloty = nil,
@@ -149,13 +149,19 @@ function B:oddzial()
 		self:wstawKota(self.talia[(i - 1) % n + 1], T.start + 6 - rz * 3.6, ((i - 1) % 5 - 2) * 4.2 + self.los())
 	end
 end
-function B:wyslij(nr)
+function B:wyslij(nr, uid)
 	local w = self.talia[nr]
 	if not w or self.koniec then return false, "brak" end
 	local koszt = D.koty[w.id].koszt
 	if self.energia < koszt then return false, "energia" end
-	local j = self:wstawKota(w)
-	if not j then return false, "pelno" end
+	local j
+	if #self.koty >= self.limit then
+		if not self:rzucKota(w, uid) then return false, "pelno" end
+		self.rzucone += 1
+	else
+		j = self:wstawKota(w)
+		if not j then return false, "pelno" end
+	end
 	self.energia -= koszt
 	self.wyslane += 1
 	return true, j
@@ -441,6 +447,26 @@ function B:cios(uid, mnoznik)
 		n += 1
 	end
 	return n
+end
+-- pełna armia: kot z karty leci jak kula w wieżę, którą gracz właśnie bije (albo w najbliższą)
+function B:rzucKota(w, uid)
+	local h = uid and self.bohaterowie[uid]
+	local x = self:celBudynek(if h and h.jest then h else { p = self:startP(), b = 0 })
+	if not x then return false end
+	local d, _, dmg = self:staty(w)
+	local R = D.RZUT
+	self:zdarz("armata", w.id, w.war or 1, x.id, R.czas, uid, d.koszt)
+	self:pocisk(R.czas, function()
+		if x.hp > 0 then
+			self:rani(x, dmg / d.tempo * (if d.rola == "bomber" then R.bomba else R.sekund), true)
+			if x.hp > 0 then wDol(x, 0.5) end
+		end
+		if self.koniec then return end
+		self:blisko(self.wrogowie, x.p, x.b, R.r, function(o) o.ogl = 0.8; self:rani(o, dmg * 2) end)
+		self:zbij(x.p, x.b, R.r)
+		self:seriaPlus(3)
+	end)
+	return true
 end
 function B:doBudynku(k, x)
 	if x.jak == "baza" or x.jak == "krol" then

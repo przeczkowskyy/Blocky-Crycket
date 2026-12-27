@@ -273,6 +273,8 @@ D.DESZCZ = { co = 0.8, spada = 0.9, lezy = 7, zasieg = 5.5, wart = 0.03, naraz =
 
 D.ARMIA0 = 6 -- koty naraz na polu bez ulepszeń
 D.TALIA = 5
+-- pełna armia: karta nie czeka szara, tylko rzuca kotem w bazę. Cios wart „sekund” sekund jego bicia, kot nie zajmuje miejsca na torze
+D.RZUT = { sekund = 4, bomba = 1.5, czas = 0.6, r = 11 }
 D.ENERGIA = { start = 5, max = 10, regen = 0.9, zaWieze = 3 }
 D.BOHATER = { hp = 140, dmg = 9, tempo = 0.42, zasieg = 9, pred = 24, ko = 3 }
 

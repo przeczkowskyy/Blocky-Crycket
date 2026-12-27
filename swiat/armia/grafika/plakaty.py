@@ -29,12 +29,12 @@ def kot(id, poz, obr=(0, 0, 0), sk=1, klip='spadanie', t=.2, **o): return dict(t
 BLASK = '<div style="inset:0;background:radial-gradient(circle at 50%% 46%%,rgba(%s),rgba(255,255,255,0) 60%%)"></div>'
 
 
-def krol_je(w, h):
+def krol_je(w, h, dx=0):
     """Król wciąga armię, bohater ucieka prosto na widza"""
     return dict(w=w, h=h, cam=(0, 9, 52), cel=(0, 13.3, 0), fov=39, przechyl=-3, el=[
-        dict(typ='krol', poz=(12.5, 0, -8), obr=(0, -17, 0), glowa=dict(poz=(-17, 21.5, 21), obr=(16, -14, 6), sk=1.2, paszcza=42), luk=(2, 12, -8), dal=16, powieki=(8, 16),
+        dict(typ='krol', poz=(12.5 + dx, 0, -8), obr=(0, -17, 0), glowa=dict(poz=(-17 - dx, 21.5, 21 - dx * .3), obr=(16, -14, 6), sk=1.2, paszcza=42), luk=(2, 12, -8), dal=16, powieki=(8, 16),
              wSrodku=[kot('banana', (-1.6, 14.5, -.5), (20, 30, 40), 1.1), kot('disco', (2.2, 17.5, -1), (-30, -20, 160), 1.1), kot('yarn', (-1, 21, -1.4), (10, 160, -30), 1.1), kot('donut', (1.6, 24.6, -1), (-20, 20, 70), 1.1)]),
-        kot('sushi', (-10.6, 13.2, 14), (-30, 40, 24), 1.05), kot('ninja', (-1.4, 9.4, 17), (-20, -50, -46), 1.15), kot('box', (-20.5, 16.4, 8), (-20, 60, -30), 1.1),
+        kot('sushi', (-10.6, 13.2, 14), (-30, 40, 24), 1.05), kot('ninja', (-1.4 + dx * .9, 9.4 + dx * .5, 17), (-20, -50, -46), 1.15), kot('box', (-20.5, 16.4, 8), (-20, 60, -30), 1.1),
         kot('knight', (-24.5, 24.5, 4), (10, 50, 60), 1.1), kot('cactus', (1.2, 22.4, 8), (30, -60, -80), 1)])
 
 
@@ -65,6 +65,10 @@ UJECIA = {
     'miniatura_krol': dict(w=1920, h=1080, sceny=[('a', krol_je(1920, 1080), 'left:0;top:0', 0), ('b', bohater(1920, 1080), 'left:0;top:0', 1)],
         html=lambda o: promienie('#7A3FE0', '#6A2FD0', 24, 40, 45) + '<div style="inset:0;background:radial-gradient(circle at 34% 42%,rgba(255,170,240,.8),rgba(255,120,220,0) 48%)"></div>' + o['a'] + o['b']
         + tekst('<span style="color:#FFE23F">GET YOUR</span> CATS BACK!', 63.2, 90, 134, '#fff', -2)),
+    # tło ekranu ładowania (gra/pierwsze/Ladowanie.client.luau): bez napisów, dół ciemniejszy pod pasek; telefon obcina górę i dół
+    'ladowanie': dict(w=1920, h=1080, sceny=[('a', dict(krol_je(1920, 1080, 6), fov=44, cel=(0, 11, 0)), 'left:0;top:0', 0), ('b', dict(bohater(1920, 1080, poz=(-13.2, 1.9, 25), sk=2), fov=44, cel=(0, 11, 0)), 'left:0;top:0', 1)],
+        html=lambda o: promienie('#7A3FE0', '#6A2FD0', 24, 42, 40) + '<div style="inset:0;background:radial-gradient(circle at 38% 40%,rgba(255,170,240,.8),rgba(255,120,220,0) 50%)"></div>' + o['a'] + o['b']
+        + '<div style="inset:0;background:linear-gradient(to top,rgba(30,10,46,.85),rgba(30,10,46,.4) 20%,rgba(30,10,46,0) 40%)"></div>'),
     'miniatura_szanse': dict(w=1920, h=1080, sceny=[(id, jeden(id, px), 'left:0;top:0', 1) for id, _, _, _, px in SZEREG], html=szereg),
     'ikona_paszcza': dict(w=1024, h=1024, sceny=[
         ('a', dict(w=1024, h=1024, cam=(0, 12, 38), cel=(0, 3.9, 0), fov=27.5, przechyl=4, el=[dict(typ='krol', samaPaszcza=1, glowa=dict(poz=(0, 5, 0), obr=(-26, 0, 0), sk=1.02, paszcza=80), luk=(0, 10, -30), dal=14)]), 'left:0;top:0', 0),
@@ -90,7 +94,7 @@ def main(ktore):
                 url = s.evaluate('o=>plakat(o)', sc); o[klucz] = f'<img src="{url}" style="{styl};width:{sc["w"]}px;height:{sc["h"]}px;filter:{obrys(biel)}">'
             st.set_viewport_size(dict(width=u['w'], height=u['h']))
             st.set_content(f'<style>{CSS}</style><div id="k" style="width:{u["w"]}px;height:{u["h"]}px">{u["html"](o)}</div>'); st.evaluate('document.fonts.ready.then(()=>1)'); st.wait_for_timeout(150)
-            Image.open(io.BytesIO(st.screenshot(type='png'))).convert('RGB').save(os.path.join(TU, n + '.jpg'), quality=94, subsampling=0); print(n, '%.1f s' % (time.time() - t0), flush=True)
+            Image.open(io.BytesIO(st.screenshot(type='png'))).convert('RGB').save(os.path.join(TU, n + '.jpg'), quality=94, subsampling=0); n == 'ladowanie' and Image.open(os.path.join(TU, n + '.jpg')).resize((1024, 576), Image.LANCZOS).save(os.path.join(TU, n + '.jpg'), quality=93, subsampling=0); print(n, '%.1f s' % (time.time() - t0), flush=True)
 
 
 if __name__ == '__main__': main(sys.argv[1:] or list(UJECIA))
