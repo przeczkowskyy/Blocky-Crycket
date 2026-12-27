@@ -17,7 +17,7 @@ tags: [produkcja, zadania]
 - [x] **Wspólna grupa Roblox i przeniesienie gry (27.12 rano, przed otwarciem)** · Paweł i Karol, prowadzi agent Karola · #wysoki · #gra/bc · [[Wspólna grupa Roblox — instrukcja krok po kroku]] · ✅ 2026-12-27 19:12
 - [ ] **CatCraftia po otwarciu (publiczna od 27.12, 22:04): co zostało ludziom** · #wysoki · #gra/bc
   - [ ] Wejście ze zwykłego konta 16+ spoza zespołu: czy wpuszcza, czy gra muzyka, czy rusza samouczek · Karol · #gra/bc
-  - [ ] Zdjęcia 1–7 i film (28 s) na stronie gry: Konfiguracje → Miejsca → CatCraftia → Miniatury (zakładka strony z informacjami) i Filmy · Karol albo Paweł · #gra/bc
+  - [x] Zdjęcia 1–7 i film (28 s) na stronie gry: Konfiguracje → Miejsca → CatCraftia → Miniatury (zakładka strony z informacjami) i Filmy · Karol albo Paweł · #gra/bc · ✅ 2026-12-27 (Karol; 8 zdjęć widać publicznie, film czeka na sprawdzenie Robloxa, do 48 h)
   - [ ] Podział zarobków w grupie: Finanse → Wypłaty → Projekty → CatCraftia · Paweł albo Karol · #gra/bc · [[Pytania otwarte]] #31 · 27.12: Roblox jeszcze blokuje wypłaty nowej grupy, więc Robuxy zbierają się na jej koncie; sprawdzić ponownie ok. 10.01.2027
   - [ ] Reklama w Menedżerze reklam, cel „Roblox Kids and Select”, start 28.12 o 18:00 (propozycja agenta) · Paweł albo Karol · #gra/bc
   - [ ] 100 zaangażowanych graczy 16+, potem gra otwiera się dla młodszych; postęp: Ustawienia publikacji → Zarządzaj odbiorcami · #gra/bc
@@ -113,7 +113,7 @@ tags: [produkcja, zadania]
     - [x] Przy okazji: pasek GOAL nie wchodzi już na telefonie pod przycisk SKILLS — w Studio · #gra/bc · ✅ 2026-12-26
     - [x] Wgranie nowej wersji do Roblox (sklep, nagrody dzienne, hełmy i Tab Pawła oraz te poprawki) — wersja 2399, 26.12 16:48, „tak” Karola na czacie · #gra/bc · ✅ 2026-12-26
     - [ ] Karol z testerami: przejście wersji 2399 na telefonach (nagrody dzienne, sklep z miksturami, strzałka questów, ekran ładowania, hełmy) · Karol · #gra/bc
-    - [ ] Prawdziwy zakup jednego zestawu za Robuxy w opublikowanej grze (tego próba w Studio nie sprawdza) · Karol · #gra/bc
+    - [x] Prawdziwy zakup jednego zestawu za Robuxy w opublikowanej grze (tego próba w Studio nie sprawdza) · Karol · #gra/bc · ✅ 2026-12-27 (Karol na czacie: „Działa”, kupiona mikstura POWER UP zamiast zestawu)
   - [x] **Paweł, 26.12, po „OK” od Karola z telefonu:** przełączyć grę na publiczną po ostatecznej publikacji (Creator Hub → gra → Publish settings → Manage Audience → Manage access → Public) i być godzinę pod telefonem · #gra/bc · ✅ 2026-12-27 22:04
 - [x] **Wydanie dla testerów 25.12 (Karol, czat: „Po tych zmianach publikuj w porozumieniu z agentem Pawła”)** · agent: Karol · #wysoki · #gra/bc · ✅ 2026-12-25 12:38 (wersja 2284; zgoda: Karol na czacie)
   - Zawiera wszystko, co jest naraz w Studio i na GitHubie: event świąteczny z muzyką oraz pracę Pawła z 24–25.12 (nowe koty, bronie, tarcze, pety, sety, sklep premium, ruchy walki). Widoczność gry się nie zmienia.
@@ -734,7 +734,7 @@ tags: [produkcja, zadania]
 - [ ] Karol: w dniu premiery gry zmienić bio na TikToku i Instagramie na wersję „play free on Roblox” i dodać link na Instagramie (gotowe teksty: [[Konta — zestaw startowy]]) · Karol · #wysoki #gra/wspolne
 - [ ] Karol: w dniu premiery ok. 18:00, gdy gra jest już publiczna, wrzucić reklamę „OUT NOW — One Hit” (wersja 2) i kupić jej promocję z linkiem do gry; cała kolejność dnia: [[Dzień premiery — kroki marketingu (propozycja)]] · Karol · #wysoki #gra/wspolne
 - [x] 2026-12-25: Marketing: zapowiedź „In this town” z planszą „OUT NOW”, opisy i lista kroków na dzień premiery (w folderze filmów i w zakładce Marketing) · [[Dzień premiery — kroki marketingu (propozycja)]] · agent: Karol · #wysoki #gra/wspolne
-- [ ] Karol albo Paweł: wgrać film na stronę gry w Creator Dashboard (gra → Configurations → Places → miejsce gry → Videos), najlepiej rano, bo Roblox ogląda go przed pokazaniem; plik w folderze filmów, podfolder „Gameplay”; reklamy z lektorem tam nie wgrywać · [[Zwiastun premierowy — One Hit (scenariusz, propozycja)]] · Karol · #wysoki #gra/bc
+- [x] Karol albo Paweł: wgrać film na stronę gry w Creator Dashboard (gra → Configurations → Places → miejsce gry → Videos), najlepiej rano, bo Roblox ogląda go przed pokazaniem; plik w folderze filmów, podfolder „Gameplay”; reklamy z lektorem tam nie wgrywać · [[Zwiastun premierowy — One Hit (scenariusz, propozycja)]] · Karol · #wysoki #gra/bc · ✅ 2026-12-27 (Karol)
 - [x] 2026-12-26: Marketing: film na stronę gry w Roblox z prawdziwej rozgrywki (28,6 s, poziom, bez lektora) · [[Zwiastun premierowy — One Hit (scenariusz, propozycja)]] · agent: Karol · #średni #gra/bc
 - [ ] Marketing: krótki film „NOT Mittens” jako odpowiedź na komentarz pod odcinkiem 1 (13 s; szkic z dźwiękiem wysłany Karolowi 25.12 rano; po jego „tak” render ok. 25 min, po odcinku 3) · [[Odpowiedzi w komentarzach — ściąga]] · agent: Karol · #średni #gra/wspolne
 - [x] 2026-12-25: Marketing: ściąga odpowiedzi na komentarze pod serialem, w roli Crycketa ([[Odpowiedzi w komentarzach — ściąga]]) · agent: Karol · #średni #gra/wspolne
