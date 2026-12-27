@@ -6,6 +6,13 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-27 18:58 · Claude Code u Karola (marketing: nowe filmy stoją do premiery, lista na dzień otwarcia poprawiona; w grze nic się nie zmieniło)
+- **Karol o 18:53, w oknie głównym:** „Zastopuj wszystko na razie - skupiamy się na wypuszczeniu Craftmani”. Do otwarcia gry marketing nie zaczyna nowych filmów ani renderów.
+- **Próba krótkich filmów (D-360):** wszystkie pięć jest gotowych, a wrzuca je Karol. Próba idzie więc dalej, chyba że Karol powie inaczej.
+- **Lista na dzień otwarcia:** miała termin 26.12 i odcinek 3, który już wyszedł. Teraz: najwcześniej 28.12, wieczorem odcinek 4, a reklama w Roblox dopiero po przeniesieniu gry do grupy. Ta sama lista leży w folderze filmów Karola.
+- **Czeka na Karola:** ocena reklamy „OUT NOW — One Hit” (wersja 2) i odcinka 4, najlepiej przed otwarciem gry.
+- **Pliki:** [[Dzień premiery — kroki marketingu (propozycja)]], [[Krótkie filmy z gry — jedno pytanie, jeden wynik (propozycja)]], [[Serial — odcinek 4, My Grandma Is Level 99 (scenariusz, propozycja)]], [[00 Marketing]], [[Zadania]].
+
 ## 2026-12-27 19:05 · Claude Code u Karola (Kocia armia: prace wstrzymane, w grze nadal wersja 120; w Blocky & Crycket nic się nie zmieniło)
 - **Karol o 18:53:** „Zastopuj wszystko na razie - skupiamy się na wypuszczeniu Craftmani”. Studio przejęło okno, które przygotowuje CatCraftię.
 - **Skąd wersja 3:** Karol zagrał w wersję 120 i zlecił czytelniejszą walkę, drużynę z miejscami, drzewko ulepszeń, kampanię, więcej kotów i broni, lepsze okna i otwieranie z wyborem kubka.

@@ -103,7 +103,7 @@ Pytania z 25 i 26.12 czekały na odpowiedź do 22:00 26.12. Żeby film był na 2
 - **Mama:** biała kotka króla jest mamą Crycketa, bo to łączy serial z początkiem gry. Cofnięcie: inne zdjęcie w ujęciu 16 (ok. godziny).
 - **Wilk Mittens:** środkowy wilk ma na imię Mittens („Sit, Mittens.”). To odpowiedź na pierwszy komentarz pod odcinkiem 1 i pytanie do przypięcia: „Which one is Mittens?”. Cofnięcie: stara kwestia „Sit.” zostaje w plikach (kilka minut).
 - **Koniec:** są dwie wersje ostatniej planszy. Mały napis „CatCraftia · on Roblox” tylko wtedy, gdy gra jest publiczna.
-- **Termin:** publikacja w niedzielę 27.12 ok. 21:00.
+- **Termin:** plan był na niedzielę 27.12 ok. 21:00. Gra otwiera się najwcześniej 28.12, więc agent poleca wieczór w dniu otwarcia, w wersji z nazwą gry. Decyduje Karol.
 
 ## Szacunki
 - **Dźwięk:** zrobiony, ok. 40 kredytów (z kwestią „Sit, Mittens.”). **Praca agenta:** ok. 7–9 godzin, najwięcej wilk i włóczka. **Render:** ok. 4–5 godzin karty (1940 klatek).
