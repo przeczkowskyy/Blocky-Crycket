@@ -6,6 +6,12 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-27 20:33 · Claude Code u Karola (marketing: czy filmy docierają do USA i czy potrzebna jest karta SIM; w grze nic się nie zmieniło)
+- **Karol na czacie:** „czy dosięgamy na amerykański rynek? Bo podobno trzeba mieć spejalną karte SIM”.
+- **Ustalenia:** TikTok bierze pod uwagę kraj, z którego wrzucono film, a nasze są oznaczone jako polskie. Amerykańska karta wymagałaby nowego konta i osobnego telefonu, więc agent jej nie poleca.
+- **Następny krok:** Karol sprawdza w TikTok Studio, z jakich krajów są widzowie odcinków 1 i 2.
+- **Pliki:** [[Konta — zestaw startowy]].
+
 ## 2026-12-27 20:25 · Claude Code u Karola (mistrz gier: koniec płatnych rzutów, nowe nagrody; gra należy już do grupy)
 - **Karol na czacie:** „Okej od razu zrób taką zmiane - balansuj na nowo mistrza gier.” Zapisane jako D-361.
 - **Skąd zmiana:** ankieta treści Roblox liczy rzut za Rybki, w którym wygrywa się Rybki, jak grę hazardową. Zostaje darmowy rzut, najpierw co 4 godziny, a po słowach Karola „Daj opcje co 15 minut rolla - dawaj alert jak mamy otwarte” co 15 minut.

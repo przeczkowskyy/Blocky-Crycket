@@ -46,5 +46,13 @@ Folder filmów Karola `OneDrive\Dokumenty\Roblox filmy\` (od 21.12.2026): `Konto
 3. Pierwszy post, gdy strona główna pokazuje głównie Roblox i gry. Jedno nowe konto naraz na jednym telefonie.
 4. Bez kupowania kont i obserwujących, bez automatów do polubień — to łamie zasady platform i nasze ([[00 Marketing]]).
 
+## Zasięg w USA i karta SIM (sprawdzone 27.12.2026)
+- **Kraj ma znaczenie.** TikTok podaje, że przy polecaniu bierze pod uwagę region widza i region, z którego wrzucono film ([TikTok](https://www.tiktok.com/transparency/recommendation-system/?lang=en)). Nasze trzy odcinki mają w publicznych danych oznaczenie „PL”, filmy „Fishing Deeper!” mają „US”.
+- **Sam kraj nie wystarcza.** Filmy „Fishing Deeper!” z tym samym oznaczeniem mają od 7 tys. do 2,4 mln wyświetleń. W zestawieniu firmy viral.app, która sprzedaje narzędzia do TikToka, połowa filmów z kont amerykańskich nie przekracza 764 wyświetleń, a z niemieckich 1249 ([viral.app](https://viral.app/blog/insights/targeting-tiktok-us-audience)).
+- **Karta SIM.** Według tego samego poradnika TikTok ustala kraj konta przy zakładaniu, z karty SIM albo adresu sieci. Sama karta z USA w telefonie z naszym kontem niewiele więc da. Potrzebne byłyby osobny telefon, nowe konto i ukrywanie adresu sieci. Poradnik ostrzega, że samo włączenie VPN może skończyć się ukryciem filmów albo blokadą konta. Stron pomocy TikToka agent nie mógł otworzyć, więc to wiadomość z drugiej ręki.
+- **Zalecenie agenta:** nie kupować karty. Zostają angielskie filmy, publikacja o 21:00 (15:00 w Nowym Jorku) i brak lokalizacji przy filmie. Na premierę promocja z USA w odbiorcach, jeśli aplikacja pozwoli wybrać ten kraj (niesprawdzone).
+- **YouTube Shorts (propozycja):** YouTube pisze, że ustawiony kraj kanału nie wpływa na polecanie filmów ([pomoc YouTube](https://support.google.com/youtube/answer/141805?hl=en)). Te same pliki można wrzucać także tam. Decyduje Karol.
+- **Agent zmieni zdanie, jeśli** po pięciu krótkich filmach w statystykach prawie nie będzie widzów z USA.
+
 ## Powiązane
 - [[Studio marketingowe — plan]] · [[Plan treści — pierwsze dwa tygodnie]] · [[Formaty klipów]] · [[Seria z historią — Zamknięte bramy (propozycja)]]
