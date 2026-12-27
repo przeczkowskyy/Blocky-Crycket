@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-27T19:41:36+01:00",
+ "aktualizacja": "2026-12-27T20:12:53+01:00",
  "prace": [
   {
    "id": "kocia-armia-v3",
@@ -15,6 +15,23 @@
    "obszary": [
     "swiat/armia/**",
     "studio:KociaArmia"
+   ],
+   "kto": "Claude (Karol)",
+   "komputer": "3f925810"
+  },
+  {
+   "id": "mistrz-gier-darmowy",
+   "tytul": "Mistrz gier: tylko darmowy rzut, nowy balans, wydanie",
+   "stan": "w_toku",
+   "start": "2026-12-27T20:12:53+01:00",
+   "koniec_szacowany": "2026-12-27T21:02:53+01:00",
+   "aktualizacja": "2026-12-27T20:12:53+01:00",
+   "obszary": [
+    "studio:CatCraftia",
+    "src/server/MistrzGier.server.luau",
+    "src/client/MistrzGier3DClient.client.luau",
+    "src/client/OknoMistrzaGierClient.client.luau",
+    "src/server/Questy.server.luau"
    ],
    "kto": "Claude (Karol)",
    "komputer": "3f925810"
