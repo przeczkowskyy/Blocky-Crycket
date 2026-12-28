@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Odcinek 5 „My Sword Is Made of the Gate”: podział na ujęcia (sekundy) i chwile zdarzeń wspólne dla obrazu i dźwięku.
 
-ROBOCZE (27.12.2026): długości kwestii są szacowane. Po nagraniu głosów wyrównać UJECIA, T i LEKTOR; kod ujęć bierze chwile stąd.
+Wyrównane do nagranych głosów 28.12.2026; kod ujęć i dźwięk biorą chwile stąd.
 """
 import math
 
@@ -26,14 +26,14 @@ T = dict(
     szarp=6.42, spojrz=6.70, mierz=(10.25, 10.95, 11.60), supel=12.35, nachyl=13.35,
     plask=15.72, gwozdzie=(16.80, 17.18, 17.56, 18.42),
     beben=19.0, zloto=21.55, twarz=21.50, wraca=22.95, chwieje=22.60, tik=23.72,
-    westchnal=25.70, rekawica=26.75,
+    westchnal=25.70, rekawica=26.80, tabliczka=28.42,                          # „COMMON · LV. 1” tuż po słowie „SWORD”
     oko=35.45, oko2=35.95, chwyt5=38.20, szarp5=41.42, pada=41.75, bum=43.25,
     cios=44.62, minus=44.66, swierszcz=(45.25, 46.10), odpada=47.45,
     garsc=49.02, stop=50.10, odklada=55.05, pik=56.35, skorupa=57.35, wstaje=60.15, grzyby=(61.7, 62.1, 62.5, 62.9, 63.3, 63.7, 64.1),
     liczy=66.35, drzwi=68.75,
 )
-LEKTOR = {"n01a": 0.98, "c01a": 7.0, "babcia_1": 8.6, "babcia_2": 10.35, "babcia_3": 12.45, "babcia_4": 13.70, "n02a": 15.1, "c02a": 25.95, "kowal": 27.35, "n03a": 29.8, "n04a": 40.4,
-          "n05a": 45.8, "ojcieca": 49.3, "n06a": 51.0, "s2": 57.9, "n07a": 60.4, "c03a": 67.6}
+LEKTOR = {"n01a": 0.98, "c01a": 7.0, "babcia_1": 8.38, "babcia_2": 10.30, "babcia_3": 12.40, "babcia_4": 13.72, "n02a": 15.1, "c02a": 25.85, "kowal": 27.32, "n03a": 29.8, "n04a": 40.4,
+          "n05a": 45.8, "ojcieca": 49.3, "n06a": 51.0, "s2": 57.9, "n07a": 60.4, "c03a": 67.5}
 NAPISY = {"n01a": "The gate took my dad. So I made a sword… out of the gate.", "c01a": "Where are they?",
           "babcia_1": "I promised not to tell.", "babcia_2": "But I can measure.", "babcia_3": "Ten steps.", "babcia_4": "Not eleven.",
           "n02a": "First, I needed a real weapon.", "c02a": "It's a plank.", "kowal": "It's a SWORD.",

@@ -56,8 +56,12 @@ CZESCI = {1: (1, 0.0, 2.04), 21: (1, 2.04, 6.0), 2: (2, 6.0, 9.95), 22: (2, 9.95
           8: (8, 37.4, 39.35), 28: (8, 39.35, 41.60), 29: (8, 41.60, 43.9), 10: (10, 48.4, 49.25), 30: (10, 49.25, 50.90), 31: (10, 50.90, 54.4), 11: (11, 54.4, 57.2), 32: (11, 57.2, 59.9)}
 
 
+# mikser zaczyna głos od pierwszej głoski, a sylaby niżej są liczone od początku pliku: o tyle sekund ciszy trzeba cofnąć usta
+PRZED = dict(babcia_1=0.04, babcia_2=0.05, babcia_3=0.07, babcia_4=0.02, c02a=0.06, kowal=0.06)
+
+
 def slowa(kto, *s):
-    return LEKTOR[kto], list(s)
+    return LEKTOR[kto] - PRZED.get(kto, 0.0), list(s)
 
 
 def mow(t, D, kto_sylaby):
@@ -65,13 +69,13 @@ def mow(t, D, kto_sylaby):
     return mowa(t, st - D, sy)
 
 
-WHERE = slowa("c01a", (0.0, 0.18, 0.6), (0.18, 0.12, 0.6), (0.32, 0.34, 0.8))
-PROM = slowa("babcia_1", (0.0, 0.14, 0.4), (0.16, 0.22, 0.6), (0.40, 0.22, 0.6), (0.66, 0.20, 0.7), (0.88, 0.14, 0.4), (1.04, 0.30, 0.8))
-MEAS = slowa("babcia_2", (0.0, 0.16, 0.5), (0.17, 0.18, 0.6), (0.37, 0.26, 1.0), (0.65, 0.22, 0.6), (0.89, 0.22, 0.5))
-TEN = slowa("babcia_3", (0.0, 0.32, 0.8), (0.38, 0.42, 0.7))
-NOT11 = slowa("babcia_4", (0.0, 0.34, 0.9), (0.41, 0.16, 0.5), (0.57, 0.20, 0.7), (0.79, 0.24, 0.6))
-PLANK = slowa("c02a", (0.0, 0.20, 0.7), (0.20, 0.16, 0.5), (0.38, 0.42, 1.0))
-SWORD = slowa("kowal", (0.0, 0.20, 0.8), (0.20, 0.16, 0.6), (0.38, 0.62, 1.0))
+WHERE = slowa("c01a", (0.03, 0.14, 0.7), (0.17, 0.29, 0.8), (0.50, 0.24, 0.6))
+PROM = slowa("babcia_1", (0.02, 0.15, 0.6), (0.27, 0.16, 0.8), (0.43, 0.14, 0.4), (0.74, 0.19, 0.8), (1.03, 0.10, 0.4), (1.26, 0.31, 0.9))
+MEAS = slowa("babcia_2", (0.03, 0.12, 0.6), (0.16, 0.18, 0.8), (0.46, 0.14, 0.6), (0.62, 0.26, 1.0), (0.95, 0.20, 0.6))
+TEN = slowa("babcia_3", (0.10, 0.34, 0.8), (0.78, 0.22, 0.8))
+NOT11 = slowa("babcia_4", (0.05, 0.20, 0.9), (0.27, 0.10, 0.5), (0.37, 0.13, 0.9), (0.51, 0.16, 0.5))
+PLANK = slowa("c02a", (0.0, 0.12, 0.5), (0.19, 0.12, 0.6), (0.34, 0.30, 1.0), (0.66, 0.10, 0.3))
+SWORD = slowa("kowal", (0.02, 0.14, 0.7), (0.25, 0.13, 0.6), (0.62, 0.42, 1.0))
 
 
 def baza(z, y):
@@ -286,6 +290,7 @@ def u2(N, D):
     sz, sp = T["szarp"] - D, T["spojrz"] - D
     M = izba5(N)
     bb, cr = O4.babcia(1.3), crycket(1.3)
+    K2.usmiech(bb)
     zd = K4.zdjecie(O4.ZDJECIE, 0.62)
     pe, kon = petla_pas(cr, 0.10)
     wl = K4.wloczka(38, 0.030, 90)
@@ -322,10 +327,10 @@ def u2(N, D):
         p = dict(poz=(*PB5, 0), kier=-48 + 8 * od, tulow=(10 - 9 * ci, 8 * ci, 0), ogon=C.OGON_DOL)
         p["siegP"], p["siegL"] = (-0.30 + 0.05 * ci, -0.88 + 0.30 * ci, 0.10 + 0.16 * ci), (0.42 + 0.20 * ci, -0.72 + 0.34 * ci, 0.16 + 0.22 * ci)
         p["biegunL"], p["biegunP"] = (1.0, 0.2, -0.5), (-1.0, 0.2, -0.5)
-        p["glowa"] = (klucze(t, (0, -16), (sp + 0.3, -12), (sp + 0.9, -15), (sp + 2.0, -5)) + 1.4 * mo, klucze(t, (0, 0), (sp + 0.5, 0), (sp + 1.0, 24), (sp + 1.75, 24), (sp + 2.1, 2)), 3)
+        p["glowa"] = (klucze(t, (0, -16), (sp + 0.3, -12), (sp + 0.9, -15), (sp + 2.0, -5)) + 3.0 * mo, klucze(t, (0, 0), (sp + 0.5, 0), (sp + 1.0, 24), (sp + 1.75, 24), (sp + 2.1, 2)), 3)
         p["oczy"] = dict(zamk=klucze(t, (0, 0.34), (sp + 0.4, 0.26), (sp + 1.0, 0.55), (sp + 1.8, 0.50), (sp + 2.1, 0.22)), dol=0.12, z=klucze(t, (0, -0.05), (sp + 0.5, 0.0), (sp + 1.0, -0.05), (sp + 2.1, 0.0)), zrenica=0.12)
         p["brwi"] = klucze(t, (0, (0.02, 0.02, 4)), (sp + 0.5, (0.03, 0.03, 0)), (sp + 1.0, (0.10, 0.10, -20)))
-        p["usta"] = 0.02 + 0.55 * mo
+        p["usta"] = 0.02 + 0.92 * mo
         p["uchoL"] = p["uchoP"] = klucze(t, (0, (6, 4)), (sp + 0.5, (6, 4)), (sp + 1.0, (28, 18)))
         return p
 
@@ -349,6 +354,7 @@ def u22(N, D):
     mi, su, na = [q - D for q in T["mierz"]], T["supel"] - D, T["nachyl"] - D
     M = izba5(N, portret=False)
     bb, cr = O4.babcia(1.5), crycket(1.0)
+    K2.usmiech(bb)                                                                        # cztery kwestie z rzędu w zbliżeniu: wargi, język, kły
     PB5 = (0.52, -1.75)
     wl = K4.wloczka(60, 0.026, 140)
     wz = F.obiekt("supel5", F.siatka("supel5", *F.superel((0.075, 0.060, 0.065), 2.2, 12), K4.m_wloczka()))
@@ -368,10 +374,11 @@ def u22(N, D):
         p["siegL"] = tuple(Vector((0.26 + 0.62 * r, -0.80 + 0.14 * r, 0.34 + 0.10 * r)).lerp(Vector((0.16, -0.90, 0.22)), s))
         p["siegP"] = tuple(Vector((-0.26 - 0.62 * r, -0.80 + 0.14 * r, 0.34 + 0.10 * r)).lerp(Vector((-0.20, -0.88 - 0.10 * n, 0.44 + 0.05 * n)), s))
         p["biegunL"], p["biegunP"] = (1.0, 0.2, -0.5), (-1.0, 0.2, -0.5)
-        p["glowa"] = (klucze(t, (0, -8), (mi[0], -10), (mi[2], -10), (su, -6), (na, -5), (na + 0.4, -15)) + 1.3 * mo, klucze(t, (0, 0), (mi[0], 6), (mi[1], -5), (mi[2], 5), (su, 0)), klucze(t, (0, 0), (na, 0), (na + 0.4, 4)))
+        # głowa uniesiona na czas kwestii: przy spuszczonej futro zasłania usta; groźbę robią oczy i brwi
+        p["glowa"] = (klucze(t, (0, -3), (mi[0], -3), (mi[2], -4), (su, 0), (na, 1), (na + 0.4, 3)) + 4 * mo, klucze(t, (0, 0), (mi[0], 6), (mi[1], -5), (mi[2], 5), (su, 0)), klucze(t, (0, 0), (na, 0), (na + 0.4, 4)))
         p["oczy"] = dict(zamk=klucze(t, (0, 0.22), (mi[0] - 0.1, 0.36), (mi[2], 0.36), (su, 0.16), (na, 0.16), (na + 0.35, 0.34)), dol=0.10 + 0.14 * n, z=klucze(t, (0, -0.02), (mi[0], -0.05), (mi[2], -0.05), (su, 0.01), (na + 0.35, 0.045)), zrenica=klucze(t, (0, 0.12), (na, 0.12), (na + 0.35, 0.085)))
         p["brwi"] = klucze(t, (0, (0.05, 0.05, -10)), (su, (0.04, 0.04, 0)), (na, (0.04, 0.04, 0)), (na + 0.35, (-0.02, 0.06, 18)))
-        p["usta"] = 0.02 + 0.62 * mo
+        p["usta"] = 0.02 + 0.95 * mo
         p["uchoL"] = p["uchoP"] = klucze(t, (0, (10, 6)), (na, (6, 4)), (na + 0.3, (22, 14)))
         return p
 
@@ -604,16 +611,20 @@ def u5(N, D):
     m = K5.miecz(M)
     cr = crycket(1.5)
 
+    def ugina(t):                                                                         # ciężka rękawica wciska małego w ziemię; dzięki temu widać też pysk kowala
+        return klucze(t, (0, 0.0), (rk - 0.02, 0.0), (rk + 0.09, -0.46), (rk + 0.34, -0.36))
+
     def gra(t):
         mo = mow(t, D, PLANK)
         prz = gl(t, rk + 0.05, rk + 0.35)
-        p = dict(poz=(0, -0.55, 0), kier=0, tulow=(5 - 4 * prz, 0, 0), ogon=C.OGON_DOL)
+        p = dict(poz=(0, -0.55, 0), kier=0, tulow=(5 - 4 * prz, 0, 0), biodra=(0, 0, ugina(t)), ogon=C.OGON_DOL)
         p["siegP"], p["siegL"] = (-0.20, -0.82, 0.29), (0.24, -0.76, 0.36)
         p["biegunP"], p["biegunL"] = (-0.9, 0.3, -0.8), (0.9, 0.3, -0.8)
-        p["glowa"] = (klucze(t, (0, -21), (rk - 0.02, -17), (rk + 0.08, -26), (rk + 0.45, 2), (rk + 0.9, 7)), klucze(t, (0, 6), (rk, 6), (rk + 0.35, -4)), klucze(t, (0, 5), (rk, 3), (rk + 0.3, 0)))
-        p["oczy"] = dict(zamk=klucze(t, (0, 0.40), (rk, 0.34), (rk + 0.22, 0.0)), dol=0.12, z=klucze(t, (0, -0.06), (rk, -0.04), (rk + 0.3, 0.06)), zrenica=klucze(t, (0, 0.12), (rk + 0.1, 0.12), (rk + 0.3, 0.07)))
+        # patrzy na deskę, podnosi oczy prosto w kamerę i dopiero wtedy mówi: „It's a plank.”
+        p["glowa"] = (klucze(t, (0, -21), (wz - 0.05, -21), (wz + 0.17, -6), (rk - 0.02, -6), (rk + 0.08, -26), (rk + 0.45, 2), (rk + 0.9, 7)) + 3 * mo, klucze(t, (0, 6), (wz, 6), (wz + 0.2, 1), (rk, 1), (rk + 0.35, -4)), klucze(t, (0, 5), (rk, 3), (rk + 0.3, 0)))
+        p["oczy"] = dict(zamk=klucze(t, (0, 0.40), (wz, 0.40), (wz + 0.2, 0.33), (rk, 0.33), (rk + 0.22, 0.0)), dol=0.12, z=klucze(t, (0, -0.06), (wz - 0.05, -0.06), (wz + 0.12, 0.0), (rk, 0.0), (rk + 0.3, 0.06)), zrenica=klucze(t, (0, 0.12), (rk + 0.1, 0.12), (rk + 0.3, 0.07)))
         p["brwi"] = klucze(t, (0, (0.02, 0.02, -16)), (rk, (0.02, 0.02, -16)), (rk + 0.25, (0.15, 0.15, -20)))
-        p["usta"] = max(0.03, 0.62 * mo, 0.20 * prz)
+        p["usta"] = max(0.03, 0.85 * mo, 0.20 * prz)
         p["uchoL"] = p["uchoP"] = klucze(t, (0, (10, 62)), (rk - 0.02, (10, 56)), (rk + 0.06, (4, 84)))      # rękawica przygniata uszy
         return p
 
@@ -622,13 +633,14 @@ def u5(N, D):
         ustaw(m, kl, dlon(K, "P"), (0.80, -0.16, klucze(t, (rk + 0.05, 0.40), (rk + 0.45, 0.56))), (0.1, -1, 0.05))
     G.graj(cr, gra, N, ziarno=2, mrug=(0.35, rk + 1.4), po=pk, zycie=0.5)
     kw = K5.kowal(1.3)
+    K2.usmiech(kw)                                                                        # prawdziwe wargi i język: ma słowo „SWORD”
 
     def gk(t):
         w = K5.F.back(t, rk, rk + 0.42, 0.9)                                              # pochyla się nad małym
         mo = mow(t, D, SWORD)
-        p = dict(poz=(0.12, 1.00 - 0.12 * w, 0.36), kier=-2, tulow=(3 + 5 * w, -13 * w, 0), ogon=C.OGON)              # stoi na stopniu za małym
-        p["glowa"] = (-6 - 5 * w + 6 * mo * w, 3 + 10 * w, -4 * w)
-        G.dlon_do(p, SK, "P", tuple(Vector((-1.10, 0.35, 1.45)).lerp(Vector((-0.62, -0.30, 3.30)), gl(t, rk - 0.34, rk - 0.10)).lerp(Vector((-0.22, -0.56, 2.74 - 0.03 * mo)), odc(t, rk - 0.10, rk + 0.04))))
+        p = dict(poz=(0.12, 1.00 - 0.12 * w, 0.46), kier=-2, tulow=(3 + 5 * w, -13 * w, 0), ogon=C.OGON)              # stoi na stopniu za małym
+        p["glowa"] = (-6 + 4 * w + 8 * mo * w, 3 + 10 * w, -4 * w)
+        G.dlon_do(p, SK, "P", tuple(Vector((-1.10, 0.35, 1.45)).lerp(Vector((-0.62, -0.30, 3.30)), gl(t, rk - 0.34, rk - 0.10)).lerp(Vector((-0.44, -0.52, 2.72 + ugina(t) - 0.03 * mo)), odc(t, rk - 0.10, rk + 0.04))))
         G.dlon_do(p, SK, "L", (1.25, 0.45, 1.20))
         p["biegunP"], p["biegunL"] = (-1, 0.2, 0.1), (1, 0.2, -0.5)
         p["oczy"] = dict(zamk=klucze(t, (0, 0.2), (rk + 0.3, 0.16), (rk + 0.62, 0.02)), dol=0.16, z=-0.06, x=-0.01, zrenica=klucze(t, (0, 0.10), (rk + 0.5, 0.10), (rk + 0.7, 0.05)))
@@ -869,7 +881,7 @@ def obwod(fi, h=1.0, z=0.98):
 def u28(N, D):
     """Jedno okrążenie: włóczka owija nogi olbrzyma, a on szuka kota nie z tej strony."""
     sz = T["szarp5"] - D
-    O3.las3(N, trawa=((-3.4, 3.6, 4.2, 11.4),), gest=210, moc=820, tyl=560, pyl=50, bez=(1,), wolne=((3.4, 3.0, -0.2, 9.0, 1.5), (-0.2, 6.2, -0.2, 11.6, 2.4)))
+    O3.las3(N, trawa=((-3.4, 3.6, 4.2, 11.4),), gest=210, moc=820, tyl=560, pyl=50, bez=(1,), zaglab=0.05, wolne=((3.4, 3.0, -0.2, 9.0, 1.5), (-0.2, 6.2, -0.2, 11.6, 2.4)))
     S = straznik5(0.6, korona=False)
     F0, F1 = -30.0, 288.0
 
@@ -1292,7 +1304,7 @@ def para_tylem(N, y=5.2, gest=1.2):
 def u12(N, D):
     """Strażnik odsuwa się: za plecami stoi puste drzewo z małymi drzwiczkami, a muchomory zapalają się jeden po drugim."""
     ws, gr = T["wstaje"] - D, [q - D for q in T["grzyby"]]
-    GR = O3.las3(N, trawa=((-3.4, 3.6, 2.0, 11.0),), gest=190, moc=560, tyl=300, pyl=90, y0=-3.0, bez=(2, 3), wolne=((0.4, -1.0, 0.0, 9.0, 1.9), (0.0, 9.0, -0.35, 14.0, 2.3)))
+    GR = O3.las3(N, trawa=((-3.4, 3.6, 2.0, 11.0),), gest=190, moc=560, tyl=300, pyl=90, y0=-3.0, bez=(2, 3), zaglab=0.05, wolne=((0.4, -1.0, 0.0, 9.0, 1.9), (0.0, 9.0, -0.35, 14.0, 2.3)))
     dr = K5.drzewo_drzwi(tuple(DRZEWO), 0)
     for kl in range(-1, N + 3):
         K5.drzwi_klatka(dr, kl, 0.0)
@@ -1339,8 +1351,8 @@ def u12(N, D):
 def u13(N, D):
     """Przed progiem: na włóczce został jeden luźny krok. Drzwiczki skrzypią same i na twarz pada ciepłe światło."""
     li, dz = T["liczy"] - D, T["drzwi"] - D
-    BE = slowa("c03a", (0.10, 0.22, 0.8), (0.42, 0.24, 0.9), (0.76, 0.30, 0.8))
-    O3.las3(N, trawa=((-3.0, 3.0, 3.0, 11.5),), gest=190, moc=640, tyl=0, pyl=70, y0=-4.0, bez=(2, 3), wolne=((0.15, 2.0, 0.15, 13.0, 1.5),))
+    BE = slowa("c03a", (0.04, 0.14, 0.8), (0.42, 0.16, 0.8), (0.70, 0.24, 0.8))
+    O3.las3(N, trawa=((-3.0, 3.0, 3.0, 11.5),), gest=190, moc=640, tyl=0, pyl=70, y0=-4.0, bez=(2, 3), zaglab=0.05, wolne=((0.15, 2.0, 0.15, 13.0, 1.5),))
     cr = crycket(1.7)
     pe, kon = petla_pas(cr, 0.10)
     wl = K4.wloczka(70, 0.030, 200)

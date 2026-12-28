@@ -136,6 +136,11 @@ tags: [marketing, film, blender, serial, know-how, pipeline]
 - **Duże światło blisko twarzy odbija się w oczach jak plama i zakrywa źrenicę.** Kot patrzy wtedy jak nieżywy. Takie światło nie działa na gałki (`bez_oczu`), a mały błysk przy źrenicy daje osobne światło tylko dla oczu (`blik_oczu`, obie funkcje w `odcinek5.py`).
 - **Trawa musi sięgać pod sam obiektyw.** Przy kamerze nisko nad ziemią brzeg trawnika było widać na dole kadru jako ciemny pas.
 - **Sześć osobnych klatek nie pokaże ruchu.** Obrót miecza wyszedł na jaw dopiero na ośmiu klatkach pod rząd. Przed renderem zawsze mały podgląd całości w ruchu.
+- **Dym (`G.dym`) stoi w miejscu, nie idzie za rekwizytem.** Miecz odjechał w bok, a dym dalej unosił się tam, gdzie przed chwilą był, czyli z czubka głowy kota. Dym tylko przy rzeczach, które się nie ruszają.
+- **Dwie siatki podłoża przenikają się pod trawą.** Mech ma rzadszą siatkę niż trawnik i wystaje spod niego kanciastymi, ciemnymi plamami. Z niskiej kamery wyglądają jak ziemia między źdźbłami, z góry jak dziury. Gdy kamera patrzy w dół: `O3.las3(…, zaglab=0.05)`.
+- **Pierwsze gotowe klatki obejrzeć w dużym powiększeniu,** osobno górę i dół kadru. Dymu i plam nie było widać na podglądzie 270 × 480, wyszły dopiero w pełnej jakości.
+- **Gdy postać mówi, widać jej usta.** Przy spuszczonej głowie zasłania je futro, a kowalowi zasłaniała je broda. Na czas kwestii głowa idzie w górę (`glowa` od ok. −6 wzwyż), postać dostaje prawdziwą buzię (`K2.usmiech(postać)`: wargi, język, kły), a broda nie rośnie przed wargami (maska w `futro`). Sprawdzać na klatce ze środka sylaby.
+- **Puenta w kamerę.** „It's a plank.” zrobiło się śmieszne, gdy kot najpierw podniósł oczy prosto w obiektyw i dopiero wtedy powiedział zdanie.
 
 ## Dźwięk: lekcje z odcinka 2
 - **Agent nie słyszy, więc sprawdza zrozumiałość transkrypcją.** Lokalny Whisper słucha najpierw każdego nagrania, a potem gotowego miksu. Wykrył „No” zamiast „Knock” i zdanie „A son?” utopione w pogłosie.
@@ -144,6 +149,9 @@ tags: [marketing, film, blender, serial, know-how, pipeline]
 - **Głos krewnego = ten sam aktor o innej wysokości** (tata: lektor obniżony do 0,90 nagrania źródłowego). Gra jest lepsza niż w głosie wymyślonym z opisu, a w następnym odcinku będzie taki sam.
 - **Przed uderzeniem, które ma przestraszyć, muzyka robi się ciepła i cichnie.** Groza kończy się po trzecim puknięciu, wraca pozytywka, dopiero wtedy pada czwarte.
 - **Do odsłuchu człowiek dostaje film z opisem ujęć** (`swiat/serial_film/odsluch2.py`), nie sam plik dźwiękowy.
+- **Czasy słów przy krótkich kwestiach brać z głośności nagrania, nie z transkrypcji.** Whisper mylił się o 0,1–0,5 s i napis rozjeżdżał się z ustami (odcinek 5).
+- **Wysokość głosu porównać z poprzednim odcinkiem.** „It's a plank.” wyszło dużo niżej niż zwykle u tego kota (148 zamiast 200–250 Hz); pomogła powtórka za ok. 0,2 kredytu.
+- **Efekt pod kwestią ma się ściszyć.** „…That was gentle.” ginęło w trzasku pękającej skorupy. Trzask schodzi teraz o 8 dB, gdy ktoś mówi.
 
 ## Czas
 - Pierwszy odcinek powstał w jeden dzień razem z aktorami, dwoma planami i narzędziami.

@@ -23,7 +23,7 @@ from dzwiek2 import M, REPO, SR, poglos, zapisz  # noqa: E402
 E1, E2, E3, E4, E5 = ("efekty/s1e%d/" % n for n in (1, 2, 3, 4, 5))
 G3, G5 = "lektor/s1e3/", "lektor/s1e5/"
 GLOS = {"n01a": 0, "c01a": 2.5, "babcia_1": -0.5, "babcia_2": 0, "babcia_3": 0, "babcia_4": 0.5, "n02a": 0, "c02a": 1, "kowal": 1, "n03a": 1.5, "n04a": 0,
-        "n05a": 0, "ojcieca": 5, "n06a": 2, "s2": 3, "n07a": 1, "c03a": 3}
+        "n05a": 0, "ojcieca": 5, "n06a": 2, "s2": 5.5, "n07a": 1, "c03a": 3}
 PI2 = 2 * np.pi
 
 
@@ -397,6 +397,7 @@ def plan():
     # 5: sama kuźnia; żart niosą dwa zdania
     d(E1 + "p_oddech.wav", T["westchnal"] - 0.15, -6, od=1.2, czas=0.55, ton=6, wejscie=0.08, wyjscie=0.25)
     d(E3 + "p_krok.wav", T["rekawica"], 1, wyrownaj="szczyt", przed=0.03, czas=0.6, wyjscie=0.3)
+    d(E5 + "p_beben.wav", T["tabliczka"], 4, od=T["tik"] - B0 - 0.02, czas=0.40, wyjscie=0.2)      # to samo tyknięcie, które przed chwilą zepsuło LEGENDARY
     # 6: plac o świcie, wiatr i daleki bęben
     d(wiatr, 29.45, 2, czas=8.8, wejscie=0.2, wyjscie=0.6, o_db=3, **pod)
     d(groza, 29.6, -12, "muzyka", od=14.0, czas=T["oko"] - 29.65, wejscie=0.6, wyjscie=0.04, o_db=4, **pod)
@@ -432,7 +433,7 @@ def plan():
     d(serce, 54.5, -4, czas=T["pik"] - 54.6, wejscie=0.2, wyjscie=0.1)
     d(E5 + "p_odklada.wav", T["odklada"], -6)
     d(E3 + "p_pik.wav", T["pik"], -6)
-    d(E5 + "p_skorupa.wav", T["skorupa"], -3)
+    d(E5 + "p_skorupa.wav", T["skorupa"], -3, wyjscie=1.2, o_db=8, **pod)                 # ustępuje głosowi Strażnika
     d(E5 + "p_zielony.wav", T["skorupa"] + 0.30, -15, "muzyka", czas=2.3, wyjscie=0.4, o_db=2, **pod)
     d("efekty/zap2/gra_awans.wav", 59.92, -8, czas=1.3, wyjscie=0.7, o_db=4, **pod)
     # 12: olbrzym wstaje, muzyka otwiera się szeroko, muchomory zapalają się po kolei aż do drzwiczek

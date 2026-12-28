@@ -6,6 +6,14 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-28 11:45 · Claude Code u Karola (marketing: serial, odcinek 5 ma głosy; w grze nic się nie zmieniło)
+- **Głosy nagrane:** wszystkie kwestie odcinka 5 są gotowe i zgrane z ustami i napisami (11,5 kredytu z drugiego konta Higgsfield, które zalogował Karol).
+- **Poprawiona gra aktorów:** Crycket mówi „It's a plank.” prosto w kamerę, babci i kowalowi widać usta, a tabliczka COMMON · LV. 1 wchodzi zaraz po słowie „SWORD”, z tym samym tyknięciem co bęben.
+- **Obraz:** ujęcia bez mowy są gotowe w pełnej jakości (1153 z 1680 klatek). Sześć fragmentów z mową renderuje się, gdy nikt nie używa komputera, ok. 1,5 godziny.
+- **Czeka na Karola:** odsłuch głosów i odpowiedź, czy historia serialu zostaje bez zmian (przed odcinkiem 6).
+- **Niesprawdzone:** agent nie słyszy, więc barwę głosów i głośność ocenia Karol. Zrozumiałość każdej kwestii sprawdziła transkrypcja gotowego miksu.
+- **Pliki:** [[Serial — odcinek 5, My Sword Is Made of the Gate (scenariusz, propozycja)]], [[Filmy w Blenderze — jak je robimy]], [[Zadania]], `swiat/serial_film/` (nowe narzędzie `spakuj.py`: pakowanie klatek gotowych odcinków, żeby zwolnić miejsce na dysku).
+
 ## 2026-12-28 · Claude Code u Karola (marketing: CatCraftia publiczna, Karol rusza z zaproszeniami do twórców)
 
 - Karol: „gra jest publiczna, lecę z linkowaniem”. Sprawdzone z zewnątrz: gra ma ocenę treści i odrzuca tylko niezalogowanych, strona dla twórców działa.

@@ -7,7 +7,7 @@ tags: [marketing, serial, scenariusz, tiktok, instagram, blender]
 
 > [!info] W skrócie
 > Babcia obiecała tacie milczeć, ale nikt nie zabronił jej mierzyć: dostajesz dziesięć kroków włóczki, nie jedenaście. Kowal robi z wygryzionej deski miecz i każdy, kto grał w Roblox, zna to losowanie: LEGENDARY… LEGENDARY… COMMON. Druga walka ze Strażnikiem kończy się tak, jak prosił tata: delikatnie. Okazuje się, że Strażnik nigdy nie pilnował bramy.
-> **Tytuł na ekranie:** MY SWORD IS MADE OF THE GATE. **Długość:** ok. 72 s, 13 ujęć. **Stan (28.12.2026):** odcinek powstaje (D-362). Dźwięk jest złożony, brakuje głosów (ok. 10 kredytów). Obraz wszystkich 13 ujęć jest sprawdzony na małym podglądzie w ruchu i poprawiony. Pełnego renderu (ok. 3 godziny karty) jeszcze nie ma. Kowal jest kotem, jak w grze.
+> **Tytuł na ekranie:** MY SWORD IS MADE OF THE GATE. **Długość:** ok. 72 s, 13 ujęć. **Stan (28.12.2026):** odcinek powstaje (D-362). Głosy są nagrane i zgrane z ustami i napisami, dźwięk jest kompletny. Obraz ujęć bez mowy jest gotowy w pełnej jakości: 1153 z 1680 klatek. Sześć fragmentów, w których ktoś mówi, renderuje się, gdy nikt nie używa komputera (ok. 1,5 godziny karty). Okładka i opisy są gotowe. Kowal jest kotem, jak w grze.
 
 ## Po co ten odcinek
 | | |
@@ -28,7 +28,7 @@ Czasy są policzone z długości kwestii; dokładne wyjdą ze ścieżki dźwięk
 | 2 | 6–15 | chwilę wcześniej: szary świt w izbie. Crycket trzyma zdjęcie; babcia bez słowa owija go w pasie czerwoną włóczką i odmierza ją łapą | Crycket: „Where are they?” babcia: „I promised not to tell. But I can measure. Ten steps. Not eleven.” | druty milczą, tyka zegar |
 | 3 | 15–19 | kuźnia: Blocky wypluwa na kowadło pół deski, Crycket dosypuje cztery gwoździe | „First, I needed a real weapon.” | plask; brzęk, brzęk, brzęk… i czwarty |
 | 4 | 19–25,5 | bęben rzadkości z gry kręci się nad kowadłem: COMMON, RARE, EPIC, LEGENDARY. Zwalnia na LEGENDARY, złote światło na twarzy kota… i jeszcze jedno tyknięcie: COMMON | — | chór rośnie, „tik”, chór urywa się jak przebity balon |
-| 5 | 25,5–29,5 | Crycket patrzy na deskę; nad jego głowę wchodzi wielka rękawica kowala | Crycket: „It's a plank.” kowal: „It's a SWORD.” | tabliczka PICKET FENCE SWORD · COMMON · LV. 1 |
+| 5 | 25,5–29,5 | Crycket patrzy na deskę, podnosi oczy prosto w kamerę i mówi; na jego głowę spada wielka rękawica kowala | Crycket: „It's a plank.” kowal: „It's a SWORD.” | zaraz po słowie „SWORD” tabliczka PICKET FENCE SWORD · COMMON · LV. 1 i to samo tyknięcie co w bębnie |
 | 6 | 29,5–34,9 | plac o świcie, mgła. Wilki w swetrze odsuwają się od dziury, babcia trzyma koniec włóczki | „The Guardian was my dad's friend. Somebody else was in there now.” | wiatr, daleki bęben |
 | 7 | 34,9–37,4 | z ciemności nad małym kotem otwiera się fioletowe oko | — | napis ROUND TWO |
 | 8 | 37,4–43,9 | kamienna dłoń próbuje złapać Crycketa w garść i chybia, a on biegnie z włóczką wokół nóg olbrzyma. Jedna pętla. Olbrzym powoli leci jak ścięte drzewo | „But I'd been watching Grandma.” | rytm maszyny do szycia z odcinka 4, potem BUM |
@@ -85,12 +85,15 @@ Czasy są policzone z długości kwestii; dokładne wyjdą ze ścieżki dźwięk
 - Bez namawiania do wydawania czegokolwiek. Losowanie jest żartem z bohatera, a nie zachętą.
 
 ## Szacunki
-- **Dźwięk:** ok. 10 kredytów, same głosy (sprawdzona cena: 6,64 plus powtórki). Kuźnię, bęben, upadek i drzwiczki policzył skrypt za darmo, muzyka jest z odcinków 1–4. **Praca agenta:** ok. 5–6 godzin, najwięcej kuźnia i pętla z włóczki. **Render:** ok. 2,5–3,5 godziny karty (1716 klatek).
+- **Dźwięk:** 11,5 kredytu, same głosy (6,64 za pierwszy komplet i 4,86 za powtórki dwóch kwestii). Kuźnię, bęben, upadek i drzwiczki policzył skrypt za darmo, muzyka jest z odcinków 1–4. **Praca agenta:** ok. 5–6 godzin, najwięcej kuźnia i pętla z włóczki. **Render:** ok. 2,5–3,5 godziny karty (1716 klatek).
 
-## Opisy do publikacji (szkic, po angielsku)
-- **TikTok:** It's not a plank. It's a SWORD ⚔️🐱 The Gate Took My Dad, ep. 5 #roblox #robloxstory #animation #storytime #catcraftia
+## Opisy do publikacji (po angielsku, gotowe 28.12.2026)
+- **TikTok:** It's not a plank. It's a SWORD ⚔️🐱 The Gate Took My Dad, ep. 5. CatCraftia: play free on Roblox (16+ for now) #roblox #robloxstory #animation #storytime #catcraftia
 - **Instagram (pierwsza linijka):** The gate took my dad. So I made a sword out of the gate. ⚔️🐱
-- **Okładka:** mały Crycket z ogromną deską-mieczem w snopie iskier; napis MY SWORD IS MADE OF THE GATE.
+- **Instagram (dalej):** Grandma promised not to tell. Nobody said she can't measure. Episode 5 of THE GATE TOOK MY DAD. CatCraftia is out now: play free on Roblox, 16+ for now (link in bio). Plank or sword?
+- **Przypięty komentarz:** Plank or sword? Choose carefully 👇 (and yes, the game is real: CatCraftia on Roblox, 16+ for now)
+- **Ustawienia:** etykieta AI i „Twoja marka” włączone, bez lokalizacji, playlista „The Gate Took My Dad”.
+- **Okładka (gotowa):** dumny Crycket z rozżarzonym mieczem z deski zza ogniska kuźni; napis MY SWORD IS MADE OF THE GATE. Kod: `swiat/serial_film/okladka5_kadr.py`.
 
 ## Zdanie agenta (D-114)
 - **Najmocniejsze:** bęben, który zatrzymuje się na COMMON. Każdy gracz to przeżył i każdy oznaczy kolegę.

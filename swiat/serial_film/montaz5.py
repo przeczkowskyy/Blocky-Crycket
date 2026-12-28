@@ -42,12 +42,13 @@ KAWALKI = [
     ("c03a", 0, 2, "\u201c\u2026ONE STEP LEFT.\u201d", BIALY, 1.15),
 ]
 NAP_Y = 1420
-NAP_NIZEJ = {"ojcieca": 1560}                                                          # tu pod pyszczkiem Blocky'ego
+NAP_NIZEJ = {"ojcieca": 1560, "kowal": 872}                                             # pod pyszczkiem Blocky'ego; między twarzą kowala i małego kota
 # od, do, tekst, kolor, skala, x, y, rodzaj
 OSOBNE = [
     (T["oko2"] + 0.10, 37.40, "ROUND TWO", FIOL, 1.75, 540, 1300, ("huk", -4)),
-    (T["garsc"] + 0.28, T["garsc"] + 2.0, "DAD'S VOICE", TURKUS, 0.52, 540, 1478, "napis"),
+    (T["garsc"] + 0.28, 50.88, "DAD'S VOICE", TURKUS, 0.52, 540, 1478, "napis"),
 ]
+DLUZEJ = {"ojcieca": 50.88}                                                            # „Be gentle.” zostaje przez cały bezruch, aż do cięcia (50,90)
 
 
 def slowa():
@@ -67,6 +68,12 @@ def plan_napisow():
         wy.append([LEKTOR[q] + sl[q][a][1], LEKTOR[q] + sl[q][b][2] + 0.10, txt, kol, r, 540, NAP_NIZEJ.get(q, NAP_Y), "napis"])
     for x, y in zip(wy, wy[1:]):                                                          # napis trzyma się do następnego, jeśli przerwa jest krótka
         x[1] = y[0] if y[0] - x[1] < 0.35 else min(x[1] + 0.22, y[0])
+    for x, (q, *_) in zip(wy, KAWALKI):
+        x[1] = DLUZEJ.get(q, x[1])
+    for od, _, _, _, _, _, cy, _ in TABLICE:                                              # napis ustępuje tabliczce, która wchodzi w to samo miejsce
+        for x in wy:
+            if x[0] < od < x[1] and abs(x[6] - cy) < 120:
+                x[1] = od
     return wy + [list(q) for q in OSOBNE]
 
 
@@ -76,7 +83,7 @@ m.KOREKTA[7] = (1.30, 0.86)                                                     
 m.KOREKTA[8] = m.KOREKTA[9] = m.KOREKTA[10] = (0.97, 0.97)                                  # jasne kamienie Strażnika: przy 1,10 robiła się z nich biała plama
 m.KOREKTA[132] = (0.86, 1.02)                                                               # zbliżenie „That was gentle” (druga połowa ujęcia 11)
 # (od, do, nazwa, poziom, kolor, x, y, skala)
-TABLICE = [(LEKTOR["kowal"] + 0.55, 29.45, "PICKET FENCE SWORD", "COMMON \u00b7 LV. 1", SZARY, 540, 860, 0.95),
+TABLICE = [(T["tabliczka"], 29.46, "PICKET FENCE SWORD", "COMMON \u00b7 LV. 1", SZARY, 540, 868, 1.12),
            (59.95, 61.60, "CRYCKET", "LEVEL UP \u00b7 LV. 11", ZOLTY, 540, 1190, 1.1)]
 
 

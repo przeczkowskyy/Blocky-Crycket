@@ -378,7 +378,8 @@ def _stroj_kowal(K, G):
     ci, fu = K4.lin("1C1514"), K4.lin("3A2D29")
     kb = lambda p: ci + (fu - ci) * np.clip(np.sin(p[:, 0] * 23 + p[:, 2] * 5) * 0.5 + 0.5, 0, 1)[:, None] * 0.7
     vm, fm = superel((0.40, 0.17, 0.17), 2.4, 14)
-    F.futro(im + "_brodaK", vm, fm, B["szczeka"], kb, 0.34, G * 0.95, (0, -0.10, -1.0), None, (0, -0.16, -0.20), gr=0.0085, kladz=0.80, rozrzut=0.20)
+    usta = lambda q: ~((np.abs(q[:, 0]) < 0.25) & (q[:, 1] < 0.06) & (q[:, 2] > -0.06))        # przed wargami włos nie rośnie, inaczej broda zasłania usta przy mówieniu
+    F.futro(im + "_brodaK", vm, fm, B["szczeka"], kb, 0.34, G * 0.95, (0, -0.10, -1.0), usta, (0, -0.16, -0.20), gr=0.0085, kladz=0.80, rozrzut=0.20)
     for zn in (1, -1):
         vm, fm = superel((0.13, 0.30, 0.22), 2.4, 12)
         F.futro(im + "_bokobrod", vm, fm, H, kb, 0.24, G * 0.85, (zn * 0.35, -0.10, -1.0), None, (zn * (C.GW - 0.02), -0.40, 0.33), gr=0.0080, kladz=0.72, rozrzut=0.20)

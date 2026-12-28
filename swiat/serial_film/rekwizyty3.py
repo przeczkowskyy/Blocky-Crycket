@@ -756,12 +756,15 @@ def _teren(x, y):
     return d * (0.05 * np.sin(x * 1.3 + 0.5) * np.sin(y * 1.1) + b * (0.45 + 0.32 * np.sin(x * 0.7 + y * 0.5) + 0.22 * np.sin(y * 0.9 - x * 0.4)))
 
 
-def podloze(x0=-15, x1=15, y0=0.4, y1=40, trawa=((-3.5, 3.5, 1.0, 7.5),), gest=260, dl=0.11):
-    """Mech z pagórkami; w prostokątach `trawa` rosną prawdziwe źdźbła."""
+def podloze(x0=-15, x1=15, y0=0.4, y1=40, trawa=((-3.5, 3.5, 1.0, 7.5),), gest=260, dl=0.11, zaglab=0.0):
+    """Mech z pagórkami; w prostokątach `trawa` rosną prawdziwe źdźbła. `zaglab` = o ile obniżyć mech pod trawą: obie siatki mają inną gęstość
+    i bez tego mech wystaje spod trawy kanciastymi ciemnymi plamami (widać je, gdy kamera patrzy z góry)."""
     nx, ny = int((x1 - x0) * 3), int((y1 - y0) * 3)
     gx, gy = np.linspace(x0, x1, nx + 1), np.linspace(y0, y1, ny + 1)
     a, b = np.meshgrid(gx, gy, indexing="ij")
     z = _teren(a, b) + 0.018 * np.sin(a * 5.1 + b * 2.3) * np.sin(b * 4.7 - a)
+    for ax, bx, ay, by in trawa if zaglab else ():                                       # dopiero oczko od brzegu, żeby skos schował się pod trawą
+        z = z - zaglab * ((a > ax + 0.36) & (a < bx - 0.36) & (b > ay + 0.36) & (b < by - 0.36))
     v = np.stack([a, b, z], -1).reshape(-1, 3)
     i = np.arange((nx + 1) * (ny + 1)).reshape(nx + 1, ny + 1)
     f = np.stack([i[:-1, :-1], i[1:, :-1], i[1:, 1:], i[:-1, 1:]], -1).reshape(-1, 4)
@@ -925,7 +928,7 @@ def ksiezyc_las(moc=900, cel=(0, 5, 1.5), kolor="8FE6F2", tyl=500):
     R.swiatlo("AREA", (4.8, 14.0, 8.0), cel, tyl, TURKUS, 2.4)
 
 
-def las(N, trawa=((-3.5, 3.5, 1.0, 7.5),), gest=240, grzyby=True, y1=40, mgla=0.022, swiat=0.20, dal=True, paprocie=True, y0=0.4, dl=0.11, bez=(), wolne=()):
+def las(N, trawa=((-3.5, 3.5, 1.0, 7.5),), gest=240, grzyby=True, y1=40, mgla=0.022, swiat=0.20, dal=True, paprocie=True, y0=0.4, dl=0.11, bez=(), wolne=(), zaglab=0.0):
     """Las za bramą: podłoże, pnie, muchomory (lista do gaszenia od najdalszych), paprocie, mgła. `bez` = numery pni, które zasłoniłyby kamerę,
     `wolne` = pasy (x0, y0, x1, y1, promień) bez paproci i muchomorów, żeby nic nie stało między kamerą a aktorem."""
     def w_pasie(x, y):
@@ -935,7 +938,7 @@ def las(N, trawa=((-3.5, 3.5, 1.0, 7.5),), gest=240, grzyby=True, y1=40, mgla=0.
             if (Vector((x, y)) - Vector((x0, y_0)) - d * u).length < r:
                 return True
         return False
-    podloze(-16, 16, y0, y1, trawa, gest, dl)
+    podloze(-16, 16, y0, y1, trawa, gest, dl, zaglab)
     for i, (x, y, r, h) in enumerate(((-6.2, 6.0, 1.55, 18), (6.6, 7.4, 1.75, 19), (-3.9, 13.8, 1.35, 20), (3.9, 15.0, 1.5, 21), (-9.6, 13.0, 2.1, 22), (10.4, 15.5, 2.3, 22), (-4.6, 23.5, 1.7, 24), (-8.4, 21.0, 1.7, 23), (6.6, 23.5, 1.9, 24), (-13.0, 22.0, 2.6, 25), (13.5, 26.0, 2.6, 25), (-3.6, 31.0, 2.0, 26), (4.9, 33.0, 2.2, 26))[: 13 if dal else 5]):
         if i not in bez:
             pien(x, y, r, h, i, nagi=y > 20)
