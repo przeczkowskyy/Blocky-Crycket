@@ -2,22 +2,6 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-28T04:41:15+01:00",
- "prace": [
-  {
-   "id": "kocia-armia-v3",
-   "tytul": "Kocia armia: nowa walka, UI, drzewko, kampania",
-   "stan": "w_toku",
-   "etap": "Nowa walka opublikowana; noc: nowe koty, bitwy z graczami, gra po poziomie 100",
-   "start": "2026-12-27T17:27:38+01:00",
-   "koniec_szacowany": "2026-12-28T07:30:00+01:00",
-   "aktualizacja": "2026-12-27T22:59:57+01:00",
-   "obszary": [
-    "swiat/armia/**",
-    "studio:KociaArmia"
-   ],
-   "kto": "Claude (Karol)",
-   "komputer": "3f925810"
-  }
- ]
+ "aktualizacja": "2026-12-28T07:26:54+01:00",
+ "prace": []
 }
