@@ -2,15 +2,16 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-28T11:25:48+01:00",
+ "aktualizacja": "2026-12-28T11:47:07+01:00",
  "prace": [
   {
    "id": "kocia-armia-v4",
    "tytul": "Kocia armia: wolna druzyna, trudnosc, bronie, muzyka",
    "stan": "w_toku",
+   "etap": "Pierwsza czesc: wolna druzyna, trudnosc, mapa; teraz proby",
    "start": "2026-12-28T11:08:12+01:00",
-   "koniec_szacowany": "2026-12-28T23:00:00+01:00",
-   "aktualizacja": "2026-12-28T11:08:12+01:00",
+   "koniec_szacowany": "2026-12-28T14:30:00+01:00",
+   "aktualizacja": "2026-12-28T11:46:18+01:00",
    "obszary": [
     "swiat/armia/**",
     "studio:KociaArmia"
