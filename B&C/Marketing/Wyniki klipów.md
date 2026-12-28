@@ -39,12 +39,19 @@ tags: [marketing, wyniki, metryki]
 - **Pakietu samych wyświetleń agent nie poleca** (25.12, na pytanie Karola o ofertę „6 € za 12 594 wyświetleń” przy odcinku 2). Odcinek 1 po promocji za 6 € ma 29 100 wyświetleń, 19 polubień i najwyżej 7 obserwujących, a przez następne 12 godzin prawie nic mu nie przybyło. Lepiej wydać tę kwotę w dniu premiery na zapowiedź „OUT NOW”. Decyduje Karol.
 - **Pytanie Karola 26.12, 10:58 („Kupujemy pod obserwacje?”): agent radzi jeszcze nie.** Odcinek 2 prawie stanął: od 7:10 do 10:59 przybyło mu 5 wyświetleń, a obserwujących jest nadal 7. Pierwsza kwota w dniu premiery na reklamę „One Hit”, obserwujący najwcześniej 27.12, na najlepszy z trzech odcinków. **Zmienię zdanie od razu, jeśli** odcinek 2 ogląda do końca ok. 30% osób albo więcej (widzi to tylko właściciel konta w statystykach filmu). Tyle orientacyjnie mają filmy o długości 60–90 sekund ([TT Calculator](https://ttcalculator.net/data/engagement/completion-rate-by-video-length/), szacunek, nie pomiar). Decyduje Karol.
 - **Pytanie Karola 27.12 („Kupować jakąś promocje?”, po wrzuceniu odcinka 4 i pierwszego krótkiego filmu): agent radzi nie.** Gra jest zamknięta, a próba ma pokazać, co niesie się samo. Pierwsza kwota na reklamę „One Hit” w dniu otwarcia gry.
-- **Pytanie Karola 28.12, ok. 23:40 („I co z tą promocją? Warto?”, po wrzuceniu odcinka 5 i filmu o końcu świata): agent radzi nie.** Nowe filmy mają po kilka godzin (101 i 79 wyświetleń), a odcinek 1 po promocji za 6 € ma 19 polubień przy 29,1 tys. wyświetleń. Film o końcu świata ma cudzą piosenkę, więc nie nadaje się do płatnej reklamy. Pierwsza kwota na reklamę „One Hit”, gdy ktoś spoza zespołu potwierdzi wejście do gry. Płatna reklama w Robloxie dobę po ustawieniu jeszcze nie ruszyła (gra ma 54 wejścia). Decyduje Karol.
+- **Pytanie Karola 28.12, ok. 23:40 („I co z tą promocją? Warto?”, po wrzuceniu odcinka 5 i filmu o końcu świata): agent radzi nie.** Nowe filmy mają po kilka godzin (101 i 79 wyświetleń), a odcinek 1 po promocji za 6 € ma 19 polubień przy 29,1 tys. wyświetleń. Film o końcu świata ma cudzą piosenkę, więc nie nadaje się do płatnej reklamy. Pierwsza kwota na reklamę „One Hit”, gdy ktoś spoza zespołu potwierdzi wejście do gry. Decyduje Karol.
 - **Od dnia premiery:** cel „więcej wizyt na stronie” z linkiem do gry w Roblox. Wtedy płacimy za wejścia do gry, a nie za oglądanie.
 - **Odbiorcy ustawieni ręcznie:** kraje anglojęzyczne (USA, Wielka Brytania, Kanada, Australia), wiek 18–24 i 25–34, zainteresowanie grami. Film jest po angielsku, a nowa gra jest widoczna dopiero od 16 lat ze sprawdzonym wiekiem.
 - **Kwota:** 6 € na odcinek wystarcza do próby. Podbijać odcinek, który sam trzyma widza do końca; promocja nie naprawi słabego.
 - **Po czym poznać, że działa:** koszt jednego nowego obserwującego (do premiery) i koszt jednego wejścia na stronę gry (po premierze).
 - Źródło listy celów i grup odbiorców: [TikTok, „About Promote”](https://ads.tiktok.com/help/article/about-promote-on-tiktok). Które cele widzi nasze konto, pokaże aplikacja.
+
+### Reklama w Robloxie (kampania „CatCraftia premiera 16+”)
+| Odczyt | Wydane | Wyświetlenia | Klikalność | Kliknięcia | Wejścia do gry | Koszt wejścia |
+|---|---|---|---|---|---|---|
+| 28.12 ok. 23:45 (zrzut Karola) | 5,21 USD | 9321 | 1,4% | 132 | 5 | 1,04 USD |
+
+Cel kampanii: „Roblox Kids and Select”, budżet 30 USD do 1.01. Roblox pisze, że liczby o rozgrywce mogą się spóźniać do 48 godzin. **Propozycja agenta:** jeśli 29.12 wieczorem wejść jest nadal mniej niż 1 na 10 kliknięć, wstrzymać kampanię i poprawić stronę gry oraz pierwsze minuty.
 
 ## Podsumowania tygodni
 (pierwsze po tygodniu publikacji)
