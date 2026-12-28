@@ -66,7 +66,9 @@ tags: [produkcja, zadania]
   - [x] Nowa walka z przyciskiem pod każdym kotem, drużyna z miejscami, drzewko, kampania, nowe okna, otwieranie z wyborem (wersja 139) · agent Karola · #gra/armia · ✅ 2026-12-27
   - [x] Karol: trzecia runda grania, wersja 197 („gra jest bardzo wciągająca”, uwagi w D-364) · #gra/armia · ✅ 2026-12-28
   - [x] Wersja 4 po uwagach: dowolna drużyna, trudniejsza gra, rajd na MEGA BOSSA, moce broni, wrogowie z własnymi numerami (wersje 202 i 220) · agent Karola · #gra/armia · ✅ 2026-12-28
-  - [ ] Karol: zagrać w wersję 227 i powiedzieć, co poprawić (także które utwory zostają) · #gra/armia
+  - [x] Karol zagrał w wersję 227: „Wszystko jest okej”, tylko za szybko się przechodzi · #gra/armia · ✅ 2026-12-28
+  - [x] Wolniejsze tempo i własne ikony w oknie zakupu (wersja 229) · agent Karola · #gra/armia · ✅ 2026-12-28
+  - [ ] Karol: zagrać w wersję 229 od zera i ocenić tempo · #gra/armia
   - [x] Ekran ładowania, muzyka i łagodniejsze dźwięki, nowe otwarcia, 12 broni od nowa (wersja 227) · agent Karola · #gra/armia · ✅ 2026-12-28
   - [x] 18 nowych kotów i coś do grania po poziomie 100 · agent Karola · #gra/armia · ✅ 2026-12-28
   - [ ] Karol: puste prywatne repozytorium `Cat-Army` na GitHubie; agent wypycha tam kod i dokumentację (D-363) · #gra/armia
@@ -76,7 +78,7 @@ tags: [produkcja, zadania]
   - [x] Nowa ikona i pięć miniatur na stronie gry (Karol 28.12: „automatycznie je uzupełnij”) · agent Karola · #gra/armia · ✅ 2026-12-28
   - [ ] Karol: wyjść i wejść jeszcze raz, żeby sprawdzić, czy postęp się zapisał (na prawdziwym serwerze nikt tego jeszcze nie próbował) · #gra/armia
   - [ ] Próba z dwiema prawdziwymi osobami na jednym serwerze · #gra/armia
-  - [ ] Przed publicznym otwarciem: ustawić 8 graczy na serwer i nazwę (lista w dokumentacji gry) · #gra/armia
+  - [ ] Karol: przed publicznym otwarciem ustawić 8 graczy na serwer (dziś 50, dziewiąta osoba zostaje wyrzucona), ankietę treści i nazwę (lista w dokumentacji gry) · #gra/armia
 - [ ] **Event świąteczny (D-335)** · agent: Karol · #wysoki · #gra/bc
   - [x] Śnieg, choinka na placu, czapki u mieszkańców — w Studio, próba w Play 7/7 · #gra/bc · ✅ 2026-12-24
   - [x] Czapki od nowa: gładki model z Blendera zamiast klocków (uwaga Karola) — w Studio · #gra/bc · ✅ 2026-12-24

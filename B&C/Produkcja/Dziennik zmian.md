@@ -6,6 +6,13 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-28 17:27 · Claude Code u Karola (Kocia armia: wersja 229, wolniejsze tempo i ostatnie szlify; w CatCraftii nic się nie zmieniło)
+- **Karol po wersji 227:** „Wszystko jest okej, ale dalej mi się wydaje że za szybko jestem w stanie przejść tą gre - ale jest okej. Dokonaj ostatnich szlifów i chyba jest gotowa?”
+- **Tempo:** kampania trwa w symulacji ok. 11–12 godzin zamiast 7,5, a droga do poziomu 40 ok. 3 godzin zamiast ok. 1 godz. 45 min.
+- **Okno zakupu:** 5 karnetów i 15 produktów dostało własne ikony zamiast szarej zaślepki Robloxa.
+- **Czeka na Karola:** granie od zera, przeniesienie gry do grupy studia, puste repozytorium na GitHubie i 8 graczy na serwer przed otwarciem.
+- **Pliki:** [[Kocia armia]], [[Zadania]]. Kod i dokumentacja gry są w jej osobnym repozytorium.
+
 ## 2026-12-28 16:44 · Claude Code u Karola (Kocia armia: wersja 227, koniec listy uwag Karola; w CatCraftii nic się nie zmieniło)
 - **Ekran ładowania:** Król Odkurzacz goni koty prosto na gracza i na końcu połyka ekran.
 - **Dźwięk:** nowe utwory, które słychać z głośnika telefonu, i łagodniejsze efekty.
