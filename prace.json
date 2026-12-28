@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-28T15:42:44+01:00",
+ "aktualizacja": "2026-12-28T15:42:47+01:00",
  "prace": [
   {
    "id": "kocia-armia-v4",
@@ -23,10 +23,10 @@
    "id": "krotki-film-dwie-planety",
    "tytul": "Krótki film animowany: dwie planety",
    "stan": "w_toku",
-   "etap": "podgląd ruchu",
+   "etap": "nowa historia: budowa scen",
    "start": "2026-12-28T14:24:08+01:00",
-   "koniec_szacowany": "2026-12-28T17:15:00+01:00",
-   "aktualizacja": "2026-12-28T14:52:56+01:00",
+   "koniec_szacowany": "2026-12-28T20:00:00+01:00",
+   "aktualizacja": "2026-12-28T15:42:47+01:00",
    "obszary": [
     "swiat/serial_film/planety.py",
     "swiat/serial_film/odcinekk2.py",
