@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-28T03:11:11+01:00",
+ "aktualizacja": "2026-12-28T04:41:15+01:00",
  "prace": [
   {
    "id": "kocia-armia-v3",
@@ -15,21 +15,6 @@
    "obszary": [
     "swiat/armia/**",
     "studio:KociaArmia"
-   ],
-   "kto": "Claude (Karol)",
-   "komputer": "3f925810"
-  },
-  {
-   "id": "nowa-seria-film-1",
-   "tytul": "Nowa seria krotkich filmow: film 1",
-   "stan": "w_toku",
-   "etap": "Film 1: ustawianie ujec w Studio",
-   "start": "2026-12-27T22:19:09+01:00",
-   "koniec_szacowany": "2026-12-28T07:00:00+01:00",
-   "aktualizacja": "2026-12-28T03:10:28+01:00",
-   "obszary": [
-    "swiat/seria_kot/**",
-    "swiat/zapowiedz_film/**"
    ],
    "kto": "Claude (Karol)",
    "komputer": "3f925810"
