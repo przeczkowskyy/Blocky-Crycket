@@ -6,6 +6,13 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-28 12:50 · Claude Code u Karola (marketing: serial, ostrość odcinka 5; w grze nic się nie zmieniło)
+- **Uwaga Karola:** „Niektóre klatki w tym filmie tracą jakość”. Wersja do odsłuchu miała część ujęć z szybkiego, małego podglądu, wymieszanych z gotowymi. W filmie końcowym będą tylko klatki z pełnego renderu.
+- **Zrobione:** pierwsze 48 sekund w pełnej jakości (1080 × 1920) leży w folderze odcinka. Zmierzona jest ostrość wszystkich 1162 klatek i żadna nie odstaje od swojego renderu.
+- **Znalezione przy pomiarze:** w zbliżeniu babci głowa kiwała się przy każdej sylabie i co kilka klatek twarz była rozmyta. Teraz unosi się płynnie raz na zdanie, a ujęcie liczy się od nowa.
+- **Zostało:** 312 klatek, ok. 70 minut karty (tylko gdy nikt nie używa komputera), potem złożenie i kontrola całości.
+- **Pliki:** `swiat/serial_film/ostrosc1.py` (nowe narzędzie: ostrość klatek i gotowego filmu), `swiat/serial_film/odcinek5.py`, [[Filmy w Blenderze — jak je robimy]].
+
 ## 2026-12-28 11:45 · Claude Code u Karola (marketing: serial, odcinek 5 ma głosy; w grze nic się nie zmieniło)
 - **Głosy nagrane:** wszystkie kwestie odcinka 5 są gotowe i zgrane z ustami i napisami (11,5 kredytu z drugiego konta Higgsfield, które zalogował Karol).
 - **Poprawiona gra aktorów:** Crycket mówi „It's a plank.” prosto w kamerę, babci i kowalowi widać usta, a tabliczka COMMON · LV. 1 wchodzi zaraz po słowie „SWORD”, z tym samym tyknięciem co bęben.

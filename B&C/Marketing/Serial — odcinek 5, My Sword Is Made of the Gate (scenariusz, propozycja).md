@@ -7,7 +7,7 @@ tags: [marketing, serial, scenariusz, tiktok, instagram, blender]
 
 > [!info] W skrócie
 > Babcia obiecała tacie milczeć, ale nikt nie zabronił jej mierzyć: dostajesz dziesięć kroków włóczki, nie jedenaście. Kowal robi z wygryzionej deski miecz i każdy, kto grał w Roblox, zna to losowanie: LEGENDARY… LEGENDARY… COMMON. Druga walka ze Strażnikiem kończy się tak, jak prosił tata: delikatnie. Okazuje się, że Strażnik nigdy nie pilnował bramy.
-> **Tytuł na ekranie:** MY SWORD IS MADE OF THE GATE. **Długość:** ok. 72 s, 13 ujęć. **Stan (28.12.2026):** odcinek powstaje (D-362). Głosy są nagrane i zgrane z ustami i napisami, dźwięk jest kompletny. Obraz ujęć bez mowy jest gotowy w pełnej jakości: 1153 z 1680 klatek. Sześć fragmentów, w których ktoś mówi, renderuje się, gdy nikt nie używa komputera (ok. 1,5 godziny karty). Okładka i opisy są gotowe. Kowal jest kotem, jak w grze.
+> **Tytuł na ekranie:** MY SWORD IS MADE OF THE GATE. **Długość:** ok. 72 s, 13 ujęć. **Stan (28.12.2026):** odcinek powstaje (D-362). Głosy są nagrane i zgrane z ustami i napisami, dźwięk jest kompletny. Pierwsze 48 sekund jest złożone w pełnej jakości, a ostrość każdej klatki zmierzona. Zostało 312 klatek (zbliżenie babci po poprawce i końcówka), ok. 70 minut karty, liczone, gdy nikt nie używa komputera. Okładka i opisy są gotowe. Kowal jest kotem, jak w grze.
 
 ## Po co ten odcinek
 | | |

@@ -64,6 +64,15 @@ def slowa(kto, *s):
     return LEKTOR[kto] - PRZED.get(kto, 0.0), list(s)
 
 
+def zdanie(t, D, *kwestie):
+    """0..1 przez całą kwestię: głowa unosi się raz na zdanie. Skinienie przy każdej sylabie rozmywało w zbliżeniu co kilka klatek."""
+    w = 0.0
+    for st, sy in kwestie:
+        a, b = st - D + sy[0][0], st - D + sy[-1][0] + sy[-1][1]
+        w = max(w, gl(t, a - 0.24, a + 0.14) * (1 - gl(t, b - 0.02, b + 0.42)))
+    return w
+
+
 def mow(t, D, kto_sylaby):
     st, sy = kto_sylaby
     return mowa(t, st - D, sy)
@@ -375,7 +384,7 @@ def u22(N, D):
         p["siegP"] = tuple(Vector((-0.26 - 0.62 * r, -0.80 + 0.14 * r, 0.34 + 0.10 * r)).lerp(Vector((-0.20, -0.88 - 0.10 * n, 0.44 + 0.05 * n)), s))
         p["biegunL"], p["biegunP"] = (1.0, 0.2, -0.5), (-1.0, 0.2, -0.5)
         # głowa uniesiona na czas kwestii: przy spuszczonej futro zasłania usta; groźbę robią oczy i brwi
-        p["glowa"] = (klucze(t, (0, -3), (mi[0], -3), (mi[2], -4), (su, 0), (na, 1), (na + 0.4, 3)) + 4 * mo, klucze(t, (0, 0), (mi[0], 6), (mi[1], -5), (mi[2], 5), (su, 0)), klucze(t, (0, 0), (na, 0), (na + 0.4, 4)))
+        p["glowa"] = (klucze(t, (0, -3), (mi[0], -3), (mi[2], -4), (su, 0), (na, 1), (na + 0.4, 3)) + 3.6 * zdanie(t, D, MEAS, TEN, NOT11) + 0.4 * mo, klucze(t, (0, 0), (mi[0], 6), (mi[1], -5), (mi[2], 5), (su, 0)), klucze(t, (0, 0), (na, 0), (na + 0.4, 4)))
         p["oczy"] = dict(zamk=klucze(t, (0, 0.22), (mi[0] - 0.1, 0.36), (mi[2], 0.36), (su, 0.16), (na, 0.16), (na + 0.35, 0.34)), dol=0.10 + 0.14 * n, z=klucze(t, (0, -0.02), (mi[0], -0.05), (mi[2], -0.05), (su, 0.01), (na + 0.35, 0.045)), zrenica=klucze(t, (0, 0.12), (na, 0.12), (na + 0.35, 0.085)))
         p["brwi"] = klucze(t, (0, (0.05, 0.05, -10)), (su, (0.04, 0.04, 0)), (na, (0.04, 0.04, 0)), (na + 0.35, (-0.02, 0.06, 18)))
         p["usta"] = 0.02 + 0.95 * mo

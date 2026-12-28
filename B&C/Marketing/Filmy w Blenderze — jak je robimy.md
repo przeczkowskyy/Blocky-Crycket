@@ -141,6 +141,9 @@ tags: [marketing, film, blender, serial, know-how, pipeline]
 - **Pierwsze gotowe klatki obejrzeć w dużym powiększeniu,** osobno górę i dół kadru. Dymu i plam nie było widać na podglądzie 270 × 480, wyszły dopiero w pełnej jakości.
 - **Gdy postać mówi, widać jej usta.** Przy spuszczonej głowie zasłania je futro, a kowalowi zasłaniała je broda. Na czas kwestii głowa idzie w górę (`glowa` od ok. −6 wzwyż), postać dostaje prawdziwą buzię (`K2.usmiech(postać)`: wargi, język, kły), a broda nie rośnie przed wargami (maska w `futro`). Sprawdzać na klatce ze środka sylaby.
 - **Puenta w kamerę.** „It's a plank.” zrobiło się śmieszne, gdy kot najpierw podniósł oczy prosto w obiektyw i dopiero wtedy powiedział zdanie.
+- **Nie mieszać podglądu z gotowym obrazem.** Wersja do odsłuchu miała część ujęć z małego podglądu, a część gotowych. Karol od razu zauważył, że „niektóre klatki tracą jakość”, a przy ujęciu, które psuło się w połowie, nie dało się tego przypisać podglądowi. Do odsłuchu: albo cały film z podglądu z napisem „PODGLĄD” w rogu, albo tylko gotowe fragmenty.
+- **Ostrość mierzyć, nie oceniać z kilku klatek.** `swiat/serial_film/ostrosc1.py` porównuje każdą klatkę z sąsiednimi, a gotowy film z jego klatkami PNG. Znajduje klatkę podglądową, rozmycie z szarpnięcia i szczegóły zjedzone przez kompresję.
+- **Głowa unosi się raz na zdanie, nie przy każdej sylabie.** Skinienie o 4° na sylabę dawało w zbliżeniu babci skok o prawie 3° w jednej klatce, więc co kilka klatek twarz była rozmazana. Funkcja `zdanie` w `odcinek5.py` podnosi głowę płynnie na całą kwestię, a sylaby rusza tylko szczęka.
 
 ## Dźwięk: lekcje z odcinka 2
 - **Agent nie słyszy, więc sprawdza zrozumiałość transkrypcją.** Lokalny Whisper słucha najpierw każdego nagrania, a potem gotowego miksu. Wykrył „No” zamiast „Knock” i zdanie „A son?” utopione w pogłosie.
