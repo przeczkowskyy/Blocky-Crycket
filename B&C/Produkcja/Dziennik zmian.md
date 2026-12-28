@@ -6,6 +6,15 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-28 15:45 · Claude Code u Karola (marketing: odcinek 5 serialu gotowy; w grze nic się nie zmieniło)
+- **Gotowe:** „My Sword Is Made of the Gate”, 71,5 s, 1080 × 1920, z okładką i opisami. Leży w folderze filmów Karola i w kolejce Marketing.
+- **Karol o pierwszych 48 sekundach:** „KIEDY TEN ODCIENK BĘDZIE GOTOWY - TO JEST BANGER”.
+- **Sprawdzone:** 1716 klatek w pełnej jakości, bez powtórzonych i czarnych, cięcia na miejscu, ostrość każdej klatki, przenikanie brył i skoki ruchu w ostatnim ujęciu, głośność −14,6 LUFS.
+- **Niesprawdzone:** agent nie słyszy, więc barwę głosów i głośność ocenia Karol.
+- **Publikuje Karol:** agent proponuje wtorek 29.12 ok. 21:00 zamiast soboty 2.01.
+- **Czeka na Karola:** odpowiedź, czy historia serialu zostaje bez zmian. Od niej zależy start odcinka 6.
+- **Pliki:** [[Serial — odcinek 5, My Sword Is Made of the Gate (scenariusz, propozycja)]], [[Zadania]].
+
 ## 2026-12-28 12:50 · Claude Code u Karola (marketing: serial, ostrość odcinka 5; w grze nic się nie zmieniło)
 - **Uwaga Karola:** „Niektóre klatki w tym filmie tracą jakość”. Wersja do odsłuchu miała część ujęć z szybkiego, małego podglądu, wymieszanych z gotowymi. W filmie końcowym będą tylko klatki z pełnego renderu.
 - **Zrobione:** pierwsze 48 sekund w pełnej jakości (1080 × 1920) leży w folderze odcinka. Zmierzona jest ostrość wszystkich 1162 klatek i żadna nie odstaje od swojego renderu.

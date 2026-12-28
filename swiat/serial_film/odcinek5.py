@@ -1364,14 +1364,22 @@ def u13(N, D):
     O3.las3(N, trawa=((-3.0, 3.0, 3.0, 11.5),), gest=190, moc=640, tyl=0, pyl=70, y0=-4.0, bez=(2, 3), zaglab=0.05, wolne=((0.15, 2.0, 0.15, 13.0, 1.5),))
     cr = crycket(1.7)
     pe, kon = petla_pas(cr, 0.10)
-    wl = K4.wloczka(70, 0.030, 200)
+    # trzy odcinki włóczki, każdy ze skrętem na swoją długość (jedna krzywa dawała gęste pierścienie), i materiał, który zostaje czerwony w turkusowym świetle
+    wl = [K4.wloczka(n, 0.028, s, "nitka13" + z_) for n, s, z_ in ((12, 8, "a"), (30, 15, "b"), (28, 105, "c"))]
+    cz = K4.m_wloczka().copy()
+    zc = next(x for x in cz.node_tree.nodes if x.type == "BSDF_PRINCIPLED")
+    zc.inputs["Sheen Weight"].default_value = 0.10
+    cz.node_tree.links.new(zc.inputs["Base Color"].links[0].from_socket, zc.inputs["Emission Color"])
+    zc.inputs["Emission Strength"].default_value = 0.35
+    for o in wl + [pe]:
+        o.data.materials[0] = cz
     PC = Vector((0.12, 9.55, 0))                                                           # 1,65 od lica drzwiczek; kamera stoi w progu (drzewa tu nie budujemy)
 
     def gra(t):
         mo = mow(t, D, BE)
         s = gl(t, dz, dz + 0.9)
         p = dict(poz=tuple(PC), kier=180, tulow=(5 - 6 * s, 0, 0), ogon=C.OGON)
-        p["siegP"], p["siegL"] = (-0.26, -0.72, 0.10 + 0.05 * gl(t, li - 0.6, li)), (0.34, -0.62, 0.00)
+        p["siegP"], p["siegL"] = (-0.26, -0.74, 0.22 + 0.05 * gl(t, li - 0.6, li)), (0.34, -0.66, 0.12)
         p["biegunP"], p["biegunL"] = (-0.9, 0.3, -0.5), (0.9, 0.3, -0.5)
         p["glowa"] = (klucze(t, (0, 8), (0.12, 7), (li - 0.28, -19), (li + 0.9, -19), (li + 1.35, 1), (dz, 2), (dz + 0.5, 7)) + 1.4 * mo, klucze(t, (0, 0), (li, 4), (li + 1.2, 0)), klucze(t, (0, 0), (dz + 0.2, 0), (dz + 0.8, -6)))
         p["oczy"] = dict(zamk=klucze(t, (0, 0.04), (li - 0.5, 0.34), (li + 0.9, 0.34), (li + 1.3, 0.05), (dz + 0.3, 0.0)), dol=0.06 + 0.05 * s, z=klucze(t, (0, 0.0), (li - 0.4, -0.05), (li + 1.3, 0.0)), zrenica=klucze(t, (0, 0.13), (dz, 0.13), (dz + 0.5, 0.075)))
@@ -1385,9 +1393,10 @@ def u13(N, D):
         k0 = K["B"]["biodra"].matrix_world @ kon
         a, b = dlon(K, "P"), dlon(K, "L")
         l1 = nitka_miedzy(k0, b, 0.06, 12)
-        l2 = nitka_miedzy(b, a, 0.42 - 0.05 * math.sin(t * 2), 30, 0.02, t)                # luźny ostatni krok zwisa między łapami
+        l2 = nitka_miedzy(b, a, 0.27 - 0.03 * math.sin(t * 2), 30, 0.02, t)                # luźny ostatni krok zwisa między łapami
         l3 = nitka_miedzy(a, (0.9, 2.2, 0.35), 0.25, 28)
-        wloczka_klatka(wl, kl, l1 + l2 + l3)
+        for o, q in zip(wl, (l1, l2, l3)):
+            wloczka_klatka(o, kl, q)
     G.graj(cr, gra, N, ziarno=2, mrug=(0.30, li + 1.25, dz + 0.75), po=pk, zycie=0.6)
     S = K2.slime()
     O3.slime_w(S, N, lambda t: dict(poz=(1.02, 9.05, 0), kier=168, wys=1 + 0.012 * math.sin(t * 3) - 0.10 * gl(t, dz, dz + 0.3), blask=0.25, moc=26, usta=(0.45, 0.15 + 0.5 * gl(t, dz, dz + 0.3)), patrz=(0, 0.01), mrug=imp(t, 1.7, 0.16), listek=(4 * math.sin(t * 2.2), 0)))

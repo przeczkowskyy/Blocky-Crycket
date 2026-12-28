@@ -144,6 +144,19 @@ tags: [marketing, film, blender, serial, know-how, pipeline]
 - **Nie mieszać podglądu z gotowym obrazem.** Wersja do odsłuchu miała część ujęć z małego podglądu, a część gotowych. Karol od razu zauważył, że „niektóre klatki tracą jakość”, a przy ujęciu, które psuło się w połowie, nie dało się tego przypisać podglądowi. Do odsłuchu: albo cały film z podglądu z napisem „PODGLĄD” w rogu, albo tylko gotowe fragmenty.
 - **Ostrość mierzyć, nie oceniać z kilku klatek.** `swiat/serial_film/ostrosc1.py` porównuje każdą klatkę z sąsiednimi, a gotowy film z jego klatkami PNG. Znajduje klatkę podglądową, rozmycie z szarpnięcia i szczegóły zjedzone przez kompresję.
 - **Głowa unosi się raz na zdanie, nie przy każdej sylabie.** Skinienie o 4° na sylabę dawało w zbliżeniu babci skok o prawie 3° w jednej klatce, więc co kilka klatek twarz była rozmazana. Funkcja `zdanie` w `odcinek5.py` podnosi głowę płynnie na całą kwestię, a sylaby rusza tylko szczęka.
+- **Kolorowe światło zjada kolor rekwizytu.** Czerwona włóczka w turkusowym lesie wyszła szara i w drobne prążki, jak wąż od odkurzacza. Pomógł osobny materiał (mniej meszku, lekkie świecenie w tym samym kolorze) i skręt liczony z długości nitki, ok. 15 na metr. Najważniejszy rekwizyt odcinka obejrzeć z bliska w każdym świetle, w którym się pojawia.
+
+## Skala i zoom z kosmosu: lekcje z filmu o dwóch Ziemiach (28.12.2026)
+- **Duże ma być naprawdę duże.** Pierwsza wersja miała planety jak z „Małego Księcia”, niewiele większe od kota. Karol: „Nie może być ten kot taki wielki. Zrobimy zooma do planety”. Teraz planeta jest ponad sto razy większa od kota, a między nimi stoi pośrednia skala: domek, drzewa, wioska.
+- **Zoom w jednym ujęciu, wykładniczo.** Odległość kamery maleje o ten sam procent w każdej chwili (`lot` w `odcinekk2.py`), a cel przesuwa się razem z nią. Przy stałej prędkości początek stoi w miejscu, a koniec jest nie do obejrzenia.
+- **Planeta z trzech poziomów szczegółów:** kratka klocków z daleka, wzgórze z drzewami w połowie drogi, trawa z włosów tylko na podwórku. Mgła na brzegu znika, gdy kamera się zbliża.
+- **Druga planeta to ten sam model do góry nogami.** Wszystko, co na niej stoi, liczy się w jej własnym układzie (`do_tamtej`), więc kot na górze chodzi i trzyma rzeczy tak samo jak ten na dole.
+- **Wysokie domki zderzają się przed kotami.** Drugi świat stoi trochę z boku, żeby domki się minęły, a spotkanie nosów wypada na brzegach obu podwórek.
+- **Miejsca styku mierzyć, nie zgadywać.** Krótki skrypt podaje położenie obu nosów w wybranych klatkach. Trzy poprawki o kilka centymetrów i „nos w nos” naprawdę się styka.
+- **Jasny film ma własną obróbkę koloru.** Poświata z serialu była liczona dla ciemnych scen i wypalała planety oraz ściany domku na biało. W `montazk2.py` świecą tylko miejsca naprawdę białe.
+- **Napis nad twarzą planować w kadrze, nie w montażu.** Gdy kociak patrzył w górę, napis trafiał prosto w oczy. Pomógł szerszy kadr: mały kot pod wielkimi drzwiami i wolne miejsce nad nim.
+- **Rekwizyt w łapie nie może ani przenikać, ani wisieć obok.** Wykrywacz pokazuje tylko to pierwsze. Po odsunięciu butelki o całą szerokość łapy wynik był czysty, a butelka wyglądała, jakby unosiła się w powietrzu. Działa łapa z boku i trochę z tyłu, z lekkim stykiem (do 0,15) i łokciem w dół.
+- **Początek zoomu to miejsce, w którym spotykają się dwa ruchy.** Nasze podwórko jechało razem z kamerą także po starcie zoomu, więc obraz ruszał, stawał i ruszał drugi raz. Teraz podwórko płynnie wyhamowuje i zostaje w tyle (`zegar` w ujęciu 3).
 
 ## Dźwięk: lekcje z odcinka 2
 - **Agent nie słyszy, więc sprawdza zrozumiałość transkrypcją.** Lokalny Whisper słucha najpierw każdego nagrania, a potem gotowego miksu. Wykrył „No” zamiast „Knock” i zdanie „A son?” utopione w pogłosie.
