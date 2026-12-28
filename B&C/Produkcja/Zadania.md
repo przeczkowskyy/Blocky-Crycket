@@ -66,8 +66,8 @@ tags: [produkcja, zadania]
   - [x] Nowa walka z przyciskiem pod każdym kotem, drużyna z miejscami, drzewko, kampania, nowe okna, otwieranie z wyborem (wersja 139) · agent Karola · #gra/armia · ✅ 2026-12-27
   - [x] Karol: trzecia runda grania, wersja 197 („gra jest bardzo wciągająca”, uwagi w D-364) · #gra/armia · ✅ 2026-12-28
   - [x] Wersja 4 po uwagach: dowolna drużyna, trudniejsza gra, rajd na MEGA BOSSA, moce broni, wrogowie z własnymi numerami (wersje 202 i 220) · agent Karola · #gra/armia · ✅ 2026-12-28
-  - [ ] Karol: zagrać w wersję 220 i powiedzieć, co poprawić · #gra/armia
-  - [ ] Ekran ładowania, muzyka i łagodniejsze dźwięki, nowe otwarcia, 12 broni od nowa · agent Karola · #gra/armia
+  - [ ] Karol: zagrać w wersję 227 i powiedzieć, co poprawić (także które utwory zostają) · #gra/armia
+  - [x] Ekran ładowania, muzyka i łagodniejsze dźwięki, nowe otwarcia, 12 broni od nowa (wersja 227) · agent Karola · #gra/armia · ✅ 2026-12-28
   - [x] 18 nowych kotów i coś do grania po poziomie 100 · agent Karola · #gra/armia · ✅ 2026-12-28
   - [ ] Karol: puste prywatne repozytorium `Cat-Army` na GitHubie; agent wypycha tam kod i dokumentację (D-363) · #gra/armia
   - [ ] Karol: przenieść grę do grupy „Blocky & Crycket Studio” na stronie Roblox (nieodwracalne, D-363) · #gra/armia

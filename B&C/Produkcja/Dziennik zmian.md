@@ -6,6 +6,13 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-28 16:44 · Claude Code u Karola (Kocia armia: wersja 227, koniec listy uwag Karola; w CatCraftii nic się nie zmieniło)
+- **Ekran ładowania:** Król Odkurzacz goni koty prosto na gracza i na końcu połyka ekran.
+- **Dźwięk:** nowe utwory, które słychać z głośnika telefonu, i łagodniejsze efekty.
+- **Otwieranie i bronie:** pudło kończy moc broni kota, a 12 najprostszych broni zrobione od nowa.
+- **Czeka na Karola:** granie w wersję 227 i wybór utworów, przeniesienie gry do grupy studia, puste repozytorium na GitHubie.
+- **Pliki:** [[Kocia armia]], [[Zadania]]. Kod i dokumentacja gry są w jej osobnym repozytorium.
+
 ## 2026-12-28 15:56 · Claude Code u Karola (Kocia armia: wersje 202 i 220 po graniu Karola; w CatCraftii nic się nie zmieniło)
 - **Karol ok. 11:00, po zagraniu w wersję 197:** „gra jest bardzo wciągająca”, ale za prosta i narzuca skład drużyny (D-364).
 - **Wersja 202:** w drużynie dowolne koty z dowolną bronią, mniej pudeł, trudniejsza walka, MEGA BOSS dla kilku osób, spacer do sąsiadów.
