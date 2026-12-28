@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-28T07:38:55+01:00",
+ "aktualizacja": "2026-12-28T08:50:21+01:00",
  "prace": [
   {
    "id": "serial-odcinek-5",
@@ -10,8 +10,8 @@
    "stan": "w_toku",
    "etap": "Obraz ujec bez mowy w pelnej jakosci",
    "start": "2026-12-28T07:31:17+01:00",
-   "koniec_szacowany": "2026-12-28T10:20:00+01:00",
-   "aktualizacja": "2026-12-28T07:38:55+01:00",
+   "koniec_szacowany": "2026-12-28T11:20:00+01:00",
+   "aktualizacja": "2026-12-28T08:50:21+01:00",
    "obszary": [
     "swiat/serial_film/odcinek5.py",
     "swiat/serial_film/kolejka.py"
