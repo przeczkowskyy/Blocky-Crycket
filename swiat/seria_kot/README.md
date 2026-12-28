@@ -1,0 +1,47 @@
+# Seria „Day N of turning you into a cat”
+
+Codzienny krótki film (pion 1080 × 1920, 15–25 s): gracz dostaje łapą w nos, znika w obłoku i wychodzi z niego kot w kolorach jego postaci. Pomysł, zasady i progi: `B&C/Marketing/Viral — co niesie filmy i nowa seria (propozycja).md` (D-362). Wszystko powstaje w Roblox Studio, bez kredytów; z zewnątrz jest tylko głos (dwa zdania, raz na zawsze).
+
+## Gdzie co jest
+- `awatary.luau` — szablony postaci graczy (tryb Edit): z listy w `wdroz.py` (darmowe rzeczy z katalogu Roblox) albo z nicka, który ktoś sam podał.
+- `zrodla/Zmiana.luau` — awatar na scenie, kot w jego kolorach z jego włosami albo czapką, buzia („o”, język), obłok zamiany. Nowa postać = wpis w `Z.POSTACIE`.
+- `zrodla/UjeciaKot.luau` — scenki. Ten sam układ co `Ujecia` zapowiedzi, więc nagrywa je ten sam skrypt. Skok z łapą na nosie liczy się sam (`miejscePstryku`), także dla innego wzrostu gracza.
+- `zrodla/UjeciaKot2.luau` — film 2: „999 ping”, „robux beggar”, „emote spammer”. Zakończenie jest to samo co w filmie 1, więc `u06.mp4` kopiuje się z `ujecia\kot1\` do `ujecia\kot2\`.
+- `sprawdz_luau.py` — kontrola plików Luau bez Studio: domknięte bloki i nawiasy, nieznane nazwy.
+- `efekty.py` — własne efekty dźwiękowe (obłok, wąchanie, przełknięcie, kroki, „szsz”, teleport, deszcz ryb, skrzypienie tabliczki), liczone w Pythonie. Liczba i czas ryb (`RYBY`) muszą się zgadzać z `U.p2` w `UjeciaKot2.luau`.
+- `dni/dzienN.json` — plan dnia: tytuł, długości scenek, napisy, okładka i dźwięki z czasem liczonym od początku scenki.
+- `montuj.py` — ścieżka dźwiękowa, napisy z kolorowymi emoji, twarde cięcia, okładka, arkusz klatek.
+- Media poza repo: `%LOCALAPPDATA%\BlockyCrycket\marketing\` — `ujecia\kotN\`, `efekty\kot1\`, `lektor\kot1\`, `muzyka\kotN\`, `gotowe\kotN.mp4`.
+
+## Polecenia
+```
+python -B swiat/seria_kot/efekty.py                                             # efekty (raz)
+python -B swiat/seria_kot/wdroz.py --studio <id> --awatary [--nick <nick>]      # moduły i postacie do miejsca filmowego
+python -B swiat/zapowiedz_film/nagraj.py 1 --studio <id> --modul UjeciaKot --stopklatki "1:0,1:0.72,1:1.3" --plansza kot_u1.jpg
+FILM_MODUL=UjeciaKot python -B swiat/zapowiedz_film/kolizje.py <id> 0.08 6 "1:0.72"      # przenikanie brył (Play musi trwać)
+FILM_MODUL=UjeciaKot python -B swiat/zapowiedz_film/migotanie.py <id> 0.02 40 "2:0.5"    # migotanie ścianek
+python -B swiat/zapowiedz_film/nagraj.py 1-6 --studio <id> --modul UjeciaKot --skala 0.5 --rozbieg 6 --jakosc --wyj <marketing>/ujecia/kot1
+python -B swiat/seria_kot/montuj.py swiat/seria_kot/dni/dzien1.json             # ścieżka, montaż, okładka, arkusz
+python -B swiat/seria_kot/sprawdz_luau.py swiat/seria_kot/zrodla/*.luau         # kontrola plików bez Studio
+```
+
+## Następny dzień krok po kroku (ok. 1–1,5 h, bez kredytów)
+1. **Żart:** jedna zamiana na scenkę i jeden powód, dla którego kot jest inny niż poprzednie („jego włosy jeszcze się wczytują”). Ostatnie zdanie to zawsze „Comment your username. You're next.”.
+2. **Postacie:** wpis w `wdroz.py` (`--awatary`) albo `--nick <nick>`, gdy ktoś sam podał nick; wpis w `Z.POSTACIE` z kolorami i znakiem szczególnym (włosy, czapka, plecak).
+3. **Scenki:** nowy `UjeciaKotN.luau` na wzór filmu 2 (`U.czasy`, `SWIATLO`, `GLEBIA`, jedna funkcja na scenkę); zakończenie kopiuje się z filmu 1.
+4. **Kontrola obrazem:** stopklatki z `--postoj 2.5`, potem `kolizje.py`, `migotanie.py`, nagranie, arkusz z gotowego pliku co 0,25 s.
+5. **Montaż:** `dni/dzienN.json` i `montuj.py`; opisy na TikToka i Instagram do folderu z filmem, klip do kolejki w panelu.
+
+## Czego pilnować (z filmów 1 i 2, noc 27/28.12.2026)
+- `kier` mówi, gdzie patrzy Crycket, a `kierA`, gdzie patrzy awatar; to dwie różne liczby.
+- **Światło po przeskoku kamery ustala się 2–3 s.** Jasność oceniaj tylko na stopklatce z `--postoj 2.5`; w nagraniu załatwia to `--rozbieg 6`.
+- **Własne łapy i głowa:** `kolizje.py` pokazuje też wiersze `WŁASNA …` (łapa w głowie, pyszczku albo koszulce tego samego kota). Łapy pod brodą trzymaj w pozie `LAPY`, wyższe wchodzą w głowę.
+- **Tytuł zajmuje górę kadru do 350 px**, napis pod nim jest na 1390 px. Dymki, tabliczki i głowy muszą się zmieścić pomiędzy; dymek pod tytułem oznacza za nisko ustawioną kamerę.
+- Tabliczka i dymek są rysowane zawsze na wierzchu, także na obłoku: chowaj je na czas, gdy obłok zasłania postać.
+- **Puenta potrzebuje co najmniej sekundy spokoju** po ostatnim słowie. Za krótka scenka wygląda na uciętą.
+- Teleport, który kończy się tuż przy łapie Crycketa, wygląda jak cios. Zostaw odstęp albo zmień kolejność przeskoków.
+- Gdy z obłoku wystaje ręka albo noga, przesuń obłok ku kamerze i schowaj ręce w pozie, zamiast powiększać obłok.
+- Nagrania ze Studio mają pełny zakres barw (JPEG); `montuj.py` sam przelicza je na zakres telewizyjny bt.709, inaczej telefon pokazuje inne kolory.
+
+## Zasady przy nickach
+Tylko nick Roblox, który ktoś sam podał w komentarzu. Bez nazwy konta z TikToka, zdjęcia i innych danych. Na prośbę usuwamy film. Nikogo nie ośmieszamy, wybór nie zależy od zakupów ani prezentów. „Twój kot stoi w grze” mówimy dopiero, gdy naprawdę tam stoi.

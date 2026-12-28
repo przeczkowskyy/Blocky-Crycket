@@ -6,6 +6,16 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-28 04:50 · Claude Code u Karola (marketing: filmy 1 i 2 nowej serii gotowe, obraz odcinka 5 serialu sprawdzony; w grze nic się nie zmieniło)
+- **Nowa seria „Day N of turning you into a cat”:** film 1 (20,6 s) i film 2 (18,6 s) są nagrane i zmontowane. Leżą w folderze filmów Karola razem z okładkami i opisami, są też w kolejce Marketing.
+- **Publikuje Karol:** Day 1 w poniedziałek 28.12 ok. 17:00, Day 2 we wtorek 29.12 ok. 17:00. Jeśli ktoś zostawi nick pod pierwszym filmem, jego kot idzie jako następny.
+- **Nagrania powstały w osobnym, lokalnym miejscu filmowym,** nie w miejscu gry. Bez kredytów.
+- **Następny film serii:** ok. 1–1,5 godziny pracy agenta. Instrukcja krok po kroku jest w `swiat/seria_kot/README.md`.
+- **Serial, odcinek 5:** wszystkie ujęcia obejrzane na klatkach próbnych i sprawdzone wykrywaczami. Poprawione najważniejsze: miecz chował się za głową kota, kot wisiał nad piersią Strażnika, Strażnik ślizgał się zamiast iść.
+- **Czeka na Karola:** ocena filmów 1 i 2 z dźwiękiem, ok. 10 kredytów na głosy odcinka 5 i uwagi do historii serialu, jeśli są.
+- **Niesprawdzone:** agent nie słyszy dźwięku, więc głos i głośność ocenia Karol. Pełnego renderu odcinka 5 jeszcze nie ma.
+- **Pliki:** [[Viral — co niesie filmy i nowa seria (propozycja)]], [[Filmy z Roblox Studio — jak je robimy]], [[Filmy w Blenderze — jak je robimy]], [[Serial — odcinek 5, My Sword Is Made of the Gate (scenariusz, propozycja)]], [[Zadania]], `swiat/seria_kot/`, `swiat/zapowiedz_film/`, `swiat/serial_film/`.
+
 ## 2026-12-28 00:20 · Claude Code u Karola (marketing: przygotowane filmy 1 i 2 nowej serii oraz dźwięk odcinka 5 serialu; w grze nic się nie zmieniło)
 - **Nowa seria „Day N of turning you into a cat”:** gotowy kod, dźwięk i opisy filmów 1 i 2. Film 2 pokazuje trzy następne typy graczy: „999 ping”, „robux beggar”, „emote spammer”.
 - **Nagranie przesunięte na dzień:** w nocy komputer zajmuje inna praca Karola. Studio jest umówione na 28.12 od południa, publikacja filmu 1 zostaje ok. 17:00.

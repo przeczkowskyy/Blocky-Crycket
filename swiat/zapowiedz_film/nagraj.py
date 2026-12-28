@@ -8,6 +8,7 @@
 Jedna sesja Play na wszystkie podane ujęcia. Wynik: <wyj>/uNN.mp4 (1080 × 1920, 30 kl./s) i <wyj>/uNN_k.jpg
 (arkusz 6 klatek do szybkiego obejrzenia). Wypisuje po jednym wierszu na ujęcie — reszta zostaje w plikach.
 Okno Studio musi być na wierzchu (zaciemnienie ekranu nie przeszkadza).
+Inny film w tym samym miejscu: `--modul UjeciaKot` (moduł z tym samym układem co `Ujecia`: graj, stopklatka, czasy).
 """
 import argparse
 import json
@@ -45,13 +46,13 @@ def luau(s, sid, kod, dm="Client", timeout=120):
     return r["text"]
 
 
-def czekaj_na_klienta(s, sid, limit=90):
+def czekaj_na_klienta(s, sid, limit=90, modul="Ujecia"):
     t0 = time.time()
     kod = ('local RS=game:GetService("ReplicatedStorage") '
            'if not game:IsLoaded() then return "czekam" end '
            'local f=RS:FindFirstChild("FilmZapowiedz") local w=workspace:FindFirstChild("FilmZapowiedz") '
            'if not (f and f:FindFirstChild("Ujecia") and w and w:FindFirstChild("Plany")) then return "czekam" end '
-           'require(f.Ujecia) return "gotowe"')
+           'require(f:WaitForChild("%s")) return "gotowe"' % modul)
     while time.time() - t0 < limit:
         try:
             if "gotowe" in luau(s, sid, kod, timeout=30):
@@ -72,7 +73,7 @@ def sciezki(tekst):
     return (mp4[0] if mp4 else None), (pts[0] if pts else None)
 
 
-def plansza(s, sid, spec, wyj, przed="", kafel=300):
+def plansza(s, sid, spec, wyj, przed="", kafel=300, modul="Ujecia", plik="plansza.jpg", postoj=0.35):
     """Stopklatki ujęć w chwilach z `spec` („7:0.5,8:0.62”) obrócone do pionu (jak w gotowym filmie), w jednej
     planszy `plansza.jpg` po 4 w rzędzie, z podpisem n:t i ewentualnym błędem ujęcia — jeden obraz do przeglądu."""
     import io
@@ -81,10 +82,10 @@ def plansza(s, sid, spec, wyj, przed="", kafel=300):
     for i, para in enumerate(x for x in spec.split(",") if x.strip()):
         n, t = para.split(":")[:2]
         wariant = para.split(":")[2] if para.count(":") >= 2 else ""
-        wynik = luau(s, sid, 'local F = game.ReplicatedStorage.FilmZapowiedz\nlocal U = require(F.Ujecia)\n'
+        wynik = luau(s, sid, 'local F = game.ReplicatedStorage.FilmZapowiedz\nlocal U = require(F.' + modul + ')\n'
                      'local WARIANT = %r\n%s\n'
-                     'U.stopklatka(%d, %f)\ntask.wait(0.35)\n'
-                     'return tostring(require(F.Film).blad)' % (wariant, przed, int(n), float(t)))
+                     'U.stopklatka(%d, %f)\ntask.wait(%f)\n'
+                     'return tostring(require(F.Film).blad)' % (wariant, przed, int(n), float(t), postoj))
         r = s._call("screen_capture", {"studio_id": sid, "datamodel_type": "Client", "capture_id": "Plansza_%d" % i}, 60)
         if not r.get("images"):
             print("%s: brak zrzutu" % para)
@@ -106,7 +107,7 @@ def plansza(s, sid, spec, wyj, przed="", kafel=300):
     out = Image.new("RGB", (kol * w, rzedy * h), (0, 0, 0))
     for i, k in enumerate(kafle):
         out.paste(k, ((i % kol) * w, (i // kol) * h))
-    plik = os.path.join(wyj, "plansza.jpg")
+    plik = os.path.join(wyj, plik)
     out.save(plik, quality=82)
     print("plansza:", plik)
     return plik
@@ -129,6 +130,10 @@ def main():
                     help="na czas tego Play wymuś najwyższą jakość grafiki (w Studio jest automat, który waha się z obciążeniem)")
     ap.add_argument("--kafel", type=int, default=300, help="szerokość jednej stopklatki na planszy (piksele)")
     ap.add_argument("--stopklatki", help="seria stopklatek „n:t,n:t,…” złożona w jedną planszę (pion jak w filmie)")
+    ap.add_argument("--modul", default="Ujecia", help="moduł ujęć w ReplicatedStorage.FilmZapowiedz")
+    ap.add_argument("--plansza", default="plansza.jpg", help="nazwa pliku planszy stopklatek")
+    ap.add_argument("--postoj", type=float, default=0.35,
+                    help="ile sekund stopklatka czeka przed zrzutem (światło dochodzi 2–3 s; do oceny jasności daj 2.5)")
     a = ap.parse_args()
     os.makedirs(a.wyj, exist_ok=True)
     nr = lista(a.ujecia)
@@ -138,17 +143,22 @@ def main():
         if not a.bez_play:
             s._call("start_stop_play", {"studio_id": sid, "is_start": True}, 120)
         try:
-            czekaj_na_klienta(s, sid)
+            czekaj_na_klienta(s, sid, modul=a.modul)
+            czasy = CZASY
+            if a.modul != "Ujecia":
+                tk = luau(s, sid, 'return game:GetService("HttpService"):JSONEncode('
+                          'require(game.ReplicatedStorage.FilmZapowiedz.%s).czasy)' % a.modul)
+                czasy = json.loads(re.search(r"\[[\d.,\s]*\]", tk).group(0))
             if a.jakosc:
                 luau(s, sid, 'pcall(function() settings().Rendering.QualityLevel = Enum.QualityLevel.Level21 end) '
                              'return tostring(settings().Rendering.QualityLevel)')
             if a.stopklatki:
-                plansza(s, sid, a.stopklatki, a.wyj, a.przed or "", a.kafel)
+                plansza(s, sid, a.stopklatki, a.wyj, a.przed or "", a.kafel, a.modul, a.plansza, a.postoj)
                 return 0
             for n in nr:
                 if a.stopklatka is not None:
-                    luau(s, sid, 'require(game.ReplicatedStorage.FilmZapowiedz.Ujecia).stopklatka(%d, %f) return "ok"'
-                         % (n, a.stopklatka))
+                    luau(s, sid, 'require(game.ReplicatedStorage.FilmZapowiedz.%s).stopklatka(%d, %f) return "ok"'
+                         % (a.modul, n, a.stopklatka))
                     time.sleep(0.6)
                     r = s._call("screen_capture", {"studio_id": sid, "datamodel_type": "Client",
                                                    "capture_id": "Stop_%d" % n}, 60)
@@ -158,12 +168,12 @@ def main():
                             f.write(r["images"][0])
                         print("ujęcie %d t=%.2f: %s" % (n, a.stopklatka, plik))
                     continue
-                czas = CZASY[n - 1]
+                czas = czasy[n - 1]
                 s._call("video_capture", {"studio_id": sid, "datamodel_type": "Client", "is_start": True}, 60)
                 time.sleep(0.3)
                 t_start = time.time()
-                wynik = luau(s, sid, 'return tostring(require(game.ReplicatedStorage.FilmZapowiedz.Ujecia).graj(%d, %f, %f))'
-                             % (n, a.skala, a.rozbieg))
+                wynik = luau(s, sid, 'return tostring(require(game.ReplicatedStorage.FilmZapowiedz.%s).graj(%d, %f, %f))'
+                             % (a.modul, n, a.skala, a.rozbieg))
                 trwa = a.rozbieg + czas / a.skala + 0.7
                 time.sleep(max(0.0, trwa - (time.time() - t_start)))
                 r = s._call("video_capture", {"studio_id": sid, "datamodel_type": "Client", "is_start": False}, 120)

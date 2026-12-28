@@ -4,9 +4,10 @@
 -- hełmie czy rękawicy bywa fałszywy: potwierdzaj stopklatką). `luz` = najniższy punkt modelu względem podłoża.
 local LISTA = __LISTA__
 local PROG = __PROG__
-local POMIN = { Gwiazdka = true, Blysk = true, Iskry = true, Kurz = true, Pylki = true, SwiatloZaBrama = true, Kropla = true, Powieka = true }
+local POMIN = { Gwiazdka = true, Blysk = true, Iskry = true, Kurz = true, Pylki = true, SwiatloZaBrama = true, Kropla = true, Powieka = true,
+	Ryba = true, Kopiec = true }
 local F = game.ReplicatedStorage.FilmZapowiedz
-local U = require(F.Ujecia)
+local U = require(F.__MODUL__)
 local A = require(F.Aktorzy)
 local RunService = game:GetService("RunService")
 __PRZED__
@@ -90,6 +91,14 @@ for _, para in LISTA do
 				if not widziane[klucz] then
 					widziane[klucz] = true
 					dodaj(math.max(gleb(a, b), gleb(b, a)), a, ma, b, sciezka(b))
+				end
+			end
+		end
+		-- własna łapa we własnej głowie albo tułowiu (kot z podniesionymi łapami)
+		if a.Name == "Lapka" then
+			for _, y in lista do
+				if y.m == ma and (y.a.Name == "Glowa" or y.a.Name == "Mordka" or y.a.Name == "Koszulka") then
+					dodaj(math.max(gleb(a, y.a), gleb(y.a, a)), a, ma, y.a, "WŁASNA " .. y.a.Name)
 				end
 			end
 		end

@@ -24,6 +24,7 @@ python -B swiat/zapowiedz_film/kadr_pomocniczy.py <id> wyj.jpg "6:1.5:59,404,480
 python swiat/zapowiedz_film/plansza_filmu.py gotowe/zapowiedz1_v2.mp4 plansza 6 "0.3,1.2,2.2"   # klatki z gotowego pliku
 ```
 - `--stopklatki "n:t[:wariant],…"` składa kilkanaście klatek w jeden obraz `plansza.jpg` — tak sprawdzamy kadry tanio. Z `--przed "<luau>"` (zmienna `WARIANT`) jedna plansza porównuje kilka ustawień kamery albo pozy (`U.kam9`, `U.kam10`, `U.poza9`, `U.kot9`…).
+- **Inne filmy na tych samych narzędziach:** `--modul <Nazwa>` w `nagraj.py` i zmienna `FILM_MODUL=<Nazwa>` w `kolizje.py`, `migotanie.py` i `kadr_pomocniczy.py` biorą scenki z innego modułu w `RS.FilmZapowiedz` (układ jak `Ujecia`: `czasy`, `zrob`, `graj`, `stopklatka`). Wspólne pomocniki są w `U.pomoc`. Pierwszy taki film: `swiat/seria_kot/`. `--plansza <plik>` nadaje planszy stopklatek własną nazwę. `--postoj <s>` czeka przed zrzutem, aż ustali się światło (jasność oceniaj przy 2,5–3 s).
 - Kamera jest obrócona o −90°, nagranie idzie w zwolnieniu (`--skala 0.5`); `skladaj.py` obraca klatki do pionu i wyrównuje czas po znaczniku w rogu (magenta przed startem, zielony od t = 0).
 - Pozy trudne do trafienia (klucz w kłódce, cios kamieniem w ostrze) dobieramy przeszukaniem kątów w Luau z kinematyką liczoną z Motor6D, a nie zrzutami na próbę.
 
@@ -36,7 +37,7 @@ python swiat/zapowiedz_film/plansza_filmu.py gotowe/zapowiedz1_v2.mp4 plansza 6 
 - Postać stoi na **prawdziwym podłożu**: `grunt` / `gruntStop` / `gruntRuchu` w `Ujecia.luau` puszczają promień w dół z pominięciem planu filmu i aktorów. Próg bramy należy do planu, więc jest liczony osobno — każdą nową „podłogę” w planie trzeba tam dopisać, inaczej buty w nią wejdą.
 - Kot po `kot()` ma podparcie (`podeprzyj`): po każdej pozie korzeń podnosi się tak, żeby nogi, tułów i ogon nie wchodziły w podłoże. Na czas pomiarów wiszenia wyłącza się je przez `k.podpora = false`.
 - Rzeczy trzymane przez śpiących (młot, szczypce, kostur) opiera `oprzyjGrupe`; kłódka i ogniwa mają miejsca spoczynku z `klodkaLezy` i `celeOgniw` (poza kotem, poza pasem wejścia, na prawdziwym bruku).
-- Po każdej zmianie pozy albo ustawienia: `kolizje.py` na kilku chwilach ujęcia, potem stopklatki. Pudełka siatek są większe niż ich kształt — wynik 0,1–0,3 przy hełmie, rękawicy albo napierśniku potwierdzaj obrazem.
+- Po każdej zmianie pozy albo ustawienia: `kolizje.py` na kilku chwilach ujęcia, potem stopklatki. Pudełka siatek są większe niż ich kształt — wynik 0,1–0,3 przy hełmie, rękawicy albo napierśniku potwierdzaj obrazem. Wiersze `WŁASNA …` to łapa kota w jego własnej głowie, pyszczku albo koszulce (od 28.12.2026); przy filmach z włosami i czapkami podnieś limit wierszy do 60–120, bo pary włosów zapychają listę.
 - Zmiana pozy jednego aktora potrafi zepsuć inne ujęcie (głowa śpiącego kowala trafiła w kota kującego przy kowadle) — po poprawce sprawdzaj wszystkie ujęcia z tym aktorem.
 
 ## Wersja 3 (21.12.2026): cios mieczem klipem z gry

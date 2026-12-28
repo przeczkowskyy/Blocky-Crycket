@@ -2883,5 +2883,21 @@ function U.stopklatka(n: number, t: number)
 	return u
 end
 
+-- pomocnicy dla innych filmów w tym samym miejscu (np. swiat/seria_kot/zrodla/UjeciaKot.luau): ci sami aktorzy,
+-- światło, pozy i efekty, bez kopiowania kodu
+U.pomoc = {
+	przedz = przedz, g = g, wyj = wyj, wej = wej, back = back, imp = imp, drg = drg, odbij = odbij, stopT = stopT,
+	swiatlo = swiatlo, blok = blok, model = model, bron = bron, iskry = iskry, blysk = blysk,
+	warstwaNapisow = warstwaNapisow, tabliczka = tabliczka, plakietka = plakietka, przezr = przezr, dymek = dymek,
+	punkt = punkt, liczba = liczba, napisPrzezr = napisPrzezr, lvKota = lvKota, ustawTabliczki = ustawTabliczki,
+	tabliczki = tabliczki, grunt = grunt, gruntStop = gruntStop, gruntRuchu = gruntRuchu, dolBryly = dolBryly,
+	kot = kot, fk = fk, oczyKota = oczyKota, mruganie = mruganie, zycieKota = zycieKota, biegKota = biegKota,
+	chodKota = chodKota, ugiecie = ugiecie, zamknijOczy = zamknijOczy, zetki = zetki, chrapanie = chrapanie,
+	bramaA = bramaA, stan = stan, przywroc = przywroc, otworz = otworz, zrzucLancuchy = zrzucLancuchy,
+	potwor = potwor, petla = petla, trafiony = trafiony, straznik = straznik, gwiazdka = gwiazdka, kurz = kurz,
+	schowaj = schowaj, odkryj = odkryj, atakGry = atakGry, ciosKota = ciosKota, zasiegCiosu = zasiegCiosu,
+	stanowiskoCiosu = stanowiskoCiosu,
+}
+
 local _ = Lighting
 return U

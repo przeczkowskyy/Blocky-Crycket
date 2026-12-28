@@ -69,7 +69,7 @@ Bez udawanych komentarzy. Zaczynamy od typów graczy, które zna każdy na Roblo
 ### Film 2 i następne (20–25 s)
 Trzy osoby po 6 sekund: nick i prośba na ekranie, postać gracza, puf, kot w swojej roli z jednym żartem. Najlepszy na końcu.
 
-**Gdy pod filmem 1 nikt nie poda nicku,** film 2 pokazuje trzy następne typy graczy (18 s, przygotowany 28.12.2026):
+**Gdy pod filmem 1 nikt nie poda nicku,** film 2 pokazuje trzy następne typy graczy (18,6 s, gotowy 28.12.2026):
 
 | Czas | Obraz | Napis |
 |---|---|---|
@@ -85,8 +85,8 @@ Gdy ktoś poda nick, jego film idzie pierwszy, a ten czeka. W zapasie zostaje �
 |---|---|---|
 | Karol | dwa zdania nagrane raz telefonem (bez nagrania film 1 idzie z głosem AI i etykietą AI) | 5 minut, raz |
 | Karol | wrzucenie filmu i odpowiedzi pod komentarzami | ok. 10 minut dziennie |
-| agent | narzędzie „postać gracza → kot” w Studio (fryzura, czapki, kolory ubrania) i film 1 | ok. 3 godziny, raz; szacunek, pewny po pierwszej próbie. **Stan 28.12.2026, 00:20:** kod, dźwięk i opisy filmów 1 i 2 gotowe, w Studio jeszcze nic nie sprawdzone. Nagranie 28.12 od południa, publikacja filmu 1 ok. 17:00 |
-| agent | każdy następny film | 30–45 minut, 0 kredytów |
+| agent | narzędzie „postać gracza → kot” w Studio (fryzura, czapki, kolory ubrania) i film 1 | ok. 3 godziny, raz; szacunek, pewny po pierwszej próbie. **Stan 28.12.2026, 04:00:** zestaw działa, filmy 1 (20,6 s) i 2 (18,6 s) gotowe i sprawdzone, leżą w folderze filmów Karola razem z opisami; film 1 na 28.12 ok. 17:00, film 2 na 29.12 ok. 17:00 |
+| agent | każdy następny film | ok. 1–1,5 godziny, 0 kredytów (po dwóch filmach; pierwszy szacunek 30–45 minut był za niski) |
 | gra | koty widzów w miasteczku CatCraftii | dopiero gdy pierwsze filmy zbiorą nicki |
 
 ### Zasady przy nickach

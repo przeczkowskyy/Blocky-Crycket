@@ -126,6 +126,15 @@ tags: [marketing, film, blender, serial, know-how, pipeline]
 - **Do oceny człowiek dostaje PDF pod telefon:** skrót na pierwszej stronie, decyzja na drugiej, kwestie w kolorach postaci.
 - **Tani wygląd wspomnień i rysunków:** `swiat/serial_film/tusz.py` zamienia nasze własne klatki w rysunki tuszem, ok. 1 s na rysunek, bez karty.
 
+## Miecz, olbrzym i kroki: lekcje z odcinka 5 (28.12.2026, przed renderem)
+- **Długi rekwizyt mierzyć względem głowy, nie łapy.** Miecz trzymany pionowo przy piersi wchodził w głowę i było widać sam czubek. Działa pionowo przed twarzą, z okiem po każdej stronie ostrza, a potem w bok.
+- **Płaz ostrza liczyć z tego samego kąta co jego kierunek.** Płynne przejście między dwoma stałymi wektorami przeszło przez kierunek ostrza i miecz obrócił się o 180° w jednej klatce.
+- **Klucze tylko po kolei w czasie.** Dwa zamienione miejscami dały szarpnięcie buzi. Wypisuje je `swiat/serial_film/porzadek1.py`, bez renderu.
+- **Po zmianie pozy zmierzyć na nowo to, na czym ktoś stoi.** Leżący Strażnik zszedł o 0,3 niżej, a kot został w powietrzu nad jego piersią.
+- **Olbrzym odchodzi krokami.** Stopa stoi, dopóki nie przyjdzie jej kolej, a dudnienie w dźwięku wypada w tych samych chwilach (`STAPNIECIA` w `czasy5.py`).
+- **Pad albo kucnięcie: co najmniej sześć klatek.** Trzy wyglądają jak przeskok.
+- **Sześć osobnych klatek nie pokaże ruchu.** Obrót miecza wyszedł na jaw dopiero na ośmiu klatkach pod rząd. Przed renderem zawsze mały podgląd całości w ruchu.
+
 ## Dźwięk: lekcje z odcinka 2
 - **Agent nie słyszy, więc sprawdza zrozumiałość transkrypcją.** Lokalny Whisper słucha najpierw każdego nagrania, a potem gotowego miksu. Wykrył „No” zamiast „Knock” i zdanie „A son?” utopione w pogłosie.
 - **Jednosylabowe kwestie generować w kilku głosach** i brać tę, którą transkrypcja rozpoznaje. Pogłos dopiero po słowie, nie na nim.

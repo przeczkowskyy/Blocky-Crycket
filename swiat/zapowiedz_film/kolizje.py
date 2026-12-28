@@ -21,7 +21,8 @@ plik = os.path.join(os.path.dirname(os.path.abspath(__file__)), "kolizje.luau")
 lista = "{" + ",".join("{%s,%s}" % tuple(x.split(":")) for x in sys.argv[4].split(",")) + "}"
 przed = open(sys.argv[5], encoding="utf-8").read() if len(sys.argv) > 5 else ""
 kod = (open(plik, encoding="utf-8").read().replace("__LISTA__", lista).replace("__PROG__", prog)
-       .replace("__ILE__", ile).replace("__PRZED__", przed))
+       .replace("__ILE__", ile).replace("__PRZED__", przed)
+       .replace("__MODUL__", os.environ.get("FILM_MODUL", "Ujecia")))   # inny film: FILM_MODUL=UjeciaKot
 with StudioMCP(timeout=300) as m:
     r = m._call("execute_luau", {"studio_id": sid, "code": kod, "datamodel_type": "Client"}, 280)
     sys.stdout.reconfigure(encoding="utf-8")

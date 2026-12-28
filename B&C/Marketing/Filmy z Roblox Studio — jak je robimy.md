@@ -144,6 +144,14 @@ Tak powstały reklama „One Hit” i film na stronę gry ([[Zwiastun premierowy
 - **Prawda na ekranie:** szanse są z kodu gry. Gdy wynik był ustawiony na potrzeby nagrania, tytuł pyta („What does 0.5% look like...”), a nie chwali się szczęściem.
 - **Dwa pliki:** z naszą muzyką (gotowy do wrzucenia) i bez muzyki (gdy Karol dodaje dźwięk w aplikacji).
 
+### Czwarta metoda: seria krótkich scenek z tym samym początkiem i końcem (28.12.2026)
+- **Po co:** codzienny film „Day N of turning you into a cat”. Miejsce filmowe, postacie, obłok zamiany i zakończenie są gotowe, zmieniają się tylko trzy żarty. Następny film to ok. 1–1,5 godziny i 0 kredytów. Przepis: `swiat/seria_kot/README.md`.
+- **Układ kadru:** tytuł przez cały film w górnych 350 px, napis żartu na wysokości ok. 1390 px, dół i prawy brzeg wolne na przyciski TikToka. Twarz, dymek i tabliczka muszą się zmieścić pomiędzy.
+- **Puenta ma sekundę spokoju** po ostatnim słowie. Scenka ucięta zaraz po żarcie wygląda na błąd.
+- **Światło po przeskoku kamery ustala się 2–3 s.** Jasność oceniamy dopiero po tym czasie, inaczej poprawia się coś, co nie jest zepsute.
+- **Łapy w pozie „ojej” pod brodą, nie przy policzkach.** Wyżej wchodzą w głowę; wykrywacz przenikania pokazuje to teraz sam (wiersze „WŁASNA”).
+- **Barwy:** nagrania ze Studio mają pełny zakres jak zdjęcie i telefon pokazałby je inaczej niż komputer; montaż przelicza je na zakres filmowy.
+
 ## Nowy film — ściąga
 1. Scenariusz w tabeli → kontrola logiki i faktów → akceptacja człowieka.
 2. Ścieżka dźwiękowa (`sciezka.py`) → odsłuch człowieka.

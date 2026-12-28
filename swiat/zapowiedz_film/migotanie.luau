@@ -7,7 +7,7 @@ local LISTA = __LISTA__
 local POLE = __POLE__
 local EPS = 0.004
 local F = game.ReplicatedStorage.FilmZapowiedz
-local U = require(F.Ujecia)
+local U = require(F.__MODUL__)
 local A = require(F.Aktorzy)
 local RunService = game:GetService("RunService")
 __PRZED__

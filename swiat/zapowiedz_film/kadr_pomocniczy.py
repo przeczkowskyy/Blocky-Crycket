@@ -5,7 +5,7 @@
 n:t = ujęcie i czas, potem pozycja kamery i punkt, na który patrzy (współrzędne świata). Play musi trwać.
 Na czas zrzutu podmienia Film.ustawKamere (film sam ustawia kamerę w każdej klatce) i na końcu ją przywraca.
 """
-import sys, io
+import os, sys, io
 sys.path.insert(0, "tools")
 from studio_mcp import StudioMCP
 from PIL import Image
@@ -18,7 +18,7 @@ with StudioMCP() as m:
         fov = cz[4] if len(cz) > 4 else "40"
         kod = """
 local F = game.ReplicatedStorage.FilmZapowiedz
-local U = require(F.Ujecia)
+local U = require(F.%s)
 local Film = require(F.Film)
 if not _G.__kamOryg then _G.__kamOryg = Film.ustawKamere end
 local cam = workspace.CurrentCamera
@@ -31,7 +31,7 @@ U.stopklatka(%s, %s)
 local RS = game:GetService("RunService")
 for _ = 1, 8 do RS.PreRender:Wait() RS.Heartbeat:Wait() end
 return "ok"
-""" % (fov, p, c, n, t)
+""" % (os.environ.get("FILM_MODUL", "Ujecia"), fov, p, c, n, t)
         r = m._call("execute_luau", {"studio_id": sid, "code": kod, "datamodel_type": "Client"}, 120)
         c = m._call("screen_capture", {"studio_id": sid, "datamodel_type": "Client", "capture_id": "ZB_%d" % i}, 60)
         im = Image.open(io.BytesIO(c["images"][0])).convert("RGB")
