@@ -54,8 +54,8 @@ def zloz(odc, wyj, czasy, opis, nap, duze, koniec, pytanie, nastepny, film=None)
         if s > koniec:
             im = Image.new("RGB", (W, H))
             d = ImageDraw.Draw(im)
-            srodek(d, 560, pytanie, f_na, (255, 255, 255), 20)
-            srodek(d, 650, nastepny, f_ma, (255, 210, 80), 30)
+            y = srodek(d, 560, pytanie, f_na, (255, 255, 255), 20)
+            srodek(d, y + 31, nastepny, f_ma, (255, 210, 80), 30)
         else:
             u = [q for q in czasy.UJECIA if q[1] <= s < q[2]][0]
             im = tla[u[0]].copy()
@@ -65,7 +65,7 @@ def zloz(odc, wyj, czasy, opis, nap, duze, koniec, pytanie, nastepny, film=None)
             srodek(d, 200, opis[u[0]][1], f_op, (255, 255, 255), 31)
             for x, y, t, k in duze:
                 if x <= s < y:
-                    srodek(d, 600, t, f_pu, k, 12, obrys=6)
+                    srodek(d, 600 - 141 * max(0, len(textwrap.wrap(t, 12)) - 2), t, f_pu, k, 12, obrys=6)   # trzy wiersze zaczynają się wyżej, żeby nie wejść w napisy
             for x, y, t in nap:
                 if x <= s < y:
                     srodek(d, 860, t.upper().replace("“", '"').replace("”", '"').replace("…", "..."), f_na, (255, 255, 255), 22, obrys=5)

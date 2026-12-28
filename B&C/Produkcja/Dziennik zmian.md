@@ -11,7 +11,7 @@ Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i n
 - **Publikuje Karol:** Day 1 w poniedziałek 28.12 ok. 17:00, Day 2 we wtorek 29.12 ok. 17:00. Jeśli ktoś zostawi nick pod pierwszym filmem, jego kot idzie jako następny.
 - **Nagrania powstały w osobnym, lokalnym miejscu filmowym,** nie w miejscu gry. Bez kredytów.
 - **Następny film serii:** ok. 1–1,5 godziny pracy agenta. Instrukcja krok po kroku jest w `swiat/seria_kot/README.md`.
-- **Serial, odcinek 5:** wszystkie ujęcia obejrzane na klatkach próbnych i sprawdzone wykrywaczami. Poprawione najważniejsze: miecz chował się za głową kota, kot wisiał nad piersią Strażnika, Strażnik ślizgał się zamiast iść.
+- **Serial, odcinek 5:** wszystkie ujęcia obejrzane na klatkach próbnych i na małym podglądzie w ruchu, sprawdzone wykrywaczami. Poprawione najważniejsze: miecz chował się za głową kota, kot wisiał nad piersią Strażnika, Strażnik ślizgał się zamiast iść, duże światło zakrywało kotu źrenice.
 - **Czeka na Karola:** ocena filmów 1 i 2 z dźwiękiem, ok. 10 kredytów na głosy odcinka 5 i uwagi do historii serialu, jeśli są.
 - **Niesprawdzone:** agent nie słyszy dźwięku, więc głos i głośność ocenia Karol. Pełnego renderu odcinka 5 jeszcze nie ma.
 - **Pliki:** [[Viral — co niesie filmy i nowa seria (propozycja)]], [[Filmy z Roblox Studio — jak je robimy]], [[Filmy w Blenderze — jak je robimy]], [[Serial — odcinek 5, My Sword Is Made of the Gate (scenariusz, propozycja)]], [[Zadania]], `swiat/seria_kot/`, `swiat/zapowiedz_film/`, `swiat/serial_film/`.

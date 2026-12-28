@@ -133,6 +133,8 @@ tags: [marketing, film, blender, serial, know-how, pipeline]
 - **Po zmianie pozy zmierzyć na nowo to, na czym ktoś stoi.** Leżący Strażnik zszedł o 0,3 niżej, a kot został w powietrzu nad jego piersią.
 - **Olbrzym odchodzi krokami.** Stopa stoi, dopóki nie przyjdzie jej kolej, a dudnienie w dźwięku wypada w tych samych chwilach (`STAPNIECIA` w `czasy5.py`).
 - **Pad albo kucnięcie: co najmniej sześć klatek.** Trzy wyglądają jak przeskok.
+- **Duże światło blisko twarzy odbija się w oczach jak plama i zakrywa źrenicę.** Kot patrzy wtedy jak nieżywy. Takie światło nie działa na gałki (`bez_oczu`), a mały błysk przy źrenicy daje osobne światło tylko dla oczu (`blik_oczu`, obie funkcje w `odcinek5.py`).
+- **Trawa musi sięgać pod sam obiektyw.** Przy kamerze nisko nad ziemią brzeg trawnika było widać na dole kadru jako ciemny pas.
 - **Sześć osobnych klatek nie pokaże ruchu.** Obrót miecza wyszedł na jaw dopiero na ośmiu klatkach pod rząd. Przed renderem zawsze mały podgląd całości w ruchu.
 
 ## Dźwięk: lekcje z odcinka 2
