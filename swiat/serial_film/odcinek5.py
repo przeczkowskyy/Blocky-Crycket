@@ -234,7 +234,6 @@ def u21(N, D):
         K5.zar_klatka(m, kl, klucze(t, (0, 0.95), (c, 0.90), (N / KL, 0.42)))
     G.graj(cr, gra, N, ziarno=2, mrug=(b1 + 0.12,), po=pk, zycie=0.6)
     K5.iskry(N, (a + 0.05, b + 0.06, b + 0.20), (x0, 2.0, 1.22), 34, 2.2, (0, 0.1, 1.0), 0.6, 0.007, 45, g=1.8, zycie=(0.5, 1.5))
-    G.dym(N, (x0 - 0.1, 0.42, 1.9), b + 0.7, 22, 0.020, 1.1, 0.30, "D9C4B0")
     bez_oczu(R.swiatlo("AREA", (x0 + 0.1, 1.62, 1.12), (x0, 0.4, 1.45), 15, "FF9348", 0.9, nazwa="zar_dol"), cr)      # ogień oświetla twarz od dołu
     bez_oczu(sw, cr)
     blik_oczu(cr, (xk + 0.34, 2.25, 2.42), (xk, 0.5, 1.95), 9, 0.20, "FFD9A8")
