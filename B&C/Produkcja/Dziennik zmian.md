@@ -6,6 +6,14 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-28 15:56 · Claude Code u Karola (Kocia armia: wersje 202 i 220 po graniu Karola; w CatCraftii nic się nie zmieniło)
+- **Karol ok. 11:00, po zagraniu w wersję 197:** „gra jest bardzo wciągająca”, ale za prosta i narzuca skład drużyny (D-364).
+- **Wersja 202:** w drużynie dowolne koty z dowolną bronią, mniej pudeł, trudniejsza walka, MEGA BOSS dla kilku osób, spacer do sąsiadów.
+- **Wersja 220:** większe bronie z 13 mocami, dziewięciu bossów i pięciu małych z własnym numerem, który wyłącza kota.
+- **Strona gry na Robloxie:** nowa ikona i pięć miniatur. Gra jest dalej prywatna.
+- **Czeka na Karola:** granie w wersję 220, przeniesienie gry do grupy studia, puste repozytorium na GitHubie.
+- **Pliki:** [[Kocia armia]], [[Rejestr decyzji]], [[Zadania]]. Kod i dokumentacja gry są w jej osobnym repozytorium.
+
 ## 2026-12-28 15:45 · Claude Code u Karola (marketing: odcinek 5 serialu gotowy; w grze nic się nie zmieniło)
 - **Gotowe:** „My Sword Is Made of the Gate”, 71,5 s, 1080 × 1920, z okładką i opisami. Leży w folderze filmów Karola i w kolejce Marketing.
 - **Karol o pierwszych 48 sekundach:** „KIEDY TEN ODCIENK BĘDZIE GOTOWY - TO JEST BANGER”.

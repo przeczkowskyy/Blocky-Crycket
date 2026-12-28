@@ -2642,3 +2642,18 @@ Gra: armia
 - **Grupa:** prywatne miejsce „Cat Army [TEST]” przechodzi na grupę „Blocky & Crycket Studio”. Kliknąć może tylko właściciel gry, czyli Karol. Adres gry się nie zmienia.
 - **Czego nie obejmuje:** publicznego otwarcia, nazwy i cen. Repozytorium zakładamy jako prywatne; to propozycja agenta, bo jest w nim kod gry, która ma zarabiać.
 - Uwaga agenta (D-114): **zgadzam się.** Osobne repozytorium kończy mieszanie dwóch gier w jednym folderze. Przeniesienia do grupy nie da się cofnąć, a następne jest możliwe po 30 dniach, dlatego robimy je po wydaniu nowej wersji, nie w trakcie pracy.
+
+### D-364 Kocia armia: gracz sam składa drużynę, gra jest trudniejsza, MEGA BOSS to rajd
+✅ zatwierdzona · nowa gra · 2026-12-28 · źródło: Karol na czacie 28.12 ok. 11:00, po zagraniu w wersję 197: „uważam, że gra jest bardzo wciągająca”, a potem lista uwag · zdecydował: Karol 2026-12-28
+Gra: armia
+- **Drużyna:** „nie determinujemy drużyny, że musi być healer, crit i bruiser. To będzie decyzja gracza”. Drzewko otwiera tylko liczbę miejsc.
+- **Broń:** „Nie powinno być broni pod klasę”. Każdy kot nosi, co gracz chce. Modele broni mają być wyraźniejsze i dawać „super efekty”: podpalenia, ogłuszenia i inne.
+- **Trudność:** „Gra jest zupełnie za prosta… nie wymaga jakiegokolwiek postarania się”. Mniej pudeł i kubków naraz, żaden przeciwnik nie pada od jednego ciosu.
+- **Wrogowie:** mocny wróg może wyłączyć sztuczkę kota, ogłuszyć go albo na chwilę wyrzucić z walki.
+- **MEGA BOSS:** „powinien być teoretycznie raid. Całego serwera na niego”. Sam gracz nie ma go pokonać.
+- **Mapa:** gracz chodzi, gdzie chce, w lewo i w prawo do sąsiadów. Granica zostaje z tyłu i na końcach.
+- **Drzewko:** gra nie sugeruje, co ulepszać. Samouczek zostaje, bo „jest bardzo fajny”.
+- **Oprawa:** muzyka, łagodniejsze dźwięki, własny ekran ładowania, miniatury i trochę bardziej urozmaicone otwieranie pudeł.
+- **Zostaje:** wydarzenia, ligi i rajdy na innych graczy, modele wrogów, ataki kotów, zrzucanie kubków.
+- **Czego nie obejmuje:** liczb, nazwy gry i publicznego otwarcia. Dokładne wartości to propozycje agenta, do zmiany po graniu.
+- Uwaga agenta (D-114): **zgadzam się.** Stałe role zamykały wybór, a pierwsze pudło z uzdrowicielem nic nie dawało. Zastrzeżenie: trudniejsza gra może odstraszyć najmłodszych, więc po każdej przegranej koty dostają 10% siły. Zmienię to ustawienie, jeśli Karol albo prawdziwi gracze utkną.

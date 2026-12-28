@@ -64,16 +64,19 @@ tags: [produkcja, zadania]
   - [x] Po uwagach Karola: nowy wygląd, role kotów i słabości wież, ogród i klinika z bossami do bazy 50, 12 nowych kotów, Endless Dream, zakupy za Robuxy · agent Karola · #gra/armia · ✅ 2026-12-27
   - [x] Karol: druga runda grania w wersji 120 („jesteśmy na dobrej drodze, ale liczę na coś więcej”, uwagi w [[Kocia armia]]) · #gra/armia · ✅ 2026-12-27
   - [x] Nowa walka z przyciskiem pod każdym kotem, drużyna z miejscami, drzewko, kampania, nowe okna, otwieranie z wyborem (wersja 139) · agent Karola · #gra/armia · ✅ 2026-12-27
-  - [ ] Karol: zagrać w nową wersję na telefonie i powiedzieć, co bawi, a co poprawić · #gra/armia
-  - [ ] 18 nowych kotów i coś do grania po poziomie 100 · agent Karola · #gra/armia
+  - [x] Karol: trzecia runda grania, wersja 197 („gra jest bardzo wciągająca”, uwagi w D-364) · #gra/armia · ✅ 2026-12-28
+  - [x] Wersja 4 po uwagach: dowolna drużyna, trudniejsza gra, rajd na MEGA BOSSA, moce broni, wrogowie z własnymi numerami (wersje 202 i 220) · agent Karola · #gra/armia · ✅ 2026-12-28
+  - [ ] Karol: zagrać w wersję 220 i powiedzieć, co poprawić · #gra/armia
+  - [ ] Ekran ładowania, muzyka i łagodniejsze dźwięki, nowe otwarcia, 12 broni od nowa · agent Karola · #gra/armia
+  - [x] 18 nowych kotów i coś do grania po poziomie 100 · agent Karola · #gra/armia · ✅ 2026-12-28
   - [ ] Karol: puste prywatne repozytorium `Cat-Army` na GitHubie; agent wypycha tam kod i dokumentację (D-363) · #gra/armia
   - [ ] Karol: przenieść grę do grupy „Blocky & Crycket Studio” na stronie Roblox (nieodwracalne, D-363) · #gra/armia
   - [ ] Karol: jeden mały zakup za prawdziwe Robuxy w grze, najtańszy to rybki za 49 R$ · #gra/armia
-  - [ ] Ikony karnetów i produktów: gotowe w `swiat/armia/grafika/sklep/`, czekają na dostęp asystenta Studio do folderu `grafika` · #gra/armia
-  - [ ] Karol: wybrać ikonę na start (raport w panelu: paszcza odkurzacza albo czarna dziura) · #gra/armia
+  - [x] Ikony karnetów i produktów wgrane · #gra/armia · ✅ 2026-12-28
+  - [x] Nowa ikona i pięć miniatur na stronie gry (Karol 28.12: „automatycznie je uzupełnij”) · agent Karola · #gra/armia · ✅ 2026-12-28
   - [ ] Karol: wyjść i wejść jeszcze raz, żeby sprawdzić, czy postęp się zapisał (na prawdziwym serwerze nikt tego jeszcze nie próbował) · #gra/armia
   - [ ] Próba z dwiema prawdziwymi osobami na jednym serwerze · #gra/armia
-  - [ ] Przed publicznym otwarciem: ustawić 8 graczy na serwer, nazwa, ikona i miniatury (lista w `swiat/armia/README.md`) · #gra/armia
+  - [ ] Przed publicznym otwarciem: ustawić 8 graczy na serwer i nazwę (lista w dokumentacji gry) · #gra/armia
 - [ ] **Event świąteczny (D-335)** · agent: Karol · #wysoki · #gra/bc
   - [x] Śnieg, choinka na placu, czapki u mieszkańców — w Studio, próba w Play 7/7 · #gra/bc · ✅ 2026-12-24
   - [x] Czapki od nowa: gładki model z Blendera zamiast klocków (uwaga Karola) — w Studio · #gra/bc · ✅ 2026-12-24

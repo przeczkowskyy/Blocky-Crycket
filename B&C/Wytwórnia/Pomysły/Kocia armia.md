@@ -23,31 +23,33 @@ tags: [wytwórnia, pomysł]
 > - **Nazwa robocza:** Cat Army (w Roblox: „Cat Army [TEST]”).
 > - **Gra działa** w prywatnym miejscu Roblox od nocy 26/27.12 (D-358): https://www.roblox.com/games/96470881820072. Wchodzi tylko konto Karola.
 > - **Karol zagrał 27.12** (wersja 74): „gra ma ogromny potencjał”. Zlecił nowy wygląd, więcej różnorodności, bossów i zakupy za Robuxy (D-359).
-> - **Dziś w grze:** wersja 139 z 27.12, godz. 22:59: nowa walka, drużyna, drzewko, kampania i nowe okna. Czeka na granie Karola.
+> - **Dziś w grze:** wersja 220 z 28.12, godz. 15:56: dowolna drużyna, moce broni, wrogowie z własnymi numerami. Czeka na granie Karola.
+> - **Karol zagrał trzeci raz 28.12** (wersja 197): „gra jest bardzo wciągająca”, ale za prosta. Zlecił wolny wybór drużyny, trudniejszą grę i prawdziwy rajd na MEGA BOSSA (D-364).
 > - **Karol zagrał drugi raz 27.12** (wersja 120): „jesteśmy na dobrej drodze, ale liczę na coś więcej”. Zlecił czytelną walkę, drużynę z miejscami, drzewko, kampanię i dużo lepsze okna.
 > - **Przerwa 27.12 od 18:55 do 20:53** na premierę CatCraftii, potem Karol: „Okej kontynuuj prace”.
 > - **Osobne repozytorium i grupa studia:** Karol zdecydował 27.12 (D-363 w [[Rejestr decyzji]]). Szczegóły gry będą w jej repozytorium, tu zostaje karta.
 
 Pewne jest tylko to, co zapisują D-357, D-358 i D-359. Reszta tej notatki, z liczbami, szansami i cenami, to propozycja agenta. Sekcja „Co jest w grze” opisuje stan prawdziwy, a dalsze sekcje to plan z 26.12, od którego gra w kilku miejscach odeszła.
 
-## Co jest w grze (27.12.2026, wersja prywatna 139)
+## Co jest w grze (28.12.2026, wersja prywatna 220)
 **Pętla:** PLAY (15–60 sekund walki) → rybki, gwiazdki i uratowany kociak → nowy kot, broń albo gałąź drzewka → następny poziom.
 
 | Część | Co jest |
 |---|---|
 | **Walka** | widok z boku, do sześciu kotów; pod każdym jego przycisk: stuknięcie odpala sztuczkę, potem odliczanie 6–13 sekund; bez kart i energii |
-| **Miejsca w drużynie** | YOU, BRUISER, SHOOTER, TANK, HEALER, CRIT; na start dwa koty, kolejne miejsca otwiera drzewko |
-| **Koty** | 54, każdy z jednym miejscem i jedną z 24 sztuczek; 34 pary przyjaciół dają premię |
-| **Bronie** | 42 na sześciu półkach; każdy kot trzyma swoją |
-| **Drzewko** | 39 gałęzi za 302 gwiazdki z poziomów |
-| **Kampania** | 100 poziomów w 10 rozdziałach, na końcu każdego klatka z kociakiem; 20 walk z dużymi bossami |
+| **Drużyna** | na każdym miejscu dowolny kot; na start dwa, kolejne miejsca otwiera drzewko |
+| **Koty** | 72, każdy z rolą i sztuczką; pary przyjaciół dają premię |
+| **Bronie** | 42 na sześciu półkach, każda z jedną z 13 mocy; nosi je dowolny kot |
+| **Drzewko** | gałęzie za gwiazdki z poziomów; gra nie podpowiada, co wybrać |
+| **Kampania** | 100 poziomów w 10 rozdziałach, na końcu każdego klatka z kociakiem; bossowie wyłączają koty |
+| **Z innymi** | rajdy na drużyny innych graczy, ligi i MEGA BOSS dla kilku osób naraz |
 | **Otwieranie** | gracz wybiera jedno z trzech pudeł albo jeden z pięciu kubków i rozbija je stuknięciami |
 | **Powroty** | nagroda dnia, misje, prezenty za czas gry, kot dnia, kociaki zbierają rybki, gdy gracz nie gra |
 | **Sklep** | 5 karnetów i 10 produktów za prawdziwe Robuxy, z banerami |
 
-**Czego jeszcze nie ma:** nic nowego po poziomie 100 (Endless Dream wypadł razem ze starą walką i ma wrócić), 18 kolejnych kotów, najazdy na bazę innego gracza.
+**W pracy:** ekran ładowania, muzyka i łagodniejsze dźwięki, nowe otwarcia, 12 broni od nowa.
 
-**Zmierzone (bot grający od zera, 27.12):** poziomy 1–9 wygrane w ok. 9 minut, pierwsza przegrana na poziomie 10, 60 klatek na sekundę. Symulacja: poziom 30 po ok. 32 minutach, 100 po ok. 4,5 godziny.
+**Zmierzone (symulacja, 28.12):** poziom 40 po ok. 2 godzinach i 45 porażkach, 100 po ok. 8–9 godzinach. Na symulowanym telefonie 60 klatek na sekundę.
 
 ### Wersja 120 (stara walka, już jej nie ma)
 **Pętla:** baza (1–2 minuty) → rybki i pudło → nowy kot → ulepszenia → mocniejsza baza. Gracz biegnie kotem, wysyła pięć kart i zbiera serię za rozwalanie wszystkiego po drodze.
