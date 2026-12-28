@@ -24,7 +24,30 @@ PALETY = {
                  oko="C9781E", oko2="6B2E08"),
     "babcia": dict(futro="A7A3AD", ciemny="6C6876", jasny="ECE7E6", brzuch="CFCBD0", ucho="C98F92", nos="C97680",
                    oko="6FA0B8", oko2="25465C"),
+    # kociak i jego tata z filmu o dwóch Ziemiach (odcinekk2.py): kremowe futro, ciemna maska, uszy, łapy i ogon, bez pręg
+    "syjam": dict(futro="F6E4C4", ciemny="5E3F2E", jasny="4B3025", brzuch="F9EDD6", ucho="CF8F86", nos="E08F90", oko="4FB0F5", oko2="123F80", maska=True,
+                  ubranie=dict(koszulka=(0.26, 0.56, 0.88), spodenki=(0.10, 0.15, 0.36), szalik=(2.0, 1.15, 0.12))),
+    "syjam_tata": dict(futro="EFD9B4", ciemny="553828", jasny="432A20", brzuch="F4E4C8", ucho="C58780", nos="CF8182", oko="4AA6E8", oko2="123F80", maska=True, brew=0.12,
+                       ubranie=dict(koszulka=(0.80, 0.24, 0.16), spodenki=(0.22, 0.24, 0.30), szalik=(2.0, 1.15, 0.12))),
+    # para z filmu o laserze (odcinekk3.py): szaroniebieski superbohater z jasnym pyszczkiem i biała kotka z drugiej planety
+    "bohater": dict(powieka="6E84B0", futro="7F96C2", ciemny="3E4A68", jasny="F1F4FA", brzuch="B4C2DC", ucho="EBA0A6", nos="F08A9C", oko="FFB62A", oko2="8A4306", maska=True, brew=0.10,
+                    ubranie=dict(koszulka=(0.06, 0.40, 0.46), spodenki=(0.85, 0.07, 0.06), szalik=(0.95, 0.035, 0.04))),
+    "ona": dict(futro="FBF5F1", ciemny="B99FAE", jasny="FFFFFF", brzuch="FFFFFF", ucho="F7A6B8", nos="F2839A", oko="62B8F6", oko2="1B4C9C", maska=True, brew=0.05,
+                ubranie=dict(koszulka=(1.35, 0.40, 0.56))),
+    # sąsiedzi z jej planety
+    "czarny": dict(futro="34323E", ciemny="17161C", jasny="F6F2EC", brzuch="F6F2EC", ucho="D08890", nos="EE8E9C", oko="8FD14F", oko2="2F6A1C", maska=True, brew=0.05,
+                   ubranie=dict(koszulka=(0.30, 0.52, 1.15), spodenki=(0.30, 0.26, 0.42), szalik=(0.9, 0.9, 0.9))),
+    "bura": dict(futro="B98C5E", ciemny="6A4528", jasny="F6E7CC", brzuch="EBD5AE", ucho="DB9C8E", nos="DC828C", oko="7FBF5A", oko2="2C5A1E",
+                 ubranie=dict(koszulka=(0.42, 0.98, 0.88))),
 }
+
+
+def _maska(p, fu, ja):
+    """Ciemna maska syjama: miękka plama od czoła między oczami po brodę."""
+    x, y, z = p[:, 0], p[:, 1], p[:, 2]
+    m = np.clip(1.62 - np.sqrt((x / 0.62) ** 2 + ((z + 0.22) / 0.50) ** 2), 0, 1)
+    m = (m * m * (3 - 2 * m) * np.clip((-y - 0.30) / 0.2, 0, 1))[:, None]
+    return fu * (1 - m) + ja * m
 
 
 def pasy(p, os_, okres, szer, faza=0.0, zaburz=0.05):
@@ -189,7 +212,11 @@ def zbuduj(imie, paleta, skala=1.0, stroj="crycket", zageszcz=1.0):
     # --- głowa
     v, f = superel((GW, GD, GH), 4.6, 26, _ksztalt_glowy)
 
+    mas = bool(k.get("maska"))
+
     def kol_glowy(p):
+        if mas:
+            return _maska(p, fu, ja)
         x, y, z = p[:, 0], p[:, 1], p[:, 2]
         c = np.tile(fu, (len(p), 1))
         # pręgi: czoło i czubek (trzy smugi od brwi do karku), boki poziome
@@ -232,6 +259,14 @@ def zbuduj(imie, paleta, skala=1.0, stroj="crycket", zageszcz=1.0):
     K["czesci"]["glowa"] = g
 
     # --- oczy z powiekami
+    if mas:
+        for kl_ in (_miesz(k["futro"], k["jasny"], 0.80), _miesz(k["futro"], k["jasny"], 0.84)):
+            wz = _mat_powieki(kl_).node_tree.nodes
+            wz["Mapping"].inputs["Scale"].default_value = (60, 60, 34)
+            wz["Principled BSDF"].inputs["Sheen Weight"].default_value = 0.10
+            e = wz["Color Ramp"].color_ramp.elements
+            for q, m_ in ((0, 0.72), (1, 1.18)):
+                e[q].color = tuple(np.minimum(lin(kl_) * m_, 1)) + (1,)
     matk = _mat_oko("oko_" + paleta, k)
     B["oczy"] = []
     for zn, s in ((1, "L"), (-1, "P")):
@@ -239,8 +274,8 @@ def zbuduj(imie, paleta, skala=1.0, stroj="crycket", zageszcz=1.0):
         poz = (zn * OKO["x"], -GD + 0.075, sr + OKO["z"])
         o = obiekt(imie + "_oko" + s, siatka(imie + "_oko" + s, ve, fe, matk), H, poz)
         o["ox"], o["oz"], o["zrenica"] = 0.0, 0.0, 0.13
-        pg = _powieka(imie + "_powG" + s, H, poz, _miesz(k["futro"], k["ciemny"], 0.35))
-        pd = _powieka(imie + "_powD" + s, H, poz, _miesz(k["futro"], k["jasny"], 0.3), True)
+        pg = _powieka(imie + "_powG" + s, H, poz, k.get("powieka") or (_miesz(k["futro"], k["jasny"], 0.80) if mas else _miesz(k["futro"], k["ciemny"], 0.35)))
+        pd = _powieka(imie + "_powD" + s, H, poz, k.get("powieka") or _miesz(k["futro"], k["jasny"], 0.84 if mas else 0.3), True)
         # ciemna obwódka (kocia „kredka”) z rurki po obwodzie oka
         fi = np.linspace(0, 2 * math.pi, 40)
         ob = np.stack([np.cos(fi) * OKO["a"] * 1.02, -np.ones_like(fi) * 0.03, np.sin(fi) * OKO["b"] * 1.02], 1)
@@ -276,7 +311,7 @@ def zbuduj(imie, paleta, skala=1.0, stroj="crycket", zageszcz=1.0):
     for zn in (1, -1):
         vm, fm = superel((0.17, 0.035, 0.045), 2.6, 8)
         b = pusty(imie + "_brew", H, (zn * 0.40, -GD - 0.03, sr + 0.42))
-        F.futro(imie + "_brew_f", vm, fm, b, kc, 0.06 if paleta != "babcia" else 0.13, G * 2.2,
+        F.futro(imie + "_brew_f", vm, fm, b, kc, k.get("brew", 0.06) if paleta != "babcia" else 0.13, G * 2.2,
                 lambda p, zn=zn: np.tile((zn * 1.0, -0.1, 0.25), (len(p), 1)),
                 dl_fn=lambda p, zn=zn: np.interp(zn * p[:, 0], (-0.17, -0.05), (0.30, 1.0)))      # krótszy włos u nasady, inaczej robi się tam gwiazda
         B["brwi"].append(b)
@@ -300,7 +335,7 @@ def zbuduj(imie, paleta, skala=1.0, stroj="crycket", zageszcz=1.0):
         def kol_ucha(p):
             wn = ((p[:, 1] < -0.02) & (np.abs(p[:, 0] - zn * 0.09) < 0.26 * (1 - p[:, 2] / 0.85) + 0.02) & (p[:, 2] > 0.06))[:, None]
             cz = np.clip((p[:, 2] - 0.62) / 0.12, 0, 1)[:, None]
-            c = np.where(wn, lin(k["ucho"]) * 0.9, fu)
+            c = np.where(wn, lin(k["ucho"]) * 0.9, ja if mas else fu)
             return c * (1 - cz) + ci * cz
         F.futro(imie + "_ucho_f" + s, q, f2, u, kol_ucha, 0.075, G, (zn * 0.2, 0.2, 1.0),
                 dl_fn=lambda p: np.where((p[:, 1] < -0.02) & (np.abs(p[:, 0] - zn * 0.09) < 0.2), 0.7, 1.0))
@@ -317,32 +352,33 @@ def zbuduj(imie, paleta, skala=1.0, stroj="crycket", zageszcz=1.0):
     dlR, dlP, dlD = 0.48, 0.46, 0.21
     if stroj == "tata":
         pass
-    kon = lambda p: _paski_konczyny(p, fu, ci)
+    kon = (lambda p: np.tile(fu, (len(p), 1))) if mas else (lambda p: _paski_konczyny(p, fu, ci))
+    kon2 = (lambda p: fu + (ja - fu) * np.clip((0.16 - p[:, 2]) / 0.26, 0, 1)[:, None]) if mas else kon      # przedramiona i łydki syjama ciemnieją ku łapom
     for zn, s in ((1, "L"), (-1, "P")):
         r = pusty(imie + "_ramie" + s, B["tulow"], (zn * 0.62, 0, 0.72))
         pr = pusty(imie + "_przed" + s, r, (0, 0, -dlR))
         d = pusty(imie + "_dlon" + s, pr, (0, 0, -dlP))
         B["ramie" + s], B["przed" + s], B["dlon" + s] = r, pr, d
         vr, fr = superel((0.195, 0.195, dlR / 2 + 0.13), 3.0, 12)
-        F.futro(imie + "_ram_f", vr, fr, r, kon, 0.075, G, (0, 0.1, -1), None, (0, 0, -dlR / 2))
+        F.futro(imie + "_ram_f", vr, fr, r, kon, 0.075, G, (0, 0.1, -1), (lambda p: p[:, 2] < -0.05) if mas else None, (0, 0, -dlR / 2))    # pod rękawem bez włosa
         vr, fr = superel((0.185, 0.185, dlP / 2 + 0.13), 3.0, 12)
         # pod rękawem babci nie ma włosa, a ręka jest szczuplejsza: przy zgiętym łokciu nic nie przebija przez materiał
         if stroj == "babcia":
             vr = np.where(vr[:, 2:3] > -0.12, vr * np.array([0.62, 0.62, 0.55]), vr)
-        F.futro(imie + "_prz_f", vr, fr, pr, kon, 0.075, G, (0, 0.1, -1), (lambda p: p[:, 2] < -0.09) if stroj == "babcia" else None, (0, 0, -dlP / 2))
-        lapa(imie, d, zn, k, G, tylko=(stroj == "tata"))
+        F.futro(imie + "_prz_f", vr, fr, pr, kon2, 0.075, G, (0, 0.1, -1), (lambda p: p[:, 2] < -0.09) if stroj == "babcia" else None, (0, 0, -dlP / 2))
+        lapa(imie, d, zn, dict(k, futro=k["jasny"]) if mas else k, G, tylko=(stroj == "tata"))
     for zn, s in ((1, "L"), (-1, "P")):
         u = pusty(imie + "_udo" + s, B["biodra"], (zn * 0.31, 0, -0.08))
         ly = pusty(imie + "_lydka" + s, u, (0, 0, -0.36))
         st = pusty(imie + "_stopa" + s, ly, (0, 0, -0.30))
         B["udo" + s], B["lydka" + s], B["stopa" + s] = u, ly, st
         vr, fr = superel((0.225, 0.235, 0.30), 3.0, 12)
-        F.futro(imie + "_udo_f", vr, fr, u, kon, 0.075, G, (0, 0.1, -1), None, (0, 0, -0.18))
+        F.futro(imie + "_udo_f", vr, fr, u, kon, 0.075, G, (0, 0.1, -1), (lambda p: p[:, 2] < -0.13) if mas else None, (0, 0, -0.18))
         if stroj != "tata":
             vr, fr = superel((0.20, 0.20, 0.25), 3.0, 12)
-            F.futro(imie + "_lyd_f", vr, fr, ly, kon, 0.075, G, (0, 0.1, -1), None, (0, 0, -0.15))
+            F.futro(imie + "_lyd_f", vr, fr, ly, kon2, 0.075, G, (0, 0.1, -1), None, (0, 0, -0.15))
             vr, fr = superel((0.225, 0.33, 0.13), 2.8, 12)
-            F.futro(imie + "_sto_f", vr, fr, st, lambda p: np.where((p[:, 1] < -0.12)[:, None], ja, fu), 0.06, G, (0, 0.6, -0.4), None, (0, -0.11, 0.01))
+            F.futro(imie + "_sto_f", vr, fr, st, lambda p: np.where((p[:, 1] < -0.12)[:, None], ja, ja if mas else fu), 0.06, G, (0, 0.6, -0.4), None, (0, -0.11, 0.01))
     # --- ogon: pięć członów, końcówka jasna albo ciemna
     rodz, B["ogon"] = B["biodra"], []
     for i in range(5):
@@ -350,13 +386,15 @@ def zbuduj(imie, paleta, skala=1.0, stroj="crycket", zageszcz=1.0):
         r1 = 0.135 + 0.012 * i
         vo, fo = superel((r1, 0.24, r1), 2.6, 10)
         ko = (lambda p, i=i: np.where(((p[:, 1] > -0.02) & (p[:, 1] < 0.12))[:, None], ci, fu if i < 4 else ja))
+        if mas:
+            ko = lambda p, i=i: np.tile(fu + (ja - fu) * min(1.0, 0.45 + 0.3 * i), (len(p), 1))
         F.futro(imie + "_ogon_f%d" % i, vo, fo, o, ko, 0.10 + 0.015 * i, G, (0, 1, 0), None, (0, 0.17, 0))
         B["ogon"].append(o)
         rodz = o
     K["B"] = B
     K["dl"] = (dlR, dlP, dlD)
     K["tulow_siatki"] = ((vt, ft), (vb, fb))
-    {"crycket": _stroj_crycket, "babcia": _stroj_babcia, "tata": _stroj_tata}[stroj](K, G)
+    {"crycket": _stroj_crycket, "babcia": _stroj_babcia, "tata": _stroj_tata, "sukienka": _stroj_sukienka}[stroj](K, G)
     return K
 
 
@@ -399,8 +437,10 @@ def _powieksz(v, d):
 def _stroj_crycket(K, G):
     B, im = K["B"], K["imie"]
     (vt, ft), (vb, fb) = K["tulow_siatki"]
-    wel = F.m_tekstura("koszulka", "len", 1.6, (0.95, 0.86, 0.68), 1.25, (0.6, 1), 0.7, 0.02, roznica=0.0, nasyc=0.25)
-    dzi = F.m_tekstura("spodenki", "len", 2.2, (0.16, 0.30, 0.66), 1.3, (0.6, 1), 0.6, 0.02, roznica=0.0, nasyc=0.2)
+    ub = K["k"].get("ubranie", {})                                             # inne kolory ubrania = osobne materiały
+    n = "_" + im if ub else ""
+    wel = F.m_tekstura("koszulka" + n, "len", 1.6, ub.get("koszulka", (0.95, 0.86, 0.68)), 1.25, (0.6, 1), 0.7, 0.02, roznica=0.0, nasyc=0.25)
+    dzi = F.m_tekstura("spodenki" + n, "len", 2.2, ub.get("spodenki", (0.16, 0.30, 0.66)), 1.3, (0.6, 1), 0.6, 0.02, roznica=0.0, nasyc=0.2)
     obiekt(im + "_koszulka", siatka("koszulka", _powieksz(vt, 0.03), ft, wel), B["tulow"], (0, 0, 0.44))
     obiekt(im + "_spodenki", siatka("spodenki", _powieksz(vb, 0.02), fb, dzi), B["biodra"], (0, 0, 0.0))
     for s in "LP":
@@ -409,7 +449,7 @@ def _stroj_crycket(K, G):
         v, f = superel((0.265, 0.275, 0.20), 3.0, 12)
         obiekt(im + "_nogawka", siatka("nogawka", v, f, dzi), B["udo" + s], (0, 0, -0.14))
     # czerwony szalik z babcinej włóczki: zwój na szyi i luźny koniec z członów (ruch z opóźnieniem)
-    cz = F.m_tekstura("szalik", "welna", 1.5, (0.80, 0.045, 0.035), 3.0, (0.7, 1), 1.0, 0.045, roznica=0.0, nasyc=0.1)
+    cz = F.m_tekstura("szalik" + n, "welna", 1.5, ub.get("szalik", (0.80, 0.045, 0.035)), 3.0, (0.7, 1), 1.0, 0.045, roznica=0.0, nasyc=0.1)
     for dz, r, kat in ((0.0, 0.52, 5), (0.13, 0.48, -6)):
         v, f = F.torus(r, 0.115, 40, 12, (1.0, 0.86))
         v = v[:, [0, 2, 1]]
@@ -425,6 +465,33 @@ def _stroj_crycket(K, G):
                 obiekt(im + "_fredzel", siatka("fredzel", vv, ff, cz), o)
         B["szalik"].append(o)
         rodz = o
+
+
+def _stroj_sukienka(K, G):
+    """Krótka sukienka z fałdami, biały kołnierzyk i kwiatek przy uchu."""
+    B, im = K["B"], K["imie"]
+    (vt, ft), _ = K["tulow_siatki"]
+    suk = F.m_tekstura("sukienka_" + im, "len", 1.6, K["k"].get("ubranie", {}).get("koszulka", (1.2, 0.7, 0.15)), 1.25, (0.6, 1), 0.7, 0.02, roznica=0.0, nasyc=0.25)
+    obiekt(im + "_gora", siatka("sukienka_g", _powieksz(vt, 0.03), ft, suk), B["tulow"], (0, 0, 0.44))
+    prof = [(0.50, 0.30), (0.625, 0.20), (0.66, 0.08), (0.74, -0.08), (0.86, -0.24), (0.96, -0.38), (0.95, -0.41), (0.84, -0.36), (0.66, -0.10)]
+    v, f = F.obrotowa(prof, 84, lambda fi, r, z: 1 + 0.11 * max(0, 0.12 - z) * math.sin(fi * 12) + 0.012 * math.sin(fi * 5 + 1))
+    v[:, 1] *= 0.84
+    obiekt(im + "_spod", siatka("sukienka_s", v, f, suk), B["biodra"])
+    for s in "LP":
+        v, f = superel((0.25, 0.25, 0.16), 2.6, 12)
+        obiekt(im + "_rekaw", siatka("rekawS", v, f, suk), B["ramie" + s], (0, 0, -0.06))
+    bi = F.m_tekstura("kolnierzyk", "len", 2.0, (1.0, 0.97, 0.94), 1.4, (0.6, 1), 0.5, 0.02, roznica=0.0, nasyc=0.1)
+    v, f = F.torus(0.50, 0.10, 44, 12, (1.0, 0.86))
+    obiekt(im + "_kolnierz", siatka("kolnierzyk", v[:, [0, 2, 1]] * np.array((1, 1, 0.8)), f, bi), B["tulow"], (0, 0, 0.90))
+    kw = pusty(im + "_kwiatek", B["glowa"], (0.47, -0.10, 0.72 + GH + 0.05))
+    kw.rotation_quaternion = Quaternion((0, 1, 0), rad(24)) @ Quaternion((1, 0, 0), rad(24))
+    pl, sr_ = F.m_gladki("platek", "FF5E92", 0.55, sss=0.3), F.m_gladki("srodek_kw", "FFC531", 0.6)
+    for i in range(5):
+        a = i * 1.2566
+        v, f = superel((0.155, 0.125, 0.045), 2.2, 10)
+        obiekt(im + "_platek", siatka("platek", v, f, pl), kw, (0.16 * math.cos(a), 0.16 * math.sin(a), 0.02), Quaternion((0, 0, 1), a) @ Quaternion((0, 1, 0), rad(-22)))
+    v, f = superel((0.085, 0.085, 0.06), 2.0, 10)
+    obiekt(im + "_srodek", siatka("srodek_kw", v, f, sr_), kw, (0, 0, 0.055))
 
 
 def _stroj_babcia(K, G):

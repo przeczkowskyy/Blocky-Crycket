@@ -476,16 +476,16 @@ GD, SR = 0.76, 0.72
 
 
 def _pyszczek(u, o, zacisk=0.0, n=29):
-    """Linie warg w układzie głowy: u = uśmiech 0..1, o = otwarcie 0..1. Dolna warga jedzie razem ze szczęką; zacisk = strona (−1..1), która trzyma gwoździe."""
+    """Linie warg w układzie głowy: u = uśmiech 0..1 (−1 = podkówka), o = otwarcie 0..1. Dolna warga jedzie razem ze szczęką; zacisk = strona (−1..1), która trzyma gwoździe."""
     s = np.linspace(-1, 1, n)
-    hw = (0.150 + 0.215 * u) * (1 - 0.10 * o)
+    hw = (0.150 + 0.215 * max(u, 0) + 0.060 * max(-u, 0)) * (1 - 0.10 * o)
     x = hw * s
     ksz = (1 - np.abs(s) ** 2.4) ** 0.75
     if zacisk:
         ksz = ksz * (1 - 0.88 * np.exp(-((s - zacisk) / 0.30) ** 2))
     y = -GD - 0.105 - 0.095 * (1 - np.minimum(1, np.abs(x) / 0.46) ** 1.6) - 0.034 * np.abs(s) ** 5       # kąciki przed futrem
     zg = SR - 0.500 + (0.030 + 0.125 * u) * np.abs(s) ** 1.8 + 0.022 * np.exp(-(x / 0.045) ** 2)
-    zd = zg - o * (0.022 * np.exp(-(x / 0.045) ** 2) + (0.135 + 0.030 * u) * ksz)
+    zd = zg - o * (0.022 * np.exp(-(x / 0.045) ** 2) + (0.135 + 0.030 * abs(u)) * ksz)
     return s, np.stack([x, y, zg], 1), np.stack([x, y + 0.040 * o * ksz, zd], 1), ksz
 
 
@@ -521,20 +521,22 @@ def _czesci_pyska(u, o, zacisk):
     return czesci
 
 
-def usmiech(K, gwozdzie=False):
+def usmiech(K, gwozdzie=False, smutek=False):
     """Prawdziwa buzia zamiast nieruchomej paszczy: wargi, wnętrze, język i kiełki; otwiera się razem ze szczęką i umie się uśmiechać przy mówieniu.
-    Steruje poza: p["usmiech"] 0..1 i p["usta"] 0..1. gwozdzie=True: babcia trzyma trzy gwoździe w kąciku i mówi drugą stroną ust."""
+    Steruje poza: p["usmiech"] 0..1 i p["usta"] 0..1. gwozdzie=True: babcia trzyma trzy gwoździe w kąciku i mówi drugą stroną ust.
+    smutek=True: p["usmiech"] sięga −1, kąciki schodzą w dół (podkówka)."""
     zac = -0.62 if gwozdzie else 0.0
     mat = {"wargaG": F.m_gladki("warga", "2A0F0C", 0.45), "wnetrze": F.m_gladki("paszcza2", "3A0810", 0.55), "jezyk": F.m_gladki("jezyk", "D9566A", 0.32, polysk=0.5, sss=0.2),
            "kielL": F.m_gladki("kiel", "FFF8EC", 0.25, polysk=0.5)}
     mat["wargaD"], mat["kielP"] = mat["wargaG"], mat["kielL"]
-    rogi = {q: _czesci_pyska(q[0], q[1], zac) for q in ((0, 0), (1, 0), (0, 1), (1, 1))}
+    ks = (((1, 0), "u"), ((0, 1), "o"), ((1, 1), "uo")) + ((((-1, 0), "s"), ((-1, 1), "so")) if smutek else ())
+    rogi = {q: _czesci_pyska(q[0], q[1], zac) for q in ((0, 0),) + tuple(q for q, _ in ks)}
     G_ = K["B"]["glowa"]
     ob = []
     for nz, (v, f) in rogi[(0, 0)].items():
         o = obiekt(K["imie"] + "_" + nz, siatka(nz, v, f, mat[nz]), G_)
         o.shape_key_add(name="b")
-        for q, im in (((1, 0), "u"), ((0, 1), "o"), ((1, 1), "uo")):
+        for q, im in ks:
             k = o.shape_key_add(name=im)
             k.data.foreach_set("co", np.asarray(rogi[q][nz][0], np.float32).ravel())
         ob.append(o)
@@ -547,18 +549,19 @@ def usmiech(K, gwozdzie=False):
     gw = [gwozdz(0.24, 1.0) for _ in range(3)] if gwozdzie else []
     for g in gw:
         g.parent = G_
-    U = dict(K=K, ob=ob, pol=pol, gw=gw, zac=zac)
+    U = dict(K=K, ob=ob, pol=pol, gw=gw, zac=zac, smutek=smutek)
     K["pysk"] = lambda kl, u: usmiech_klatka(U, kl, u)                           # gra.graj woła to po każdej pozie: p["usmiech"], p["usta"]
     return U
 
 
 def usmiech_klatka(U, kl, u):
-    u = max(0.0, min(1.0, u))
+    u = max(-1.0 if U["smutek"] else 0.0, min(1.0, u))
+    d, sm = max(0.0, u), max(0.0, -u)
     sz = U["K"]["B"]["szczeka"].rotation_quaternion
     o = max(0.0, min(1.1, (math.degrees(2 * math.atan2(sz.x, sz.w)) / 26 - 0.07) / 0.80))
     for q in U["ob"]:
         k = q.data.shape_keys.key_blocks
-        for im, w in (("u", u * (1 - o)), ("o", (1 - u) * o), ("uo", u * o)):
+        for im, w in (("u", d * (1 - o)), ("o", (1 - d - sm) * o), ("uo", d * o)) + ((("s", sm * (1 - o)), ("so", sm * o)) if U["smutek"] else ()):
             k[im].slider_min, k[im].slider_max = -1, 2
             k[im].value = w
             k[im].keyframe_insert("value", frame=kl)

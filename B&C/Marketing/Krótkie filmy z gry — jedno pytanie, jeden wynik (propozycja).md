@@ -61,13 +61,13 @@ Liczby w tytułach muszą być prawdziwe. W filmie 1 wynik Unique jest ustawiony
 |---|---|---|
 | niedziela 27.12, po 17:30 | Pause to hatch your pet... | wysłany Karolowi |
 | niedziela 27.12, ok. 21:00 | odcinek 4 serialu, My Grandma Is Level 99 (poza próbą) | gotowy, czeka na słowo Karola |
-| poniedziałek 28.12 | LV 7 vs LV 999, same boss... | wysłany Karolowi |
-| wtorek 29.12 | What does 0.5% look like... | wysłany Karolowi |
-| środa 30.12 | What is inside this egg... | wysłany Karolowi |
-| czwartek 31.12 | 3 wolves vs my grandma...; sprawdzi, czy serialowi szkodzi obraz, czy długość | wysłany Karolowi |
-| piątek 1.01 | podsumowanie: który pomysł powtarzamy | agent |
+| środa 30.12 (było 28.12) | LV 7 vs LV 999, same boss... | wysłany Karolowi |
+| czwartek 31.12, ok. 17:00 (było 29.12) | What does 0.5% look like... | wysłany Karolowi |
+| piątek 1.01 (było 30.12) | What is inside this egg... | wysłany Karolowi |
+| sobota 2.01 (było 31.12) | 3 wolves vs my grandma...; sprawdzi, czy serialowi szkodzi obraz, czy długość | wysłany Karolowi |
+| poniedziałek 4.01 (było 1.01) | podsumowanie: który pomysł powtarzamy | agent |
 
-**Gra jest publiczna od 27.12, 22:04:** terminy zostają, a 28.12 ok. 18:00 dochodzi reklama. W opisie, przed hashtagami, jest zdanie „CatCraftia: play free on Roblox (16+ for now)” ([[Dzień premiery — kroki marketingu (propozycja)]]).
+**Zmiana kalendarza 28.12:** Karol na 28.12 wybrał odcinek 5 i film o dwóch światach, a na 29.12 „Day 1” i serię z gry Pawła, więc terminy próby od 30.12 to nowa propozycja agenta. Reklama czeka na potwierdzone wejście kogoś spoza zespołu. **Gra jest publiczna od 27.12, 22:04.** W opisie, przed hashtagami, jest zdanie „CatCraftia: play free on Roblox (16+ for now)” ([[Dzień premiery — kroki marketingu (propozycja)]]).
 
 Godzina na co dzień: ok. 21:00 u nas, czyli popołudnie na wschodzie USA. Dwa filmy jednego dnia tylko w niedzielę, w odstępie kilku godzin. Filmy na kolejne dni można zaplanować od razu: TikTok Studio na komputerze przyjmuje termin od 15 minut do 10 dni naprzód ([TikTok, Video Scheduler](https://ads.tiktok.com/business/en-US/blog/introducing-video-scheduler-now-you-can-plan-tiktoks-in-advance)). Zaplanowanego filmu nie da się poprawić, trzeba go usunąć i wgrać od nowa. TikTok pisze tam też, że planowanie na komputerze wymaga konta firmowego. Nie warto przełączać konta tylko po to: konto firmowe widzi przy dodawaniu dźwięku wyłącznie bibliotekę handlową, bez modnych dźwięków ([TikTok, Commercial Music Library](https://ads.tiktok.com/business/en-US/blog/audio-library-royalty-free-music)). Bez przełącznika „Zaplanuj” wrzucamy po jednym filmie dziennie.
 

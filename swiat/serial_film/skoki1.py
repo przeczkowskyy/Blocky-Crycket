@@ -36,7 +36,7 @@ o.R.nowa_scena()
 getattr(o, "u%d" % nr)(N, od)
 sc = bpy.context.scene
 sc.render.resolution_x, sc.render.resolution_y = 810, 1440
-POMIN = ("deszcz", "mgla", "rozbryzg", "pyl", "dym", "plomien", "krop", "trawa", "paproc", "wior", "iskr", "bruk")
+POMIN = ("deszcz", "mgla", "rozbryzg", "pyl", "dym", "plomien", "krop", "trawa", "paproc", "wior", "iskr", "bruk", "okruch")
 
 
 def korzen(x):

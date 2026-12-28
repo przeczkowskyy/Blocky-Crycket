@@ -73,6 +73,24 @@ Zapowiedź gry, ok. 18 s, pion, ten sam lektor („Arthur”), wygląd z odcinka
 - **Koszt i czas:** ok. 115 kredytów Higgsfield (siedem stopklatek, pięć ujęć w 1080p, dźwięk), ok. 2 godzin pracy agenta. To ponad limit 100 na tydzień — potrzebna zgoda Karola.
 - **Ryzyka:** trend może zgasnąć przed publikacją (film i tak broni się jako zapowiedź); kont jeszcze nie ma; brak ostatecznej nazwy i daty; etykieta AI obowiązkowa.
 
+## Dwie Ziemie, czyli „The End Of The World” (28.12.2026)
+Karol 28.12 na czacie: „Nowy ciekawy trend. Dwie spadające na siebie planety z piosenką … i z jakąś historią”.
+- **Skąd ten obraz (fabuła „Avengers: Doomsday”, streszczenia z ośmiu stron):** dwa światy spadają na siebie i przetrwać może tylko jeden. Na każdej Ziemi stoi wielkie działo, które ma zatrzymać zderzenie, niszcząc drugą planetę. Przeciwnik przejmuje działa i niszczy nimi jedną z Ziem razem z mieszkańcami: planeta zapada się w siebie i zostaje pusta przestrzeń. Jeden z bohaterów wchodzi do strzelającego działa, żeby je zatrzymać, i ginie. Na końcu z kawałków dwóch planet powstaje nowy świat. Piosenka gra w filmie, ale żadna ze stron nie podaje, w której scenie.
+- **Co robią inni (osiem filmów klatka po klatce i liczby z 48 pozycji, 28.12.2026):**
+  - najczęściej jeden obraz: drugi świat wisi do góry nogami tuż nad pierwszym i powoli się zbliża, kamera prawie stoi, pośrodku małe słowo „Incursion”; 7–20 sekund;
+  - najwięcej wyświetleń mają historie ze znaną postacią wobec końca świata, z lektorem i podpisem po jednym słowie: 6,6 mln i 2 mln (75 i 184 sekundy);
+  - „część druga”, w której zderzenie wreszcie się dzieje: 8,5 sekundy, 2,3 mln. Autor pisze, że widzowie prosili go o dokończenie;
+  - wersje ze światami z bajek i gier: najlepsza 1,3 mln (12 sekund), większość 5–130 tys.
+- **Skala:** hashtag trendu miał 24.12 ok. 18 tys. filmów i 191 mln wyświetleń; piosenka 225 tys. filmów. Śpiewa Sienna Spiro (przeróbka utworu z 1962 roku), nie Adele.
+- **Szczyt minął:** nowych filmów z tą piosenką było 28.12 o 27% mniej niż dzień wcześniej. Taki film wrzuca się od razu albo wcale.
+- **Czego nikt nie zrobił:** nie znalazłem wersji z kotami ani z klockowym światem.
+- **Nasz film „They waved back” (historia Karola, 28.12), 38 sekund:** dwa klockowe światy spadają na siebie i przetrwać może tylko jeden. Świat kociego superbohatera strzela pierwszy. On próbuje wyłączyć laser, ale dźwignia zostaje mu w łapach, więc krzyczy i macha, żeby tamci uciekali. Oni myślą, że ich pozdrawia, i mu odmachują. Potem rozumieją, tulą się i rozsypują w świecące klocki. On leci po nich o sekundę za późno. Zostaje pustka, a on dalej macha do pustego nieba. Bez happy endu, bez wątku miłosnego i bez związku z serialem. Podpisy: „Two worlds were colliding. Only one could survive. / So his world fired first. / He tried to turn it off. / He screamed at them to run. / They thought he was waving. / So they waved back. / Then they understood. / He was one second too late. / His world survived. / He still waves.”
+- **Czego Karol nie chciał:** pierwsza wersja miała laser rysujący serce na planecie ukochanej. „To aż przesada. Nie chodziło mi o romantyczne w sensie miłość, tylko romantycznie tragicznie”. Wzrusza zwykły gest, który obie strony rozumieją inaczej, a nie symbol.
+- **Co wzięliśmy z trendu:** pierwsza klatka to jego wspólny obraz (dwa światy tuż nad sobą), zdanie z pierwszego podpisu dostaje odpowiedź na końcu, a katastrofa jest pokazana do końca. Pytanie w przypiętym komentarzu: „Would YOU have fired first?”.
+- **Piosenka co do klatki:** film jest ułożony pod fragment od 1:57,9 utworu. Orkiestra uderza razem z pierwszą klatką, refren „Don't they know” wypada na odmachiwanie, cisza na pustą planetę, koniec słowa „goodbye” na błysk, a kotły na cięcie do ostatniej sceny. Zapasowy start 1:30,1: orkiestra wybucha na błysku.
+- **Odłożony pomysł:** na drugiej Ziemi tata wrócił z mlekiem. Za blisko serialu, ale materiał jest gotowy (`swiat/serial_film/czasyk2.py`).
+- **Zasady dla cudzej piosenki:** dodaje ją człowiek w aplikacji, w pliku są tylko efekty. Film z cudzą piosenką nie reklamuje gry: bez nazwy gry w obrazie, opisie i komentarzu, bez linku, z wyłączonym oznaczeniem „Twoja marka”. Kto wejdzie na profil, zobaczy grę w bio.
+
 ## Zapasowe pomysły
 - **Wyklucie w pętli (8–10 s, ok. 45 kredytów):** jajko pęka z rykiem „ROAR!”, wychodzi maleńki pet i mówi „mew”. Jajka to dziś najczęstsze słowo w nowych grach Roblox.
 - **Odcinek 2 historii** (Las i Strażnik Gaju) — czeka na fabułę od Karola.
@@ -90,6 +108,8 @@ Zapowiedź gry, ok. 18 s, pion, ten sam lektor („Arthur”), wygląd z odcinka
 - Gry Roblox: https://www.spawnradar.com/charts/most-played (20.12.2026), https://statroblox.com/guides/roblox-2026-year-in-review , https://trendoday.com/roblox/trending/2026/12/19
 - Treści o Roblox poza Roblox i Moments: https://rolearn.dev/trend-reports/roblox-youtube-tiktok-content-trends-2026/ (4.12.2026)
 - Zapowiedzi i premiera: https://www.tubefilter.com/?p=187705 (sierpień 2025), https://rowatcher.com/news/how-to-launch-a-roblox-game-in-2026-the-pre-launch-playbook (bez źródeł), https://create.roblox.com/docs/production/promotion/experience-events
+
+Dwie Ziemie (28.12.2026): fabuła filmu: [Wikipedia](https://en.wikipedia.org/wiki/Avengers:_Doomsday), [streszczenie](https://thesacredtimeline.com/guides/avengers-doomsday-plot-summary), [zakończenie](https://www.looper.com/2348737/avengers-doomsday-ending-explained-doctor-doom-battleworld-tony-stark/), [zakończenie 2](https://www.gamesradar.com/entertainment/marvel-movies/avengers-doomsday-ending-explained/), [piosenki w filmie](https://filmmusicreporter.com/2026/12/19/all-songs-featured-in-marvels-avengers-doomsday/); trend: [opis formatu](https://www.makeviral.ai/templates/doomsday-incursion-ai-trend), [drugi opis](https://www.media.io/ai/explore/zone/avengers-doomsday-incursion-sky-trend), [liczby piosenki](https://tokchart.com/sounds/sienna-spiro-the-end-of-the-world-from-avengers-doomsday_7715155665435199494), [piosenka na TikToku](https://www.trendsbymasterhooks.com/articles/sienna-spiro-the-end-of-the-world-tiktok), [skąd piosenka](https://www.udiscovermusic.com/news/sienna-spiro-the-end-of-the-world/), [treści reklamowe a muzyka](https://ads.tiktok.com/resources/help/article/how-to-turn-on-the-commercial-content-disclosure-setting-in-tiktok).
 
 ## Powiązane
 - [[Krótkie filmy z gry — jedno pytanie, jeden wynik (propozycja)]] (dopisane 26.12: przykład profilu, który w 5 dni zebrał 4,85 mln wyświetleń)
