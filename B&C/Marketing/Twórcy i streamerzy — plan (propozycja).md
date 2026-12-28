@@ -6,7 +6,7 @@ tags: [marketing, twórcy, streamerzy, plan]
 # Twórcy i streamerzy — plan (propozycja)
 
 > [!info] W skrócie
-> Agent sprawdził 38 kanałów i wybrał pierwszą dziesiątkę. Do nikogo jeszcze nie piszemy. Karol 24.12: publikacja ogólna **za około 3 dni**; 25.12 doprecyzował: **26.12**. Agent poleca pisać **od dnia premiery, w dwóch falach**, z linkiem do działającej gry i bez płacenia. Lista osób, kontakty i wiadomości są poza repozytorium, na komputerze Karola. Tu jest tylko plan, zasady i liczby zbiorcze.
+> Agent sprawdził 38 kanałów i wybrał pierwszą dziesiątkę. **Gra jest publiczna (Karol, 28.12)** i Karol rusza z wysyłką: pierwsza fala 28.12, druga 30.12, jeśli w grze nic poważnego. Agent poleca pisać **od dnia premiery, w dwóch falach**, z linkiem do działającej gry i bez płacenia. Lista osób, kontakty i wiadomości są poza repozytorium, na komputerze Karola. Tu jest tylko plan, zasady i liczby zbiorcze.
 
 ## Kiedy piszemy (zmienione 25.12.2026)
 | Fala | Kiedy | Ilu twórców | Po co |

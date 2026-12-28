@@ -6,6 +6,11 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-28 · Claude Code u Karola (marketing: CatCraftia publiczna, Karol rusza z zaproszeniami do twórców)
+
+- Karol: „gra jest publiczna, lecę z linkowaniem”. Sprawdzone z zewnątrz: gra ma ocenę treści i odrzuca tylko niezalogowanych, strona dla twórców działa.
+- Wysyłka: pierwsza fala 28.12, druga 30.12 (lista i wiadomości poza repozytorium). Zmieniony plan: [[Twórcy i streamerzy — plan (propozycja)]].
+
 ## 2026-12-28 04:50 · Claude Code u Karola (marketing: filmy 1 i 2 nowej serii gotowe, obraz odcinka 5 serialu sprawdzony; w grze nic się nie zmieniło)
 - **Nowa seria „Day N of turning you into a cat”:** film 1 (20,6 s) i film 2 (18,6 s) są nagrane i zmontowane. Leżą w folderze filmów Karola razem z okładkami i opisami, są też w kolejce Marketing.
 - **Publikuje Karol:** Day 1 w poniedziałek 28.12 ok. 17:00, Day 2 we wtorek 29.12 ok. 17:00. Jeśli ktoś zostawi nick pod pierwszym filmem, jego kot idzie jako następny.
