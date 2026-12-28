@@ -2,13 +2,16 @@
 """Render odcinka partiami klatek: kartą graficzną mogą się dzielić inne sesje (wspólna blokada gpu_lock w blender.py).
 
     ODC=4 python -B kolejka.py <katalog klatek> [--partia 30] [--przerwa 8] [--probki 28] [--ostre 36:1,21,5] [--tylko 21,3] [--rozm 1080x1920]
+                               [--gdy-wolny 5]
 
 Liczy brakujące klatki w kolejności filmu, po --partia na jedno uruchomienie Blendera; klatkę do powtórki wystarczy skasować.
 Między partiami:
   * --przerwa sekund: wtedy wchodzi sesja, która czeka na blokadę,
   * plik „<katalog klatek>.STOP” wstrzymuje do odwołania (do skasowania pliku),
   * plik %TEMP%\\studio_play.flag, czyli próba Play w Studio, wstrzymuje najwyżej na 6 minut od ostatniego zapisu pliku
-    (dłuższa próba dotyka go co parę minut; flaga zostawiona po przerwanej próbie nie zatrzymuje renderu na długo).
+    (dłuższa próba dotyka go co parę minut; flaga zostawiona po przerwanej próbie nie zatrzymuje renderu na długo),
+  * --gdy-wolny N: liczy tylko wtedy, gdy od N minut nikt nie ruszył myszy ani klawiatury. Z małą partią (12 klatek, ok. minuty)
+    render można zostawić na dzień: ustępuje człowiekowi, gdy ten siada do komputera, i sam wraca.
 Każda partia bierze aktualny skrypt odcinka z dysku, więc dalsze ujęcia wolno poprawiać w trakcie renderu.
 """
 import ast
@@ -42,9 +45,27 @@ def plan():
     return w
 
 
+def bez_ruchu():
+    """Minuty od ostatniego ruchu myszy albo klawiatury (tylko Windows)."""
+    if os.name != "nt":
+        return 1e9
+    import ctypes
+
+    class Ostatni(ctypes.Structure):
+        _fields_ = [("rozmiar", ctypes.c_uint), ("chwila", ctypes.c_uint)]
+    o = Ostatni(ctypes.sizeof(Ostatni), 0)
+    ctypes.windll.user32.GetLastInputInfo(ctypes.byref(o))
+    return ((ctypes.windll.kernel32.GetTickCount() - o.chwila) & 0xFFFFFFFF) / 60000.0
+
+
 def poczekaj(kat):
     while os.path.exists(kat + ".STOP"):
         time.sleep(5)
+    ile, t = float(opcja("--gdy-wolny", "0")), time.time()
+    while ile and bez_ruchu() < ile:
+        time.sleep(10)
+    if time.time() - t > 5:
+        print(time.strftime("%H:%M:%S"), "czekałem %d s, bo ktoś używał komputera" % (time.time() - t), flush=True)
     t = time.time()
     while os.path.exists(FLAGA) and time.time() - os.path.getmtime(FLAGA) < 360:
         time.sleep(3)
