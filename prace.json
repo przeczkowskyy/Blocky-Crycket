@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-28T14:52:56+01:00",
+ "aktualizacja": "2026-12-28T15:42:44+01:00",
  "prace": [
   {
    "id": "kocia-armia-v4",
@@ -31,21 +31,6 @@
     "swiat/serial_film/planety.py",
     "swiat/serial_film/odcinekk2.py",
     "swiat/serial_film/kot.py"
-   ],
-   "kto": "Claude (Karol)",
-   "komputer": "3f925810"
-  },
-  {
-   "id": "serial-odcinek-5",
-   "tytul": "Serial: odcinek 5, obraz",
-   "stan": "w_toku",
-   "etap": "ostatnie klatki i montaż",
-   "start": "2026-12-28T07:31:17+01:00",
-   "koniec_szacowany": "2026-12-28T15:55:00+01:00",
-   "aktualizacja": "2026-12-28T14:52:52+01:00",
-   "obszary": [
-    "swiat/serial_film/odcinek5.py",
-    "swiat/serial_film/kolejka.py"
    ],
    "kto": "Claude (Karol)",
    "komputer": "3f925810"
