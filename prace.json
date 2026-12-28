@@ -2,8 +2,22 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-28T09:04:50+01:00",
+ "aktualizacja": "2026-12-28T11:08:12+01:00",
  "prace": [
+  {
+   "id": "kocia-armia-v4",
+   "tytul": "Kocia armia: wolna druzyna, trudnosc, bronie, muzyka",
+   "stan": "w_toku",
+   "start": "2026-12-28T11:08:12+01:00",
+   "koniec_szacowany": "2026-12-28T23:00:00+01:00",
+   "aktualizacja": "2026-12-28T11:08:12+01:00",
+   "obszary": [
+    "swiat/armia/**",
+    "studio:KociaArmia"
+   ],
+   "kto": "Claude (Karol)",
+   "komputer": "3f925810"
+  },
   {
    "id": "serial-odcinek-5",
    "tytul": "Serial: odcinek 5, obraz",
