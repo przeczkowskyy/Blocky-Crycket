@@ -2,16 +2,16 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-28T17:29:11+01:00",
+ "aktualizacja": "2026-12-28T17:39:58+01:00",
  "prace": [
   {
    "id": "krotki-film-dwie-planety",
    "tytul": "Krótki film animowany: dwie planety",
    "stan": "w_toku",
-   "etap": "poprawki historii po uwagach, potem podglad",
+   "etap": "podglad ruchu, potem pelny render",
    "start": "2026-12-28T14:24:08+01:00",
    "koniec_szacowany": "2026-12-28T20:15:00+01:00",
-   "aktualizacja": "2026-12-28T17:18:42+01:00",
+   "aktualizacja": "2026-12-28T17:37:21+01:00",
    "obszary": [
     "swiat/serial_film/planety.py",
     "swiat/serial_film/odcinekk2.py",
