@@ -51,7 +51,7 @@ Pewne jest tylko to, co zapisują D-357, D-358 i D-359. Reszta tej notatki, z li
 
 **Kierunek (Karol, 29.12.2026, D-365):** gra zostaje przy swoim wyglądzie i kończymy ją taką, jaka jest. Następna gra Karola: [[Kocie zaklęcia]].
 
-**Do otwarcia brakuje tego, co klika Karol:** ankieta treści, sprawdzenie zapisu w prawdziwej grze i jeden prawdziwy zakup za 49 R$. Nazwa „Cat Army”, opis i 8 graczy na serwer są ustawione od 29.12.2026.
+**Do otwarcia brakuje jednego kliknięcia Karola:** otwarcia dla graczy 16+. Od 29.12.2026 gra nazywa się „Unbox a Cat Army!” (D-366), ma nową okładkę, opis i 8 graczy na serwer, a Karol sprawdził zapis i zakup.
 
 **Zmierzone (symulacja, 28.12):** poziom 10 po ok. 22–24 minutach, 40 po ok. 3–3,5 godziny, 100 po ok. 11–12 godzinach i ok. 220 porażkach. Na symulowanym telefonie 60 klatek na sekundę.
 
@@ -133,22 +133,20 @@ Karol zlecił pracę do rana bez odpowiedzi, więc wybrałem swoje zalecane wari
 - **Tylko poziomo**, bez listy graczy, z darmowymi dźwiękami z biblioteki Roblox.
 
 ## Zanim gra będzie publiczna
-**Zrobione 29.12.2026:** gra należy do grupy studia, ma nazwę „Cat Army”, opis po angielsku i 8 graczy na serwer. Jest nadal prywatna.
+**Zrobione 29.12.2026:** gra należy do grupy studia, ma nazwę „Unbox a Cat Army!”, nową okładkę, opis po angielsku i 8 graczy na serwer. Zapis i zakup sprawdził Karol („Tak działa”). Gra jest nadal prywatna.
 
 **Zostaje Karolowi, po kolei:**
-1. Zagrać jedną walkę, wyjść i wejść jeszcze raz: czy postęp został?
-2. Kupić rybki za 49 R$: czy przyszły?
-3. Otworzyć grę dla graczy 16+. Wystarczy jedno pytanie ankiety z odpowiedzią „No”.
-4. Wypełnić całą ankietę, żeby później mogły grać dzieci. Gotowe odpowiedzi: `swiat/armia/dokumentacja/Ankieta treści.md`.
+1. Otworzyć grę dla graczy 16+. Wystarczy jedno pytanie ankiety z odpowiedzią „No”.
+2. Wypełnić całą ankietę, żeby później mogły grać dzieci. Gotowe odpowiedzi: `swiat/armia/dokumentacja/Ankieta treści.md`.
 
 Reklamy na razie nie ma (Karol, 29.12.2026).
 
-### Nazwa i okładka (29.12.2026, propozycja)
+### Nazwa i okładka (29.12.2026, przyjęte: D-366)
 - **Karol:** okładka trochę mu się nie podoba, a nazwa „chyba też nie wstrzela się w trend”.
 - **Nazwy nowych hitów mówią, co się robi.** Pomiar 210 nowych gier z list Roblox (od 15.09, odczyt 29.12 ok. 16:45): 42 zaczynają się od czynności. Przykłady: „Snipe For Animals” 122 tys. graczy, „Throw An Egg Into Space” 63 tys., „Build an Army!” 18 tys. „Cat Army” tego nie mówi.
 - **Okładki nowych hitów pokazują miejsce i czynność.** Wśród 40 największych nowych gier żadna ikona nie ma tła z promieniami, a nasza ma.
 - **Agent proponuje „Unbox a Cat Army!”:** gra o tej nazwie nie wyszła w wyszukiwarce, a napis „CAT ARMY” z ekranu ładowania dalej pasuje. Druga opcja: „Smash Vacuums for Cats!”, też wolna.
-- **Nowa okładka:** koty z młotkiem wyskakują z kartonu w pokoju. Plik `swiat/armia/grafika/okladka.jpg` (repozytorium gry), na stronie gry jeszcze jej nie ma.
+- **Nowa okładka:** koty z młotkiem wyskakują z kartonu w pokoju. Plik `swiat/armia/grafika/okladka.jpg` (repozytorium gry), na stronie gry od 29.12.2026.
 
 **Propozycje grafik (27.12):** dwie ikony (paszcza odkurzacza, czarna dziura) i dwie miniatury w `swiat/armia/grafika/`, ułożone z modeli gry. Zalecam na start ikonę z paszczą i obie miniatury. Gotowe jest też piętnaście ikon do sklepu, po jednej na każdy karnet i produkt.
 

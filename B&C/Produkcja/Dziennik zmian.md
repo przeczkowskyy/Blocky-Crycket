@@ -6,6 +6,12 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-29 16:59 · Claude Code u Karola (Kocia armia: nowa nazwa i okładka na stronie gry)
+- **Decyzja Karola (D-366):** nazwa według uznania agenta. Na stronie gry jest „Unbox a Cat Army!” i nowa okładka z kotami w kartonie. Gra nadal prywatna.
+- **Sprawdzone przez Karola:** zapis i zakup w prawdziwej grze („Tak działa”).
+- **Reklama na portale:** wstrzymana słowami Karola do okna marketingowego: „na razie zostawmy wszystko dla okna Sagi”.
+- **Pliki:** [[Kocia armia]], [[Rejestr decyzji]], [[Zadania]], `DOKUMENTACJA.md`.
+
 ## 2026-12-29 16:52 · Claude Code u Karola (Kocia armia: propozycja nazwy i okładki, zlecenie reklamy)
 - **Prośba Karola:** okładka i nazwa „Cat Army” do zmiany, bo nazwa nie trafia w trend. Nową grą zajmie się w osobnym oknie, to okno kończy Kocią armię.
 - **Propozycja:** „Unbox a Cat Army!” i okładka z kotami wyskakującymi z kartonu. Czeka na wybór Karola, na stronie gry nic się jeszcze nie zmieniło.

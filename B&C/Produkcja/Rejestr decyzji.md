@@ -2666,3 +2666,11 @@ Gra: armia
 - **Następna gra:** walka w stylu Path of Exile 2, wygląd trochę w pixel arcie. Na razie samo planowanie: [[Kocie zaklęcia]].
 - **Czego nie obejmuje:** budowy nowej gry, jej nazwy, terminu i szczegółów. To propozycje agenta (pytanie 298).
 - Uwaga agenta (D-114): **zgadzam się z poprawką.** RPG zarabia i piksele są modne, ale wierna kopia POE już jest na Robloxie i ma ok. 220 graczy, więc z POE bierzemy składanie zaklęć, łup i bossów. **Do testu stylów mam zastrzeżenie:** gry różnią się też tematem (piłka i armia kotów), więc wynik będzie wskazówką, a nie dowodem. Uczciwy pomiar to ta sama kwota reklamy w te same dni i porównanie czterech liczb: kliknięcia w miniaturę, wejścia do gry, powroty następnego dnia i zarobek na gracza.
+
+### D-366 Kocia armia nazywa się „Unbox a Cat Army!” i ma nową okładkę
+✅ zatwierdzona · nowa gra · 2026-12-29 · źródło: Karol na czacie 29.12 ok. 16:57: „Tak działa - Teraz podmień te rzeczy i nadaj nazwę grze wdł twoejgo uznania” · zdecydował: Karol 2026-12-29
+Gra: armia
+- **Nazwa:** wybór oddany agentowi. „Unbox a Cat Army!” mówi, co się robi, jak nazwy nowych hitów na Robloxie. W rozmowach zostaje „Kocia armia”.
+- **Okładka:** koty z młotkiem wyskakują z kartonu w pokoju, zamiast paszczy odkurzacza na tle z promieniami.
+- **Czego nie obejmuje:** pięciu miniatur na stronie gry (zostają stare), dnia otwarcia i reklamy.
+- Uwaga agenta (D-114): **zgadzam się.** Czy nowa nazwa i okładka dają więcej kliknięć, pokaże dopiero otwarta gra.
