@@ -6,6 +6,12 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-29 15:03 · Claude Code u Karola (Kocia armia: podgląd w stylu klocki, piksele i anime; w grach nic się nie zmieniło)
+- **Prośba Karola:** kilka ekranów Kociej armii w stylu gry Pawła, na razie tylko do obejrzenia.
+- **Gotowe:** ekran startowy, ekipa, walka z bossem, wejście z twarzami, odsłona kota (plansze „teraz i po zmianie”) oraz film 10 s.
+- **Czeka na Karola:** czy i ile z tego robić w grze.
+- **Pliki:** [[Kocia armia]] (sekcja „Krytyka agenta”). Obrazy i skrypty są w osobnym repozytorium gry.
+
 ## 2026-12-29 14:35 · Claude Code u Karola (marketing: filmy z gry Pawła odebrane do publikacji)
 - **Co przyszło:** w repozytorium Crycket 11, gałąź `filmy`: odcinki 1–3 (trójka w dwóch częściach) i dwie zapowiedzi gry z podpisami Pawła. To jego własna animacja. Pliki skopiowane do folderu filmów Karola („Klipy od Pawla”), odcinki 1 i 2 wysłane Karolowi na telefon. Karol: odcinki wchodzą dziś, bez zmian w filmach.
 - **Uwaga agenta:** w odcinkach są krótkie ostre błyski przy uderzeniach (kadry biały, czarny, czerwony); filmów nie zmieniano.

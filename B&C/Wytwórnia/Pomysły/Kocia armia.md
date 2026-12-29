@@ -324,6 +324,13 @@ Liczby są z symulacji graczy ze skryptu, a nie od ludzi. Rynek: [[Trend 2026-12
 - **Karnety mocno skracają grę:** poziom 60 po 323 minutach za darmo, po 184 z karnetem 2x FISH i po 117 z czterema karnetami naraz. Gracz, który płaci, kończy nowości po ok. półtorej godziny.
 - **Propozycja kolejności:** próba na obcych, potem nowości w drugiej połowie, potem większa waga refleksu. Zmienię zdanie, jeśli prawdziwi gracze zatrzymają się wcześniej, na przykład przy murze na poziomach 15–25.
 
+### Podgląd w stylu klocki, piksele i anime (29.12.2026, propozycja)
+- **Prośba Karola:** „Chce zobaczyć podglądowo jak by wyglądała gierka w anime stylu w jakim jest teraz gierka Pawła”. Same obrazy, w grze nic się nie zmieniło.
+- **Co powstało:** ekran startowy, ekipa, walka z Królem Odkurzaczem, wejście z twarzami przed ciosem, odsłona nowego kota i film 10 s. Koty zostają gładkie, a na kostki zamienia się reszta świata. Pliki: `swiat/armia/grafika/anime/podglad/` (repozytorium gry).
+- **Co robi się samo:** 92 ikony i portrety zamieniają się na piksele w kilka sekund, a boss i rekwizyty na kostki w kilkanaście.
+- **Co kosztuje:** przebudowa wszystkich okien w kodzie gry, wgranie przeciwników, broni i pokoi jako nowych modeli, próby na słabym telefonie. W Roblox światło będzie prostsze niż na obrazach z Blendera.
+- **Propozycja agenta:** najpierw dwa momenty anime (wejście z twarzami i odsłona), bo dają najwięcej i pasują też do obecnego wyglądu. Potem okna i ikony, a świat na końcu. Zmienię zdanie, jeśli obcy gracze wybiorą miniaturę w nowym stylu wyraźnie częściej niż obecną. Czeka na wybór Karola.
+
 ## Najtańszy test
 Próbka w osobnym, prywatnym miejscu Roblox: początek z Królem, pudła, półka i trzy bazy w kuchni.
 - **Telefon:** co najmniej 30 klatek na sekundę przy 40 kotach i 20 przeciwnikach.
