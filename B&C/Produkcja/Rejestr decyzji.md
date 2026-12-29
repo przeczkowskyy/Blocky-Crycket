@@ -2657,3 +2657,12 @@ Gra: armia
 - **Zostaje:** wydarzenia, ligi i rajdy na innych graczy, modele wrogów, ataki kotów, zrzucanie kubków.
 - **Czego nie obejmuje:** liczb, nazwy gry i publicznego otwarcia. Dokładne wartości to propozycje agenta, do zmiany po graniu.
 - Uwaga agenta (D-114): **zgadzam się.** Stałe role zamykały wybór, a pierwsze pudło z uzdrowicielem nic nie dawało. Zastrzeżenie: trudniejsza gra może odstraszyć najmłodszych, więc po każdej przegranej koty dostają 10% siły. Zmienię to ustawienie, jeśli Karol albo prawdziwi gracze utkną.
+
+### D-365 Kocia armia zostaje przy swoim stylu; następna gra Karola w stylu POE 2 z pixel artem
+✅ zatwierdzona · nowa gra · 2026-12-29 · źródło: Karol na czacie 29.12 ok. 15:05: „Paweł robi gierke w takim stylu, my zostaniemy przy naszym. To będzie pewnego rodzaju test co bardziej zachęca ludzi. Planujemy od razu następną gierkę w stylu POE 2 w takim pixel artcie trochę. Tą gierkę dociągnijmy już jaka jest” · zdecydował: Karol 2026-12-29
+Gra: armia
+- **Kocia armia:** wygląd bez zmian. Gra idzie do otwarcia taka, jaka jest.
+- **Test stylów:** gra Pawła ma styl anime z pikselami, Kocia armia kreskówkowe 3D. Porównujemy, co bardziej zachęca graczy.
+- **Następna gra:** walka w stylu Path of Exile 2, wygląd trochę w pixel arcie. Na razie samo planowanie: [[Kocie zaklęcia]].
+- **Czego nie obejmuje:** budowy nowej gry, jej nazwy, terminu i szczegółów. To propozycje agenta (pytanie 298).
+- Uwaga agenta (D-114): **zgadzam się z poprawką.** RPG zarabia i piksele są modne, ale wierna kopia POE już jest na Robloxie i ma ok. 220 graczy, więc z POE bierzemy składanie zaklęć, łup i bossów. **Do testu stylów mam zastrzeżenie:** gry różnią się też tematem (piłka i armia kotów), więc wynik będzie wskazówką, a nie dowodem. Uczciwy pomiar to ta sama kwota reklamy w te same dni i porównanie czterech liczb: kliknięcia w miniaturę, wejścia do gry, powroty następnego dnia i zarobek na gracza.

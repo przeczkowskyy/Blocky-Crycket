@@ -3165,4 +3165,13 @@ Gra: wspolne
 Szczegóły: porównanie z 13 kontami, scenariusz pierwszego filmu, koszt i progi są w [[Viral — co niesie filmy i nowa seria (propozycja)]]. Pierwszy film z narzędziem to ok. 3 godziny pracy agenta, następne po 30–45 minut, 0 kredytów. Od Karola potrzeba dwóch zdań nagranych raz telefonem albo zgody na głos AI. Zasada z 14 grudnia (D-273) mówi, że rolki są generowane i filmowe, więc „tak” zmieniłoby ją dla tej serii. Pytanie obejmuje też starszy pomysł filmów „zza kulis” z [[Plan treści — pierwsze dwa tygodnie]].
 
 **Odpowiedź:** (a), Karol na czacie 27.12.2026 ok. 22:07: „Okej. Zgadzam się z czymś takim punktem widzenia. Ale i tam musimy dokończyć serię naszą z blendera.” Serial idzie więc dalej obok nowej serii. Głos i datę pierwszego filmu proponuje agent.
-Rozstrzyga: D-362 
+Rozstrzyga: D-362
+
+## 298. Karol: nowa gra, składanie zaklęć zamiast kopii POE?
+- Wierne „POE w pikselach” już jest na Robloxie. Podoba się 97% oceniających, a gra w nie ok. 220 osób.
+- (a) z POE bierzemy składanie zaklęcia z klejnotów, łup i bossów, a resztę upraszczamy — poleca agent; (b) wierniejsze POE: klasy, duże drzewko, ekwipunek ze statystykami; (c) nową grę odkładamy, aż Kocia armia pokaże pierwsze liczby.
+Gra: wytwornia
+
+Szczegóły: pomysł, dowody z rynku, karta oceny i kroki są w [[Kocie zaklęcia]]. Przy (a) po odnowieniu limitu 30.12 ok. 20:00 powstaje jeden obraz wyglądu, a po „tak” zabawka na 3–4 godziny pracy agenta. Pełna budowa dopiero po graniu Karola i pierwszych liczbach od obcych graczy z Kociej armii.
+
+**Odpowiedź:** 

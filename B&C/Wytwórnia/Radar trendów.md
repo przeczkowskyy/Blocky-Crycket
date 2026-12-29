@@ -5,7 +5,10 @@ aktualizacja: 2026-11-20
 ---
 # Radar trendów
 
-> [!note] Najnowszy pomiar (26.12.2026)
+> [!note] Pomiar RPG i pikseli (29.12.2026)
+> [[Kocie zaklęcia]], sekcja „Fala na rynku”: RPG zarabia przy małym tłumie, piksele są modne, a wierne kopie POE stoją puste.
+
+> [!note] Najnowszy pomiar całego rynku (26.12.2026)
 > [[Trend 2026-12-26 — co zarabia i co przeżyło]] — zarobki i powroty zamiast samego tłumu, oraz co zostało z listopadowych hitów. Obrona wież zarabia przy małym tłumie, kopie „zdobądź zwierzę” straciły 85–99% graczy.
 
 > [!note] Nowsza analiza (21.11.2026)

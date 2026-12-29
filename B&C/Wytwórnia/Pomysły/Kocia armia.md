@@ -49,7 +49,9 @@ Pewne jest tylko to, co zapisują D-357, D-358 i D-359. Reszta tej notatki, z li
 | **Powroty** | nagroda dnia, misje, prezenty za czas gry, kot dnia, kociaki zbierają rybki, gdy gracz nie gra |
 | **Sklep** | 5 karnetów i 10 produktów za prawdziwe Robuxy, z banerami |
 
-**W pracy:** nic. Do publicznego otwarcia brakuje rzeczy, które klika Karol: 8 graczy na serwer (dziś 50, dziewiąta osoba zostaje wyrzucona), ankieta treści, nazwa i jeden prawdziwy zakup na próbę.
+**Kierunek (Karol, 29.12.2026, D-365):** gra zostaje przy swoim wyglądzie i kończymy ją taką, jaka jest. Następna gra Karola: [[Kocie zaklęcia]].
+
+**Do otwarcia brakuje tego, co klika Karol:** ankieta treści, sprawdzenie zapisu w prawdziwej grze i jeden prawdziwy zakup za 49 R$. Nazwa „Cat Army”, opis i 8 graczy na serwer są ustawione od 29.12.2026.
 
 **Zmierzone (symulacja, 28.12):** poziom 10 po ok. 22–24 minutach, 40 po ok. 3–3,5 godziny, 100 po ok. 11–12 godzinach i ok. 220 porażkach. Na symulowanym telefonie 60 klatek na sekundę.
 
@@ -131,7 +133,15 @@ Karol zlecił pracę do rana bez odpowiedzi, więc wybrałem swoje zalecane wari
 - **Tylko poziomo**, bez listy graczy, z darmowymi dźwiękami z biblioteki Roblox.
 
 ## Zanim gra będzie publiczna
-Lista techniczna jest w `swiat/armia/README.md`. Najważniejsze: jeden prawdziwy zakup na próbę, dwie osoby na jednym serwerze, 8 graczy na serwer, nazwa i ikona. Otwarcie to osobna decyzja Karola.
+**Zrobione 29.12.2026:** gra należy do grupy studia, ma nazwę „Cat Army”, opis po angielsku i 8 graczy na serwer. Jest nadal prywatna.
+
+**Zostaje Karolowi, po kolei:**
+1. Zagrać jedną walkę, wyjść i wejść jeszcze raz: czy postęp został?
+2. Kupić rybki za 49 R$: czy przyszły?
+3. Otworzyć grę dla graczy 16+. Wystarczy jedno pytanie ankiety z odpowiedzią „No”.
+4. Wypełnić całą ankietę, żeby później mogły grać dzieci. Gotowe odpowiedzi: `swiat/armia/dokumentacja/Ankieta treści.md`.
+
+Reklamy na razie nie ma (Karol, 29.12.2026).
 
 **Propozycje grafik (27.12):** dwie ikony (paszcza odkurzacza, czarna dziura) i dwie miniatury w `swiat/armia/grafika/`, ułożone z modeli gry. Zalecam na start ikonę z paszczą i obie miniatury. Gotowe jest też piętnaście ikon do sklepu, po jednej na każdy karnet i produkt.
 

@@ -6,6 +6,13 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-29 15:44 · Claude Code u Karola (Kocia armia: strona gry przed otwarciem; plan następnej gry)
+- **Decyzja Karola (D-365):** Kocia armia zostaje przy swoim wyglądzie i kończymy ją taką, jaka jest. Gra Pawła ma inny styl, więc porównamy, co bardziej zachęca graczy. Następna gra: styl POE 2 z pixel artem, na razie samo planowanie.
+- **Strona Kociej armii:** nazwa „Cat Army”, opis po angielsku i 8 graczy na serwer (było 50). Gra nadal prywatna. Karol zgodził się na zmianę w oknie Studio.
+- **Zostaje Karolowi:** sprawdzenie zapisu, zakup za 49 R$, otwarcie dla graczy 16+, później cała ankieta treści.
+- **Nowy pomysł (propozycja):** [[Kocie zaklęcia]], wybór kierunku w pytaniu 298. Pomiar rynku z 29.12 jest w tej notatce.
+- **Pliki:** [[Kocia armia]], [[00 Wytwórnia pomysłów]], [[Radar trendów]], [[Rejestr decyzji]], [[Pytania otwarte]], [[Zadania]], `DOKUMENTACJA.md`.
+
 ## 2026-12-29 15:03 · Claude Code u Karola (Kocia armia: podgląd w stylu klocki, piksele i anime; w grach nic się nie zmieniło)
 - **Prośba Karola:** kilka ekranów Kociej armii w stylu gry Pawła, na razie tylko do obejrzenia.
 - **Gotowe:** ekran startowy, ekipa, walka z bossem, wejście z twarzami, odsłona kota (plansze „teraz i po zmianie”) oraz film 10 s.

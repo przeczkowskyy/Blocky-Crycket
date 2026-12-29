@@ -72,13 +72,20 @@ tags: [produkcja, zadania]
   - [x] Ekran ładowania, muzyka i łagodniejsze dźwięki, nowe otwarcia, 12 broni od nowa (wersja 227) · agent Karola · #gra/armia · ✅ 2026-12-28
   - [x] 18 nowych kotów i coś do grania po poziomie 100 · agent Karola · #gra/armia · ✅ 2026-12-28
   - [ ] Karol: puste prywatne repozytorium `Cat-Army` na GitHubie; agent wypycha tam kod i dokumentację (D-363) · #gra/armia
-  - [ ] Karol: przenieść grę do grupy „Blocky & Crycket Studio” na stronie Roblox (nieodwracalne, D-363) · #gra/armia
+  - [x] Karol: przenieść grę do grupy „Blocky & Crycket Studio” na stronie Roblox (nieodwracalne, D-363) · #gra/armia · ✅ 2026-12-29
   - [ ] Karol: jeden mały zakup za prawdziwe Robuxy w grze, najtańszy to rybki za 49 R$ · #gra/armia
   - [x] Ikony karnetów i produktów wgrane · #gra/armia · ✅ 2026-12-28
   - [x] Nowa ikona i pięć miniatur na stronie gry (Karol 28.12: „automatycznie je uzupełnij”) · agent Karola · #gra/armia · ✅ 2026-12-28
   - [ ] Karol: wyjść i wejść jeszcze raz, żeby sprawdzić, czy postęp się zapisał (na prawdziwym serwerze nikt tego jeszcze nie próbował) · #gra/armia
   - [ ] Próba z dwiema prawdziwymi osobami na jednym serwerze · #gra/armia
-  - [ ] Karol: przed publicznym otwarciem ustawić 8 graczy na serwer (dziś 50, dziewiąta osoba zostaje wyrzucona), ankietę treści i nazwę (lista w dokumentacji gry) · #gra/armia
+  - [x] Nazwa „Cat Army”, opis po angielsku i 8 graczy na serwer ustawione na stronie gry za zgodą Karola · agent Karola · #gra/armia · ✅ 2026-12-29
+  - [ ] Karol: otworzyć grę dla graczy 16+ (jedno pytanie ankiety, odpowiedź „No”), bez reklamy · #gra/armia
+  - [ ] Karol: wypełnić całą ankietę treści, żeby później mogły grać dzieci; odpowiedzi agenta w dokumentacji gry (`Ankieta treści.md`) · #gra/armia
+- [ ] **Następna gra Karola: styl POE 2 z pixel artem** ([[Kocie zaklęcia]], D-365) · agent Karola · #sredni · #gra/wytwornia
+  - [x] Badanie rynku i plan na jednej stronie · #gra/wytwornia · ✅ 2026-12-29
+  - [ ] Karol: wybrać kierunek (pytanie 298) · #gra/wytwornia
+  - [ ] Jeden obraz wyglądu do oceny, po odnowieniu limitu 30.12 ok. 20:00 i po odpowiedzi Karola · agent Karola · #gra/wytwornia
+  - [ ] Zabawka: jeden loch, osiem klejnotów, trzy potwory i boss, dopiero po „tak” na obraz · agent Karola · #gra/wytwornia
 - [ ] **Event świąteczny (D-335)** · agent: Karol · #wysoki · #gra/bc
   - [x] Śnieg, choinka na placu, czapki u mieszkańców — w Studio, próba w Play 7/7 · #gra/bc · ✅ 2026-12-24
   - [x] Czapki od nowa: gładki model z Blendera zamiast klocków (uwaga Karola) — w Studio · #gra/bc · ✅ 2026-12-24
