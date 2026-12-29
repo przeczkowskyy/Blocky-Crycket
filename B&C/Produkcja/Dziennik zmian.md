@@ -6,6 +6,11 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-29 13:21 · Claude Code u Karola (Kocia armia: przegląd wersji 229 wobec rynku; w grach nic się nie zmieniło)
+- **Pytanie Karola:** „jaki mamy status ukończenia gry i co o niej myślisz sam … porównując z rynkiem. Jak wygląda teraz uczciwy balans tej gry. Na ile czasu jest rozpisana i czy mamy kontent przez cały czas”.
+- **Wynik symulacji:** kampania na ok. 12,5 godziny, ale nowi przeciwnicy, bossowie i miejsca kończą się na poziomie 50, po ok. 4,5 godziny. Dobra gra przyspiesza gracza tylko o ok. 7%, a cztery karnety prawie trzykrotnie.
+- **Pliki:** [[Kocia armia]] (sekcja „Krytyka agenta”).
+
 ## 2026-12-28 19:25 · Claude Code u Karola (marketing: krótki film „They waved back” o dwóch światach pod trend „Doomsday”; w grze nic się nie zmieniło)
 - **Zlecenie Karola:** „Nowy ciekawy trend. Dwie spadające na siebie planety z piosenką … i z jakąś historią”. Historia od Karola: „To nie ma mieć nic wspólnego z naszą poprzednią serią”, tragiczne zniszczenie jednej z planet laserem, którego koci superbohater z drugiej planety nie umie wyłączyć, „Bez happy endingu”, „Jedna planeta wraz z mieszkańcami umiera. Tak jak to było w Doomsday”, „Podobne sceny”.
 - **Uwagi Karola w trakcie pracy, w kolejności:** nie znałem zakończenia filmu „Doomsday” i nie przejrzałem, jak ludzie robią takie rolki (nadrobione: streszczenia z ośmiu stron, osiem filmów z trendu klatka po klatce, wnioski w notatce [[Trendy TikTok i Instagram — grudzień 2026 (propozycja)]]). Po podglądzie wersji z laserem rysującym serce: „Ten motyw z sercem jest niepotrzebny. To aż przesada. Nie chodziło mi o romantyczne w sensie miłość, tylko romantycznie tragicznie. Klip też może być trochę dłuższy”. Serca i wątek ukochanej wypadły w całości, film urósł z 25 do 38 sekund.

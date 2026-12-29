@@ -314,6 +314,16 @@ Pusta celowo. Karta dwa razy oceniła wysoko gry, które w ręku nudziły ([[Lek
 
 **Zmienię zdanie, jeśli:** po trzeciej bazie Karol nie będzie chciał czwartej albo telefon nie uniesie 40 kotów naraz.
 
+### Przegląd wersji 229 na prośbę Karola (29.12.2026, propozycja)
+Liczby są z symulacji graczy ze skryptu, a nie od ludzi. Rynek: [[Trend 2026-12-26 — co zarabia i co przeżyło]].
+
+- **Długość:** setny poziom po ok. 12,5 godziny samej walki, dalej sny bez końca.
+- **Nowości:** do poziomu 50 (ok. 4,5 godziny) prawie każdy poziom ma coś nowego, najdłuższa przerwa trwa ok. 16 minut. Od 51 do 100 (ok. 8 godzin) nie ma ani jednego nowego przeciwnika, bossa, miejsca ani zasady. Są trzy pudła, jedna półka z bronią i dwa wyglądy kota.
+- **Trudność:** gracz przegrywa ok. 64% prób na nowym poziomie. Bardziej zwalniać nie warto.
+- **Umiejętności ważą mało:** mistrz jest szybszy od przeciętnego dziecka o ok. 7%, a przypadkowy skład i drzewko spowalniają o ok. 30%. Na rynku dłużej żyją gry z umiejętnością albo ze składem do układania, więc to największe ryzyko.
+- **Karnety mocno skracają grę:** poziom 60 po 323 minutach za darmo, po 184 z karnetem 2x FISH i po 117 z czterema karnetami naraz. Gracz, który płaci, kończy nowości po ok. półtorej godziny.
+- **Propozycja kolejności:** próba na obcych, potem nowości w drugiej połowie, potem większa waga refleksu. Zmienię zdanie, jeśli prawdziwi gracze zatrzymają się wcześniej, na przykład przy murze na poziomach 15–25.
+
 ## Najtańszy test
 Próbka w osobnym, prywatnym miejscu Roblox: początek z Królem, pudła, półka i trzy bazy w kuchni.
 - **Telefon:** co najmniej 30 klatek na sekundę przy 40 kotach i 20 przeciwnikach.
