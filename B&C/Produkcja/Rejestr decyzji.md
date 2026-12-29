@@ -2674,3 +2674,12 @@ Gra: armia
 - **Okładka:** koty z młotkiem wyskakują z kartonu w pokoju, zamiast paszczy odkurzacza na tle z promieniami.
 - **Czego nie obejmuje:** pięciu miniatur na stronie gry (zostają stare), dnia otwarcia i reklamy.
 - Uwaga agenta (D-114): **zgadzam się.** Czy nowa nazwa i okładka dają więcej kliknięć, pokaże dopiero otwarta gra.
+
+### D-367 Kocia armia dostaje okna w stylu „Karton”, najpierw dwa ekrany
+✅ zatwierdzona · nowa gra · 2026-12-29 · źródło: Karol na czacie 29.12 ok. 17:52, „Tak. Dodaj do do listy” na pytanie agenta o ekran główny i okno broni w stylu „Karton” · zdecydował: Karol 2026-12-29
+Gra: armia
+- **Co:** ekran główny i okno broni według koncepcji Pawła „Karton” (tektura, taśma, naklejki).
+- **Kiedy:** 30.12.2026 po 20:00, gdy odnowi się limit.
+- **Czego nie obejmuje:** pozostałych okien. O nich Karol zdecyduje po obejrzeniu dwóch pierwszych na telefonie.
+- Reszta stylu gry zostaje (D-365).
+- Uwaga agenta (D-114): **zgadzam się.** „Karton” pasuje do nazwy i okładki i jest czytelny na telefonie.

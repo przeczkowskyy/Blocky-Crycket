@@ -6,6 +6,10 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-29 17:53 · Claude Code u Karola (Kocia armia: styl „Karton” na liście)
+- **Decyzja Karola (D-367):** ekran główny i okno broni w stylu „Karton”, start 30.12 po 20:00. Reszta okien po jego ocenie.
+- **Pliki:** [[Rejestr decyzji]], [[Pytania otwarte]] (pytanie 299), [[Zadania]], [[Kocia armia]].
+
 ## 2026-12-29 17:50 · Claude Code u Karola (Kocia armia: koncepcja nowego wyglądu okien od Pawła)
 - **Propozycja, nie decyzja:** Karol pokazał koncepcje Pawła „Haft” i „Karton”. Agent poleca „Karton”. W grze nic nie zmienione.
 - **Pliki:** [[Kocia armia]], [[Pytania otwarte]] (pytanie 299).

@@ -81,6 +81,9 @@ tags: [produkcja, zadania]
   - [x] Nazwa „Cat Army”, opis po angielsku i 8 graczy na serwer ustawione na stronie gry za zgodą Karola · agent Karola · #gra/armia · ✅ 2026-12-29
   - [x] Nazwa „Unbox a Cat Army!” i nowa okładka na stronie gry (D-366) · agent Karola · #gra/armia · ✅ 2026-12-29
   - [ ] Karol: otworzyć grę dla graczy 16+ (jedno pytanie ankiety, odpowiedź „No”), bez reklamy · #gra/armia
+  - [ ] Ekran główny i okno broni w stylu „Karton” (D-367), start 30.12 po 20:00 · agent Karola · #gra/armia
+  - [ ] Karol: ocenić oba ekrany na telefonie; po „tak” reszta okien, jeszcze przed reklamą · #gra/armia
+  - [ ] Karol: poprosić Pawła o plik źródłowy „Kartonu” z ikonami i ramkami (pomoże, nie blokuje) · #gra/armia
   - [ ] Reklama na portale społecznościowe, zlecona oknu marketingowemu; wstrzymana 29.12 („na razie zostawmy wszystko dla okna Sagi”), jest pomysł i jeden kadr; nazwa w filmie: „Unbox a Cat Army!” · #gra/armia
   - [ ] Karol: wypełnić całą ankietę treści, żeby później mogły grać dzieci; odpowiedzi agenta w dokumentacji gry (`Ankieta treści.md`) · #gra/armia
 - [ ] **Następna gra Karola: styl POE 2 z pixel artem** ([[Kocie zaklęcia]], D-365) · agent Karola · #sredni · #gra/wytwornia

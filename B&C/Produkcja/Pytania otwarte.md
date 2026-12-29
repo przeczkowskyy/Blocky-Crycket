@@ -3183,4 +3183,5 @@ Gra: armia
 
 Szczegóły: porównanie jest w [[Kocia armia]], sekcja „Nowy wygląd okien”. Otwarcia gry dla 16+ to nie wstrzymuje.
 
-**Odpowiedź:** 
+**Odpowiedź:** (a), Karol na czacie 29.12.2026 ok. 17:52: „Tak. Dodaj do do listy”.
+Rozstrzyga: D-367
