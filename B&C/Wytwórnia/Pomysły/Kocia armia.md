@@ -329,7 +329,8 @@ Liczby są z symulacji graczy ze skryptu, a nie od ludzi. Rynek: [[Trend 2026-12
 - **Co powstało:** ekran startowy, ekipa, walka z Królem Odkurzaczem, wejście z twarzami przed ciosem, odsłona nowego kota i film 10 s. Koty zostają gładkie, a na kostki zamienia się reszta świata. Pliki: `swiat/armia/grafika/anime/podglad/` (repozytorium gry).
 - **Co robi się samo:** 92 ikony i portrety zamieniają się na piksele w kilka sekund, a boss i rekwizyty na kostki w kilkanaście.
 - **Co kosztuje:** przebudowa wszystkich okien w kodzie gry, wgranie przeciwników, broni i pokoi jako nowych modeli, próby na słabym telefonie. W Roblox światło będzie prostsze niż na obrazach z Blendera.
-- **Propozycja agenta:** najpierw dwa momenty anime (wejście z twarzami i odsłona), bo dają najwięcej i pasują też do obecnego wyglądu. Potem okna i ikony, a świat na końcu. Zmienię zdanie, jeśli obcy gracze wybiorą miniaturę w nowym stylu wyraźnie częściej niż obecną. Czeka na wybór Karola.
+- **Propozycja agenta:** najpierw dwa momenty anime (wejście z twarzami i odsłona), bo dają najwięcej i pasują też do obecnego wyglądu. Potem okna i ikony, a świat na końcu. Zmienię zdanie, jeśli obcy gracze wybiorą miniaturę w nowym stylu wyraźnie częściej niż obecną.
+- **Odrzucone przez Karola (29.12.2026):** „Okej stop - słabesze to jest, szkoda tokenów”. Nie wracać do tego stylu bez jego prośby.
 
 ## Najtańszy test
 Próbka w osobnym, prywatnym miejscu Roblox: początek z Królem, pudła, półka i trzy bazy w kuchni.
