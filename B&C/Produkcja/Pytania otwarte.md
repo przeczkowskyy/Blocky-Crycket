@@ -3174,4 +3174,13 @@ Gra: wytwornia
 
 Szczegóły: pomysł, dowody z rynku, karta oceny i kroki są w [[Kocie zaklęcia]]. Przy (a) po odnowieniu limitu 30.12 ok. 20:00 powstaje jeden obraz wyglądu, a po „tak” zabawka na 3–4 godziny pracy agenta. Pełna budowa dopiero po graniu Karola i pierwszych liczbach od obcych graczy z Kociej armii.
 
+**Odpowiedź:**
+
+## 299. Karol: nowy wygląd okien w Kociej armii?
+- Paweł przygotował dwie koncepcje: „Haft” (piksele i ściegi) i „Karton” (tektura, taśma, naklejki).
+- (a) „Karton”, najpierw ekran główny i okno broni, zmiana jeszcze przed reklamą — poleca agent; (b) „Haft”; (c) zostaje obecny wygląd.
+Gra: armia
+
+Szczegóły: porównanie jest w [[Kocia armia]], sekcja „Nowy wygląd okien”. Otwarcia gry dla 16+ to nie wstrzymuje.
+
 **Odpowiedź:** 

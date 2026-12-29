@@ -6,6 +6,10 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-29 17:50 · Claude Code u Karola (Kocia armia: koncepcja nowego wyglądu okien od Pawła)
+- **Propozycja, nie decyzja:** Karol pokazał koncepcje Pawła „Haft” i „Karton”. Agent poleca „Karton”. W grze nic nie zmienione.
+- **Pliki:** [[Kocia armia]], [[Pytania otwarte]] (pytanie 299).
+
 ## 2026-12-29 16:59 · Claude Code u Karola (Kocia armia: nowa nazwa i okładka na stronie gry)
 - **Decyzja Karola (D-366):** nazwa według uznania agenta. Na stronie gry jest „Unbox a Cat Army!” i nowa okładka z kotami w kartonie. Gra nadal prywatna.
 - **Sprawdzone przez Karola:** zapis i zakup w prawdziwej grze („Tak działa”).
