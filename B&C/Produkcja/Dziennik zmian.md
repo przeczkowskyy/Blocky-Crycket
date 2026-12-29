@@ -6,6 +6,10 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-29 14:35 · Claude Code u Karola (marketing: filmy z gry Pawła odebrane do publikacji)
+- **Co przyszło:** w repozytorium Crycket 11, gałąź `filmy`: odcinki 1–3 (trójka w dwóch częściach) i dwie zapowiedzi gry z podpisami Pawła. To jego własna animacja. Pliki skopiowane do folderu filmów Karola („Klipy od Pawla”), odcinki 1 i 2 wysłane Karolowi na telefon. Karol: odcinki wchodzą dziś, bez zmian w filmach.
+- **Uwaga agenta:** w odcinkach są krótkie ostre błyski przy uderzeniach (kadry biały, czarny, czerwony); filmów nie zmieniano.
+
 ## 2026-12-29 13:21 · Claude Code u Karola (Kocia armia: przegląd wersji 229 wobec rynku; w grach nic się nie zmieniło)
 - **Pytanie Karola:** „jaki mamy status ukończenia gry i co o niej myślisz sam … porównując z rynkiem. Jak wygląda teraz uczciwy balans tej gry. Na ile czasu jest rozpisana i czy mamy kontent przez cały czas”.
 - **Wynik symulacji:** kampania na ok. 12,5 godziny, ale nowi przeciwnicy, bossowie i miejsca kończą się na poziomie 50, po ok. 4,5 godziny. Dobra gra przyspiesza gracza tylko o ok. 7%, a cztery karnety prawie trzykrotnie.
