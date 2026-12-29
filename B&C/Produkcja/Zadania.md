@@ -81,7 +81,8 @@ tags: [produkcja, zadania]
   - [x] Nazwa „Cat Army”, opis po angielsku i 8 graczy na serwer ustawione na stronie gry za zgodą Karola · agent Karola · #gra/armia · ✅ 2026-12-29
   - [x] Nazwa „Unbox a Cat Army!” i nowa okładka na stronie gry (D-366) · agent Karola · #gra/armia · ✅ 2026-12-29
   - [x] Karol: otworzyć grę dla graczy 16+, bez reklamy · #gra/armia · ✅ 2026-12-29
-  - [ ] Karol: wybrać gatunek na stronie gry (propozycja agenta: Simulation → Incremental Simulator; zmiana możliwa raz na 3 miesiące) · #gra/armia
+  - [x] Karol: wybrać gatunek na stronie gry (zmiana możliwa raz na 3 miesiące) · #gra/armia · ✅ 2026-12-29
+  - [ ] Właściciel grupy: potwierdzić tożsamość i włączyć weryfikację dwuetapową, bez tego nie zagrają dzieci · #gra/armia
   - [x] Wszystkie okna w stylu „Karton” (D-367, D-368), opublikowane w wersji 234 · agent Karola · #gra/armia · ✅ 2026-12-29
   - [x] Karol: ocenić nowe okna na zrzutach („Wszystko się zgadza”) · #gra/armia · ✅ 2026-12-29
   - [x] Bohater nie zapada się w dywan w żadnym z czterech światów, wersja 232 · agent Karola · #gra/armia · ✅ 2026-12-29
