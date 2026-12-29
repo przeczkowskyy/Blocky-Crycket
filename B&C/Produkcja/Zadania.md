@@ -79,7 +79,9 @@ tags: [produkcja, zadania]
   - [ ] Karol: wyjść i wejść jeszcze raz, żeby sprawdzić, czy postęp się zapisał (na prawdziwym serwerze nikt tego jeszcze nie próbował) · #gra/armia
   - [ ] Próba z dwiema prawdziwymi osobami na jednym serwerze · #gra/armia
   - [x] Nazwa „Cat Army”, opis po angielsku i 8 graczy na serwer ustawione na stronie gry za zgodą Karola · agent Karola · #gra/armia · ✅ 2026-12-29
+  - [ ] Karol: wybrać nazwę i okładkę („Unbox a Cat Army!” i koty z kartonu, propozycja z 29.12) · #gra/armia
   - [ ] Karol: otworzyć grę dla graczy 16+ (jedno pytanie ankiety, odpowiedź „No”), bez reklamy · #gra/armia
+  - [ ] Reklama na portale społecznościowe, zlecona przez Karola 29.12 oknu marketingowemu; publikacja dopiero po ocenie Karola · #gra/armia
   - [ ] Karol: wypełnić całą ankietę treści, żeby później mogły grać dzieci; odpowiedzi agenta w dokumentacji gry (`Ankieta treści.md`) · #gra/armia
 - [ ] **Następna gra Karola: styl POE 2 z pixel artem** ([[Kocie zaklęcia]], D-365) · agent Karola · #sredni · #gra/wytwornia
   - [x] Badanie rynku i plan na jednej stronie · #gra/wytwornia · ✅ 2026-12-29

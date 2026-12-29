@@ -143,6 +143,13 @@ Karol zlecił pracę do rana bez odpowiedzi, więc wybrałem swoje zalecane wari
 
 Reklamy na razie nie ma (Karol, 29.12.2026).
 
+### Nazwa i okładka (29.12.2026, propozycja)
+- **Karol:** okładka trochę mu się nie podoba, a nazwa „chyba też nie wstrzela się w trend”.
+- **Nazwy nowych hitów mówią, co się robi.** Pomiar 210 nowych gier z list Roblox (od 15.09, odczyt 29.12 ok. 16:45): 42 zaczynają się od czynności. Przykłady: „Snipe For Animals” 122 tys. graczy, „Throw An Egg Into Space” 63 tys., „Build an Army!” 18 tys. „Cat Army” tego nie mówi.
+- **Okładki nowych hitów pokazują miejsce i czynność.** Wśród 40 największych nowych gier żadna ikona nie ma tła z promieniami, a nasza ma.
+- **Agent proponuje „Unbox a Cat Army!”:** gra o tej nazwie nie wyszła w wyszukiwarce, a napis „CAT ARMY” z ekranu ładowania dalej pasuje. Druga opcja: „Smash Vacuums for Cats!”, też wolna.
+- **Nowa okładka:** koty z młotkiem wyskakują z kartonu w pokoju. Plik `swiat/armia/grafika/okladka.jpg` (repozytorium gry), na stronie gry jeszcze jej nie ma.
+
 **Propozycje grafik (27.12):** dwie ikony (paszcza odkurzacza, czarna dziura) i dwie miniatury w `swiat/armia/grafika/`, ułożone z modeli gry. Zalecam na start ikonę z paszczą i obie miniatury. Gotowe jest też piętnaście ikon do sklepu, po jednej na każdy karnet i produkt.
 
 **Propozycje nazwy (27.12):** w wyszukiwarce Roblox nie ma dziś gry o nazwie „Unbox a Cat Army!” ani „Cats vs Vacuum!”.
