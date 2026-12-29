@@ -6,6 +6,12 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-29 22:20 · Claude Code u Karola (Kocia armia: nowe okna „Karton” i poprawka dywanu)
+- **Decyzja Karola (D-368):** „Karton” we wszystkich oknach i otwarcie gry dla wszystkich.
+- **Opublikowane:** wersja 232 (bohater nie zapada się w dywan) i wersja 234 (nowe okna, 26 ikon jako naklejki). Gra jest nadal prywatna, przełącza ją Karol.
+- **Sprawdzone:** symulowany telefon i testy w konsoli. **Niesprawdzone:** prawdziwy telefon, tablet, walka z MEGA BOSSEM w nowym wyglądzie.
+- **Pliki:** [[Rejestr decyzji]], [[Zadania]], [[Kocia armia]], `DOKUMENTACJA.md`; kod w repozytorium gry.
+
 ## 2026-12-29 · Panel (ludzie)
 - Karol Balucki: nowy pomysł w Wytwórni: Coś w stylu POE ([[Coś w stylu POE]])
 

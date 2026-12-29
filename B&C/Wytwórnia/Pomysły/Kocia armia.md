@@ -347,12 +347,14 @@ Liczby są z symulacji graczy ze skryptu, a nie od ludzi. Rynek: [[Trend 2026-12
 - **Propozycja agenta:** najpierw dwa momenty anime (wejście z twarzami i odsłona), bo dają najwięcej i pasują też do obecnego wyglądu. Potem okna i ikony, a świat na końcu. Zmienię zdanie, jeśli obcy gracze wybiorą miniaturę w nowym stylu wyraźnie częściej niż obecną.
 - **Odrzucone przez Karola (29.12.2026):** „Okej stop - słabesze to jest, szkoda tokenów”. Nie wracać do tego stylu bez jego prośby.
 
-### Nowy wygląd okien (29.12.2026, „Karton” przyjęty dla dwóch ekranów: D-367)
+### Nowy wygląd okien (29.12.2026, „Karton” we wszystkich oknach: D-367, D-368)
+**Stan:** gotowe i opublikowane 29.12.2026 (wersja 234). Tektura, taśma, kremowe etykiety, ikony jako naklejki, pismo Fredoka zamiast samych wielkich liter. Ekran ładowania został bez zmian.
+
 Koncepcja Pawła, pokazana przez Karola: „Możliwe że zmienimy UI. Paweł dał fajną koncepcję”. Obraz: `swiat/armia/grafika/koncepcja_ui_pawel.jpg` (repozytorium gry).
 - **Agent poleca „Karton”:** pasuje do nazwy „Unbox a Cat Army!” i do okładki z kartonem, a napisy są czytelne na telefonie. Nasze ikony interfejsu mają już białą obwódkę naklejki, a czcionka Fredoka jest w grze.
 - **„Haft”** bardziej się wyróżnia, ale drobne napisy z pikseli czyta się trudniej, piksele gryzą się z gładkimi modelami 3D i wszystkie ikony trzeba by przerobić.
 - **Do poprawy w „Kartonie”:** PLAY jest spokojniejszy niż teraz, a przedmioty zablokowane giną na tekturze.
-- **Kolejność:** otwarcie dla 16+ może iść z obecnym wyglądem, nowy najlepiej dać przed reklamą. Najpierw ekran główny i okno broni, potem reszta.
+- **Zrobione inaczej niż w planie:** Karol poprosił o zmianę jeszcze tego samego wieczoru, więc wszystkie okna powstały od razu. PLAY dostał promienie, a zablokowane przedmioty to ciemne sylwetki z kremową etykietą.
 
 ## Najtańszy test
 Próbka w osobnym, prywatnym miejscu Roblox: początek z Królem, pudła, półka i trzy bazy w kuchni.

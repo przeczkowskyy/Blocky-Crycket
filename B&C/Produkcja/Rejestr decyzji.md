@@ -2683,3 +2683,11 @@ Gra: armia
 - **Czego nie obejmuje:** pozostałych okien. O nich Karol zdecyduje po obejrzeniu dwóch pierwszych na telefonie.
 - Reszta stylu gry zostaje (D-365).
 - Uwaga agenta (D-114): **zgadzam się.** „Karton” pasuje do nazwy i okładki i jest czytelny na telefonie.
+
+### D-368 Kocia armia: „Karton” we wszystkich oknach i otwarcie gry dla wszystkich
+✅ zatwierdzona · nowa gra · 2026-12-29 · źródło: Karol na czacie 29.12 ok. 22:11, po obejrzeniu zrzutów: „Okej. Wszystko się zgadza. Publikujemy na global również” · zdecydował: Karol 2026-12-29
+Gra: armia
+- **Wygląd:** styl „Karton” obejmuje wszystkie okna, nie tylko ekran główny i bronie. Rozszerza D-367.
+- **Otwarcie:** gra ma być publiczna. Przełącza ją Karol na stronie Robloxa; na początku wejdą tylko gracze 16+, dopóki nie ma całej ankiety treści.
+- **Czego nie obejmuje:** reklamy i nowych miniatur.
+- Uwaga agenta (D-114): **zgadzam się.** Okna są teraz w tym samym stylu co nazwa i okładka. Nie sprawdziliśmy jeszcze gry na słabym telefonie ani z dwiema prawdziwymi osobami, dlatego reklama dopiero po kilku spokojnych dniach.
