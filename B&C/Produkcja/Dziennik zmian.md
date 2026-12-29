@@ -6,6 +6,9 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-29 · Panel (ludzie)
+- Karol Balucki: nowy pomysł w Wytwórni: Coś w stylu POE ([[Coś w stylu POE]])
+
 ## 2026-12-29 20:50 · Claude Code u Karola (marketing: dwa nowe filmy i liczby po 48 godzinach)
 - **Wgrane przez Karola 29.12:** pierwszy film serii „Day N of turning you into a cat” (16:54) i Zapowiedź 2 gry Pawła (16:48), oba z etykietą AI. Pod Day 1 na Instagramie pojawił się pierwszy nick do zamiany w kota.
 - **Liczby po 48 godzinach:** odcinek 4 ma 91 wyświetleń, „Pause to hatch your pet” 90. Oba stoją od pierwszej doby.
