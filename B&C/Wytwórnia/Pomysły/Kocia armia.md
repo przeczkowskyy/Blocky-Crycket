@@ -51,7 +51,7 @@ Pewne jest tylko to, co zapisują D-357, D-358 i D-359. Reszta tej notatki, z li
 
 **Kierunek (Karol, 29.12.2026, D-365):** gra zostaje przy swoim wyglądzie i kończymy ją taką, jaka jest. Następna gra Karola: [[Kocie zaklęcia]].
 
-**Do otwarcia brakuje jednego kliknięcia Karola:** otwarcia dla graczy 16+. Od 29.12.2026 gra nazywa się „Unbox a Cat Army!” (D-366), ma nową okładkę, opis i 8 graczy na serwer, a Karol sprawdził zapis i zakup.
+**Otwarta dla graczy 16+ od 29.12.2026, godz. 22:18, bez reklamy (D-368).** Od 29.12.2026 gra nazywa się „Unbox a Cat Army!” (D-366), ma nową okładkę, opis i 8 graczy na serwer, a Karol sprawdził zapis i zakup.
 
 **Zmierzone (symulacja, 28.12):** poziom 10 po ok. 22–24 minutach, 40 po ok. 3–3,5 godziny, 100 po ok. 11–12 godzinach i ok. 220 porażkach. Na symulowanym telefonie 60 klatek na sekundę.
 

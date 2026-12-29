@@ -6,9 +6,14 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
-## 2026-12-29 22:20 · Claude Code u Karola (Kocia armia: nowe okna „Karton” i poprawka dywanu)
+## 2026-12-29 22:18 · Kocia armia otwarta dla graczy 16+ (Karol)
+- **Karol otworzył „Unbox a Cat Army!”** na stronie Robloxa. Sprawdzone z zewnątrz o 22:18: gra jest publiczna, bez reklamy.
+- **Dzieci jeszcze nie zagrają.** Roblox wymaga gatunku, tożsamości i weryfikacji dwuetapowej właściciela grupy, ankiety treści, 100 zaangażowanych graczy i zwrotnej opłaty 1000 R$.
+- **Pliki:** [[Zadania]], [[Kocia armia]], `DOKUMENTACJA.md`.
+
+## 2026-12-29 22:15 · Claude Code u Karola (Kocia armia: nowe okna „Karton” i poprawka dywanu)
 - **Decyzja Karola (D-368):** „Karton” we wszystkich oknach i otwarcie gry dla wszystkich.
-- **Opublikowane:** wersja 232 (bohater nie zapada się w dywan) i wersja 234 (nowe okna, 26 ikon jako naklejki). Gra jest nadal prywatna, przełącza ją Karol.
+- **Opublikowane:** wersja 232 (bohater nie zapada się w dywan) i wersja 234 (nowe okna, 26 ikon jako naklejki). Grę otworzył potem Karol (wpis wyżej).
 - **Sprawdzone:** symulowany telefon i testy w konsoli. **Niesprawdzone:** prawdziwy telefon, tablet, walka z MEGA BOSSEM w nowym wyglądzie.
 - **Pliki:** [[Rejestr decyzji]], [[Zadania]], [[Kocia armia]], `DOKUMENTACJA.md`; kod w repozytorium gry.
 
