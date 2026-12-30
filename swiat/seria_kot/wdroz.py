@@ -7,7 +7,8 @@
 1. moduły filmu zapowiedzi (swiat/zapowiedz_film/wdroz.py) — stąd kot, potwory, światło, brama i kamera;
 2. moduły serii z `zrodla/` obok nich (ReplicatedStorage.FilmZapowiedz.Zmiana, .UjeciaKot);
 3. `--awatary`: szablony awatarów z LISTA niżej (awatary.luau) w ReplicatedStorage.FilmAktorzy;
-4. `--nick <nick>`: szablon awatara osoby, która sama podała swój nick Roblox w komentarzu (Awatar_nick_<nick>).
+4. `--nick <nick>[=widz1]`: szablon awatara osoby, która sama podała swój nick Roblox w komentarzu (Awatar_nick_<nick>
+   albo Awatar_widz1; nick trafia do atrybutu szablonu, żeby nie wpisywać go do publicznego repo).
    Zasady: tylko nick Roblox podany przez jego właściciela, na prośbę usuwamy, nikogo nie wyśmiewamy.
 Miejsce filmowe to NIE jest wspólne miejsce gry (Team Create).
 """
@@ -94,12 +95,14 @@ def main():
     if kod:
         return kod
     lista = list(LISTA) if a.awatary else []
-    for nick in a.nick:
+    for wpis in a.nick:
+        nick, _, id_postaci = wpis.partition("=")
         nr = id_uzytkownika(nick)
         if not nr:
             print("nick %s: nie ma takiego konta" % nick)
             continue
-        lista.append({"id": "nick_" + "".join(c for c in nick if c.isalnum() or c == "_"), "uzytkownik": nr})
+        lista.append({"id": id_postaci or "nick_" + "".join(c for c in nick if c.isalnum() or c == "_"), "uzytkownik": nr,
+                      "nick": nick})
     if lista:
         with open(os.path.join(TU, "awatary.luau"), encoding="utf-8") as f:
             # znacznik stoi też w opisie na górze pliku, więc podmieniam tylko ten w pętli

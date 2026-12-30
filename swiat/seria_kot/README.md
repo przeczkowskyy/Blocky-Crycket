@@ -7,6 +7,7 @@ Codzienny krótki film (pion 1080 × 1920, 15–25 s): gracz dostaje łapą w no
 - `zrodla/Zmiana.luau` — awatar na scenie, kot w jego kolorach z jego włosami albo czapką, buzia („o”, język), obłok zamiany. Nowa postać = wpis w `Z.POSTACIE`.
 - `zrodla/UjeciaKot.luau` — scenki. Ten sam układ co `Ujecia` zapowiedzi, więc nagrywa je ten sam skrypt. Skok z łapą na nosie liczy się sam (`miejscePstryku`), także dla innego wzrostu gracza.
 - `zrodla/UjeciaKot2.luau` — film 2: „999 ping”, „robux beggar”, „emote spammer”. Zakończenie jest to samo co w filmie 1, więc `u06.mp4` kopiuje się z `ujecia\kot1\` do `ujecia\kot2\`.
+- `zrodla/UjeciaWidz.luau` — scenki z widzami, którzy sami podali nick w komentarzu. Scenka 1: pizza ze swetra wyskakuje prawdziwa, a Crycket ją zjada. Nick stoi tylko w atrybucie szablonu awatara (`wdroz.py --nick <nick>=widz1`), a plan dnia z napisami leży poza repo (`%LOCALAPPDATA%\BlockyCrycket\marketing\seria_kot_nicki\`), żeby nicki nie trafiały do publicznej historii.
 - `sprawdz_luau.py` — kontrola plików Luau bez Studio: domknięte bloki i nawiasy, nieznane nazwy.
 - `efekty.py` — własne efekty dźwiękowe (obłok, wąchanie, przełknięcie, kroki, „szsz”, teleport, deszcz ryb, skrzypienie tabliczki), liczone w Pythonie. Liczba i czas ryb (`RYBY`) muszą się zgadzać z `U.p2` w `UjeciaKot2.luau`.
 - `dni/dzienN.json` — plan dnia: tytuł, długości scenek, napisy, okładka i dźwięki z czasem liczonym od początku scenki.
@@ -42,6 +43,10 @@ python -B swiat/seria_kot/sprawdz_luau.py swiat/seria_kot/zrodla/*.luau         
 - Teleport, który kończy się tuż przy łapie Crycketa, wygląda jak cios. Zostaw odstęp albo zmień kolejność przeskoków.
 - Gdy z obłoku wystaje ręka albo noga, przesuń obłok ku kamerze i schowaj ręce w pozie, zamiast powiększać obłok.
 - Nagrania ze Studio mają pełny zakres barw (JPEG); `montuj.py` sam przelicza je na zakres telewizyjny bt.709, inaczej telefon pokazuje inne kolory.
+
+- **Gotowy film z nową scenką w godzinę:** podmień jedną scenkę i skopiuj resztę `uNN.mp4` z gotowego dnia do nowego folderu `ujecia`; głos „Day N” zostaje.
+- Gdy zrzuty nie wychodzą („brak zrzutu”), monitor śpi: obudź go, wysuń okno Studio na wierzch i nie pozwól ekranowi zasnąć do końca nagrania.
+- Rzecz w łapie: `kolizje.py` nie mówi, którego kota dotyczy wiersz „Kot/Glowa”. Zanim przesuniesz przedmiot, zobacz na stopklatce, w czyją głowę wchodzi.
 
 ## Zasady przy nickach
 Tylko nick Roblox, który ktoś sam podał w komentarzu. Bez nazwy konta z TikToka, zdjęcia i innych danych. Na prośbę usuwamy film. Nikogo nie ośmieszamy, wybór nie zależy od zakupów ani prezentów. „Twój kot stoi w grze” mówimy dopiero, gdy naprawdę tam stoi.

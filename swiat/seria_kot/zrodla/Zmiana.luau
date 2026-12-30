@@ -36,6 +36,9 @@ Z.POSTACIE = {
 		ucho = "D49A86" }, dodatek = { 1.46, 1.3, 1.34, 0, 0.05, 0.02 } },
 	tancerka = { kolory = { futro = "D8562E", pregi = "B23F20", mordka = "FFE4CE", koszulka = "F2A6C4", spodenki = "5A7CB4",
 		ucho = "F2A08E" }, dodatek = { 1.46, 1.3, 1.34, 0, 0.05, 0.02 } },
+	-- widzowie, którzy sami podali nick (wdroz.py --nick <nick>=widz1): szara skóra, czerwona czapka, niebieski sweter z pizzą
+	widz1 = { kolory = { futro = "A6A5AB", pregi = "767581", mordka = "EFEEF2", koszulka = "3F6283", spodenki = "2B2B31",
+		ucho = "E3A3A3" }, dodatek = { 1.46, 1.3, 1.34, 0, 0.05, 0.02 } },
 	-- trzy koty z sąsiedztwa (wąchają i gonią)
 	szary = { kolory = { futro = "8C93A3", pregi = "666D7E", mordka = "DDE1EA", koszulka = "D7534B", spodenki = "3B3F52",
 		ucho = "D99A9A" } },

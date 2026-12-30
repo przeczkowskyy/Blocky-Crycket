@@ -27,6 +27,7 @@ for _, a in __LISTA__ do
 		end
 		local m = Players:CreateHumanoidModelFromDescriptionAsync(d, Enum.HumanoidRigType.R15)
 		m.Name = "Awatar_" .. a.id
+		m:SetAttribute("Nick", a.nick)
 		local hrp = m:FindFirstChild("HumanoidRootPart") :: BasePart
 		m.PrimaryPart = hrp
 		hrp.Transparency = 1

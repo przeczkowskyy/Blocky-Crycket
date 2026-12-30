@@ -6,6 +6,11 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-30 12:10 · Claude Code u Karola (marketing: Day 2 z pierwszym widzem z komentarzy)
+- **Zlecenie Karola („Leć”):** w filmie Day 2 pierwsza scenka pokazuje osobę, która sama podała nick Roblox pod Day 1. Jej postać zmienia się w kota w tym samym swetrze i czapce, pizza ze swetra wyskakuje prawdziwa, a Crycket ją zjada. Scenka „999 ping” czeka na Day 3.
+- **Zrobione w Roblox Studio, bez kredytów.** Film (19 s), okładka i opisy są u Karola, publikacja ok. 17:00. Nick i plan dnia leżą poza repo.
+- **Pliki:** `swiat/seria_kot/` (nowe `zrodla/UjeciaWidz.luau`, zmiany w `Zmiana.luau`, `wdroz.py`, `awatary.luau`, `README.md`).
+
 ## 2026-12-29 22:18 · Kocia armia otwarta dla graczy 16+ (Karol)
 - **Karol otworzył „Unbox a Cat Army!”** na stronie Robloxa. Sprawdzone z zewnątrz o 22:18: gra jest publiczna, bez reklamy.
 - **Dzieci jeszcze nie zagrają.** Roblox wymaga gatunku, tożsamości i weryfikacji dwuetapowej właściciela grupy, ankiety treści, 100 zaangażowanych graczy i zwrotnej opłaty 1000 R$.
