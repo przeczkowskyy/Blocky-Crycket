@@ -6,6 +6,14 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-30 21:25 · Claude Code u Karola (Blocky Paws: poprawki po graniu Karola i złomowisko)
+- **Zlecenie Karola** (głosówka po graniu, 30.12 ok. 16:40): poprawić mapę, przejścia, lekcję, pismo, filmiki, bossów i ekran startowy, dodać muzykę, ustawienia i animację wyjazdu, rozbudować kanały i spróbować nowej krainy.
+- **W grze (wersja 37, miejsce prywatne):** wszystkie punkty z głosówki oraz druga kraina, złomowisko z bossem Brutusem. Lista zmian jest w [[Blocky Paws]].
+- **Złomowisko to propozycja agenta**, do oceny po zagraniu: nowe pytanie 301.
+- **Sprawdzone:** 18 testów gry po poprawkach i 14 z nich ponownie po dodaniu złomowiska (komputer i układ telefonu), bot na Brutusie, przejazd na złomowisko w prawdziwej rozgrywce w Studio. **Niesprawdzone:** prawdziwy telefon, zapis na serwerze Robloxa i brzmienie muzyki, bo dobrana jest bez odsłuchu.
+- **Czeka:** dziewięć zapisów zmian w kodzie leży tylko na komputerze Karola, bo jego konto nie ma prawa zapisu w repozytorium gry. Prawo nadaje Paweł.
+- **Pliki:** [[Blocky Paws]], [[Zadania]], [[Pytania otwarte]]; kod w repozytorium gry.
+
 ## 2026-12-30 15:50 · Claude Code u Karola (Blocky Paws: pierwsza kraina, lekcja i strona gry)
 - **Zlecenie Karola:** rozbudować grę, którą zaczął Paweł. Wszystko opisuje [[Blocky Paws]].
 - **W grze (wersja 24, miejsce prywatne):** trzy poziomy kanałów z bossami, dach z lekcją, Grandpa Mog, większy zaułek, filmiki w drzewku, szybkość ataku, włóczki stylu, sprzedawanie, zapis postępu, mniejsze ikony i szerszy widok na komputerze.

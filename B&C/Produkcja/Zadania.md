@@ -94,7 +94,10 @@ tags: [produkcja, zadania]
   - [x] Szybkość ataku, włóczki stylu, sprzedawanie, jeden miecz na start, zapis postępu · agent Karola · #gra/paws · ✅ 2026-12-30
   - [x] Trzy poziomy kanałów z bossami, gniazdami, skrzyniami i zadaniami · agent Karola · #gra/paws · ✅ 2026-12-30
   - [x] Ikona, okładka i cztery miniatury na stronie gry · agent Karola · #gra/paws · ✅ 2026-12-30
-  - [ ] Paweł: dodać konto Karola do repozytorium gry (Settings → Collaborators), a Karol przyjąć zaproszenie; pięć zapisów zmian czeka na wysłanie · #gra/paws
+  - [ ] Paweł: dodać konto Karola do repozytorium gry (Settings → Collaborators), a Karol przyjąć zaproszenie; dziewięć zapisów zmian czeka na wysłanie · #gra/paws
+  - [x] Poprawki po graniu Karola: mapa, przejścia, mniej przedmiotów, wybór broni w lekcji, pismo, filmiki, bossowie, muzyka, ustawienia, ekran startowy, taksówka · agent Karola · #gra/paws · ✅ 2026-12-30
+  - [x] Druga kraina: złomowisko z bossem Brutusem (propozycja agenta) · agent Karola · #gra/paws · ✅ 2026-12-30
+  - [ ] Karol, Paweł: zagrać w złomowisko i ocenić (pytanie 301) · #gra/paws
   - [ ] Karol albo Paweł: wejść na telefonie, sprawdzić płynność, zdobyć coś, wyjść i wrócić (czy postęp został) · #gra/paws
   - [ ] Karol albo Paweł: ocenić włóczki stylu (pytanie 300) · #gra/paws
 - [ ] **Następna gra Karola: styl POE 2 z pixel artem** ([[Kocie zaklęcia]], D-365) · agent Karola · #sredni · #gra/wytwornia

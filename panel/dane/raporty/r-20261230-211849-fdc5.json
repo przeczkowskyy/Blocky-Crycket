@@ -1,0 +1,22 @@
+{
+ "id": "r-20261230-211849-fdc5",
+ "tytul": "Blocky Paws: złomowisko i poprawki po graniu Karola",
+ "opis_md": "Poprawki po graniu Karola i pierwszy poziom nowej krainy są w grze (wersja 37, miejsce prywatne).\n\n**Złomowisko (propozycja agenta)**\n- Otwiera się po pokonaniu Króla Szczurów albo od 10. poziomu. Jedzie się taksówką spod szyldu GO TO ADVENTURE.\n- Szopy kradną złoto i uciekają, wrony spadają z nieba, opony toczą się na kota, psy skaczą, a z kontenerów wychodzą kolejne szopy.\n- Na końcu czeka Brutus, wielki pies z dźwigiem złomu. Sparky prosi o odnalezienie złotego klucza, a za jedną ścianą jest ukryty plac.\n\n**Poprawki z głosówki**\n- Pokoje na mapie zapalają się w całości, przejścia są szersze, beczki da się rozbić.\n- W lekcji wybiera się miecz, łuk albo różdżkę. Na start jest mniej przedmiotów i włóczek.\n- Nowe pismo, filmiki umiejętności, ekran startowy, ustawienia, muzyka w każdej krainie i mocniejsi bossowie.\n\n**Do sprawdzenia przez człowieka:** prawdziwy telefon, zapis po wyjściu i powrocie, brzmienie muzyki, trudność Brutusa.",
+ "kto": "Claude (Karol)",
+ "czas": "2026-12-30T21:18:49+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [
+  {
+   "typ": "notatka",
+   "cel": "Blocky Paws",
+   "etykieta": "Blocky Paws"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg",
+  "zrzut_2.jpg",
+  "zrzut_3.jpg",
+  "zrzut_4.jpg"
+ ],
+ "gra": "paws"
+}

@@ -3194,3 +3194,12 @@ Gra: paws
 Szczegóły: opis sześciu włóczek i powód limitu są w [[Blocky Paws]], sekcja „Ulepszanie: dwa rodzaje włóczki”. Zmiana na (b) to jedna liczba w kodzie.
 
 **Odpowiedź:**
+
+## 301. Karol, Paweł: czy złomowisko zostaje drugą krainą?
+- Na próbę powstał jeden poziom: sterty aut, szopy kradnące złoto, wrony, psy i boss Brutus.
+- (a) zostaje, po ocenie w grze dochodzą dwa kolejne poziomy — poleca agent; (b) zostaje jako jeden dodatkowy poziom, a druga kraina jest inna; (c) usunąć.
+Gra: paws
+
+Szczegóły: opis jest w [[Blocky Paws]], sekcja „Złomowisko: druga kraina”. Najpierw trzeba w nie zagrać; otwiera się od 10. poziomu.
+
+**Odpowiedź:**

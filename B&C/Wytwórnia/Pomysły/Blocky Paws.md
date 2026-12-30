@@ -21,20 +21,29 @@ tags: [wytwórnia, pomysł]
 
 ## W skrócie
 - **Co to jest:** gra akcji z łupem w stylu Path of Exile, z kotami i pikselami. Widok z góry, telefon i komputer.
-- **Co już działa:** zaułek, lekcja na dachu, trzy poziomy kanałów z bossami, przedmioty, włóczki, drzewko, umiejętności, zadania, sprzedawanie, zapis.
-- **Gdzie jest:** miejsce w grupie studia, wersja 24 opublikowana 30.12.2026 o 15:40. Gra jest prywatna.
+- **Co już działa:** zaułek, lekcja na dachu, trzy poziomy kanałów, złomowisko, czterech bossów na końcu poziomów, przedmioty, włóczki, drzewko, umiejętności, zadania, sprzedawanie, zapis, muzyka i ustawienia.
+- **Gdzie jest:** miejsce w grupie studia, wersja 37 opublikowana 30.12.2026 wieczorem. Gra jest prywatna.
 - **Kod:** osobne repozytorium Pawła `przeczkowskyy/RobloxPOE`, folder `gra/`.
 
 ## Jak się w to gra
 1. Kot budzi się w zaułku z jednym mieczem. Stary kot **Grandpa Mog** opowiada, jak Król Szczurów ukradł Wielki Kłębek.
-2. Mog zabiera kota na **dach z wielką plandeką**. Lekcja ma 11 kroków: chodzenie, cios, przewrót, szczury, hełm, włóczka, umiejętność, klasa i osiłek na koniec. Można ją pominąć i do niej wrócić.
-3. Z zaułka schodzi się do **kanałów**. Mapa odsłania się dopiero tam, gdzie kot był.
+2. Gracz wybiera broń: miecz, łuk albo różdżkę. Mog zabiera kota na **dach z wielką plandeką**, a lekcja dopasowuje się do tej broni. Można ją pominąć i do niej wrócić.
+3. Pod szyldem GO TO ADVENTURE otwiera się mapa. Do krain wozi **taksówka**, a pokój na mapie zapala się w całości, gdy kot do niego wejdzie.
 
 | Poziom | Boss | Co jest obok głównej drogi |
 |---|---|---|
 | The Old Drain | Gnaw the Digger, wyskakuje spod ziemi | gniazda szczurów, skrzynie, zadanie |
 | Flooded Halls | Big Gloop, wielki szlam | ukryte przejście z tajną skrzynią, lampa Finna |
 | Rat King's Court | The Rat King, trzy fazy walki | łup za całą krainę |
+| Rusty Acres (złomowisko) | Brutus, wielki pies | kontenery z szopami, ukryte przejście, złoty klucz Sparky'ego |
+
+## Złomowisko: druga kraina (propozycja agenta)
+Karol 30.12.2026: „możesz od razu próbować zaprojektować nowy biom na przykład”. Kształt krainy to pomysł agenta.
+- **Dlaczego złomowisko:** w tym świecie koty walczą mieczami z muzeum wśród ludzkich samochodów. Tu widać, gdzie te samochody kończą.
+- **Kiedy się otwiera:** po pokonaniu Króla Szczurów albo od 10. poziomu.
+- **Mieszkańcy:** szop kradnie złoto i ucieka (dogoniony oddaje podwójnie), wrona spada z nieba na czerwone kółko, opona toczy się na kota, pies skacze, a kontener wypuszcza szopy, dopóki się go nie zniszczy.
+- **Brutus:** skacze, szczeka falami i zrzuca złom z dźwigu. Z każdą fazą walki robi to częściej.
+- **Rozmiar:** 15 placów, jeden poziom. Dalsze poziomy dopiero, gdy ludzie ocenią ten.
 
 ## Ulepszanie: dwa rodzaje włóczki
 - **Zwykła włóczka** podnosi rzadkość i daje losowe ulepszenie. Tak było u Pawła i tak zostaje.
@@ -50,6 +59,12 @@ tags: [wytwórnia, pomysł]
 - **Zapis postępu** z ochroną przed graniem na dwóch serwerach naraz.
 - **Strona gry:** nowa ikona, okładka i cztery miniatury, złożone z modeli z gry.
 
+## Poprawki po graniu Karola (30.12.2026, wieczór)
+- **Mapa:** pokoje zapalają się w całości, granice mają murki i gruz, przejścia są szersze, a beczki i skrzynie stoją pod ścianami i da się je rozbić.
+- **Start:** mniej przedmiotów i włóczek, lekcja nie blokuje się na złej broni, Grandpa Mog zrobiony od nowa.
+- **Czytelność:** nowe pismo, podpowiedzi do statystyk (np. czym jest DODGE), mapka nie wchodzi pod ekwipunek, nowy ekran startowy, menu ustawień z głośnością i powrotem do zaułka.
+- **Świat:** większe i trudniejsze kanały, mocniejsi bossowie, osobna muzyka w każdej krainie, animacja taksówki i skoku do włazu, filmiki umiejętności zrobione od nowa.
+
 ## Co zmierzono
 | Pomiar | Wynik |
 |---|---|
@@ -58,8 +73,12 @@ tags: [wytwórnia, pomysł]
 | Gnaw, bot na 7. poziomie, startowy miecz, bez uników | 27 s, 2 mikstury |
 | Big Gloop, bot na 14. poziomie | 39 s, bez mikstur |
 | The Rat King, bot na 20. poziomie | 47 s, 4 mikstury |
+| Brutus, bot na 14. poziomie, startowy miecz, punkty w drzewku, bez umiejętności | po 100 s zostało mu 41% życia; 7 mikstur, bez śmierci |
+| Złomowisko w Studio na komputerze Karola | 60 klatek na sekundę |
 
-Pełny zestaw testów gry przeszedł bez błędów. Po nim wzmocniono bossów i skrócono jeden napis.
+Czasy Gnawa, Big Gloopa i Króla Szczurów pochodzą sprzed wzmocnienia bossów z wieczora 30.12.
+
+Zestaw testów gry (18 prób, komputer i układ telefonu) przeszedł bez błędów po wieczornych poprawkach; po dodaniu złomowiska powtórzono 14 z nich, też bez błędów.
 
 ## Czego jeszcze nie wiadomo
 - **Prawdziwy telefon.** Gra rysuje każdy piksel sama, więc na słabym telefonie może być wolna. Sprawdzony jest tylko układ ekranu.
