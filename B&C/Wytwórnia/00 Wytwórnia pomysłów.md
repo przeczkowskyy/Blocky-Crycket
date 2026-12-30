@@ -31,6 +31,7 @@ Gra Roblox, która **zarabia i ma realną szansę na viral**: prosta i logiczna 
 
 ## Notatki
 - **W pracy od 26.12 (Karol):** [[Kocia armia]] — odwrócona obrona wież, w której odbijasz dom z łap Króla Odkurzacza. Gra jest gotowa do otwarcia (29.12, D-365): należy do grupy studia i czeka na kliknięcia Karola. Pomiar rynku: [[Trend 2026-12-26 — co zarabia i co przeżyło]].
+- **W pracy od 30.12 (Karol, grę zaczął Paweł):** [[Blocky Paws]] — kot w stylu Path of Exile z pikselami; pierwsza kraina (kanały) i lekcja są w grze, miejsce prywatne.
 - **Planowana od 29.12 (Karol):** [[Kocie zaklęcia]] — kot w ciemnych lochach składa zaklęcia z klejnotów; styl POE 2 z pixel artem; ocena agenta 22/30 („prototyp”), wybór w pytaniu 298.
 - **Nowy pomysł Pawła (22.11, czat w panelu):** [[Slide a Ragdoll]] — kukła zjeżdża po torze, który gracz rozbudowuje; ocena wstępna agenta 17/30 („popraw”), rynek po mechanice jeszcze niesprawdzony.
 - **Ocena całego lejka (22.11, wieczór):** [[Lejek pomysłów — ocena 2026-11-22]] — żadnego „buduj”; smok 21/30 czeka na graczy; rezerwa: Smash Tower, Sleeping Giant Heist, Baseball for treasure.

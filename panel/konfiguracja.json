@@ -9,6 +9,8 @@
     "domyslna": "bc",
     "aktywna": "bc",
     "lista": [
+      { "id": "paws", "nazwa": "Blocky Paws", "stan": "aktywna",
+        "slowa": ["Blocky Paws", "BlockyPaws", "Grandpa Mog"] },
       { "id": "bc", "nazwa": "Blocky & Crycket", "stan": "aktywna",
         "slowa": ["Blocky", "Crycket", "B&C"] },
       { "id": "armia", "nazwa": "Kocia armia", "stan": "aktywna",

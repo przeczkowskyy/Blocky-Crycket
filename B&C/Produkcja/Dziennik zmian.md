@@ -6,6 +6,15 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-30 15:50 · Claude Code u Karola (Blocky Paws: pierwsza kraina, lekcja i strona gry)
+- **Zlecenie Karola:** rozbudować grę, którą zaczął Paweł. Wszystko opisuje [[Blocky Paws]].
+- **W grze (wersja 24, miejsce prywatne):** trzy poziomy kanałów z bossami, dach z lekcją, Grandpa Mog, większy zaułek, filmiki w drzewku, szybkość ataku, włóczki stylu, sprzedawanie, zapis postępu, mniejsze ikony i szerszy widok na komputerze.
+- **Strona gry:** nowa ikona, okładka i cztery miniatury, przyjęte przez Roblox.
+- **Sprawdzone:** testy gry, bot na bossach, lobby i dwie mapy w prawdziwej rozgrywce w Studio. **Niesprawdzone:** prawdziwy telefon i zapis na serwerze Robloxa.
+- **Czeka:** pięć zapisów zmian w kodzie leży na komputerze Karola, bo jego konto nie ma prawa zapisu w repozytorium gry. Prawo nadaje Paweł.
+- **Nowe pytanie 300** o limit włóczek stylu. W panelu doszła gra „Blocky Paws”; widać ją po ponownym uruchomieniu panelu.
+- **Pliki:** [[Blocky Paws]], [[00 Wytwórnia pomysłów]], [[Zadania]], [[Pytania otwarte]], `panel/konfiguracja.json`, `DOKUMENTACJA.md`; kod w repozytorium gry.
+
 ## 2026-12-30 15:25 · Claude Code u Karola (marketing: do CatCraftii wchodzą osoby spoza zespołu)
 - **Potwierdzone danymi Robloxa** (odczyt sesji budującej grę): 28 i 29 grudnia z reklamy weszło do gry 15 osób, także z telefonów, a część przeszła cały samouczek. Można dopisać „play free on Roblox” w opisach profili i w przypiętych komentarzach; zrobi to Karol.
 - **Pliki:** [[Dzień premiery — kroki marketingu (propozycja)]].

@@ -1,0 +1,23 @@
+{
+ "id": "r-20261230-154555-09da",
+ "tytul": "Blocky Paws: kanały, lekcja i nowa strona gry",
+ "opis_md": "Pierwsza kraina i lekcja są w grze. Miejsce jest prywatne, wersja 24.\n\n- **Kanały:** trzy poziomy, każdy z bossem, gniazdami szczurów, skrzyniami i zadaniami obok drogi. Jest też ukryte przejście.\n- **Lekcja na dachu:** 11 kroków z Grandpa Mogiem, można ją pominąć i do niej wrócić.\n- **Ekran:** na komputerze widać więcej mapy, a ikony są mniejsze.\n- **Przedmioty:** na start jeden miecz, każda broń ma szybkość ataku, w sklepie da się sprzedawać.\n- **Włóczki stylu:** pewne ulepszenie, najwyżej dwie na przedmiot.\n- **Drzewko:** krótka scenka przy każdym polu i strzałka „GOOD PICK”.\n- **Strona gry:** nowa ikona, okładka i cztery miniatury.\n\n**Do sprawdzenia przez człowieka:** płynność na prawdziwym telefonie i to, czy postęp zostaje po wyjściu z gry.\n\nOpis i pomysły na dalej: notatka „Blocky Paws”. Pytanie 300: limit włóczek stylu.",
+ "kto": "Claude (Karol)",
+ "czas": "2026-12-30T15:45:55+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [
+  {
+   "typ": "notatka",
+   "cel": "Blocky Paws",
+   "etykieta": "Blocky Paws"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg",
+  "zrzut_2.jpg",
+  "zrzut_3.jpg",
+  "zrzut_4.jpg",
+  "zrzut_5.jpg"
+ ],
+ "gra": "paws"
+}

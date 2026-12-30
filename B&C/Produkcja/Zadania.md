@@ -89,6 +89,14 @@ tags: [produkcja, zadania]
   - [ ] Obejrzeć nowe okna na prawdziwym telefonie, na tablecie i w walce z MEGA BOSSEM · #gra/armia
   - [ ] Reklama na portale społecznościowe, zlecona oknu marketingowemu; wstrzymana 29.12 („na razie zostawmy wszystko dla okna Sagi”), jest pomysł i jeden kadr; nazwa w filmie: „Unbox a Cat Army!” · #gra/armia
   - [ ] Karol: wypełnić całą ankietę treści, żeby później mogły grać dzieci; odpowiedzi agenta w dokumentacji gry (`Ankieta treści.md`) · #gra/armia
+- [ ] **Blocky Paws: pierwsza kraina i lekcja** ([[Blocky Paws]], zlecenie Karola 30.12) · agent Karola · #wysoki · #gra/paws
+  - [x] Ekran na komputer i telefon, większy zaułek, dach z lekcją, Grandpa Mog, filmiki w drzewku · agent Karola · #gra/paws · ✅ 2026-12-30
+  - [x] Szybkość ataku, włóczki stylu, sprzedawanie, jeden miecz na start, zapis postępu · agent Karola · #gra/paws · ✅ 2026-12-30
+  - [x] Trzy poziomy kanałów z bossami, gniazdami, skrzyniami i zadaniami · agent Karola · #gra/paws · ✅ 2026-12-30
+  - [x] Ikona, okładka i cztery miniatury na stronie gry · agent Karola · #gra/paws · ✅ 2026-12-30
+  - [ ] Paweł: dodać konto Karola do repozytorium gry (Settings → Collaborators), a Karol przyjąć zaproszenie; pięć zapisów zmian czeka na wysłanie · #gra/paws
+  - [ ] Karol albo Paweł: wejść na telefonie, sprawdzić płynność, zdobyć coś, wyjść i wrócić (czy postęp został) · #gra/paws
+  - [ ] Karol albo Paweł: ocenić włóczki stylu (pytanie 300) · #gra/paws
 - [ ] **Następna gra Karola: styl POE 2 z pixel artem** ([[Kocie zaklęcia]], D-365) · agent Karola · #sredni · #gra/wytwornia
   - [x] Badanie rynku i plan na jednej stronie · #gra/wytwornia · ✅ 2026-12-29
   - [ ] Karol: wybrać kierunek (pytanie 298) · #gra/wytwornia

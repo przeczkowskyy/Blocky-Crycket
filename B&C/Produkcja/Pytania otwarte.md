@@ -3172,7 +3172,7 @@ Rozstrzyga: D-362
 - (a) z POE bierzemy składanie zaklęcia z klejnotów, łup i bossów, a resztę upraszczamy — poleca agent; (b) wierniejsze POE: klasy, duże drzewko, ekwipunek ze statystykami; (c) nową grę odkładamy, aż Kocia armia pokaże pierwsze liczby.
 Gra: wytwornia
 
-Szczegóły: pomysł, dowody z rynku, karta oceny i kroki są w [[Kocie zaklęcia]]. Przy (a) po odnowieniu limitu 30.12 ok. 20:00 powstaje jeden obraz wyglądu, a po „tak” zabawka na 3–4 godziny pracy agenta. Pełna budowa dopiero po graniu Karola i pierwszych liczbach od obcych graczy z Kociej armii.
+Szczegóły: pomysł, dowody z rynku, karta oceny i kroki są w [[Kocie zaklęcia]]. Przy (a) po odnowieniu limitu 30.12 ok. 20:00 powstaje jeden obraz wyglądu, a po „tak” zabawka na 3–4 godziny pracy agenta. Pełna budowa dopiero po graniu Karola i pierwszych liczbach od obcych graczy z Kociej armii. Dopisek z 30.12: Karol wskazał [[Blocky Paws]] jako nową grę i zlecił budowę pierwszej krainy, więc wariant (b) już powstaje, a (a) może być dla niej dodatkiem.
 
 **Odpowiedź:**
 
@@ -3185,3 +3185,12 @@ Szczegóły: porównanie jest w [[Kocia armia]], sekcja „Nowy wygląd okien”
 
 **Odpowiedź:** (a), Karol na czacie 29.12.2026 ok. 17:52: „Tak. Dodaj do do listy”.
 Rozstrzyga: D-367
+
+## 300. Karol, Paweł: włóczki stylu — najwyżej dwie na przedmiot?
+- Włóczka stylu (na przykład ognista) daje ulepszenie, które gracz sam wybiera, i też podnosi rzadkość.
+- (a) najwyżej dwie na przedmiot i rzadkie, reszta miejsc losowa — tak jest teraz w grze, poleca agent; (b) bez limitu, za to jeszcze rzadsze; (c) tylko losowe, jak wcześniej.
+Gra: paws
+
+Szczegóły: opis sześciu włóczek i powód limitu są w [[Blocky Paws]], sekcja „Ulepszanie: dwa rodzaje włóczki”. Zmiana na (b) to jedna liczba w kodzie.
+
+**Odpowiedź:**
