@@ -2,16 +2,16 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-30T22:02:19+01:00",
+ "aktualizacja": "2026-12-30T22:45:19+01:00",
  "prace": [
   {
    "id": "blocky-paws-3",
    "tytul": "Blocky Paws: samouczek, muzeum, wspolne granie",
    "stan": "w_toku",
-   "etap": "Muzeum noca: trzy sale, nowe potwory i bossowie",
+   "etap": "Muzeum: proba na zywo i publikacja",
    "start": "2026-12-30T21:34:48+01:00",
-   "koniec_szacowany": "2026-12-31T00:30:00+01:00",
-   "aktualizacja": "2026-12-30T22:02:19+01:00",
+   "koniec_szacowany": "2026-12-31T00:40:00+01:00",
+   "aktualizacja": "2026-12-30T22:45:19+01:00",
    "obszary": [
     "studio:BlockyPaws",
     "RobloxPOE/gra"
