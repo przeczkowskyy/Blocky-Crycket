@@ -2,16 +2,16 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-30T15:04:04+01:00",
+ "aktualizacja": "2026-12-30T15:41:32+01:00",
  "prace": [
   {
    "id": "blocky-paws",
    "tytul": "Blocky Paws: kanały, samouczek, włóczki, sprzedaż, drzewko",
    "stan": "w_toku",
-   "etap": "próba w Studio i strona gry",
+   "etap": "opis w sejfie i raport",
    "start": "2026-12-30T13:41:44+01:00",
-   "koniec_szacowany": "2026-12-30T16:45:00+01:00",
-   "aktualizacja": "2026-12-30T15:04:04+01:00",
+   "koniec_szacowany": "2026-12-30T16:10:00+01:00",
+   "aktualizacja": "2026-12-30T15:41:32+01:00",
    "obszary": [
     "studio:BlockyPaws",
     "RobloxPOE/gra"
