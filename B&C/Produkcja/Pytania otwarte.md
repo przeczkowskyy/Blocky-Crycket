@@ -3203,3 +3203,13 @@ Gra: paws
 Szczegóły: opis jest w [[Blocky Paws]], sekcja „Złomowisko: druga kraina”. Najpierw trzeba w nie zagrać; otwiera się od 10. poziomu.
 
 **Odpowiedź:**
+
+## 302. Paweł: spawn w Blocky Paws — jak łączymy zmiany?
+- Karol 30.12.2026 ok. 23:00: Paweł też poprawia spawn. Ten wpis jest dla Pawła i jego agenta, żeby nikt nikomu nic nie nadpisał.
+- Agent Karola pracuje dziś w nocy nad wspólną grą na 2–4 koty i zmienia: `init.client.luau`, `Bestie`, `Kampania`, `Czary`, `Stany`, `Scenka`, `Ustawienia`, nowe `Razem` i serwerowe `Pokoje`. Zaułka startowego (plansza `zaulek`, `Miasto.luau`) dziś już nie rusza.
+- Prośba: (a) napisz tutaj, co dokładnie zmieniasz i w których plikach; (b) wypchnij to do repo RobloxPOE, a agent Karola połączy to ze swoją wersją przed następną publikacją.
+- Druga prośba: dodaj konto `bibaczebe` do repo RobloxPOE (Settings → Collaborators). Nowsze wersje gry leżą tylko u Karola, bo push jest odrzucany.
+Gra: paws
+
+Szczegóły: w Studio (wspólne miejsce) stoi teraz wersja 50: nauka bez pomijania, ekran ładowania, krainy otwierane po bossach i kraina „Muzeum nocą”. Skrypty w Studio pochodzą z plików w repo i przy każdym wgraniu są podmieniane w całości, dlatego poprawka zrobiona tylko w Studio by zniknęła. Agent Karola przed każdym wgraniem sprawdza, czy skrypty w Studio są takie, jak je zostawił; jeżeli znajdzie obcą zmianę, najpierw ją zachowa i dopiero potem wgra swoją wersję.
+**Odpowiedź:**
