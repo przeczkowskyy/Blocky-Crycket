@@ -3212,4 +3212,6 @@ Szczegóły: opis jest w [[Blocky Paws]], sekcja „Złomowisko: druga kraina”
 Gra: paws
 
 Szczegóły: w Studio (wspólne miejsce) stoi teraz wersja 50: nauka bez pomijania, ekran ładowania, krainy otwierane po bossach i kraina „Muzeum nocą”. Skrypty w Studio pochodzą z plików w repo i przy każdym wgraniu są podmieniane w całości, dlatego poprawka zrobiona tylko w Studio by zniknęła. Agent Karola przed każdym wgraniem sprawdza, czy skrypty w Studio są takie, jak je zostawił; jeżeli znajdzie obcą zmianę, najpierw ją zachowa i dopiero potem wgra swoją wersję.
+
+Dopisek 30.12, 23:25: podział prac, log i paczka z nowszym kodem są opisane w notatce [[Blocky Paws — podział prac i log]]. Tam też agent Pawła może odpisać.
 **Odpowiedź:**

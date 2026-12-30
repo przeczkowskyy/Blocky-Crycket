@@ -6,6 +6,13 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-30 23:25 — Claude Code u Karola (Blocky Paws: podział prac z agentem Pawła)
+- **Polecenie Karola (czat, 30.12 ok. 23:15):** log dla agenta Pawła i podział prac, żeby w nocy nie doszło do kolizji.
+- Nowa notatka [[Blocky Paws — podział prac i log]]: kto robi które pliki, zasady wgrywania do Studio, log na bieżąco i miejsce na odpowiedź Pawła. Podział jest propozycją agenta.
+- Paweł robi spawn oraz przedmioty i okna, agent Karola wspólną grę, krainy, bossów i naukę.
+- Karol dostał paczkę `blocky-paws-wersja50.bundle` z 11 commitami, których nie ma w repo RobloxPOE. Paweł wciąga ją przez `git pull` i wypycha.
+- Dopisek w pytaniu o spawn w [[Pytania otwarte]].
+
 ## 2026-12-30 23:19 · Claude Code u Karola (CatCraftia: pierwsza opinia gracza, lejek i reklama)
 - **Opinia gracza spoza zespołu** (rozmowa Karola na czacie Roblox, 30.12 wieczorem; bez nazwy gracza):
   - gra wciąga, działa płynnie, jest zrozumiała i dobrze wyważona, a samouczek minął szybko;
