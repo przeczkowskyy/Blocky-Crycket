@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-30T13:41:45+01:00",
+ "aktualizacja": "2026-12-30T13:52:02+01:00",
  "prace": [
   {
    "id": "blocky-paws",
@@ -22,10 +22,10 @@
    "id": "serial-odcinek-6",
    "tytul": "Serial: odcinek 6",
    "stan": "w_toku",
-   "etap": "Rekwizyty i rysunki",
+   "etap": "Ujęcia",
    "start": "2026-12-30T13:14:41+01:00",
    "koniec_szacowany": "2026-12-31T08:00:00+01:00",
-   "aktualizacja": "2026-12-30T13:30:16+01:00",
+   "aktualizacja": "2026-12-30T13:52:02+01:00",
    "obszary": [
     "swiat/serial_film/**"
    ],
