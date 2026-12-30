@@ -6,6 +6,16 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-30 23:45 — Claude Code u Karola (Blocky Paws: nauka, muzeum i granie razem)
+- **Po uwagach Karola z 21:33** opublikowane trzy porcje zmian, ostatnia to wersja 56:
+  - nauka bez pomijania z włóczką, księgą i drzewkiem, prowadzenie przez kanały, ekran ładowania, krainy otwierane po bossach;
+  - trzecia kraina „Muzeum nocą”: trzy sale, dwanaście stworów, trzech bossów, scenki dla wszystkich siedmiu bossów;
+  - granie na 1–4 osoby: wspólne potwory i bossowie, osobny łup, trudniej przy większej liczbie kotów.
+- **Sprawdzone:** próby z dwoma, trzema i czterema botami, próba w Studio na serwerze z dwoma klientami, zestaw prób gry w pojedynkę bez błędów.
+- **Niesprawdzone:** prawdziwi ludzie razem, prawdziwy telefon, zapis na serwerze Robloxa.
+- **Decyzje Karola:** D-369 i D-370 w [[Rejestr decyzji]]. Muzeum i liczby trudności to propozycje agenta.
+- Notatki: [[Blocky Paws]], [[Blocky Paws — podział prac i log]], [[Zadania]], [[Pytania otwarte]].
+
 ## 2026-12-30 23:25 — Claude Code u Karola (Blocky Paws: podział prac z agentem Pawła)
 - **Polecenie Karola (czat, 30.12 ok. 23:15):** log dla agenta Pawła i podział prac, żeby w nocy nie doszło do kolizji.
 - Nowa notatka [[Blocky Paws — podział prac i log]]: kto robi które pliki, zasady wgrywania do Studio, log na bieżąco i miejsce na odpowiedź Pawła. Podział jest propozycją agenta.

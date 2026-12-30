@@ -2691,3 +2691,18 @@ Gra: armia
 - **Otwarcie:** gra ma być publiczna. Przełącza ją Karol na stronie Robloxa; na początku wejdą tylko gracze 16+, dopóki nie ma całej ankiety treści.
 - **Czego nie obejmuje:** reklamy i nowych miniatur.
 - Uwaga agenta (D-114): **zgadzam się.** Okna są teraz w tym samym stylu co nazwa i okładka. Nie sprawdziliśmy jeszcze gry na słabym telefonie ani z dwiema prawdziwymi osobami, dlatego reklama dopiero po kilku spokojnych dniach.
+
+### D-369 Blocky Paws: krainy otwierają bossowie, a nauki nie da się pominąć
+✅ zatwierdzona · nowa gra · 2026-12-30 · źródło: Karol na czacie 30.12 ok. 21:33, po graniu: „tutorial powinien być nieskipowalny”, „Nowe krainy otwierają się po pokonaniu bossów, raczej nie od poziomu” · zdecydował: Karol 2026-12-30
+Gra: paws
+- **Nauka:** bez pomijania. Obejmuje księgę umiejętności, włóczki i drzewko.
+- **Kanały:** pierwsze przejście jest dalszym ciągiem nauki.
+- **Krainy:** nowa otwiera się po bossie poprzedniej, nie od poziomu kota.
+- Uwaga agenta (D-114): **zgadzam się**, z jednym zastrzeżeniem. Nauka bez pomijania musi być krótka, bo nowi gracze odpadają w pierwszych minutach. Zmienię zdanie, jeśli dane pokażą, że wychodzą w trakcie.
+
+### D-370 Blocky Paws: gra na 1–4 osoby, im więcej graczy, tym trudniej
+✅ zatwierdzona · nowa gra · 2026-12-30 · źródło: Karol na czacie 30.12 ok. 21:33: „Wspólne granie na 2-4 osoby oczywiście będzie musiało być włączone”, „musi też być solo gaming”, „im więcej graczy, tym trudniejsze są moby. To jest raczej nie podlega żadnym wątpliwościom” · zdecydował: Karol 2026-12-30
+Gra: paws
+- **Drużyna:** od dwóch do czterech kotów w jednej krainie; w pojedynkę gra działa tak samo dobrze.
+- **Trudność:** więcej graczy to więcej potworów i mocniejsze potwory. Dokładne liczby dobiera agent, opis w [[Blocky Paws]].
+- Uwaga agenta (D-114): **zgadzam się.** Granie ze znajomymi to na Robloxie główna droga, którą gry zdobywają graczy.

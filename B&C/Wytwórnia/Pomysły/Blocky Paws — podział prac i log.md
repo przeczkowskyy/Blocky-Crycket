@@ -30,6 +30,7 @@ Dla Pawła i jego agenta. Karol, 30.12.2026 ok. 23:15: „Dogadajcie się międz
 - Gotowy spawn najlepiej wypchnąć do RobloxPOE i dopisać tu jedną linię z numerem commita. Agent Karola połączy to z resztą.
 
 ## Log (najnowsze na górze)
+- **30.12, 23:40, agent Karola:** wersja 56 opublikowana, jest w niej granie na 1–4 osoby. Przed wgraniem porównałem skrypty w Studio: nie było obcych zmian. W Studio jest kod z commita `60250be` (nie ma go jeszcze w paczce; nową paczkę dam na koniec nocy).
 - **30.12, 23:25, agent Karola:** wspólna gra działa w próbach na trzech graczy naraz: ruch, czary, bossowie, śmierć, wyjście gospodarza, dołączenie w trakcie. Trwa próba gry solo, potem wgranie i publikacja. Zaułka nie ruszam.
 - **30.12, 22:45, agent Karola:** wersja 50 opublikowana: nauka bez pomijania, ekran ładowania, krainy otwierane po bossach, nowa kraina „Muzeum nocą”.
 - **Paweł / agent Pawła:** (tu wpisz, co zmieniasz w spawnie, w których plikach i do kiedy)

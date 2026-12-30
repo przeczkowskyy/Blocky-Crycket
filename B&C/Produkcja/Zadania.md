@@ -94,10 +94,15 @@ tags: [produkcja, zadania]
   - [x] Szybkość ataku, włóczki stylu, sprzedawanie, jeden miecz na start, zapis postępu · agent Karola · #gra/paws · ✅ 2026-12-30
   - [x] Trzy poziomy kanałów z bossami, gniazdami, skrzyniami i zadaniami · agent Karola · #gra/paws · ✅ 2026-12-30
   - [x] Ikona, okładka i cztery miniatury na stronie gry · agent Karola · #gra/paws · ✅ 2026-12-30
-  - [ ] Paweł: dodać konto Karola do repozytorium gry (Settings → Collaborators), a Karol przyjąć zaproszenie; dziewięć zapisów zmian czeka na wysłanie · #gra/paws
+  - [ ] Paweł: dodać konto Karola do repozytorium gry (Settings → Collaborators), a Karol przyjąć zaproszenie; dwanaście zapisów zmian czeka na wysłanie · #gra/paws
   - [x] Poprawki po graniu Karola: mapa, przejścia, mniej przedmiotów, wybór broni w lekcji, pismo, filmiki, bossowie, muzyka, ustawienia, ekran startowy, taksówka · agent Karola · #gra/paws · ✅ 2026-12-30
   - [x] Druga kraina: złomowisko z bossem Brutusem (propozycja agenta) · agent Karola · #gra/paws · ✅ 2026-12-30
-  - [ ] Karol, Paweł: zagrać w złomowisko i ocenić (pytanie 301) · #gra/paws
+  - [x] Lekcja bez pomijania z włóczką, księgą i drzewkiem, prowadzenie przez kanały, ekran ładowania, krainy otwierane po bossach · agent Karola · #gra/paws · ✅ 2026-12-30
+  - [x] Trzecia kraina: muzeum nocą, trzy sale, trzech bossów, scenki wszystkich bossów (propozycja agenta) · agent Karola · #gra/paws · ✅ 2026-12-30
+  - [x] Granie razem od dwóch do czterech osób, trudniej przy większej liczbie kotów · agent Karola · #gra/paws · ✅ 2026-12-30
+  - [ ] Karol, Paweł: zagrać razem we dwóch i ocenić trudność · #gra/paws
+  - [ ] Karol albo Paweł: rozmiar serwera z 50 na 4 na stronie gry (Creator Hub → miejsce → Access → Server size), żeby znajomi trafiali do jednej drużyny · #gra/paws
+  - [ ] Karol, Paweł: zagrać w złomowisko i muzeum i ocenić (pytanie 301) · #gra/paws
   - [ ] Karol albo Paweł: wejść na telefonie, sprawdzić płynność, zdobyć coś, wyjść i wrócić (czy postęp został) · #gra/paws
   - [ ] Karol albo Paweł: ocenić włóczki stylu (pytanie 300) · #gra/paws
 - [ ] **Następna gra Karola: styl POE 2 z pixel artem** ([[Kocie zaklęcia]], D-365) · agent Karola · #sredni · #gra/wytwornia
