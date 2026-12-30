@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-30T23:42:04+01:00",
+ "aktualizacja": "2026-12-30T23:47:32+01:00",
  "prace": [
   {
    "id": "blocky-paws-3",
@@ -23,17 +23,20 @@
    "id": "catcraftia-start-i-skip",
    "tytul": "CatCraftia: krótszy start i skracanie animacji",
    "stan": "w_toku",
-   "start": "2026-12-30T23:42:04+01:00",
-   "koniec_szacowany": "2026-12-31T02:42:04+01:00",
-   "aktualizacja": "2026-12-30T23:42:04+01:00",
+   "start": "2026-12-30T23:47:32+01:00",
+   "koniec_szacowany": "2026-12-31T02:47:32+01:00",
+   "aktualizacja": "2026-12-30T23:47:32+01:00",
    "obszary": [
     "src/client/ClassSelectClient.client.luau",
     "src/server/ClassSelect.server.luau",
     "swiat/poradnik/**",
-    "src/client/KinoLosowania.luau",
+    "swiat/brama_klodka/**",
     "src/client/OknaLosowania.luau",
-    "src/client/ScenkaKowala.luau",
-    "src/*/NagrodyDzienne*"
+    "src/client/ScenkaSakwy.luau",
+    "src/client/StronaBizuterii.luau",
+    "src/client/OknoKuzniClient.client.luau",
+    "src/client/OknoEnchanteraClient.client.luau",
+    "swiat/kuznia/zrodla/KlientScenekKuzni.client.luau"
    ],
    "kto": "Claude (Karol)",
    "komputer": "3f925810"
