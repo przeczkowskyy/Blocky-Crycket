@@ -66,6 +66,14 @@ Liczby w hakach z gry muszą być prawdziwe; w serii fabularnej to fikcja świat
 - **Pory (do sprawdzenia na naszych liczbach):** 18:00 i 23:00 czasu polskiego na zmianę.
 - **Ten sam plik** idzie na TikToka i Instagram Reels (bez znaku wodnego).
 
+## Dźwięk na Instagramie (propozycja, 30.12.2026)
+Pytanie Karola: czy dodawać w tle popularny dźwięk wyciszony do zera, żeby Instagram lepiej pokazywał rolkę?
+- **Nie, wyciszony do zera nic nie daje.** Instagram ocenia między innymi, czy ktoś obejrzy rolkę do końca, wyśle ją dalej i wejdzie na stronę dźwięku ([opis rankingu](https://about.instagram.com/blog/announcements/instagram-ranking-explained), stan z 2023, nadal opublikowany). Utworu, którego nie słychać, nikt nie kliknie. Rolki bez dźwięku Instagram pokazuje rzadziej. Badania, które sprawdza utwór ustawiony na zero, nie znalazłem.
+- **Co robić:** utwór, który pasuje do filmu, cicho, ale słyszalnie (ok. 30 przy filmie na 100). Dodaje się go tylko w aplikacji na telefonie.
+- **Próba:** „LV 7 vs LV 999” i „3 wolves vs my grandma” z popularnym utworem i wersją filmu bez muzyki; „What is inside this egg” i „What does 0.5% look like” z własnym dźwiękiem. Porównanie po 48 godzinach. Cztery filmy to mało, więc wynik będzie wskazówką, nie dowodem.
+- **Konto firmowe** często widzi tylko bibliotekę utworów bez opłat. Pełną bibliotekę ma zwykle konto twórcy.
+- **Czego nie robić:** nie wgrywać drugi raz tego samego filmu z innym dźwiękiem. Instagram pokazuje rzadziej rolki, które już były opublikowane.
+
 ## Co mierzymy
 - Na klip: wyświetlenia po 48 h, obejrzenie do końca, udostępnienia, zapisy, komentarze, nowi obserwujący (Postiz, zakładka Marketing).
 - Zwycięski format to taki, który powtarzalnie przekracza próg **i** — po publikacji gry — daje wejścia do gry (link w bio, licznik graczy 16+ w Creator Hub; cel 100 w 60 dni, [[Algorytm Roblox 2026 — weryfikacja w źródłach]]).

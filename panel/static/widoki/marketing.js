@@ -1,24 +1,26 @@
 // Marketing: studio marketingowe — kolejka klipów na TikToka i Instagram (dane: bc/marketing.py, media poza repo).
 //
 // Dwa ekrany (adres #/marketing[?klip=<id>]):
-// - lista: stan Postiz (klucz, konta), budżet kredytów Higgsfield w tygodniu, filtry stanów, kafelki klipów 9:16;
+// - lista: harmonogram postów (marketing_plan.js), pod nim stan Postiz (klucz, konta), budżet kredytów Higgsfield w tygodniu, filtry stanów, kafelki klipów 9:16;
 // - karta klipu: odtwarzacz, opis i hashtagi, termin, platformy, tryb TikToka (auto / szkic z popularnym dźwiękiem),
 //   etykieta AI (zablokowana, gdy klip ma postać AI — D-126), edytor muzyki (biblioteka, wgranie utworu, start, głośność,
 //   ściszanie pod głosem), hak i napisy, „Zmontuj ponownie”, audio Instagrama z Postiz, „Akceptuję i zaplanuj”.
 // Zmienia i akceptuje tylko decydent (klucz lokalny albo klucz zatwierdzania); reszta ogląda.
 
 import { el, zamien, ikona, pusty, stanBledu, ladowanie, toast, arkusz, czasTemu, skroc, kopiuj } from "../wspolne/ui.js";
+import { harmonogram } from "./marketing_plan.js";
 
 const CSS = new URL("./marketing.css", import.meta.url).href;
 const enc = encodeURIComponent;
 const FILTRY = [
   { id: "czeka", tekst: "Do akceptacji", stany: ["do_akceptacji", "do_poprawy", "montaz", "blad"] },
+  { id: "powstaje", tekst: "Powstają", stany: ["pomysl", "produkcja"] },
   { id: "plan", tekst: "Zaplanowane", stany: ["wysylanie", "zaplanowany"] },
   { id: "pub", tekst: "Opublikowane", stany: ["opublikowany"] },
   { id: "odrz", tekst: "Odrzucone", stany: ["odrzucony"] },
   { id: "wszystkie", tekst: "Wszystkie", stany: null },
 ];
-const KOLOR_STANU = { montaz: "niebieski", do_akceptacji: "zloto", do_poprawy: "czerwien", wysylanie: "niebieski",
+const KOLOR_STANU = { pomysl: "szary", produkcja: "niebieski", montaz: "niebieski", do_akceptacji: "zloto", do_poprawy: "czerwien", wysylanie: "niebieski",
   zaplanowany: "fiolet", opublikowany: "zielen", odrzucony: "szary", blad: "czerwien" };
 const NAZWY_PLATFORM = { tiktok: "TikTok", instagram: "Instagram" };
 const POLA_WYNIKOW = [["wyswietlenia", "Wyświetlenia"], ["polubienia", "Polubienia"], ["komentarze", "Komentarze"],
@@ -74,6 +76,9 @@ export default {
     let biezacy = null;            // id klipu na ekranie karty
     let stop = null;
     let zajety = false;
+    let podpis = "";               // co jest narysowane — bez zmian danych nie przerysowujemy (rozwinięte opisy, przewijanie)
+    const otwarte = new Set();
+    let platforma = localStorage.getItem("bc-mkt-platforma") === "tiktok" ? "tiktok" : "instagram";
 
     const moze = () => !ctx.statyczny && !!(dane && dane.mozna_zmieniac);
 
@@ -88,8 +93,8 @@ export default {
     function naglowek() {
       return el("header", { class: "nagl-widoku mkt-nagl" },
         el("div", null, el("h1", null, "Marketing"),
-          el("p", { class: "cichy-tekst" }, "Klipy na TikToka i Instagram. Obejrzyj, popraw, zaakceptuj — Postiz opublikuje o zaplanowanej godzinie. Postacie AI zawsze z etykietą AI platformy.")),
-        el("button", { class: "przycisk maly", type: "button", onclick: () => odswiezStatusy() }, ikona("odswiez"), el("span", null, "Statusy z Postiz")));
+          el("p", { class: "cichy-tekst" }, "Co i kiedy wrzucamy na Instagram i TikToka, co się właśnie robi i cała kolejka filmów.")),
+        dane && dane.postiz && dane.postiz.skonfigurowany ? el("button", { class: "przycisk maly", type: "button", onclick: () => odswiezStatusy() }, ikona("odswiez"), el("span", null, "Statusy z Postiz")) : null);
     }
 
     function kartaPostiz() {
@@ -147,6 +152,7 @@ export default {
     }
 
     function rysujListe() {
+      podpis = podpisDanych();
       const klipy = (dane && dane.klipy) || [];
       const f = FILTRY.find((x) => x.id === filtr) || FILTRY[0];
       const widoczne = f.stany ? klipy.filter((k) => f.stany.includes(k.stan)) : klipy;
@@ -158,7 +164,15 @@ export default {
       const siatka = widoczne.length ? el("div", { class: "mkt-siatka" }, widoczne.map(kafelKlipu))
         : pusty(filtr === "czeka" ? "Nic nie czeka na akceptację" : "Pusto",
           "Klipy przygotowuje sesja Claude Code (/marketing) poleceniem panel/narzedzia/marketing.py dodaj.", "rakieta");
-      zamien(korzen, naglowek(), el("div", { class: "mkt-pasek" }, kartaPostiz(), kartaBudzetu()), chipy, siatka);
+      const plan = harmonogram({ ctx, dane: dane || {}, moze: moze(), platforma, odswiez, otwarte,
+        ustawPlatforme: (p) => { platforma = p; localStorage.setItem("bc-mkt-platforma", p); rysujListe(); } });
+      zamien(korzen, naglowek(), plan, el("h2", { class: "mkt-kolejka-tytul" }, "Wszystkie filmy"),
+        el("div", { class: "mkt-pasek" }, kartaPostiz(), kartaBudzetu()), chipy, siatka);
+    }
+
+    // treść danych + bieżąca minuta (godziny „za 2 h” i spóźnienia zmieniają się same)
+    function podpisDanych() {
+      return JSON.stringify(dane) + Math.floor(Date.now() / 60000);
     }
 
     async function pokazKonta() {
@@ -513,7 +527,7 @@ export default {
     async function odswiez() {
       try {
         await pobierzListe();
-        if (!biezacy) rysujListe();
+        if (!biezacy && (podpis !== podpisDanych() || !korzen.querySelector(".mkt-plan"))) rysujListe();
       } catch (e) {
         if (!biezacy) zamien(korzen, stanBledu(e, "Marketing"));
       }

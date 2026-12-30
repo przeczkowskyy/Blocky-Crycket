@@ -6,6 +6,13 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-30 12:55 · Claude Code u Karola (panel: harmonogram postów, rada o dźwięku na Instagramie)
+- **Prośba Karola:** w zakładce Marketing ma być widać, co i kiedy wrzucamy na Instagram i co się robi do kolejki. Harmonogram jest na górze zakładki, osobno dla Instagrama i TikToka, i ma już plan do 5.01.
+- **Dźwięk na Instagramie:** popularny utwór wyciszony do zera nic nie daje. Zamiast tego próba na dwóch krótkich filmach: popularny utwór cicho, ale słyszalny. Szczegóły w [[Formaty klipów]].
+- **Powiadomienia z tej zakładki na Telegram są wyłączone**, bo zespół z niego nie korzysta.
+- **Sprawdzone** na osobnej kopii panelu: klikanie, telefon i komputer, testy. Opisy i postęp produkcji pokażą się po ponownym uruchomieniu panelu.
+- **Pliki:** `panel/bc/marketing.py`, `panel/narzedzia/marketing.py`, `panel/static/widoki/` (`marketing_plan.js`, `marketing.js`, `marketing.css`), `panel/konfiguracja.json`, `panel/README.md`, [[Panel zespołu]], [[Formaty klipów]], `DOKUMENTACJA.md`, skill `marketing`.
+
 ## 2026-12-30 12:10 · Claude Code u Karola (marketing: Day 2 z pierwszym widzem z komentarzy)
 - **Zlecenie Karola („Leć”):** w filmie Day 2 pierwsza scenka pokazuje osobę, która sama podała nick Roblox pod Day 1. Jej postać zmienia się w kota w tym samym swetrze i czapce, pizza ze swetra wyskakuje prawdziwa, a Crycket ją zjada. Scenka „999 ping” czeka na Day 3.
 - **Zrobione w Roblox Studio, bez kredytów.** Film (19 s), okładka i opisy są u Karola, publikacja ok. 17:00. Nick i plan dnia leżą poza repo.

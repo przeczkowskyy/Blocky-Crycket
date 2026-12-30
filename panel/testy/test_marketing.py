@@ -6,6 +6,7 @@ import os
 import shutil
 import tempfile
 import unittest
+from unittest import mock
 
 _TMP = tempfile.mkdtemp(prefix="bc_marketing_testy_")
 os.environ["BC_MARKETING"] = _TMP
@@ -98,6 +99,58 @@ class TestMarketing(unittest.TestCase):
         with self.assertRaises(BladHTTP) as e:
             marketing._post_recznie(_Z(dane={"platforma": "tiktok"}, params={"id": k["id"]}))
         self.assertEqual(e.exception.status, 403)
+
+    def test_plan_od_pomyslu_do_filmu(self):
+        k = marketing.nowy_klip({"tytul": "Day 3", "stan": "pomysl", "tor": "Seria", "komentarz": "Who next?",
+                                 "opis_instagram": "Hej", "dzwiek_instagram": "Zostaw własny dźwięk"})
+        self.assertEqual((k["stan"], k["montaz"]["stan"]), ("pomysl", "brak"))
+        self.assertTrue(marketing.skrot(k)["w_planie"])
+        k = marketing.ustaw_produkcje(k["id"], "Nagrywam scenę", "+2h", None)
+        s = marketing.skrot(k)
+        self.assertEqual((s["stan_opis"], s["produkcja"]["etap"]), ("w produkcji", "Nagrywam scenę"))
+        self.assertTrue(s["produkcja"]["koniec"])
+        film = os.path.join(_TMP, "zrodlo.mp4")
+        with open(film, "wb") as f:
+            f.write(b"film")
+        with self.assertRaises(BladHTTP):
+            marketing.podepnij_film(k["id"], film + ".brak")
+        with mock.patch.object(marketing.rdzen, "uruchom", return_value=(0, "19.2\n", "")):
+            k = marketing.podepnij_film(k["id"], film, miniatura=film, bez_muzyki=film)
+        self.assertEqual((k["stan"], k["czas_s"]), ("do_akceptacji", 19.2))
+        self.assertNotIn("produkcja", k)
+        plan = marketing.plan_postu(k)
+        self.assertIn("bez-muzyki", plan["bez_muzyki"])
+        kroki = " ".join(plan["reczne"]["platformy"]["instagram"]["kroki"])
+        self.assertIn("Zostaw własny dźwięk", kroki)
+        self.assertIn("przypnij", kroki)
+        with self.assertRaises(BladHTTP):                     # film już jest, więc produkcji nie wznawiamy
+            marketing.ustaw_produkcje(k["id"], "x")
+
+    def test_postep_z_powiazanej_pracy(self):
+        k = marketing.nowy_klip({"tytul": "Z pracą", "stan": "pomysl"})
+        k = marketing.ustaw_produkcje(k["id"], "stary etap", None, "film-day3")
+        praca = {"etap": "Montaż", "koniec_szacowany": "2026-12-31T14:00:00+01:00", "numer": 3, "etapy": ["a", "b", "c", "d"], "stan": "w_toku"}
+        with mock.patch.object(marketing.prace, "czytaj", return_value=praca):
+            p = marketing.skrot(k)["produkcja"]
+        self.assertEqual((p["etap"], p["numer"], p["etapow"]), ("Montaż", 3, 4))
+        with mock.patch.object(marketing.prace, "czytaj", return_value=None):
+            self.assertEqual(marketing.skrot(k)["produkcja"]["etap"], "stary etap")
+
+    def test_harmonogram_pokazuje_ostatnie_dni_i_cofa_pomylke(self):
+        k = marketing.nowy_klip({"tytul": "Stary", "termin": "2026-01-02 18:00"})
+        k["stan"] = "do_akceptacji"
+        marketing.zapisz(k)
+        self.assertFalse(marketing._w_planie(k))
+        k = marketing.oznacz_opublikowany_recznie(k["id"], "instagram", "", "Karol")
+        self.assertTrue(marketing._w_planie(k))               # wrzucony przed chwilą
+        self.assertEqual([p["platforma"] for p in marketing.skrot(k)["posty"]], ["instagram"])
+        marketing.oznacz_opublikowany_recznie(k["id"], "tiktok", "", "Karol")
+        marketing._post_recznie(_Z(lokalny=True, dane={"platforma": "instagram", "cofnij": True}, params={"id": k["id"]}))
+        k = marketing.czytaj(k["id"])
+        self.assertEqual((k["stan"], [p["platforma"] for p in k["postiz"]["posty"]]), ("do_akceptacji", ["tiktok"]))
+        with self.assertRaises(BladHTTP):
+            marketing.cofnij_opublikowanie(k["id"], "instagram")
+        self.assertIn(k["id"], marketing._get_lista(_Z(lokalny=True))["plan"])
 
     def test_gosc_nie_zmienia(self):
         k = marketing.nowy_klip({"tytul": "Y"})

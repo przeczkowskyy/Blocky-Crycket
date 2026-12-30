@@ -15,6 +15,10 @@ Gdzie co leży — wszystko POZA repozytorium (repo jest publiczne, a `panel/dan
         koszty.json          wydatki kredytów Higgsfield (limit tygodnia z konfiguracji, domyślnie 100)
 Klucz Postiz: konfiguracja lokalna (bc/postiz.py), wpisywany w zakładce tylko przy komputerze z panelem.
 
+Harmonogram postów (od 30.12.2026): każdy post, także ten, którego film dopiero powstaje, jest klipem w kolejce — stany
+„pomysl” (do zrobienia) i „produkcja” (robi się: `produkcja` = etap, szacowany koniec, id pracy z `narzedzia/praca.py`,
+z której etap i koniec czytają się na żywo). Plan dopisuje `narzedzia/marketing.py plan`, widok układa go po dniach.
+
 Prawa: oglądać może każdy z kodem dostępu; zmieniać, akceptować i wysyłać — decydent (klucz lokalny albo klucz
 zatwierdzania), jak statusy decyzji. Etykieta AI (TikTok `video_made_with_ai`, Instagram `made_with_ai`) jest zawsze
 włączona, gdy klip ma postać AI (pole `postac`) — tego nie da się wyłączyć (D-126).
@@ -23,16 +27,19 @@ import datetime
 import json
 import os
 import re
+import shutil
 import subprocess
 import threading
 import time
 import urllib.parse
 
-from . import postiz, rdzen
+from . import postiz, prace, rdzen
 from .rdzen import BladHTTP
 
 PODKATALOGI = ("kolejka", "gotowe", "nagrania", "reakcje", "obsada", "muzyka", "scenariusze")
 STANY = {
+    "pomysl": "do zrobienia",
+    "produkcja": "w produkcji",
     "montaz": "montuje się",
     "do_akceptacji": "czeka na akceptację",
     "do_poprawy": "do poprawy",
@@ -200,7 +207,127 @@ def nowy_klip(dane, kto="Claude Code"):
         "postiz": None,
         "wyniki": {},
     }
+    if dane.get("stan") in STANY_BEZ_FILMU:                    # wpis w harmonogramie: film jeszcze nie istnieje
+        k["stan"], k["montaz"] = dane["stan"], {"stan": "brak"}
+    ustaw_pola_planu(k, dane)
     return zapisz(k)
+
+
+# --------------------------------------------------------------------------- harmonogram postów
+STANY_BEZ_FILMU = ("pomysl", "produkcja")
+POLA_PLANU = {"tor": 40, "komentarz": 300, "dzwiek_instagram": 300, "okladka": 120, "rada": 300, "czeka_na": 200}
+
+
+def ustaw_pola_planu(k, dane):
+    """Pola harmonogramu z `dane` (tylko podane; pusty tekst kasuje pole): seria, przypięty komentarz, dźwięk na
+    Instagram, klatka okładki, wskazówka, na co czekamy."""
+    for pole, maks in POLA_PLANU.items():
+        if dane.get(pole) is not None:
+            k[pole] = _tekst(dane[pole], maks)
+    return k
+
+
+def ustaw_produkcje(kid, etap=None, koniec=None, praca=None):
+    """Film powstaje: etap słowami, szacowany koniec (jak w pracach: „16:40”, „+2h”, ISO) i id pracy z `praca.py`."""
+    with _blokada:
+        k = czytaj(kid)
+        if k.get("stan") not in STANY_BEZ_FILMU:
+            raise BladHTTP(409, "Ten klip ma już film (stan „%s”)." % STANY.get(k.get("stan"), k.get("stan")))
+        p = dict(k.get("produkcja") or {})
+        if etap is not None:
+            p["etap"] = _tekst(etap, 140)
+        if koniec is not None:
+            p["koniec"] = prace.parsuj_koniec(koniec) if _tekst(koniec, 40) else None
+        if praca is not None:
+            p["praca"] = prace.sprawdz_id(praca) if _tekst(praca, 80) else None
+        k["produkcja"] = p
+        k["stan"] = "produkcja"
+        return zapisz(k)
+
+
+def podepnij_film(kid, plik, miniatura=None, bez_muzyki=None):
+    """Gotowy film (dowolna ścieżka na tym komputerze) kopiuje do `gotowe/` i podpina pod wpis harmonogramu."""
+    kid = sprawdz_id(kid)
+    k = czytaj(kid)
+    if k.get("stan") in ("wysylanie", "zaplanowany", "opublikowany"):
+        raise BladHTTP(409, "Klip jest już wysłany albo opublikowany — filmu nie podmieniam.")
+    for s in (plik, miniatura, bez_muzyki):
+        if s and not os.path.isfile(s):
+            raise BladHTTP(400, "Nie ma pliku: %s" % os.path.basename(s))
+    gotowe = os.path.join(przygotuj_katalogi(), "gotowe")
+    nowe = {}
+
+    def kopiuj(zrodlo, pole, koncowka):
+        nazwa = kid + koncowka + os.path.splitext(zrodlo)[1].lower()
+        cel = os.path.join(gotowe, nazwa)
+        shutil.copyfile(zrodlo, cel + ".nowy")                 # najpierw obok: przerwana kopia nie psuje starego filmu
+        os.replace(cel + ".nowy", cel)
+        nowe[pole] = "gotowe/" + nazwa
+
+    kopiuj(plik, "wideo", "")
+    if bez_muzyki:
+        kopiuj(bez_muzyki, "wideo_bez_muzyki", "-bez-muzyki")
+    if miniatura:
+        kopiuj(miniatura, "miniatura", "")
+    else:
+        cel = os.path.join(gotowe, kid + ".jpg")
+        kod, _, _ = rdzen.uruchom(["ffmpeg", "-v", "error", "-y", "-ss", "1", "-i", plik, "-frames:v", "1", "-vf", "scale=540:-2", cel], timeout=60)
+        if kod == 0:
+            nowe["miniatura"] = "gotowe/%s.jpg" % kid
+    kod, out, _ = rdzen.uruchom(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", plik], timeout=60)
+    try:
+        nowe["czas_s"] = round(float(out.strip()), 2) if kod == 0 else None
+    except ValueError:
+        nowe["czas_s"] = None
+    with _blokada:
+        k = czytaj(kid)
+        k.update(nowe)
+        k["montaz"] = {"stan": "gotowy", "kiedy": rdzen.teraz()}
+        k.pop("produkcja", None)
+        k["stan"] = "do_akceptacji"
+        return zapisz(k)
+
+
+def cofnij_opublikowanie(kid, platforma):
+    """Pomyłkowe „Wrzucone”: zdejmuje ręczny znacznik publikacji na tej platformie."""
+    with _blokada:
+        k = czytaj(kid)
+        pz = k.get("postiz") if isinstance(k.get("postiz"), dict) else {}
+        zostaja = [p for p in pz.get("posty") or [] if not (p.get("platforma") == platforma and p.get("recznie"))]
+        if len(zostaja) == len(pz.get("posty") or []):
+            raise BladHTTP(409, "Ten post nie ma ręcznego znacznika publikacji.")
+        pz["posty"] = zostaja
+        k["postiz"] = pz
+        if k.get("stan") == "opublikowany":
+            k["stan"] = "do_akceptacji"
+        return zapisz(k)
+
+
+def _praca_na_zywo(k):
+    """Etap i koniec produkcji: z powiązanej pracy (`praca.py etap …`), a bez niej z pól klipu."""
+    p = dict(k.get("produkcja") or {})
+    if not p:
+        return None
+    w = {"etap": p.get("etap"), "koniec": p.get("koniec"), "numer": None, "etapow": None, "stan": None}
+    if p.get("praca"):
+        try:
+            pr = prace.czytaj(p["praca"])
+        except BladHTTP:
+            pr = None
+        if pr:
+            w.update(etap=pr.get("etap") or w["etap"], koniec=pr.get("koniec_szacowany") or w["koniec"],
+                     numer=pr.get("numer"), etapow=len(pr.get("etapy") or []) or None, stan=pr.get("stan"))
+    return w
+
+
+def plan_postu(k):
+    """Wszystko, czego człowiek potrzebuje w harmonogramie bez otwierania karty klipu."""
+    bez = w_mediach(k.get("wideo_bez_muzyki"))
+    d = {pole: k.get(pole) or "" for pole in POLA_PLANU}
+    d.update(reczne=paczka_reczna(k), pomysl=k.get("pomysl") or "",
+             okladka_plik=("/api/marketing/klip/%s/miniatura?pobierz=1" % k["id"]) if k.get("miniatura") else None,
+             bez_muzyki=("/api/marketing/klip/%s/wideo?wersja=bez-muzyki&pobierz=1" % k["id"]) if bez and os.path.isfile(bez) else None)
+    return d
 
 
 def _ai(k):
@@ -450,6 +577,8 @@ def kroki_reczne(k, platforma):
     termin = k.get("termin")
     kiedy = ("Opublikuj o %s." % termin[11:16] + " (%s)" % termin[:10]) if termin else "Opublikuj w porze z planu (18:00 albo 23:00 czasu polskiego)."
     ai = _ai(k)
+    if _tekst(k.get("okladka"), 120):
+        okladka = _tekst(k.get("okladka"), 120)
     if platforma == "tiktok":
         kroki = ["Pobierz plik na telefon (przycisk „Pobierz plik”) i w TikToku wybierz + → Prześlij → ten plik.",
                  "Nie przycinaj i nie dodawaj filtrów — klip jest gotowy (1080 × 1920)."]
@@ -463,13 +592,17 @@ def kroki_reczne(k, platforma):
             kroki.append("Więcej opcji → włącz „Treści wygenerowane przez AI” (AI-generated content). Obowiązkowe przy tym klipie.")
         kroki += ["Więcej opcji → „Ujawnij treść posta” → „Twoja marka” (promujemy własną grę).",
                   "Zostaw włączone komentarze, Duet i Stitch; widoczność: Wszyscy.",
-                  kiedy,
-                  "Po publikacji skopiuj link do filmu i wklej go tutaj w polu „Link”."]
+                  kiedy]
+        if _tekst(k.get("komentarz"), 300):
+            kroki.append("Po publikacji dodaj komentarz (przycisk „Kopiuj komentarz”) i przypnij go.")
+        kroki.append("Po publikacji skopiuj link do filmu i wklej go tutaj w polu „Link”.")
         return kroki
     kroki = ["Pobierz plik na telefon i w Instagramie wybierz + → Reel → ten plik.",
              "Nie przycinaj i nie dodawaj filtrów — klip jest gotowy (1080 × 1920)."]
     audio = k.get("instagram_audio") or {}
-    if audio.get("tytul"):
+    if _tekst(k.get("dzwiek_instagram"), 300):
+        kroki.append("Dźwięk: " + _tekst(k.get("dzwiek_instagram"), 300))
+    elif audio.get("tytul"):
         kroki.append("Audio: dodaj „%s”%s i ustaw je ciszej niż dźwięk filmu." % (
             audio["tytul"], (" — " + audio["wykonawca"]) if audio.get("wykonawca") else ""))
     else:
@@ -479,7 +612,10 @@ def kroki_reczne(k, platforma):
     if ai:
         kroki.append("Ustawienia zaawansowane (albo „Więcej opcji”) → włącz etykietę AI („Dodaj etykietę AI”). Obowiązkowe przy tym klipie.")
     kroki += ["Zostaw włączone „Udostępnij też w aktualnościach”.",
-              kiedy,
+              kiedy]
+    if _tekst(k.get("komentarz"), 300):
+        kroki.append("Po publikacji dodaj komentarz (przycisk „Kopiuj komentarz”) i przypnij go.")
+    kroki += [
               "Po publikacji skopiuj link do rolki i wklej go tutaj w polu „Link”."]
     return kroki
 
@@ -491,8 +627,14 @@ def paczka_reczna(k):
             "platformy": {p: {"opis": opis_platformy(k, p), "kroki": kroki_reczne(k, p)} for p in k.get("platformy") or []}}
 
 
-def oznacz_opublikowany_recznie(kid, platforma, link, kto):
-    """Człowiek wgrał klip sam: zapisuje link i — gdy wszystkie platformy klipu są wgrane — stan „opublikowany”."""
+def _wszystkie_wrzucone(k):
+    posty = (k.get("postiz") or {}).get("posty") or []
+    return all(any(p.get("platforma") == pl and p.get("stan") == "PUBLISHED" for p in posty) for pl in k.get("platformy") or [])
+
+
+def oznacz_opublikowany_recznie(kid, platforma, link, kto, kiedy=None):
+    """Człowiek wgrał klip sam: zapisuje link i — gdy wszystkie platformy klipu są wgrane — stan „opublikowany”.
+    `kiedy` = prawdziwa data publikacji („RRRR-MM-DD GG:MM”), gdy znacznik powstaje później."""
     if platforma not in PLATFORMY:
         raise BladHTTP(400, "Nieznana platforma")
     link = _tekst(link, 400)
@@ -507,11 +649,11 @@ def oznacz_opublikowany_recznie(kid, platforma, link, kto):
         pz = k.get("postiz") if isinstance(k.get("postiz"), dict) else {}
         posty = [p for p in pz.get("posty") or [] if p.get("platforma") != platforma]
         posty.append({"platforma": platforma, "konto": None, "postId": None, "stan": "PUBLISHED", "link": link or None,
-                      "blad": None, "recznie": True, "kiedy": rdzen.teraz(), "kto": _tekst(kto, 60)})
+                      "blad": None, "recznie": True, "kiedy": _termin(kiedy) or rdzen.teraz(), "kto": _tekst(kto, 60)})
         pz.update(posty=posty, wyslano=pz.get("wyslano") or rdzen.teraz(), kto=pz.get("kto") or _tekst(kto, 60))
         k["postiz"] = pz
         k.pop("wysylka_blad", None)
-        if all(any(p.get("platforma") == pl and p.get("stan") == "PUBLISHED" for p in posty) for pl in k.get("platformy") or []):
+        if _wszystkie_wrzucone(k):
             k["stan"] = "opublikowany"
         return zapisz(k)
 
@@ -655,6 +797,24 @@ def _wersja(sciezka):
         return None
 
 
+def _w_planie(k, teraz=None):
+    """Czy klip widać w harmonogramie: robi się, czeka na zrobienie albo na datę, ma termin z ostatnich 4 dni lub później, albo
+    był opublikowany w ostatnich 4 dniach. Starsze zostają tylko w kolejce."""
+    if k.get("stan") == "odrzucony":
+        return False
+    if k.get("stan") in STANY_BEZ_FILMU or (k.get("tor") and not k.get("termin") and k.get("stan") != "opublikowany"):
+        return True                                            # gotowy na zapas: wpis z serią, jeszcze bez daty
+    granica = (teraz or datetime.datetime.now().astimezone()) - datetime.timedelta(days=4)
+    daty = [k.get("termin")] + [p.get("kiedy") for p in (k.get("postiz") or {}).get("posty") or []]
+    for d in daty:
+        try:
+            if d and datetime.datetime.fromisoformat(d) >= granica:
+                return True
+        except (TypeError, ValueError):
+            continue
+    return False
+
+
 def skrot(k):
     wid = w_mediach(k.get("wideo"))
     mini = w_mediach(k.get("miniatura"))
@@ -673,6 +833,10 @@ def skrot(k):
         "tiktok_szkic_do_zrobienia": bool(k.get("tiktok_szkic_do_zrobienia")),
         "wysylka_blad": k.get("wysylka_blad"),
         "linki": [p.get("link") for p in (k.get("postiz") or {}).get("posty") or [] if p.get("link")],
+        "posty": [{kk: p.get(kk) for kk in ("platforma", "stan", "link", "blad", "recznie", "kiedy")}
+                  for p in (k.get("postiz") or {}).get("posty") or []],
+        "produkcja": _praca_na_zywo(k) if k.get("stan") == "produkcja" else None,
+        "w_planie": _w_planie(k), "czeka": bool(k.get("czeka_na")),
     }
 
 
@@ -687,7 +851,7 @@ def _pelny(k):
     d["reczne"] = paczka_reczna(k)
     d["wyniki_reczne"] = {p: {pole: m.get(nazwa) for pole, nazwa in WYNIKI_POLA.items() if m.get(nazwa) is not None}
                           for p, m in (k.get("wyniki") or {}).items()}
-    d["posty"] = [{kk: p.get(kk) for kk in ("platforma", "stan", "link", "blad", "recznie")} for p in (k.get("postiz") or {}).get("posty") or []]
+    d.update({pole: k.get(pole) or "" for pole in POLA_PLANU})
     return d
 
 
@@ -696,7 +860,7 @@ def _get_lista(z):
     licz = {}
     for k in klipy:
         licz[k.get("stan")] = licz.get(k.get("stan"), 0) + 1
-    return {"klipy": [skrot(k) for k in klipy], "liczby": licz, "stany": STANY, "budzet": budzet(),
+    return {"klipy": [skrot(k) for k in klipy], "plan": {k["id"]: plan_postu(k) for k in klipy if _w_planie(k)}, "liczby": licz, "stany": STANY, "budzet": budzet(),
             "postiz": {"skonfigurowany": postiz.skonfigurowany()}, "katalog": katalog() if z.lokalny else None,
             "mozna_zmieniac": bool(z.lokalny or z.game_director), "lokalny": bool(z.lokalny)}
 
@@ -708,6 +872,8 @@ def _get_klip(z):
 def _plik_klipu(z, pole):
     from .http import Odp
     k = czytaj(z.params["id"])
+    if pole == "wideo" and z.q("wersja") == "bez-muzyki":
+        pole = "wideo_bez_muzyki"
     sciezka = w_mediach(k.get(pole))
     if not sciezka or not os.path.isfile(sciezka):
         raise BladHTTP(404, "Ten klip nie ma jeszcze pliku")
@@ -734,10 +900,13 @@ def _post_edycja(z):
         for pole in ("opis_tiktok", "opis_instagram"):
             if pole in d:
                 k[pole] = _tekst(d[pole], 2000)
+        ustaw_pola_planu(k, d)
         if "termin" in d:
             k["termin"] = _termin(d["termin"])
         if "platformy" in d:
             k["platformy"] = _platformy(d["platformy"])
+            if _wszystkie_wrzucone(k):                         # „tu nie wrzucamy” na ostatniej brakującej platformie
+                k["stan"] = "opublikowany"
         if "tiktok_tryb" in d:
             k["tiktok_tryb"] = "szkic" if d["tiktok_tryb"] == "szkic" else "auto"
         if "tiktok_dzwiek" in d:
@@ -850,7 +1019,7 @@ def _post_przywroc(z):
         k = czytaj(z.params["id"])
         if k.get("stan") != "odrzucony":
             raise BladHTTP(409, "Przywrócić można tylko odrzucony klip.")
-        k["stan"] = "do_akceptacji" if k.get("wideo") else "blad"
+        k["stan"] = "do_akceptacji" if k.get("wideo") else "pomysl" if (k.get("montaz") or {}).get("stan") == "brak" else "blad"
         return _pelny(zapisz(k))
 
 
@@ -874,6 +1043,8 @@ def _post_szkic_gotowy(z):
 def _post_recznie(z):
     _decydent(z)
     d = z.json or {}
+    if d.get("cofnij"):
+        return _pelny(cofnij_opublikowanie(z.params["id"], d.get("platforma")))
     return _pelny(oznacz_opublikowany_recznie(z.params["id"], d.get("platforma"), d.get("link"), z.kto))
 
 

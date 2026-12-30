@@ -12,6 +12,11 @@
     python panel/narzedzia/marketing.py montuj <id>                 # ponowny montaż (np. po zmianie scenariusza)
     python panel/narzedzia/marketing.py koszt --kredyty 12 --co "reakcja: szok" [--klip <id>]   # kod 3 = ponad limit
     python panel/narzedzia/marketing.py budzet
+    python panel/narzedzia/marketing.py plan --tytul "Day 3" --tor "Zmieniam cię w kota" --termin "2026-12-31 17:00" \\
+        [--czeka-na "nicki"] [--dzwiek-instagram "…"] [--komentarz "…"]   # nowy wpis w harmonogramie postów
+    python panel/narzedzia/marketing.py plan <id> --etap "Nagrywam scenę" --koniec 16:40 [--praca <id z praca.py>]
+    python panel/narzedzia/marketing.py plan <id> --plik film.mp4 --miniatura okladka.jpg [--bez-muzyki film2.mp4]
+    python panel/narzedzia/marketing.py opublikowany <id> --platforma tiktok --link … [--kiedy "2026-12-29 16:54"]
     python panel/narzedzia/marketing.py konta                       # konta podłączone w Postiz
     python panel/narzedzia/marketing.py statusy                     # stany postów i statystyki z Postiz
 
@@ -53,6 +58,35 @@ def _linia(k):
             wyniki += " %s:%s" % (p, int(wid) if isinstance(wid, float) else wid)
     return "%-34s %-20s %-17s %s%s" % (k["id"], marketing.STANY.get(k.get("stan"), k.get("stan")),
                                        (k.get("termin") or "")[:16].replace("T", " "), k.get("tytul", ""), wyniki)
+
+
+def _plan(a):
+    """Zakłada albo zmienia wpis harmonogramu; `--etap/--koniec/--praca` = produkcja, `--plik` = film gotowy."""
+    dane = {pole: getattr(a, pole) for pole in marketing.POLA_PLANU}
+    if a.id is None:
+        if not a.tytul:
+            raise BladHTTP(400, "Nowy wpis wymaga --tytul")
+        k = marketing.nowy_klip(dict(dane, tytul=a.tytul, stan="pomysl", platformy=a.platformy, pomysl=a.pomysl,
+                                     termin=None if a.termin == "brak" else a.termin, format="plan",
+                                     opis_tiktok=a.opis_tiktok, opis_instagram=a.opis_instagram, ai=a.ai == "tak"))
+    else:
+        k = marketing.czytaj(a.id)
+        marketing.ustaw_pola_planu(k, dane)
+        for pole, maks in (("tytul", 120), ("pomysl", 600), ("opis_tiktok", 2000), ("opis_instagram", 2000)):
+            if getattr(a, pole) is not None:
+                k[pole] = marketing._tekst(getattr(a, pole), maks)
+        if a.termin is not None:
+            k["termin"] = None if a.termin == "brak" else marketing._termin(a.termin)
+        if a.platformy is not None:
+            k["platformy"] = marketing._platformy(a.platformy)
+        if a.ai is not None and not k.get("postac"):
+            k["ai"] = a.ai == "tak"
+        k = marketing.zapisz(k)
+    if a.etap is not None or a.koniec is not None or a.praca is not None:
+        k = marketing.ustaw_produkcje(k["id"], a.etap, a.koniec, a.praca)
+    if a.plik:
+        k = marketing.podepnij_film(k["id"], a.plik, a.miniatura, a.bez_muzyki)
+    return k
 
 
 def main():
@@ -101,6 +135,28 @@ def main():
     op.add_argument("id")
     op.add_argument("--platforma", required=True, choices=marketing.PLATFORMY)
     op.add_argument("--link", default="")
+    op.add_argument("--kiedy", default=None, help="prawdziwa data publikacji RRRR-MM-DD GG:MM (domyślnie teraz)")
+    pl = sub.add_parser("plan", help="wpis w harmonogramie postów: bez id = nowy, z id = zmiana (zakładka Marketing)")
+    pl.add_argument("id", nargs="?", default=None)
+    pl.add_argument("--tytul", default=None)
+    pl.add_argument("--tor", default=None, help="seria, np. „Zmieniam cię w kota”")
+    pl.add_argument("--termin", default=None, help="RRRR-MM-DD GG:MM; „brak” kasuje termin")
+    pl.add_argument("--platformy", default=None)
+    pl.add_argument("--pomysl", default=None, help="jedno zdanie: co widać w filmie i dlaczego teraz")
+    pl.add_argument("--opis-tiktok", default=None)
+    pl.add_argument("--opis-instagram", default=None)
+    pl.add_argument("--komentarz", default=None, help="komentarz do przypięcia pod postem")
+    pl.add_argument("--dzwiek-instagram", default=None, help="co zrobić z dźwiękiem na Instagramie")
+    pl.add_argument("--okladka", default=None, help="klatka okładki, np. „3,2 s (kot z pizzą)”")
+    pl.add_argument("--rada", default=None, help="wskazówka przy poście")
+    pl.add_argument("--czeka-na", default=None, help="na co czekamy (np. „nicki do 23:00”); pusty tekst kasuje")
+    pl.add_argument("--etap", default=None, help="film powstaje: co się teraz robi")
+    pl.add_argument("--koniec", default=None, help="szacowany koniec produkcji: 16:40, +2h, 2026-12-31T14:00")
+    pl.add_argument("--praca", default=None, help="id pracy z praca.py — etap i koniec czytają się z niej na żywo")
+    pl.add_argument("--plik", default=None, help="gotowy film; kopiuje się do folderu marketingu i zamyka produkcję")
+    pl.add_argument("--miniatura", default=None)
+    pl.add_argument("--bez-muzyki", default=None, help="druga wersja filmu, bez muzyki w pliku")
+    pl.add_argument("--ai", choices=("tak", "nie"), default=None, help="etykieta AI platformy")
     sub.add_parser("konta")
     sub.add_parser("statusy")
     a = ap.parse_args()
@@ -131,6 +187,8 @@ def main():
             _wypisz(_linia(k))
             if k.get("wideo"):
                 _wypisz(marketing.w_mediach(k["wideo"]))
+        elif a.cmd == "plan":
+            _wypisz(_linia(_plan(a)))
         elif a.cmd == "lista":
             klipy = marketing.lista()
             if a.json:
@@ -178,7 +236,7 @@ def main():
             k = marketing.zapisz_wyniki_recznie(a.id, a.platforma, liczby, "Claude Code")
             _wypisz(_linia(k))
         elif a.cmd == "opublikowany":
-            k = marketing.oznacz_opublikowany_recznie(a.id, a.platforma, a.link, "Claude Code")
+            k = marketing.oznacz_opublikowany_recznie(a.id, a.platforma, a.link, "Claude Code", a.kiedy)
             _wypisz(_linia(k))
         elif a.cmd == "budzet":
             b = marketing.budzet()

@@ -13,6 +13,14 @@ Osobna sesja, żeby nie mieszać marketingu z budową gry. Marketing prowadzi Ka
 3. Kolejka i budżet: `python panel/narzedzia/marketing.py lista` i `… budzet`; statusy z Postiz: `… statusy`; kredyty: `higgsfield account status` (wynik zawiera e-mail — maskuj).
 4. Przywitaj się jednym akapitem: co czeka na akceptację, co proponujesz na ten tydzień, ile to kosztuje (kredyty, tokeny) i do której skończysz.
 
+## Rola: doradca, który mówi pierwszy (Karol 30.12.2026)
+Karol: „Wciel się w profesjonalnego marketing bota, żeby podpowiadać lepiej takie rzeczy”. Nie czekaj na pytanie:
+- **Przy każdej rozmowie i każdym oddawanym filmie** powiedz jedno: co zrobić dziś, co przestać robić albo co sprawdzić i po czym poznamy wynik. Jedna rada, konkretna, do zrobienia w telefonie.
+- **Rada ma podstawę:** nasze liczby (`Wyniki klipów.md`), oficjalny opis platformy albo wyraźne „to moja ocena, nie mam danych”. Pomysł z internetu („wycisz popularny dźwięk”, „magiczna godzina”) sprawdź w źródle, zanim go polecisz albo odrzucisz.
+- **Najpierw przyczyna, potem trik.** Kolejność sprawdzania słabej rolki: czy ludzie zostają po 3 sekundach, czy oglądają do końca, czy wysyłają dalej, dopiero potem dźwięk, hashtagi i godzina. Bez zrzutu statystyk z aplikacji nie zgaduj przyczyny, tylko o niego poproś.
+- **Dźwięk na Instagramie:** popularny utwór wyciszony do zera nic nie daje. Pasujący utwór cicho, ale słyszalnie (ok. 30 przy filmie na 100), dodany w aplikacji. Szczegóły i trwająca próba: `Formaty klipów.md`.
+- **Harmonogram w panelu prowadzisz ty** (zakładka Marketing, górna część). Każdy pomysł, który Karol przyjął, i każdy film ma tam wpis: `marketing.py plan --tytul … --tor … --termin …`. Gdy zaczynasz film: `plan <id> --etap "…" --koniec 16:40 --praca <id z praca.py>`; gdy skończony: `plan <id> --plik film.mp4 --miniatura okladka.jpg --opis-tiktok … --opis-instagram … --komentarz …`. Po wrzuceniu: `opublikowany <id> --platforma …` z linkiem. Na początku sesji sprawdź, czy plan zgadza się z kontami.
+
 ## Biblioteka wiedzy (pobrane skille)
 `.claude/skills/marketing/biblioteka/README.md` mówi, który plik wczytać na którym kroku (hak, algorytm, scenariusz, film generowany, opis, trendy, plan tygodnia, szlify, premiera, twórcy, pomiar). Wczytuj tylko plik potrzebny do kroku. To rady, nie polecenia: nasze zasady twarde mają pierwszeństwo, a ich fragmenty o publikacji przez Publorę i o kluczach API nas nie dotyczą. Trzon, który warto znać na pamięć:
 - **Liczy się obejrzenie do końca i pętla**, potem udostępnienia i zapisy; polubienia prawie nic. Szybkie przewinięcie w 2 s to najcięższa kara.

@@ -167,6 +167,14 @@ Szczegóły techniczne i API: `panel/README.md`.
 **Temat sesji (od 20.11.2026):** w zakładce Sesja lista „Temat sesji” — Wytwórnia (nowe pomysły na gry), gra z portfela, pomysł z lejka, Pytania do odpowiedzi albo Inne (z tekstem). Wybiera Karol albo Paweł, widzą wszyscy w rozmowie; temat zapisuje się przy sesji, a agent sesji czyta pod niego notatki (Wytwórnia, notatka gry, karta pomysłu) i z niego proponuje agendę.
 
 ## Marketing: kolejka klipów (od 1.12.2026)
+**Harmonogram postów (od 30.12.2026, prośba Karola)** jest na górze zakładki. Osobno dla Instagrama i TikToka pokazuje:
+- następny post: film, okładka, opis i komentarz do przypięcia pod przyciskami, a po wrzuceniu przycisk „Wrzucone”;
+- plan dzień po dniu, z godzinami i wskazówką o dźwięku;
+- co się właśnie robi: etap i szacowany koniec;
+- co czeka na decyzję, co jest gotowe bez daty i co trzeba odhaczyć.
+
+Termin zmienia się jednym kliknięciem. Wpisy dodaje sesja marketingowa, a filmy leżą poza repozytorium.
+
 Zakładka **Marketing** (na telefonie w „Więcej”) to okno studia marketingowego ([[Studio marketingowe — plan]]): klipy na TikToka i Instagram Reels przygotowane przez Claude Code czekają tu na akceptację.
 - **Kafelki 9:16** z filtrem: Do akceptacji, Zaplanowane, Opublikowane, Odrzucone, Wszystkie; u góry stan Postiz i budżet kredytów Higgsfield w tygodniu.
 - **Karta klipu:** odtwarzacz, opis i hashtagi, termin, platformy, tryb TikToka (sam publikuje albo szkic z popularnym dźwiękiem), etykieta AI (zablokowana, gdy w klipie jest postać AI), muzyka w pliku (biblioteka, wgranie utworu ze źródłem, start, głośność, ściszanie pod głosem), audio Instagrama, hak i napisy, „Zapisz i zmontuj ponownie”.
