@@ -16,11 +16,11 @@ tags: [produkcja, zadania]
 - [x] Ulepszarka pokazuje te same liczby co karta przedmiotu (zgłoszenie Pawła) · agent Pawła · #gra/bc · ✅ 2026-12-26
 - [x] **Wspólna grupa Roblox i przeniesienie gry (27.12 rano, przed otwarciem)** · Paweł i Karol, prowadzi agent Karola · #wysoki · #gra/bc · [[Wspólna grupa Roblox — instrukcja krok po kroku]] · ✅ 2026-12-27 19:12
 - [ ] **CatCraftia po otwarciu (publiczna od 27.12, 22:04): co zostało ludziom** · #wysoki · #gra/bc
-  - [ ] Wejście ze zwykłego konta 16+ spoza zespołu: czy wpuszcza, czy gra muzyka, czy rusza samouczek · Karol · #gra/bc
+  - [x] Wejście ze zwykłego konta 16+ spoza zespołu: czy wpuszcza, czy gra muzyka, czy rusza samouczek · Karol · #gra/bc · ✅ 2026-12-30 (dane Roblox: 28–29.12 weszło 15 osób z reklamy, także z telefonów; z 31 nowych graczy 8 skończyło samouczek; muzyki nikt osobno nie potwierdził)
   - [x] Zdjęcia 1–7 i film (28 s) na stronie gry: Konfiguracje → Miejsca → CatCraftia → Miniatury (zakładka strony z informacjami) i Filmy · Karol albo Paweł · #gra/bc · ✅ 2026-12-27 (Karol; 8 zdjęć widać publicznie, film czeka na sprawdzenie Robloxa, do 48 h)
   - [ ] Podział zarobków w grupie: Finanse → Wypłaty → Projekty → CatCraftia · Paweł albo Karol · #gra/bc · [[Pytania otwarte]] #31 · 27.12: Roblox jeszcze blokuje wypłaty nowej grupy, więc Robuxy zbierają się na jej koncie; sprawdzić ponownie ok. 10.01.2027
   - [x] Reklama w Menedżerze reklam, cel „Roblox Kids and Select”, 30 USD na całość, 27.12 godz. 23:30 – 1.01 rano · Karol · #gra/bc · ✅ 2026-12-27
-  - [ ] 30.12–1.01: sprawdzić koszt wejścia z reklamy, czas gry i postęp do setki graczy; potem decyzja, czy dołożyć pieniędzy · agent: Karol · #gra/bc
+  - [ ] 30.12–1.01: sprawdzić koszt wejścia z reklamy, czas gry i postęp do setki graczy; potem decyzja, czy dołożyć pieniędzy · agent: Karol · #gra/bc · odczyt 30.12, 15:20: ok. 17 z 30 USD, liczby w [[Dziennik zmian]]; ostatni odczyt po końcu kampanii 1.01
   - [ ] 100 zaangażowanych graczy 16+, potem gra otwiera się dla młodszych; postęp: Ustawienia publikacji → Zarządzaj odbiorcami · #gra/bc
 - [ ] **Ostatnie poprawki przed premierą (Karol 26.12, 20:45)** · agent Karola · #wysoki · #gra/bc
   - [x] Pokaz z dźwiękiem po każdym zakupie, „WEAR IT ALL!” przy secie i STARTER PACK (D-356) — w Studio · #gra/bc · ✅ 2026-12-26

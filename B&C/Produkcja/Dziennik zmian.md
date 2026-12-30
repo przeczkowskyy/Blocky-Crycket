@@ -6,6 +6,19 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-30 23:19 · Claude Code u Karola (CatCraftia: pierwsza opinia gracza, lejek i reklama)
+- **Opinia gracza spoza zespołu** (rozmowa Karola na czacie Roblox, 30.12 wieczorem; bez nazwy gracza):
+  - gra wciąga, działa płynnie, jest zrozumiała i dobrze wyważona, a samouczek minął szybko;
+  - chce pomijać animacje kucia i kupowania amuletów oraz kuć wiele sztuk naraz;
+  - nie wie, czy klasę i rasę można później zmienić;
+  - nagrody dzienne go nie kuszą, wolałby coś unikatowego trzeciego dnia;
+  - pyta o grę we dwoje lub troje i o PvP.
+- **Karol o PvP:** dojdzie razem z gildiami, a do tego potrzeba więcej graczy. Zapisane w [[Arena (PvP)]], status bez zmian (propozycja).
+- **Gdzie odpadają nowi gracze** (31 osób od startu reklamy do 30.12, 15:20): wczytanie 28, klasa 24, rasa 23, brama 16, pierwsza walka 15, kuźnia 10, ulepszenie i koniec samouczka 8. Najwięcej osób znika przed pierwszą walką. Błędów skryptów nie było.
+- **Reklama do 30.12, 15:20:** wydane ok. 17 z 30 USD. Ze strony gry do gry weszło 6 ze 128 osób z reklamy 28.12 i ok. 9 z 90 dnia 29.12. Telefony: 2 z 76, potem 8 z ok. 58.
+- **Propozycja agenta, czeka na odpowiedź Karola:** klasa i rasa na jednym ekranie z gotowym kotem, szybsza droga do pierwszej walki, skracanie animacji kuźni i amuletów, unikatowa nagroda trzeciego dnia. Nic z tego nie jest zaczęte.
+- **Notatki:** [[Arena (PvP)]], [[Zadania]].
+
 ## 2026-12-30 21:45 · Claude Code u Karola (marketing: dwa filmy z 30.12 i liczby po 48 godzinach)
 - **Wgrane przez Karola 30.12:** Day 2 (17:12) i Odcinek 2 Pawła (17:17), oba z etykietą AI.
 - **Po 48 godzinach:** odcinek 5 serialu ma 109 wyświetleń, film o końcu świata 85. Od odcinka 4 wszystkie filmy stają na 75–110, więc przyczyny szukamy w statystykach konta, a nie w pojedynczym filmie.
