@@ -6,6 +6,10 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-30 15:25 · Claude Code u Karola (marketing: do CatCraftii wchodzą osoby spoza zespołu)
+- **Potwierdzone danymi Robloxa** (odczyt sesji budującej grę): 28 i 29 grudnia z reklamy weszło do gry 15 osób, także z telefonów, a część przeszła cały samouczek. Można dopisać „play free on Roblox” w opisach profili i w przypiętych komentarzach; zrobi to Karol.
+- **Pliki:** [[Dzień premiery — kroki marketingu (propozycja)]].
+
 ## 2026-12-30 12:55 · Claude Code u Karola (panel: harmonogram postów, rada o dźwięku na Instagramie)
 - **Prośba Karola:** w zakładce Marketing ma być widać, co i kiedy wrzucamy na Instagram i co się robi do kolejki. Harmonogram jest na górze zakładki, osobno dla Instagrama i TikToka, i ma już plan do 5.01.
 - **Dźwięk na Instagramie:** popularny utwór wyciszony do zera nic nie daje. Zamiast tego próba na dwóch krótkich filmach: popularny utwór cicho, ale słyszalny. Szczegóły w [[Formaty klipów]].

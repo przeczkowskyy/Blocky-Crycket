@@ -9,7 +9,7 @@ tags: [marketing, premiera, plan]
 > Jedna lista na dzień, w którym CatCraftia staje się publiczna: **27.12.2026 wieczorem** (Karol na czacie o 20:53: „Gre publikujemy dzisija”; plan z 25.12 mówił o 26.12). Zbiera kroki rozrzucone dotąd po pięciu notatkach. Główny film dnia to **reklama „OUT NOW — One Hit” z prawdziwych nagrań gry** (gotowa 26.12 rano, po południu druga wersja po uwagach Karola). Agent poleca kupić promocję na nią, a nie na odcinek serialu. Kopia listy do odhaczania na telefonie leży w folderze filmów Karola („DZIEŃ PREMIERY - kroki.txt”).
 
 > [!success] Gra jest publiczna od 27.12.2026, 22:04
-> Strona gry odpowiada publicznie, właścicielem jest grupa, a ocena to „Mild, 16+” (sprawdzone w publicznych danych Roblox o 22:06). **Niepotwierdzone:** wejście ze zwykłego konta spoza zespołu. Na razie wchodzą tylko gracze 16+ ze sprawdzonym wiekiem, dlatego teksty mówią „16+ for now”.
+> Strona gry odpowiada publicznie, właścicielem jest grupa, a ocena to „Mild, 16+” (sprawdzone w publicznych danych Roblox o 22:06). **Potwierdzone 30.12:** osoby spoza zespołu wchodzą do gry; według danych Robloxa 28 i 29 grudnia z samej reklamy weszło 15 osób, także z telefonów (odczyt sesji budującej grę). Na razie wchodzą tylko gracze 16+ ze sprawdzonym wiekiem, dlatego teksty mówią „16+ for now”.
 
 ## Przed otwarciem gry
 - [x] wspólna grupa, przeniesienie gry, ocena treści i otwarcie (27.12, 22:04; [[Wspólna grupa Roblox — instrukcja krok po kroku]]). Link do gry się nie zmienił, więc gotowe teksty zostają
