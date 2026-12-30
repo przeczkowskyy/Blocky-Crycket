@@ -6,6 +6,12 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-30 21:45 · Claude Code u Karola (marketing: dwa filmy z 30.12 i liczby po 48 godzinach)
+- **Wgrane przez Karola 30.12:** Day 2 (17:12) i Odcinek 2 Pawła (17:17), oba z etykietą AI.
+- **Po 48 godzinach:** odcinek 5 serialu ma 109 wyświetleń, film o końcu świata 85. Od odcinka 4 wszystkie filmy stają na 75–110, więc przyczyny szukamy w statystykach konta, a nie w pojedynczym filmie.
+- **Reklama „OUT NOW: One Hit”** ma proponowany termin 31.12 o 21:00.
+- **Pliki:** [[Wyniki klipów]].
+
 ## 2026-12-30 21:25 · Claude Code u Karola (Blocky Paws: poprawki po graniu Karola i złomowisko)
 - **Zlecenie Karola** (głosówka po graniu, 30.12 ok. 16:40): poprawić mapę, przejścia, lekcję, pismo, filmiki, bossów i ekran startowy, dodać muzykę, ustawienia i animację wyjazdu, rozbudować kanały i spróbować nowej krainy.
 - **W grze (wersja 37, miejsce prywatne):** wszystkie punkty z głosówki oraz druga kraina, złomowisko z bossem Brutusem. Lista zmian jest w [[Blocky Paws]].
