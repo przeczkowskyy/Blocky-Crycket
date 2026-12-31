@@ -2,23 +2,8 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2026-12-31T01:30:43+01:00",
+ "aktualizacja": "2026-12-31T01:52:06+01:00",
  "prace": [
-  {
-   "id": "blocky-paws-3",
-   "tytul": "Blocky Paws: wspólna gra 2-4 koty, publikacja",
-   "stan": "w_toku",
-   "etap": "Dwa nowe place zlomowiska: kod bez Studia do ok. 01:20, potem proby",
-   "start": "2026-12-30T23:23:11+01:00",
-   "koniec_szacowany": "2026-12-31T03:30:00+01:00",
-   "aktualizacja": "2026-12-31T00:35:10+01:00",
-   "obszary": [
-    "studio:BlockyPaws",
-    "B&C/Wytwórnia/Pomysły/Blocky Paws*.md"
-   ],
-   "kto": "Claude (Karol)",
-   "komputer": "3f925810"
-  },
   {
    "id": "serial-odcinek-6",
    "tytul": "Serial: odcinek 6",
