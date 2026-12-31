@@ -8,6 +8,7 @@ local RunService = game:GetService("RunService")
 local SoundService = game:GetService("SoundService")
 local Debris = game:GetService("Debris")
 local RS = game:GetService("ReplicatedStorage")
+local UIS = game:GetService("UserInputService") -- Karol 30.12 (zadanie: skracanie animacji)
 local TextService = game:GetService("TextService") -- Karol 18.12 (zadanie: tabela „?” na telefonie): wysokość opisów
 
 local Icons = require(RS:WaitForChild("Shared"):WaitForChild("SkillTreeIcons"))
@@ -113,7 +114,86 @@ M.CZAS_BEBNA = 3.3
 local okKino, Kino = pcall(function()
 	return require(script.Parent:WaitForChild("KinoLosowania", 10)) :: any
 end)
+-- Karol 30.12 (zadanie: skracanie animacji): dotknięcie ekranu, Spacja, Enter albo A na padzie skraca scenkę. W poradniku pierwsza
+-- scenka każdego rodzaju gra w całości; później i po poradniku można skrócić każdą.
+local widziane: { [string]: boolean } = {}
+function M.wolnoSkrocic(rodzaj: string): boolean
+	return widziane[rodzaj] == true or game:GetService("Players").LocalPlayer:GetAttribute("PoradnikTrwa") ~= true
+end
+-- Zwraca { wcisniety, czekaj(s, najmniej), koniec() }: czekaj trwa s sekund, a po dotknięciu tylko tyle, żeby od początku
+-- czekania minęło `najmniej`; koniec() zdejmuje warstwę dotyku i napis.
+function M.skrot(warstwa: GuiObject, rodzaj: string): any
+	local s: any = { wcisniety = false }
+	local polaczenie: RBXScriptConnection? = nil
+	local b: TextButton? = nil
+	function s.czekaj(czas: number, najmniej: number)
+		local t0 = os.clock()
+		while os.clock() - t0 < (if s.wcisniety then math.min(najmniej, czas) else czas) do
+			task.wait()
+		end
+	end
+	function s.koniec()
+		if polaczenie then
+			polaczenie:Disconnect()
+			polaczenie = nil
+		end
+		if b then
+			b:Destroy()
+			b = nil
+		end
+	end
+	if not M.wolnoSkrocic(rodzaj) then
+		return s
+	end
+	local od = os.clock() + 0.35 -- drugie szybkie dotknięcie przycisku FORGE nie skraca scenki
+	local napis: TextLabel
+	local function skroc()
+		if s.wcisniety or os.clock() < od then
+			return
+		end
+		s.wcisniety = true
+		napis.Visible = false
+	end
+	local guzik = new("TextButton", { Name = "Skrot", Text = "", AutoButtonColor = false, Selectable = false, BackgroundTransparency = 1,
+		Size = UDim2.fromScale(1, 1), ZIndex = 58 }, warstwa)
+	guzik:SetAttribute("BezDzwieku", true)
+	b = guzik
+	napis = label(guzik, "TAP TO SKIP", { Name = "Napis", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.957),
+		Size = UDim2.fromScale(0.4, 0.05), TextColor3 = M.GOLD, ZIndex = 59 }, 3)
+	new("UISizeConstraint", { MinSize = Vector2.new(0, 18) }, napis)
+	-- napis w środku dolnego pasa kinowego; gdy warstwa kończy się wyżej (telefon: pasek gestów) — tuż nad pasem
+	local function ustawNapis()
+		local pg = game:GetService("Players").LocalPlayer:FindFirstChildOfClass("PlayerGui")
+		local kino = pg and pg:FindFirstChild("KinoPasy")
+		local wys = warstwa.AbsoluteSize.Y
+		if not (kino and kino:IsA("ScreenGui")) or wys <= 0 or not napis.Parent then
+			return
+		end
+		local dol = kino.AbsolutePosition.Y + kino.AbsoluteSize.Y
+		local pas, pol = kino.AbsoluteSize.Y * 0.085, math.max(18, wys * 0.05) * 0.54 + 3
+		local y = dol - pas / 2
+		if y + pol > warstwa.AbsolutePosition.Y + wys then
+			y = dol - pas - pol - 4
+		end
+		napis.Position = UDim2.fromScale(0.5, (y - warstwa.AbsolutePosition.Y) / wys)
+	end
+	ustawNapis()
+	task.delay(0.15, ustawNapis)
+	task.delay(0.6, ustawNapis)
+	TS:Create(new("UIScale", {}, napis), TweenInfo.new(0.7, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut, -1, true), { Scale = 1.08 }):Play()
+	guzik.Activated:Connect(skroc)
+	polaczenie = UIS.InputBegan:Connect(function(io)
+		if io.KeyCode == Enum.KeyCode.Space or io.KeyCode == Enum.KeyCode.Return or io.KeyCode == Enum.KeyCode.ButtonA then
+			skroc()
+		end
+	end)
+	return s
+end
+
 function M.scenka(etap: string, rodzaj: string, dane: any?)
+	if etap == "koniec" then
+		widziane[rodzaj] = true
+	end
 	if okKino and type(Kino) == "table" and type(Kino[etap]) == "function" then
 		local ok, blad = pcall(Kino[etap], rodzaj, dane)
 		if not ok then
@@ -140,6 +220,7 @@ end
 -- pola = { { tekst, kolor, ikona? } }; wynik = indeks pola, na którym bęben staje (podaje go dostawca danych).
 -- ramka: ignorowana (zgodność ze starym wywołaniem) — rama jest zawsze z CandyKit.
 -- opcje.scenka = true: bez przyciemnienia, bęben przy krawędzi ekranu (atrybuty BebenStrona, BebenWysokosc).
+-- opcje.skrot (M.skrot): po dotknięciu bęben dojeżdża do wyniku w 0,25 s (Karol 30.12 (zadanie: skracanie animacji)).
 local OKNO_BEBNA = { 96 / 1024, 101 / 427, 928 / 1024, 305 / 427 } -- granatowe okno w ramie bębna (ułamki obrazu)
 local KROK, KAFEL = 0.9, 0.78 -- odstęp kolejnych pigułek i ich wysokość w ułamkach wysokości okna taśmy
 function M.beben(warstwa: GuiObject, _ramka: any, pola: { any }, wynik: number, onDone: () -> (), opcje: any?)
@@ -205,8 +286,14 @@ function M.beben(warstwa: GuiObject, _ramka: any, pola: { any }, wynik: number, 
 	local t0 = os.clock()
 	local last = 1
 	local conn
+	local skrot = opcje and opcje.skrot
+	local szybko: any = nil
 	conn = RunService.RenderStepped:Connect(function()
 		local u = math.clamp((os.clock() - t0) / T, 0, 1)
+		if skrot and skrot.wcisniety then
+			szybko = szybko or { t = os.clock(), u = u }
+			u = math.min(1, szybko.u + (1 - szybko.u) * (os.clock() - szybko.t) / 0.25)
+		end
 		local e = 1 - (1 - u) ^ 4
 		local y = yEnd * e
 		strip.Position = UDim2.fromScale(0, y)
@@ -220,7 +307,7 @@ function M.beben(warstwa: GuiObject, _ramka: any, pola: { any }, wynik: number, 
 			local sc = new("UIScale", { Scale = 1.2 }, cells[wynik])
 			TS:Create(sc, POP, { Scale = 1 }):Play()
 			M.sound("shine", 0.5, 1.1)
-			task.delay(0.75, function()
+			task.delay(if szybko then 0.2 else 0.75, function()
 				onDone()
 				TS:Create(hsc, TweenInfo.new(0.15), { Scale = 0.7 }):Play()
 				TS:Create(dim, TweenInfo.new(0.15), { BackgroundTransparency = 1 }):Play()

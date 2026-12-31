@@ -52,8 +52,9 @@ gracza: Rybki → 0, Diamenty → 0 (także łup ze slime'a, Diamenty za poziom 
   wolno. Kod promocyjny w trakcie poradnika jest odrzucany i zostaje niezużyty (`src/server/Opcje`).
 - Wynik widać w atrybucie kontenera `OstatnieZerowanie`; sprawdza to punkt P13b próby Play.
 
-**Start dopiero przy królu (D-292):** na starcie poradnik nie przenosi gracza pod króla (stał w zasięgu scenki bramy,
-więc scenka ruszała sama) — tylko obraca postać przodem do króla (`skok.krol_obrot`, bez zasłony); „!” nad królem,
+**Start przed królem (Karol 30.12.2026, krótsza droga do pierwszej walki):** poradnik przenosi gracza ok. 16 st przed króla
+(`skok.krol_przed`), czyli poza zasięg scenki bramy (11 st). Gracz widzi króla i sam robi do niego kilka kroków, więc zasada
+D-292 zostaje. Od 16.12 do 30.12 była tylko zmiana kierunku patrzenia (`skok.krol_obrot`) i ok. 55 st marszu. „!” nad królem,
 linijka celu „TALK TO THE KING”. ~~Plansza petów idzie sama (D-292)~~ — od 17.12.2026 zamiast planszy kursor w oknie
 petów (wyżej). **Król przy portalu** (D-292, `KrolPortalu.client.luau`,
 osobny skrypt w kontenerze — zostaje po końcu poradnika): gracz z Forest Gem (`GemLasu`) i zamkniętym portalem widzi

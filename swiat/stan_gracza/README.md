@@ -276,7 +276,7 @@ liście (bez wpisu łup dostaje odmowę `zle_zrodlo`). Krainy tokenów (`TokenyK
 5. **Tablica próby walki (`TestWalki2`) bez nagród** — to piaskownica (dowolna klasa i poziom 1/5/10).
 6. **Broń i pancerz z przedmiotów** ze wzoru dla poziomu; ekwipunek z okna Pawła (dziś tylko po stronie klienta)
    i drzewko (`ST_*`) do walki nie wchodzą.
-7. **Przed wyborem klasy** statystyki to rozkład Wojownika; zmiana klasy w trakcie gry (ChooseClass na to pozwala)
+7. **Przed wyborem klasy** statystyki to rozkład Wojownika; zmiana klasy w trakcie gry (od 30.12.2026 tylko w Studio)
    przelicza rozkład, trening i „+” zostają.
 8. **Gemy z łupu** dopisują się do testowych 1000 z `PlayerStatsDefaults`.
 9. **Rozkłady klas (18.11.2026: robocza decyzja Karola z pytania 56 — odpowiedź „b”, czeka na potwierdzenie Pawła):**
@@ -523,8 +523,8 @@ klasy i ją zmienić, a drzewko umiejętności się nie zapisuje. Lista bez zmia
 1. **`src/client/ClassSelectClient`:** czekać na `StanGraczaWczytany ~= false`, zanim pokaże wybór klasy, i nie
    pokazywać go, gdy `Class` wróci z zapisu. Inaczej powracający gracz zobaczy ekran klasy i może ją zmienić (wyścig
    z wczytaniem).
-2. **`src/server/ClassSelect.server.luau`:** przyjmować `ChooseClass` tylko wtedy, gdy `Class` jest pusty (D-081: klasę
-   wybiera się raz). Dziś klasę można zmienić w każdej chwili, a po włączeniu zapisu zmiana byłaby trwała.
+2. ~~**`src/server/ClassSelect.server.luau`:** przyjmować `ChooseClass` tylko wtedy, gdy `Class` jest pusty~~ — zrobione
+   30.12.2026 (D-081: klasę i rasę wybiera się raz; wyjątek: kupiona rasa premium; w Studio zmiana jest wolna dla prób).
 3. ~~**`src/server/SkillTree.server.luau`:** zakupy drzewka zapisywać przez `Sygnaly/DanePakietu`~~ — zrobione
    (pakiet `drzewko`, 30.11.2026).
 3a. **(5.12.2026) `src/server/SkillSloty.server.luau`, funkcja `stan` (ok. w. 74–84):** nie czyścić wyboru slotów, póki
@@ -551,7 +551,6 @@ klasy i ją zmienić, a drzewko umiejętności się nie zapisuje. Lista bez zmia
   cofa zmianę (rozwiązanie tymczasowe, jego plików nie zmieniamy). Docelowo „+” powinien zapytać stan gracza wprost
   (np. sygnał po stronie serwera) i nie dodawać punktu, gdy puli brak; okno może pokazywać atrybut `PunktyDoRozdania`.
 - `ClassData.stats` steruje teraz balansem walki, nie tylko paskami ekranu wyboru.
-- `ChooseClass` przyjmuje zmianę klasy w każdej chwili, a D-081 mówi o wyborze tylko przy pierwszym wejściu.
 - Drzewko: premie `ST_*` nadal nic nie zmieniają w walce; gałąź gracza ma korzeń „WARRIOR” dla każdej klasy.
 - Pod przyszły zapis: `ClassSelectClient` sprawdza `Class` raz, od razu na starcie (wczytanie profilu będzie
   asynchroniczne), a `SkillTree` liczy `ST_*` tylko przy starcie i przy zakupie.

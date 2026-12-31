@@ -525,7 +525,7 @@ function K.graj(D, b, krol, opcje)
 		end
 	end
 	local wynik = false
-	-- SKIP (15.12.2026): tylko gdy gracz scenkę już widział (KlientBramy: atrybut D.atrybuty.widzial)
+	-- SKIP (15.12.2026): gdy pozwala KlientBramy; od 30.12 także przy pierwszym oglądaniu (dane krol.pomin_zawsze)
 	local wolnoPominac = opcje.pominiecie == true
 	local biez = { pomin = false, wolno = wolnoPominac, przycisk = nil }
 	biezaca = biez
@@ -645,7 +645,7 @@ function K.graj(D, b, krol, opcje)
 		stan.patrz = P + UP * 2
 		stan.prosil = true
 		task.spawn(opcje.prosOKlucz)
-		pauza(1.25)
+		pauza(0.8) -- Karol 30.12 (zadanie: krótszy start): dotąd 1,25
 		-- 5. bieg pod kłódkę
 		etap(kont, "marsz")
 		ruch:oddaj()
@@ -828,7 +828,7 @@ function K.graj(D, b, krol, opcje)
 		RigNpc.graj(u, "powitanie", 0.2)
 		ruch:graj("machanie", 0.15)
 		S.dymek(D, u.kosci[RIG.glowa], D.teksty.krol_pa, ZIELONY, 3.4 * KR.skala, 1.4, 5)
-		pauza(1.45)
+		pauza(1) -- dotąd 1,45
 		etap(kont, "znika")
 		S.dzwiek(D, "znika")
 		S.dzwiek(D, "blysk")
@@ -862,7 +862,7 @@ function K.graj(D, b, krol, opcje)
 		krol.wykrzyknik.Enabled = false
 		krol.imie.Enabled = false
 		ruch:oddaj()
-		pauza(0.55)
+		pauza(0.3) -- dotąd 0,55
 		wynik = true
 	end)
 	local pominieta = biez.pomin

@@ -55,9 +55,12 @@ USTAWIENIA = {
         "widac_z": 160.0, "rusza_z": 60.0, "imie": "King Acorn", "rola": "Forest Gate",
         "lot_klucza_s": 0.8, "wysokosc_lotu": 4.2,
         # 14.12.2026 (D-274, poradnik v2 Karola): ujęcie ze zdaniem o porwanej kotce przed „TAKE THIS KEY!”
-        "kotka_s": 3.4,
+        # 30.12.2026 (Karol: krótszy start): 3,4 → 2,8 s
+        "kotka_s": 2.8,
         # 15.12.2026 (Karol, telefon): przy drugim i kolejnym oglądaniu przycisk SKIP (po pomin_od_s od startu scenki);
         # wysokość: ułamek obszaru bezpiecznego, nie mniej niż 44 pkt (cel dotyku), nie więcej niż pomin_maks_pkt
+        # 30.12.2026 (Karol): SKIP od pierwszego oglądania (pomin_zawsze); klucz i otwarta brama jak po całej scence
+        "pomin_zawsze": True,
         "pomin_od_s": 0.6, "pomin_wys": 0.11, "pomin_maks_pkt": 64.0,
     },
     # modele z Blendera (swiat/postacie/klucze_bram.py → ReplicatedStorage/KluczeBram); bez nich — klocki jak dawniej

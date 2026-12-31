@@ -546,6 +546,8 @@ local function podepnijOkna(e)
 		kontener:SetAttribute("OstatniSygnalOkna", tostring(co) .. ":" .. tostring(rodzaj))
 		if co == "start" then
 			startLokalny(rodzaj, dane)
+		elseif co == "wynik" and type(dane) == "table" and dane.skrocone == true and trwa[rodzaj] then
+			trwa[rodzaj].koniec() -- Karol 30.12 (zadanie: skracanie animacji): gracz skrócił scenkę — bez spóźnionych iskier i dźwięku
 		end
 	end)
 	return true

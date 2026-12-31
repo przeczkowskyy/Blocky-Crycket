@@ -1,0 +1,20 @@
+{
+ "id": "r-20261231-013004-702c",
+ "tytul": "CatCraftia: krótszy start i pomijanie animacji (w Studio, bez publikacji)",
+ "opis_md": "**W Studio, jeszcze nie u graczy.** Karol 30.12: „nie publikujemy jeszcze - zrobimy większą aktualizacje”.\n\n**Co się zmieniło**\n- Klasa i rasa są na jednym ekranie. Kot stoi od razu gotowy, wystarczy PLAY.\n- Gracz zaczyna tuż przed królem, a scenę klucza może pominąć od pierwszego razu.\n- W kuźni, przy zaklinaniu i sakwach pierwsza animacja w samouczku gra w całości, a każdą następną skraca dotknięcie. Szanse się nie zmieniają.\n- Klasę i rasę serwer przyjmuje tylko raz. Wcześniej przerobiony klient mógł je zmieniać za darmo.\n\n**Sprawdzone w Play:** komputer 9/9, telefon Galaxy A06 (symulator) 9/9, scena króla 13/13, samouczek do pierwszej walki 8/8. Dalszej części samouczka nie sprawdzano ponownie.\n\n**Do obejrzenia:** korona na trzeci dzień nagród (drugi obraz). To sam model, w grze jej nie ma. Wybór jest w pytaniu 303.\n\n**Do Pawła**\n- W Studio brakuje Twoich kolorów 34 zestawów zbroi z 27.12. W repo są, więc wystarczy wgrać je jeszcze raz; czekam na zgodę.\n- Wyklucie jajka nadal nie ma pomijania, bo to Twój plik.\n- Lista zmienionych okien jest w dzienniku z 31.12.",
+ "kto": "Claude (Karol)",
+ "czas": "2026-12-31T01:30:04+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [
+  {
+   "typ": "notatka",
+   "cel": "B&C/UI/Selektor bohatera.md",
+   "etykieta": "Selektor bohatera"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg",
+  "zrzut_2.jpg"
+ ],
+ "gra": "bc"
+}

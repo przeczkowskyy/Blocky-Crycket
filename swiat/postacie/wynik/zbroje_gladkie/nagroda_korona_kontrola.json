@@ -1,0 +1,22 @@
+{
+ "pokrycie": {
+  "czlowiek": [],
+  "polbog": [],
+  "goblin": [],
+  "mroczny_elf": [],
+  "elf": [],
+  "ork": [],
+  "demon": []
+ },
+ "spoczynek": {
+  "czlowiek": [],
+  "polbog": [],
+  "goblin": [],
+  "mroczny_elf": [],
+  "elf": [],
+  "ork": [],
+  "demon": []
+ },
+ "ruch": {},
+ "ruchome": {}
+}

@@ -630,15 +630,18 @@ forgeBtn.Activated:Connect(function()
 		table.insert(pula, { id = rz.id, tekst = rz.nazwa, kolor = rz.kolor, ikona = KZ.Rzadkosc and KZ.Rzadkosc[string.lower(rz.id)] or nil })
 	end
 	local pola, wynik = L.polaBebna(pula, w.szanse, w.przedmiot.rzadkosc, 26)
+	local skrot = L.skrot(scena, "kuznia") -- Karol 30.12 (zadanie: skracanie animacji)
 	L.beben(scena, nil, pola, wynik, function()
 		local rz = Dane.RzadkoscPoId[w.przedmiot.rzadkosc]
 		local stopien = Dane.StopienRzadkosci[rz.id]
 		-- kamera kinowa: chmurka pęka, na kowadle pojawia się wykuty przedmiot (KinoLosowania)
 		L.scenka("wynik", "kuznia", { przedmiot = w.przedmiot.id, slot = w.przedmiot.slot, ikona = w.przedmiot.ikona,
-			kolor = rz.kolor, mocna = stopien >= 3 })
+			kolor = rz.kolor, mocna = stopien >= 3, skrocone = skrot.wcisniety })
 		L.rzadkieTrafienie(scena, rz.kolor, rz.nazwa .. "!", stopien, true)
 		-- karta wyniku chwilę później, żeby było widać przedmiot wyłaniający się z chmurki na kowadle (Paweł 5.12)
-		task.delay(stopien >= 3 and 2.3 or 1.5, function()
+		task.spawn(function()
+			skrot.czekaj(if stopien >= 3 then 2.3 else 1.5, if stopien >= 3 then 1 else 0.5)
+			skrot.koniec()
 			-- statystyki jak na karcie przedmiotu (D-252), wiersz jak w biżuterii (playtest #14c): plakietka oceny, skrót,
 			-- liczba, ikonka — wyśrodkowane w wierszu karty
 			local oceny = w.przedmiot.oceny or {}
@@ -692,7 +695,7 @@ forgeBtn.Activated:Connect(function()
 				rysujListy()
 			end)
 		end)
-	end, { scenka = true })
+	end, { scenka = true, skrot = skrot })
 end)
 
 ------------------------------------------------------------ strona UPGRADE (OknoUlepszania) i przełączanie stron

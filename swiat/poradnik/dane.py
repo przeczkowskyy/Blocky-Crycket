@@ -124,7 +124,9 @@ USTAWIENIA = {
     # krok „krol” (D-292, Karol 16.12.2026: „Po wejściu do gry dopiero trzeba podejść do Króla aby zaczął się poradnik
     # a nie od razu”): bez przenoszenia pod króla — tylko obrót postaci przodem do króla (kamera za plecami), gracz sam
     # podchodzi, a scenka króla rusza z jego zasięgu (swiat/brama_klodka krol.zasieg_startu)
-    "skok": {"min_odl": 9.0, "krol_min": 25.0, "krol_obrot": True, "krol_od_bramy": 45.0, "krol_przed": 8.0, "ciemno_s": 0.22, "jasno_s": 0.4,
+    # 30.12.2026 (Karol: krótsza droga do pierwszej walki): znów przeniesienie, ale przed zasięg scenki — krol_przed 16 st
+    # przy zasięgu 11, więc gracz widzi króla z „!” i sam robi do niego kilka kroków (zasada z D-292 zostaje)
+    "skok": {"min_odl": 9.0, "krol_min": 25.0, "krol_obrot": False, "krol_od_bramy": 45.0, "krol_przed": 16.0, "ciemno_s": 0.22, "jasno_s": 0.4,
              "czekaj_s": 5.0, "strumien_s": 3.0, "zapas_y": 0.1, "pierscienie": [2.5, 5.0, 7.5]},
     # atrybuty: kontenera (konto, od nowa, zezwolenie próby) i gracza (trwa, krok — dla wskazówek celu i prób)
     # „konto” (od 15.12.2026, D-280): tylko dla „od nowa” w Studio — konto Karola, przy którym każde Play zaczyna poradnik

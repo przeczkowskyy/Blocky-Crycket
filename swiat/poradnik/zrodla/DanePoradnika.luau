@@ -1,4 +1,4 @@
--- WYGENEROWANY przez swiat/poradnik/dane.py — nie edytować ręcznie (skrót b6e136e93da7).
+-- WYGENEROWANY przez swiat/poradnik/dane.py — nie edytować ręcznie (skrót 9f952a1ccafc).
 -- Ustawienia poradnika v2 (przebieg Karola z 14.12.2026, propozycja) + przypadki wzorcowe logiki.
 return {
 	wersja = 3,
@@ -193,9 +193,9 @@ return {
 	skok = {
 		min_odl = 9.0,
 		krol_min = 25.0,
-		krol_obrot = true,
+		krol_obrot = false,
 		krol_od_bramy = 45.0,
-		krol_przed = 8.0,
+		krol_przed = 16.0,
 		ciemno_s = 0.22,
 		jasno_s = 0.4,
 		czekaj_s = 5.0,
@@ -2585,5 +2585,5 @@ return {
 			w = false,
 		},
 	},
-	skrot = "b6e136e93da7",
+	skrot = "9f952a1ccafc",
 }

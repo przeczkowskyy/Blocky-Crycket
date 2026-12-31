@@ -371,13 +371,15 @@ local raceHero: Hero? = nil -- kot na podeście na ekranie rasy
 local rot, rotTarget, index = 0, 0, 1
 local hopAt = -10 -- chwila ostatniej zmiany klasy: wybrany bohater lekko podskakuje
 local mode = "class" -- "class" → "race" (ekran wyboru rasy w tej samej sali)
+-- Karol 30.12 (zadanie: krótszy start): mode "razem" = klasa i rasa na jednym ekranie z gotowym kotem (Wojownik, Człowiek), jedno PLAY.
+-- Dawna droga class → race zostaje dla gracza z zapisaną klasą bez rasy i gdy brakuje panelu ras.
 local function place(dt: number?)
 	rot += (rotTarget - rot) * math.clamp((dt or 1) * 9, 0, 1)
 	local now = os.clock()
-	for k, h in ipairs(heroes) do
+	for _, h in ipairs(heroes) do
 		local a = h.angle - rot
 		a = math.atan2(math.sin(a), math.cos(a)) -- do zakresu ±180° (inaczej po obrocie koła postać staje tyłem)
-		local wybrany = if mode == "race" then h == raceHero else k == index
+		local wybrany = if mode == "race" then h == raceHero else h == heroOfClass[index]
 		local hop = wybrany and math.sin(math.clamp((now - hopAt) / 0.34, 0, 1) * math.pi) * 0.45 or 0
 		local pos = SC.center + Vector3.new(SC.ringRadius * math.sin(a), h.offsetY + hop, SC.ringRadius * math.cos(a))
 		local front = math.abs(math.atan2(math.sin(a), math.cos(a))) < 0.3
@@ -489,12 +491,17 @@ local finished = false
 
 local raceIndex = startRace
 local chooseRace = RS:WaitForChild("ChooseRace", 10) :: RemoteEvent
-local function finish()
+local function finish(bezWyboru: boolean?) -- bezWyboru: klasa i rasa przyszły z zapisu, nic nie wysyłamy
 	if finished then
 		return
 	end
 	finished = true
-	if mode == "race" then
+	if bezWyboru then
+		-- (nic)
+	elseif mode == "razem" then
+		chooseEvent:FireServer(CLASSES[index].id) -- serwer dostaje zdarzenia w tej kolejności: rasa wymaga klasy
+		chooseRace:FireServer(RaceData.Races[raceIndex].id)
+	elseif mode == "race" then
 		local race = RaceData.Races[raceIndex]
 		chooseRace:FireServer(race.id)
 	else
@@ -540,6 +547,12 @@ end
 
 ------------------------------------------------------------ ekran wyboru rasy (ta sama sala, D-079)
 local racePanel = gui:FindFirstChild("RacePanel")
+if racePanel and chooseRace and maEkranRas and not tylkoRasa then
+	mode = "razem"
+end
+local function rasyWidac(): boolean
+	return mode == "race" or mode == "razem"
+end
 local skinParts: { BasePart } = {}
 
 local function pickSkin(m: Model)
@@ -923,6 +936,70 @@ local function pokazPremie(r: any)
 	f.Parent = racePanel
 end
 
+-- Karol 30.12 (zadanie: krótszy start): na wspólnym ekranie zmiana rasy podmienia wszystkie trzy koty (strój i broń klasy zostają).
+-- Kot z przodu od razu, boczne po jednym na klatkę; następna zmiana przerywa poprzednią.
+local zmianaRasy = 0
+local function kotyRasy(animate: boolean)
+	zmianaRasy += 1
+	local ta = zmianaRasy
+	local wzor, id = modelRasy(raceIndex), RaceData.Races[raceIndex].id
+	if not wzor then
+		return
+	end
+	local function podmien(i: number, skok: boolean)
+		local stary = heroOfClass[i]
+		if stary and stary.model:GetAttribute("RasaPokazu") == id then
+			return
+		end
+		local nowy = makeHero(wzor :: Model, if stary then stary.angle else -(i - 1) * 2 * math.pi / N)
+		nowy.model:SetAttribute("RasaPokazu", id)
+		ubierzPokaz(nowy, CLASSES[i].id)
+		holdWeapon(nowy, CLASSES[i].id)
+		if stary then
+			stary.model:Destroy()
+			local k = table.find(heroes, stary)
+			if k then
+				table.remove(heroes, k)
+			end
+		end
+		heroOfClass[i] = nowy
+		table.insert(heroes, nowy)
+		place(0) -- bez ruszania obrotu koła
+		if skok then
+			animujSkale(nowy, 0.8, 1, 0.24, true)
+		end
+	end
+	podmien(index, animate)
+	task.spawn(function()
+		for i = 1, N do
+			task.wait()
+			if ta ~= zmianaRasy or finished or mode ~= "razem" then
+				return
+			end
+			podmien(i, false)
+		end
+	end)
+end
+
+-- portrety ras w kaflach; kafle wyskakują po kolei
+local function kafleRas(opoznienie: number)
+	for i, r in ipairs(RaceData.Races) do
+		local b = racePanel:FindFirstChild("Race" .. r.id)
+		if b then
+			local portret = b:FindFirstChild("Portrait", true)
+			if portret and okIcons and RaceIcons[r.icon] then
+				(portret :: ImageLabel).Image = RaceIcons[r.icon]
+			end
+			local sc = b:FindFirstChildWhichIsA("UIScale")
+			if sc then
+				sc.Scale = 0
+				TS:Create(sc, TweenInfo.new(0.35, Enum.EasingStyle.Back, Enum.EasingDirection.Out, 0, false, opoznienie + 0.05 * i),
+					{ Scale = 1 }):Play()
+			end
+		end
+	end
+end
+
 local function showRace(animate: boolean)
 	local r = RaceData.Races[raceIndex]
 	if not racePanel then
@@ -967,7 +1044,9 @@ local function showRace(animate: boolean)
 	-- model rasy z wystawy Karola (WyborKlasyModele.Race_<id>) w miejscu poprzedniego kota, z bronią wybranej klasy;
 	-- bez niego: goły model w kolorze skóry rasy
 	local raceModel = modelRasy(raceIndex)
-	if raceModel then
+	if mode == "razem" then
+		kotyRasy(animate)
+	elseif raceModel then
 		local stary = raceHero
 		-- kot w stroju pokazu (z ekranu klasy) też jest podmieniany na świeżą figurę: strój mówi o klasie, a ekran
 		-- rasy pokazuje samą rasę (Paweł 10.12: „żeby nie było widać tych kostiumów […] są tylko poglądowo dla klasy”)
@@ -1018,9 +1097,10 @@ local function stepRace(dir: number)
 end
 
 local function enterRace()
-	if mode ~= "class" or finished then
+	if (mode ~= "class" and mode ~= "razem") or finished then
 		return
 	end
+	local panelWidac = mode == "razem" -- klasa przyszła z zapisu w trakcie wspólnego ekranu: panel ras już stoi
 	chooseEvent:FireServer(CLASSES[index].id)
 	if not racePanel or not chooseRace then
 		finish() -- brak panelu ras w GUI: zachowanie jak dawniej
@@ -1080,24 +1160,12 @@ local function enterRace()
 		title.Text = "CHOOSE YOUR RACE"
 	end
 	-- panel ras wjeżdża z prawej
-	local home = racePanel.Position
-	racePanel.Position = home + UDim2.fromScale(0.4, 0)
-	racePanel.Visible = true
-	TS:Create(racePanel, TweenInfo.new(0.5, Enum.EasingStyle.Back, Enum.EasingDirection.Out), { Position = home }):Play()
-	for i, r in ipairs(RaceData.Races) do
-		local b = racePanel:FindFirstChild("Race" .. r.id)
-		if b then
-			local portret = b:FindFirstChild("Portrait", true)
-			if portret and okIcons and RaceIcons[r.icon] then
-				(portret :: ImageLabel).Image = RaceIcons[r.icon]
-			end
-			local sc = b:FindFirstChildWhichIsA("UIScale")
-			if sc then
-				sc.Scale = 0
-				TS:Create(sc, TweenInfo.new(0.35, Enum.EasingStyle.Back, Enum.EasingDirection.Out, 0, false, 0.2 + 0.05 * i),
-					{ Scale = 1 }):Play()
-			end
-		end
+	if not panelWidac then
+		local home = racePanel.Position
+		racePanel.Position = home + UDim2.fromScale(0.4, 0)
+		racePanel.Visible = true
+		TS:Create(racePanel, TweenInfo.new(0.5, Enum.EasingStyle.Back, Enum.EasingDirection.Out), { Position = home }):Play()
+		kafleRas(0.2)
 	end
 	hopAt = os.clock()
 	showRace(false)
@@ -1135,7 +1203,7 @@ if racePanel then
 					local ok, info = pcall(MS.GetProductInfoAsync, MS, p.produkt, Enum.InfoType.GamePass)
 					if ok and type(info) == "table" then
 						wSprzedazy[p.id] = info.IsForSale == true
-						if mode == "race" and not finished then
+						if rasyWidac() and not finished then
 							showRace(false)
 						end
 						return
@@ -1146,7 +1214,7 @@ if racePanel then
 		end
 		if p then
 			player:GetAttributeChangedSignal(p.atrybut):Connect(function()
-				if mode == "race" and not finished then
+				if rasyWidac() and not finished then
 					showRace(false)
 				end
 			end)
@@ -1156,7 +1224,7 @@ if racePanel then
 		local b = racePanel:FindFirstChild("Race" .. r.id)
 		if b and b:IsA("GuiButton") then
 			bounce(b, function()
-				if mode == "race" and raceIndex ~= i then
+				if rasyWidac() and raceIndex ~= i then
 					raceIndex = i
 					showRace(true)
 				end
@@ -1192,6 +1260,8 @@ UIS.InputBegan:Connect(function(input, processed)
 		else
 			step(right and 1 or -1)
 		end
+	elseif mode == "razem" and (k == Enum.KeyCode.Up or k == Enum.KeyCode.W or k == Enum.KeyCode.Down or k == Enum.KeyCode.S) then
+		stepRace(if k == Enum.KeyCode.Up or k == Enum.KeyCode.W then -1 else 1)
 	elseif k == Enum.KeyCode.Return or k == Enum.KeyCode.KeypadEnter then
 		if mode == "class" then
 			enterRace()
@@ -1337,7 +1407,7 @@ local function ukladTelefonu()
 			end
 		end
 	end
-	if racePanel and mode == "race" then
+	if racePanel and rasyWidac() then
 		-- pierścień na wybranym przycisku i rząd premii w układzie tego ekranu
 		local btn = racePanel:FindFirstChild("Race" .. RaceData.Races[raceIndex].id)
 		if btn and btn:IsA("GuiObject") then
@@ -1379,6 +1449,14 @@ cam.FieldOfView = SC.fov
 applyMood()
 place()
 showClass(false)
+if mode == "razem" then
+	local tytul = gui.TitlePlank:FindFirstChild("Title")
+	if tytul then
+		tytul.Text = "CHOOSE YOUR HERO"
+	end
+	racePanel.Visible = true
+	showRace(false)
+end
 -- po CameraModule (priorytet Camera + 1): kamera i punkt skupienia na podeście — Roblox rysuje detale i światła
 -- wokół Camera.Focus, więc bez tego sala daleko od postaci się nie pokazuje
 local FOCUS = CFrame.new(SC.center)
@@ -1433,6 +1511,19 @@ do
 	local homeCard = card.Position
 	card.Position = homeCard - UDim2.fromScale(0.4, 0)
 	TS:Create(card, TweenInfo.new(0.55, BACK, Enum.EasingDirection.Out, 0, false, 0.25), { Position = homeCard }):Play()
+	if mode == "razem" then -- wspólny ekran: panel ras wjeżdża z prawej razem z kartą klasy
+		local homeRas = racePanel.Position
+		racePanel.Position = homeRas + UDim2.fromScale(0.4, 0)
+		TS:Create(racePanel, TweenInfo.new(0.55, BACK, Enum.EasingDirection.Out, 0, false, 0.25), { Position = homeRas }):Play()
+		kafleRas(0.45)
+	end
+	-- Karol 30.12 (zadanie: krótszy start): napis PLAY lekko pulsuje — widać, że to wystarczy nacisnąć
+	local napisPlay = gui.PlayButton:FindFirstChild("Label")
+	if napisPlay and napisPlay:IsA("GuiObject") and not napisPlay:FindFirstChildOfClass("UIScale") then
+		local sk = Instance.new("UIScale")
+		sk.Parent = napisPlay
+		TS:Create(sk, TweenInfo.new(0.7, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut, -1, true, 1.2), { Scale = 1.1 }):Play()
+	end
 	for i, name in ipairs({ "ArrowLeft", "ArrowRight", "PlayButton" }) do
 		local b = gui:FindFirstChild(name)
 		local sc = b and b:FindFirstChildWhichIsA("UIScale")
@@ -1445,7 +1536,11 @@ end
 
 -- klasa z zapisu: od razu wybór rasy (także gdy zapis ustawi klasę chwilę po starcie tego skryptu)
 local function naRase()
-	if mode ~= "class" or finished or not maEkranRas then
+	if (mode ~= "class" and mode ~= "razem") or finished or not maEkranRas then
+		return
+	end
+	if player:GetAttribute("Race") then
+		finish(true) -- zapis przywrócił i klasę, i rasę: ekran wyboru niepotrzebny
 		return
 	end
 	for i, c in ipairs(CLASSES) do

@@ -437,6 +437,49 @@ end
 local stuk: (s: any, auto: boolean) -> ()
 
 ------------------------------------------------------------ START
+-- przycisk SKIP: żółta pigułka w prawym dolnym rogu, nad pasem kina (0,085 ekranu) i warstwą stuknięć (najmniej 44 pkt wysokości — cel dotyku)
+local function guzikSkip(rodzic: Instance): TextButton
+	local b = nowy("TextButton", { Name = "Skip", Text = "", AutoButtonColor = true, AnchorPoint = Vector2.new(1, 1),
+		Position = UDim2.fromScale(0.975, 0.89), Size = UDim2.fromScale(0.11, 0.11), BackgroundColor3 = Color3.fromRGB(255, 212, 58),
+		ZIndex = 9 }, rodzic)
+	nowy("UISizeConstraint", { MinSize = Vector2.new(104, 44), MaxSize = Vector2.new(170, 64) }, b)
+	nowy("UICorner", { CornerRadius = UDim.new(0.5, 0) }, b)
+	nowy("UIGradient", { Rotation = 90, Color = ColorSequence.new(Color3.new(1, 1, 1), Color3.fromRGB(255, 190, 120)) }, b)
+	nowy("UIStroke", { Color = INK, Thickness = 3, ApplyStrokeMode = Enum.ApplyStrokeMode.Border }, b)
+	napis(b, "SKIP", { Name = "Napis", Position = UDim2.fromScale(0.5, 0.52), Size = UDim2.fromScale(0.7, 0.56), ZIndex = 10 }, 2)
+	return b
+end
+
+-- Karol 30.12 (zadanie: skracanie animacji): sakwa od razu wybucha, a przedmiot leci szybciej; w locie skraca tylko lot
+function S.pomin(s: any)
+	local k = s.sak
+	if not k or k.skrot or k.gotowe then
+		return
+	end
+	k.skrot = true
+	if k.guzikSkip then
+		k.guzikSkip.Visible = false
+	end
+	if k.lot then
+		return
+	end
+	k.tapniete = k.tapy
+	k.etap = math.min(#k.kolory, 4)
+	k.napieciePoszlo = true
+	for _, n in { "upadek", "plecak", "korek", "szelest", "lina" } do
+		k.bylo[n] = true -- dźwięki pominiętych klatek nie grają naraz
+	end
+	k.zegar = math.max(k.zegar, (Ruch.wybuch - 4) / FPS)
+	local e = k.ekran
+	if e then
+		e.tap.TextTransparency = 1
+		local st = e.tap:FindFirstChildOfClass("UIStroke")
+		if st then
+			st.Transparency = 1
+		end
+	end
+end
+
 function S.start(s: any, d: any): boolean
 	if not okRuch or type(Ruch) ~= "table" then
 		return false
@@ -544,6 +587,12 @@ function S.start(s: any, d: any): boolean
 			if io.KeyCode == Enum.KeyCode.Space or io.KeyCode == Enum.KeyCode.ButtonA or io.KeyCode == Enum.KeyCode.Return then
 				stuk(s, false)
 			end
+		end))
+	end
+	if e and d.skip == true then -- Karol 30.12 (zadanie: skracanie animacji): SKIP od drugiej sakwy (OknaLosowania.wolnoSkrocic)
+		k.guzikSkip = guzikSkip(e.gui)
+		table.insert(k.polaczenia, k.guzikSkip.Activated:Connect(function()
+			S.pomin(s)
 		end))
 	end
 	s.fokus = s.cel + Vector3.new(0, 0.3, 0)
@@ -659,6 +708,9 @@ local function zgasEkran(k: any)
 		end
 	end
 	e.guzik.Visible = false
+	if k.guzikSkip then
+		k.guzikSkip.Visible = false
+	end
 end
 
 ------------------------------------------------------------ wybuch i wylot przedmiotu
@@ -1018,7 +1070,7 @@ local function lotPrzedmiotu(s: any, t: number)
 			dzwiek("shine", 0.35, 1.1)
 		end
 	end
-	local zawis = ({ 0.7, 0.8, 1.1, 1.5, 1.9 })[st]
+	local zawis = if k.skrot then (if st >= 4 then 1.4 else 0.7) else ({ 0.7, 0.8, 1.1, 1.5, 1.9 })[st]
 	if x >= 1 and not k.gotowe and t - CZAS >= zawis then
 		k.gotowe = true
 		zgasEkran(k)
@@ -1068,6 +1120,8 @@ function S.krok(s: any, _t: number, dt: number)
 	local teraz = os.clock()
 	if teraz < k.zatrzymaj then
 		tempo = 0
+	elseif k.skrot and k.lot then
+		tempo = 2.2 -- po SKIP lot przedmiotu szybciej
 	elseif k.tecza and k.wybuchReal and teraz - k.wybuchReal < 0.6 then
 		tempo = 0.35
 	end

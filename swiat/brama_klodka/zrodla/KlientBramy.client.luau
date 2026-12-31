@@ -399,7 +399,8 @@ local function scenkaKrola()
 	local ok, wynik = pcall(KR.graj, D, b, stan.krol, {
 		zamek = stan.zamek, kontener = kontener, sterowanie = sterowaniePostaci, przelot = D.przelot,
 		-- 15.12.2026 (Karol, telefon): SKIP przy drugim i kolejnym oglądaniu (atrybut gracza z serwera bramy)
-		pominiecie = A.widzial ~= nil and gracz:GetAttribute(A.widzial) == true,
+		-- Karol 30.12 (zadanie: krótszy start): SKIP także przy pierwszym oglądaniu (dane krol.pomin_zawsze)
+		pominiecie = D.krol.pomin_zawsze == true or (A.widzial ~= nil and gracz:GetAttribute(A.widzial) == true),
 		prosOKlucz = function()
 			zdarzenia:FireServer("kluczOdKrola")
 			return czekajAtrybut(A.klucz, 4)

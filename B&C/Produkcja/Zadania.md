@@ -15,6 +15,15 @@ tags: [produkcja, zadania]
 - [x] 33 hełmy ze starą formą („wiadro” albo klocki) od nowa według ikon · agent Pawła · #gra/bc · ✅ 2026-12-27 11:09 (Paweł: „tak”; w Studio, sprawdzone w Play, do testerów z następną wersją)
 - [x] Ulepszarka pokazuje te same liczby co karta przedmiotu (zgłoszenie Pawła) · agent Pawła · #gra/bc · ✅ 2026-12-26
 - [x] **Wspólna grupa Roblox i przeniesienie gry (27.12 rano, przed otwarciem)** · Paweł i Karol, prowadzi agent Karola · #wysoki · #gra/bc · [[Wspólna grupa Roblox — instrukcja krok po kroku]] · ✅ 2026-12-27 19:12
+- [ ] **CatCraftia: krótszy start i skracanie animacji (Karol 30.12, D-371), do większej aktualizacji** · agent Karola · #wysoki · #gra/bc
+  - [x] Klasa i rasa na jednym ekranie, jeden PLAY — w Studio, bez publikacji · #gra/bc · ✅ 2026-12-31
+  - [x] Gracz staje 16 studów przed królem, scenę klucza można pominąć od razu — w Studio, bez publikacji · #gra/bc · ✅ 2026-12-31
+  - [x] Dotknięcie skraca animację kucia, zaklinania i sakwy — w Studio, bez publikacji · #gra/bc · ✅ 2026-12-31
+  - [x] Serwer przyjmuje klasę i rasę tylko raz — w Studio, bez publikacji · #gra/bc · ✅ 2026-12-31
+  - [ ] Unikatowa nagroda trzeciego dnia: wybór w [[Pytania otwarte]] #303, potem zapis, przełącznik w ekwipunku i ikona · #gra/bc
+  - [ ] Pomijanie wyklucia jajka (plik Pawła `WyklucieCandy`) · do uzgodnienia z Pawłem · #gra/bc
+  - [ ] Kolory 34 zestawów zbroi Pawła wgrać do Studio jeszcze raz i usunąć starą kopię skryptu premii ras · czeka na zgodę Karola · #gra/bc
+  - [ ] Sprawdzić w Studio, czy wspólna edycja (Team Create) jest włączona · Karol · #gra/bc
 - [ ] **CatCraftia po otwarciu (publiczna od 27.12, 22:04): co zostało ludziom** · #wysoki · #gra/bc
   - [x] Wejście ze zwykłego konta 16+ spoza zespołu: czy wpuszcza, czy gra muzyka, czy rusza samouczek · Karol · #gra/bc · ✅ 2026-12-30 (dane Roblox: 28–29.12 weszło 15 osób z reklamy, także z telefonów; z 31 nowych graczy 8 skończyło samouczek; muzyki nikt osobno nie potwierdził)
   - [x] Zdjęcia 1–7 i film (28 s) na stronie gry: Konfiguracje → Miejsca → CatCraftia → Miniatury (zakładka strony z informacjami) i Filmy · Karol albo Paweł · #gra/bc · ✅ 2026-12-27 (Karol; 8 zdjęć widać publicznie, film czeka na sprawdzenie Robloxa, do 48 h)

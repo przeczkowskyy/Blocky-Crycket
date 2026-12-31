@@ -164,7 +164,10 @@ obszarze bezpiecznym (wcięcie z boku, pasek gestów na dole). Zasady od teraz:
 
 ## SKIP scenki króla przy drugim oglądaniu (15.12.2026, Karol: „optymalizuj telefon”)
 
-- **Pierwsze obejrzenie bez pominięcia**, przy drugim i kolejnym w prawym dolnym rogu (nad dolnym pasem kinowym, w GUI
+- **30.12.2026 (Karol, krótszy start): SKIP jest od pierwszego oglądania** (`krol.pomin_zawsze` w `dane.py`); zdanie króla
+  trwa 2,8 s zamiast 3,4 s, a przerwy po złapaniu klucza i przy pożegnaniu są krótsze (razem ok. 1,8 s). Próba:
+  `swiat/poradnik/testy/proba_startu.py`, punkt S05.
+- Do 30.12: pierwsze obejrzenie bez pominięcia, przy drugim i kolejnym w prawym dolnym rogu (nad dolnym pasem kinowym, w GUI
   napisów `BramaKinoNapisy`, czyli w obszarze bezpiecznym) żółta pigułka Candy **SKIP** — z zestawu Pawła
   (`Shared.CandyKit`, `Male.Pigulka.Zolta`, trzy kawałki obrazu jak w `CandyWalki`; `ScaleType.Slice` ucinał niskiej
   pigułce górę), wysokość 11% obszaru bezpiecznego, nie mniej niż 44 pkt (Galaxy A06 i iPhone 14: 114 × 44 pkt). Także

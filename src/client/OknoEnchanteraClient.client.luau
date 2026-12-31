@@ -792,13 +792,16 @@ guzik.Activated:Connect(function()
 		return a.id < b.id
 	end)
 	local pola, wynik = L.polaBebna(pula, wagi, wygrane.id, 26)
+	local skrot = L.skrot(scena, "enchanter") -- Karol 30.12 (zadanie: skracanie animacji)
 	L.beben(scena, nil, pola, wynik, function()
 		local rr = Dane.RzadkoscPoId[w.zaklecie.rzadkosc]
 		local stopien = Dane.StopienRzadkosci[rr.id]
-		L.scenka("wynik", "enchanter", { kolor = rr.kolor, mocna = stopien >= 3 })
+		L.scenka("wynik", "enchanter", { kolor = rr.kolor, mocna = stopien >= 3, skrocone = skrot.wcisniety })
 		L.rzadkieTrafienie(scena, rr.kolor, rr.nazwa .. " SPELL!", stopien, true)
 		-- karta po odsłonięciu przedmiotu w scenie maga (aura i obrót muszą być widoczne, D-238)
-		task.delay(stopien >= 3 and 1.8 or 1.1, function()
+		task.spawn(function()
+			skrot.czekaj(if stopien >= 3 then 1.8 else 1.1, if stopien >= 3 then 1 else 0.5)
+			skrot.koniec()
 			L.karta(scena, nil, { ikona = Icons[w.zaklecie.ikona], nazwa = w.zaklecie.nazwa .. " " .. Dane.Tiery[w.tier].nazwa,
 				podtytul = rr.nazwa .. "  -  TIER " .. Dane.Tiery[w.tier].nazwa, kolor = rr.kolor, rzadkosc = rr.id,
 				linie = { Dane.opisZaklecia(w.zaklecie, w.tier) }, nowy = true }, function()
@@ -808,7 +811,7 @@ guzik.Activated:Connect(function()
 				rysuj()
 			end)
 		end)
-	end, { scenka = true })
+	end, { scenka = true, skrot = skrot })
 end)
 
 ------------------------------------------------------------ otwieranie i zamykanie

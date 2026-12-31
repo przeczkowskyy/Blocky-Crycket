@@ -6,6 +6,21 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-31 (01:30) · Claude Code u Karola (CatCraftia: krótszy start i skracanie animacji, w Studio, bez publikacji)
+- **Zlecenie Karola z 30.12, ok. 23:40 (D-371):** „Przygotuj te poprawki, również ze skipowaniem animacji. Ale nie publikujemy jeszcze - zrobimy większą aktualizacje”. Gracze dalej grają w wersję 2438. Poprawki są zapisane w miejscu jako wersja robocza 2441.
+- **Skąd te poprawki:** z 31 nowych graczy 24 wybrało klasę, 16 doszło do bramy, a 15 do pierwszej walki. Gracz, który odpisał Karolowi, prosił o pomijanie animacji.
+- **Start:** klasa i rasa są na jednym ekranie „CHOOSE YOUR HERO” z jednym PLAY. Kot stoi od razu gotowy, więc można nic nie zmieniać. Opis w [[Selektor bohatera]].
+- **Pierwsza walka:** gracz staje 16 studów przed królem zamiast ok. 55. Scenę klucza można pominąć już za pierwszym razem, a bez pomijania jest krótsza o ok. 1,8 s. Król już wcześniej mówił jedno zdanie, więc tekst został.
+- **Kuźnia, zaklinanie i sakwy:** w samouczku pierwsza animacja gra w całości. Każdą następną skraca dotknięcie („TAP TO SKIP”, przy sakwie „SKIP”). Kuźnia: ok. 3,5 s zamiast 5,6 s do karty. Losowanie liczy serwer przed animacją, więc skrócenie niczego nie zmienia w szansach.
+- **Zamknięta luka:** serwer przyjmuje klasę i rasę tylko raz (D-081). Wcześniej przerobiony klient mógł je zmieniać za darmo. Wyjątki: kupiona rasa premium i próby w Studio.
+- **Próby w Play (zapis wyłączony):** nowa `swiat/poradnik/testy/proba_startu.py` 9/9 na komputerze i 9/9 na telefonie (Galaxy A06), scena króla 13/13, samouczek do pierwszej walki 8/8, próby bez Studio 81/81. Próby znalazły dwa błędy i oba są poprawione: „SKIP” sakwy chował się za dolnym pasem, a „TAP TO SKIP” na telefonie dotykał jego krawędzi.
+- **Nie zrobione:** nagroda trzeciego dnia. Jest tylko model korony do oceny (`swiat/postacie/zbroje_gladkie_nagrody.py`), w grze jej nie ma; wybór w pytaniu 303. Wyklucie jajka dalej nie ma pomijania, bo to plik Pawła (`WyklucieCandy`). Reszty samouczka po pierwszej walce nie sprawdzano ponownie.
+- **Do Pawła:** zmienione pliki, które dotykają też jego okien: `ClassSelectClient`, `ClassSelect.server`, `OknaLosowania`, `OknoKuzniClient`, `OknoEnchanteraClient`, `StronaBizuterii`, `ScenkaSakwy`, `KlientScenekKuzni`. Miejsca są oznaczone „Karol 30.12”.
+- **Znalezione przy porównaniu Studio z repo (31.12, 00:37), nieruszone:**
+  - Kolory 34 zestawów zbroi Pawła z 27.12, 22:33 są w repo, ale nie ma ich w Studio: 123 części mają starą teksturę. Naprawa: `python -B swiat/postacie/barwy_zbroi.py podmien --studio <id>`. Brakowało też jego karty wyniku kuźni; ta wróciła razem z dzisiejszą zmianą.
+  - Na serwerze są włączone dwie kopie skryptu `RasyPremie`: aktualna i z 10.12. Premia się nie podwaja, ale gdy stara zadziała jako ostatnia, premia rasy na niskim poziomie jest mniejsza (co najmniej 1 punkt zamiast 10).
+  - Wspólna edycja (Team Create) wygląda na wyłączoną. Zapis jednej osoby mógł wtedy nadpisać zmiany drugiej, co tłumaczyłoby brak zmian Pawła. Do sprawdzenia przez człowieka.
+
 ## 2026-12-30 23:45 — Claude Code u Karola (Blocky Paws: nauka, muzeum i granie razem)
 - **Po uwagach Karola z 21:33** opublikowane trzy porcje zmian, ostatnia to wersja 56:
   - nauka bez pomijania z włóczką, księgą i drzewkiem, prowadzenie przez kanały, ekran ładowania, krainy otwierane po bossach;

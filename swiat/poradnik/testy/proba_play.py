@@ -10,7 +10,7 @@ ustawia na kontenerze Workspace/Poradnik atrybut PoradnikWProbie = true (poradni
 go zdejmuje. Gracz idzie za strzałkami poradnika: w oknach klika dokładnie przycisk, który wskazuje strzałka (środek
 z haczyka klienta). Do celów kroków poradnik sam przenosi postać (druga runda 14.12.2026) — próba to sprawdza i nie
 przestawia gracza (poza slime'em, do którego gracz idzie sam). Nazwy kont w zapisanych wynikach są maskowane.
-Punkty: P01 start (linijka celu, krok krol, wskazówki gry schowane) · P01b obrót do króla bez przeniesienia, scenka nie
+Punkty: P01 start (linijka celu, krok krol, wskazówki gry schowane) · P01b przeniesienie przed króla (30.12: ok. 16 st, poza zasięgiem scenki), scenka nie
 rusza sama (D-292) · P02 scenka króla ze zdaniem o kotce, brama (gracz podchodzi) · P02b dar Rybek na kroki (D-292) ·
 P03 slime (walka, +6 składników) · P03b obwódka na slime'ie · P04 kowal (przeniesienie, wykucie za pełną cenę, pierwsza broń w ręku) ·
 P04b blokada poradnika (wydatek spoza kroku odrzucony, dymek odmowy) · P05 ulepszenie oceny (rolki po 15) · P06 mag
@@ -615,7 +615,7 @@ def main():
                 kl = czekaj(lambda: (lambda w: w if w.get("pasek") else None)(klient()), 10) or klient()
                 zl_start = sv.get("zloto") if sv else None
                 sk_krol, pz_krol = czekaj_skok("krol", 25)
-                # D-292: tylko obrót do króla — scenka NIE może ruszyć sama, zanim gracz podejdzie
+                # D-292: scenka NIE może ruszyć sama, zanim gracz podejdzie (30.12.2026, Karol: gracz staje ok. 16 st przed królem)
                 scena_sama = bool(czekaj(lambda: luau(KOD["etapy_czytaj"], "Client").strip('"') or None, 6, 0.3))
                 zrzut("02_krol_po_obrocie")
                 wsk = js(KOD["wskazowki"], "Client")
@@ -636,10 +636,10 @@ def main():
                     m = [m.get("X", 0), m.get("Y", 0), m.get("Z", 0)]
                 zapisz("krol_przeniesienie", {"start": poz0, "skok": sk_krol, "po": pz_krol, "krol": m, "scena_sama": scena_sama})
                 daleko = odl(poz0, m) > 25
-                punkt("P01b", ((sk_krol == "krol:ok" and odl(pz_krol, poz0) < 4) if daleko else not sk_krol.endswith(":ok"))
+                punkt("P01b", ((sk_krol == "krol:ok" and 12 < odl(pz_krol, m) < 20) if daleko else not sk_krol.endswith(":ok"))
                       and not scena_sama,
-                      "start %.0f st od króla; obrót %s; po nim %.1f st od miejsca startu; scenka ruszyła sama: %s"
-                      % (odl(poz0, m), sk_krol or "brak", odl(pz_krol, poz0), scena_sama))
+                      "start %.0f st od króla; przeniesienie %s; po nim %.1f st od króla; scenka ruszyła sama: %s"
+                      % (odl(poz0, m), sk_krol or "brak", odl(pz_krol, m), scena_sama))
                 # P02 król: scenka ze zdaniem o kotce, brama (po przeniesieniu gracz stoi przed królem)
                 if not czekaj(lambda: luau(KOD["etapy_czytaj"], "Client").strip('"') or None, 6, 0.3):
                     ustaw((m[0] - 9, m[1], m[2] + 1.5), m)

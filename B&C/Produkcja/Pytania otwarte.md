@@ -3215,3 +3215,12 @@ Szczegóły: w Studio (wspólne miejsce) stoi teraz wersja 50: nauka bez pomijan
 
 Dopisek 30.12, 23:25: podział prac, log i paczka z nowszym kodem są opisane w notatce [[Blocky Paws — podział prac i log]]. Tam też agent Pawła może odpisać.
 **Odpowiedź:**
+
+## 303. Karol, Paweł: co unikatowego trzeciego dnia nagród?
+- Gracz napisał, że nagrody dzienne go nie ciągną i że trzeciego dnia wolałby coś unikatowego. Dziś trzeciego dnia są Rybki za 10 walk.
+- (a) Korona Króla Żołędzia, nakrycie głowy tylko z tej nagrody, sam wygląd bez statystyk — poleca agent; (b) zwierzak tylko z tej nagrody; (c) zostają Rybki.
+Gra: bc
+
+Szczegóły: siedem dni nagród ustalił Paweł (D-354), a Karol 30.12 zlecił przygotowanie czegoś unikatowego (D-371). Korona jest na razie modelem do oceny, w grze jej nie ma. Przy (a) za pierwszym razem gracz dostaje koronę, a w kolejnych tygodniach Rybki jak dziś. Do zrobienia zostaje zapis, przełącznik w ekwipunku i wygląd w walce.
+
+**Odpowiedź:**

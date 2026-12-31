@@ -1,10 +1,13 @@
 -- Wybór klasy po ekranie ładowania: klient wysyła id klasy, serwer sprawdza i ustawia atrybut gracza "Class".
 -- Potem rasa: RemoteEvent ChooseRace → atrybut "Race" (D-079). HUD pokazuje się dopiero po wyborze rasy.
--- PLACEHOLDER: bez DataStore — wybór trzeba powtórzyć po każdym wejściu (jak reszta statystyk).
+-- Klasę i rasę zapisuje StanGracza. Karol 30.12 (zadanie: krótszy start): wybór jest jednorazowy także na serwerze — wcześniej przerobiony
+-- klient mógł w każdej chwili zmienić klasę i rasę za darmo. Wyjątek: kupiona rasa premium (sklep, „USE”).
+-- W Studio zmiana jest wolna, bo próby Play zmieniają klasę w trakcie gry.
 -- Projekt: B&C/UI/Selektor bohatera.md (propozycja). Klasy: D-054.
 
 local Players = game:GetService("Players")
 local RS = game:GetService("ReplicatedStorage")
+local WOLNE_ZMIANY = game:GetService("RunService"):IsStudio()
 
 local ClassData = require(RS:WaitForChild("Shared"):WaitForChild("ClassData"))
 
@@ -32,6 +35,10 @@ ev.OnServerEvent:Connect(function(player: Player, id: unknown)
 		return
 	end
 	last[player] = now
+	local klasa = player:GetAttribute("Class")
+	if klasa ~= nil and klasa ~= "" and not WOLNE_ZMIANY then
+		return
+	end
 	player:SetAttribute("Class", id)
 end)
 
@@ -65,6 +72,10 @@ raceEv.OnServerEvent:Connect(function(player: Player, id: unknown)
 		return
 	end
 	lastRace[player] = now
+	local rasa = player:GetAttribute("Race")
+	if rasa ~= nil and rasa ~= "" and not race.premium and not WOLNE_ZMIANY then
+		return
+	end
 	player:SetAttribute("Race", id)
 end)
 

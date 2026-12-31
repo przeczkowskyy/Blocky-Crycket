@@ -992,6 +992,7 @@ def _dolacz():
                       # Karol 21.12 (zadanie: przedmioty Gór i trzy nowe Unique, D-319): po jednym module na rzadkość
                       "zbroje_gladkie_gory_legendy", "zbroje_gladkie_gory_epickie", "zbroje_gladkie_gory_rzadkie",
                       "zbroje_gladkie_gory_zwykle41", "zbroje_gladkie_gory_zwykle43", "zbroje_gladkie_unique_gory",
+                      "zbroje_gladkie_nagrody",                      # Karol 30.12: nakrycia głowy z nagród dziennych (propozycja)
                       "zbroje_gladkie_sala"):                  # zwykłe i epickie zestawy krain; sala: stroje pokazowe
             try:
                 modul = __import__("swiat.postacie." + nazwa, fromlist=["zarejestruj"])

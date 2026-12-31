@@ -2706,3 +2706,13 @@ Gra: paws
 - **Drużyna:** od dwóch do czterech kotów w jednej krainie; w pojedynkę gra działa tak samo dobrze.
 - **Trudność:** więcej graczy to więcej potworów i mocniejsze potwory. Dokładne liczby dobiera agent, opis w [[Blocky Paws]].
 - Uwaga agenta (D-114): **zgadzam się.** Granie ze znajomymi to na Robloxie główna droga, którą gry zdobywają graczy.
+
+### D-371 CatCraftia: krótszy start i skracanie animacji, do większej aktualizacji
+✅ zatwierdzona · start gry / samouczek · 2026-12-30 · źródło: Karol na czacie 30.12 ok. 23:40, po liście pięciu poprawek od agenta: „Przygotuj te poprawki, również ze skipowaniem animacji. Ale nie publikujemy jeszcze - zrobimy większą aktualizacje” · zdecydował: Karol 2026-12-30
+Gra: bc
+- **Start:** klasa i rasa na jednym ekranie, z gotowym kotem. Wystarczy PLAY.
+- **Pierwsza walka:** gracz staje bliżej króla, a scenę klucza można pominąć od pierwszego razu.
+- **Kuźnia, zaklinanie i sakwy:** pierwsza animacja w samouczku gra w całości, każdą następną skraca dotknięcie. Za darmo.
+- **Trzeci dzień nagród:** coś unikatowego, czego nie da się zdobyć inaczej. Co dokładnie, rozstrzyga pytanie 303.
+- **Publikacja:** nie teraz. Poprawki wyjdą razem z większą aktualizacją.
+- Uwaga agenta (D-114): **zgadzam się.** Z 31 nowych graczy 15 dotarło do pierwszej walki. Zmienię zdanie, jeśli po aktualizacji dalej będzie to mniej więcej połowa.

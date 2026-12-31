@@ -237,13 +237,13 @@ ETAPY_BRAMY = ["klucz", "podnosi", "marsz", "skok", "wisi", "obrot", "pekniecie"
 
 
 def pominiecie(call, luau, js, czekaj, punkt, zapisz, zrzut, m):
-    """--pomin (15.12.2026): SKIP scenki króla przy drugim oglądaniu (P01–P04)."""
+    """--pomin (15.12.2026): SKIP scenki króla przy drugim oglądaniu (P01–P04); od 30.12.2026 SKIP jest też przy pierwszym."""
     from studio_mcp import StudioError  # noqa: E402
     sterK = H + K + 'return H:JSONEncode(K.Sygnaly.SterowanieKlienta:Invoke("%s"))'
     pierwsza = luau(K + 'return tostring(K:GetAttribute("KrolPomijanie"))', "Client")
     widzial = luau(GR + 'return tostring(gracz:GetAttribute("BramaKrolWidzial"))', "Server")
-    punkt("P01", pierwsza == "false" and widzial == "true",
-          "pierwsza scenka: SKIP %s (ma nie być), po niej gracz widział: %s" % (pierwsza, widzial))
+    punkt("P01", pierwsza == "true" and widzial == "true",
+          "pierwsza scenka: SKIP %s (ma być, krol.pomin_zawsze), po niej gracz widział: %s" % (pierwsza, widzial))
     # brama od nowa (stan w pamięci serwera; znacznik próby — bez prawdziwego zapisu), król wraca, druga scenka
     r = luau(H + GR + K + 'return H:JSONEncode(K.Sygnaly.SterowanieSerwera:Invoke("reset", gracz))', "Server")
     log("  reset bramy:", r[:120])

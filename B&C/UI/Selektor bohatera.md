@@ -44,12 +44,21 @@ Polecenie Pawła z 8.12 (czat z agentem): ramki wyboru bohatera i ras oraz karta
 - **Model dopracowany (Paweł 8.12: „Udoskonal ten model poglądowy sali”), raport `r-20261208-231818-45cb`:** 927 części. Doszły: podest w jasnych kolorach z płytkami i złotą łapą na środku blatu (wymiary i wysokość blatu jak w grze), chorągwie w żywych kolorach, ukośne belki szkieletu, girlanda proporczyków nad oknem, kamienie kominka z konturem, ser, chleb i jabłka na ladzie, rośliny w doniczkach; w `tools/studio/sala_jasna_swiatla.luau` osiem ciepłych lamp, reflektor na podest z cieniami, snop światła i pyłki. Obrazy `assets/makiety/candy-sky/18_sala_model_z_ui.jpg`, `19_sala_model.jpg`, `20_sala_model_szeroko.jpg`. Niebieskawy odcień na zrzutach to światło otoczenia miejsca w trybie Edit (`Lighting.EnvironmentDiffuseScale = 1` przy niebieskim niebie; `Lighting` nie zmieniane) — w grze ekran wyboru ustawia własny nastrój u gracza, więc do podmiany trzeba dopisać dzienny wariant `ClassData.Scene.mood`.
 - **Model przebudowany pod referencję (Paweł 8.12: „staraj się maksymalnie oddać […] tą kolorystykę […] jak na referencji […] nie takie ciężkie, ciemne kreski”), raport `r-20261208-234007-5046`:** 1215 części. Paleta pobrana z obrazka referencji (kremowy tynk, miodowe drewno, jasna szaroniebieska podłoga ze spoinami, szary kamień podestu i kominka, niski niebieski cokół), cienki brązowy kontur 0,12 studa, własne beczki, skrzynie, stołki, żyrandole i pochodnie bez ciemnych okuć, kamienny łuk przejścia w lewej ścianie, chorągwie z ostrym końcem. Na prośby Pawła z tej samej rozmowy: pierścienie przy podeście szare z jednym złotym paskiem, brązowa płyta przy kominku usunięta, kreski detalu (spoiny kamieni podestu, klepki beczek, deski skrzyń i lady) w ciemniejszym odcieniu materiału i grubości ok. 0,1 studa — cieńsza czarna rwała się na pikselach. Girlanda, rośliny i ukośne belki wypadły (nie ma ich na referencji). **Sprostowanie do punktu wyżej:** niebieski, ciemny odcień wcześniejszych zrzutów nie pochodził od światła otoczenia — lampy podglądu nie były wtedy jeszcze przeliczone przez silnik (ocena agenta po próbach z jasnością lamp); teraz lampy są słabe i prawie białe, a kolory wychodzą jak w palecie. Konturu sylwetek dalej nie ma: w miejscu jest 31 obrysów, czyli limit silnika.
 
+## Jeden ekran klasy i rasy (Karol 30.12.2026, D-371) — w Studio, jeszcze nie u graczy
+- **Dlaczego:** z 31 nowych graczy 7 wyszło przed wyborem klasy, a Karol ocenił wybór jako żmudny.
+- **Układ:** tytuł „CHOOSE YOUR HERO”. Po lewej karta klasy, po prawej panel ras, na środku trzy koty wybranej rasy w strojach klas, na dole jeden PLAY.
+- **Gotowy kot od razu:** Wojownik i rudy kot. Kto nie chce wybierać, naciska tylko PLAY.
+- **Zmiana:** strzałki obracają klasy, kafelek po prawej zmienia rasę wszystkich trzech kotów.
+- **PLAY** wysyła klasę i rasę razem. Gracz z zapisaną klasą bez rasy widzi jak dotąd sam wybór rasy.
+- **Serwer przyjmuje wybór tylko raz** (D-081). Wyjątek: kupiona rasa premium. W Studio zmiana jest wolna, bo próby jej potrzebują.
+- Próba: `swiat/poradnik/testy/proba_startu.py`, punkty S01–S03.
+
 ## Do ustalenia
-- Czy wybór klasy jest raz na zawsze, czy można go zmienić (i za ile).
+- Czy dać jedną darmową zmianę klasy. Dziś wybór jest raz na zawsze (D-081), a pierwszy gracz spoza zespołu o to pytał.
 - Rasa z wcześniejszej wersji tej notatki (lewy panel z rasą) — na razie pominięta.
-- Zapis wyboru w DataStore (dziś stan znika po wyjściu, jak reszta statystyk).
 
 ## Stan implementacji
+- [x] 2026-12-31 (agent Karola, D-371): klasa i rasa na jednym ekranie, jeden PLAY, wybór przyjmowany przez serwer raz. Próba Play: komputer i Galaxy A06 po 9/9, nic na siebie nie zachodzi. Bez publikacji.
 - [x] 2026-12-24 (Paweł): kot stoi na środku podestu także u gracza z zapisaną klasą bez rasy (`obrocDoKlasy`).
 - [x] 2026-12-24 (Paweł, „tak”): okrągłe ikony siedmiu ras z nowych modeli kotów (v3), sprawdzone w Play; telefon niesprawdzony.
 - [x] 2026-12-24 (Paweł, D-334): rasa Demigod do kupienia na ekranie rasy: BUY, a po zakupie PLAY. Serwer sprawdza zakup. Bez karnetu w Roblox zostaje COMING SOON. Po zakupie znika kłódka i przyciemnienie portretu.
@@ -76,7 +85,8 @@ Polecenie Pawła z 8.12 (czat z agentem): ramki wyboru bohatera i ras oraz karta
 - [x] 2026-11-24 (Paweł): ikony ras z kotami (`Race<Id>_v2`, wgrane)
 - [x] 2026-11-24 (Paweł): wszystkie rasy w wyborze rasy to koty (`swiat/postacie/koty_ras.py`, `Race_<Id>`, ludziki jako `*_ludek`); goblin według referencji
 - [ ] Zwiadowca to siatka z konta Karola — w opublikowanej grze zasób musi być udostępniony grze (D-044)
-- [ ] Zapis klasy w DataStore; animacje idle na modelach
+- [x] Zapis klasy i rasy w stanie gracza (`StanGracza`)
+- [ ] Animacje idle na modelach
 
 ## Powiązane
 [[Rycerz]] · [[Kot-Mag]] · [[Zwiadowca]] · [[System RPG]] · [[Ekran ładowania]] · [[HUD]] · [[00 Start]]

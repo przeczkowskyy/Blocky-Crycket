@@ -794,7 +794,8 @@ function M.zbuduj(ctx: any): any
 		end
 		-- napisy rzadkości, błyski ekranu i konfetti robi sama scenka (ScenkaSakwy, warstwa SakwaEkran)
 		local d3: any = { kraina = kr, stopien = stopien, kolor = kolor, kolory = kolory, ikona = Ikony.Przedmioty[naj.id],
-			promienie = KZ.Promienie[1], gui = scena:FindFirstAncestorOfClass("ScreenGui") }
+			promienie = KZ.Promienie[1], gui = scena:FindFirstAncestorOfClass("ScreenGui"),
+			skip = L.wolnoSkrocic("bizuteria") } -- Karol 30.12 (zadanie: skracanie animacji): przycisk SKIP w scence sakwy
 		d3.gotowe = function()
 			wynik(function()
 				L.scenka("koniec", "bizuteria")
