@@ -45,12 +45,17 @@ def zdania():
     pisz("n06_1", (("n06a", 0.0, 1.45), 0))
     pisz("n06_2", (("n06a", 1.62, 2.74), 0))
     pisz("n06_3", (("n06a", 2.84, None), 0))
-    pisz("n12_1", (("n12a", 0.0, 1.30), 0))
+    pisz("n12_1", (("n12a", 0.0, 1.39), 0))                                      # do pełnego wybrzmienia „steps”
     pisz("n12_2", (("n12a", 1.60, None), 0))
     pisz("c07", (("c07a", 0.16, 0.50, 0.01, 0.02), 0))                             # urwane w pół głoski
     pisz("s1_1", (("s1", 0.0, 1.22), 0))
     pisz("s1_2", (("s1", 2.50, None), 0))
-    pisz("babcia_k", (("babcia", 0.0, 0.92), 0.16), (("babcia", 1.44, 2.16), 0.30), (("babcia", 3.58, None), 0))   # krótsze oddechy między słowami
+    # pierwsze z dwóch zdań drugiego nagrania: całe, z cichnącym „father” (nagranie „babcia” generator urwał w pół słowa)
+    pisz("babcia_t", (("babciad", 0.0, 2.08, 0.012, 0.16), 0))
+    p, q = (os.path.join(M, *(G6 + n + ".wav").split("/")) for n in ("babcia_t", "babcia_k"))
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", p, "-af", "acompressor=threshold=-20dB:ratio=3:attack=8:release=140:makeup=2,apad=pad_dur=1,loudnorm=I=-16:TP=-1.5,atrim=0:2.08",
+                    "-ar", str(SR), "-ac", "1", "-c:a", "pcm_s16le", q], check=True)
+    os.remove(p)
 
 
 # ------------------------------------------------------------------ włóczka i papier
@@ -233,7 +238,8 @@ def plan():
     d(E6 + "p_struna.wav", T["brzek"], 2)
     d(sub, T["brzek"], -5, wyrownaj="szczyt", przed=0.03, czas=1.2, wyjscie=0.8)
     d(wall, 0.05, -3, czas=8.7, wejscie=0.15, wyjscie=0.10, o_db=4, **pod)
-    d(wiatr, 0.0, -7, czas=8.7, wejscie=0.2, wyjscie=0.1, o_db=3, **pod)
+    d(wiatr, 0.0, -7, czas=6.0, wejscie=0.2, wyjscie=1.3, o_db=3, **pod)              # nagranie wiatru ma 6 s: dalej druga porcja na zakładkę
+    d(wiatr, 4.7, -7, czas=4.0, wejscie=1.3, wyjscie=0.1, o_db=3, **pod)
     d(zach, 0.35, -8, "muzyka", od=0.45, czas=3.95, wejscie=0.25, wyjscie=0.9, o_db=5, **pod)
     # 2: trzy rzeczy, trzy dźwięki
     d(E6 + "p_krzeslo.wav", T["krzeslo"] - 0.10, -4, o_db=2, **pod)
@@ -296,11 +302,12 @@ def plan():
     d(smutek, 53.1, -8, "muzyka", od=18.4, czas=6.3, wejscie=0.9, wyjscie=1.8, o_db=4, **pod)
     d(E6 + "p_wiazanie.wav", T["rozwiazuje"], -1)
     d(E3 + "p_lapka.wav", [round(T["puszcza"] + 0.16 + 0.12 * i, 3) for i in range(5)], -6)
-    # 13: babcia zwija luźną włóczkę; kołysanka wraca i kończy się jeden dźwięk za wcześnie
-    d(wiatr, 57.4, -6, czas=7.2, wejscie=0.3, wyjscie=0.1, o_db=3, **pod)
+    # 13: babcia zwija luźną włóczkę; kołysanka wraca i kończy się jeden dźwięk za wcześnie, ale ostatnia nuta wybrzmiewa
+    d(wiatr, 57.4, -6, czas=6.0, wejscie=0.3, wyjscie=1.3, o_db=3, **pod)
+    d(wiatr, 62.1, -6, czas=KONIEC - 62.1, wejscie=1.3, wyjscie=0.15, o_db=3, **pod)
     d(E4 + "p_zip.wav", [57.62, 58.05, 58.46], -8, czas=0.40, wyjscie=0.12)
     d(E6 + "p_kartka_bierze.wav", T["kartka"], -5)
-    d(poz, 59.6, -8, "muzyka", czas=KONIEC - 59.6 - 0.35, wejscie=0.05, wyjscie=0.02, o_db=4, **pod)
+    d(poz, 59.6, -8, "muzyka", czas=KONIEC - 59.6 - 0.02, wejscie=0.05, wyjscie=0.45, o_db=4, **pod)
     d(sub, KONIEC + 0.05, -3, wyrownaj="szczyt", przed=0.05, czas=1.3, wyjscie=0.9)
     if brak:
         print("BRAK (pominięte):", ", ".join(sorted(set(brak))))

@@ -6,6 +6,14 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-31 14:05 · Claude Code u Karola (serial, odcinek 6: poprawiony koniec)
+- **Uwaga Karola (31.12, 13:35):** w odcinku 6 niektóre kwestie są niedokończone, na przykład głos babci na końcu się urywa.
+- **Przyczyna:** generator uciął ostatnie słowo („father”) na pełnej głośności. Rozpoznanie mowy i tak je wpisało, więc kontrola przed oddaniem filmu tego nie wykryła.
+- **Poprawione:** nowe nagranie babci, dopasowane barwą do odcinków 3 i 5. Jej ujęcie policzone od nowa pod te słowa i o pół sekundy dłuższe. Wiatr trwa do końca sceny, a ostatnia nuta kołysanki wybrzmiewa. Złagodzony koniec „She gave me ten steps”. Pozostałe kwestie zmierzone i całe; „DA—” jest urwane celowo.
+- **Nowy test:** `urwane.py` mierzy koniec każdej kwestii i wyłapuje dźwięki krótsze niż ich czas w planie.
+- **Koszt:** 7,4 kredytu (trzy nagrania).
+- **Pliki:** `swiat/serial_film/` (`czasy6.py`, `odcinek6.py`, `dzwiek6.py`, `montaz6.py`, `urwane.py`, README), [[Serial — odcinek 6, Ten Steps Away (scenariusz, propozycja)]], [[Filmy w Blenderze — jak je robimy]], [[Zadania]].
+
 ## 2026-12-31 13:35 · Claude Code u Karola (Blocky Paws: wersja 78, nowe drzewko i ataki bossów)
 - **Polecenia Karola** (czat, 31.12): „Publikuj i informuj Pawła” (ok. 11:08), a potem przejrzeć paczkę Pawła, poprawić optymalizację i czytelność drzewka oraz urozmaicić ataki bossów, żeby były trochę trudniejsze (ok. 12:25).
 - **Opublikowane:** wersje 70, 74 i 78. Wersja 78 łączy wszystko z repo i ze Studia Pawła do 13:28.

@@ -187,6 +187,7 @@ tags: [marketing, film, blender, serial, know-how, pipeline]
 
 ## Dźwięk: lekcje z odcinka 2
 - **Agent nie słyszy, więc sprawdza zrozumiałość transkrypcją.** Lokalny Whisper słucha najpierw każdego nagrania, a potem gotowego miksu. Wykrył „No” zamiast „Knock” i zdanie „A son?” utopione w pogłosie.
+- **Transkrypcja nie wykryje urwanego słowa.** W odcinku 6 generator uciął babci „father” na pełnej głośności, a Whisper i tak je wpisał, więc film wyszedł z błędem, który usłyszał dopiero Karol. Dlatego po złożeniu dźwięku mierzymy koniec każdej kwestii (`urwane.py`), a generator prosimy o ciszę albo powtórzenie po ważnym zdaniu.
 - **Jednosylabowe kwestie generować w kilku głosach** i brać tę, którą transkrypcja rozpoznaje. Pogłos dopiero po słowie, nie na nim.
 - **Efekty z `seed_audio` kosztują 0,2 kredytu za sztukę**, kwestia głosu 0,23. Drogi model nie jest potrzebny.
 - **Głos krewnego = ten sam aktor o innej wysokości** (tata: lektor obniżony do 0,90 nagrania źródłowego). Gra jest lepsza niż w głosie wymyślonym z opisu, a w następnym odcinku będzie taki sam.

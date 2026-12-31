@@ -38,7 +38,7 @@ KAWALKI = [
     ("n09a", 0.00, 0.75, "IT WAS ME.", BIALY, 1.15), ("n09a", 1.16, 1.90, "FROM BEHIND.", ZOLTY, 1.15),
     ("n09b", 0.00, 0.62, "\u2026FROM ONE", ZOLTY, 1.1), ("n09b", 0.62, 1.50, "MINUTE AGO.", ZOLTY, 1.2),
     ("n12_1", 0.00, 0.50, "SHE GAVE ME", BIALY, 1.05), ("n12_1", 0.50, 1.25, "TEN STEPS.", BIALY, 1.15), ("n12_2", 0.00, 0.48, "I NEEDED", BIALY, 1.05), ("n12_2", 0.50, 1.20, "ELEVEN.", ZOLTY, 1.4),
-    ("babcia_k", 0.00, 0.90, "\u201c\u2026JUST LIKE", BABCI, 1.1), ("babcia_k", 1.10, 2.85, "HIS FATHER.\u201d", BABCI, 1.2),
+    ("babcia_k", 0.00, 0.78, "\u201c\u2026JUST LIKE", BABCI, 1.1), ("babcia_k", 0.80, 2.35, "HIS FATHER.\u201d", BABCI, 1.2),
 ]
 NAP_Y = 1420
 NAP_NIZEJ = {"ojciec": 1530, "s1_1": 1500, "s1_2": 1500, "c07": 1500, "n09a": 1500, "n09b": 1500, "n12_2": 1540, "babcia_k": 1500}      # niżej od łapy z kartką, supła i pyszczków

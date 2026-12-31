@@ -7,7 +7,7 @@ tags: [marketing, serial, scenariusz, tiktok, instagram, blender]
 
 > [!info] W skrócie
 > Za drzwiczkami jest puste drzewo, a w nim krzesło, koc i luneta wycelowana w okno Crycketa. Ściany są oklejone rysunkami: po jednym na każdy dzień przez siedem lat. Brakuje tylko siedmiu, tych z urodzin. Wtedy za plecami Crycketa ktoś kładzie nowy rysunek. Atrament jest jeszcze mokry.
-> **Tytuł na ekranie:** TEN STEPS AWAY. **Długość:** 66 s, 13 ujęć. **Stan (31.12.2026):** film gotowy, razem z okładką i opisami, w folderze filmów Karola. Czeka na obejrzenie. Publikacja proponowana na 1 stycznia o 21:00.
+> **Tytuł na ekranie:** TEN STEPS AWAY. **Długość:** 67 s, 13 ujęć. **Stan (31.12.2026, 14:05):** film gotowy, razem z okładką i opisami, w folderze filmów Karola. Po uwadze Karola poprawiony koniec: babcia ma nowe, całe nagranie. Czeka na ponowne obejrzenie. Publikacja proponowana na 1 stycznia o 21:00.
 
 ## Po co ten odcinek
 | | |
@@ -36,8 +36,8 @@ Czasy z gotowej ścieżki dźwiękowej (`swiat/serial_film/czasy6.py`).
 | 10 | 44,4–48,4 | łapy odwracają kartkę: YOU GOT SO BIG. Łapy zaczynają drżeć, obok napisu spada łza | — | 3 sekundy zupełnej ciszy |
 | 11 | 48,4–52 | Crycket biegnie do progu. W następnej bramie kołysze się mała klapka ze znakiem krowy, a w niej znika czubek ogona | — | gwizd kołysanki oddala się i milknie w pół nuty |
 | 12 | 52–57,4 | biegnie, włóczka szarpie go w pasie i zatrzymuje. Patrzy na supeł i odwiązuje go | „She gave me ten steps. I needed eleven.” | nitka puszcza |
-| 13 | 57,4–64,6 | plac nocą: babcia zwija luźną włóczkę i czuje, że coś na niej wisi. Na końcu jest dziecięcy rysunek kredkami: babcia i mały Crycket za rękę, podpis BACK SOON. Uśmiecha się, w oku łza | babcia: „…Just like his father.” | kołysanka wraca, jeden dźwięk za krótka |
-| — | 64,6–66,2 | czerń | — | DID YOU SEE HIM? · EP. 7 SOON |
+| 13 | 57,4–65,1 | plac nocą: babcia zwija luźną włóczkę i czuje, że coś na niej wisi. Na końcu jest dziecięcy rysunek kredkami: babcia i mały Crycket za rękę, podpis BACK SOON. Uśmiecha się, w oku łza | babcia: „…Just like his father.” | kołysanka wraca, jeden dźwięk za krótka |
+| — | 65,1–66,7 | czerń | — | DID YOU SEE HIM? · EP. 7 SOON |
 
 - **Krzywa emocji:** zachwyt (1–4) → wzruszenie (5) → niepokój (6–7) → ciarki (8–9) → wzruszenie (10) → pogoń (11–12) → ciepło i lęk (13).
 - **Pętla:** ostatni napis odsyła do ujęcia 4 i 7. Ten odcinek ogląda się drugi raz, żeby znaleźć tatę.
