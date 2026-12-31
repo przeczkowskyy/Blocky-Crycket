@@ -3224,3 +3224,12 @@ Gra: bc
 Szczegóły: siedem dni nagród ustalił Paweł (D-354), a Karol 30.12 zlecił przygotowanie czegoś unikatowego (D-371). Korona jest na razie modelem do oceny, w grze jej nie ma. Przy (a) za pierwszym razem gracz dostaje koronę, a w kolejnych tygodniach Rybki jak dziś. Do zrobienia zostaje zapis, przełącznik w ekwipunku i wygląd w walce.
 
 **Odpowiedź:**
+
+## 304. Karol, Paweł: arena w większej aktualizacji, przed gildiami?
+- Dwóch graczy spoza zespołu poprosiło o PvP. Jeden z nich napisał, że pokonał już ostatniego bossa.
+- (a) prosta arena teraz: walka z zapisanym kotem innego gracza, którym kieruje gra, i ranking — poleca agent; (b) PvP dopiero razem z gildiami, jak Karol napisał 30.12; (c) najpierw nowa kraina, bez PvP.
+Gra: bc
+
+Szczegóły: przy (a) przeciwnik nie musi być w grze, więc arena działa także przy kilku graczach. To usuwa powód czekania z 30.12 (za mało osób). Walka idzie sama, jak dziś z potworami, a ręczne sterowanie to osobne pytanie 291. Opis w [[Arena (PvP)]]. Zmienię zdanie, jeśli kolejni gracze po ostatnim bossie poproszą raczej o nowe krainy.
+
+**Odpowiedź:**

@@ -6,6 +6,11 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-31 11:50 · Claude Code u Karola (CatCraftia: drugi gracz pokonał ostatniego bossa i prosi o PvP)
+- **Ciąg dalszy rozmowy Karola z graczem** (czat Roblox, 31.12, 11:35; bez nazwy gracza): „Já derrotei, queria poder jogar com outras pessoas, tipo batalha pra ver qm está mais forte”, czyli „już pokonany, chcę móc grać z innymi, coś jak bitwa, żeby zobaczyć, kto jest silniejszy”.
+- **Co z tego wynika:** oba głosy spoza zespołu proszą o PvP, a jeden z tych graczy według własnych słów przeszedł już całą grę. To dwie osoby, więc wskazówka, nie dowód.
+- **Propozycja agenta:** w większej aktualizacji prosta arena z zapisanymi kotami innych graczy, przed gildiami. Opis w [[Arena (PvP)]], pytanie 304 w [[Pytania otwarte]]. Nic nie jest zaczęte.
+
 ## 2026-12-31 11:20 · Claude Code u Karola (CatCraftia: drugi gracz spoza zespołu odpisał)
 - **Odpowiedź na pytanie Karola o najnudniejszy fragment pierwszych pięciu minut** (czat Roblox, 31.12, 2:55, po portugalsku; bez nazwy gracza): „acabei o jogo, muito bom, parabens”, czyli „skończyłem/am grę, bardzo dobra, gratulacje”.
 - **Do wyjaśnienia:** nie wiadomo, czy chodzi o ostatniego bossa, czy tylko o koniec grania na dziś. Dopytanie jest w szkicu odpowiedzi dla Karola.
