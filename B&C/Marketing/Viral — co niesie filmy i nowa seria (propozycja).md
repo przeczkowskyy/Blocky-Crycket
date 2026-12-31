@@ -49,6 +49,8 @@ Rozebrałem na klatki i spisałem z głosu 13 filmów, a liczby zebrałem z 13 k
 9. **Co zadziałało, robimy jeszcze raz.** Film z wynikiem dwa razy lepszym niż zwykle dostaje od razu dwie lub trzy podobne wersje. Autor gry „The Matriarch” wrzucił prawie ten sam film drugi raz, tylko szybszy, i z 10 tys. zrobiło się 7 mln ([Game Developer, 2022](https://www.gamedeveloper.com/game-platforms/from-400-to-20-000-wishlists-with-1-video-how-tiktok-can-make-your-game-go-viral)).
 
 ## Seria „Day N of turning you into a cat”
+
+> **Od Day 3 (31.12.2026) w jednym filmie jest ok. 10 osób** (polecenie Karola: „Musimy na jednym filmiku zrobić więcej niż jedną osobę, około 10”). Powód: Day 2 zebrał na Instagramie 40 komentarzy, w tym 27 różnych nicków z Roblox. Bierzemy je w kolejności komentarzy, a kto nie zmieści się dziś, trafia do następnego dnia.
 **Dlaczego akurat ta:** najwięcej komentarzy w całym porównaniu, koty są naszą marką, a widz wraca sprawdzić, czy go wybraliśmy. Dalej to droga do gry: koty widzów mogą stać w miasteczku CatCraftii i można pójść poszukać swojego.
 
 ### Film 1, bez komentarzy na start (ok. 20 s)

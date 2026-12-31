@@ -9,6 +9,8 @@
 3. `--awatary`: szablony awatarów z LISTA niżej (awatary.luau) w ReplicatedStorage.FilmAktorzy;
 4. `--nick <nick>[=widz1]`: szablon awatara osoby, która sama podała swój nick Roblox w komentarzu (Awatar_nick_<nick>
    albo Awatar_widz1; nick trafia do atrybutu szablonu, żeby nie wpisywać go do publicznego repo).
+5. `--osoby <plik.json>`: wiele osób naraz (film „10 osób”, moduł UjeciaDzien): lista {id, nick, uzytkownik, usun, tulow,
+   kot: {kolory, gag, pomin, zmiany, tulow}}. Plik leży poza repo (nicki), szablony dostają nazwy Awatar_<id>.
    Zasady: tylko nick Roblox podany przez jego właściciela, na prośbę usuwamy, nikogo nie wyśmiewamy.
 Miejsce filmowe to NIE jest wspólne miejsce gry (Team Create).
 """
@@ -72,6 +74,7 @@ def main():
     ap.add_argument("--studio", required=True)
     ap.add_argument("--awatary", action="store_true")
     ap.add_argument("--nick", action="append", default=[])
+    ap.add_argument("--osoby", help="plik JSON z osobami filmu (poza repo)")
     ap.add_argument("--bez-bazy", action="store_true", help="nie wdrażaj ponownie modułów filmu zapowiedzi")
     ap.add_argument("--zapisz", action="store_true")
     a = ap.parse_args()
@@ -103,11 +106,21 @@ def main():
             continue
         lista.append({"id": id_postaci or "nick_" + "".join(c for c in nick if c.isalnum() or c == "_"), "uzytkownik": nr,
                       "nick": nick})
+    if a.osoby:
+        with open(a.osoby, encoding="utf-8") as f:
+            for o in json.load(f):
+                o = dict(o)
+                o["uzytkownik"] = o.get("uzytkownik") or id_uzytkownika(o["nick"])
+                if not o["uzytkownik"]:
+                    print("osoba %s: nie ma takiego konta" % o["id"])
+                    continue
+                o["kot"] = json.dumps(o.get("kot") or {}, ensure_ascii=False)
+                lista.append(o)
     if lista:
         with open(os.path.join(TU, "awatary.luau"), encoding="utf-8") as f:
             # znacznik stoi też w opisie na górze pliku, więc podmieniam tylko ten w pętli
             kod, wyj = luau(f.read().replace("in __LISTA__ do", "in " + na_luau(lista) + " do", 1), a.studio, timeout=300)
-        print(wyj.strip()[-1500:])
+        print(wyj.strip()[-6000:])
         if kod:
             return kod
     if a.zapisz:

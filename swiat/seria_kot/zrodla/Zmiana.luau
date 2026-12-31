@@ -69,14 +69,42 @@ function Z.przemaluj(k: any, kolory: { [string]: string }): number
 end
 
 -- włosy i czapki awatara na głowę kota: to samo miejsce względem głowy, większa skala, spaw do kości głowy
-function Z.zalozDodatki(k: any, awatar: Model, d: { number }): number
+-- `opis` (film z wieloma osobami): `pomin` = wzorce nazw rzeczy, których kot nie nosi; `zmiany` = {wzorzec = {skala x, y, z,
+-- przesunięcie x, y, z}} dla pojedynczej rzeczy; `tulow` = to samo dla rzeczy na plecach (bez tego kot nosi tylko to, co na głowie)
+function Z.zalozDodatki(k: any, awatar: Model, d: { number }, opis: any?): number
+	local function wzorzec(lista: any, nazwa: string): any
+		for w, v in lista or {} do
+			-- „=nazwa” to cała nazwa, bez „=” wystarcza kawałek
+			local wz = if type(v) == "string" then v else w
+			if (string.sub(wz, 1, 1) == "=" and string.sub(wz, 2) == nazwa) or string.find(nazwa, wz, 1, true) then
+				return v
+			end
+		end
+		return nil
+	end
 	local glA = awatar:FindFirstChild("Head") :: BasePart
 	local kosc = k:czesc("Head") :: BasePart
-	local sk = V(d[1], d[2], d[3])
 	local ile = 0
 	for _, akc in awatar:GetChildren() do
 		local u = akc:IsA("Accessory") and akc:FindFirstChild("Handle") :: BasePart?
+		local d, glA, kosc, wys = d, glA, kosc, 0.1
+		if u and opis then
+			local s = u:FindFirstChild("AccessoryWeld")
+			local cialo = if s and s:IsA("Weld") then (if s.Part0 == u then s.Part1 else s.Part0) else nil
+			local t = wzorzec(opis.tulow, akc.Name)
+			if wzorzec(opis.pomin, akc.Name) then
+				u = nil
+			elseif t then
+				d, wys = t, 0
+				glA, kosc = (cialo or awatar:FindFirstChild("UpperTorso")) :: BasePart, k:czesc("UpperTorso") :: BasePart
+			elseif cialo and cialo ~= glA then
+				u = nil
+			else
+				d = wzorzec(opis.zmiany, akc.Name) or d
+			end
+		end
 		if u then
+			local sk = V(d[1], d[2], d[3])
 			-- położenie bierzemy ze spawu: w szablonie (poza światem) same CFrame'y włosów nie nadążają za głową
 			local spaw = u:FindFirstChild("AccessoryWeld")
 			local wzgl = glA.CFrame:ToObjectSpace(u.CFrame)
@@ -102,9 +130,10 @@ function Z.zalozDodatki(k: any, awatar: Model, d: { number }): number
 				c.Size = u.Size * s
 			end
 			c.Name = "Dodatek"
+			c:SetAttribute("Rzecz", akc.Name)
 			c.Anchored, c.CanCollide, c.CanTouch, c.CanQuery, c.Massless = false, false, false, false, true
 			-- środek bryły głowy kota leży 0,1 nad środkiem kości
-			local c0 = CF(wzgl.Position * sk + V(d[4], d[5] + 0.1, d[6])) * wzgl.Rotation
+			local c0 = CF(wzgl.Position * sk + V(d[4], d[5] + wys, d[6])) * wzgl.Rotation
 			c.CFrame = kosc.CFrame * c0
 			local w = Instance.new("Weld")
 			w.Part0, w.Part1, w.C0 = kosc, c, c0
@@ -116,15 +145,31 @@ function Z.zalozDodatki(k: any, awatar: Model, d: { number }): number
 	return ile
 end
 
+-- opis postaci: z tabeli wyżej albo (widzowie z komentarzy) z atrybutu „Kot” szablonu, żeby dane osób nie trafiały do repo
+function Z.postac(id: string): any
+	local p = Z.POSTACIE[id]
+	if not p then
+		local aw = RS.FilmAktorzy:FindFirstChild("Awatar_" .. id)
+		local j = aw and aw:GetAttribute("Kot")
+		if type(j) == "string" then
+			p = game:GetService("HttpService"):JSONDecode(j)
+			p.dodatek = p.dodatek or { 1.46, 1.3, 1.34, 0, 0.05, 0.02 }
+			p.opis = { pomin = p.pomin, zmiany = p.zmiany, tulow = p.tulow }
+			Z.POSTACIE[id] = p
+		end
+	end
+	return p
+end
+
 -- kot postaci `id`: przemalowany, z włosami albo czapką awatara
 function Z.kot(id: string, poz: Vector3, patrz: Vector3): any
 	local k = H.kot(poz, patrz, "brak")
-	local p = Z.POSTACIE[id]
+	local p = Z.postac(id)
 	if p then
 		k.przemalowane = Z.przemaluj(k, p.kolory)
 		local aw = RS.FilmAktorzy:FindFirstChild("Awatar_" .. id) :: Model?
 		if p.dodatek and aw then
-			k.dodatki = Z.zalozDodatki(k, aw, p.dodatek)
+			k.dodatki = Z.zalozDodatki(k, aw, p.dodatek, p.opis)
 		end
 	end
 	return k
@@ -155,7 +200,7 @@ function Z.wlosy(k: any): any
 		if d.Name == "Dodatek" then
 			local w = d:FindFirstChildOfClass("Weld")
 			if w then
-				table.insert(l, { cz = d, w = w, c0 = w.C0 })
+				table.insert(l, { cz = d, w = w, c0 = w.C0, rzecz = d:GetAttribute("Rzecz") or "" })
 			end
 		end
 	end

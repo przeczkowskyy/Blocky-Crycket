@@ -33,6 +33,27 @@ python -B swiat/seria_kot/sprawdz_luau.py swiat/seria_kot/zrodla/*.luau         
 4. **Kontrola obrazem:** stopklatki z `--postoj 2.5`, potem `kolizje.py`, `migotanie.py`, nagranie, arkusz z gotowego pliku co 0,25 s.
 5. **Montaż:** `dni/dzienN.json` i `montuj.py`; opisy na TikToka i Instagram do folderu z filmem, klip do kolejki w panelu.
 
+## Dużo osób w jednym filmie (od Day 3, 31.12.2026)
+Karol: „Musimy na jednym filmiku zrobić więcej niż jedną osobę, około 10”. Osoby stoją w kolejce, rudy kot skacze im po głowach, każde lądowanie to obłok i nowy kot, na końcu wspólne zdjęcie na trybunie. Kolejny dzień to nowy prywatny plik z osobami i nowe zdanie „Day four…”.
+
+- `zrodla/UjeciaDzien.luau` — scenki 1–2 to jeden ciągły przejazd (dzielony w 6,3 s, bo nagrywarka Studio zapisuje najwyżej 30 s), 3 to zdjęcie grupowe, 4 to samo zdjęcie na okładkę. Czasy lądowań `U.lad` muszą się zgadzać z `LAD` w `plan_dnia.py`. Własny żart kota to pole `gag`.
+- `wdroz.py --osoby <plik.json>` — awatary z listy (kolejność, kolory kota, żart, rzeczy do usunięcia: broń, krew, cudze logo). Plik leży poza repo, w `seria_kot_nicki\dzienN\osoby.json`.
+- `plan_dnia.py` — sam układa plan dnia: licznik „3 / 10”, dźwięk każdego lądowania, tytuł, okładkę.
+
+```
+python -B swiat/seria_kot/wdroz.py --studio <id> --osoby <prywatny>/osoby.json
+python -B swiat/zapowiedz_film/nagraj.py 1-4 --studio <id> --modul UjeciaDzien --skala 0.5 --rozbieg 6 --jakosc --wyj <marketing>/ujecia/kotN
+python -B swiat/seria_kot/plan_dnia.py --dzien N --osoby <prywatny>/osoby.json --folder kotN --lektor <wav> --koniec <wav> --wyj <prywatny>/plan.json
+python -B swiat/seria_kot/montuj.py <prywatny>/plan.json
+```
+
+Czego pilnować:
+- **Obejrzyj każde nagranie, zanim zmontujesz.** 31.12 Studio przestało rysować świat w połowie nagrywania: ostatnie ujęcie było czarne, a napisy zostały, więc licznik powtórzonych klatek nic nie zgłosił. Pomaga zatrzymanie i ponowne włączenie Play.
+- Najpierw obejrzyj awatary: broń, krew, logo firm i zdjęcia prawdziwych osób zdejmuje pole `usun`.
+- Nick, który wygląda jak imię i nazwisko, pomijamy i pytamy o inny.
+- `blyski.py` przy szybkim skręcie kamery na tle jasnych drzew zgłasza błyski, choć jasność kadru stoi. Rozstrzyga średnia jasność ćwiartek kadru; w Day 3 wyszło najwyżej 2 na sekundę przy granicy 3.
+- Dolna część kadru (od ok. 1550 px) jest pod opisem aplikacji: kot i nicki muszą być wyżej.
+
 ## Czego pilnować (z filmów 1 i 2, noc 27/28.12.2026)
 - `kier` mówi, gdzie patrzy Crycket, a `kierA`, gdzie patrzy awatar; to dwie różne liczby.
 - **Światło po przeskoku kamery ustala się 2–3 s.** Jasność oceniaj tylko na stopklatce z `--postoj 2.5`; w nagraniu załatwia to `--rozbieg 6`.

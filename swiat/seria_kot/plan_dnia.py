@@ -1,0 +1,115 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""Układa plan montażu (JSON dla montuj.py) filmu „Day N” z wieloma widzami (moduł UjeciaDzien).
+
+    python -B swiat/seria_kot/plan_dnia.py --dzien 3 --osoby <osoby.json> --folder kot3 \
+        --lektor lektor/kot3/dzien3.wav --koniec lektor/kot3/koniec3.wav --wyj <plan.json>
+
+Chwile lądowań i podział na ujęcia są te same co w zrodla/UjeciaDzien.luau (U.lad, U.podzial, U.koniec). Każde
+lądowanie gra o stopień wyżej (gama), każdy gag ma swój dźwięk. Plik wynikowy trzymamy poza repo razem z nickami.
+"""
+import argparse
+import json
+
+LAD = [1.5, 3.0, 4.5, 5.7, 6.9, 8.1, 9.3, 10.5, 11.7, 12.9]
+PODZIAL, KONIEC, GRUPA = 6.3, 14.1, 4.2
+GAMA = [0, 2, 4, 5, 7, 9, 11, 12, 14, 16]
+E = "efekty/kot1/"
+# gag → [(plik, chwila od lądowania, głośność, ton, czas)]
+GAGI = {
+    "oczy": [("blik", .62, -5, 0, 0), ("blik", .98, -9, 4, 0), ("blik", 1.14, -9, 4, 0)],
+    "miecz": [("skrzyp", .40, -7, 2, .4), ("swist", .80, -8, -3, 0), ("chlap", 1.02, 0, -3, 0), ("bonk", 1.02, -7, 0, .4)],
+    "kiwa": [("p_mew2", .60, -7, -4, 0)],
+    "czapki": [("swist", .44, -9, 3, 0), ("krok", 1.00, -4, 2, 0), ("krok", 1.06, -4, 5, 0), ("krok", 1.12, -4, 8, 0)],
+    "gogle": [("glup", .46, -4, 0, 0), ("szsz", .72, -8, 3, .35), ("pop", 1.02, -6, 5, 0)],
+    "pies": [("wach1", .46, -3, 0, 0), ("wach2", .68, -3, 0, 0), ("wach3", .90, -3, 0, 0)],
+    "krolik": [("hop", .42, -7, 4, .3), ("hop", .72, -7, 6, .3), ("hop", 1.02, -7, 8, .3)],
+    "helm": [("swist", .44, -7, 0, 0), ("swist", .66, -8, 4, 0), ("p_mew2", .98, -9, 2, 0)],
+    "fryzura": [("szsz", .40, -5, 0, .5), ("pop", .92, -6, 2, 0)],
+    "taniec": [("swist", .44, -7, 2, 0), ("p_mew3", .90, -4, 1, 0)],
+}
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--dzien", type=int, required=True)
+    ap.add_argument("--osoby", required=True)
+    ap.add_argument("--folder", required=True)
+    ap.add_argument("--lektor", required=True)
+    ap.add_argument("--koniec", required=True)
+    ap.add_argument("--tempo", type=float, default=1.13)
+    ap.add_argument("--tempo-konca", type=float, default=1.08)
+    ap.add_argument("--start", default="you asked in the comments 💬")
+    ap.add_argument("--y", type=int, default=424, help="linia pisma napisów pod tytułem")
+    ap.add_argument("--wyj", required=True)
+    a = ap.parse_args()
+    osoby = json.load(open(a.osoby, encoding="utf-8"))
+    n = len(osoby)
+
+    def chwila(t):
+        return (1, round(t, 3)) if t < PODZIAL else (2, round(t - PODZIAL, 3))
+
+    napisy, dz = [], []
+
+    def nap(od, do, tekst, r=62, **pole):
+        # napis przez granicę ujęć 1 i 2 = dwa wpisy
+        for u, p, k in ((1, 0, PODZIAL), (2, PODZIAL, KONIEC)):
+            x, y = max(od, p), min(do, k)
+            if y - x > 0.02:
+                napisy.append({"u": u, "od": round(x - p, 3), "do": round(y - p, 3), "tekst": tekst, "rozmiar": r, **{"y": a.y, **pole}})
+
+    def d(plik, t, db, ton=0, czas=0, u=None, **k):
+        if plik == "bonk":
+            plik, k["wyrownaj"] = "efekty/s1e3/bonk.mp3", "szczyt"
+        elif "/" not in plik:
+            plik = E + plik + ".wav"
+        uj, tt = (u, t) if u else chwila(t)
+        w = {"plik": plik, "u": uj, "t": tt, "glosnosc_db": db, **k}
+        if ton:
+            w["ton"] = ton
+        if czas:
+            w["czas"], w["wyjscie"] = czas, min(.15, czas / 3)
+        dz.append(w)
+
+    d(a.lektor, 0.04, 0, u=1, grupa="lektor", tempo=a.tempo)
+    d(a.koniec, 0.12, 0, u=3, grupa="lektor", tempo=a.tempo_konca)
+    cz = KONIEC + GRUPA
+    dz.append({"plik": "@assets/audio/muzyka/muzyka_17_bazar_psotny.mp3", "grupa": "muzyka", "u": 1, "t": 0.0, "od": 0.629,
+               "czas": cz, "wejscie": 0.01, "wyjscie": 0.12, "glosnosc_db": -10, "sciszaj_pod": "lektor", "o_db": 5})
+    nap(0.1, LAD[0] - 0.06, a.start, y=424)
+    d("swist", 0.05, -16, 4)
+    d("hop", LAD[0] - 0.6, -8, 0, .35)
+    krotki = "Day %d of turning you into a cat 🐱" % a.dzien
+    nap(LAD[0] - 0.06, KONIEC, krotki, 56, y=236)
+    napisy.append({"u": 3, "od": 0, "do": GRUPA, "tekst": krotki, "rozmiar": 56, "y": 236})
+    for i, o in enumerate(osoby):
+        t, ton = LAD[i], GAMA[i]
+        d("oblok", t - 0.1, -7)
+        d("boing", t, -7, ton)
+        d("pop", t + 0.05, -5, ton)
+        d("efekty/s1e3/p_pik.wav", t, -6, ton)
+        d("hop", t + 0.12, -13, ton, .3)
+        for p, dt, db, to, c in GAGI.get((o.get("kot") or {}).get("gag"), GAGI["kiwa"]):
+            d(p, t + dt, db - 2, to, c)
+        nap(t, (LAD[i + 1] if i + 1 < n else KONIEC) - 0.04, "%d / %d" % (i + 1, n) + (" 😼" if i + 1 == n else ""), 92, x=272 if i + 1 == n else 190, y=400)
+    d("chlap", LAD[n - 1] + 0.72, -8, 3)
+    # zdjęcie klasowe: skoki na każde uderzenie
+    for k in range(7):
+        d("stopa", round(0.6 * k + 0.02, 3), -9, 0, .4, u=3)
+    d("p_mew2", 0.62, -9, 2, u=3)
+    d("p_mew3", 1.22, -8, 4, u=3)
+    d("p_mew2", 1.84, -10, -2, u=3)
+    d("skrzyp", 3.0, -9, 2, .35, u=3)
+    d("swist", 3.3, -8, -4, u=3)
+    d("bonk", 3.86, -9, -2, .3, u=3)
+    napisy.append({"u": 3, "od": 0.1, "do": GRUPA, "tekst": "comment your username 👇", "rozmiar": 66, "y": 338})
+    plan = {"tytul": ["Day %d of turning you" % a.dzien, "into a cat 🐱"], "folder": a.folder, "tytul_do": round(LAD[0] - 0.06, 3),
+            "ujecia": [{"n": 1, "czas": PODZIAL}, {"n": 2, "czas": round(KONIEC - PODZIAL, 3)}, {"n": 3, "czas": GRUPA}],
+            "napisy": napisy, "okladka": {"n": 4, "t": 1.05, "tekst": ["Day %d" % a.dzien, "%d of you → cats 🐱" % n], "rozmiar": 120, "y": 345},
+            "glosnosc_lufs": -14, "dzwieki": dz}
+    json.dump(plan, open(a.wyj, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    print("plan: %d osób, %d napisów, %d dźwięków, %.1f s" % (n, len(napisy), len(dz), cz))
+
+
+if __name__ == "__main__":
+    main()

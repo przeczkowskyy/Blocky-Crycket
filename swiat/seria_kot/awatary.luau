@@ -14,6 +14,29 @@ for _, a in __LISTA__ do
 		local d: HumanoidDescription
 		if (a.uzytkownik or 0) > 0 then
 			d = Players:GetHumanoidDescriptionFromUserIdAsync(a.uzytkownik)
+			-- bez marek, broni i rzeczy strasznych: numery przedmiotów z pola `usun` nie trafiają do szablonu
+			if a.usun then
+				local zostaje = {}
+				for _, q in d:GetAccessories(true) do
+					if not table.find(a.usun, q.AssetId) then
+						table.insert(zostaje, q)
+					end
+				end
+				d:SetAccessories(zostaje, true)
+				if table.find(a.usun, d.GraphicTShirt) then
+					d.GraphicTShirt = 0
+				end
+				if table.find(a.usun, d.Shirt) then
+					d.Shirt = 0
+				end
+				if table.find(a.usun, d.Head) then
+					d.Head = 0
+				end
+			end
+			if a.tulow then -- kolor zamiast zdjętej koszulki
+				d.TorsoColor = Color3.fromHex(a.tulow)
+				d.LeftArmColor, d.RightArmColor = Color3.fromHex(a.rece or a.tulow), Color3.fromHex(a.rece or a.tulow)
+			end
 		else
 			d = Instance.new("HumanoidDescription")
 			d.HeadColor = Color3.fromHex(a.glowa)
@@ -28,11 +51,13 @@ for _, a in __LISTA__ do
 		local m = Players:CreateHumanoidModelFromDescriptionAsync(d, Enum.HumanoidRigType.R15)
 		m.Name = "Awatar_" .. a.id
 		m:SetAttribute("Nick", a.nick)
+		m:SetAttribute("Kot", a.kot) -- opis kota (JSON): kolory, gag, dodatki — czyta go Zmiana.postac
 		local hrp = m:FindFirstChild("HumanoidRootPart") :: BasePart
 		m.PrimaryPart = hrp
 		hrp.Transparency = 1
 		for _, x in m:GetDescendants() do
-			if x:IsA("LuaSourceContainer") or x:IsA("Animator") or x:IsA("Sound") then
+			if x:IsA("LuaSourceContainer") or x:IsA("Animator") or x:IsA("Sound") or x:IsA("ParticleEmitter") or x:IsA("Trail")
+				or x:IsA("Fire") or x:IsA("Sparkles") or x:IsA("Smoke") or x:IsA("Beam") then
 				x:Destroy()
 			end
 		end

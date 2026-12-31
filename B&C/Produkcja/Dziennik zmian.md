@@ -6,6 +6,14 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-31 12:05 · Claude Code u Karola (marketing: Day 3 z dziesięcioma osobami z komentarzy)
+- **Powód:** Day 2 serii „Day N of turning you into a cat” zebrał na Instagramie ok. 1300 wyświetleń i 40 komentarzy w 18 godzin, w tym 27 różnych nicków. To pierwszy nasz film, który tak zadziałał bez reklamy. Liczby w [[Wyniki klipów]].
+- **Polecenie Karola (31.12):** w jednym filmie ma być ok. 10 osób, nie jedna.
+- **Film:** 18 s. Dziesięć postaci stoi w kolejce, rudy kot skacze im po głowach i zamienia je po kolei, na końcu wspólne zdjęcie. Paczka z okładką i opisami jest w folderze filmów Karola i w zakładce Marketing, termin 31.12 o 17:00. Wgrywa Karol.
+- **Zasady przy nickach bez zmian:** tylko nick, który ktoś sam podał, w kolejności komentarzy. Nicki nie trafiają do repo. Z postaci zdjęte są broń, krew i loga firm.
+- **Sprawdzone:** każde ujęcie obejrzane, brak powtórzonych i czarnych klatek, najwyżej 2 błyski na sekundę (granica 3), głośność −14 LUFS. Pierwsze nagranie zdjęcia grupowego było czarne, bo Studio przestało rysować świat; nagrane ponownie.
+- **Pliki:** `swiat/seria_kot/` (nowe `UjeciaDzien.luau` i `plan_dnia.py`, `wdroz.py --osoby`, README), [[Wyniki klipów]], [[Viral — co niesie filmy i nowa seria (propozycja)]], [[Zadania]].
+
 ## 2026-12-31 11:50 · Claude Code u Karola (CatCraftia: drugi gracz pokonał ostatniego bossa i prosi o PvP)
 - **Ciąg dalszy rozmowy Karola z graczem** (czat Roblox, 31.12, 11:35; bez nazwy gracza): „Já derrotei, queria poder jogar com outras pessoas, tipo batalha pra ver qm está mais forte”, czyli „już pokonany, chcę móc grać z innymi, coś jak bitwa, żeby zobaczyć, kto jest silniejszy”.
 - **Co z tego wynika:** oba głosy spoza zespołu proszą o PvP, a jeden z tych graczy według własnych słów przeszedł już całą grę. To dwie osoby, więc wskazówka, nie dowód.
