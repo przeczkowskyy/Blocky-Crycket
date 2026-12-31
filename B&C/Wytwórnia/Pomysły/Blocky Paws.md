@@ -21,8 +21,8 @@ tags: [wytwórnia, pomysł]
 
 ## W skrócie
 - **Co to jest:** gra akcji z łupem w stylu Path of Exile, z kotami i pikselami. Widok z góry, telefon i komputer.
-- **Co już działa:** zaułek, lekcja na dachu, trzy krainy (kanały, złomowisko, muzeum), dziewięciu bossów ze scenkami, granie w pojedynkę i do czterech osób, przedmioty, włóczki, drzewko, umiejętności, zadania, sprzedawanie, zapis, muzyka i ustawienia.
-- **Gdzie jest:** miejsce w grupie studia, wersja 56 opublikowana 30.12.2026 ok. 23:36. Nowsza wersja, opisana niżej z datą 31.12, jest gotowa i sprawdzona, ale jeszcze niewgrana do Studio: Paweł w nim pracował, więc wgranie czeka na zgodę Karola. Gra jest prywatna.
+- **Co już działa:** zaułek, lekcja na dachu, trzy krainy w mieście (kanały, złomowisko, muzeum), las Pawła z obozem i pięcioma losowymi mapami, czternastu bossów, granie w pojedynkę i do czterech osób, przedmioty, 36 unikatów, elitarne potwory, włóczki, drzewko, zapis postępu.
+- **Gdzie jest:** miejsce w grupie studia, wersja 78 opublikowana 31.12.2026 o 13:30. Łączy wszystko, co Paweł miał w repo i w Studio do 13:28, z pracą agenta Karola. Gra jest prywatna. Pustynię widać tylko w Studio (`GOTOWA = false` w `Strefy.luau`).
 - **Kod:** osobne repozytorium Pawła `przeczkowskyy/RobloxPOE`, folder `gra/`. Najnowszy kod leży na razie tylko u Karola: [[Blocky Paws — podział prac i log]].
 
 ## Jak się w to gra
@@ -44,6 +44,37 @@ tags: [wytwórnia, pomysł]
 | Dino Hall (muzeum) | Bonezilla, szkielet T-Reksa | jaja, stado małych raptorów |
 
 Krainy otwierają bossowie: Król Szczurów otwiera złomowisko, a Magnus muzeum (D-369). Kto otworzył muzeum Brutusem przed 31.12, ma je otwarte dalej.
+
+## Drzewko na nowo (31.12.2026, polecenie Karola)
+Karol: „zajmijmy się troszkę lepiej optymalizacją, również optymalizacją i czytelnością drzewka”. Układ i liczby Pawła zostały bez zmian, zmienił się wygląd i sposób rysowania.
+- **Cały ekran.** Pod drzewkiem gra nie rysuje już świata.
+- **Od razu widać, co jest moje:** droga kota jest złota, węzły do wzięcia są jasne, reszta przygaszona. Grupy mają kolor i podpis (HEALTH, SWORDS, FIRE).
+- **Filtry na dole:** ATTACK, MAGIC, CRIT, SPEED, HEALTH, DEFENSE, MANA, ELEMENTS i LUCK podświetlają pasujące węzły.
+- **Lekcja:** przy wyborze klasy trzy duże pola stoją na środku, a strzałka i karta się nie zasłaniają. Sprawdzone też na telefonie.
+
+| Czas rysowania klatki | Przed | Po |
+|---|---|---|
+| Telefon, drzewko stoi | 7,1 ms | 0,7 ms |
+| Telefon, przesuwanie | 10,7 ms | 1,5–1,9 ms |
+| Telefon, pierwsze otwarcie | 207 ms | 36 ms |
+| Komputer, drzewko stoi | 9,7 ms | 1,6 ms |
+| Komputer, przesuwanie | 14,6 ms | 5 ms |
+| Komputer, pierwsze otwarcie | 568 ms | 77 ms |
+
+Pomiar na komputerze Karola; „telefon” to rozmiar ekranu telefonu, nie prawdziwe urządzenie. Stojące drzewko zmierzone także w Studio (0,7 i 1,6 ms), reszta tylko poza Studiem.
+
+## Bossowie: nowe ataki (31.12.2026, polecenie Karola)
+Paweł wcześniej przebudował pozostałych bossów w mieście oraz wszystkich w lesie i na pustyni: mają po 6–9 ataków i ich nie powtarzają. Stary stały schemat mieli jeszcze tylko dwaj ze złomowiska.
+- **Don Racco:** łom, który wraca jak bumerang, odbijające się pokrywy, skoki z falą uderzeniową i rzędy spadających kostek złomu z jedną bezpieczną luką. 17,5 tys. życia.
+- **Magnus:** wirujący magnes, który w drugiej fazie zmienia kierunek, a w trzeciej ma dwa ramiona; przyciąganie zakończone uderzeniem; rzucane wraki z odłamkami. 23 tys. życia.
+- **Bossowie w mieście, ostatnia faza:** co trzeci atak następuje bez przerwy po poprzednim.
+- **Bonezilla, druga postać:** toczenie zapowiada się 0,7 zamiast 0,5 sekundy. Średni bot przegrywał albo utykał w dwóch próbach z czterech, teraz wygrał trzy z trzech (91–133 s).
+- **Trudność według bota:** Racco i Magnus zadają na sekundę ok. 25% więcej niż wcześniej (Racco po tym pomiarze jeszcze lekko osłabiony). Wszystkie próby botów z tymi dwoma kończyły się wygraną, a w przejściu gry słabszy kot zginął raz na Racco. Liczby to propozycja agenta.
+
+## Las i pustynia: strefy Pawła (31.12.2026)
+- **Jak się tam trafia:** po pokonaniu Bonezilli na mapie pojawia się druga zakładka, THE WILDWOOD. Bazą jest obóz.
+- **Pięć map:** Sunny Plains, Soggypaw Swamp, The Oldwood, Glowcap Gully i Heartwood. Układ losuje się przy każdej wyprawie, a we wspólnej grze wszyscy dostają ten sam.
+- **Inne nowości Pawła:** sekretne miejsca w 14 krainach, kraina odnawia się po 15 minutach, kolorowe tabliczki przedmiotów, złomowisko od nowa, teren za ścianami krain, nowa kamera, a w ustawieniach ekipy lista wszystkich bossów i broń próbna.
 
 ## Potwory i sale bossów (31.12.2026)
 Karol 30.12.2026 ok. 23:45: „żeby potwory miały większe agro, ale różne per potwór” i „Boss roomy żeby się zamykało przejście za graczem” (D-372).
@@ -73,7 +104,7 @@ Propozycja agenta. Bot przeszedł całą grę od pustego startu i okazało się,
 - **Było:** od złomowiska bot nie tracił prawie nic, a ostatni boss padał w ok. 10 sekund.
 - **Jest:** słabszy bot (gorsze rzeczy, co drugi punkt niewydany, bez uników i czarów) pije do 5 mikstur na krainę, bije bossów w 70–160 sekund i nie ginie. Dobrze ubrany bot ma wyraźnie łatwiej.
 - **Bez zmian:** pierwszy poziom kanałów, doświadczenie, złoto i łupy.
-- **Bossowie, życie w pojedynkę:** Gloop 7,5 tys., Król Szczurów 15 tys., Brutus 19 tys., Don Racco 15 tys., Magnus 28 tys., Sir Clanks 28 tys., Purramses 33 tys., Bonezilla 40 tys.
+- **Bossowie, życie w pojedynkę:** pierwsze liczby z nocy są nieaktualne, bo Paweł przebudował większość walk. Don Racco ma teraz 17,5 tys., a Magnus 23 tys.; pozostałe wartości są w kodzie (`Bestie`, `Zlom`, `Muzeum`, `Rex2`).
 - Bot to nie człowiek, więc ostatnie słowo ma granie na żywo.
 
 ## Tryb próbny dla ekipy studia (31.12.2026)
@@ -159,6 +190,16 @@ Zestaw testów gry (18 prób, komputer i układ telefonu) przeszedł bez błęd�
 ## Ryzyko
 - **Wierne POE już stoi puste:** „Path Of Pixels” miało 29.12 ok. 220 graczy przy 97% dobrych ocen ([[Kocie zaklęcia]]). Musi nas odróżniać coś więcej niż koty.
 - **Drzewko ma 378 pól**, a kot kończy kanały z ok. 20 punktami. Dokładanie pól ma sens dopiero po drugiej krainie.
+
+## Co dalej (💡 propozycja agenta, 31.12.2026, odpowiedź na pytanie Karola)
+W kolejności, którą poleca agent:
+1. **Zagrać we dwóch, jedna osoba na telefonie (ludzie, ok. 15 minut).** Boty nie powiedzą, czy gra bawi, czy telefon daje radę i czy postęp się zapisuje.
+2. **Pierwsze 10 minut.** Tu nowy gracz zdecyduje, czy zostaje. Skrócić lekcję, dać pierwszy dobry przedmiot przed pierwszym bossem i zmierzyć, na którym kroku ludzie odpadają (zapis kroków lekcji już działa).
+3. **Coś do roboty po ostatnim bossie.** Powtarzanie krain z losowym utrudnieniem i lepszym łupem, jak mapy w Path of Exile. Las Pawła już losuje układ, więc podstawa jest gotowa. W CatCraftii jeden gracz przeszedł całość w najwyżej cztery dni.
+4. **Zarabianie, przed otwarciem gry.** Dziś w grze nie ma żadnych płatności. Najbezpieczniejsze są wygląd kota i dodatkowe miejsce w skrytce, bez kupowania siły. To decyzja Karola i Pawła.
+5. **Walka i łup liczone na serwerze.** Konieczne dopiero przed handlem i rankingami.
+
+**Czego agent teraz by nie robił:** kolejnych krain. Czternaście map działa, a pięć pustynnych Pawła czeka na dokończenie.
 
 ## Pomysły na dalej (💡 propozycje agenta)
 1. ~~Kanały we dwoje do czterech.~~ Zrobione 30.12.2026.

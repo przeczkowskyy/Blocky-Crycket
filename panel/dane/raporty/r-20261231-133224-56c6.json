@@ -1,0 +1,15 @@
+{
+ "id": "r-20261231-133224-56c6",
+ "tytul": "Blocky Paws 78: czytelne drzewko i nowe ataki bossów",
+ "opis_md": "**Wersja 78 jest opublikowana** (31.12, 13:30). Łączy wszystko, co Paweł miał w repo i w Studio, z moimi zmianami.\n\n**Drzewko**\n- Cały ekran, złota droga kota, jasne węzły do wzięcia, kolorowe grupy z podpisami.\n- Filtry na dole podświetlają np. tylko atak albo zdrowie.\n- Rysuje się kilka razy szybciej: na ekranie wielkości telefonu 7,1 → 0,7 ms, na komputerze 9,7 → 1,6 ms.\n- Układ i liczby Pawła bez zmian.\n\n**Bossowie**\n- Paweł miał już przebudowanych wszystkich poza dwoma ze złomowiska. Don Racco i Magnus dostali siedem nowych ataków i już ich nie powtarzają w kółko.\n- W ostatniej fazie bossowie w mieście atakują seriami.\n- Druga postać Bonezilli daje dłuższy sygnał przed toczeniem, bo średni bot przegrywał albo utykał w dwóch próbach z czterech.\n\n**Czego nie wiem:** jak gra się ludziom razem, jak działa na prawdziwym telefonie i czy postęp zapisuje się na żywym serwerze.\n\n**Co dalej, w kolejności, którą polecam**\n1. Zagrać we dwóch, jedna osoba na telefonie (ok. 15 minut).\n2. Dopracować pierwsze 10 minut gry.\n3. Dodać coś do roboty po ostatnim bossie: powtarzanie krain z utrudnieniem i lepszym łupem.\n4. Ustalić, czym gra zarabia, zanim ją otworzymy.\n\n**Do decyzji:** czy lekcję można pominąć. Karol chciał, żeby nie, a Paweł przywrócił przyciski pomijania. Polecam zostawić pomijanie, ale zawsze z drugim pytaniem.",
+ "kto": "Claude (Karol)",
+ "czas": "2026-12-31T13:32:24+01:00",
+ "rodzaj": "wdrozenie",
+ "komponenty": [],
+ "zrzuty": [
+  "zrzut_1.jpg",
+  "zrzut_2.jpg",
+  "zrzut_3.jpg"
+ ],
+ "gra": "paws"
+}

@@ -3233,3 +3233,13 @@ Gra: bc
 Szczegóły: przy (a) przeciwnik nie musi być w grze, więc arena działa także przy kilku graczach. To usuwa powód czekania z 30.12 (za mało osób). Walka idzie sama, jak dziś z potworami, a ręczne sterowanie to osobne pytanie 291. Opis w [[Arena (PvP)]]. Zmienię zdanie, jeśli kolejni gracze po ostatnim bossie poproszą raczej o nowe krainy.
 
 **Odpowiedź:**
+
+## 305. Karol, Paweł: czy lekcję w Blocky Paws można pominąć?
+- Karol 30.12.2026: lekcja ma być nie do pominięcia, bo kliknął coś przypadkiem i jej nie zobaczył. Paweł dodał potem z powrotem przyciski „SKIP THE LESSON” i „SKIP STORY”.
+- (a) pominięcie zostaje, ale zawsze pyta drugi raz („SURE?”), a lekcję można powtórzyć u Moga — poleca agent
+- (b) bez pomijania, jak chciał Karol
+- (c) zostaje tak, jak zrobił Paweł
+Gra: paws
+
+Szczegóły: w wersji 78 działa wariant Pawła, agent niczego tu nie zmienił. Przycisk pod tabliczką lekcji już pyta drugi raz, ale ten sam przycisk w rozmowie z Mogiem pomija lekcję od razu. Wariant (a) usuwa przypadkowe kliknięcie, które było powodem uwagi Karola, i nie zatrzymuje osób, które grę już znają.
+**Odpowiedź:**

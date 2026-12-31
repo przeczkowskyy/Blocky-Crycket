@@ -6,6 +6,17 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-31 13:35 · Claude Code u Karola (Blocky Paws: wersja 78, nowe drzewko i ataki bossów)
+- **Polecenia Karola** (czat, 31.12): „Publikuj i informuj Pawła” (ok. 11:08), a potem przejrzeć paczkę Pawła, poprawić optymalizację i czytelność drzewka oraz urozmaicić ataki bossów, żeby były trochę trudniejsze (ok. 12:25).
+- **Opublikowane:** wersje 70, 74 i 78. Wersja 78 łączy wszystko z repo i ze Studia Pawła do 13:28.
+- **Drzewko:** cały ekran, złota droga kota, jasne węzły do wzięcia, kolorowe grupy z podpisami, filtry. Rysuje się kilka razy szybciej (na ekranie wielkości telefonu 7,1 → 0,7 ms, gdy stoi). Układ i liczby Pawła bez zmian.
+- **Bossowie:** Don Racco i Magnus dostali siedem nowych ataków. W ostatniej fazie bossowie w mieście atakują seriami. Zapowiedź toczenia u Bonezilli jest dłuższa, bo średni bot przegrywał albo utykał w dwóch próbach z czterech. Liczby to propozycja agenta.
+- **Rady Moga** nie zasłaniają już paska życia bossa.
+- **Sprawdzone:** okna i podróże na komputerze i na ekranie wielkości telefonu bez błędów, walki botem, nowe ataki we wspólnej grze na symulowanych graczach, a w Studio start gry, drzewko i obaj bossowie (średnio 8 ms na klatkę, bez błędów).
+- **Niesprawdzone:** prawdziwi ludzie razem, prawdziwy telefon, zapis na żywym serwerze.
+- **Sprzeczność do rozstrzygnięcia:** pomijanie lekcji, pytanie 305 w [[Pytania otwarte]].
+- **Pliki:** [[Blocky Paws]], [[Blocky Paws — podział prac i log]], [[Zadania]]. Kod gry jest w osobnym repozytorium i nadal czeka na wysłanie (brak prawa zapisu).
+
 ## 2026-12-31 12:05 · Claude Code u Karola (marketing: Day 3 z dziesięcioma osobami z komentarzy)
 - **Powód:** Day 2 serii „Day N of turning you into a cat” zebrał na Instagramie ok. 1300 wyświetleń i 40 komentarzy w 18 godzin, w tym 27 różnych nicków. To pierwszy nasz film, który tak zadziałał bez reklamy. Liczby w [[Wyniki klipów]].
 - **Polecenie Karola (31.12):** w jednym filmie ma być ok. 10 osób, nie jedna.

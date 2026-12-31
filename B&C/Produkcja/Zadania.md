@@ -103,7 +103,7 @@ tags: [produkcja, zadania]
   - [x] Szybkość ataku, włóczki stylu, sprzedawanie, jeden miecz na start, zapis postępu · agent Karola · #gra/paws · ✅ 2026-12-30
   - [x] Trzy poziomy kanałów z bossami, gniazdami, skrzyniami i zadaniami · agent Karola · #gra/paws · ✅ 2026-12-30
   - [x] Ikona, okładka i cztery miniatury na stronie gry · agent Karola · #gra/paws · ✅ 2026-12-30
-  - [ ] Paweł: dodać konto Karola do repozytorium gry (Settings → Collaborators), a Karol przyjąć zaproszenie; dziewiętnaście zapisów zmian czeka na wysłanie · #gra/paws
+  - [ ] Paweł: dodać konto Karola do repozytorium gry (Settings → Collaborators), a Karol przyjąć zaproszenie; 32 zapisy zmian czekają na wysłanie · #gra/paws
   - [x] Poprawki po graniu Karola: mapa, przejścia, mniej przedmiotów, wybór broni w lekcji, pismo, filmiki, bossowie, muzyka, ustawienia, ekran startowy, taksówka · agent Karola · #gra/paws · ✅ 2026-12-30
   - [x] Druga kraina: złomowisko z bossem Brutusem (propozycja agenta) · agent Karola · #gra/paws · ✅ 2026-12-30
   - [x] Lekcja bez pomijania z włóczką, księgą i drzewkiem, prowadzenie przez kanały, ekran ładowania, krainy otwierane po bossach · agent Karola · #gra/paws · ✅ 2026-12-30
@@ -113,7 +113,12 @@ tags: [produkcja, zadania]
   - [x] Złomowisko: dwa nowe place, trzy nowe potwory, prasy, Don Racco i Magnus (propozycja agenta) · agent Karola · #gra/paws · ✅ 2026-12-31
   - [x] Krótsze wejście do gry: krainy dojeżdżają dopiero przy podróży · agent Karola · #gra/paws · ✅ 2026-12-31
   - [x] Trudność od drugiego poziomu kanałów dobrana botem do prawdziwego poziomu kota (propozycja agenta) · agent Karola · #gra/paws · ✅ 2026-12-31
-  - [ ] Karol: zgoda na wgranie wspólnej wersji do Studio i publikację (Paweł pracuje w Studio, jego zmiany są już w niej połączone) · #gra/paws
+  - [x] Karol: zgoda na wgranie wspólnej wersji i publikację („Publikuj i informuj Pawła”) · #gra/paws · ✅ 2026-12-31
+  - [x] Połączenie wersji Pawła i agenta, próby całej gry, publikacja (wersje 70, 74 i 78) · agent Karola · #gra/paws · ✅ 2026-12-31
+  - [x] Drzewko: czytelność i wydajność · agent Karola · #gra/paws · ✅ 2026-12-31
+  - [x] Don Racco i Magnus: siedem nowych ataków; łagodniejsza zapowiedź u Bonezilli · agent Karola · #gra/paws · ✅ 2026-12-31
+  - [ ] Paweł: wciągnąć paczkę `blocky-paws-31-12-popoludnie.bundle` do repo, zanim jego agent znów coś wgra do Studio · #gra/paws
+  - [ ] Karol, Paweł: czy lekcję i wstęp można pominąć (pytanie 305) · #gra/paws
   - [ ] Karol, Paweł: zagrać razem we dwóch i ocenić trudność · #gra/paws
   - [ ] Karol albo Paweł: rozmiar serwera z 50 na 4 na stronie gry (Creator Hub → miejsce → Access → Server size), żeby znajomi trafiali do jednej drużyny · #gra/paws
   - [ ] Karol, Paweł: zagrać w złomowisko i muzeum i ocenić (pytanie 301) · #gra/paws
