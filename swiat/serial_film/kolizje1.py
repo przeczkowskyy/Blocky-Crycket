@@ -171,7 +171,7 @@ wyn, wyl = {}, {}
 nieruchome = {x.name for x in obce}
 for kl in KLATKI or list(range(1, N + 1, CO)) + [N]:
     bpy.context.scene.frame_set(kl)
-    po = {x.name: pudlo(x) for x in obce if not x.hide_render}
+    po = {x.name: pudlo(x) for x in obce if not x.hide_render and not x.name.startswith(("pien6", "rysunki6"))}   # wnętrze pustego drzewa: aktorzy stoją w środku tej bryły
     for g, lista in grupy.items():
         if WLASNE:
             cele = [(x, pudlo(x)) for x in lista if not x.hide_render and (x.name.split(".")[0] in (g + "_glowa_f", g + "_broda")

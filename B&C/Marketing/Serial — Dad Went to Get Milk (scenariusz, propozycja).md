@@ -49,11 +49,11 @@ tags: [marketing, serial, scenariusz, tiktok, instagram, brainrot, blender]
 | Odc. | Co się dzieje | Czego się dowiadujemy | Napis na końcu |
 |---|---|---|---|
 | **1. The Gate Took My Dad** · film opublikowany | świeczki, babcia w burzy, łapa z pręgami | tata żyje, a babcia o tym wie | WHY IS HE HIDING? |
-| **2. My Dad Knocks Three Times** · film gotowy | babcia zabija dziurę gwoździami, w nocy puka slime, który powtarza wszystko, co usłyszy | „He can never know I have a son.” | WHO HEARD THAT? |
-| **3. My First Boss Fight** · film gotowy | druga strona bramy, siedem świeczek taty, walka przegrana w sekundę | „He is hiding **you**.” | WHO IS GRANDMA? |
-| **4. My Grandma Is Level 99** · scenariusz i dźwięk do odsłuchu | babcia robi z trzech wilków jeden sweter; skrzynia, medal i zdjęcie | babcia wyszkoliła tatę, największego bohatera królestwa | WHERE IS MY MOM? |
-| **5. My Sword Is Made of the Gate** · scenariusz | miecz z deski, losowanie w kuźni, rewanż ze Strażnikiem wygrany jednym palcem | Strażnik pilnował nie bramy, tylko drzwiczek | WHAT'S BEHIND THE DOOR? |
-| **6. Ten Steps Away** · scenariusz | puste drzewo pełne rysunków, po jednym na każdy dzień | tata przez siedem lat był dziesięć kroków stąd | DID YOU SEE HIM? |
+| **2. My Dad Knocks Three Times** · film opublikowany | babcia zabija dziurę gwoździami, w nocy puka slime, który powtarza wszystko, co usłyszy | „He can never know I have a son.” | WHO HEARD THAT? |
+| **3. My First Boss Fight** · film opublikowany | druga strona bramy, siedem świeczek taty, walka przegrana w sekundę | „He is hiding **you**.” | WHO IS GRANDMA? |
+| **4. My Grandma Is Level 99** · film opublikowany | babcia robi z trzech wilków jeden sweter; skrzynia, medal i zdjęcie | babcia wyszkoliła tatę, największego bohatera królestwa | WHERE IS MY MOM? |
+| **5. My Sword Is Made of the Gate** · film opublikowany | miecz z deski, losowanie w kuźni, rewanż ze Strażnikiem wygrany jednym palcem | Strażnik pilnował nie bramy, tylko drzwiczek | WHAT'S BEHIND THE DOOR? |
+| **6. Ten Steps Away** · film gotowy (31.12) | puste drzewo pełne rysunków, po jednym na każdy dzień | tata przez siedem lat był dziesięć kroków stąd | DID YOU SEE HIM? |
 | **7. It Called Me Dad** · scenariusz | z jajka wychodzi wydra i mówi do Crycketa „Dada” | jak można odejść od kogoś, kogo się kocha | WOULD YOU GO? |
 | **8. My Dad Works for the Bad Guy** · scenariusz | po kropelkach mleka pod czarny zamek; tata mówi do kogoś „boss” | tata udaje, żeby być blisko mamy | BLOCKY. NO. |
 | **9. He Went to Get My Mom** · scenariusz | ucieczka do środka zamku, prawda, drzwi, które trzeba otworzyć we dwoje, mama za kratą, jeden cios | „He never went to get milk.” | WHAT DID SHE SAY? |

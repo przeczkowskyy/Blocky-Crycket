@@ -6,6 +6,14 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2026-12-31 04:55 · Claude Code u Karola (serial: odcinek 6 „Ten Steps Away” gotowy)
+- **Film:** 66 s, 13 ujęć, 1080 × 1920. Leży w folderze filmów Karola i w zakładce Marketing, razem z okładką i opisami na TikToka i Instagram. Czeka na obejrzenie i wgranie, propozycja: 1 stycznia o 21:00.
+- **Historia:** w pustym drzewie jest krzesło, luneta i 2555 rysunków taty. Tatę widać w drzwiach w 14. sekundzie, zanim ktokolwiek o nim powie. Fabuła jest propozycją agenta (D-362), więc ocenia ją Karol.
+- **Poprawione przy ostatniej kontroli:** supeł na linie był gładką czerwoną kulą, teraz jest prawdziwym supłem w pasie. Jaśniejsze miejsca przy lampie nie są już wypalone. Napis „ELEVEN.” nie zasłania rozwiązywania supła.
+- **Sprawdzone:** komplet 1550 klatek, cięcia na miejscu, brak czarnych i powtórzonych klatek, test błysków w normie, głośność −14 LUFS.
+- **Render na wspólnej karcie:** `kolejka.py --ram 3` czeka na wolną pamięć. 30.12 Studio i render zawiesiły razem komputer.
+- **Pliki:** `swiat/serial_film/` (skrypty odcinka 6, README), [[Serial — odcinek 6, Ten Steps Away (scenariusz, propozycja)]], [[Serial — Dad Went to Get Milk (scenariusz, propozycja)]], [[Filmy w Blenderze — jak je robimy]], [[Zadania]].
+
 ## 2026-12-31 (01:30) · Claude Code u Karola (CatCraftia: krótszy start i skracanie animacji, w Studio, bez publikacji)
 - **Zlecenie Karola z 30.12, ok. 23:40 (D-371):** „Przygotuj te poprawki, również ze skipowaniem animacji. Ale nie publikujemy jeszcze - zrobimy większą aktualizacje”. Gracze dalej grają w wersję 2438. Poprawki są zapisane w miejscu jako wersja robocza 2441.
 - **Skąd te poprawki:** z 31 nowych graczy 24 wybrało klasę, 16 doszło do bramy, a 15 do pierwszej walki. Gracz, który odpisał Karolowi, prosił o pomijanie animacji.

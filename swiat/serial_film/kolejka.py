@@ -2,7 +2,7 @@
 """Render odcinka partiami klatek: kartą graficzną mogą się dzielić inne sesje (wspólna blokada gpu_lock w blender.py).
 
     ODC=4 python -B kolejka.py <katalog klatek> [--partia 30] [--przerwa 8] [--probki 28] [--ostre 36:1,21,5] [--tylko 21,3] [--rozm 1080x1920]
-                               [--gdy-wolny 5]
+                               [--gdy-wolny 5] [--ram 3]
 
 Liczy brakujące klatki w kolejności filmu, po --partia na jedno uruchomienie Blendera; klatkę do powtórki wystarczy skasować.
 Między partiami:
@@ -12,6 +12,7 @@ Między partiami:
     (dłuższa próba dotyka go co parę minut; flaga zostawiona po przerwanej próbie nie zatrzymuje renderu na długo),
   * --gdy-wolny N: liczy tylko wtedy, gdy od N minut nikt nie ruszył myszy ani klawiatury. Z małą partią (12 klatek, ok. minuty)
     render można zostawić na dzień: ustępuje człowiekowi, gdy ten siada do komputera, i sam wraca.
+  * --ram N: partia rusza dopiero, gdy wolne jest N GB pamięci (30.12.2026: Studio na 7 GB i render zawiesiły komputer).
 Każda partia bierze aktualny skrypt odcinka z dysku, więc dalsze ujęcia wolno poprawiać w trakcie renderu.
 """
 import ast
@@ -58,6 +59,19 @@ def bez_ruchu():
     return ((ctypes.windll.kernel32.GetTickCount() - o.chwila) & 0xFFFFFFFF) / 60000.0
 
 
+def wolna_pamiec():
+    """Wolna pamięć w GB (tylko Windows)."""
+    if os.name != "nt":
+        return 1e9
+    import ctypes
+
+    class Stan(ctypes.Structure):
+        _fields_ = [("rozmiar", ctypes.c_ulong), ("zajete", ctypes.c_ulong)] + [(n, ctypes.c_ulonglong) for n in ("razem", "wolne", "strony", "wstron", "wirt", "wwirt", "roz")]
+    m = Stan(ctypes.sizeof(Stan))
+    ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(m))
+    return m.wolne / 2 ** 30
+
+
 def poczekaj(kat):
     while os.path.exists(kat + ".STOP"):
         time.sleep(5)
@@ -66,6 +80,11 @@ def poczekaj(kat):
         time.sleep(10)
     if time.time() - t > 5:
         print(time.strftime("%H:%M:%S"), "czekałem %d s, bo ktoś używał komputera" % (time.time() - t), flush=True)
+    gb, t = float(opcja("--ram", "0")), time.time()
+    while gb and wolna_pamiec() < gb:
+        time.sleep(15)
+    if time.time() - t > 5:
+        print(time.strftime("%H:%M:%S"), "czekałem %d s na wolną pamięć" % (time.time() - t), flush=True)
     t = time.time()
     while os.path.exists(FLAGA) and time.time() - os.path.getmtime(FLAGA) < 360:
         time.sleep(3)

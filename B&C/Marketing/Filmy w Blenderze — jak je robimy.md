@@ -176,6 +176,15 @@ tags: [marketing, film, blender, serial, know-how, pipeline]
 - **Przed pełnym renderem po jednej klatce z każdego ujęcia w pełnej jakości,** i patrzeć na tło tuż za łapami i głową. Chmura na brzegu planety wyglądała jak nóż w łapie lecącego kota, a w podglądzie nikt tego nie widział (usuwa ją `bez_chmur`).
 - **Światło musi zgasnąć, żeby było widać pustkę.** Łuna po rozpadzie świeciła do końca ujęcia i zasłaniała pusty trawnik, czyli sens całej sceny. Teraz opada, gdy zniknie ostatni kot. Druga połowa winy była w montażu: poświata dodawana przy obróbce koloru wypalała tę łunę na biało, razem z laserem i iskrami. Siła poświaty jest teraz osobna dla ujęć (`POSWIATA` i `PRZYGAS` w `montazk3.py`), a każde jasne ujęcie porównuje się z surową klatką obok siebie.
 
+## Lekcje z odcinka 6 (30.12.2026)
+- **Rekwizyty z własnych klatek.** Rysunki taty to prawdziwe kadry odcinków 1–5 przepuszczone przez filtr tuszu. Wyglądają jak ręczna praca, a każdy pokazuje scenę, którą widz zna. Zero kredytów.
+- **Oczami postaci.** Gdy bohater czyta kartkę, kamera staje w jego głowie, a w kadrze są tylko łapy. Widz czyta razem z nim i nie trzeba lektora.
+- **Oko taty w drzwiach.** Coś, co widać dopiero za drugim razem, działa w tle, w ruchu i poza ostrością, gdy główna rzecz w kadrze (licznik dni) ciągnie wzrok gdzie indziej.
+- **Kółko lunety robi montaż, nie scena.** Okrągła maska z miękkim brzegiem jest szybsza i ostrzejsza niż modelowany tubus przed obiektywem.
+- **Wielkie wnętrze to jedna bryła z jednym obrazem.** Setki kartek na ścianie dzielą jeden materiał, więc scena liczy się tak szybko jak zwykły pokój.
+- **Klatka w pełnej jakości z każdego trudnego ujęcia przed nocą.** Tym razem złapała rysunek przebijający przez napis YOU GOT SO BIG. W małym podglądzie wyglądało to jak odblask.
+- **Prosta bryła w łapach czyta się inaczej, niż myślimy.** Supeł był gładką czerwoną kulą między łapami i dopiero w pełnym kadrze okazało się, że wygląda dziwnie. Rekwizyt w łapach: prawdziwy kształt (supeł z tej samej włóczki), na wysokości pasa albo piersi, i pytanie „co zobaczy ktoś, kto nie zna scenariusza?”.
+
 ## Dźwięk: lekcje z odcinka 2
 - **Agent nie słyszy, więc sprawdza zrozumiałość transkrypcją.** Lokalny Whisper słucha najpierw każdego nagrania, a potem gotowego miksu. Wykrył „No” zamiast „Knock” i zdanie „A son?” utopione w pogłosie.
 - **Jednosylabowe kwestie generować w kilku głosach** i brać tę, którą transkrypcja rozpoznaje. Pogłos dopiero po słowie, nie na nim.

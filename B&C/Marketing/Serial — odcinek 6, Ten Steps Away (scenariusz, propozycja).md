@@ -7,7 +7,7 @@ tags: [marketing, serial, scenariusz, tiktok, instagram, blender]
 
 > [!info] W skrócie
 > Za drzwiczkami jest puste drzewo, a w nim krzesło, koc i luneta wycelowana w okno Crycketa. Ściany są oklejone rysunkami: po jednym na każdy dzień przez siedem lat. Brakuje tylko siedmiu, tych z urodzin. Wtedy za plecami Crycketa ktoś kładzie nowy rysunek. Atrament jest jeszcze mokry.
-> **Tytuł na ekranie:** TEN STEPS AWAY. **Długość:** ok. 68 s, 13 ujęć. **Stan (25.12.2026):** scenariusz do oceny Karola; dźwięku i obrazu jeszcze nie ma.
+> **Tytuł na ekranie:** TEN STEPS AWAY. **Długość:** 66 s, 13 ujęć. **Stan (31.12.2026):** film gotowy, razem z okładką i opisami, w folderze filmów Karola. Czeka na obejrzenie. Publikacja proponowana na 1 stycznia o 21:00.
 
 ## Po co ten odcinek
 | | |
@@ -20,29 +20,30 @@ tags: [marketing, serial, scenariusz, tiktok, instagram, blender]
 | **Co zyskuje bohater** | pewność, że tata żyje i jest blisko; odwiązuje się od domu |
 
 ## Ujęcie po ujęciu
-Czasy są policzone z długości kwestii; dokładne wyjdą ze ścieżki dźwiękowej.
+Czasy z gotowej ścieżki dźwiękowej (`swiat/serial_film/czasy6.py`).
 
 | Nr | Czas | Obraz | Głos | Dźwięk i hak |
 |---|---|---|---|---|
-| 1 | 0–4,6 | Crycket robi ostatni krok i włóczka napina się z brzękiem: stoi w środku ogromnego pustego pnia. Ściany aż po sam czubek pokrywają setki rysunków poruszanych wiatrem | „For seven years, my dad was ten steps away.” | brzęk napiętej nitki w pierwszej sekundzie, potem szelest papieru; na ekranie: TEN STEPS AWAY |
-| 2 | 4,6–9,6 | trzy szczegóły po kolei: krzesło, koc złożony w kostkę, luneta na stojaku; obok pusta butelka po mleku z wydrapanymi dwoma kotkami | „He had a chair. A blanket. And a window.” | skrzypnięcie, tkanina, szkło |
-| 3 | 9,6–13,6 | widok przez lunetę: szpara w bramie, plac, jego własne okno i łóżko z kołdrą | „It was MY window.” | pozytywka, dwie nuty |
-| 4 | 13,6–21,2 | kamera wspina się po rysunkach: pierwszy ząb, pierwszy krok, kot zaplątany we włóczkę, kot śpiący w garnku. W tle, za progiem, przechodzi rozmazana sylwetka | „One drawing for every day. Even the embarrassing ones.” | licznik na ekranie: DAY 1 … DAY 2,555, jak YEAR 1–7 w odcinku 1; kołysanka rośnie z każdym rysunkiem |
-| 5 | 21,2–26,7 | Blocky podnosi spadającą kartkę i zapala się turkusem | Blocky **głosem taty**: „Good night, bud. Same time tomorrow.” | tabliczka DAD'S VOICE; szept, jakby ktoś mówił do okna |
-| 6 | 26,7–31,7 | siedem gwoździ, na każdym tylko oderwany róg papieru: widać na nim czubek tortu z jedną świeczką, z dwiema… z siedmioma | „Only seven were missing. My birthdays. Somebody took them.” | pozytywka milknie |
-| 7 | 31,7–37,7 | Crycket nabiera powietrza, żeby zawołać. Kamienny palec wsuwa się górą pustego pnia i delikatnie zamyka mu pyszczek. Za nim, poza ostrością, pręgowana łapa sięga przez drzwiczki i kładzie coś na krześle | Crycket: „DA—” Strażnik: „Shhh. The dark hears every word.” | okrzyk urwany w połowie |
-| 8 | 37,7–41,2 | szelest; Crycket odwraca się do krzesła, leży na nim kartka | „That wasn't there before.” | jeden szelest |
-| 9 | 41,2–47,7 | zbliżenie: atrament jeszcze błyszczy. Na rysunku mały kot stoi tyłem i patrzy na ścianę pełną rysunków | „It was me. From behind. …From one minute ago.” | serce; cisza przed ostatnim zdaniem |
-| 10 | 47,7–51,7 | łapa odwraca kartkę. Cztery słowa: YOU GOT SO BIG | — | 3 sekundy zupełnej ciszy |
-| 11 | 51,7–55,7 | Crycket wybiega: na mchu mokre ślady łap, w następnej bramie kołysze się mała klapka dla kota ze znakiem krowy, a pod nią w trawie leży otwarta kłódka | — | gwizd kołysanki oddala się i milknie w pół nuty |
-| 12 | 55,7–60,7 | biegnie, włóczka szarpie go w pasie i zatrzymuje. Patrzy na supeł, patrzy na bramę i odwiązuje go | „She gave me ten steps. I needed eleven.” | nitka puszcza |
-| 13 | 60,7–66,2 | plac: babcia siedzi na stołku przy dziurze, obok wilki w swetrze. Zwija włóczkę i czuje, że coś na niej wisi. Na końcu przywiązany jest rysunek. Uśmiecha się i ociera oko | babcia: „…Just like his father.” | kołysanka wraca, jeden dźwięk za krótka |
-| — | 66,2–67,7 | czerń | — | DID YOU SEE HIM? · EP. 7 SOON |
+| 1 | 0–4,2 | Crycket stoi w środku ogromnego pustego pnia, włóczka w pasie napięta. Ściany aż po sam czubek pokrywają setki rysunków poruszanych wiatrem | „For seven years, my dad was ten steps away.” | brzęk napiętej nitki w pierwszej sekundzie, potem szelest papieru; na ekranie: TEN STEPS AWAY |
+| 2 | 4,2–8,7 | trzy szczegóły po kolei: puste krzesło, koc pod łapą, luneta na stojaku; obok pusta butelka po mleku z wydrapanymi dwoma kotkami | „He had a chair. A blanket. And a window.” | skrzypnięcie, tkanina, szkło |
+| 3 | 8,7–12 | widok przez lunetę: jego własne okno i łóżko z kołdrą | „It was MY window.” | pozytywka, dwie nuty |
+| 4 | 12–18,6 | kamera jedzie po rysunkach. W tle, za progiem, przechodzi ciemna sylwetka taty. Potem dwa śmieszne: kot w garnku na głowie | „One drawing for every day. Even the embarrassing ones.” | licznik na ekranie: DAY 1 … DAY 2555; kołysanka rośnie z każdym rysunkiem |
+| 5 | 18,6–23,9 | kartka spada Blocky'emu na głowę, a on zapala się turkusem | Blocky **głosem taty**: „Good night, bud. Same time tomorrow.” | tabliczka DAD'S VOICE; szept, jakby ktoś mówił do okna |
+| 6 | 23,9–28,9 | siedem gwoździ, na każdym tylko oderwany róg papieru z tortem i świeczkami | „Only seven were missing. My birthdays. Somebody took them.” | pozytywka milknie |
+| 7 | 28,9–35,3 | Crycket nabiera powietrza, żeby zawołać. Kamienny palec delikatnie zamyka mu pyszczek. Za nim, poza ostrością, pręgowana łapa sięga przez drzwiczki i kładzie coś na krześle | Crycket: „DA—” Strażnik: „Shhh. The dark hears every word.” | okrzyk urwany w połowie |
+| 8 | 35,3–38,6 | widok z progu, oczami taty: szelest, Crycket odwraca się do krzesła, leży na nim kartka | „That wasn't there before.” | jeden szelest |
+| 9 | 38,6–44,4 | oczami Crycketa: tusz jeszcze błyszczy. Na rysunku mały kot stoi tyłem przy lunecie. Potem jego twarz: rozumie | „It was me. From behind. …From one minute ago.” | serce; cisza przed ostatnim zdaniem |
+| 10 | 44,4–48,4 | łapy odwracają kartkę: YOU GOT SO BIG. Łapy zaczynają drżeć, obok napisu spada łza | — | 3 sekundy zupełnej ciszy |
+| 11 | 48,4–52 | Crycket biegnie do progu. W następnej bramie kołysze się mała klapka ze znakiem krowy, a w niej znika czubek ogona | — | gwizd kołysanki oddala się i milknie w pół nuty |
+| 12 | 52–57,4 | biegnie, włóczka szarpie go w pasie i zatrzymuje. Patrzy na supeł i odwiązuje go | „She gave me ten steps. I needed eleven.” | nitka puszcza |
+| 13 | 57,4–64,6 | plac nocą: babcia zwija luźną włóczkę i czuje, że coś na niej wisi. Na końcu jest dziecięcy rysunek kredkami: babcia i mały Crycket za rękę, podpis BACK SOON. Uśmiecha się, w oku łza | babcia: „…Just like his father.” | kołysanka wraca, jeden dźwięk za krótka |
+| — | 64,6–66,2 | czerń | — | DID YOU SEE HIM? · EP. 7 SOON |
 
 - **Krzywa emocji:** zachwyt (1–4) → wzruszenie (5) → niepokój (6–7) → ciarki (8–9) → wzruszenie (10) → pogoń (11–12) → ciepło i lęk (13).
 - **Pętla:** ostatni napis odsyła do ujęcia 4 i 7. Ten odcinek ogląda się drugi raz, żeby znaleźć tatę.
+- **Zakończenie wzmocnione 30.12:** zostawiony rysunek jest własnym dziecięcym rysunkiem Crycketa, a BACK SOON obiecuje powrót.
 - **Do wycięcia jako dźwięk dla innych:** „It was me. From behind. From one minute ago.”
-- **Pierwszy komentarz do przypięcia:** „Go back to 0:31. Look behind me.”
+- **Pierwszy komentarz do przypięcia:** „Go back to 0:14. Look at the door.” (sylwetka taty przechodzi za progiem od 14,0 do 15,4 s)
 - **Ukryte ślady:** sylwetka taty przechodzi w ujęciu 4, zanim ktokolwiek o niej wie. Na butelce są **dwa** kotki. Klapka w bramie ma znak krowy, bo tędy codziennie chodzi mleczarz. Koc na krześle jest z tej samej tkaniny co kołdra.
 
 ## Dźwięk
@@ -75,7 +76,7 @@ Czasy są policzone z długości kwestii; dokładne wyjdą ze ścieżki dźwięk
 |---|---|
 | las, Strażnik, tył bramy, izba, tata, Blocky | wnętrze pustego drzewa: krzesło, koc, luneta, butelka |
 | klatki z odcinków 1–5 jako materiał na rysunki; filtr `swiat/serial_film/tusz.py` działa (próba 25.12.2026, ok. 1 s na rysunek) | ok. 40 różnych rysunków |
-| kołysanka, serce, głosy | klapka dla kota w następnej bramie, mokre ślady łap |
+| kołysanka, serce, głosy | klapka dla kota w następnej bramie |
 
 ## Na co uważać
 - Tata w ujęciach 4 i 7 ma być niewidoczny za pierwszym razem i oczywisty za drugim. Sprawdzić na telefonie, a nie na monitorze.
@@ -89,7 +90,7 @@ Czasy są policzone z długości kwestii; dokładne wyjdą ze ścieżki dźwięk
 ## Opisy do publikacji (szkic, po angielsku)
 - **TikTok:** He was ten steps away the whole time 😭 The Gate Took My Dad, ep. 6 #roblox #robloxstory #animation #storytime #catcraftia
 - **Instagram (pierwsza linijka):** For seven years, my dad was ten steps away. He drew me every single day. 🖤
-- **Okładka:** mały Crycket od tyłu przed ścianą rysunków, za nim w progu cień z bańką na głowie; napis TEN STEPS AWAY.
+- **Okładka (gotowa próbna):** Crycket z bliska wśród rysunków, a za nim w ciemnych drzwiach wielkie oko taty; napis TEN STEPS AWAY.
 
 ## Zdanie agenta (D-114)
 - **Najmocniejsze:** odcinek, który trzeba obejrzeć dwa razy. Druga projekcja to dla algorytmu najlepszy sygnał, a dla widza nagroda.
