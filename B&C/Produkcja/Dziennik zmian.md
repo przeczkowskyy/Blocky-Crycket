@@ -21,6 +21,20 @@ Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i n
   - Na serwerze są włączone dwie kopie skryptu `RasyPremie`: aktualna i z 10.12. Premia się nie podwaja, ale gdy stara zadziała jako ostatnia, premia rasy na niskim poziomie jest mniejsza (co najmniej 1 punkt zamiast 10).
   - Wspólna edycja (Team Create) wygląda na wyłączoną. Zapis jednej osoby mógł wtedy nadpisać zmiany drugiej, co tłumaczyłoby brak zmian Pawła. Do sprawdzenia przez człowieka.
 
+## 2026-12-31 01:48 — Claude Code u Karola (Blocky Paws: zasięg potworów i sale bossów)
+- **Polecenie Karola (czat, 30.12 ok. 23:45):** większe agro, różne dla każdego potwora, i sale bossów zamykane za graczem (D-372 w [[Rejestr decyzji]]).
+- **Potwory:** własny zasięg, wytrwałość i refleks każdego gatunku, wykrzyknik i głos przy zauważeniu, pogoń drogą zamiast przez ścianę.
+- **Sale bossów:** krata w dziewięciu salach, wejście dla spóźnionych we wspólnej grze, boss wraca spać po przegranej.
+- **Granie razem:** życie bossów i siła ciosów rosną mocniej z każdym kotem, bo na botach czwórka radziła sobie tak samo szybko jak jeden kot.
+- **Tryb próbny dla ekipy studia:** przycisk w ustawieniach otwiera wszystkie krainy, bez zapisywania postępu.
+- **Złomowisko:** dwa nowe place (The Crusher Line, The Magnet Yard), trzy nowe potwory, prasy, bossowie Don Racco i Magnus ze scenkami, dwa zadania. Muzeum otwiera teraz Magnus. To propozycja agenta na prośbę Karola o więcej map i bossów.
+- **Wejście do gry:** przy wejściu gracz pobiera 2,6 MB danych gry zamiast 11,6 MB (a z dwoma nowymi placami byłoby 15,6 MB), bo krainy dojeżdżają dopiero przed podróżą. Sprawdzone w Studio na osobnym pliku: kraina przyjechała w 0,2 s. Na serwerze Robloxa niesprawdzone.
+- **Trudność:** bot grający od zera pokazał, że od złomowiska gra była za łatwa (ostatni boss padał w 10 s). Potwory i bossowie od drugiego poziomu kanałów są teraz mocniejsi, a doświadczenie i nagrody bez zmian.
+- **Zmiany Pawła** ze Studia są połączone z tą wersją. Przy okazji naprawiony błąd: karta przedmiotu przy igle wywracała okno.
+- **Sprawdzone:** dziewięć sal w pojedynkę, próby z dwoma, trzema i czterema botami, zestaw prób okien i zadań bez błędów (także po połączeniu ze zmianami Pawła), start w Studio. **Wersja nie jest jeszcze wgrana ani opublikowana:** gracze widzą dalej wersję 56.
+- **Niesprawdzone:** prawdziwi ludzie, prawdziwy telefon, zapis na serwerze Robloxa.
+- Notatki: [[Blocky Paws]], [[Blocky Paws — podział prac i log]], [[Zadania]].
+
 ## 2026-12-30 23:45 — Claude Code u Karola (Blocky Paws: nauka, muzeum i granie razem)
 - **Po uwagach Karola z 21:33** opublikowane trzy porcje zmian, ostatnia to wersja 56:
   - nauka bez pomijania z włóczką, księgą i drzewkiem, prowadzenie przez kanały, ekran ładowania, krainy otwierane po bossach;

@@ -103,12 +103,17 @@ tags: [produkcja, zadania]
   - [x] Szybkość ataku, włóczki stylu, sprzedawanie, jeden miecz na start, zapis postępu · agent Karola · #gra/paws · ✅ 2026-12-30
   - [x] Trzy poziomy kanałów z bossami, gniazdami, skrzyniami i zadaniami · agent Karola · #gra/paws · ✅ 2026-12-30
   - [x] Ikona, okładka i cztery miniatury na stronie gry · agent Karola · #gra/paws · ✅ 2026-12-30
-  - [ ] Paweł: dodać konto Karola do repozytorium gry (Settings → Collaborators), a Karol przyjąć zaproszenie; dwanaście zapisów zmian czeka na wysłanie · #gra/paws
+  - [ ] Paweł: dodać konto Karola do repozytorium gry (Settings → Collaborators), a Karol przyjąć zaproszenie; dziewiętnaście zapisów zmian czeka na wysłanie · #gra/paws
   - [x] Poprawki po graniu Karola: mapa, przejścia, mniej przedmiotów, wybór broni w lekcji, pismo, filmiki, bossowie, muzyka, ustawienia, ekran startowy, taksówka · agent Karola · #gra/paws · ✅ 2026-12-30
   - [x] Druga kraina: złomowisko z bossem Brutusem (propozycja agenta) · agent Karola · #gra/paws · ✅ 2026-12-30
   - [x] Lekcja bez pomijania z włóczką, księgą i drzewkiem, prowadzenie przez kanały, ekran ładowania, krainy otwierane po bossach · agent Karola · #gra/paws · ✅ 2026-12-30
   - [x] Trzecia kraina: muzeum nocą, trzy sale, trzech bossów, scenki wszystkich bossów (propozycja agenta) · agent Karola · #gra/paws · ✅ 2026-12-30
   - [x] Granie razem od dwóch do czterech osób, trudniej przy większej liczbie kotów · agent Karola · #gra/paws · ✅ 2026-12-30
+  - [x] Potwory widzą dalej, każdy gatunek inaczej; sala bossa zamyka się kratą (D-372) · agent Karola · #gra/paws · ✅ 2026-12-31
+  - [x] Złomowisko: dwa nowe place, trzy nowe potwory, prasy, Don Racco i Magnus (propozycja agenta) · agent Karola · #gra/paws · ✅ 2026-12-31
+  - [x] Krótsze wejście do gry: krainy dojeżdżają dopiero przy podróży · agent Karola · #gra/paws · ✅ 2026-12-31
+  - [x] Trudność od drugiego poziomu kanałów dobrana botem do prawdziwego poziomu kota (propozycja agenta) · agent Karola · #gra/paws · ✅ 2026-12-31
+  - [ ] Karol: zgoda na wgranie wspólnej wersji do Studio i publikację (Paweł pracuje w Studio, jego zmiany są już w niej połączone) · #gra/paws
   - [ ] Karol, Paweł: zagrać razem we dwóch i ocenić trudność · #gra/paws
   - [ ] Karol albo Paweł: rozmiar serwera z 50 na 4 na stronie gry (Creator Hub → miejsce → Access → Server size), żeby znajomi trafiali do jednej drużyny · #gra/paws
   - [ ] Karol, Paweł: zagrać w złomowisko i muzeum i ocenić (pytanie 301) · #gra/paws

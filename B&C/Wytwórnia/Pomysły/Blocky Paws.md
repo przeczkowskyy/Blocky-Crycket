@@ -21,8 +21,8 @@ tags: [wytwórnia, pomysł]
 
 ## W skrócie
 - **Co to jest:** gra akcji z łupem w stylu Path of Exile, z kotami i pikselami. Widok z góry, telefon i komputer.
-- **Co już działa:** zaułek, lekcja na dachu, trzy krainy (kanały, złomowisko, muzeum), siedmiu bossów ze scenkami, granie w pojedynkę i do czterech osób, przedmioty, włóczki, drzewko, umiejętności, zadania, sprzedawanie, zapis, muzyka i ustawienia.
-- **Gdzie jest:** miejsce w grupie studia, wersja 56 opublikowana 30.12.2026 ok. 23:36. Gra jest prywatna.
+- **Co już działa:** zaułek, lekcja na dachu, trzy krainy (kanały, złomowisko, muzeum), dziewięciu bossów ze scenkami, granie w pojedynkę i do czterech osób, przedmioty, włóczki, drzewko, umiejętności, zadania, sprzedawanie, zapis, muzyka i ustawienia.
+- **Gdzie jest:** miejsce w grupie studia, wersja 56 opublikowana 30.12.2026 ok. 23:36. Nowsza wersja, opisana niżej z datą 31.12, jest gotowa i sprawdzona, ale jeszcze niewgrana do Studio: Paweł w nim pracował, więc wgranie czeka na zgodę Karola. Gra jest prywatna.
 - **Kod:** osobne repozytorium Pawła `przeczkowskyy/RobloxPOE`, folder `gra/`. Najnowszy kod leży na razie tylko u Karola: [[Blocky Paws — podział prac i log]].
 
 ## Jak się w to gra
@@ -37,11 +37,50 @@ tags: [wytwórnia, pomysł]
 | Flooded Halls | Big Gloop, wielki szlam | ukryte przejście z tajną skrzynią, lampa Finna |
 | Rat King's Court | The Rat King, trzy fazy walki | łup za całą krainę |
 | Rusty Acres (złomowisko) | Brutus, wielki pies | kontenery z szopami, ukryte przejście, złoty klucz Sparky'ego |
+| The Crusher Line (złomowisko) | Don Racco, szop w garniturze | prasy, które miażdżą kota i potwory, czerwony guzik Bolta |
+| The Magnet Yard (złomowisko) | Magnus, dźwig z elektromagnesem | drony, które szarpią kota do siebie, kluczyki Otisa |
 | Hall of Arms (muzeum) | Sir Clanks, pusta zbroja | nawiedzone gabloty, latające miecze |
 | Tomb Wing (muzeum) | Purramses, kocia mumia | sarkofagi, skarabeusze, promienie z posągów |
 | Dino Hall (muzeum) | Bonezilla, szkielet T-Reksa | jaja, stado małych raptorów |
 
-Krainy otwierają bossowie: Król Szczurów otwiera złomowisko, a Brutus muzeum (D-369).
+Krainy otwierają bossowie: Król Szczurów otwiera złomowisko, a Magnus muzeum (D-369). Kto otworzył muzeum Brutusem przed 31.12, ma je otwarte dalej.
+
+## Potwory i sale bossów (31.12.2026)
+Karol 30.12.2026 ok. 23:45: „żeby potwory miały większe agro, ale różne per potwór” i „Boss roomy żeby się zamykało przejście za graczem” (D-372).
+- **Każdy gatunek inaczej czuje kota.** Liczą się trzy rzeczy: z ilu klocków zauważa, na ile trzeba uciec, żeby odpuścił, i jak długo się namyśla.
+
+| Potwór | Zauważa z | Odpuszcza po | Charakter |
+|---|---|---|---|
+| Szlam | 9 | 15 | prawie ślepy |
+| Śpiąca mumia | 9 | 42 | wolno się budzi, ale nie odpuszcza |
+| Osiłek | 11 | 26 | tępy i uparty |
+| Szczur | 13 | 21 | zwykły przeciwnik |
+| Szczur z procą | 17 | 20 | daleko widzi, nie chce mu się biegać |
+| Pies stróżujący | 19 | 38 | słyszy z daleka i goni najdłużej na złomowisku |
+| Kret spawacz | 10 | 24 | prawie ślepy, bo patrzy w płomień |
+| Dron z magnesem | 21 | 25 | widzi z góry, ale szybko odpuszcza |
+| Wrona, raptor | 22 | 30–36 | widzą najdalej |
+
+- **Wykrzyknik i głos** pokazują, że potwór właśnie zauważył kota.
+- **Przez ścianę nikt nikogo nie zauważy.** W pogoni potwory biegną drogą i omijają rogi; wcześniej wpadały na ściany.
+- **Sala bossa zamyka się kratą**, gdy kot wejdzie na sześć kroków. Krata opada po wygranej. Działa we wszystkich dziewięciu salach.
+- **We wspólnej grze** spóźniony kot przeciska się między prętami do środka, ale już nie wyjdzie.
+- **Gdy wszyscy polegną**, boss wraca spać i leczy połowę ran, więc następna próba jest trochę łatwiejsza. To propozycja agenta.
+- **Pokonanego bossa** można potem obejść szerokim łukiem, bez zamykania kraty.
+
+## Trudność pod prawdziwy poziom kota (31.12.2026)
+Propozycja agenta. Bot przeszedł całą grę od pustego startu i okazało się, że kot rośnie dużo szybciej niż potwory: na złomowisko wchodzi z ok. 30. poziomem, a krainy były ustawione pod 13.
+- **Było:** od złomowiska bot nie tracił prawie nic, a ostatni boss padał w ok. 10 sekund.
+- **Jest:** słabszy bot (gorsze rzeczy, co drugi punkt niewydany, bez uników i czarów) pije do 5 mikstur na krainę, bije bossów w 70–160 sekund i nie ginie. Dobrze ubrany bot ma wyraźnie łatwiej.
+- **Bez zmian:** pierwszy poziom kanałów, doświadczenie, złoto i łupy.
+- **Bossowie, życie w pojedynkę:** Gloop 7,5 tys., Król Szczurów 15 tys., Brutus 19 tys., Don Racco 15 tys., Magnus 28 tys., Sir Clanks 28 tys., Purramses 33 tys., Bonezilla 40 tys.
+- Bot to nie człowiek, więc ostatnie słowo ma granie na żywo.
+
+## Tryb próbny dla ekipy studia (31.12.2026)
+Pomysł agenta, żeby Karol i Paweł mogli od razu ocenić każdą krainę.
+- W ustawieniach jest przycisk „STUDIO TEAM: OPEN ALL LANDS”. Widzą go tylko właściciel i administratorzy grupy studia, zwykły gracz go nie zobaczy.
+- Przycisk otwiera wszystkie krainy, daje 38. poziom, komplet dobrego sprzętu i punkty do wydania.
+- Od kliknięcia do wyjścia z gry **nic się nie zapisuje**, więc po ponownym wejściu wraca zwykły postęp.
 
 ## Złomowisko: druga kraina (propozycja agenta)
 Karol 30.12.2026: „możesz od razu próbować zaprojektować nowy biom na przykład”. Kształt krainy to pomysł agenta.
@@ -49,7 +88,11 @@ Karol 30.12.2026: „możesz od razu próbować zaprojektować nowy biom na przy
 - **Kiedy się otwiera:** po pokonaniu Króla Szczurów.
 - **Mieszkańcy:** szop kradnie złoto i ucieka (dogoniony oddaje podwójnie), wrona spada z nieba na czerwone kółko, opona toczy się na kota, pies skacze, a kontener wypuszcza szopy, dopóki się go nie zniszczy.
 - **Brutus:** skacze, szczeka falami i zrzuca złom z dźwigu. Z każdą fazą walki robi to częściej.
-- **Rozmiar:** 15 placów, jeden poziom. Dalsze poziomy dopiero, gdy ludzie ocenią ten.
+- **Rozmiar:** trzy poziomy. Drugi i trzeci doszły 31.12.2026, bo Karol prosił o więcej map, potworów i ciekawych bossów.
+- **Nowi mieszkańcy:** nakręcana puszka podbiega i wybucha, także wśród swoich. Dron z magnesem przyciąga kota wiązką. Kret spawacz zamiata płomieniem.
+- **Prasy:** uderzają co pięć sekund, jedna po drugiej. Ranią kota i miażdżą potwory, więc można je tam zwabić.
+- **Don Racco:** chowa się w jednym z trzech kubłów i miesza je na oczach gracza. Dobry kubeł go oszałamia, w złym jest bomba.
+- **Magnus:** przyciąga kota pod magnes i wali nim w ziemię, ściąga złom z całego placu, zrzuca auta. Gdy wpadnie na ścianę, stoi oszołomiony.
 
 ## Muzeum nocą: trzecia kraina (propozycja agenta)
 Karol 30.12.2026: „Spróbuj stworzyć jakąś następną mapę. Wiele więcej mobów, wiele więcej bossów (…) jakieś takie małe cutscenki”.
@@ -60,7 +103,7 @@ Karol 30.12.2026: „Spróbuj stworzyć jakąś następną mapę. Wiele więcej 
 ## Granie razem: od jednego do czterech kotów
 Karol 30.12.2026: „Wspólne granie na 2-4 osoby oczywiście będzie musiało być włączone (…) musi też być solo gaming (…) im więcej graczy, tym trudniejsze są moby” (D-370).
 - **Jak się spotkać:** kto wejdzie do tej samej krainy, ten gra razem. Mapa i lista pod złotem pokazują, gdzie są pozostali.
-- **Trudność:** za każdego kolejnego kota potwory mają o 65% więcej życia, bossowie o 80%, ciosy są mocniejsze o 12%, a zwykłych potworów jest o ok. 30% więcej. Liczby są moim pierwszym strzałem.
+- **Trudność:** za każdego kolejnego kota potwory mają o 75% więcej życia, bossowie o 110%, ciosy są mocniejsze o 15%, a zwykłych potworów jest o ok. 30% więcej. Liczby dobrałem na botach.
 - **Łup i doświadczenie:** każdy ma swoje, nikt nikomu nic nie zabiera.
 - **Kto jest kim:** mój kot jest zawsze rudy, a towarzysze dostają białe, szare i czarne futerko oraz własny kolor imienia.
 - **W pojedynkę:** w ustawieniach jest „Play together: ON / SOLO”. Lekcja na dachu jest zawsze w pojedynkę.
@@ -98,6 +141,8 @@ Karol 30.12.2026: „Wspólne granie na 2-4 osoby oczywiście będzie musiało b
 | Złomowisko w Studio na komputerze Karola | 60 klatek na sekundę |
 | Walka z Bonezillą w Studio, jeden gracz | 8–10 ms na klatkę |
 | Cztery koty naraz w dużej walce, próba poza grą | ok. 19 ms na klatkę u każdego |
+| Kanały, bot na 1. poziomie, 150 s: ile potworów goni naraz | 2 przed zmianą zasięgu, 5 po zmianie; obrażeń o 14% więcej, bez śmierci |
+| Złomowisko, minuta gry jednego i czterech botów | podobne obrażenia na kota (763 i średnio 683), ale czwórka czyści teren wolniej |
 | Dane wysyłane przez gracza, który liczy potwory, przy czterech kotach | ok. 2,5 KB na sekundę |
 
 Czasy Gnawa, Big Gloopa i Króla Szczurów pochodzą sprzed wzmocnienia bossów z wieczora 30.12.

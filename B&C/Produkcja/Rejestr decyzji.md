@@ -2707,6 +2707,13 @@ Gra: paws
 - **Trudność:** więcej graczy to więcej potworów i mocniejsze potwory. Dokładne liczby dobiera agent, opis w [[Blocky Paws]].
 - Uwaga agenta (D-114): **zgadzam się.** Granie ze znajomymi to na Robloxie główna droga, którą gry zdobywają graczy.
 
+### D-372 Blocky Paws: potwory widzą dalej, każdy inaczej, a sala bossa zamyka się za graczem
+✅ zatwierdzona · nowa gra · 2026-12-30 · źródło: Karol na czacie 30.12 ok. 23:45: „Jeszcze mamy notatkę żeby potwory miały większe agro, ale rózne per potwór. Boss roomy żeby się zamykało przejście za graczem.” · zdecydował: Karol 2026-12-30
+Gra: paws
+- Każdy gatunek ma własny zasięg zauważania, inny niż pozostałe i większy niż dotąd.
+- Po wejściu do sali bossa przejście zamyka się za graczem.
+- Liczby, wygląd krat i to, że boss po przegranej leczy połowę ran, to propozycje agenta. Opis: [[Blocky Paws]].
+
 ### D-371 CatCraftia: krótszy start i skracanie animacji, do większej aktualizacji
 ✅ zatwierdzona · start gry / samouczek · 2026-12-30 · źródło: Karol na czacie 30.12 ok. 23:40, po liście pięciu poprawek od agenta: „Przygotuj te poprawki, również ze skipowaniem animacji. Ale nie publikujemy jeszcze - zrobimy większą aktualizacje” · zdecydował: Karol 2026-12-30
 Gra: bc
