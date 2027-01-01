@@ -6,6 +6,32 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2027-01-01 16:30 · Claude Code u Karola (marketing: komentarze z Instagrama czytają się same)
+- **Działa na prawdziwym koncie:** Karol założył aplikację w Meta i dał klucz (ważny do 2.03.2027). Narzędzie przeczytało 160 komentarzy i odpowiedzi pod 18 filmami; 143 nie miały naszej odpowiedzi.
+- **Kolejka do serii „Day N”:** 90 osób czeka na kota, dotąd na liście było 14. Przy 10 osobach na film to dziewięć filmów, a każdy nowy film dokłada następne prośby. Propozycja agenta: 10 osób z własnym ujęciem i ok. 20 następnych z podpisami we wspólnym kadrze. Decyduje Karol.
+- **Poprawki narzędzia:** czyta też odpowiedzi pod naszym komentarzem (tam były nowe nicki i pytanie o nazwę gry), daje jedną odpowiedź na osobę, nie myli „plssss” z nickiem, a przy „@nazwa” najpierw każe zapytać. Obsługuje strony na Facebooku, których Meta nie pokazuje na liście.
+- **Co niesie komentarze:** Day 2, 3 i 4 zebrały 60, 78 i 35 komentarzy (Day 4 po dwóch i pół godziny), a pozostałe filmy po 0–3.
+- **Publikacje na Instagramie** (Day 3, Day 4 i odcinek 3 Pawła w dwóch częściach) wpisane do panelu z linkami.
+- **Pliki:** `tools/marketing/komentarze.py`, `tools/marketing/test_komentarze.py`, skill `marketing`, [[Zadania]]. Nicki i komentarze zostają poza repozytorium.
+
+## 2027-01-01 15:30 · Claude Code u Karola (marketing: automatyczne czytanie komentarzy)
+- **Od Karola (czat, 1.01):** „Musimy mieć większą kontrolę nad komentarzami. Trzeba je automatycznie czytać jakoś”. Dwie osoby prosiły o kota już dzień wcześniej i zostały przeoczone.
+- **Nowe narzędzie:** `tools/marketing/komentarze.py` czyta komentarze pod naszymi filmami na Instagramie, wyłapuje nicki, sprawdza je w Roblox, podpowiada odpowiedzi i układa listę osób w kolejności próśb. Osobno pokazuje komentarze, w których dziecko mogło podać dane, żeby je usunąć.
+- **Zasady:** narzędzie tylko czyta. Odpowiada i usuwa człowiek. Klucz i komentarze leżą poza repozytorium, a nazw kont z Instagrama nie zapisujemy.
+- **Sprawdzone:** próba na udawanym Instagramie i dwanaście prawdziwych komentarzy ze zrzutów; wszystkie istniejące nicki rozpoznane.
+- **Niesprawdzone w chwili wpisu (działa od 16:30, wpis wyżej):** prawdziwy Instagram, bo brakuje klucza od Karola. Według dokumentacji Meta do własnego konta nie trzeba weryfikacji aplikacji. Nowe aplikacje w Meta wymagają darmowego portfolio firmy („Unified login”); narzędzie obsługuje oba rodzaje klucza.
+- **TikTok:** oficjalny dostęp do komentarzy znaleźliśmy tylko dla badaczy, więc tam dalej czyta człowiek.
+- **Pliki:** `tools/marketing/komentarze.py`, `tools/marketing/test_komentarze.py`, skill `marketing`, [[Zadania]].
+
+## 2027-01-01 14:50 · Claude Code u Karola (CatCraftia: koniec pierwszej reklamy, wynik i rada)
+- **Zrzut od Karola (1.01, kampania zakończona):** wydane 30,00 USD, 45 107 wyświetleń, klikalność 1,1%, 498 kliknięć, 47 wejść do gry, 0,64 USD za wejście, 7 godzin gry, średnio 9 minut na sesję, zarobki 0. Liczby o grze i zarobkach mogą się jeszcze zmienić, bo Roblox podaje je z opóźnieniem do 48 godzin.
+- **Gdzie giną ludzie:** z 498 kliknięć weszło 47, czyli mniej niż co dziesiąte. Potem z 31 nowych graczy (dane do 30.12) do pierwszej walki doszło 15.
+- **Strona gry dziś:** 143 wejścia od początku, 4 łapki w górę i 1 w dół, w chwili sprawdzenia 0 osób w grze. Pierwszy obrazek na stronie jest ten sam co w reklamie, więc to nie on myli ludzi. Przyczyny małej liczby wejść nie znamy.
+- **Poprawka wcześniejszej rady:** 28.12 agent napisał, że do setki zaangażowanych graczy liczy się samo wejście, nawet krótkie. To nieprawda. Według [dokumentacji Roblox](https://create.roblox.com/docs/production/publishing/kids-and-select) liczą się też czas spędzony w grze, wiek konta i zakup gdziekolwiek na Roblox w ostatnich 60 dniach. Krótszy początek gry pomaga więc także w otwarciu jej dla młodszych.
+- **Rada agenta (propozycja, decyduje Karol):** nie uruchamiać teraz drugiej kampanii. Najpierw aktualizacja z krótszym startem, potem druga próba za 30 USD z tym samym celem i porównanie. [Roblox radzi to samo](https://create.roblox.com/docs/production/promotion/ads-manager): bez postępu po 3–5 dniach najpierw poprawić początek gry.
+- **Brakuje:** ile ze 100 zaangażowanych graczy już mamy. Widać to tylko w ustawieniach publikacji gry, w zakładce o odbiorcach.
+- **Pliki:** [[Zadania]]; w grze bez zmian.
+
 ## 2027-01-01 14:00 · Claude Code u Karola (marketing: wszystkie gotowe filmy do niedzieli)
 - **Od Karola (czat, 1.01):** wrzuca teraz Day 4; seria na TikToku nie chwyciła tak jak na Instagramie, więc Day 3 tam nie trafił; godzina postów podobno nie ma znaczenia; pyta o odcinki anime Pawła i chce wypuścić wszystko.
 - **Nowy harmonogram:** 16 gotowych filmów i zaległy Day 3 na TikToku wychodzą od 1.01 do 3.01 wieczorem, zamiast do 10.01. Trzy odcinki Pawła (siedem części) idą częściami jedna po drugiej.
