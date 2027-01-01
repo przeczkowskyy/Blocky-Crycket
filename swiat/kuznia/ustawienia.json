@@ -266,9 +266,10 @@
     "zaklecia": [
       {"id": "trucizna", "nazwa": "Jad", "efekt": "trucizna", "wSilniku": true, "tekst": "Poison", "opis": "On hit: a chance to poison the enemy (damage over time)."},
       {"id": "podpalenie", "nazwa": "Ogień", "efekt": "podpalenie", "wSilniku": true, "tekst": "Fire", "opis": "On hit: a chance to set the enemy on fire (damage over time)."},
-      {"id": "mroz", "nazwa": "Mróz", "efekt": "spowolnienie", "wSilniku": false},
-      {"id": "krwawienie", "nazwa": "Krwawienie", "efekt": "krwawienie", "wSilniku": false},
-      {"id": "piorun", "nazwa": "Piorun", "efekt": "obrazenia_magiczne", "wSilniku": false},
+      {"id": "mroz", "nazwa": "Mróz", "efekt": "spowolnienie", "wSilniku": true, "tekst": "Frost", "opis": "On hit: a chance to slow the enemy (weaker, slower mana)."},
+      {"id": "krwawienie", "nazwa": "Krwawienie", "efekt": "krwawienie", "wSilniku": true, "tekst": "Bleed", "opis": "On hit: a chance to make the enemy bleed (damage over time)."},
+      {"id": "piorun", "nazwa": "Piorun", "efekt": "ogluszenie", "wSilniku": true, "tekst": "Thunder", "opis": "On hit: a small chance to stun the enemy (loses a turn)."},
+      {"id": "przebicie", "nazwa": "Przebicie", "efekt": "zdarcie_pancerza", "wSilniku": true, "tekst": "Piercing", "opis": "On hit: a chance to break the enemy's armor for a few turns."},
       {"id": "swiatlo", "nazwa": "Światło", "efekt": "leczenie", "wSilniku": false}
     ]
   },

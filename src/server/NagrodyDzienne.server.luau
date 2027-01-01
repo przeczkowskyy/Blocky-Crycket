@@ -12,7 +12,8 @@
 	Zdalna ReplicatedStorage.NagrodyDzienne:
 	    "stan"    → { ok, dzien = 1..7, gotowa, zaS } — dzien: która nagroda teraz (albo następna), zaS: sekundy do północy
 	                UTC; { ok = false, powod = "wczytywanie" }, dopóki profil się wczytuje
-	    "odbierz" → stan jak wyżej + odebrano = { dzien, rybki, diamenty, boostS }; { ok = false, powod }
+	    "odbierz" → stan jak wyżej + odebrano = { dzien, rybki, diamenty, boostS, pety, przedmiot };
+	                { ok = false, powod } ("pelno" = pełny plecak, nagroda czeka)
 ]]
 local Players = game:GetService("Players")
 local RS = game:GetService("ReplicatedStorage")
@@ -20,6 +21,7 @@ local RunService = game:GetService("RunService")
 local ServerStorage = game:GetService("ServerStorage")
 
 local Dane = require(RS:WaitForChild("Shared"):WaitForChild("NagrodyDzienneDane")) :: any
+local Wspolne = require(script.Parent:WaitForChild("NagrodyWspolne") :: any) :: any
 
 local P = "[NagrodyDzienne] "
 local LIMIT = 0.4 -- s między zapytaniami gracza
@@ -80,21 +82,19 @@ local function widok(v: any): any
 	return { ok = true, dzien = v.n % ILE + 1, gotowa = v.d < teraz // 86400, zaS = 86400 - teraz % 86400 }
 end
 
--- wypłata; true = wszystko doszło
-local function wyplac(gracz: Player, n: any, rybki: number): boolean
+-- wypłata → odpowiedź jak NagrodyWspolne.daj
+local function wyplac(gracz: Player, n: any, rybki: number): any
 	if n.boost then
 		local f = ServerStorage:FindFirstChild("SklepBoosty")
 		if not (f and f:IsA("BindableFunction")) then
-			return false
+			return { ok = false, powod = "blad" }
 		end
 		local ok, w = pcall(function()
 			return (f :: BindableFunction):Invoke(gracz, n.boost, n.boostS)
 		end)
-		return ok and w == true
+		return if ok and w == true then { ok = true, rybki = 0, diamenty = 0 } else { ok = false, powod = "blad" }
 	end
-	local w = wolaj("SterowanieSerwera", "nagroda", gracz,
-		{ zloto = rybki, gemy = n.diamenty or 0, doswiadczenie = 0, tokeny_krainy = 0, kraina = "" }, Dane.ZRODLO)
-	return type(w) == "table" and w.ok == true
+	return Wspolne.daj(gracz, { rybki = rybki, diamenty = n.diamenty, jajka = n.jajka, przedmiot = n.przedmiot }, Dane.ZRODLO)
 end
 
 local function odbierz(gracz: Player): any
@@ -115,17 +115,20 @@ local function odbierz(gracz: Player): any
 	if not zapisz(gracz, nowy) then
 		return { ok = false, powod = "blad" }
 	end
-	if not wyplac(gracz, n, rybki) then
+	local d = wyplac(gracz, n, rybki)
+	if not d.ok then
 		zapisz(gracz, v)
-		warn(P .. "wypłata dnia " .. przed.dzien .. " odrzucona, odbiór cofnięty")
-		return { ok = false, powod = "blad" }
+		if d.powod ~= "pelno" then
+			warn(P .. "wypłata dnia " .. przed.dzien .. " odrzucona, odbiór cofnięty")
+		end
+		return { ok = false, powod = if d.powod == "pelno" then "pelno" else "blad" }
 	end
 	task.spawn(wolaj, "ZapiszTeraz", gracz) -- pakiet i wypłata są w tym samym profilu: przepadają albo zostają razem
 	if Telemetria and type(Telemetria.zdarzenie) == "function" then
 		pcall(Telemetria.zdarzenie, "nagroda_dzienna_" .. przed.dzien)
 	end
 	local w = widok(nowy)
-	w.odebrano = { dzien = przed.dzien, rybki = rybki, diamenty = n.diamenty or 0, boostS = n.boostS or 0 }
+	w.odebrano = { dzien = przed.dzien, rybki = d.rybki, diamenty = d.diamenty, boostS = n.boostS or 0, pety = d.pety, przedmiot = d.przedmiot }
 	return w
 end
 

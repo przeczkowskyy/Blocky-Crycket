@@ -6,7 +6,7 @@
   "czas": "2026-12-24 22:25",
   "numer": 3751572501,
   "sprzedaz": true,
-  "cena": 99,
+  "cena": 79,
   "ikona": 91863260925334
  },
  "jajko5": {
@@ -16,7 +16,7 @@
   "czas": "2026-12-24 22:25",
   "numer": 3751572505,
   "sprzedaz": true,
-  "cena": 449,
+  "cena": 359,
   "ikona": 109780056904530
  },
  "jajko10": {
@@ -26,7 +26,7 @@
   "czas": "2026-12-24 22:25",
   "numer": 3751572513,
   "sprzedaz": true,
-  "cena": 799,
+  "cena": 639,
   "ikona": 107530954848582
  },
  "demigod": {
@@ -36,7 +36,7 @@
   "czas": "2026-12-24 22:25",
   "numer": 2130163890,
   "sprzedaz": true,
-  "cena": 399,
+  "cena": 349,
   "ikona": 91156049117436
  },
  "set_lionheart": {
@@ -46,7 +46,7 @@
   "czas": "2026-12-24 23:09",
   "numer": 2133114675,
   "sprzedaz": true,
-  "cena": 499,
+  "cena": 449,
   "ikona": 127388689222936
  },
  "set_kitsune": {
@@ -56,7 +56,7 @@
   "czas": "2026-12-24 23:09",
   "numer": 2133078747,
   "sprzedaz": true,
-  "cena": 499,
+  "cena": 449,
   "ikona": 137265686822740
  },
  "set_prism": {
@@ -66,7 +66,7 @@
   "czas": "2026-12-24 23:09",
   "numer": 2133376699,
   "sprzedaz": true,
-  "cena": 499,
+  "cena": 449,
   "ikona": 74068820556147
  },
  "exp15": {
@@ -76,17 +76,17 @@
   "czas": "2026-12-26 10:26",
   "numer": 3752745311,
   "sprzedaz": true,
-  "cena": 49,
+  "cena": 39,
   "ikona": 89840694370997
  },
  "gems15": {
   "etap": "jest",
-  "nazwa": "DIAMOND RUSH 15 MIN",
+  "nazwa": "2X DIAMONDS 15 MIN",
   "rodzaj": "produkt",
   "czas": "2026-12-26 10:26",
   "numer": 3752745314,
   "sprzedaz": true,
-  "cena": 39,
+  "cena": 29,
   "ikona": 127174608746693
  },
  "stats15": {
@@ -96,7 +96,7 @@
   "czas": "2026-12-26 10:26",
   "numer": 3752745316,
   "sprzedaz": true,
-  "cena": 29,
+  "cena": 25,
   "ikona": 105571343713287
  }
 }

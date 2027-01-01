@@ -1445,10 +1445,30 @@ return {
 	},
 	wersja_danych = 3,
 	zaklecia = {
+		krwawienie = {
+			efekt = "krwawienie",
+			nazwa = "Zaklęcie krwawienia",
+			szansa = 0.4,
+		},
+		mroz = {
+			efekt = "spowolnienie",
+			nazwa = "Zaklęcie mrozu",
+			szansa = 0.35,
+		},
+		piorun = {
+			efekt = "ogluszenie",
+			nazwa = "Zaklęcie pioruna",
+			szansa = 0.1,
+		},
 		podpalenie = {
 			efekt = "podpalenie",
 			nazwa = "Zaklęcie ognia",
 			szansa = 0.25,
+		},
+		przebicie = {
+			efekt = "zdarcie_pancerza",
+			nazwa = "Zaklęcie przebicia",
+			szansa = 0.4,
 		},
 		trucizna = {
 			efekt = "trucizna",

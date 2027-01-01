@@ -84,11 +84,11 @@ return {
 		dlugosc_nazwy = 24,
 		czas_walki_maks = 900,
 		oczekujace_maks = 20,
-		lup = { zloto = 1000000, doswiadczenie = 1000000, tokeny_krainy = 100, gemy = 100, shard_ewolucji = 10 },
+		lup = { zloto = 1000000, doswiadczenie = 1000000, tokeny_krainy = 100, gemy = 1000, shard_ewolucji = 10 },
 	},
 	publikacja = { zapas_s = 6, min_s = 1.5, odstep_pokaz_s = 0.5 },
 	zrodla = { "LasPotwory", "LasPasGra", "BagnoPasGra", "DzunglaPasGra", "PustyniaPasGra", "GoryPasGra" },
-	nagrody = { zrodla = { "Questy", "MistrzGier", "Poradnik", "Kody", "NagrodyDzienne" } },
+	nagrody = { zrodla = { "Questy", "MistrzGier", "Poradnik", "Kody", "NagrodyDzienne", "Pojedynki" } },
 	wydatki = { zrodla = { "PetyProba", "KowalProba", "Kuznia", "MistrzGier", "Bizuteria" }, kwota_maks = 1000000 },
 	bony = { maks_s = 3600 },
 	poradnik = { atrybut_odmowy = "PoradnikOdmowa", sprzedaz = { "Kuznia", "Bizuteria" } },
@@ -155,7 +155,7 @@ return {
 		ognista_rozdzka = { klasa = "mag", modyfikatory = { trwanie_podpalenia = 2 }, rodzaj = "bron" },
 		topor_rzeznika = { klasa = "wojownik", modyfikatory = { cios_zwykly = 0.15, zysk_many = -0.3 }, rodzaj = "bron" },
 	},
-	zaklecia_silnika = { "podpalenie", "trucizna" },
+	zaklecia_silnika = { "krwawienie", "mroz", "piorun", "podpalenie", "przebicie", "trucizna" },
 	granice_modyfikatorow = {
 		zycie = { -0.5, 3 },
 		cios = { -0.5, 3 },
@@ -513,7 +513,7 @@ return {
 				powod = "zle_doswiadczenie",
 			},
 			{
-				lup = { zloto = 21, doswiadczenie = 12, tokeny_krainy = 1, gemy = 101, shard_ewolucji = 0, kraina = "las" },
+				lup = { zloto = 21, doswiadczenie = 12, tokeny_krainy = 1, gemy = 1001, shard_ewolucji = 0, kraina = "las" },
 				wynik = false,
 				powod = "zle_gemy",
 			},
@@ -3131,5 +3131,5 @@ return {
 			{ znana = 9999, nowa = 10000, pula = 5, wynik = { 10000, 4, "ok" } },
 		},
 	},
-	skrot = "52a14ffdf69e",
+	skrot = "f40ef6fc868d",
 }

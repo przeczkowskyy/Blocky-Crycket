@@ -42,7 +42,33 @@ class Serwer(TS.Serwer):
                       wartosc=LT.wykonaj(it, czytaj("shared", "NagrodyDzienneDane.luau"), "NagrodyDzienneDane")[0])
         if not sklep_boosty:
             self.sw.uslugi["ServerStorage"].dziecko("SklepBoosty").set("Name", "Brak")
+        # 1.01.2027: wypłata przez src/server/NagrodyWspolne; kuźnia i pety to tu dwie proste atrapy sygnałów
+        serwer = AR.Inst(self.sw, "Server", "Folder")
+        self.sw.modul(serwer, "NagrodyWspolne", wartosc=LT.wykonaj(it, czytaj("server", "NagrodyWspolne.luau"), "NagrodyWspolne")[0])
+        self.sw.modul(serwer, "Telemetria", wartosc=LM.Tabela())
+        self._skrypt(serwer)
+        self.plecak_pelny, self.wydane = False, []
+        self._atrapa("Kuznia", "SerwerKuzniGotowy", "Sklep", self._kuznia)
+        self._atrapa("PetyProba", "SerwerPetowGotowy", "SterowanieSerwera", self._pety)
         LT.wykonaj(it, czytaj("server", "NagrodyDzienne.server.luau"), "NagrodyDzienne.server.luau")
+
+    def _atrapa(self, kontener, gotowy, nazwa, fn):
+        k = AR.Inst(self.sw, kontener, "Folder", self.sw.workspace)
+        k.ustaw(gotowy, True)
+        o = AR.Inst(self.sw, nazwa, "BindableFunction", AR.Inst(self.sw, "Sygnaly", "Folder", k))
+        o.t.set("Invoke", lambda _s, *a: LM.do_luau(fn(*a)))
+
+    def _kuznia(self, polecenie, _gracz, rzadkosc):
+        if self.plecak_pelny:
+            return {"ok": False, "powod": "pelno"}
+        self.wydane.append((polecenie, rzadkosc))
+        return {"ok": True, "przedmiot": {"id": "x", "nazwa": "X", "rzadkosc": rzadkosc}}
+
+    def _pety(self, polecenie, _gracz, a, b=None):
+        if polecenie == "premium_losuj":
+            return {"ok": True, "wyniki": [{"pet": "gummy", "nazwa": "Gummy", "rzadkosc": "rzadki"}] * int(b)}
+        self.wydane.append((polecenie, "gummy"))
+        return {"ok": True, "dane": [{"pet": "gummy", "nowy": True}], "reszta": []}
 
     def nd(self, g, akcja):
         self.sw.krok(1)
@@ -67,7 +93,7 @@ class TestNagrodDziennych(unittest.TestCase):
         self.assertEqual(len(NAGRODY), 7)
         self.assertIn(DANE["ZRODLO"], TS.D["nagrody"]["zrodla"])
         for n in NAGRODY:
-            self.assertTrue(n.get("walki") or n.get("diamenty") or n.get("boost"), n)
+            self.assertTrue(n.get("walki") or n.get("diamenty") or n.get("boost") or n.get("przedmiot"), n)
             if "boost" in n:
                 self.assertIn(n["boost"], TS.DANE["BOOSTY"])
                 self.assertGreater(n["boostS"], 0)
@@ -82,12 +108,17 @@ class TestNagrodDziennych(unittest.TestCase):
             w = s.nd(g, "odbierz")
             self.assertTrue(w["ok"], w)
             r = rybki(n["walki"], przed["Level"]) if "walki" in n else 0
-            self.assertEqual(w["odebrano"], {"dzien": i % 7 + 1, "rybki": r, "diamenty": n.get("diamenty", 0), "boostS": n.get("boostS", 0)})
+            o = w["odebrano"]
+            self.assertEqual({a: o[a] for a in ("dzien", "rybki", "diamenty", "boostS")},
+                             {"dzien": i % 7 + 1, "rybki": r, "diamenty": n.get("diamenty", 0), "boostS": n.get("boostS", 0)})
+            self.assertEqual("przedmiot" in o, "przedmiot" in n)
+            self.assertEqual(bool(o.get("pety")), "jajka" in n)
             po = s.stan(g)
             self.assertEqual({a: po[a] - przed[a] for a in po}, {"Gold": r, "Gems": n.get("diamenty", 0), "XP": 0, "Level": 0}, i)
             self.assertEqual((w["dzien"], w["gotowa"]), ((i + 1) % 7 + 1, False))
             self.assertEqual(s.nd(g, "odbierz"), {"ok": False, "powod": "jutro"})
             self.assertEqual(s.stan(g), po, "drugi odbiór tego samego dnia nic nie daje")
+        self.assertEqual(s.wydane, [("losowy", "rare"), ("premium_daj", "gummy")])
         self.assertEqual(s.pakiet(g, DANE["PAKIET"]), {"d": DZIEN0 + 8, "n": 9})
 
     def test_d3_opuszczone_dni_i_inny_serwer(self):
@@ -111,7 +142,7 @@ class TestNagrodDziennych(unittest.TestCase):
         s.sygnal("StanGracza", "DanePakietu", "zapisz", g.t, DANE["PAKIET"], {"d": DZIEN0 - 1, "n": 5})
         s.petla(2)
         w = s.nd(g, "odbierz")
-        self.assertEqual(w["odebrano"], {"dzien": 6, "rybki": 0, "diamenty": 0, "boostS": 900})
+        self.assertEqual({a: w["odebrano"][a] for a in ("dzien", "rybki", "diamenty", "boostS")}, {"dzien": 6, "rybki": 0, "diamenty": 0, "boostS": 900})
         s.petla(2)
         self.assertEqual(g.atrybuty.get("PremiaXPSklep"), 1)
         self.assertGreater(s.pakiet(g)["b"], 850)
@@ -124,6 +155,17 @@ class TestNagrodDziennych(unittest.TestCase):
         self.assertEqual(s.nd(g, "odbierz"), {"ok": False, "powod": "blad"})
         self.assertEqual(s.pakiet(g, DANE["PAKIET"]), pakiet)
         self.assertTrue(s.nd(g, "stan")["gotowa"])
+
+    def test_d7_pelny_plecak_nagroda_czeka(self):
+        s = Serwer(AR.Magazyn())
+        g = s.dolacz()
+        pakiet = {"d": DZIEN0 - 1, "n": 2}
+        s.sygnal("StanGracza", "DanePakietu", "zapisz", g.t, DANE["PAKIET"], pakiet)
+        s.plecak_pelny = True
+        self.assertEqual(s.nd(g, "odbierz"), {"ok": False, "powod": "pelno"})
+        self.assertEqual(s.pakiet(g, DANE["PAKIET"]), pakiet)
+        s.plecak_pelny = False
+        self.assertTrue(s.nd(g, "odbierz")["ok"])
 
     def test_d6_poradnik_i_wczytywanie(self):
         s = Serwer(AR.Magazyn(), studio=False)

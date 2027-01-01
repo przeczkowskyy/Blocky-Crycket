@@ -18,6 +18,8 @@ local Kit = require(Shared:WaitForChild("CandyKit")) :: any
 local Icons = require(Shared:WaitForChild("SkillTreeIcons")) :: any
 local Liczby = require(Shared:WaitForChild("Liczby")) :: any
 local Dane = require(Shared:WaitForChild("NagrodyDzienneDane")) :: any
+local Sklep = require(Shared:WaitForChild("SklepRobuxDane")) :: any
+local Kuznia = require(Shared:WaitForChild("KuzniaDane")) :: any
 local CandyOkno = require(Shared:WaitForChild("CandyOkno")) :: any
 local Rama = require(script.Parent:WaitForChild("CandyRama")) :: any
 local Male = require(script.Parent:WaitForChild("CandyMale")) :: any
@@ -78,16 +80,27 @@ for i, n in ipairs(Dane.NAGRODY) do
 	new("UIStroke", { Color = Color3.fromRGB(255, 184, 46), Thickness = 8 }, ramka)
 	local k: any = { tlo = tlo, ramka = ramka, skala = new("UIScale", {}, tlo), dzien = napis(tlo, "Title", w / 2, if duzy then 50 else 40, w - 24, if duzy then 60 else 46, 5) }
 	if duzy then
-		obraz(tlo, "Icon", Icons.ShopIconDailyChest, w / 2, 228, 300, 4)
+		-- 1.01.2027: siódmego dnia jajko ze sklepu (pet losowany od razu), obok Diamenty i Rybki
+		obraz(tlo, "Icon", if n.jajka then Sklep.Jajko.ikona else Icons.ShopIconDailyChest, w / 2, 206, if n.jajka then 236 else 300, 4)
+		if n.jajka then
+			napis(tlo, "Egg", w / 2, 350, w - 20, 48, 5).Text = Sklep.Jajko.nazwa
+		end
 		obraz(tlo, "Gems", Kit.Okna.Sklep.Diament[1], w / 2 - 136, 428, 74, 5)
 		napis(tlo, "GemsValue", w / 2 + 44, 432, 270, 64, 5).Text = "+" .. Liczby.skrot(n.diamenty)
 		obraz(tlo, "Fish", Kit.Menu.Rybka, w / 2 - 136, 512, 80, 5)
 		k.rybki = napis(tlo, "FishValue", w / 2 + 44, 516, 270, 64, 5)
 	else
-		local ikona = if n.boost then Icons.ShopIconPotionExp elseif n.diamenty then Icons.ShopIconGemsS else Kit.Menu.Rybka
+		local ikona = if n.przedmiot then Icons.ShopIconDailyChest elseif n.boost then Icons.ShopIconPotionExp elseif n.diamenty then Icons.ShopIconGemsS else Kit.Menu.Rybka
 		obraz(tlo, "Icon", ikona, w / 2, 138, 142, 4)
-		local ile = napis(tlo, "Value", w / 2, 238, w - 20, if n.boost then 42 else 54, 5)
-		if n.boost then
+		local ile = napis(tlo, "Value", w / 2, 238, w - 20, if n.boost or n.przedmiot then 42 else 54, 5)
+		if n.przedmiot then -- 1.01.2027: losowy przedmiot klasy gracza
+			ile.Text = string.upper(n.przedmiot) .. " ITEM"
+			for _, rz in ipairs(Kuznia.Rzadkosci) do
+				if string.lower(rz.id) == n.przedmiot then
+					ile.TextColor3 = rz.kolor
+				end
+			end
+		elseif n.boost then
 			ile.Text = "2X EXP " .. tostring(math.floor(n.boostS / 60)) .. " MIN"
 		elseif n.diamenty then
 			ile.Text = "+" .. Liczby.skrot(n.diamenty)
@@ -182,7 +195,7 @@ guzik.Activated:Connect(function()
 		if w.powod == "jutro" then
 			odswiez()
 		else
-			Kom.pokaz("HMM... TRY AGAIN IN A MOMENT", { rodzaj = "uwaga", klucz = "nagroda_dzienna" })
+			Kom.pokaz(if w.powod == "pelno" then "BAG FULL! FREE ONE SLOT FIRST" else "HMM... TRY AGAIN IN A MOMENT", { rodzaj = "uwaga", klucz = "nagroda_dzienna" })
 		end
 		return
 	end
@@ -201,6 +214,12 @@ guzik.Activated:Connect(function()
 	end
 	if o.rybki > 0 then
 		Kom.pokaz("+" .. Liczby.skrot(o.rybki) .. " FISH", { rodzaj = "ryby" })
+	end
+	for _, p in ipairs(o.pety or {}) do
+		Kom.pokaz("NEW PET: " .. string.upper(p.nazwa), { rodzaj = "pet" })
+	end
+	if o.przedmiot then
+		Kom.karta({ tytul = "DAILY REWARD!", nazwa = o.przedmiot.nazwa, ikona = o.przedmiot.ikona, rzadkosc = o.przedmiot.rzadkosc })
 	end
 	if o.boostS > 0 then
 		Kom.pokaz("+" .. tostring(math.floor(o.boostS / 60)) .. " MIN OF 2X EXP", { rodzaj = "nagroda" })

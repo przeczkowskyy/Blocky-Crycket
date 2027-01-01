@@ -47,7 +47,7 @@
 	  skrypt (pętla co sekundę), klient go nie zmieni.
 	• D-353 (Paweł 26.12.2026): mikstury — Dane.BOOSTY { xp, gemy, staty }, pole `boost` pozycji mówi, który boost dokłada
 	  paragon; reszta czasu w polach b, bg, bs pakietu, koniec w atrybutach BoostXPDo, BoostGemyDo, BoostStatyDo.
-	    gemy  — atrybut PremiaGemowSklep = Diamenty za wygraną walkę; dolicza je swiat/stan_gracza przy łupie
+	    gemy  — atrybut PremiaGemowSklep = ułamek premii (1 = 2X) do Diamentów z walk i za poziom; dolicza swiat/stan_gracza
 	    staty — źródło „sklep_mikstura” w StanGracza/Modyfikatory (+10% sześciu statystyk w walce)
 	  Pozycje z `losowanie = true` sprzedajemy tylko graczom, którym pozwala PolicyService. VIP dokłada raz na dzień UTC
 	  Dane.VIP.boostDziennieS sekund 2X EXP (pole vb = dzień, niezależnie od Diamentów).
@@ -962,7 +962,7 @@ local function tik(gracz: Player, licznik: number)
 		end
 	end
 	local premie = { [ATR_PREMII] = premiaGracza(gracz),
-		[ATR_PREMII_GEMOW] = if resztaBoostu(gracz, "gemy") > 0 then BOOSTY.gemy.zaWygrana else 0 }
+		[ATR_PREMII_GEMOW] = if resztaBoostu(gracz, "gemy") > 0 then BOOSTY.gemy.mnoznik - 1 else 0 }
 	for atrybut, p in premie do
 		local chce = if p > 0 then p else nil
 		if gracz:GetAttribute(atrybut) ~= chce then

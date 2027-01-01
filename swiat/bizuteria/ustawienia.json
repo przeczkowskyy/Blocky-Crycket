@@ -10,7 +10,7 @@
     "pety": "Pety", "zrodloPrzychodu": "Bizuteria", "celSprzedazy": "sprzedaz_bizuterii", "celUlepszenia": "ulepszenie_bizuterii"
   },
   "mag": {"_komentarz": "jak enchanter w swiat/kuznia (punkt E sklepu magicznego z bazaru)", "kontener": "MiasteczkoBazar", "grupa": "SklepMagiczny", "czesc": "Podpowiedź E sklep_magiczny", "zapas": [1022.93, 5.1, -737.019], "odlegloscSt": 16},
-  "limity": {"odstepS": 0.3, "egzemplarzeMaks": 40, "darmoweMaks": 20},
+  "limity": {"odstepS": 0.3, "egzemplarzeMaks": 80, "darmoweMaks": 20},
   "sakwa": {"_komentarz": "D-281 (Paweł 15.12.2026): jedna sakwa zamiast sakiew krain; cena = cena najwyższej odblokowanej krainy (robocze)", "nazwa": "Jewel Pouch"},
   "krainy": {
     "_komentarz": "kraina = poziom wartości sztuki (baza = statystyka główna Common F; dodatkowa = statystyka dodatkowa Epic+ przy ocenie F). D-281: jedna sakwa — pula to sztuki odblokowanych krain (atrybut gracza, to samo źródło co teleport: swiat/teleport_chmury/krainy.json → odblokowanie.atrybut_gracza; brak atrybutu = od początku); kraina sztuki losowana z wagą `waga` spośród odblokowanych (D-285, Karol 16.12.2026, pytanie 231 a: wagi 1 / 2 / 4 — najnowsza kraina wypada najczęściej; dawniej po równo); cena sakwy = najwyższa `cena` spośród odblokowanych; `cena` krainy egzemplarza liczy też sprzedaż (D-277) i zwrot po +5. `warunek` = podpowiedź dla gracza przy zamkniętej krainie",

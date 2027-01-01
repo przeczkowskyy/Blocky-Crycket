@@ -1150,10 +1150,13 @@ end)
 -- walki (Aktorzy.bronKowalaKota) — tu ich nie ruszamy. Skorupy obrysu brył, które zbroja schowała (włosy pod hełmem,
 -- tułów pod kirysem), też znikają, inaczej czarny brzeg wystawałby spod zbroi. Moduł walki zostaje bez zmian.
 local function ubierzAktoraWalki(m: Model)
-	if m:GetAttribute("ZbrojaWalki") ~= nil or m:GetAttribute("WlascicielId") ~= player.UserId then
+	-- 1.01.2027: w pojedynku aktorem jest też kot drugiego gracza (WlascicielId = jego UserId) — jego zbroja, jego klasa
+	local id = m:GetAttribute("WlascicielId")
+	local kto = if type(id) == "number" then Players:GetPlayerByUserId(id) else nil
+	if m:GetAttribute("ZbrojaWalki") ~= nil or not kto then
 		return
 	end
-	local rasa, klasa = m:GetAttribute("Rasa"), player:GetAttribute("Class")
+	local rasa, klasa = m:GetAttribute("Rasa"), kto:GetAttribute("Class")
 	if type(rasa) ~= "string" or type(klasa) ~= "string" then
 		return
 	end
@@ -1165,7 +1168,7 @@ local function ubierzAktoraWalki(m: Model)
 		skala = a.Size.Y / b.Size.Y
 	end
 	local s = { model = m, czesci = {}, stroj = "" }
-	local ok, blad = pcall(ubierz, s, player, klasa, skala)
+	local ok, blad = pcall(ubierz, s, kto, klasa, skala)
 	if not ok then
 		warn("[KotRasySwiat] kot w walce bez zbroi: " .. tostring(blad))
 		return

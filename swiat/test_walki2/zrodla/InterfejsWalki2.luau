@@ -1239,7 +1239,7 @@ function Interfejs:_ulozPortret(strona: string, rasa: string?)
 	end
 	p.rasa = nil
 	p.obrazGracza = nil
-	if strona == "gracz" and rasa and RAMKI_RAS and type(RAMKI_RAS.Glowa) == "table" then
+	if rasa and RAMKI_RAS and type(RAMKI_RAS.Glowa) == "table" then
 		local g = RAMKI_RAS.Glowa[rasa]
 		if typeof(g) == "string" and g ~= "" and g ~= "rbxassetid://0" then
 			p.rasa = rasa
@@ -1768,6 +1768,10 @@ function Interfejs:ustawStrony(strony, aktorzy)
 				if rasa then
 					nazwa = RASY[rasa] .. " " .. nazwa
 				end
+			elseif type(dane.nazwaGracza) == "string" and dane.nazwaGracza ~= "" then
+				-- Paweł 1.01.2027: pojedynek — na karcie przeciwnika nick gracza i głowa jego rasy
+				nazwa = dane.nazwaGracza
+				rasa = if type(dane.rasa) == "string" and RASY[dane.rasa] then dane.rasa else nil
 			end
 			p.nazwa.Text = nazwa
 			p.maks = math.max(1, dane.zycie)
@@ -3210,6 +3214,11 @@ function Interfejs:pokazWynik(walka, naJeszczeRaz: () -> (), naZamknij: () -> ()
 		then string.format("%s (LV %d) defeated %s", nazwaWroga, wrog.poziom, Interfejs.wTurach(walka.tury))
 		else string.format("%s (LV %d) was stronger — %s", nazwaWroga, wrog.poziom, tury(walka.tury))
 	local lup = walka.lup or {}
+	-- Paweł 1.01.2027: pojedynek — punkty rankingu w podtytule, na kaflach tylko Rybki
+	local pj = if type(walka.pojedynek) == "table" then walka.pojedynek else nil
+	if pj and type(pj.opis) == "string" then
+		w.podtytul.Text = pj.opis
+	end
 	-- składnik z potwora (D-235): tylko po wygranej; zabieramy zawsze, żeby stary łup nie wypłynął przy następnej karcie
 	local skladnik = zabierzSkladnik()
 	if not wygrana then
@@ -3263,7 +3272,7 @@ function Interfejs:pokazWynik(walka, naJeszczeRaz: () -> (), naZamknij: () -> ()
 			kafel.ramka:SetAttribute("Przedmiot", przedmiot.id)
 		end
 		-- składnik i odłamek tylko, gdy walka je daje; Rybki, diamenty i XP zawsze (zero = szary kafel)
-		local widoczny = jest or opis.stale == true or pelny
+		local widoczny = jest or (opis.stale == true and (pj == nil or opis.id == "rybki")) or pelny
 		kafel.ramka.Visible = widoczny
 		kafel.ramka:SetAttribute("Wartosc", v)
 		if widoczny then

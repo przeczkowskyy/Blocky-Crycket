@@ -28,4 +28,9 @@ return {
 	skorpion_cierniogon = "rbxassetid://136246842020608", -- pustynia
 	kamienny_sfinks = "rbxassetid://131969485822439", -- pustynia
 	straznik_klepsydry = "rbxassetid://77572876774514", -- pustynia
+	baran_dzwonnik = "rbxassetid://121520009573831", -- gory
+	swistak_skalnik = "rbxassetid://126695350940728", -- gory
+	orzel_wichroskrzydly = "rbxassetid://73156419535555", -- gory
+	yeti_szronobrody = "rbxassetid://99957536796664", -- gory
+	kamienny_pasterz = "rbxassetid://94931403650275", -- gory
 }

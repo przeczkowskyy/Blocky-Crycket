@@ -519,7 +519,7 @@ end
 -- krótkie opisy pokazu (na karcie sklepu są pełne): jedna linia czytelna na telefonie
 local KROTKO: { [string]: string } = { vip = "50 Diamonds and 2X EXP every day!", exp2x = "Double EXP from every fight, forever!",
 	autopass = "Tap AUTO: your cat fights by itself!", skippass = "Tap SKIP: see the fight result at once!" }
-local MIKSTURY: { [string]: string } = { xp = "Double EXP", gemy = "+3 Diamonds per win", staty = "+10% to all stats" }
+local MIKSTURY: { [string]: string } = { xp = "Double EXP", gemy = "Double Diamonds from fights and level-ups", staty = "+10% to all stats" }
 function O.zakup(p: any, ile: any, zamknijSklep: (() -> ())?): boolean
 	local gracz = Players.LocalPlayer
 	if type(p) ~= "table" or p.jajek or p.id == "starter" then

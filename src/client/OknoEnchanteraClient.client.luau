@@ -611,6 +611,7 @@ local function pokazOdds()
 		local pigRz = L.pigulkaKolor(plyta, string.upper(rz and rz.nazwa or z.rzadkosc), rz and rz.kolor or Color3.new(1, 1, 1),
 			{ AnchorPoint = SRODEK, Position = UDim2.fromOffset(if tel then 580 else 480, y), Size = if tel then rozm(180, math.min(42, krok - 2)) else rozm(150, 32),
 				ZIndex = 54 }, if tel then 28 else 16)
+		pigRz.Visible = false -- 1.01.2027: rodzaj zaklęcia nie ma rzadkości (losuje się osobno, karta WHICH TIER)
 		if tel then
 			(pigRz:FindFirstChild("Napis") :: TextLabel).Size = UDim2.fromScale(0.86, 0.8) -- napis wyższy w niskiej pigułce (≥ 11 px ekranu)
 		end
@@ -704,6 +705,7 @@ local function pokazKsiege()
 			TextXAlignment = Enum.TextXAlignment.Left, TextColor3 = kolorNazwy(rz), ZIndex = 53 }, 36, 3)
 		local plakietka = L.pigulkaKolor(k, string.upper(rz and rz.nazwa or z.rzadkosc), kolor, { AnchorPoint = SRODEK,
 			Position = UDim2.fromOffset(if tel then 420 else 512, yGora), Size = if tel then rozm(170, 34) else rozm(150, 32), ZIndex = 53 }, if tel then 28 else 16)
+		plakietka.Visible = false -- jak w ODDS
 		if tel then
 			(plakietka:FindFirstChild("Napis") :: TextLabel).Size = UDim2.fromScale(0.86, 0.84)
 		end

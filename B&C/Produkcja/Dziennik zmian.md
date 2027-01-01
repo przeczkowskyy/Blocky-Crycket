@@ -38,6 +38,16 @@ Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i n
 - **Propozycja na dziś, czeka na Karola:** 17:00 Day 4, 21:00 serial, odcinek 6. Odcinek 3 Pawła, część 2, wraca na 2.01 o 17:00.
 - **Pliki:** `swiat/seria_kot/` (`zrodla/UjeciaDzien.luau`, `zrodla/Zmiana.luau`, `plan_dnia.py`, README), [[Viral — co niesie filmy i nowa seria (propozycja)]], [[Wyniki klipów]], [[Zadania]].
 
+## 2027-01-01 14:45 · Claude Code u Pawła (CatCraftia: lista 11 poprawek, pojedynki i ranking tygodnia)
+- **Polecenie Pawła** (czat, 1.01): lista 11 poprawek, a potem tablica honoru z rankingiem i nagrodami co tydzień. Decyzje: D-373, D-374, D-375, D-376.
+- **Działa od razu w grze:** niższe ceny w sklepie i udostępnienie grze 4213 grafik i modeli. Brak tego udostępnienia to prawdopodobna przyczyna znikających tekstur Strażnika; w Studio nie da się tego potwierdzić.
+- **W Studio, do graczy po publikacji:** przewijana lista petów, mikstura 2X DIAMONDS, bariera za portalem, portrety potworów Gór, nick i poziom nad graczem, pojedynki, HALL OF HONOR, nagrody dnia 3 i 7, sześć zaklęć.
+- **Naszyjniki Unique:** nowy naszyjnik przepadał, gdy gracz miał już 40 sztuk biżuterii. Limit to teraz 80. Przedmiotów już straconych nie da się przywrócić automatycznie.
+- **Dla Karola:** kolory 123 części zbroi wgrane jeszcze raz. Stara kopia `RasyPremie` (sprzed 18.12) jest wyłączona, nie skasowana. Zmiany z D-371 są nietknięte. Miejsce zapisane jako wersja 2442, bez publikacji. Przed pracą w Studio trzeba otworzyć tę wersję, a starsze okna zamknąć bez zapisywania.
+- **Sprawdzone:** testy walki, kuźni, biżuterii, stanu gracza, sklepu, nagród i nowe testy pojedynków. W Play na komputerze i na ekranie wielkości telefonu: okna, zaproszenie, pojedynek z własnym odbiciem, odbiór nagrody za pierwsze miejsce, wejście w portal. Test bazaru ma trzy błędy, te same co przed zmianami.
+- **Niesprawdzone:** pojedynek dwóch prawdziwych osób, zapis rankingu na żywym serwerze, prawdziwy telefon.
+- **Pliki:** `src/server/` (`Pojedynki`, `NagrodyWspolne`, `NagrodyDzienne`, `SklepRobux`), `src/shared/` (`PojedynkiDane`, `NagrodyDzienneDane`, `SklepRobuxDane`, `KuzniaDane`), `src/client/` (`PojedynkiClient`, `NazwyGraczyClient`, okna petów, enchantera i nagród), `swiat/test_walki2/`, `swiat/kuznia/`, `swiat/bizuteria/`, `swiat/stan_gracza/`, `tools/walka/dane_walki.json`, [[Arena (PvP)]], [[Sklep za Robuxy — lista i ceny (propozycja)]], [[Zadania]], [[Pytania otwarte]], [[Rejestr decyzji]].
+
 ## 2027-01-01 13:25 · Claude Code u Karola (CatCraftia: pierwsza sprzedaż)
 - **Zrzut od Karola (1.01):** na liście transakcji jest pierwszy zakup, **SKIP PASS** za 399 R$, z 1.01 o 2:45. Status „Oczekująca”. Nazwy kupującego tu nie zapisujemy.
 - **Nie wiadomo jeszcze,** czy kupił ktoś z zewnątrz, czy znajomy albo tester. Karol ma to potwierdzić.

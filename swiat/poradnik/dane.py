@@ -219,7 +219,7 @@ USTAWIENIA = {
     # za graczem nie idzie żaden pet, inaczej 2), z podpisem nad pasem. Krok kończy się po_zalozeniu_s po założeniu peta
     # (atrybuty pet / pet2 z pakietu petów), najwyżej maks_s; gdy pet już idzie za graczem — po `razy` pętlach (22.12.2026).
     # Kursor: rysunek Candy Sky (assets/processed/Poradnik/KursorPoradnika.png), grot w punkcie `grot` obrazu
-    "pokaz": {"okno": "OknoPetow", "z": "Panel/Backpack/Pet01", "do": "Panel/EquippedStrip/Slot%d",
+    "pokaz": {"okno": "OknoPetow", "z": "Panel/Backpack/List/Pet01", "do": "Panel/EquippedStrip/Slot%d",
               "pet": "PetAktywny", "pet2": "PetAktywny2", "napis": "DRAG A PET HERE",
               "kursor": "KursorPoradnika", "grot": [0.19, 0.105], "kursor_px": 76,
               "petla_s": 2.6, "razy": 2, "po_zalozeniu_s": 1.2, "maks_s": 45.0},

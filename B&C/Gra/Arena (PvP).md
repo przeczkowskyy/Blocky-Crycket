@@ -4,8 +4,33 @@ tags: [gra, mechanika]
 ---
 # Arena (PvP)
 
-> [!warning] Status: propozycja
-> Kanon wspomina tylko **zakładkę Arena (ikona mieczy)** w [[HUD]]. Mechanika nie jest opisana w dokumentacji.
+> [!info] Co jest zdecydowane
+> Pojedynki graczy, tablica honoru i nagrody tygodnia: **D-373** (Paweł, 1.01.2027). Liczby w tej notatce i wszystko niżej, poza zasadami z D-373, to propozycje.
+
+## Pojedynki i tablica honoru (D-373) — w Studio od 2027-01-01, przed publikacją
+- **Wyzwanie:** podejdź do gracza i naciśnij E. Drugi gracz ma 15 sekund na odpowiedź. Po dwóch odmowach jest 5 minut przerwy.
+- **Walka:** liczy ją serwer, obaj widzą to samo na losowej arenie krainy. Gdy miałaby trwać ponad minutę, obaj biją tyle samo razy mocniej, więc szanse się nie zmieniają.
+- **Rybki:** wygrana jak 3 zwykłe walki, przegrana jak 1. Najwyżej 20 płatnych walk dziennie.
+- **Punkty:** wygrana 5–35 (za silniejszego więcej), przegrana zabiera ćwierć tego, co zyskał rywal. Poniżej zera się nie spada. Z tą samą osobą liczą się 3 walki dziennie.
+- **Tydzień:** od poniedziałku 00:00 UTC. Nagrodę odbiera się w oknie HALL OF HONOR przy tablicy w miasteczku.
+
+| Miejsce | Co najmniej punktów | Diamenty | Rybki (ile zwykłych walk) | STARCANDY EGG | Przedmiot co najmniej |
+|---|---|---|---|---|---|
+| 1 | 100 | 500 | 150 | 3 | Legendary |
+| 2 | 100 | 300 | 100 | 2 | Epic |
+| 3 | 100 | 200 | 75 | 1 | Epic |
+| 4–10 | 50 | 120 | 50 | – | Epic |
+| 11–50 | 20 | 80 | 30 | – | Rare |
+| 51–100 | 1 | 50 | 20 | – | – |
+| 101–500 | 1 | 30 | 12 | – | – |
+| 500+ | 1 | 15 | 6 | – | – |
+
+- Kto ma wysokie miejsce, ale za mało punktów, dostaje nagrodę z niższego progu. Dzięki temu przy kilku graczach pierwsze miejsce nie jest za jedną wygraną.
+- Trzech najlepszych ma numer przy nicku nad głową.
+- **Niesprawdzone:** pojedynek dwóch prawdziwych osób i zapis rankingu na żywym serwerze.
+- **Kod:** `src/server/Pojedynki.server.luau`, `src/shared/PojedynkiDane.luau` (wszystkie liczby), `src/client/PojedynkiClient.client.luau`.
+
+## Starsze pomysły (propozycje)
 
 - Pomysł z późniejszej specyfikacji: dynamiczne pojedynki z innymi graczami i komiksowe dymki obrażeń („BAM!”, „POW!”, „CRIT!”).
 
@@ -24,4 +49,4 @@ tags: [gra, mechanika]
 - **Zakres pierwszej wersji:** kilka walk dziennie, ranking tygodnia, nagroda w wyglądzie, bez przewagi w walce i bez strat dla zaatakowanego.
 - **Co już jest:** silnik walki liczony na serwerze, zapis statystyk i ekwipunku, areny krain. **Czego brakuje:** zapisu kopii kota do wspólnej puli, doboru przeciwnika, rankingu i okna.
 - **Ryzyko:** walka gracz na gracza nie była sprawdzana pod kątem równowagi klas. To trzeba policzyć przed budową.
-- Decyzja: [[Pytania otwarte]], pytanie 304.
+- Pytanie 304 rozstrzygnęło D-373: najpierw pojedynki graczy, którzy są w grze. Walka z zapisanym kotem zostaje na później.

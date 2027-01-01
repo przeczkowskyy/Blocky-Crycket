@@ -69,6 +69,7 @@ P.POLA_WALKI = {
 	tury = true,
 	bezpiecznik = true,
 	lup = true,
+	pojedynek = true, -- 1.01.2027: walka z drugim graczem { wrogId, opis } (src/server/Pojedynki)
 	czesc_przez_blok = true,
 	czas_wstepu = true,
 	czas_finalu = true,
@@ -84,6 +85,8 @@ P.POLA_STRONY = {
 	zycie = true,
 	mana = true,
 	mana_maks = true,
+	nazwaGracza = true, -- 1.01.2027: pojedynek — nick i rasa przeciwnika na karcie
+	rasa = true,
 	-- D-287 (Karol 16.12.2026, pytanie 214): panel statystyk w walce — z silnika (opisStrony)
 	statystyki = true,
 	cios_min = true,
@@ -172,6 +175,8 @@ function P.normalizuj(walka: any): (any, any)
 			zycie = zycie,
 			mana = math.max(0, math.min(mana, manaMaks)),
 			mana_maks = manaMaks,
+			nazwaGracza = if type(d.nazwaGracza) == "string" then d.nazwaGracza else nil,
+			rasa = if type(d.rasa) == "string" then d.rasa else nil,
 		}
 		-- D-287: sześć statystyk po premiach, widełki zwykłego ciosu, krytyk i unik w %, wróg wylosowany (±10 %);
 		-- bez tych pól (starszy serwer) panel statystyk się nie pokazuje
@@ -276,6 +281,7 @@ function P.normalizuj(walka: any): (any, any)
 		strony = strony,
 		dziennik = dziennik,
 		lup = lup,
+		pojedynek = if type(walka.pojedynek) == "table" then walka.pojedynek else nil,
 		wynik = wynik,
 		tury = liczba(walka.tury, 0),
 		bezpiecznik = walka.bezpiecznik == true,

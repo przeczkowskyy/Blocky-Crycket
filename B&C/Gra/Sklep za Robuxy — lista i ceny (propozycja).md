@@ -9,6 +9,24 @@ gra: bc
 > [!info] Co to jest
 > Propozycja listy i cen do okna sklepu ([[Okno sklepu Robux (propozycja)]], wygląd przyjęty w D-260). **Nic tu nie jest decyzją** — Karol i Paweł wybierają wariant (pytanie 236 w [[Pytania otwarte]]). D-288 mówiło „nic nie wgrywamy do Roblox przed wyborem”; 18.12 Karol polecił, żeby w sklepie dało się już naprawdę kupić, więc od tego dnia w Roblox są karnety i paczki z cenami roboczymi — sekcja „W grze od 18.12”.
 
+## Ceny od 2027-01-01 (D-375) — nowsze niż wszystkie tabele niżej
+Działają w Roblox od 1.01. Decyzja Pawła: „lekko tańsze”. Dokładne kwoty dobrał agent.
+
+| Produkt | Było | Jest |
+|---|---|---|
+| STARTER PACK | 99 | **79** |
+| VIP | 249 | **199** |
+| 2X EXP | 499 | **399** |
+| AUTO PASS | 249 | **199** |
+| SKIP PASS | 399 | **349** |
+| 2X EXP 15 MIN | 49 | **39** |
+| 2X DIAMONDS 15 MIN (dawniej DIAMOND RUSH) | 39 | **29** |
+| POWER UP 15 MIN | 29 | **25** |
+| Diamenty 150 / 700 / 3000 | 49 / 199 / 799 | **39 / 169 / 649** |
+| STARCANDY EGG 1 / 5 / 10 | 99 / 449 / 799 | **79 / 359 / 639** |
+| Zestaw Unique (każda klasa) | 499 | **449** |
+| DEMIGOD | 399 | **349** |
+
 ## W skrócie
 - **Polecam wariant środkowy:**
   - 7 karnetów (Game Pass): STARTER 99, VIP 249, 2X EXP 299, AUTO PASS 249, 2X FISH 99, +2 PEN SLOTS 149, ULTIMATE 599;

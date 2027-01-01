@@ -7,6 +7,15 @@ tags: [produkcja, zadania]
 > Format: `- [ ] Zadanie — kontekst · #priorytet`. Ukończone przenoś do sekcji „Zrobione” z datą.
 
 ## 🔥 Teraz (Sprint 1 — fundament Fazy 1)
+- [ ] **CatCraftia: lista 11 poprawek Pawła i pojedynki (1.01.2027)** · agent Pawła · #wysoki · #gra/bc
+  - [x] Przewijana lista petów, zamknięte przejście za portalem, nick i poziom nad graczem, portrety pięciu potworów Gór — w Studio, sprawdzone w Play · #gra/bc · ✅ 2027-01-01
+  - [x] Pojedynki, tablica honoru i ranking tygodnia (D-373) — w Studio, sprawdzone na własnym odbiciu · #gra/bc · ✅ 2027-01-01
+  - [x] Nagrody dnia 3 i 7 (D-374), sześć zaklęć (D-376), mikstura 2X DIAMONDS — w Studio · #gra/bc · ✅ 2027-01-01
+  - [x] Niższe ceny w Roblox (D-375), działają od razu · #gra/bc · ✅ 2027-01-01
+  - [x] Zgubione naszyjniki: limit 40 sztuk biżuterii podniesiony do 80 — w Studio · #gra/bc · ✅ 2027-01-01
+  - [ ] Pojedynek dwóch prawdziwych osób: wyzwanie przez E, przyjęcie, odmowa, wyjście w trakcie · Paweł i Karol · #wysoki · #gra/bc
+  - [ ] Przy publikacji: nazwa mikstury w Roblox (`python -B tools/produkty_roblox.py opis --studio <id> --tylko gems15`) i wpis do listy zmian w grze · kto publikuje · #gra/bc
+  - [ ] Walka z zapisanym kotem nieobecnego gracza, gdy w grze jest mało osób · propozycja agenta · #gra/bc
 - [x] Mistrz gier: tylko darmowy rzut co 15 minut z alertem, nowe nagrody (D-361) — opublikowane, wersja 2438 · agent Karola · #gra/bc · ✅ 2026-12-27
 - [ ] **Ankieta treści: dział o hazardzie „No” i wysłanie, dopiero po wydaniu wersji z nowym mistrzem gier** · Karol i Paweł · #wysoki · #gra/bc
 - [x] 26 kapeluszy według ikon od nowa: 20 z rondem i 6 nakryć głowy z Pustyni · agent Pawła · #gra/bc · ✅ 2026-12-27 01:55 (Paweł: „tak wgraj”; w Studio, sprawdzone w Play, do testerów z następną wersją)
@@ -20,9 +29,10 @@ tags: [produkcja, zadania]
   - [x] Gracz staje 16 studów przed królem, scenę klucza można pominąć od razu — w Studio, bez publikacji · #gra/bc · ✅ 2026-12-31
   - [x] Dotknięcie skraca animację kucia, zaklinania i sakwy — w Studio, bez publikacji · #gra/bc · ✅ 2026-12-31
   - [x] Serwer przyjmuje klasę i rasę tylko raz — w Studio, bez publikacji · #gra/bc · ✅ 2026-12-31
-  - [ ] Unikatowa nagroda trzeciego dnia: wybór w [[Pytania otwarte]] #303, potem zapis, przełącznik w ekwipunku i ikona · #gra/bc
+  - [x] Nagroda trzeciego dnia: losowy przedmiot co najmniej Rare (D-374) — w Studio, bez publikacji · #gra/bc · ✅ 2027-01-01
   - [ ] Pomijanie wyklucia jajka (plik Pawła `WyklucieCandy`) · do uzgodnienia z Pawłem · #gra/bc
-  - [ ] Kolory 34 zestawów zbroi Pawła wgrać do Studio jeszcze raz i usunąć starą kopię skryptu premii ras · czeka na zgodę Karola · #gra/bc
+  - [x] Kolory 34 zestawów zbroi Pawła wgrane do Studio jeszcze raz (123 części) · #gra/bc · ✅ 2027-01-01
+  - [ ] Stara kopia skryptu premii ras jest wyłączona (1.01); skasować ją po zgodzie Karola · #gra/bc
   - [ ] Sprawdzić w Studio, czy wspólna edycja (Team Create) jest włączona · Karol · #gra/bc
 - [ ] **CatCraftia po otwarciu (publiczna od 27.12, 22:04): co zostało ludziom** · #wysoki · #gra/bc
   - [x] Wejście ze zwykłego konta 16+ spoza zespołu: czy wpuszcza, czy gra muzyka, czy rusza samouczek · Karol · #gra/bc · ✅ 2026-12-30 (dane Roblox: 28–29.12 weszło 15 osób z reklamy, także z telefonów; z 31 nowych graczy 8 skończyło samouczek; muzyki nikt osobno nie potwierdził)
@@ -311,7 +321,7 @@ tags: [produkcja, zadania]
 - [ ] **Góry — piąta kraina** (Paweł, czat 20.12: „przygotowanie kolejnej krainy gór… na razie same koncepty, potem zaczniemy budowę”) · agent Pawła · #wysoki #gra/bc
   - [x] **Góry w grze za bramą Pustyni** (Paweł 23.12: „no to wprowadzmy gory i ich elementy zeby testerzy mieli do nich dostep”; D-328): mapa, potwory, Strażnik, nagrody, kuźnia, jajko, teleport, przelot, questy — w Studio, nieopublikowane (`swiat/gory_pas_gra/README.md`) · agent Pawła · #wysoki #gra/bc · ✅ 2026-12-23
   - [x] Paweł: zgoda na publikację Gór razem z poprawkami od wersji 1980 · Paweł · #wysoki #gra/bc · ✅ 2026-12-23 09:50 (wersja 2158; zgoda na czacie: Karol 23.12, zgodę Pawła przekazał Karol)
-  - [ ] Wgrać pięć portretów potworów Gór do walki (gotowe w `swiat/test_walki2/ikony/`; potrzebna zgoda Pawła i udostępnienie folderu w Studio) · agent Pawła · #średni #gra/bc
+  - [x] Pięć portretów potworów Gór w walce · agent Pawła · #gra/bc · ✅ 2027-01-01 (w Studio, do graczy z następną wersją)
   - [ ] Skrót testera w panelu admina: podać UserId kont testerów (`swiat/panel_admina/README.md`) · Paweł · #średni #gra/bc
     - Uwaga z 25.12.2026: panel admina jest tylko w wersjach dla testerów (`--z-panelem-admina`), w wersji na premierę go nie ma
   - [ ] Klucz, kłódka i ogniwo bramy Gór jako modele (dziś z klocków, jak kłódka Pustyni) · agent Pawła · #niski #gra/bc
