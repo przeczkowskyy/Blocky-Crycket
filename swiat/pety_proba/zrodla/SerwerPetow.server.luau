@@ -1173,6 +1173,36 @@ local function premiumDaj(gracz: any, pety: any): any
 	return { ok = true, dane = dane, reszta = reszta }
 end
 
+-- losowe pety danej rzadkości z jajek krain (bez petów premium) — nagrody dzienne i ranking (D-373, D-374)
+-- tylko = id jednego peta (nagroda 7. dnia: legenda z najlepszego odblokowanego jajka)
+local function nagrodaPety(gracz: any, rzadkosc: any, ile: any, tylko: any): any
+	if not graczOk(gracz) or type(ile) ~= "number" or ile ~= math.floor(ile) or ile < 1 or ile > 10 or not sygnalPetow() then
+		return { ok = false, powod = "zle_dane" }
+	end
+	local pula = {}
+	for _, p in D.pety do
+		if p.rzadkosc == rzadkosc and p.premium ~= true and (tylko == nil or p.id == tylko) then
+			table.insert(pula, p)
+		end
+	end
+	local dane = {}
+	for _ = 1, if #pula > 0 then ile else 0 do
+		local p = pula[los:NextInteger(1, #pula)]
+		local w = wolajPety("dodaj", gracz, { pet = p.id, zrodlo = D.kontener, cel = p.jajko })
+		if w and w.ok then
+			table.insert(dane, { pet = p.id, nazwa = p.nazwa, rzadkosc = p.rzadkosc, nowy = w.nowy == true })
+		end
+	end
+	if #dane > 0 then
+		task.defer(function()
+			if gracz.Parent then
+				wyslijListe(gracz)
+			end
+		end)
+	end
+	return { ok = true, dane = dane }
+end
+
 ------------------------------------------------------------------ haczyk testowy
 local function ktory(g: any): Player?
 	if typeof(g) == "Instance" and g:IsA("Player") then
@@ -1181,13 +1211,15 @@ local function ktory(g: any): Player?
 	return Players:GetPlayers()[1]
 end
 
-sterowanie.OnInvoke = function(polecenie: string, a: any, b: any, c: any)
+sterowanie.OnInvoke = function(polecenie: string, a: any, b: any, c: any, d: any)
 	if polecenie == "zgodnosc" then
 		return zgodnosc()
 	elseif polecenie == "premium_losuj" then -- D-332: tylko podany gracz, bez zastępstwa z ktory()
 		return premiumLosuj(a, b, c)
 	elseif polecenie == "premium_daj" then
 		return premiumDaj(a, b)
+	elseif polecenie == "nagroda_pety" then -- (gracz, rzadkosc, ile) → { ok, dane = { { pet, nazwa, rzadkosc, nowy } } }
+		return nagrodaPety(a, b, c, d)
 	end
 	local g = ktory(a)
 	if not g then

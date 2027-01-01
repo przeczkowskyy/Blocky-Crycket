@@ -64,11 +64,9 @@ class Serwer(TS.Serwer):
         self.wydane.append((polecenie, rzadkosc))
         return {"ok": True, "przedmiot": {"id": "x", "nazwa": "X", "rzadkosc": rzadkosc}}
 
-    def _pety(self, polecenie, _gracz, a, b=None):
-        if polecenie == "premium_losuj":
-            return {"ok": True, "wyniki": [{"pet": "gummy", "nazwa": "Gummy", "rzadkosc": "rzadki"}] * int(b)}
-        self.wydane.append((polecenie, "gummy"))
-        return {"ok": True, "dane": [{"pet": "gummy", "nowy": True}], "reszta": []}
+    def _pety(self, polecenie, _gracz, a, b=None, tylko=None):
+        self.wydane.append((polecenie, a, tylko))
+        return {"ok": True, "dane": [{"pet": "jaguarek", "nazwa": "Jaguar Cub", "rzadkosc": a, "nowy": True}] * int(b)}
 
     def nd(self, g, akcja):
         self.sw.krok(1)
@@ -112,13 +110,13 @@ class TestNagrodDziennych(unittest.TestCase):
             self.assertEqual({a: o[a] for a in ("dzien", "rybki", "diamenty", "boostS")},
                              {"dzien": i % 7 + 1, "rybki": r, "diamenty": n.get("diamenty", 0), "boostS": n.get("boostS", 0)})
             self.assertEqual("przedmiot" in o, "przedmiot" in n)
-            self.assertEqual(bool(o.get("pety")), "jajka" in n)
+            self.assertEqual(bool(o.get("pety")), "pety" in n)
             po = s.stan(g)
             self.assertEqual({a: po[a] - przed[a] for a in po}, {"Gold": r, "Gems": n.get("diamenty", 0), "XP": 0, "Level": 0}, i)
             self.assertEqual((w["dzien"], w["gotowa"]), ((i + 1) % 7 + 1, False))
             self.assertEqual(s.nd(g, "odbierz"), {"ok": False, "powod": "jutro"})
             self.assertEqual(s.stan(g), po, "drugi odbiór tego samego dnia nic nie daje")
-        self.assertEqual(s.wydane, [("losowy", "rare"), ("premium_daj", "gummy")])
+        self.assertEqual(s.wydane, [("losowy", "legendary"), ("nagroda_pety", "legendarny", "jelonek_gaju")])
         self.assertEqual(s.pakiet(g, DANE["PAKIET"]), {"d": DZIEN0 + 8, "n": 9})
 
     def test_d3_opuszczone_dni_i_inny_serwer(self):

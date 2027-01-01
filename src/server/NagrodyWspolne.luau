@@ -1,22 +1,20 @@
 --!strict
 --[[
-	NagrodyWspolne — wypłata nagrody złożonej z kilku rzeczy (Paweł 1.01.2027: przedmiot i jajko w nagrodach dziennych,
+	NagrodyWspolne — wypłata nagrody złożonej z kilku rzeczy (Paweł 1.01.2027: przedmiot i pet w nagrodach dziennych,
 	nagrody tygodniowe rankingu pojedynków). Wołają: NagrodyDzienne i Pojedynki. Tylko serwer.
 
-	daj(gracz, { rybki, diamenty, jajka, przedmiot }, zrodlo) → { ok = true, rybki, diamenty, pety = { { pet, nazwa, nowy } },
+	daj(gracz, { rybki, diamenty, pety, przedmiot }, zrodlo) → { ok = true, rybki, diamenty, pety = { { pet, nazwa, nowy } },
 	przedmiot = { id, nazwa, rzadkosc, ikona }? } albo { ok = false, powod } — wtedy gracz nie dostał nic.
 	- przedmiot = najniższa rzadkość: serwer kuźni (Sygnaly/Sklep „losowy”) losuje rzecz klasy gracza na jego poziom.
 	  Pełny plecak → powod = "pelno".
-	- jajka = ile STARCANDY EGG: losuje i daje serwer petów (szanse jak w sklepie). Jajko, którego nie dało się dać,
-	  zamienia się w Diamenty (JAJKO_W_DIAMENTACH).
+	- pety = ile losowych legendarnych petów z jajek krain (bez petów ze sklepu; pole `pet` = ten jeden pet zamiast losowania): losuje i daje serwer petów. Pet, którego
+	  nie dało się dać (limit kopii), zamienia się w Diamenty (PET_W_DIAMENTACH).
 	- Rybki i Diamenty: SterowanieSerwera("nagroda") stanu gracza, źródło z D.nagrody.zrodla.
 ]]
-local RS = game:GetService("ReplicatedStorage")
-local Sklep = require(RS:WaitForChild("Shared"):WaitForChild("SklepRobuxDane")) :: any
-
 local M = {}
 local P = "[NagrodyWspolne] "
-M.JAJKO_W_DIAMENTACH = 100
+M.PET_W_DIAMENTACH = 100
+M.RZADKOSC_PETA = "legendarny"
 
 -- BindableFunction gotowego kontenera albo nil (Invoke bez OnInvoke czekałby bez końca)
 local function sygnal(kontener: string, gotowy: string, nazwa: string): BindableFunction?
@@ -44,29 +42,9 @@ local function wolaj(f: BindableFunction?, ...: any): any
 	return w
 end
 
-local function jajka(gracz: Player, ile: number): { any }
-	local f = sygnal("PetyProba", "SerwerPetowGotowy", "SterowanieSerwera")
-	local w = wolaj(f, "premium_losuj", gracz, Sklep.Jajko.id, ile)
-	if type(w) ~= "table" or w.ok ~= true then
-		return {}
-	end
-	local id = {}
-	for i, x in ipairs(w.wyniki) do
-		id[i] = x.pet
-	end
-	local d = wolaj(f, "premium_daj", gracz, id)
-	local dane = {}
-	if type(d) == "table" and d.ok == true then
-		for _, x in ipairs(d.dane) do
-			for _, n in ipairs(w.wyniki) do
-				if n.pet == x.pet then
-					table.insert(dane, { pet = x.pet, nazwa = n.nazwa, rzadkosc = n.rzadkosc, nowy = x.nowy == true })
-					break
-				end
-			end
-		end
-	end
-	return dane
+local function losowePety(gracz: Player, ile: number, tylko: string?): { any }
+	local w = wolaj(sygnal("PetyProba", "SerwerPetowGotowy", "SterowanieSerwera"), "nagroda_pety", gracz, M.RZADKOSC_PETA, ile, tylko)
+	return if type(w) == "table" and w.ok == true then w.dane else {}
 end
 
 function M.daj(gracz: Player, n: any, zrodlo: string): any
@@ -82,9 +60,9 @@ function M.daj(gracz: Player, n: any, zrodlo: string): any
 		end
 		w.przedmiot = p.przedmiot
 	end
-	if (n.jajka or 0) > 0 then
-		w.pety = jajka(gracz, n.jajka)
-		w.diamenty += (n.jajka - #w.pety) * M.JAJKO_W_DIAMENTACH
+	if (n.pety or 0) > 0 then
+		w.pety = losowePety(gracz, n.pety, n.pet)
+		w.diamenty += (n.pety - #w.pety) * M.PET_W_DIAMENTACH
 	end
 	if w.rybki > 0 or w.diamenty > 0 then
 		local d = wolaj(waluta, "nagroda", gracz,

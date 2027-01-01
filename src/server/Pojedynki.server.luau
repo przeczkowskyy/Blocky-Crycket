@@ -327,7 +327,7 @@ local function odbierz(gracz: Player): any
 	end
 	local pr = Dane.PROGI[n.prog]
 	local d = Wspolne.daj(gracz, { rybki = Dane.rybki(pr.walki, gracz:GetAttribute("Level")), diamenty = pr.diamenty,
-		jajka = pr.jajka, przedmiot = pr.przedmiot }, Dane.ZRODLO)
+		pety = pr.pety, przedmiot = pr.przedmiot }, Dane.ZRODLO)
 	if not d.ok then
 		v.stare = stare
 		zapisz(gracz, v)

@@ -2729,23 +2729,23 @@ Gra: bc
 Gra: bc
 - **Wyzwanie:** E przy graczu, drugi gracz przyjmuje albo odmawia. Kotami kieruje gra, obaj widzą tę samą walkę.
 - **Za walkę:** Rybki i punkty rankingu.
-- **Co tydzień:** nagrody za miejsce (Rybki, diamenty, przedmioty). Największa za pierwsze, mniejsza za drugie i trzecie, potem progi 4–10, 11–50, 51–100, 101–500 i dalej.
+- **Co tydzień:** nagrody za miejsce (Rybki, diamenty, przedmioty). Jajek ze sklepu nie dajemy, zamiast nich są losowe legendarne pety (Paweł 1.01). Największa nagroda za pierwsze, mniejsza za drugie i trzecie, potem progi 4–10, 11–50, 51–100, 101–500 i dalej.
 - **Propozycja agenta, do zmiany w każdej chwili:** wszystkie liczby, próg punktów dla czołówki, trzy płatne walki dziennie z tą samą osobą. Opis: [[Arena (PvP)]].
 - Rozstrzyga pytanie 304. Zmienia plan Karola z 30.12 (PvP dopiero z gildiami).
 - Uwaga agenta (D-114): **zgadzam się z poprawką.** Dwóch graczy samo prosiło o PvP. Przy kilku osobach w grze trudno jednak o rywala, więc następnym krokiem powinna być walka z zapisanym kotem nieobecnego gracza.
 
-### D-374 CatCraftia: przedmiot trzeciego dnia i jajko siódmego dnia w nagrodach dziennych
-✅ zatwierdzona · nagrody dzienne · 2027-01-01 · źródło: Paweł na czacie 1.01: „lepsze daily reward (atrakcyjniejsze jakieś, np. jajko petów, przedmiot losowy) np 3 i 7 dzień” · zdecydował: Paweł 2027-01-01
+### D-374 CatCraftia: legendarny przedmiot trzeciego dnia i legendarny pet siódmego dnia w nagrodach dziennych
+✅ zatwierdzona · nagrody dzienne · 2027-01-01 · źródło: Paweł na czacie 1.01: „lepsze daily reward (atrakcyjniejsze jakieś, np. jajko petów, przedmiot losowy) np 3 i 7 dzień”, doprecyzowane tego samego dnia: „za 3 dzien jest random legendarny przedmiot dla naszej klasy a za 7 legendarny pet z najlepszego jajka gracza jakie ma odblokowane” · zdecydował: Paweł 2027-01-01
 Gra: bc
-- **Dzień 3:** losowy przedmiot dla klasy gracza, co najmniej Rare.
-- **Dzień 7:** STARCANDY EGG, obok diamentów i Rybek.
+- **Dzień 3:** losowy legendarny przedmiot dla klasy gracza.
+- **Dzień 7:** legendarny pet z najlepszego jajka, do którego gracz ma dostęp, obok diamentów i Rybek.
 - Zmienia D-354 i rozstrzyga pytanie 303. Korona Króla Żołędzia zostaje modelem do użycia gdzie indziej.
-- Uwaga agenta (D-114): **zgadzam się.** Darmowe jajko raz w tygodniu trochę konkuruje ze sklepem, ale pokazuje graczom, co w nim jest.
+- Uwaga agenta (D-114): **zgadzam się z zastrzeżeniem.** To mocny powód powrotu, ale legenda z jajka ma dziś szansę 2%, a tu jest pewna co tydzień. Zmienię zdanie, jeśli gracze przestaną kupować jajka za Rybki.
 
 ### D-375 CatCraftia: lekko niższe ceny w sklepie za Robuxy, mikstura 2X DIAMONDS
 ✅ zatwierdzona · sklep · 2027-01-01 · źródło: Paweł na czacie 1.01: „lekko tansze przedmioty w sklepie za robux”, „2x diamenty na potce w sklepie za robux zamiast +” · zdecydował: Paweł 2027-01-01
 Gra: bc
-- **Ceny:** niższe o 10–25%, tabela w [[Sklep za Robuxy — lista i ceny (propozycja)]]. Dokładne kwoty dobrał agent. Działają w Roblox od 1.01.
+- **Ceny:** niższe o ok. 10% (Paweł 1.01: „mial byc lekko tanszy”; pierwsza wersja obniżki, 10–25%, działała dwie–trzy godziny), tabela w [[Sklep za Robuxy — lista i ceny (propozycja)]]. Dokładne kwoty dobrał agent. Działają w Roblox od 1.01.
 - **Mikstura diamentów:** podwaja diamenty z walk i awansów, zamiast dodawać 3 za walkę. Po publikacji.
 - Uwaga agenta (D-114): **zgadzam się z zastrzeżeniem.** Na początku gry ×2 daje mniej niż +3, bo z walki wypada mało diamentów. Zmienię zdanie, jeśli nowi gracze będą ją kupować tak samo często.
 

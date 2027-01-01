@@ -19,7 +19,7 @@ local Kit = require(Shared:WaitForChild("CandyKit")) :: any
 local Icons = require(Shared:WaitForChild("SkillTreeIcons")) :: any
 local Liczby = require(Shared:WaitForChild("Liczby")) :: any
 local Dane = require(Shared:WaitForChild("PojedynkiDane")) :: any
-local Sklep = require(Shared:WaitForChild("SklepRobuxDane")) :: any
+local IkonyPetow = require(Shared:WaitForChild("IkonyPetow")) :: any
 local Kuznia = require(Shared:WaitForChild("KuzniaDane")) :: any
 local Portrety = require(Shared:WaitForChild("RacePortraits")) :: any
 local CandyOkno = require(Shared:WaitForChild("CandyOkno")) :: any
@@ -171,9 +171,9 @@ for i, n in ipairs(Dane.PROGI) do
 	napis(tlo, "GemsValue", 212, h / 2, 100, 36, 5, true).Text = Liczby.skrot(n.diamenty)
 	obraz(tlo, "Fish", Kit.Menu.Rybka, 332, h / 2, 50, 5)
 	local ryby = napis(tlo, "FishValue", 362, h / 2, 130, 36, 5, true)
-	if n.jajka then
-		obraz(tlo, "Egg", Sklep.Jajko.ikona, 512, h / 2, 54, 5)
-		napis(tlo, "EggValue", 538, h / 2, 60, 36, 5, true).Text = "x" .. n.jajka
+	if n.pety then -- losowe legendarne pety
+		obraz(tlo, "Pet", IkonyPetow.jaguarek, 512, h / 2, 54, 5)
+		napis(tlo, "PetValue", 538, h / 2, 60, 36, 5, true).Text = "x" .. n.pety
 	end
 	if n.przedmiot then
 		local rz = nil
@@ -185,7 +185,7 @@ for i, n in ipairs(Dane.PROGI) do
 		local t = napis(tlo, "Item", 680, h / 2, 170, 30, 5)
 		t.Text = (if rz then rz.nazwa else string.upper(n.przedmiot))
 		t.TextColor3 = if rz then rz.kolor else BIALY
-		if i > 3 then -- bez jajka: napis obok ikony plecaka
+		if i > 3 then -- bez peta: napis obok ikony plecaka
 			obraz(tlo, "Bag", Kit.Ikona.Plecak, 560, h / 2, 46, 5)
 		end
 	end

@@ -29,7 +29,7 @@ tags: [produkcja, zadania]
   - [x] Gracz staje 16 studów przed królem, scenę klucza można pominąć od razu — w Studio, bez publikacji · #gra/bc · ✅ 2026-12-31
   - [x] Dotknięcie skraca animację kucia, zaklinania i sakwy — w Studio, bez publikacji · #gra/bc · ✅ 2026-12-31
   - [x] Serwer przyjmuje klasę i rasę tylko raz — w Studio, bez publikacji · #gra/bc · ✅ 2026-12-31
-  - [x] Nagroda trzeciego dnia: losowy przedmiot co najmniej Rare (D-374) — w Studio, bez publikacji · #gra/bc · ✅ 2027-01-01
+  - [x] Nagroda trzeciego dnia: losowy legendarny przedmiot (D-374) — w Studio, bez publikacji · #gra/bc · ✅ 2027-01-01
   - [ ] Pomijanie wyklucia jajka (plik Pawła `WyklucieCandy`) · do uzgodnienia z Pawłem · #gra/bc
   - [x] Kolory 34 zestawów zbroi Pawła wgrane do Studio jeszcze raz (123 części) · #gra/bc · ✅ 2027-01-01
   - [ ] Stara kopia skryptu premii ras jest wyłączona (1.01); skasować ją po zgodzie Karola · #gra/bc

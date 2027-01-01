@@ -14,10 +14,10 @@ return {
 		data = "Jan 1",
 		punkty = {
 			"Walk up to a player, press E and fight a duel",
-			"Climb the weekly ranking for Diamonds, eggs and items",
-			"Daily rewards: an item on day 3, a STARCANDY EGG on day 7",
+			"Climb the weekly ranking for Diamonds, pets and items",
+			"Daily rewards: LEGENDARY item day 3, LEGENDARY pet day 7",
 			"Four new weapon spells: Frost, Bleed, Thunder, Piercing",
-			"Faster start, lower shop prices, scrolling pet list",
+			"Quicker intro, scrolling pet list, shop prices down a bit",
 		},
 	},
 	{

@@ -41,6 +41,7 @@ local SZYLDY: { Szyld } = {
 	{ nazwa = "Enchant", napis = "ENCHANT", kolor = "Fioletowa", blask = "C77BFF", ikona = Icons.MenuIkonaEnchant, sciezka = punkt("sklep_magiczny"), od = Vector3.new(-2, 8.5, 25.5) },
 	{ nazwa = "Kuznia", napis = "FORGE", kolor = "Pomaranczowa", blask = "FF9A3C", ikona = Icons.NodeFortTimeHammer, sciezka = { "KowalProba", "Kuznia", "E" }, od = Vector3.new(-1, 10.6, 15.5) },
 	{ nazwa = "Pety", napis = "PETS", kolor = "Zielona", blask = "7CF06A", ikona = "rbxassetid://136772494675768", kolko = 227, sciezka = punkt("zagroda_petow"), od = Vector3.new(0, 7.2, 1) },
+	{ nazwa = "Honor", napis = "RANKING", kolor = "Zolta", blask = "FFD84A", ikona = Icons.NodeFortTrainSwords, sciezka = { "MiasteczkoBazarGra", "Tablica", "Lico" }, od = Vector3.new(0, 6, 1) }, -- D-373
 	{ nazwa = "Portal", napis = "TRAVEL", kolor = "Niebieska", blask = "5CE8FF", ikona = "rbxassetid://118451754553194", kolko = 227, sciezka = punkt("portal_krain"), od = Vector3.new(0, 19, 3) },
 	{ nazwa = "Las", napis = "FOREST", kolor = "Zielona", blask = "7CF06A", ikona = Icons.NodeFortTrainSwords, sciezka = punkt("brama_lesna"), od = Vector3.new(-11, 11, 0) },
 	{ nazwa = "Sklep", napis = "SHOP", kolor = "Rozowa", blask = "FF7AC2", ikona = "rbxassetid://116721023002589", kolko = 227, sciezka = { "WozHandlarza", "Woz", "Lada wozu" }, od = Vector3.new(0, 9, 0) },

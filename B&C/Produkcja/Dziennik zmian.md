@@ -29,6 +29,13 @@ Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i n
 - **Propozycja na dziś, czeka na Karola:** 17:00 Day 4, 21:00 serial, odcinek 6. Odcinek 3 Pawła, część 2, wraca na 2.01 o 17:00.
 - **Pliki:** `swiat/seria_kot/` (`zrodla/UjeciaDzien.luau`, `zrodla/Zmiana.luau`, `plan_dnia.py`, README), [[Viral — co niesie filmy i nowa seria (propozycja)]], [[Wyniki klipów]], [[Zadania]].
 
+## 2027-01-01 16:45 · Claude Code u Pawła (CatCraftia: uwagi Pawła przed publikacją)
+- **Ceny:** tylko lekko niższe, ok. 10% od starych. Poprzednia, większa obniżka działała w grze od ok. 14:20 do ok. 16:15.
+- **Nagrody dzienne:** dzień 3 to losowy legendarny przedmiot dla klasy gracza, dzień 7 to legendarny pet z najlepszego odblokowanego jajka. Okno od razu pokazuje tego peta.
+- **Ranking:** miejsca 1–3 dostają losowe legendarne pety zamiast STARCANDY EGG.
+- **Szyld RANKING** nad tablicą honoru, w tym samym stylu co DICE i ENCHANT.
+- **Pliki:** `SerwerPetow`, `NagrodyWspolne`, `NagrodyDzienneDane`, `PojedynkiDane`, `SklepRobuxDane`, `SzyldyMiastaClient`, okna nagród i rankingu, [[Rejestr decyzji]] (D-373, D-374, D-375).
+
 ## 2027-01-01 14:45 · Claude Code u Pawła (CatCraftia: lista 11 poprawek, pojedynki i ranking tygodnia)
 - **Polecenie Pawła** (czat, 1.01): lista 11 poprawek, a potem tablica honoru z rankingiem i nagrodami co tydzień. Decyzje: D-373, D-374, D-375, D-376.
 - **Działa od razu w grze:** niższe ceny w sklepie i udostępnienie grze 4213 grafik i modeli. Brak tego udostępnienia to prawdopodobna przyczyna znikających tekstur Strażnika; w Studio nie da się tego potwierdzić.

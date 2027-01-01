@@ -14,7 +14,7 @@ tags: [gra, mechanika]
 - **Punkty:** wygrana 5–35 (za silniejszego więcej), przegrana zabiera ćwierć tego, co zyskał rywal. Poniżej zera się nie spada. Z tą samą osobą liczą się 3 walki dziennie.
 - **Tydzień:** od poniedziałku 00:00 UTC. Nagrodę odbiera się w oknie HALL OF HONOR przy tablicy w miasteczku.
 
-| Miejsce | Co najmniej punktów | Diamenty | Rybki (ile zwykłych walk) | STARCANDY EGG | Przedmiot co najmniej |
+| Miejsce | Co najmniej punktów | Diamenty | Rybki (ile zwykłych walk) | Losowe legendarne pety | Przedmiot co najmniej |
 |---|---|---|---|---|---|
 | 1 | 100 | 500 | 150 | 3 | Legendary |
 | 2 | 100 | 300 | 100 | 2 | Epic |
@@ -26,7 +26,7 @@ tags: [gra, mechanika]
 | 500+ | 1 | 15 | 6 | – | – |
 
 - Kto ma wysokie miejsce, ale za mało punktów, dostaje nagrodę z niższego progu. Dzięki temu przy kilku graczach pierwsze miejsce nie jest za jedną wygraną.
-- Trzech najlepszych ma numer przy nicku nad głową.
+- Trzech najlepszych ma numer przy nicku nad głową. Nad tablicą wisi szyld RANKING, widoczny z daleka jak DICE i ENCHANT.
 - **Niesprawdzone:** pojedynek dwóch prawdziwych osób i zapis rankingu na żywym serwerze.
 - **Kod:** `src/server/Pojedynki.server.luau`, `src/shared/PojedynkiDane.luau` (wszystkie liczby), `src/client/PojedynkiClient.client.luau`.
 

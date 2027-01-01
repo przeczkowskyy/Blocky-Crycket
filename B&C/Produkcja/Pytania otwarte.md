@@ -3223,7 +3223,7 @@ Gra: bc
 
 Szczegóły: siedem dni nagród ustalił Paweł (D-354), a Karol 30.12 zlecił przygotowanie czegoś unikatowego (D-371). Korona jest na razie modelem do oceny, w grze jej nie ma. Przy (a) za pierwszym razem gracz dostaje koronę, a w kolejnych tygodniach Rybki jak dziś. Do zrobienia zostaje zapis, przełącznik w ekwipunku i wygląd w walce.
 
-**Odpowiedź:** Paweł 1.01.2027 (czat): atrakcyjniejsze nagrody, „np jajko petow przedmiot losowy… np 3 i 7 dzien”. Dzień 3 to losowy przedmiot co najmniej Rare, dzień 7 to STARCANDY EGG.
+**Odpowiedź:** Paweł 1.01.2027 (czat): atrakcyjniejsze nagrody, „np jajko petow przedmiot losowy… np 3 i 7 dzien”. Dzień 3 to losowy legendarny przedmiot, dzień 7 to legendarny pet z najlepszego odblokowanego jajka.
 Rozstrzyga: D-374
 
 ## 304. Karol, Paweł: arena w większej aktualizacji, przed gildiami?

@@ -77,7 +77,7 @@ Dane.Sekcje = {
 	{
 		id = "Bundles", tytul = "BUNDLES", kolor = "Pomaranczowa",
 		pozycje = {
-			{ id = "starter", nazwa = "STARTER PACK", rodzaj = "pass", produkt = 2132109692, cena = 79, atrybut = "StarterPack",
+			{ id = "starter", nazwa = "STARTER PACK", rodzaj = "pass", produkt = 2132109692, cena = 89, atrybut = "StarterPack",
 				ikona = "ShopIconStarter", naklejka = "ONE TIME",
 				opis = "Rare weapon for your class, all stats grade B, + 150 Diamonds. Once per account.",
 				opisBezDiamentow = "Rare weapon for your class, all stats grade B. Once per account." },
@@ -86,19 +86,19 @@ Dane.Sekcje = {
 	{
 		id = "Passes", tytul = "GAME PASSES", kolor = "Fioletowa",
 		pozycje = {
-			{ id = "vip", nazwa = "VIP", rodzaj = "pass", produkt = 2129033695, cena = 199, atrybut = "Vip",
+			{ id = "vip", nazwa = "VIP", rodzaj = "pass", produkt = 2129033695, cena = 229, atrybut = "Vip",
 				ikona = "ShopIconVip",
 				opis = "+20% EXP, 6th pet pen slot, VIP tag. Every day: 50 Diamonds and 15 min of 2X EXP.",
 				opisBezDiamentow = "+20% EXP, 6th pet pen slot, VIP tag. Every day: 15 min of 2X EXP." },
-			{ id = "exp2x", nazwa = "2X EXP", rodzaj = "pass", produkt = 2129925709, cena = 399, atrybut = "Exp2x",
+			{ id = "exp2x", nazwa = "2X EXP", rodzaj = "pass", produkt = 2129925709, cena = 449, atrybut = "Exp2x",
 				ikona = "ShopIconExp2x",
 				opis = "Double EXP from every fight, forever. Adds up with VIP and potions." },
-			{ id = "autopass", nazwa = "AUTO PASS", rodzaj = "pass", produkt = 2130740975, cena = 199, atrybut = "AutoPass",
+			{ id = "autopass", nazwa = "AUTO PASS", rodzaj = "pass", produkt = 2130740975, cena = 229, atrybut = "AutoPass",
 				ikona = "HexAutoFight", naklejka = "POPULAR",
 				-- Karol 19.12 (zadanie: opis po D-303 — auto-walka od pierwszej walki, bez 5 własnych wygranych)
 				-- (krótko: na telefonie dłuższy opis nie mieścił się w karcie nawet w 8 px)
 				opis = "Tap AUTO in a biome: your cat finds monsters and fights by itself. Guardians: by hand." },
-			{ id = "skippass", nazwa = "SKIP PASS", rodzaj = "pass", produkt = 2128976976, cena = 349, atrybut = "SkipPass",
+			{ id = "skippass", nazwa = "SKIP PASS", rodzaj = "pass", produkt = 2128976976, cena = 359, atrybut = "SkipPass",
 				ikona = "HexSkipFight",
 				opis = "SKIP button in biome fights: see the result at once instead of watching the fight. Forever." },
 		},
@@ -106,13 +106,13 @@ Dane.Sekcje = {
 	{
 		id = "Potions", tytul = "POTIONS", kolor = "Rozowa",
 		pozycje = {
-			{ id = "exp15", nazwa = "2X EXP", rodzaj = "produkt", produkt = 3752745311, cena = 39, boostS = 900, boost = "xp",
+			{ id = "exp15", nazwa = "2X EXP", rodzaj = "produkt", produkt = 3752745311, cena = 45, boostS = 900, boost = "xp",
 				ikona = "ShopIconPotionExp", naklejka = "15 MIN",
 				opis = "Double EXP from fights for 15 min of play time." },
-			{ id = "gems15", nazwa = "2X DIAMONDS", rodzaj = "produkt", produkt = 3752745314, cena = 29, boostS = 900, boost = "gemy", losowanie = true,
+			{ id = "gems15", nazwa = "2X DIAMONDS", rodzaj = "produkt", produkt = 3752745314, cena = 35, boostS = 900, boost = "gemy", losowanie = true,
 				ikona = "ShopIconPotionGems", naklejka = "15 MIN",
 				opis = "Double Diamonds from fights and level-ups for 15 min of play time." },
-			{ id = "stats15", nazwa = "POWER UP", rodzaj = "produkt", produkt = 3752745316, cena = 25, boostS = 900, boost = "staty",
+			{ id = "stats15", nazwa = "POWER UP", rodzaj = "produkt", produkt = 3752745316, cena = 27, boostS = 900, boost = "staty",
 				ikona = "ShopIconPotionStats", naklejka = "15 MIN",
 				opis = "+10% to all six stats for 15 min of play time." },
 		},
@@ -120,11 +120,11 @@ Dane.Sekcje = {
 	{
 		id = "Gems", tytul = "DIAMONDS", kolor = "Niebieska",
 		pozycje = {
-			{ id = "gems_s", nazwa = "HANDFUL", rodzaj = "produkt", produkt = 3747707587, cena = 39, gemy = 150,
+			{ id = "gems_s", nazwa = "HANDFUL", rodzaj = "produkt", produkt = 3747707587, cena = 45, gemy = 150,
 				ikona = "ShopIconGemsS", opis = "150 Diamonds for your skill tree" },
-			{ id = "gems_m", nazwa = "BAG", rodzaj = "produkt", produkt = 3747707591, cena = 169, gemy = 700,
+			{ id = "gems_m", nazwa = "BAG", rodzaj = "produkt", produkt = 3747707591, cena = 179, gemy = 700,
 				ikona = "ShopIconGemsM", opis = "700 Diamonds for your skill tree" },
-			{ id = "gems_l", nazwa = "CHEST", rodzaj = "produkt", produkt = 3747707592, cena = 649, gemy = 3000,
+			{ id = "gems_l", nazwa = "CHEST", rodzaj = "produkt", produkt = 3747707592, cena = 719, gemy = 3000,
 				ikona = "ShopIconGemsL", opis = "3K Diamonds for your skill tree", naklejka = "BEST VALUE" },
 		},
 	},
@@ -139,9 +139,9 @@ Dane.Jajko = {
 	id = "jajko_premium", nazwa = "STARCANDY EGG", opis = "6 new pets that live only in this egg",
 	ikona = "rbxassetid://137738028432429", tlo = "rbxassetid://103114199983877", tloPrawa = "rbxassetid://83660725745759",
 	zakupy = {
-		{ id = "jajko1", nazwa = "1 EGG", rodzaj = "produkt", produkt = 3751572501, cena = 79, jajek = 1, ikona = "", opis = "" },
-		{ id = "jajko5", nazwa = "5 EGGS", rodzaj = "produkt", produkt = 3751572505, cena = 359, jajek = 5, naklejka = "-9%", ikona = "", opis = "" },
-		{ id = "jajko10", nazwa = "10 EGGS", rodzaj = "produkt", produkt = 3751572513, cena = 639, jajek = 10, naklejka = "-19%", ikona = "", opis = "" },
+		{ id = "jajko1", nazwa = "1 EGG", rodzaj = "produkt", produkt = 3751572501, cena = 89, jajek = 1, ikona = "", opis = "" },
+		{ id = "jajko5", nazwa = "5 EGGS", rodzaj = "produkt", produkt = 3751572505, cena = 399, jajek = 5, naklejka = "-10%", ikona = "", opis = "" },
+		{ id = "jajko10", nazwa = "10 EGGS", rodzaj = "produkt", produkt = 3751572513, cena = 719, jajek = 10, naklejka = "-19%", ikona = "", opis = "" },
 	} :: { Pozycja },
 	-- od najczęstszego; ikony: Shared.IkonyPetow[pet]
 	pety = {
@@ -184,7 +184,7 @@ Dane.Sety = {
 -- przyjmuje rasę tylko z atrybutem. produkt = 0 → karnetu jeszcze nie ma w Roblox i rasa jest „COMING SOON”
 -- (cena 399 i premia +6%: D-334).
 Dane.Rasy = {
-	{ id = "demigod", nazwa = "DEMIGOD", rodzaj = "pass", produkt = 2130163890, cena = 349, atrybut = "RasaDemigod",
+	{ id = "demigod", nazwa = "DEMIGOD", rodzaj = "pass", produkt = 2130163890, cena = 359, atrybut = "RasaDemigod",
 		ikona = "", opis = "Premium race, yours forever.",
 		baner = "rbxassetid://122294525706248", banerLewa = "rbxassetid://135627720146667" },
 } :: { any }

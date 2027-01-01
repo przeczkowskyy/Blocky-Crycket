@@ -94,7 +94,7 @@ local function wyplac(gracz: Player, n: any, rybki: number): any
 		end)
 		return if ok and w == true then { ok = true, rybki = 0, diamenty = 0 } else { ok = false, powod = "blad" }
 	end
-	return Wspolne.daj(gracz, { rybki = rybki, diamenty = n.diamenty, jajka = n.jajka, przedmiot = n.przedmiot }, Dane.ZRODLO)
+	return Wspolne.daj(gracz, { rybki = rybki, diamenty = n.diamenty, pety = n.pety, pet = if n.pety then Dane.najlepszyPet(gracz) else nil, przedmiot = n.przedmiot }, Dane.ZRODLO)
 end
 
 local function odbierz(gracz: Player): any

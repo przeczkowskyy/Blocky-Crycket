@@ -45,10 +45,10 @@ SET = ("Legendary set of %s pieces for your %s: %s. Yours forever, and every pie
        "Full set bonus: %s.")
 # id z SklepRobuxDane → (rodzaj, nazwa w Roblox, cena, opis)
 PRODUKTY = {
-    "jajko1": ("produkt", "1 STARCANDY EGG", 79, "One STARCANDY EGG. " + JAJKO),
-    "jajko5": ("produkt", "5 STARCANDY EGGS", 359, "Five STARCANDY EGGS. " + JAJKO),
-    "jajko10": ("produkt", "10 STARCANDY EGGS", 639, "Ten STARCANDY EGGS. " + JAJKO),
-    "demigod": ("pass", "DEMIGOD", 349, "Unlocks the Demigod race for your cat, forever: +6% to all six stats. "
+    "jajko1": ("produkt", "1 STARCANDY EGG", 89, "One STARCANDY EGG. " + JAJKO),
+    "jajko5": ("produkt", "5 STARCANDY EGGS", 399, "Five STARCANDY EGGS. " + JAJKO),
+    "jajko10": ("produkt", "10 STARCANDY EGGS", 719, "Ten STARCANDY EGGS. " + JAJKO),
+    "demigod": ("pass", "DEMIGOD", 359, "Unlocks the Demigod race for your cat, forever: +6% to all six stats. "
                                         "You can switch to it even if you already picked a race."),
     # sety klas (D-333, D-336); premie z PremieSetow, liczby części z sety_premium_sklep.py
     "set_lionheart": ("pass", "LIONHEART SET", 449, SET % ("7", "Warrior", "sword, shield, helmet, armor, gloves, belt and boots",
@@ -58,10 +58,10 @@ PRODUKTY = {
     "set_prism": ("pass", "PRISM ARCHMAGE SET", 449, SET % ("6", "Mage", "staff, hat, robe, gloves, belt and boots",
                                                             "+15% Intelligence and +10% Constitution")),
     # mikstury na 15 minut gry (D-353)
-    "exp15": ("produkt", "2X EXP 15 MIN", 39, "Double EXP from fights for 15 minutes of play time. Buy again to add more time."),
-    "gems15": ("produkt", "2X DIAMONDS 15 MIN", 29, "Double Diamonds from fights and level-ups for 15 minutes of play time. "
+    "exp15": ("produkt", "2X EXP 15 MIN", 45, "Double EXP from fights for 15 minutes of play time. Buy again to add more time."),
+    "gems15": ("produkt", "2X DIAMONDS 15 MIN", 35, "Double Diamonds from fights and level-ups for 15 minutes of play time. "
                                                     "Buy again to add more time. Not available in every region."),
-    "stats15": ("produkt", "POWER UP 15 MIN", 25, "+10% to all six stats for 15 minutes of play time. Buy again to add more time."),
+    "stats15": ("produkt", "POWER UP 15 MIN", 27, "+10% to all six stats for 15 minutes of play time. Buy again to add more time."),
 }
 KONCOWKI = {
     "produkt": ("/developer-products/v2/universes/%d/developer-products" % UNIWERSUM, "developerProducts", "productId",

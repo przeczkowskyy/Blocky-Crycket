@@ -38,12 +38,12 @@ Dane.LICZONYCH = 500 -- dalej pokazujemy „500+”
 
 --[[ Nagrody za tydzień, od najwyższego miejsca. doMiejsca: ostatnie miejsce progu; punkty: ile trzeba mieć co najmniej
 	(przy małej liczbie graczy pierwsze miejsce nie jest za jedną wygraną — kto ma mniej, dostaje następny próg).
-	walki → Rybki jak wyżej, jajka = STARCANDY EGG, przedmiot = najniższa rzadkość losowego przedmiotu klasy gracza. ]]
-export type Prog = { doMiejsca: number, nazwa: string, punkty: number, walki: number, diamenty: number, jajka: number?, przedmiot: string? }
+	walki → Rybki jak wyżej, pety = losowe legendarne pety, przedmiot = najniższa rzadkość losowego przedmiotu klasy gracza. ]]
+export type Prog = { doMiejsca: number, nazwa: string, punkty: number, walki: number, diamenty: number, pety: number?, przedmiot: string? }
 Dane.PROGI = {
-	{ doMiejsca = 1, nazwa = "1", punkty = 100, walki = 150, diamenty = 500, jajka = 3, przedmiot = "legendary" },
-	{ doMiejsca = 2, nazwa = "2", punkty = 100, walki = 100, diamenty = 300, jajka = 2, przedmiot = "epic" },
-	{ doMiejsca = 3, nazwa = "3", punkty = 100, walki = 75, diamenty = 200, jajka = 1, przedmiot = "epic" },
+	{ doMiejsca = 1, nazwa = "1", punkty = 100, walki = 150, diamenty = 500, pety = 3, przedmiot = "legendary" },
+	{ doMiejsca = 2, nazwa = "2", punkty = 100, walki = 100, diamenty = 300, pety = 2, przedmiot = "epic" },
+	{ doMiejsca = 3, nazwa = "3", punkty = 100, walki = 75, diamenty = 200, pety = 1, przedmiot = "epic" },
 	{ doMiejsca = 10, nazwa = "4-10", punkty = 50, walki = 50, diamenty = 120, przedmiot = "epic" },
 	{ doMiejsca = 50, nazwa = "11-50", punkty = 20, walki = 30, diamenty = 80, przedmiot = "rare" },
 	{ doMiejsca = 100, nazwa = "51-100", punkty = 1, walki = 20, diamenty = 50 },

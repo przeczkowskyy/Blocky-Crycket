@@ -18,7 +18,7 @@ local Kit = require(Shared:WaitForChild("CandyKit")) :: any
 local Icons = require(Shared:WaitForChild("SkillTreeIcons")) :: any
 local Liczby = require(Shared:WaitForChild("Liczby")) :: any
 local Dane = require(Shared:WaitForChild("NagrodyDzienneDane")) :: any
-local Sklep = require(Shared:WaitForChild("SklepRobuxDane")) :: any
+local IkonyPetow = require(Shared:WaitForChild("IkonyPetow")) :: any
 local Kuznia = require(Shared:WaitForChild("KuzniaDane")) :: any
 local CandyOkno = require(Shared:WaitForChild("CandyOkno")) :: any
 local Rama = require(script.Parent:WaitForChild("CandyRama")) :: any
@@ -80,10 +80,11 @@ for i, n in ipairs(Dane.NAGRODY) do
 	new("UIStroke", { Color = Color3.fromRGB(255, 184, 46), Thickness = 8 }, ramka)
 	local k: any = { tlo = tlo, ramka = ramka, skala = new("UIScale", {}, tlo), dzien = napis(tlo, "Title", w / 2, if duzy then 50 else 40, w - 24, if duzy then 60 else 46, 5) }
 	if duzy then
-		-- 1.01.2027: siódmego dnia jajko ze sklepu (pet losowany od razu), obok Diamenty i Rybki
-		obraz(tlo, "Icon", if n.jajka then Sklep.Jajko.ikona else Icons.ShopIconDailyChest, w / 2, 206, if n.jajka then 236 else 300, 4)
-		if n.jajka then
-			napis(tlo, "Egg", w / 2, 350, w - 20, 48, 5).Text = Sklep.Jajko.nazwa
+		-- 1.01.2027: siódmego dnia losowy legendarny pet, obok Diamenty i Rybki
+		k.ikona = obraz(tlo, "Icon", if n.pety then IkonyPetow[Dane.PET_LASU] else Icons.ShopIconDailyChest, w / 2, 206, if n.pety then 236 else 300, 4)
+		if n.pety then
+			local nazwaPeta = napis(tlo, "Pet", w / 2, 350, w - 20, 48, 5)
+			nazwaPeta.Text, nazwaPeta.TextColor3 = "LEGENDARY PET", Color3.fromRGB(255, 194, 61)
 		end
 		obraz(tlo, "Gems", Kit.Okna.Sklep.Diament[1], w / 2 - 136, 428, 74, 5)
 		napis(tlo, "GemsValue", w / 2 + 44, 432, 270, 64, 5).Text = "+" .. Liczby.skrot(n.diamenty)
@@ -150,6 +151,9 @@ local function rysuj()
 		k.dzien.TextColor3 = if dzis then ZLOTY else Color3.new(1, 1, 1)
 		k.ramka.Visible = dzis
 		k.zaslona.Visible = i <= odebrane
+		if Dane.NAGRODY[i].pety then -- ten pet, którego gracz dostanie: legenda z jego najlepszego jajka
+			k.ikona.Image = IkonyPetow[Dane.najlepszyPet(player)] or k.ikona.Image
+		end
 		if k.rybki then
 			k.rybki.Text = "+" .. Liczby.skrot(Dane.rybki(Dane.NAGRODY[i].walki, poziom))
 		end

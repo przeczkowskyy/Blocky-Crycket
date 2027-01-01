@@ -14,18 +14,18 @@ Działają w Roblox od 1.01. Decyzja Pawła: „lekko tańsze”. Dokładne kwot
 
 | Produkt | Było | Jest |
 |---|---|---|
-| STARTER PACK | 99 | **79** |
-| VIP | 249 | **199** |
-| 2X EXP | 499 | **399** |
-| AUTO PASS | 249 | **199** |
-| SKIP PASS | 399 | **349** |
-| 2X EXP 15 MIN | 49 | **39** |
-| 2X DIAMONDS 15 MIN (dawniej DIAMOND RUSH) | 39 | **29** |
-| POWER UP 15 MIN | 29 | **25** |
-| Diamenty 150 / 700 / 3000 | 49 / 199 / 799 | **39 / 169 / 649** |
-| STARCANDY EGG 1 / 5 / 10 | 99 / 449 / 799 | **79 / 359 / 639** |
+| STARTER PACK | 99 | **89** |
+| VIP | 249 | **229** |
+| 2X EXP | 499 | **449** |
+| AUTO PASS | 249 | **229** |
+| SKIP PASS | 399 | **359** |
+| 2X EXP 15 MIN | 49 | **45** |
+| 2X DIAMONDS 15 MIN (dawniej DIAMOND RUSH) | 39 | **35** |
+| POWER UP 15 MIN | 29 | **27** |
+| Diamenty 150 / 700 / 3000 | 49 / 199 / 799 | **45 / 179 / 719** |
+| STARCANDY EGG 1 / 5 / 10 | 99 / 449 / 799 | **89 / 399 / 719** |
 | Zestaw Unique (każda klasa) | 499 | **449** |
-| DEMIGOD | 399 | **349** |
+| DEMIGOD | 399 | **359** |
 
 ## W skrócie
 - **Polecam wariant środkowy:**
