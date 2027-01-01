@@ -6,7 +6,7 @@
   "czas": "2026-12-24 22:25",
   "numer": 3751572501,
   "sprzedaz": true,
-  "cena": 79,
+  "cena": 89,
   "ikona": 91863260925334
  },
  "jajko5": {
@@ -16,7 +16,7 @@
   "czas": "2026-12-24 22:25",
   "numer": 3751572505,
   "sprzedaz": true,
-  "cena": 359,
+  "cena": 399,
   "ikona": 109780056904530
  },
  "jajko10": {
@@ -26,7 +26,7 @@
   "czas": "2026-12-24 22:25",
   "numer": 3751572513,
   "sprzedaz": true,
-  "cena": 639,
+  "cena": 719,
   "ikona": 107530954848582
  },
  "demigod": {
@@ -36,7 +36,7 @@
   "czas": "2026-12-24 22:25",
   "numer": 2130163890,
   "sprzedaz": true,
-  "cena": 349,
+  "cena": 359,
   "ikona": 91156049117436
  },
  "set_lionheart": {
@@ -76,7 +76,7 @@
   "czas": "2026-12-26 10:26",
   "numer": 3752745311,
   "sprzedaz": true,
-  "cena": 39,
+  "cena": 45,
   "ikona": 89840694370997
  },
  "gems15": {
@@ -86,7 +86,7 @@
   "czas": "2026-12-26 10:26",
   "numer": 3752745314,
   "sprzedaz": true,
-  "cena": 29,
+  "cena": 35,
   "ikona": 127174608746693
  },
  "stats15": {
@@ -96,7 +96,7 @@
   "czas": "2026-12-26 10:26",
   "numer": 3752745316,
   "sprzedaz": true,
-  "cena": 25,
+  "cena": 27,
   "ikona": 105571343713287
  }
 }

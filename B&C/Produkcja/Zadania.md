@@ -14,7 +14,7 @@ tags: [produkcja, zadania]
   - [x] Niższe ceny w Roblox (D-375), działają od razu · #gra/bc · ✅ 2027-01-01
   - [x] Zgubione naszyjniki: limit 40 sztuk biżuterii podniesiony do 80 — w Studio · #gra/bc · ✅ 2027-01-01
   - [ ] Pojedynek dwóch prawdziwych osób: wyzwanie przez E, przyjęcie, odmowa, wyjście w trakcie · Paweł i Karol · #wysoki · #gra/bc
-  - [ ] Przy publikacji: nazwa mikstury w Roblox (`python -B tools/produkty_roblox.py opis --studio <id> --tylko gems15`) i wpis do listy zmian w grze · kto publikuje · #gra/bc
+  - [x] Publikacja (wersja 2443), nazwa mikstury w Roblox i wpis do listy zmian w grze · agent Pawła · #gra/bc · ✅ 2027-01-01
   - [ ] Walka z zapisanym kotem nieobecnego gracza, gdy w grze jest mało osób · propozycja agenta · #gra/bc
 - [x] Mistrz gier: tylko darmowy rzut co 15 minut z alertem, nowe nagrody (D-361) — opublikowane, wersja 2438 · agent Karola · #gra/bc · ✅ 2026-12-27
 - [ ] **Ankieta treści: dział o hazardzie „No” i wysłanie, dopiero po wydaniu wersji z nowym mistrzem gier** · Karol i Paweł · #wysoki · #gra/bc

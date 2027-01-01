@@ -6,6 +6,14 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2027-01-01 17:10 · Claude Code u Pawła (CatCraftia: publikacja, wersja 2443)
+- **Od Pawła (czat, 1.01):** „Zrób to za mnie nie ma mnie teraz na kompie”, potem „Dawaj teraz”. Publikację wykonał agent.
+- **Opublikowane:** wersja 2443, potwierdzona odczytem z Roblox (oznaczona jako opublikowana). Poprzednia dla graczy: 2438 z 27.12. W wydaniu są wszystkie zmiany przygotowane w Studio od tamtej pory, między innymi pojedynki i HALL OF HONOR (D-373–D-376), nowe nagrody dzienne, lista 11 poprawek i szyld RANKING.
+- **Mikstura:** nazwa w Roblox zmieniona na „2X DIAMONDS 15 MIN”, cena 35 R$.
+- **Gracze:** kto był w grze przed publikacją, musi wejść ponownie.
+- **Niesprawdzone:** pojedynek dwóch prawdziwych osób, tygodniowy ranking na żywym serwerze i gra na prawdziwym telefonie.
+- **Pliki:** [[Zadania]]; kod bez zmian.
+
 ## 2027-01-01 16:30 · Claude Code u Karola (marketing: komentarze z Instagrama czytają się same)
 - **Działa na prawdziwym koncie:** Karol założył aplikację w Meta i dał klucz (ważny do 2.03.2027). Narzędzie przeczytało 160 komentarzy i odpowiedzi pod 18 filmami; 143 nie miały naszej odpowiedzi.
 - **Kolejka do serii „Day N”:** 90 osób czeka na kota, dotąd na liście było 14. Przy 10 osobach na film to dziewięć filmów, a każdy nowy film dokłada następne prośby. Propozycja agenta: 10 osób z własnym ujęciem i ok. 20 następnych z podpisami we wspólnym kadrze. Decyduje Karol.
