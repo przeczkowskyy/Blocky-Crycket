@@ -2756,3 +2756,12 @@ Gra: bc
 - **Okno** pokazuje tylko zaklęcia, które naprawdę są w grze, i prawdziwe szanse.
 - Siłę zaklęć dobrał agent w symulacji: każde wygrywa ok. 52–56% walk z takim samym kotem bez zaklęcia.
 - Uwaga agenta (D-114): **zgadzam się.** Wcześniej okno wymieniało 11 zaklęć, a silnik znał dwa.
+
+### D-377 Instagram: odpowiedzi „jesteś na liście” wysyła narzędzie samo
+✅ zatwierdzona · marketing · 2027-01-01 · źródło: Karol na czacie 1.01: „Tak wysyłaj te odpowiedzi sam automatycznie” · zdecydował: Karol 2027-01-01
+Gra: wspolne
+- **Co wysyła:** z naszego konta jeden rodzaj odpowiedzi, „You're on the list!” w kilku wersjach. Dostaje ją tylko osoba, która sama podała istniejący nick z Roblox i czeka w kolejce na kota.
+- **Hamulce (dobrał agent):** jedna odpowiedź na osobę na dobę, przerwy po 2–3,5 minuty, najwyżej 120 na dobę. Gdy Instagram odmówi, narzędzie przestaje.
+- **Zostaje człowiekowi:** pytania, pomyłki w nickach, oznaczone osoby, możliwe dane osobowe i usuwanie komentarzy.
+- **Wyłączenie:** plik „Komentarze - zatrzymaj odpowiedzi” w folderze z filmami.
+- Uwaga agenta (D-114): **zgadzam się.** Odpowiedź jest prawdziwa, bo każda z tych osób jest na liście. Zmienię zdanie, jeśli Instagram ograniczy konto albo ludzie zaczną narzekać na powtarzalne teksty.

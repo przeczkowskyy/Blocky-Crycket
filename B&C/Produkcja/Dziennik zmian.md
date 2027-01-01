@@ -6,6 +6,15 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2027-01-01 21:20 · Claude Code u Karola (marketing: odpowiedzi na Instagramie wychodzą same, próba automatycznego postowania)
+- **Od Karola (czat, 1.01):** „Tak wysyłaj te odpowiedzi sam automatycznie. Czy skoro mamy takie API podpięcie, to czy możemy również automatycznie postować?”. Zapisane jako D-377.
+- **Odpowiadanie:** w kolejce było 95 osób. Pierwsza odpowiedź sprawdzona na Instagramie: jest pod właściwym komentarzem i nie jest ukryta. Reszta wychodzi po jednej co 2–3,5 minuty, dopóki działa sesja marketingu.
+- **Poprawki:** narzędzie nie bierze już słów „about” i „remember” za nicki, pamięta sprawdzone konta (Roblox odrzuca zbyt częste pytania) i tuż przed wysłaniem sprawdza, czy człowiek nie odpisał pierwszy.
+- **Postowanie na Instagramie: technicznie możliwe.** Obecny klucz ma to prawo. Próbny film z dysku wgrał się w 27 sekund i dostał status „gotowy do publikacji”; **nie został opublikowany**. Limit to 100 postów na dobę, jest pole na oznaczenie AI ([dokumentacja Meta](https://developers.facebook.com/docs/instagram-platform/content-publishing)). W dokumentacji nie ma planowania na później ani dodawania muzyki z biblioteki Instagrama, więc o godzinę musi dbać nasz komputer.
+- **TikTok:** własne narzędzie do wrzucania na własne konto TikTok wprost wymienia jako niedozwolone ([zasady](https://developers.tiktok.com/doc/content-sharing-guidelines)). Zostaje planowanie w TikTok Studio albo pośrednik.
+- **Zostaje bez zmian, dopóki Karol nie zdecyduje:** filmy publikuje człowiek.
+- **Pliki:** `tools/marketing/komentarze.py`, `tools/marketing/test_komentarze.py`, skill `marketing`, [[Rejestr decyzji]], [[00 Marketing]].
+
 ## 2027-01-01 17:10 · Claude Code u Pawła (CatCraftia: publikacja, wersja 2443)
 - **Od Pawła (czat, 1.01):** „Zrób to za mnie nie ma mnie teraz na kompie”, potem „Dawaj teraz”. Publikację wykonał agent.
 - **Opublikowane:** wersja 2443, potwierdzona odczytem z Roblox (oznaczona jako opublikowana). Poprzednia dla graczy: 2438 z 27.12. W wydaniu są wszystkie zmiany przygotowane w Studio od tamtej pory, między innymi pojedynki i HALL OF HONOR (D-373–D-376), nowe nagrody dzienne, lista 11 poprawek i szyld RANKING.

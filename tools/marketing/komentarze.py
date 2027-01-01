@@ -5,10 +5,19 @@
     python tools/marketing/komentarze.py klucz            # jednorazowo: wklej klucz (nie pokazuje się na ekranie)
     python tools/marketing/komentarze.py czytaj           # jedno czytanie, wynik na ekran i do pliku
     python tools/marketing/komentarze.py czytaj --co 10   # powtarza co 10 minut, aż do Ctrl+C
+    python tools/marketing/komentarze.py odpowiadaj --probnie   # pokazuje, co by wysłało, i niczego nie wysyła
+    python tools/marketing/komentarze.py odpowiadaj       # czyta co 10 minut i samo odpisuje „jesteś na liście”
 
 Działa przez oficjalne API Instagrama, z kluczem z „Unified login” (nowe aplikacje w Meta, potrzebne darmowe portfolio
-firmy), z „Facebook login” (strona na Facebooku połączona z Instagramem) albo ze starszego „Instagram login”; rodzaj klucza rozpoznaje samo. Tylko czyta: niczego nie publikuje, nie lubi
-i nie usuwa. Odpowiada i usuwa człowiek.
+firmy), z „Facebook login” (strona na Facebooku połączona z Instagramem) albo ze starszego „Instagram login”; rodzaj klucza rozpoznaje samo.
+
+Co robi samo, a co człowiek:
+- „czytaj” tylko czyta
+- „odpowiadaj” (zgoda Karola, 1.01.2027) wysyła z naszego konta jeden rodzaj odpowiedzi: „jesteś na liście”, i tylko do osób,
+  które same podały istniejący nick z Roblox i naprawdę czekają w kolejce. Jedna odpowiedź na osobę na dobę, kilka wersji
+  tekstu, przerwy po 2–3,5 minuty, najwyżej 120 na dobę; przy pierwszym sprzeciwie Instagrama przestaje
+- wszystko inne (pytania, pomyłki w nickach, oznaczone osoby, możliwe dane osobowe, usuwanie) zostaje człowiekowi
+- stop: plik STOP.txt w folderze danych, czyli „Komentarze - zatrzymaj odpowiedzi.cmd” w folderze z filmami
 
 Prywatność (repo jest publiczne, a wśród widzów są dzieci):
 - klucz, stan i komentarze leżą poza repo: %LOCALAPPDATA%\\BlockyCrycket\\marketing\\instagram\\
@@ -24,6 +33,7 @@ import glob
 import hashlib
 import json
 import os
+import random
 import re
 import secrets
 import sys
@@ -41,10 +51,17 @@ FOLDER = os.path.join(DANE, "instagram")
 KLUCZ = os.path.join(FOLDER, "klucz.json")
 STAN = os.path.join(FOLDER, "stan.json")
 WYNIK = os.path.join(FOLDER, "KOMENTARZE - do odpowiedzi.txt")
+WYSLANE = os.path.join(FOLDER, "wyslane.json")
+STOP = os.path.join(FOLDER, "STOP.txt")
+DZIALA = os.path.join(FOLDER, "odpowiada.txt")
 NICKI = os.path.join(DANE, "seria_kot_nicki")
+NA_DOBE = 120
+PRZERWA = tuple(float(x) for x in os.environ.get("BC_IG_PRZERWA", "120,210").split(","))  # sekundy między odpowiedziami
 
 NA_LISCIE = "You're on the list! 🐱"
 ZNOWU = "We see you! You're on the list 🐱"
+WERSJE = {NA_LISCIE: [NA_LISCIE, "Got it, you're on the list 🐱", "Added you to the list! 🐱", "Your username is on the list now 🐱", "Yep, you're on the list! 🐱"],
+          ZNOWU: [ZNOWU, "Not forgotten, you're on the list 🐱", "You're already on the list, promise 🐱", "Yes! You're on the list 🐱"]}
 ZROBIONY = "You're in Day %s 🐱 Look closely!"
 BRAK_KONTA = "I can't find that username on Roblox 😭 Can you check the spelling?"
 O_GRE = "It's CatCraftia on Roblox 🐱 (16+ for now)"
@@ -58,7 +75,11 @@ add do turn into cat cats next one now when where wheres what whats who how why 
 i'm am in on of to at be so too add ask asking game roblox blox insta tiktok video film part rq rn fr ong ngl tbh him her his
 she he they them we us our there here man dude guy guys girl boy someone everyone anyone more again still wait want need get
 got give head hair shirt evil larry first second third real fake uh um hm ah aw haha all any yay finally thanks thank watching video amazing awesome
-beautiful funny perfect followed follow next also then much very really cute lovely part hope never always picked pick wrong right find found btw head guess favorite""".split())
+beautiful funny perfect followed follow next also then much very really cute lovely part hope never always picked pick wrong right find found btw head guess favorite
+about remember know think say said tell see look come back time people thing things only other over after before because way well even most every
+going gonna wanna gotta please guys ever since until while who whose which maybe literally actually already account display actual sister brother friend
+bestie waiting wait tomorrow today tonight yesterday soon later minute minutes hour hours week weeks month asked told comment commented reply answer
+chance happy sad hope miss missed wish sorry welcome color colour black white red blue green pink purple orange brown grey gray""".split())
 
 
 def _zwin(s):
@@ -72,11 +93,11 @@ TOKEN = re.compile(r"(?<![A-Za-z0-9_@.#/])@?([A-Za-z0-9_]{3,20})(?![A-Za-z0-9_])
 DANE_OSOBOWE = re.compile(r"(?<!\w)(\+?\d[\d \-]{8,}\d)|([\w.+-]+@[\w-]+\.\w{2,})|\b(years? old|my school|my address|i live (in|at)|my phone|my number)\b", re.I)
 PYTA_O_GRE = re.compile(r"(?i)((what|which|whats|what's|wich).{0,12}\bgame\b|\bgame.{0,6}(name|called|link)|name of (the|this) game|link (to|of) (the|this) game)")
 SAMO_MNIE = re.compile(r"(?i)\W*((pl+e*a*s+e*|yo|ok)\W+)*me+(\W+(pl+e*a*s+e*|too|next))*\W*")
-SZUKA = re.compile(r"(not there|where('?s| is)? (mine|me|am i)|where am i|you forgot|forgot me|me next|can i be|do me|add me|make me|turn me|pls me|im not|i'm not)", re.I)
+SZUKA = re.compile(r"(not there|where('?s| is)? (mine|me|am i)|where am i|you forgot|forgot me|me next|can i be|do me|add me|remember me|about me+\b|make me|turn me|pls me|im not|i'm not)", re.I)
 
 
 class Blad(Exception):
-    pass
+    kod = None  # numer błędu z Meta, gdy serwer go podał
 
 
 def _pobierz(adres, dane=None):
@@ -89,12 +110,17 @@ def _pobierz(adres, dane=None):
         with urllib.request.urlopen(zad, timeout=30) as o:
             return json.loads(o.read().decode("utf-8"))
     except urllib.error.HTTPError as e:
+        kod = None
         try:
             b = json.loads(e.read().decode("utf-8", "replace")).get("error", {})
+            kod = b.get("code", 0)
             tekst = "%s (kod %s)" % (b.get("message", "bez opisu"), b.get("code", "?"))
         except (ValueError, AttributeError):
             tekst = "bez opisu"
-        raise Blad("serwer odpowiedział %d: %s" % (e.code, re.sub(r"(IG|EA)[A-Za-z0-9_-]{20,}", "<klucz>", tekst))) from None
+        blad = Blad("serwer odpowiedział %d: %s" % (e.code, re.sub(r"(IG|EA)[A-Za-z0-9_-]{20,}", "<klucz>", tekst)))
+        if adres.startswith(tuple(ADRESY.values())):  # błąd z Roblox nie jest odmową Instagrama
+            blad.kod = kod if kod is not None else e.code
+        raise blad from None
     except (urllib.error.URLError, TimeoutError, OSError) as e:
         raise Blad("brak połączenia (%s)" % type(e).__name__) from None
 
@@ -102,6 +128,10 @@ def _pobierz(adres, dane=None):
 def _ig(k, sciezka, **pola):
     pola["access_token"] = k["klucz"]
     return _pobierz("%s/%s?%s" % (ADRESY[k["rodzaj"]], sciezka, urllib.parse.urlencode(pola)))
+
+
+def _wyslij(k, sciezka, **pola):
+    return _pobierz("%s/%s" % (ADRESY[k["rodzaj"]], sciezka), dict(pola, access_token=k["klucz"]))
 
 
 def _strony(k, sciezka, najwyzej=40, **pola):
@@ -233,13 +263,18 @@ def kandydaci(tekst):
     return pewne, mozliwe
 
 
-def konta_roblox(nicki):
-    """Nick małymi literami → prawdziwa pisownia, gdy konto istnieje."""
-    wynik, nicki = {}, sorted(set(nicki), key=str.lower)
+def konta_roblox(nicki, pamiec):
+    """Nick małymi literami → prawdziwa pisownia, gdy konto istnieje. Roblox nie lubi częstych pytań, więc pamiętamy:
+    istniejące konta na stałe, nieistniejące przez dobę (ktoś mógł właśnie założyć konto)."""
+    wczoraj = (_teraz() - dt.timedelta(hours=24)).isoformat()
+    wynik = {n.lower(): pamiec[n.lower()][0] for n in nicki if n.lower() in pamiec and pamiec[n.lower()][0]}
+    nicki = sorted({n.lower() for n in nicki if n.lower() not in pamiec or (not pamiec[n.lower()][0] and pamiec[n.lower()][1] < wczoraj)})
     for i in range(0, len(nicki), 50):
         d = _pobierz(ROBLOX + "/v1/usernames/users", {"usernames": nicki[i:i + 50], "excludeBannedUsers": True})
-        for x in d.get("data", []):
-            wynik[x["requestedUsername"].lower()] = x["name"]
+        sa = {x["requestedUsername"].lower(): x["name"] for x in d.get("data", [])}
+        wynik.update(sa)
+        for n in nicki[i:i + 50]:
+            pamiec[n] = [sa.get(n, ""), _teraz().isoformat()]
     return wynik
 
 
@@ -278,6 +313,7 @@ def zbierz(klucz, filmow=30):
                     continue
                 w.append({"id": x["id"], "film": podpis, "link": link, "tekst": re.sub(r"(?i)^(@%s\s*)+" % re.escape(nasz), "", (x.get("text") or "").strip()),
                           "kiedy": x.get("timestamp") or k["timestamp"], "odpowiedziane": nasz in kto[i + 1:], "w_watku": i > 0,
+                          "rodzic": k["id"], "konto": kto[i],  # tylko w pamięci, do wysłania odpowiedzi
                           "osoba": str(kto[i] or (x.get("from") or {}).get("id") or x["id"])})
         return w
 
@@ -299,7 +335,7 @@ def opracuj(kom, stan):
         k["pewne"], k["mozliwe"] = kandydaci(k["tekst"])
         k["osoba"] = hashlib.sha256((sol + k["osoba"]).encode()).hexdigest()[:16]
         k["nowy"] = k["id"] not in widziane
-    konta = konta_roblox([n for k in kom for n in k["pewne"] + k["mozliwe"]]) if kom else {}
+    konta = konta_roblox([n for k in kom for n in k["pewne"] + k["mozliwe"]], stan.setdefault("konta", {})) if kom else {}
     for k in kom:
         k["nick"] = next((konta[n.lower()] for n in k["pewne"] + k["mozliwe"] if n.lower() in konta), None)
         if k["nick"]:
@@ -328,6 +364,9 @@ def opracuj(kom, stan):
             k["odp"] = BEZ_NICKA
         else:
             k["odp"] = ""
+        slow = len(set(re.findall(r"\w+", k["tekst"].lower())))
+        pewny = k["nick"] in {konta.get(n.lower()) for n in k["pewne"]} or slow <= 3 or "username" in k["tekst"].lower()
+        k["samo"] = bool(k["odp"] in WERSJE and not k["uwaga"] and "@" not in k["tekst"] and (pewny if k["nick"] else znany))
     stan["widziane"] = sorted(widziane | {k["id"] for k in kom})
     return kom, gotowe
 
@@ -367,6 +406,8 @@ def raport(kom, gotowe, stan, filmy):
         l += ["- „%s” (%s, %s)\n  %s" % (_skrot(k["tekst"]), k["film"], _temu(k["kiedy"]), k["uwaga"]) for k in pilne]
     z = _po_jednym([k for k in reversed(czekaja) if k["odp"] and not k["uwaga"]])
     z.sort(key=lambda k: (k["odp"] != O_GRE, not k["odp"].startswith(ZROBIONY[:12])))  # pytania o grę, potem ci, którzy są już w filmie
+    sam = [k for k in z if k["samo"]] if os.path.exists(WYSLANE) and not os.path.exists(STOP) else []
+    z = [k for k in z if k not in sam]
     l += ["", "=" * 60, "DO ODPOWIEDZI (%d osób, jedna odpowiedź na osobę; najpierw pytania o grę i ci, którzy są już w filmie)" % len(z)]
     for k in z:
         l += ["", "%s „%s”" % ("[NOWY]" if k["nowy"] else "[ ]", _skrot(k["tekst"])),
@@ -374,6 +415,8 @@ def raport(kom, gotowe, stan, filmy):
               "  odpisz: %s" % k["odp"]]
     if not z:
         l.append("nic")
+    if sam:
+        l += ["", "=" * 60, "ODPISZE SIĘ SAMO, nic nie rób (%d)" % len(sam), ", ".join(k["znany"] for k in sam)]
     kol = sorted((v["od"], n, len(v["prosby"])) for n, v in stan["nicki"].items() if n.lower() not in gotowe)
     l += ["", "=" * 60, "KOGO JESZCZE NIE ZROBILIŚMY (%d, w kolejności próśb)" % len(kol)]
     l += ["%d. %s · od %s%s" % (i + 1, n, _czas(od).astimezone().strftime("%d.%m %H:%M"), " · prosi %d razy" % ile if ile > 1 else "")
@@ -384,7 +427,7 @@ def raport(kom, gotowe, stan, filmy):
     return "\n".join(l) + "\n"
 
 
-def jedno_czytanie(filmow=30):
+def jedno_czytanie(filmow=30, z_komentarzami=False):
     klucz = wez_klucz()
     stan = _czytaj(STAN, {})
     kom, filmy = zbierz(klucz, filmow)
@@ -397,7 +440,95 @@ def jedno_czytanie(filmow=30):
     if ile and not kom:
         t += ("\nUWAGA: Instagram podaje %d komentarzy, ale nie oddał żadnego. Sprawdź, czy klucz ma uprawnienie "
               "instagram_manage_comments, a potem tryb aplikacji w Meta.\n" % ile)
-    return t, sum(k["nowy"] for k in kom)
+    nowych = sum(k["nowy"] for k in kom)
+    return (t, nowych, kom) if z_komentarzami else (t, nowych)
+
+
+# ------------------------------------------------------------------ odpowiadanie
+
+def plan(kom, wyslane):
+    """Komentarze, na które można teraz odpisać samemu, od najnowszego; najwyżej jeden na osobę na dobę."""
+    doba = (_teraz() - dt.timedelta(hours=20)).isoformat()
+    byly = {w["osoba"] for w in wyslane.values() if w["kiedy"] > doba}
+    return [k for k in _po_jednym([k for k in reversed(kom) if not k["odpowiedziane"] and k["odp"]])
+            if k["samo"] and k["id"] not in wyslane and k["osoba"] not in byly]
+
+
+def _juz_odpisane(klucz, k):
+    """Świeże spojrzenie tuż przed wysłaniem: może człowiek odpisał przed chwilą."""
+    odp = _ig(klucz, "%s/%s/replies" % (WERSJA, k["rodzic"]), fields="username,timestamp,from", limit=50).get("data", [])
+    return any((o.get("username") or (o.get("from") or {}).get("username") or "").lower() == klucz["nazwa"].lower()
+               and o.get("timestamp", "") >= k["kiedy"] for o in odp)
+
+
+def odpisz(klucz, k, wyslane):
+    """Wysyła jedną odpowiedź. Zwraca jej treść albo None, gdy już nie trzeba."""
+    zapis = {"kiedy": _teraz().isoformat(), "osoba": k["osoba"]}
+    try:
+        if _juz_odpisane(klucz, k):
+            wyslane[k["id"]] = dict(zapis, co="pominięte, już odpisane")
+            return None
+        ostatnie = [w.get("co") for w in list(wyslane.values())[-2:]]
+        tresc = random.choice([t for t in WERSJE[k["odp"]] if t not in ostatnie])
+        if k["w_watku"]:  # Instagram przyjmuje odpowiedzi tylko pod głównym komentarzem, więc wskazujemy osobę
+            tresc = "@%s %s" % (k["konto"], tresc)
+        nr = _wyslij(klucz, "%s/%s/replies" % (WERSJA, k["rodzic"]), message=tresc).get("id")
+    except Blad as e:
+        if e.kod == 100:  # komentarz usunięty albo ukryty: pomijamy tylko jego
+            wyslane[k["id"]] = dict(zapis, co="pominięte, nie ma komentarza")
+            return None
+        raise
+    wyslane[k["id"]] = dict(zapis, co=tresc.split(" ", 1)[1] if k["w_watku"] else tresc, odpowiedz=nr)
+    return wyslane[k["id"]]["co"]
+
+
+def odpowiadaj(co=10, najwyzej=None, czekaj=time.sleep):
+    """Pętla: co `co` minut czyta, a między czytaniami odpisuje po jednej osobie. Zwraca powód zakończenia."""
+    if os.path.exists(DZIALA) and time.time() - os.path.getmtime(DZIALA) < 600:
+        return "odpowiadanie już działa w innym oknie"
+    def mow(t):
+        print("%s %s" % (dt.datetime.now().strftime("%H:%M"), t), flush=True)
+    razem, czytane, kom, bledow = 0, 0.0, [], 0
+    try:
+        while True:
+            if os.path.exists(STOP):
+                return "zatrzymane plikiem STOP.txt; wysłano %d" % razem
+            with open(DZIALA, "w") as f:
+                f.write("odpowiada")
+            wyslane = _czytaj(WYSLANE, {})
+            if not os.path.exists(WYSLANE):
+                _zapisz(WYSLANE, wyslane)
+            try:
+                if time.time() - czytane >= co * 60:
+                    _, nowych, kom = jedno_czytanie(z_komentarzami=True)
+                    czytane = time.time()
+                    mow("nowych: %d · czeka na odpowiedź od narzędzia: %d" % (nowych, len(plan(kom, wyslane))))
+                doba = (_teraz() - dt.timedelta(hours=24)).isoformat()
+                kolej = plan(kom, wyslane) if sum(w["kiedy"] > doba and "odpowiedz" in w for w in wyslane.values()) < NA_DOBE else []
+                if kolej:
+                    tresc = odpisz(wez_klucz(), kolej[0], wyslane)
+                    _zapisz(WYSLANE, wyslane)
+                    if tresc:
+                        razem += 1
+                        mow("wysłane (%d): %s → %s" % (razem, kolej[0]["znany"], tresc))
+                        if najwyzej and razem >= najwyzej:
+                            return "wysłano tyle, ile było trzeba: %d" % razem
+                    else:
+                        continue
+                elif najwyzej:
+                    return "nie ma więcej komu odpisać; wysłano %d" % razem
+                bledow = 0
+            except Blad as e:
+                bledow += 1
+                if e.kod is not None and e.kod not in (1, 2):  # 1 i 2 to chwilowe kłopoty po stronie Meta
+                    return "STOP, Instagram odmówił: %s. Wysłano %d" % (e, razem)
+                if bledow >= 20:
+                    return "STOP, za dużo błędów z rzędu: %s. Wysłano %d" % (e, razem)
+                mow("%s, próbuję dalej" % e)
+            czekaj(random.uniform(*PRZERWA))
+    finally:
+        if os.path.exists(DZIALA):
+            os.remove(DZIALA)
 
 
 def main():
@@ -410,12 +541,25 @@ def main():
     c = sub.add_parser("czytaj", help="przeczytaj komentarze pod ostatnimi filmami")
     c.add_argument("--filmow", type=int, default=30)
     c.add_argument("--co", type=int, metavar="MINUT", help="powtarzaj co tyle minut (najmniej 5)")
+    o = sub.add_parser("odpowiadaj", help="czytaj i samo odpisuj „jesteś na liście” osobom z kolejki")
+    o.add_argument("--probnie", action="store_true", help="tylko pokaż, komu i co by wysłało")
+    o.add_argument("--najwyzej", type=int, metavar="N", help="wyślij najwyżej tyle i skończ")
     a = ap.parse_args()
     try:
         if a.polecenie == "klucz":
             print("Wklej klucz z Meta (Ctrl+V albo prawy przycisk myszy) i naciśnij Enter. Nic się nie pokaże, tak ma być.")
             print("Działa. Konto: %s. Klucz zapisany tylko na tym komputerze." % zapisz_klucz(getpass.getpass("Klucz: "), a.konto))
             return 0
+        if a.polecenie == "odpowiadaj":
+            if a.probnie:
+                p = plan(jedno_czytanie(z_komentarzami=True)[2], _czytaj(WYSLANE, {}))
+                for k in p:
+                    print("%s%s ← „%s” → %s" % ("[w wątku] " if k["w_watku"] else "", k["znany"], _skrot(k["tekst"], 80), k["odp"]))
+                print("Razem: %d. Nic nie wysłano." % len(p))
+                return 0
+            powod = odpowiadaj(najwyzej=a.najwyzej)
+            print(powod, flush=True)
+            return 1 if powod.startswith("STOP") else 0
         while True:
             try:
                 t, nowych = jedno_czytanie(a.filmow)

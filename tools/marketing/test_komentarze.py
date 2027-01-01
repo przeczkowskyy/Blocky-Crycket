@@ -18,7 +18,7 @@ KLUCZ_WSPOLNY = "EAAtestowy" + "z" * 90
 KLUCZ_STRONY = "EAAstrona" + "s" * 90
 KLUCZ_NOWEJ_STRONY = "EAAnowa" + "n" * 90
 KLUCZ_BEZ_KONTA = "EAAbez" + "b" * 90
-KONTA = {"kotek_77": "Kotek_77", "testkostka": "TestKostka", "lamacz99": "Lamacz99", "zrobiony5": "Zrobiony5", "burek": "Burek", "bro": "bro", "pls": "pls", "plssss": "plssss", "uhhh": "UHHH", "malykotek": "MalyKotek", "pijany": "Pijany", "cicha_mysz9": "Cicha_Mysz9", "wrong": "wrong", "nocny_kot3": "Nocny_Kot3", "osoba_s": "osoba_s", "k1234567890": "K1234567890"}
+KONTA = {"kotek_77": "Kotek_77", "testkostka": "TestKostka", "lamacz99": "Lamacz99", "zrobiony5": "Zrobiony5", "burek": "Burek", "bro": "bro", "pls": "pls", "plssss": "plssss", "uhhh": "UHHH", "malykotek": "MalyKotek", "pijany": "Pijany", "cicha_mysz9": "Cicha_Mysz9", "wrong": "wrong", "nocny_kot3": "Nocny_Kot3", "osoba_s": "osoba_s", "k1234567890": "K1234567890", "remember": "remember", "about": "About", "mruczek": "Mruczek"}
 
 
 def t(minut):
@@ -40,8 +40,12 @@ FILMY = {
            k(20, "Me plssss", "osoba_k", 3), k(21, "Can you do uhhh malykotek please?", "osoba_l", 3), k(22, "* Pijany\n" * 90, "osoba_m", 3),
            k(23, "Me K1234567890", "osoba_n", 3),
            k(24, "You got my shirt wrong", "osoba_p", 30, ["studio", ("osoba_p", "Btw game name?")]),
+           k(27, "Do you remember me?", "osoba_u", 2), k(28, "whaat about mee?", "osoba_w", 2), k(29, "I think Mruczek would look so cool there", "osoba_x", 2),
            k(25, "Me @burek", "osoba_r", 2), k(26, "nice", "osoba_s", 2, [("osoba_t", "@osoba_s Nocny_Kot3 next pls")])] + [k(100 + n, "wow", "tlum%d" % n, 2000 + n) for n in range(60)],
 }
+
+
+WYSLANE, ODMOWA, ROBLOX_ZAJETY, PYTANIA = [], [], [], []
 
 
 class Serwer(BaseHTTPRequestHandler):
@@ -81,6 +85,9 @@ class Serwer(BaseHTTPRequestHandler):
             return self._json({"data": [{"user_id": "1", "username": "studio", "media_count": 2}]})
         if cz[-1] == "media":
             return self._json({"data": [{"id": m, "caption": "Film " + m, "timestamp": t(3000), "comments_count": len(x)} for m, x in FILMY.items()]})
+        if cz[-1] == "replies":
+            kom = [x for f in FILMY.values() for x in f if x["id"] == cz[-2]]
+            return self._json(kom[0]["replies"]) if kom else self._json({"error": {"message": "nie ma", "code": 100}}, 400)
         x = FILMY[cz[1]]
         od = int(q.get("after", 0))
         d = {"data": x[od:od + 50]}
@@ -90,7 +97,61 @@ class Serwer(BaseHTTPRequestHandler):
 
     def do_POST(self):
         d = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+        if self.path.endswith("/replies"):
+            nr = self.path.split("/")[-2]
+            if d.pop("access_token", "") != KLUCZ_NOWEJ_STRONY:
+                return self._json({"error": {"message": "zły klucz", "code": 190}}, 400)
+            if ODMOWA:
+                return self._json({"error": {"message": "Action is blocked", "code": ODMOWA[0]}}, 400)
+            WYSLANE.append((nr, d["message"]))
+            kom = next(x for f in FILMY.values() for x in f if x["id"] == nr)
+            kom["replies"]["data"].append({"id": "w%d" % len(WYSLANE), "username": "studio", "text": d["message"], "timestamp": t(0)})
+            return self._json({"id": "w%d" % len(WYSLANE)})
+        if ROBLOX_ZAJETY:
+            return self._json({"errors": [{"message": "Too many requests"}]}, 429)
+        PYTANIA.append(d["usernames"])
         self._json({"data": [{"requestedUsername": n, "name": KONTA[n.lower()]} for n in d["usernames"] if n.lower() in KONTA]})
+
+
+def probuj_odpowiadac(m):
+    kom = m.jedno_czytanie(z_komentarzami=True)[2]
+    ma_isc = {"k10", "k3", "k11", "k15", "k22", "k23", "k18"}  # k21 za niepewny; k18: odpowiedź w wątku idzie pod główny komentarz
+    p = m.plan(kom, {})
+    assert {x["rodzic"] for x in p} == ma_isc, {x["rodzic"] for x in p} ^ ma_isc
+    k15 = next(x for x in FILMY["m2"] if x["id"] == "k15")
+    k11 = next(x for x in FILMY["m2"] if x["id"] == "k11")
+    przerwy = []
+
+    def czekaj(s):  # człowiek odpisuje w trakcie pracy narzędzia, a jeden komentarz znika
+        przerwy.append(s)
+        if len(przerwy) == 1:
+            k15["replies"]["data"].append({"id": "cz", "username": "studio", "text": "hi", "timestamp": t(0)})
+            FILMY["m2"].remove(k11)
+    assert m.odpowiadaj(najwyzej=1, czekaj=czekaj).startswith("wysłano tyle") and len(WYSLANE) == 1 and not przerwy
+    assert "ODPISZE SIĘ SAMO" not in open(m.WYNIK, encoding="utf-8-sig").read().split("KOGO JESZCZE")[1]
+    assert m.odpowiadaj(najwyzej=99, czekaj=czekaj).startswith("nie ma więcej")
+    assert {x[0] for x in WYSLANE} == ma_isc - {"k15", "k11"} and len(WYSLANE) == 5, WYSLANE
+    assert all(120 <= s <= 210 for s in przerwy) and len(przerwy) == 4, przerwy
+    assert dict(WYSLANE)["k18"].startswith("@osoba_o ") and not any("@" in x for n, x in WYSLANE if n != "k18")
+    assert all(a[1] != b[1] for a, b in zip(WYSLANE, WYSLANE[1:])), "dwa razy z rzędu ten sam tekst"
+    assert "osoba_" not in open(m.WYSLANE, encoding="utf-8").read(), "nazwa konta z Instagrama w zapisie"
+    assert m.odpowiadaj(najwyzej=9, czekaj=czekaj).startswith("nie ma więcej") and len(WYSLANE) == 5, "druga odpowiedź do tej samej osoby"
+    FILMY["m2"] += [k(40, "Kotek_77 again pls", "osoba_a", 1), k(41, "Tajny_Kot8 pls", "osoba_y", 1), k(42, "Tajny_Kot9", "osoba_z", 1)]
+    KONTA.update(tajny_kot8="Tajny_Kot8", tajny_kot9="Tajny_Kot9")
+    ROBLOX_ZAJETY.append(1)
+
+    def odetkaj(s):
+        ROBLOX_ZAJETY.clear()
+        ODMOWA.append(368)
+    w = m.odpowiadaj(czekaj=odetkaj)  # Roblox chwilowo odmawia → próbuje dalej; Instagram odmawia → koniec
+    assert w.startswith("STOP, Instagram odmówił") and len(WYSLANE) == 5 and not os.path.exists(m.DZIALA), w
+    ODMOWA.clear()
+    open(m.STOP, "w").close()
+    assert m.odpowiadaj(czekaj=czekaj).startswith("zatrzymane") and len(WYSLANE) == 5
+    os.remove(m.STOP)
+    assert m.odpowiadaj(najwyzej=99, czekaj=czekaj).startswith("nie ma więcej") and {x[0] for x in WYSLANE[5:]} == {"k41", "k42"}, "ta sama osoba dwa razy w ciągu doby"
+    open(m.DZIALA, "w").close()
+    assert "już działa" in m.odpowiadaj(czekaj=czekaj)
 
 
 def main():
@@ -114,9 +175,9 @@ def main():
         k1 = m.zbierz(m.wez_klucz())
         assert m.zapisz_klucz(KLUCZ_WSPOLNY) == "studio" and m.wez_klucz()["rodzaj"] == "wspolny"
         k2 = m.zbierz(m.wez_klucz())
-        assert [x["id"] for x in k1[0]] == [x["id"] for x in k2[0]] and len(k2[0]) == 82, "oba rodzaje klucza czytają to samo"
-        assert m.zapisz_klucz(KLUCZ_STRONY) == "studio" and len(m.zbierz(m.wez_klucz())[0]) == 82, "klucz przez stronę na Facebooku"
-        assert m.zapisz_klucz(KLUCZ_NOWEJ_STRONY) == "studio" and len(m.zbierz(m.wez_klucz())[0]) == 82, "strona, której nie ma na liście"
+        assert [x["id"] for x in k1[0]] == [x["id"] for x in k2[0]] and len(k2[0]) == 85, "oba rodzaje klucza czytają to samo"
+        assert m.zapisz_klucz(KLUCZ_STRONY) == "studio" and len(m.zbierz(m.wez_klucz())[0]) == 85, "klucz przez stronę na Facebooku"
+        assert m.zapisz_klucz(KLUCZ_NOWEJ_STRONY) == "studio" and len(m.zbierz(m.wez_klucz())[0]) == 85, "strona, której nie ma na liście"
         try:
             m.zapisz_klucz(KLUCZ_BEZ_KONTA)
             raise AssertionError("klucz bez Instagrama przeszedł")
@@ -127,8 +188,8 @@ def main():
         stan = json.load(open(m.STAN, encoding="utf-8"))
         calosc = json.dumps(stan) + tekst
         assert "osoba_" not in calosc.replace("@osoba_s Nocny", "") and "id_osoba" not in calosc, "nazwa konta z Instagrama w zapisie"
-        assert nowych == 82, nowych
-        assert set(stan["nicki"]) == {"Kotek_77", "Lamacz99", "TestKostka", "Burek", "Zrobiony5", "MalyKotek", "Pijany", "Cicha_Mysz9", "Nocny_Kot3", "K1234567890"}, set(stan["nicki"])
+        assert nowych == 85, nowych
+        assert set(stan["nicki"]) == {"Kotek_77", "Lamacz99", "TestKostka", "Burek", "Mruczek", "Zrobiony5", "MalyKotek", "Pijany", "Cicha_Mysz9", "Nocny_Kot3", "K1234567890"}, set(stan["nicki"])
 
         def odp(fragment):
             return tekst.split("„" + fragment)[1].split("odpisz: ")[1].split("\n")[0]
@@ -144,7 +205,10 @@ def main():
         assert "NAJPIERW TO\n- „my number" in tekst and "Plllls" not in tekst and "thanks for" not in tekst
         kol = tekst.split("KOGO JESZCZE")[1]
         assert kol.index("Kotek_77") < kol.index("Lamacz99") < kol.index("TestKostka") and "prosi 2 razy" in kol and "Zrobiony5" not in kol.split("=====")[0]
+        PYTANIA.clear()
         assert m.jedno_czytanie()[1] == 0, "drugie czytanie widzi stare jako nowe"
+        assert not PYTANIA, "drugi raz pyta Roblox o te same nicki"
+        probuj_odpowiadac(m)
     print("PRÓBA: wszystko dobrze")
 
 
