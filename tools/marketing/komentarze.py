@@ -163,7 +163,8 @@ def _konta(k):
         strony = _ig(k, WERSJA + "/me/accounts", fields="name,instagram_business_account{id,username}", limit=100).get("data", [])
         konta = [(x["instagram_business_account"]["id"], x["instagram_business_account"].get("username", "?")) for x in strony if x.get("instagram_business_account")]
         if strony and not konta:
-            raise Blad("klucz widzi stronę na Facebooku, ale nie jest do niej podłączony profesjonalny profil na Instagramie")
+            raise Blad("klucz widzi na Facebooku tylko: %s, a do żadnej z tych stron nie jest podłączony profesjonalny profil na Instagramie; "
+                       "przy wydawaniu klucza trzeba zaznaczyć stronę połączoną z Instagramem" % ", ".join(x.get("name", "?") for x in strony))
         return konta
     d = _ig(k, WERSJA + "/me", fields="user_id,username")
     d = d["data"][0] if isinstance(d.get("data"), list) and d["data"] else d
