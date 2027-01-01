@@ -14,6 +14,7 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 from urllib.parse import parse_qs, urlparse
 
 KLUCZ = "IGtestowy" + "x" * 60
+KLUCZ_WSPOLNY = "EAAtestowy" + "z" * 90
 KONTA = {"kotek_77": "Kotek_77", "testkostka": "TestKostka", "lamacz99": "Lamacz99", "zrobiony5": "Zrobiony5", "burek": "Burek", "bro": "bro"}
 
 
@@ -50,9 +51,12 @@ class Serwer(BaseHTTPRequestHandler):
     def do_GET(self):
         u = urlparse(self.path)
         q = {a: b[0] for a, b in parse_qs(u.query).items()}
-        if q.get("access_token") != KLUCZ:
+        wspolny = u.path.startswith("/fb/")
+        if q.get("access_token") != (KLUCZ_WSPOLNY if wspolny else KLUCZ):
             return self._json({"error": {"message": "Invalid token " + q.get("access_token", ""), "code": 190}}, 400)
-        cz = u.path.strip("/").split("/")
+        cz = u.path.strip("/").split("/")[1:]
+        if cz[-1] == "assigned_instagram_accounts":
+            return self._json({"data": [{"id": "1", "username": "studio"}]})
         if cz[-1] == "me":
             return self._json({"data": [{"user_id": "1", "username": "studio", "media_count": 2}]})
         if cz[-1] == "media":
@@ -61,7 +65,7 @@ class Serwer(BaseHTTPRequestHandler):
         od = int(q.get("after", 0))
         d = {"data": x[od:od + 50]}
         if od + 50 < len(x):
-            d["paging"] = {"next": "http://127.0.0.1:%d%s?access_token=%s&after=%d" % (self.server.server_port, u.path, KLUCZ, od + 50)}
+            d["paging"] = {"next": "http://127.0.0.1:%d%s?access_token=%s&after=%d" % (self.server.server_port, u.path, q["access_token"], od + 50)}
         self._json(d)
 
     def do_POST(self):
@@ -75,7 +79,7 @@ def main():
     threading.Thread(target=s.serve_forever, daemon=True).start()
     with tempfile.TemporaryDirectory() as d:
         adres = "http://127.0.0.1:%d" % s.server_port
-        os.environ.update(BC_IG_ADRES=adres, BC_ROBLOX_ADRES=adres, BC_MARKETING=d)
+        os.environ.update(BC_IG_ADRES=adres + "/ig", BC_FB_ADRES=adres + "/fb", BC_ROBLOX_ADRES=adres, BC_MARKETING=d)
         sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
         m = importlib.import_module("komentarze")
         os.makedirs(os.path.join(d, "seria_kot_nicki", "dzien7"))
@@ -86,7 +90,11 @@ def main():
             raise AssertionError("zły klucz przeszedł")
         except m.Blad as e:
             assert "yyyy" not in str(e), "klucz w komunikacie błędu"
-        assert m.zapisz_klucz(" %s\n" % KLUCZ)["username"] == "studio"
+        assert m.zapisz_klucz(" %s\n" % KLUCZ) == "studio"
+        k1 = m.zbierz(m.wez_klucz())
+        assert m.zapisz_klucz(KLUCZ_WSPOLNY) == "studio" and m.wez_klucz()["rodzaj"] == "wspolny"
+        k2 = m.zbierz(m.wez_klucz())
+        assert [x["id"] for x in k1[0]] == [x["id"] for x in k2[0]] and len(k2[0]) == 72, "oba rodzaje klucza czytają to samo"
         tekst, nowych = m.jedno_czytanie()
         print(tekst)
         stan = json.load(open(m.STAN, encoding="utf-8"))

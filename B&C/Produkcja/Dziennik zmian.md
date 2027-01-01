@@ -11,7 +11,7 @@ Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i n
 - **Nowe narzędzie:** `tools/marketing/komentarze.py` czyta komentarze pod naszymi filmami na Instagramie, wyłapuje nicki, sprawdza je w Roblox, podpowiada odpowiedzi i układa listę osób w kolejności próśb. Osobno pokazuje komentarze, w których dziecko mogło podać dane, żeby je usunąć.
 - **Zasady:** narzędzie tylko czyta. Odpowiada i usuwa człowiek. Klucz i komentarze leżą poza repozytorium, a nazw kont z Instagrama nie zapisujemy.
 - **Sprawdzone:** próba na udawanym Instagramie i dwanaście prawdziwych komentarzy ze zrzutów; wszystkie istniejące nicki rozpoznane.
-- **Niesprawdzone:** prawdziwy Instagram, bo brakuje klucza od Karola. Według dokumentacji Meta do własnego konta nie trzeba weryfikacji aplikacji.
+- **Niesprawdzone:** prawdziwy Instagram, bo brakuje klucza od Karola. Według dokumentacji Meta do własnego konta nie trzeba weryfikacji aplikacji. Nowe aplikacje w Meta wymagają darmowego portfolio firmy („Unified login”); narzędzie obsługuje oba rodzaje klucza.
 - **TikTok:** oficjalny dostęp do komentarzy znaleźliśmy tylko dla badaczy, więc tam dalej czyta człowiek.
 - **Pliki:** `tools/marketing/komentarze.py`, `tools/marketing/test_komentarze.py`, skill `marketing`, [[Zadania]].
 

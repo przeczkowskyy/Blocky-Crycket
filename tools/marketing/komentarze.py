@@ -6,8 +6,9 @@
     python tools/marketing/komentarze.py czytaj           # jedno czytanie, wynik na ekran i do pliku
     python tools/marketing/komentarze.py czytaj --co 10   # powtarza co 10 minut, aż do Ctrl+C
 
-Działa przez oficjalne „Instagram API with Instagram Login”. Tylko czyta: niczego nie publikuje, nie lubi i nie usuwa.
-Odpowiada i usuwa człowiek.
+Działa przez oficjalne API Instagrama, z kluczem z „Unified login” (nowe aplikacje w Meta, potrzebne darmowe portfolio
+firmy) albo ze starszego „Instagram login”; rodzaj klucza rozpoznaje samo. Tylko czyta: niczego nie publikuje, nie lubi
+i nie usuwa. Odpowiada i usuwa człowiek.
 
 Prywatność (repo jest publiczne, a wśród widzów są dzieci):
 - klucz, stan i komentarze leżą poza repo: %LOCALAPPDATA%\\BlockyCrycket\\marketing\\instagram\\
@@ -30,7 +31,8 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
-ADRES = os.environ.get("BC_IG_ADRES", "https://graph.instagram.com")
+ADRESY = {"instagram": os.environ.get("BC_IG_ADRES", "https://graph.instagram.com"),
+          "wspolny": os.environ.get("BC_FB_ADRES", "https://graph.facebook.com")}
 ROBLOX = os.environ.get("BC_ROBLOX_ADRES", "https://users.roblox.com")
 WERSJA = "v27.0"
 DANE = os.environ.get("BC_MARKETING") or os.path.join(os.environ.get("LOCALAPPDATA", "."), "BlockyCrycket", "marketing")
@@ -83,18 +85,18 @@ def _pobierz(adres, dane=None):
         raise Blad("brak połączenia (%s)" % type(e).__name__) from None
 
 
-def _ig(sciezka, klucz, **pola):
-    pola["access_token"] = klucz
-    return _pobierz("%s/%s?%s" % (ADRES, sciezka, urllib.parse.urlencode(pola)))
+def _ig(k, sciezka, **pola):
+    pola["access_token"] = k["klucz"]
+    return _pobierz("%s/%s?%s" % (ADRESY[k["rodzaj"]], sciezka, urllib.parse.urlencode(pola)))
 
 
-def _strony(sciezka, klucz, najwyzej=40, **pola):
-    d = _ig(sciezka, klucz, **pola)
+def _strony(k, sciezka, najwyzej=40, **pola):
+    d = _ig(k, sciezka, **pola)
     while True:
         yield from d.get("data", [])
         dalej = (d.get("paging") or {}).get("next")
         najwyzej -= 1
-        if not dalej or najwyzej <= 0 or not dalej.startswith(ADRES + "/"):
+        if not dalej or najwyzej <= 0 or not dalej.startswith(ADRESY[k["rodzaj"]] + "/"):
             return
         d = _pobierz(dalej)
 
@@ -124,34 +126,54 @@ def _czas(s):
 
 # ------------------------------------------------------------------ klucz
 
-def zapisz_klucz(klucz):
+def zapisz_klucz(klucz, konto=None):
+    """Sprawdza klucz na koncie i zapisuje go poza repo. Zwraca nazwę konta."""
     klucz = klucz.strip().strip('"').strip()
     if len(klucz) < 30 or re.search(r"\s", klucz):
         raise Blad("to nie wygląda na klucz: jest za krótki albo ma spacje w środku")
-    ja = _ja(klucz)
-    _zapisz(KLUCZ, {"klucz": klucz, "od": _teraz().isoformat()})
-    return ja
+    bledy = []
+    for rodzaj in (["instagram", "wspolny"] if klucz.startswith("IG") else ["wspolny", "instagram"]):
+        k = {"klucz": klucz, "rodzaj": rodzaj, "od": _teraz().isoformat()}
+        try:
+            konta = _konta(k)
+        except Blad as e:
+            bledy.append(str(e))
+            continue
+        if konto:
+            konta = [x for x in konta if x[1].lower() == konto.lower()]
+        if not konta:
+            raise Blad("klucz działa, ale nie ma dostępu do żadnego konta na Instagramie")
+        if len(konta) > 1:
+            raise Blad("klucz ma kilka kont: %s; dodaj --konto <nazwa>" % ", ".join(x[1] for x in konta))
+        k["konto"], k["nazwa"] = konta[0]
+        _zapisz(KLUCZ, k)
+        return k["nazwa"]
+    raise Blad("klucz nie działa. " + " / ".join(bledy))
 
 
-def _ja(klucz):
-    d = _ig(WERSJA + "/me", klucz, fields="user_id,username,account_type,media_count")
-    return d["data"][0] if isinstance(d.get("data"), list) and d["data"] else d
+def _konta(k):
+    if k["rodzaj"] == "wspolny":
+        return [(x["id"], x.get("username", "?")) for x in _ig(k, WERSJA + "/me/assigned_instagram_accounts", fields="id,username").get("data", [])]
+    d = _ig(k, WERSJA + "/me", fields="user_id,username")
+    d = d["data"][0] if isinstance(d.get("data"), list) and d["data"] else d
+    return [(str(d["user_id"]), d.get("username", "?"))] if d.get("user_id") else []
 
 
 def wez_klucz():
-    d = _czytaj(KLUCZ, None)
-    if not d:
+    k = _czytaj(KLUCZ, None)
+    if not k:
         raise Blad("nie ma klucza; uruchom: python tools/marketing/komentarze.py klucz")
-    wiek = _teraz() - dt.datetime.fromisoformat(d["od"])
-    if wiek > dt.timedelta(days=20):  # klucz żyje 60 dni, po 20 bierzemy nowy na kolejne 60
+    wiek = _teraz() - dt.datetime.fromisoformat(k["od"])
+    if k["rodzaj"] == "instagram" and wiek > dt.timedelta(days=20):  # ten klucz żyje 60 dni i daje się odnowić
         try:
-            n = _ig("refresh_access_token", d["klucz"], grant_type="ig_refresh_token")
-            d = {"klucz": n["access_token"], "od": _teraz().isoformat()}
-            _zapisz(KLUCZ, d)
-        except (Blad, KeyError) as e:
-            if wiek > dt.timedelta(days=50):
-                print("UWAGA: klucz wygaśnie za %d dni i nie daje się odnowić (%s)" % (60 - wiek.days, e))
-    return d["klucz"]
+            k.update(klucz=_ig(k, "refresh_access_token", grant_type="ig_refresh_token")["access_token"], od=_teraz().isoformat())
+            _zapisz(KLUCZ, k)
+            return k
+        except (Blad, KeyError):
+            pass
+    if wiek > dt.timedelta(days=50):
+        print("UWAGA: klucz ma %d dni. Jeśli ustawiono mu 60 dni, trzeba niedługo wkleić nowy." % wiek.days)
+    return k
 
 
 # ------------------------------------------------------------------ nicki
@@ -200,16 +222,15 @@ def zrobieni():
 # ------------------------------------------------------------------ czytanie
 
 def zbierz(klucz, filmow=30):
-    ja = _ja(klucz)
-    nasz = (ja.get("username") or "").lower()
+    nasz = klucz["nazwa"].lower()
     kom = []
     filmy = []
-    for m in _strony(WERSJA + "/me/media", klucz, najwyzej=1, fields="id,caption,timestamp,permalink,comments_count", limit=filmow):
+    for m in _strony(klucz, "%s/%s/media" % (WERSJA, klucz["konto"]), najwyzej=1, fields="id,caption,timestamp,permalink,comments_count", limit=filmow):
         podpis = (m.get("caption") or "bez podpisu").split("\n")[0][:60]
         filmy.append({"podpis": podpis, "ile": m.get("comments_count", 0)})
         if not m.get("comments_count"):
             continue
-        for k in _strony("%s/%s/comments" % (WERSJA, m["id"]), klucz, limit=50,
+        for k in _strony(klucz, "%s/%s/comments" % (WERSJA, m["id"]), limit=50,
                          fields="id,text,timestamp,username,from,replies{id,username,timestamp}"):
             autor = (k.get("username") or (k.get("from") or {}).get("username") or "").lower()
             if autor and autor == nasz:
@@ -305,8 +326,8 @@ def jedno_czytanie(filmow=30):
         f.write(t)
     ile = sum(f["ile"] for f in filmy)
     if ile and not kom:
-        t += ("\nUWAGA: Instagram podaje %d komentarzy, ale nie oddał żadnego. Zwykle znaczy to, że aplikacja w Meta jest "
-              "jeszcze w trybie deweloperskim.\n" % ile)
+        t += ("\nUWAGA: Instagram podaje %d komentarzy, ale nie oddał żadnego. Sprawdź, czy klucz ma uprawnienie "
+              "instagram_manage_comments, a potem tryb aplikacji w Meta.\n" % ile)
     return t, sum(k["nowy"] for k in kom)
 
 
@@ -315,7 +336,8 @@ def main():
         s.reconfigure(encoding="utf-8", errors="replace")
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="polecenie", required=True)
-    sub.add_parser("klucz", help="zapisz klucz dostępu (wpisywany bez pokazywania)")
+    w = sub.add_parser("klucz", help="zapisz klucz dostępu (wpisywany bez pokazywania)")
+    w.add_argument("--konto", help="nazwa konta, gdy klucz ma ich kilka")
     c = sub.add_parser("czytaj", help="przeczytaj komentarze pod ostatnimi filmami")
     c.add_argument("--filmow", type=int, default=30)
     c.add_argument("--co", type=int, metavar="MINUT", help="powtarzaj co tyle minut (najmniej 5)")
@@ -323,8 +345,7 @@ def main():
     try:
         if a.polecenie == "klucz":
             print("Wklej klucz z Meta (Ctrl+V albo prawy przycisk myszy) i naciśnij Enter. Nic się nie pokaże, tak ma być.")
-            ja = zapisz_klucz(getpass.getpass("Klucz: "))
-            print("Działa. Konto: %s, filmów i zdjęć: %s. Klucz zapisany tylko na tym komputerze." % (ja.get("username", "?"), ja.get("media_count", "?")))
+            print("Działa. Konto: %s. Klucz zapisany tylko na tym komputerze." % zapisz_klucz(getpass.getpass("Klucz: "), a.konto))
             return 0
         while True:
             try:
