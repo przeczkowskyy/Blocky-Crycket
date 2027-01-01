@@ -1646,6 +1646,71 @@ local function zestawTestera(gracz, st, kraina)
 	return { ok = true, ile = ile }
 end
 
+-- Paweł 1.01.2027 (nagroda trzeciego dnia i nagrody rankingu pojedynków): Sygnaly/Sklep ("losowy", gracz, rzadkość) → losowy
+-- przedmiot klasy gracza tej rzadkości, niezałożony. Kraina = najdalsza, w której jest coś na poziom gracza; przedmiot nie
+-- przekracza jego poziomu (gdy nic nie pasuje — najniższy z pierwszej krainy). Woła tylko src/server/NagrodyWspolne.
+local function losowyPrzedmiot(gracz, st, rzadkosc)
+	local grupy = type(rzadkosc) == "string" and D.stopnieRzadkosci[rzadkosc]
+	if not grupy then
+		return { ok = false, powod = "zla_rzadkosc" }
+	end
+	if st.zajety then
+		return { ok = false, powod = "zajety" }
+	end
+	if #st.dane.egzemplarze >= D.egzemplarzeMaks then
+		return { ok = false, powod = "pelno" }
+	end
+	local klasa, poziom = klasaGracza(gracz), liczbaAtrybutu(gracz, S.atrybutPoziomu, 1)
+	local pid, kraina, najnizszy = nil, nil, nil
+	for i = #D.kolejnoscKrain, 1, -1 do
+		local k = D.kolejnoscKrain[i]
+		for _, grupa in grupy do
+			local pasuje = {}
+			for _, slot in D.sloty do
+				for _, id in L.pula(D, klasa, slot, k) do
+					local Pd = D.przedmioty[id]
+					if Pd and table.find(grupa, Pd.stopien) then
+						if (Pd.poziom or 1) <= poziom then
+							table.insert(pasuje, id)
+						elseif i == 1 and (najnizszy == nil or Pd.poziom < D.przedmioty[najnizszy].poziom) then
+							najnizszy = id
+						end
+					end
+				end
+			end
+			if #pasuje > 0 then
+				pid, kraina = pasuje[math.min(#pasuje, math.floor(los:NextNumber() * #pasuje) + 1)], k
+				break
+			end
+		end
+		if pid then
+			break
+		end
+	end
+	if not pid then
+		pid, kraina = najnizszy, D.kolejnoscKrain[1]
+	end
+	if not pid then
+		return { ok = false, powod = "brak_przedmiotu" }
+	end
+	local losy = {}
+	for i = 1, 6 + 2 * #D.statystyki do
+		losy[i] = los:NextNumber()
+	end
+	local rz = L.rzutStatystyk(D, pid, rzadkosc, kraina, losy)
+	local w = L.kopia(st.dane)
+	local e = { uid = "K" .. tostring(w.nastepny), id = pid, rzadkosc = rzadkosc, kraina = kraina, kiedy = os.time(),
+		statystyki = rz.statystyki, oceny = rz.oceny, dod = rz.dod, bazy = rz.bazy, rozrzut = rz.rozrzut }
+	w.nastepny += 1
+	table.insert(w.egzemplarze, e)
+	w.odkryte[pid] = true
+	if not zapisz(gracz, st, w) then
+		return { ok = false, powod = "blad" }
+	end
+	dolicz("LicznikNagrodLosowych")
+	return { ok = true, przedmiot = widokEgzemplarza(st, e) }
+end
+
 sygnalSklepu.OnInvoke = function(polecenie, gracz, arg)
 	if not graczZ(gracz) then
 		return { ok = false, powod = "zly_gracz" }
@@ -1659,6 +1724,8 @@ sygnalSklepu.OnInvoke = function(polecenie, gracz, arg)
 			return bronStartera(gracz, st)
 		elseif polecenie == "set" then
 			return setZaRobuxy(gracz, st, arg) -- D-333
+		elseif polecenie == "losowy" then
+			return losowyPrzedmiot(gracz, st, arg)
 		elseif polecenie == "zestaw_testera" then
 			return zestawTestera(gracz, st, arg)
 		end

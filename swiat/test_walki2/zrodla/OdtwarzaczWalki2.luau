@@ -1090,8 +1090,12 @@ function Sesja:ustawAktorow(walka)
 	geo.dist = math.max(polSzer / (math.tan(rad(20)) * 16 / 9), (geo.H * 0.72 + 1.8) / math.tan(rad(20)), 12)
 	self.geo = geo
 	self.aktorzy = {}
+	-- Paweł 1.01.2027: pojedynek z drugim graczem — jego kot w swojej rasie, zbroi i z własną bronią (gdy jest na serwerze)
+	local pj = walka.pojedynek
+	local rywal = if type(pj) == "table" and type(pj.wrogId) == "number" then Players:GetPlayerByUserId(pj.wrogId) else nil
 	for strona, klucz in { gracz = kG, wrog = kW } do
-		local a = Aktorzy.nowy(klucz, self:cfDomu(strona), { rodzic = self.scena, reczny = true, obrys = self.opcje.obrys, bezSpoczynku = true })
+		local a = Aktorzy.nowy(klucz, self:cfDomu(strona), { rodzic = self.scena, reczny = true, obrys = self.opcje.obrys, bezSpoczynku = true,
+			gracz = if strona == "wrog" then rywal else nil })
 		a.strona = strona
 		a:graj("spoczynek", { przejscie = 0, petla = true, odCzasu = if strona == "wrog" then 0.9 else 0 })
 		self.utworzono += a.liczbaInstancji
@@ -1099,6 +1103,8 @@ function Sesja:ustawAktorow(walka)
 		if strona == "gracz" then
 			-- agent Karola, 3.12 (swiat/efekty_broni): kot gracza — pełne efekty broni legend i Unique
 			a.model:SetAttribute("WlascicielId", game:GetService("Players").LocalPlayer.UserId)
+		elseif rywal then
+			a.model:SetAttribute("WlascicielId", rywal.UserId)
 		end
 	end
 end

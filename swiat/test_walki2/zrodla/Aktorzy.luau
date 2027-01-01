@@ -132,13 +132,20 @@ local function kotBezDanychKota(U: any, klucz: string, wzor: Model): boolean
 	return wzor:FindFirstChild("Tail") ~= nil and K ~= nil and K.cialo ~= "kot"
 end
 
-local function zeStrojem(klucz: string, wzor: Model, stroj: any): Model?
+-- kto: gracz, którego strój pokazujemy (Paweł 1.01.2027, pojedynki: przeciwnikiem jest drugi gracz); nil = gracz lokalny
+local function zeStrojem(klucz: string, wzor: Model, stroj: any, kto: Player?): Model?
 	if stroj == false then
 		return nil
 	end
 	local U = modulUbierania()
 	if not U or kotBezDanychKota(U, klucz, wzor) then
 		return nil
+	end
+	if kto and stroj == nil then
+		stroj = (U.strojWidoczny or U.strojGracza)(kto, klucz)
+		if stroj == nil then
+			return nil
+		end
 	end
 	local ok, wynik = pcall(U.dlaAktora, klucz, wzor, stroj)
 	if not ok then
@@ -427,7 +434,7 @@ local function wlozUchwyt(model: Model, uchwyt: BasePart, zaczepBroni: Attachmen
 	return h, g
 end
 
-local function bronKowalaKota(klucz: string, wzor: Model, model: Model, stroj: any): boolean
+local function bronKowalaKota(klucz: string, wzor: Model, model: Model, stroj: any, kto: Player?): boolean
 	if stroj == false then
 		return false
 	end
@@ -438,7 +445,7 @@ local function bronKowalaKota(klucz: string, wzor: Model, model: Model, stroj: a
 	-- 6.12 (Paweł): strój widoczny = przymierzalnia + broń i tarcza założone z kuźni (U.strojWidoczny; starszy moduł
 	-- Ubierania bez tej funkcji = jak dotąd)
 	local ids = if type(stroj) == "table" then stroj
-		else (U.strojWidoczny or U.strojGracza)(game:GetService("Players").LocalPlayer, klucz)
+		else (U.strojWidoczny or U.strojGracza)(kto or game:GetService("Players").LocalPlayer, klucz)
 	local bronie = game:GetService("ReplicatedStorage"):FindFirstChild("BronieKlas")
 	if type(ids) ~= "table" or not bronie then
 		return false
@@ -794,12 +801,12 @@ local function naRase(klucz: string, wzor: Model, model: Model, rasaWzor: Model)
 end
 
 -- model w wyglądzie rasy (zmienia `model` w miejscu); nil = bez rasy (brak, inny szkielet, nie klasa gracza)
-local function zRasa(klucz: string, wpis: any, wzor: Model, model: Model, rasa: any): string?
+local function zRasa(klucz: string, wpis: any, wzor: Model, model: Model, rasa: any, kto: Player?): string?
 	if rasa == false or wpis.rola ~= "klasa" then
 		return nil
 	end
 	if rasa == nil then
-		local lp = game:GetService("Players").LocalPlayer
+		local lp = kto or game:GetService("Players").LocalPlayer
 		rasa = lp and lp:GetAttribute("Race")
 	end
 	local rw = wzorRasy(rasa)
@@ -840,17 +847,18 @@ function Aktorzy.model(klucz: string, opcje: any?): Model
 		error("Aktorzy: nieznany aktor " .. tostring(klucz))
 	end
 	local wzor = szablon(klucz)
-	local model = zeStrojem(klucz, wzor, opcje.stroj) or wzor:Clone()
-	local okB, bladB = pcall(bronKowalaKota, klucz, wzor, model, opcje.stroj)
+	local kto = opcje.gracz
+	local model = zeStrojem(klucz, wzor, opcje.stroj, kto) or wzor:Clone()
+	local okB, bladB = pcall(bronKowalaKota, klucz, wzor, model, opcje.stroj, kto)
 	if not okB then
 		warn("[TestWalki2] aktor " .. klucz .. " bez broni kowala (broń startowa): " .. tostring(bladB))
 	end
-	local ok, blad = pcall(zRasa, klucz, wpis, wzor, model, opcje.rasa)
+	local ok, blad = pcall(zRasa, klucz, wpis, wzor, model, opcje.rasa, kto)
 	if not ok then
 		warn("[TestWalki2] aktor " .. klucz .. " bez wyglądu rasy (dawny wygląd): " .. tostring(blad))
 		model:Destroy()
-		model = zeStrojem(klucz, wzor, opcje.stroj) or wzor:Clone()
-		pcall(bronKowalaKota, klucz, wzor, model, opcje.stroj)
+		model = zeStrojem(klucz, wzor, opcje.stroj, kto) or wzor:Clone()
+		pcall(bronKowalaKota, klucz, wzor, model, opcje.stroj, kto)
 	end
 	if wpis.rola == "klasa" then
 		local okG, bladG = pcall(gumaProcyStartowej, wzor, model)

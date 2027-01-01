@@ -679,7 +679,8 @@ class TestMikstur(unittest.TestCase):
             self.assertEqual(p["boostS"], 900)
             self.assertIn("15 min", p["opis"])
             self.assertEqual(p.get("losowanie", False), i == "gems15", i + ": Diamenty kupują losowania — zakaz PolicyService")
-        self.assertIn("+%d Diamonds" % DANE["BOOSTY"]["gemy"]["zaWygrana"], poz["gems15"][1]["opis"])
+        self.assertEqual(DANE["BOOSTY"]["gemy"]["mnoznik"], 2)
+        self.assertIn("Double Diamonds", poz["gems15"][1]["opis"])
         self.assertIn("+%d%%" % round(DANE["BOOSTY"]["staty"]["procent"] * 100), poz["stats15"][1]["opis"])
         # opisy VIP mówią to, co daje serwer
         for napis in ("opis", "opisBezDiamentow"):
@@ -706,7 +707,7 @@ class TestMikstur(unittest.TestCase):
         self.assertAlmostEqual(self.reszta(s, g, "BoostXPDo"), 2700, delta=35)
         self.assertFalse(s.zdalna(g, "kup", "exp30")["ok"])
         s.petla(2)
-        self.assertEqual((g.atrybuty.get("PremiaXPSklep"), g.atrybuty.get("PremiaGemowSklep")), (1, 3))
+        self.assertEqual((g.atrybuty.get("PremiaXPSklep"), g.atrybuty.get("PremiaGemowSklep")), (1, 1))
         s.petla(65)
         rx, rg = self.reszta(s, g, "BoostXPDo"), self.reszta(s, g, "BoostGemyDo")
         s.wyjdz(g)
@@ -730,8 +731,11 @@ class TestMikstur(unittest.TestCase):
         self.assertEqual(self.walka(s, g), 0)
         s.paragon(g, 7115, "A")
         s.petla(2)
-        self.assertEqual(self.walka(s, g), 3)
-        self.assertEqual(self.walka(s, g, gemy=2), 5, "Diamenty z łupu zostają")
+        self.assertEqual(self.walka(s, g), 0, "2X niczego nie dodaje do walki bez Diamentów")
+        self.assertEqual(self.walka(s, g, gemy=2), 4, "2X Diamentów z łupu")
+        przed, lv = g.atrybuty.get("Gems") or 0, g.atrybuty.get("Level") or 1
+        g.ustaw("Level", lv + 1)
+        self.assertEqual((g.atrybuty.get("Gems") or 0) - przed, 2 * D["gemy"]["za_poziom"], "2X także za poziom")
         self.assertEqual(self.walka(s, g, wynik="przegrana"), 0, "tylko wygrane walki")
 
     def test_m4_statystyki(self):

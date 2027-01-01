@@ -147,31 +147,25 @@ end
 -- Obok efektów przy trafieniu dochodzą premie procentowe do broni: obrażenia, obrażenia krytyczne, szansa krytyka,
 -- przebicie pancerza, kradzież życia. Zaklina się tylko broń. Wszystkie liczby robocze.
 -- wzor: %s = wartość tieru (albo „4 / 8 / 12” na liście zaklęć)
+-- Paweł 1.01.2027 („enchanty — leci tylko flame i poison”): w oknie tylko te zaklęcia, które naprawdę losuje serwer
+-- (swiat/kuznia/ustawienia.json → enchanter.zaklecia), każde z równą szansą. Rzadkość serwer losuje osobno (TIER), więc
+-- rodzaj zaklęcia nie ma własnej. wartosci = szansa z silnika walki (tools/walka/dane_walki.json → zaklecia).
 Dane.Zaklecia = {
-	{ id = "trucizna", nazwa = "VENOM", ikona = "EnchanterZakTrucizna", rzadkosc = "Common", wzor = "Poison on %s%% of hits", wartosci = { 10, 15, 20 } },
-	{ id = "podpalenie", nazwa = "FLAME", ikona = "EnchanterZakOgien", rzadkosc = "Common", wzor = "Burn on %s%% of hits", wartosci = { 10, 15, 20 } },
-	{ id = "obrazenia", nazwa = "SHARPNESS", ikona = "EnchanterZakObrazenia", rzadkosc = "Common", wzor = "+%s%% weapon damage", wartosci = { 4, 8, 12 } },
-	{ id = "mroz", nazwa = "FROST", ikona = "EnchanterZakLod", rzadkosc = "Rare", wzor = "Slow on %s%% of hits", wartosci = { 12, 18, 25 } },
-	{ id = "krwawienie", nazwa = "BLEED", ikona = "EnchanterZakKrew", rzadkosc = "Rare", wzor = "Bleed on %s%% of hits", wartosci = { 12, 18, 25 } },
-	{ id = "szansa_kryt", nazwa = "PRECISION", ikona = "EnchanterZakSzansaKryt", rzadkosc = "Rare", wzor = "+%s%% critical chance", wartosci = { 2, 4, 6 } },
-	{ id = "kryt", nazwa = "BRUTALITY", ikona = "EnchanterZakKrytyk", rzadkosc = "Epic", wzor = "+%s%% critical damage", wartosci = { 15, 25, 40 } },
-	{ id = "piorun", nazwa = "THUNDER", ikona = "EnchanterZakPiorun", rzadkosc = "Epic", wzor = "Magic strike on %s%% of hits", wartosci = { 15, 22, 30 } },
-	{ id = "przebicie", nazwa = "PIERCING", ikona = "EnchanterZakPrzebicie", rzadkosc = "Epic", wzor = "Ignores %s%% of enemy armor", wartosci = { 8, 14, 20 } },
-	{ id = "wampiryzm", nazwa = "LIFESTEAL", ikona = "EnchanterZakWampiryzm", rzadkosc = "Legendary", wzor = "Heals %s%% of damage dealt", wartosci = { 3, 5, 8 } },
-	{ id = "swiatlo", nazwa = "RADIANCE", ikona = "EnchanterZakSwiatlo", rzadkosc = "Legendary", wzor = "Heal on %s%% of hits", wartosci = { 20, 30, 40 } },
+	{ id = "trucizna", nazwa = "VENOM", ikona = "EnchanterZakTrucizna", rzadkosc = "Common", wzor = "Poison on %s%% of hits", wartosci = { 30, 30, 30 } },
+	{ id = "podpalenie", nazwa = "FLAME", ikona = "EnchanterZakOgien", rzadkosc = "Common", wzor = "Burn on %s%% of hits", wartosci = { 25, 25, 25 } },
+	{ id = "mroz", nazwa = "FROST", ikona = "EnchanterZakLod", rzadkosc = "Common", wzor = "Slow on %s%% of hits", wartosci = { 35, 35, 35 } },
+	{ id = "krwawienie", nazwa = "BLEED", ikona = "EnchanterZakKrew", rzadkosc = "Common", wzor = "Bleed on %s%% of hits", wartosci = { 40, 40, 40 } },
+	{ id = "piorun", nazwa = "THUNDER", ikona = "EnchanterZakPiorun", rzadkosc = "Common", wzor = "Stun on %s%% of hits", wartosci = { 10, 10, 10 } },
+	{ id = "przebicie", nazwa = "PIERCING", ikona = "EnchanterZakPrzebicie", rzadkosc = "Common", wzor = "Armor break on %s%% of hits", wartosci = { 40, 40, 40 } },
 }
 Dane.SzanseRzadkosciZaklec = { Common = 0.60, Rare = 0.28, Epic = 0.10, Legendary = 0.02 } -- z danych Karola (enchanter.szanse)
-Dane.Tiery = { { nazwa = "I", szansa = 0.6 }, { nazwa = "II", szansa = 0.3 }, { nazwa = "III", szansa = 0.1 } }
+Dane.Tiery = { { nazwa = "I", szansa = 0.6 }, { nazwa = "II", szansa = 0.28 }, { nazwa = "III", szansa = 0.12 } }
 
--- szansa każdego zaklęcia: udział jego rzadkości dzielony równo między zaklęcia tej rzadkości
+-- szansa każdego zaklęcia: wszystkie równo (jak L.losujZaklecie w swiat/kuznia)
 function Dane.szanseZaklec(): { [string]: number }
-	local ile: { [string]: number } = {}
-	for _, z in ipairs(Dane.Zaklecia) do
-		ile[z.rzadkosc] = (ile[z.rzadkosc] or 0) + 1
-	end
 	local w = {}
 	for _, z in ipairs(Dane.Zaklecia) do
-		w[z.id] = Dane.SzanseRzadkosciZaklec[z.rzadkosc] / ile[z.rzadkosc]
+		w[z.id] = 1 / #Dane.Zaklecia
 	end
 	return w
 end
@@ -181,7 +175,8 @@ function Dane.opisZaklecia(z: any, tier: number): string
 end
 
 function Dane.opisTierow(z: any): string
-	return string.format(z.wzor, table.concat(z.wartosci, " / "))
+	local w = z.wartosci
+	return string.format(z.wzor, if w[1] == w[2] and w[2] == w[3] then tostring(w[1]) else table.concat(w, " / "))
 end
 
 -- losowanie z tabeli { [id] = ułamek }; kolejnosc = lista id (stała kolejność, żeby wynik nie zależał od pairs)

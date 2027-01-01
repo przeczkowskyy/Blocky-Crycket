@@ -55,7 +55,7 @@ local TelP = OknoTelefon.nowy()
 local telUklad: boolean? = nil
 
 local RZADKOSC = { pospolity = "common", zwykly = "uncommon", rzadki = "rare", epicki = "epic", legendarny = "legendary", unikat = "unique" }
-local SLOTOW_PLECAKA = 18
+local SLOTOW_PLECAKA = 18 -- tyle komórek ma model okna (6 × 3); następne rzędy dokłada komorkiDla
 local CZERWONY, ZOLTY = Color3.fromRGB(232, 78, 70), Color3.fromRGB(255, 214, 64)
 local ZIELONY_TXT, SZARY_TXT = Color3.fromRGB(46, 138, 62), Color3.fromRGB(120, 140, 166)
 
@@ -193,6 +193,84 @@ for i = 1, SLOTOW_PLECAKA do
 	komorki[i] = plecak:WaitForChild(string.format("Pet%02d", i)) :: ImageButton
 end
 
+-- Paweł 1.01.2027 (lista poprawek: „scrollowanie listy petów”): okno miało 18 stałych komórek, a gatunków petów jest
+-- ponad 30 — pety od 19. nie były widoczne. Komórki leżą teraz w przewijanej liście dokładnie na plecaku; kolejne rzędy
+-- powstają z kopii pierwszych sześciu komórek. Kółko myszy i pasek przewijają na komputerze, palec na telefonie
+-- (ruch pionowy przewija, ruch w bok albo przytrzymanie bierze peta — niżej, przy przeciąganiu).
+local KOLUMN = 6
+local KOM_X0, KOM_W = komorki[1].Position.X.Scale, komorki[1].Size.X.Scale
+local KOM_Y0, KOM_H = komorki[1].Position.Y.Scale, komorki[1].Size.Y.Scale
+local WIDOCZNE_RZEDY = SLOTOW_PLECAKA // KOLUMN
+local lista = Instance.new("ScrollingFrame")
+lista.Name = "List"
+lista.BackgroundTransparency = 1
+lista.BorderSizePixel = 0
+lista.Size = UDim2.fromScale(1, 1)
+lista.CanvasSize = UDim2.new()
+lista.ScrollingDirection = Enum.ScrollingDirection.Y
+lista.ElasticBehavior = Enum.ElasticBehavior.WhenScrollable
+lista.ScrollBarThickness = 12
+lista.ScrollBarImageColor3 = Color3.fromRGB(38, 62, 120)
+lista.ScrollBarImageTransparency = 0.1
+lista.VerticalScrollBarInset = Enum.ScrollBarInset.None
+lista.ClipsDescendants = true
+lista.ZIndex = 3
+lista.Parent = plecak
+local nowaKomorka: (kom: ImageButton, nr: number) -> ()
+local ukladKomorki: (kom: ImageButton) -> ()
+local rzedow = 0
+
+-- miejsca komórek w pikselach projektu (płótno listy rośnie, więc ułamki plecaka przestają pasować)
+local function ulozKomorki()
+	local w, h = OknoTelefon.bok(plecak, "X"), OknoTelefon.bok(plecak, "Y")
+	if w <= 0 or h <= 0 then
+		return
+	end
+	for i, kom in ipairs(komorki) do
+		local kol, rzad = (i - 1) % KOLUMN, (i - 1) // KOLUMN
+		kom.Size = UDim2.fromOffset(KOM_W * w, KOM_H * h)
+		kom.Position = UDim2.fromOffset((KOM_X0 + kol * KOM_W) * w, (KOM_Y0 + rzad * KOM_H) * h)
+	end
+	local wysokosc = if rzedow > WIDOCZNE_RZEDY then (2 * KOM_Y0 + rzedow * KOM_H) * h else 0
+	lista.CanvasSize = UDim2.fromOffset(0, wysokosc)
+	lista.ScrollingEnabled = wysokosc > 0
+end
+
+local function komorkiDla(ile: number)
+	local potrzeba = math.max(WIDOCZNE_RZEDY, math.ceil(ile / KOLUMN))
+	while #komorki < potrzeba * KOLUMN do
+		local nr = #komorki + 1
+		local kom = komorki[(nr - 1) % KOLUMN + 1]:Clone()
+		kom.Name = string.format("Pet%02d", nr)
+		for _, n in ipairs({ "PenTag" }) do
+			local zbedny = kom:FindFirstChild(n)
+			if zbedny then
+				zbedny:Destroy()
+			end
+		end
+		komorki[nr] = kom
+		kom.Parent = lista
+		nowaKomorka(kom, nr)
+	end
+	for i, kom in ipairs(komorki) do
+		kom.Visible = i <= potrzeba * KOLUMN
+	end
+	if potrzeba ~= rzedow then
+		rzedow = potrzeba
+		ulozKomorki()
+	end
+end
+-- zapas na wszystkie gatunki od razu (kopie czystych komórek, zanim telefon zmieni układ)
+for nr = SLOTOW_PLECAKA + 1, 36 do
+	local kom = komorki[(nr - 1) % KOLUMN + 1]:Clone()
+	kom.Name = string.format("Pet%02d", nr)
+	kom.Visible = false
+	komorki[nr] = kom
+end
+for _, kom in ipairs(komorki) do
+	kom.Parent = lista
+end
+
 local guzikNajlepsze = panel:WaitForChild("EquipBestButton") :: ImageButton
 local guzikZdejmij = panel:WaitForChild("UnequipButton") :: ImageButton
 local guzikTryb = panel:WaitForChild("SellModeButton") :: ImageButton
@@ -324,8 +402,8 @@ end
 local function rysujPlecak()
 	local s = stan
 	local ok = s ~= nil and s.ok
-	for i = 1, SLOTOW_PLECAKA do
-		local kom = komorki[i]
+	komorkiDla(if ok then #s.pety else 0)
+	for i, kom in ipairs(komorki) do
 		local p = if ok then s.pety[i] else nil
 		ustawKafel(kom:WaitForChild("Tile"), p)
 		Gwiazdki.kafel(kom:WaitForChild("Tile"), if p then p.gwiazdki else 0) -- D-286
@@ -503,6 +581,7 @@ end
 -- kafelka (kopia ramki i ikony, uniesiony ×1,12), po puszczeniu dolatuje do miejsca albo wraca. Dwuklik (albo dwa
 -- szybkie dotknięcia na telefonie) w peta w plecaku zakłada go na pierwsze wolne miejsce, dwuklik na miejscu zdejmuje.
 local DRAG_START = 6
+local PRZYTRZYMANIE = 0.25 -- s: tyle palec ma stać na pecie, żeby ruch w pionie go podniósł, a nie przewinął listę
 local DWUKLIK = 0.4
 local ODLOT = TweenInfo.new(0.12, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
 local drag: any = nil -- { pet, zSlotu (1|2|3|nil), kafel, start, ghost?, skala? }
@@ -594,11 +673,16 @@ UIS.InputBegan:Connect(function(wejscie)
 	if not (stan and stan.ok) then
 		return
 	end
-	for i, kom in ipairs(komorki) do
-		local p = stan.pety[i]
-		if p and nad(kom, pos) then
-			trzyma({ pet = p.pet, kafel = kom:WaitForChild("Tile"), start = pos })
-			return
+	-- tylko komórki widoczne w oknie listy i nie pod paskiem przewijania
+	local naPasku = lista.ScrollingEnabled and pos.X > lista.AbsolutePosition.X + lista.AbsoluteSize.X * (KOM_X0 + KOLUMN * KOM_W)
+	if nad(plecak, pos) and not naPasku then
+		for i, kom in ipairs(komorki) do
+			local p = stan.pety[i]
+			if p and kom.Visible and nad(kom, pos) then
+				trzyma({ pet = p.pet, kafel = kom:WaitForChild("Tile"), start = pos, czas = os.clock(),
+					lista = lista.ScrollingEnabled and t == Enum.UserInputType.Touch })
+				return
+			end
 		end
 	end
 	local i = slotPod(pos)
@@ -617,7 +701,19 @@ UIS.InputChanged:Connect(function(wejscie)
 		return
 	end
 	local pos = Vector2.new(wejscie.Position.X, wejscie.Position.Y)
+	if not drag.ghost and drag.lista and (pos - drag.start).Magnitude >= DRAG_START then
+		-- palec na liście: szybki ruch w górę albo w dół przewija listę, ruch w bok lub po przytrzymaniu bierze peta
+		local r = pos - drag.start
+		if math.abs(r.Y) > math.abs(r.X) and os.clock() - drag.czas < PRZYTRZYMANIE then
+			drag = nil
+			Cel.schowaj()
+			return
+		end
+	end
 	if not drag.ghost and (pos - drag.start).Magnitude >= DRAG_START then
+		if drag.lista then
+			lista.ScrollingEnabled = false -- lista stoi, gdy pet wisi na palcu
+		end
 		local k = drag.kafel :: GuiObject
 		local g = Instance.new("Frame")
 		g.Name = "PetGhost"
@@ -659,6 +755,9 @@ UIS.InputEnded:Connect(function(wejscie)
 	end
 	local d = drag
 	drag = nil
+	if d.lista then
+		lista.ScrollingEnabled = true
+	end
 	Cel.schowaj()
 	if not d.ghost then
 		return -- zwykłe kliknięcie: Activated kafelka (wybór, dwuklik)
@@ -712,7 +811,10 @@ for i, slot in ipairs(slotyGory) do
 	end)
 end
 
-for i, kom in ipairs(komorki) do
+nowaKomorka = function(kom: ImageButton, i: number)
+	if telUklad then
+		ukladKomorki(kom)
+	end
 	kom.Activated:Connect(function()
 		if os.clock() < poPrzeciagnieciu then
 			return
@@ -750,6 +852,9 @@ for i, kom in ipairs(komorki) do
 		end
 		rysuj()
 	end)
+end
+for i, kom in ipairs(komorki) do
+	nowaKomorka(kom, i)
 end
 
 -- D-292: dawny EQUIP to MERGE (GwiazdkiPetow) — zakładanie idzie przeciąganiem i dwuklikiem (niżej)
@@ -859,6 +964,7 @@ local function zamknij()
 		end
 		przygas(drag.kafel, 0)
 		drag = nil
+		lista.ScrollingEnabled = lista.CanvasSize.Y.Offset > 0
 	end
 	wyjdzZTrybu() -- okno zawsze otwiera się w zwykłym trybie
 	potwierdzenieKarty = 0
@@ -914,7 +1020,7 @@ local function ukladTelefonuNowy(tel: boolean)
 	end
 	-- plecak: komórki 177 × 154 (6 × 3), kafel 105 px u góry, pod nim Rybki/s (położenie ustawia rysujPlecak)
 	TelP:ustaw(plecak, { Position = o(85, 358), Size = o(1088, 462) })
-	for _, kom in ipairs(komorki) do
+	ukladKomorki = function(kom: ImageButton)
 		TelP:ustaw(kom:FindFirstChild("Tile"), { Position = o(36, 2), Size = o(105, 105) })
 		TelP:ustaw(kom:FindFirstChild("Glow"), { Position = o(29, -5), Size = o(119, 119) })
 		local licznik = kom:FindFirstChild("Count")
@@ -924,6 +1030,9 @@ local function ukladTelefonuNowy(tel: boolean)
 		TelP:ustaw(kom:FindFirstChild("PetName"), { Visible = false })
 		TelP:napis(kom:FindFirstChild("Income"), PX, MIN, { Position = o(-4, 106), Size = o(185, 42),
 			TextXAlignment = Enum.TextXAlignment.Center })
+	end
+	for _, kom in ipairs(komorki) do
+		ukladKomorki(kom)
 	end
 	TelP:ustaw(komunikat, { Position = o(109, 392), Size = o(870, 58) })
 	TelP:napis(komunikat:FindFirstChild("Text"), PX, MIN, { Position = UDim2.fromScale(0.04, 0.1), Size = UDim2.fromScale(0.92, 0.8) })
@@ -1000,6 +1109,7 @@ local function ukladTelefonu()
 	if tel then
 		ukladTelefonuNowy(tel) -- Karol 18.12 (zadanie: Pety na telefonie)
 	end
+	ulozKomorki() -- plecak ma w tym układzie inny rozmiar
 end
 
 local function otworz()

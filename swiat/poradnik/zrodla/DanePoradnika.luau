@@ -1,4 +1,4 @@
--- WYGENEROWANY przez swiat/poradnik/dane.py — nie edytować ręcznie (skrót 9f952a1ccafc).
+-- WYGENEROWANY przez swiat/poradnik/dane.py — nie edytować ręcznie (skrót d483d3369642).
 -- Ustawienia poradnika v2 (przebieg Karola z 14.12.2026, propozycja) + przypadki wzorcowe logiki.
 return {
 	wersja = 3,
@@ -383,7 +383,7 @@ return {
 	},
 	pokaz = {
 		okno = "OknoPetow",
-		z = "Panel/Backpack/Pet01",
+		z = "Panel/Backpack/List/Pet01",
 		["do"] = "Panel/EquippedStrip/Slot%d",
 		pet = "PetAktywny",
 		pet2 = "PetAktywny2",
@@ -2585,5 +2585,5 @@ return {
 			w = false,
 		},
 	},
-	skrot = "9f952a1ccafc",
+	skrot = "d483d3369642",
 }

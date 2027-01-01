@@ -448,6 +448,13 @@ local function dopisz(gracz: Player, nazwa: string, ile: number)
 	end
 end
 
+-- mikstura 2X DIAMONDS ze sklepu za Robuxy (Paweł 1.01.2027, lista poprawek: „2X zamiast +”): atrybut PremiaGemowSklep
+-- pisze tylko serwer src/server/SklepRobux; 1 = drugie tyle Diamentów z wygranych walk i za poziom
+local function premiaGemowSklepu(gracz: Player): number
+	local pg = gracz:GetAttribute("PremiaGemowSklep")
+	return if type(pg) == "number" and pg == pg and pg > 0 then math.min(pg, 1) else 0
+end
+
 -- punkty i Gemy (D-099) za poziomy powyżej najwyższego, za który już są (awans z łupu albo Level ustawiony ręcznie
 -- w teście); spadek poziomu niczego nie zabiera; przy wyłączonych punktach są tylko Gemy
 local function przyznajPunkty(gracz: Player)
@@ -455,7 +462,7 @@ local function przyznajPunkty(gracz: Player)
 	local poziom = poziomGracza(gracz)
 	if poziom > p.punkty.poziom then
 		-- Gemy za awans (D-099): niezależnie od wyłącznika punktów
-		dopisz(gracz, A.gemy, (poziom - p.punkty.poziom) * D.gemy.za_poziom)
+		dopisz(gracz, A.gemy, math.floor((poziom - p.punkty.poziom) * D.gemy.za_poziom * (1 + premiaGemowSklepu(gracz))))
 		if punktyWlaczone() then
 			p.punkty.pula += (poziom - p.punkty.poziom) * D.punkty.na_poziom
 			dolicz("LicznikPrzyznanychPunktow")
@@ -776,11 +783,10 @@ local function przyjmijLup(gracz: any, info: any)
 		if type(ps) == "number" and ps == ps and ps > 0 then
 			lup.doswiadczenie += math.floor(bazaXp * math.min(ps, 5) + 0.5)
 		end
-		-- D-353 (Paweł 26.12.2026): mikstura Diamentów — atrybut PremiaGemowSklep (pisze go ten sam serwer sklepu) =
-		-- Diamenty za każdą wygraną walkę w krainie
-		local pg = gracz:GetAttribute("PremiaGemowSklep")
-		if info.wynik == "wygrana" and ZRODLA_KARY[info.zrodlo] and type(pg) == "number" and pg == pg and pg > 0 then
-			lup.gemy += math.floor(math.min(pg, 10))
+		-- D-353, od 1.01.2027 „2X zamiast +3”: mikstura Diamentów podwaja Diamenty z wygranej walki w krainie
+		-- (razem z nagrodą za pierwsze pokonanie strażnika)
+		if info.wynik == "wygrana" and ZRODLA_KARY[info.zrodlo] then
+			lup.gemy += math.floor(lup.gemy * premiaGemowSklepu(gracz))
 		end
 	end
 	local t = teraz()

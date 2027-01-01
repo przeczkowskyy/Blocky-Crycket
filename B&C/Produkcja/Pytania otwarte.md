@@ -3223,7 +3223,8 @@ Gra: bc
 
 Szczegóły: siedem dni nagród ustalił Paweł (D-354), a Karol 30.12 zlecił przygotowanie czegoś unikatowego (D-371). Korona jest na razie modelem do oceny, w grze jej nie ma. Przy (a) za pierwszym razem gracz dostaje koronę, a w kolejnych tygodniach Rybki jak dziś. Do zrobienia zostaje zapis, przełącznik w ekwipunku i wygląd w walce.
 
-**Odpowiedź:**
+**Odpowiedź:** Paweł 1.01.2027 (czat): atrakcyjniejsze nagrody, „np jajko petow przedmiot losowy… np 3 i 7 dzien”. Dzień 3 to losowy przedmiot co najmniej Rare, dzień 7 to STARCANDY EGG.
+Rozstrzyga: D-374
 
 ## 304. Karol, Paweł: arena w większej aktualizacji, przed gildiami?
 - Dwóch graczy spoza zespołu poprosiło o PvP. Jeden z nich napisał, że pokonał już ostatniego bossa.
@@ -3232,7 +3233,8 @@ Gra: bc
 
 Szczegóły: przy (a) przeciwnik nie musi być w grze, więc arena działa także przy kilku graczach. To usuwa powód czekania z 30.12 (za mało osób). Walka idzie sama, jak dziś z potworami, a ręczne sterowanie to osobne pytanie 291. Opis w [[Arena (PvP)]]. Zmienię zdanie, jeśli kolejni gracze po ostatnim bossie poproszą raczej o nowe krainy.
 
-**Odpowiedź:**
+**Odpowiedź:** Paweł 1.01.2027 (czat): robimy teraz, ale jako wyzwanie gracza, który jest w grze (E), z tablicą honoru i rankingiem tygodnia. Karol 30.12 planował PvP dopiero z gildiami; jeśli się nie zgadza, proszę dopisać tutaj. Walka z zapisanym kotem nieobecnego gracza zostaje jako następny krok.
+Rozstrzyga: D-373
 
 ## 305. Karol, Paweł: czy lekcję w Blocky Paws można pominąć?
 - Karol 30.12.2026: lekcja ma być nie do pominięcia, bo kliknął coś przypadkiem i jej nie zobaczył. Paweł dodał potem z powrotem przyciski „SKIP THE LESSON” i „SKIP STORY”.

@@ -455,6 +455,26 @@
       "nazwa": "Zaklęcie ognia",
       "efekt": "podpalenie",
       "szansa": 0.25
+    },
+    "mroz": {
+      "nazwa": "Zaklęcie mrozu",
+      "efekt": "spowolnienie",
+      "szansa": 0.35
+    },
+    "krwawienie": {
+      "nazwa": "Zaklęcie krwawienia",
+      "efekt": "krwawienie",
+      "szansa": 0.4
+    },
+    "piorun": {
+      "nazwa": "Zaklęcie pioruna",
+      "efekt": "ogluszenie",
+      "szansa": 0.1
+    },
+    "przebicie": {
+      "nazwa": "Zaklęcie przebicia",
+      "efekt": "zdarcie_pancerza",
+      "szansa": 0.4
     }
   },
   "umiejetnosci": {

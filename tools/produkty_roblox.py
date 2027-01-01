@@ -14,6 +14,11 @@ Produktu ani przepustki NIE da się w Roblox usunąć, dlatego:
     python -B tools/produkty_roblox.py wpisz                                    # numery ze stanu → SklepRobuxDane.luau
     python -B tools/produkty_roblox.py ikony --studio <id> --tylko …            # obrazki z tools/ikony_produktow.py
     python -B tools/produkty_roblox.py sprzedaz-wlacz|sprzedaz-wylacz --studio <id> --tylko …
+    python -B tools/produkty_roblox.py cena --studio <id> --tylko vip,jajko1,…  # cena w Roblox = `cena` z SklepRobuxDane.luau
+    python -B tools/produkty_roblox.py opis --studio <id> --tylko gems15        # nazwa i opis z PRODUKTY (razem z publikacją!)
+
+`cena` działa po numerze produktu, więc także dla starszych pozycji spoza PRODUKTY (starter, vip, gems_s…). Nowa cena
+obowiązuje w żywej grze od razu, bez publikacji.
 
 Nowa pozycja powstaje ZDJĘTA ze sprzedaży („nie sprzedajemy czegoś, co jeszcze nie działa”, 19.12.2026). Sprzedaż włącza
 się osobno, za zgodą człowieka, gdy opublikowana gra ma już kod tej pozycji.
@@ -40,23 +45,23 @@ SET = ("Legendary set of %s pieces for your %s: %s. Yours forever, and every pie
        "Full set bonus: %s.")
 # id z SklepRobuxDane → (rodzaj, nazwa w Roblox, cena, opis)
 PRODUKTY = {
-    "jajko1": ("produkt", "1 STARCANDY EGG", 99, "One STARCANDY EGG. " + JAJKO),
-    "jajko5": ("produkt", "5 STARCANDY EGGS", 449, "Five STARCANDY EGGS. " + JAJKO),
-    "jajko10": ("produkt", "10 STARCANDY EGGS", 799, "Ten STARCANDY EGGS. " + JAJKO),
-    "demigod": ("pass", "DEMIGOD", 399, "Unlocks the Demigod race for your cat, forever: +6% to all six stats. "
+    "jajko1": ("produkt", "1 STARCANDY EGG", 79, "One STARCANDY EGG. " + JAJKO),
+    "jajko5": ("produkt", "5 STARCANDY EGGS", 359, "Five STARCANDY EGGS. " + JAJKO),
+    "jajko10": ("produkt", "10 STARCANDY EGGS", 639, "Ten STARCANDY EGGS. " + JAJKO),
+    "demigod": ("pass", "DEMIGOD", 349, "Unlocks the Demigod race for your cat, forever: +6% to all six stats. "
                                         "You can switch to it even if you already picked a race."),
     # sety klas (D-333, D-336); premie z PremieSetow, liczby części z sety_premium_sklep.py
-    "set_lionheart": ("pass", "LIONHEART SET", 499, SET % ("7", "Warrior", "sword, shield, helmet, armor, gloves, belt and boots",
+    "set_lionheart": ("pass", "LIONHEART SET", 449, SET % ("7", "Warrior", "sword, shield, helmet, armor, gloves, belt and boots",
                                                            "+15% Strength and +10% Constitution")),
-    "set_kitsune": ("pass", "KITSUNE SET", 499, SET % ("6", "Scout", "bow, hood, cloak, gloves, sash and boots",
+    "set_kitsune": ("pass", "KITSUNE SET", 449, SET % ("6", "Scout", "bow, hood, cloak, gloves, sash and boots",
                                                        "+15% Dexterity and +10% Luck")),
-    "set_prism": ("pass", "PRISM ARCHMAGE SET", 499, SET % ("6", "Mage", "staff, hat, robe, gloves, belt and boots",
+    "set_prism": ("pass", "PRISM ARCHMAGE SET", 449, SET % ("6", "Mage", "staff, hat, robe, gloves, belt and boots",
                                                             "+15% Intelligence and +10% Constitution")),
     # mikstury na 15 minut gry (D-353)
-    "exp15": ("produkt", "2X EXP 15 MIN", 49, "Double EXP from fights for 15 minutes of play time. Buy again to add more time."),
-    "gems15": ("produkt", "DIAMOND RUSH 15 MIN", 39, "+3 Diamonds for every fight you win, for 15 minutes of play time. "
+    "exp15": ("produkt", "2X EXP 15 MIN", 39, "Double EXP from fights for 15 minutes of play time. Buy again to add more time."),
+    "gems15": ("produkt", "2X DIAMONDS 15 MIN", 29, "Double Diamonds from fights and level-ups for 15 minutes of play time. "
                                                     "Buy again to add more time. Not available in every region."),
-    "stats15": ("produkt", "POWER UP 15 MIN", 29, "+10% to all six stats for 15 minutes of play time. Buy again to add more time."),
+    "stats15": ("produkt", "POWER UP 15 MIN", 25, "+10% to all six stats for 15 minutes of play time. Buy again to add more time."),
 }
 KONCOWKI = {
     "produkt": ("/developer-products/v2/universes/%d/developer-products" % UNIWERSUM, "developerProducts", "productId",
@@ -94,11 +99,20 @@ def wpisz():
         f.write(t)
 
 
+def ceny_sklepu():
+    """id → (rodzaj, numer w Roblox, cena) ze wszystkich pozycji SklepRobuxDane.luau"""
+    with open(DANE, encoding="utf-8") as f:
+        t = f.read().split("\nDane.WYCOFANE")
+    t = t[0] + t[1].split("}\n", 1)[1]
+    return {m.group(1): (m.group(2), int(m.group(3)), int(m.group(4))) for m in re.finditer(
+        r'\{ id = "(\w+)",[^\n]*?rodzaj = "(\w+)", produkt = (\d+), cena = (\d+)', t) if int(m.group(3))}
+
+
 def main():
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
     ap = argparse.ArgumentParser()
-    ap.add_argument("co", choices=["plan", "zaloz", "wpisz", "ikony", "sprzedaz-wlacz", "sprzedaz-wylacz"])
+    ap.add_argument("co", choices=["plan", "zaloz", "wpisz", "ikony", "sprzedaz-wlacz", "sprzedaz-wylacz", "cena", "opis"])
     ap.add_argument("--studio")
     ap.add_argument("--tylko", default="")
     a = ap.parse_args()
@@ -107,7 +121,8 @@ def main():
     if not a.studio:
         sys.exit("podaj --studio <id okna gry>")
     chce = [x for x in a.tylko.split(",") if x]
-    if [x for x in chce if x not in PRODUKTY] or (a.co != "plan" and not chce):
+    sklep = ceny_sklepu()
+    if [x for x in chce if x not in (sklep if a.co == "cena" else PRODUKTY)] or (a.co != "plan" and not chce):
         sys.exit("--tylko: podaj id z listy %s" % ", ".join(PRODUKTY))
     sys.path[:0] = [TU, os.path.join(REPO, "swiat", "postacie")]
     from roblox_import import rozbierz_odpowiedz
@@ -158,7 +173,34 @@ def main():
                 if kod not in (200, 204):
                     sys.exit("%s: ikona odrzucona: %s" % (i, tekst))
             jest = {r: lista(r) for r in KONCOWKI}
+        if a.co in ("cena", "opis"):
+            for i in chce:
+                rodzaj, numer, cena = sklep[i]
+                w = [(n, x) for n, x in jest[rodzaj].items() if x[0] == numer] or sys.exit("%s: nie ma w Roblox" % i)
+                if a.co == "cena" and w[0][1][2] == cena:
+                    continue
+                kod, _d, tekst = chmura("PATCH", "%s/%d" % (KONCOWKI[rodzaj][0], numer), KONCOWKI[rodzaj][3] + ":write",
+                                        {"price": str(cena)} if a.co == "cena" else
+                                        {"name": PRODUKTY[i][1], "description": PRODUKTY[i][3]})
+                if kod not in (200, 204):
+                    sys.exit("%s: odrzucone: %s" % (i, tekst))
+            jest = {r: lista(r) for r in KONCOWKI}
+            zle = []
+            for i in chce:
+                rodzaj, numer, cena = sklep[i]
+                n, x = [(n, x) for n, x in jest[rodzaj].items() if x[0] == numer][0]
+                print("  %-13s %-22s %s R$, sprzedaż %s" % (i, n, x[2], x[1]))
+                if a.co == "cena" and x[2] != cena:
+                    zle.append(i)
+            if zle:
+                sys.exit("cena inna niż w sklepie: " + ", ".join(zle))
         st = stan()
+        # po numerze ze stanu, gdy nazwa w Roblox jest jeszcze stara (zmienia ją `opis`)
+        for i, (rodzaj, nazwa, _c, _o) in PRODUKTY.items():
+            nr = (st.get(i) or {}).get("numer")
+            for x in list(jest[rodzaj].values()):
+                if nr and x[0] == nr:
+                    jest[rodzaj][nazwa] = x
         for i, (rodzaj, nazwa, cena, opis) in PRODUKTY.items():
             w = jest[rodzaj].get(nazwa)
             if w:

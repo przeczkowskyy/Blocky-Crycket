@@ -257,7 +257,7 @@ def podstawa():
             "dlugosc_nazwy": 24,            # kraina w łupie
             "czas_walki_maks": 900,         # s — walka.czas od lasu
             "oczekujace_maks": 20,          # łupy czekające na pokazanie u jednego gracza
-            "lup": {"zloto": 1000000, "doswiadczenie": 1000000, "tokeny_krainy": 100, "gemy": 100, "shard_ewolucji": 10},
+            "lup": {"zloto": 1000000, "doswiadczenie": 1000000, "tokeny_krainy": 100, "gemy": 1000, "shard_ewolucji": 10},
         },
         # łup przyznaje się od razu do profilu, a do atrybutów (HUD) — po walce: gdy klient zgłosi, że HUD znów widać
         # (koniec ekranu walki), albo najpóźniej po czasie walki + zapas_s; zgłoszenie klienta pokazuje tylko łupy
@@ -273,7 +273,7 @@ def podstawa():
         # 20.12.2026 (agent Pawła, D-312 i D-275): + "Kody" — nagrody za kody z okna sklepu (src/server/Opcje.server.luau;
         # lista kodów na razie pusta, w Studio kod próbny PROBA)
         # 26.12.2026 (agent Pawła, D-354): + "NagrodyDzienne" — nagroda za wejście każdego dnia (src/server/NagrodyDzienne)
-        "nagrody": {"zrodla": ["Questy", "MistrzGier", "Poradnik", "Kody", "NagrodyDzienne"]},
+        "nagrody": {"zrodla": ["Questy", "MistrzGier", "Poradnik", "Kody", "NagrodyDzienne", "Pojedynki"]},
         # wydawanie Złota (Sygnaly/WydajZloto i Sygnaly/Pety "kup", 17.11.2026): kto może wydawać (nazwy kontenerów
         # pakietów) i największa jedna kwota; licznik wydatków na cel (np. kupione jajka) jest w profilu
         "wydatki": {"zrodla": list(PAKIETY_WYDATKOW), "kwota_maks": 1000000},
@@ -441,7 +441,7 @@ def przypadki(D):
                           "wynik": LS.nowe_statystyki(D, obc, baza, cel, wytr)})
     P["lup"] = []
     dobry = {"zloto": 21, "doswiadczenie": 12, "tokeny_krainy": 1, "gemy": 0, "shard_ewolucji": 0, "kraina": "las"}
-    zle = [dict(dobry, zloto=-1), dict(dobry, doswiadczenie=2.5), dict(dobry, gemy=101), dict(dobry, kraina="la s"),
+    zle = [dict(dobry, zloto=-1), dict(dobry, doswiadczenie=2.5), dict(dobry, gemy=1001), dict(dobry, kraina="la s"),
            dict(dobry, kraina="x" * 25), dict(dobry, tokeny_krainy="1"), dict(dobry, kraina="")]
     for lup in [dobry] + zle:
         w, powod = LS.czysty_lup(D, lup)

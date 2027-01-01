@@ -713,7 +713,7 @@ class TestRegul(unittest.TestCase):
 
     def test_4f_enchanter(self):
         E = D["enchanter"]
-        self.assertEqual(E["pula"], ["trucizna", "podpalenie"])   # tylko zaklęcia znane silnikowi
+        self.assertEqual(E["pula"], ["trucizna", "podpalenie", "mroz", "krwawienie", "piorun", "przebicie"])   # tylko zaklęcia znane silnikowi
         self.assertEqual(E["sloty"], ["Weapon"])
         # stała tabela rzadkości: 60 / 28 / 10 / 2 na równej siatce losów
         n = 10000
@@ -737,7 +737,7 @@ class TestRegul(unittest.TestCase):
         self.assertEqual(LK.plan_zaklecia(D, dane, "K2"), (False, "tylko_bron"))
         self.assertEqual(LK.plan_zaklecia(D, dane, "K9"), (False, "nie_masz"))
         d1, z1, p1 = LK.zaklnij(D, dane, "K1", [0.99, 0.9])
-        self.assertEqual((z1, p1), ({"id": "podpalenie", "rzadkosc": "legendary"}, None))
+        self.assertEqual((z1, p1), ({"id": "przebicie", "rzadkosc": "legendary"}, None))
         d2, z2, p2 = LK.zaklnij(D, d1, "K1", [0.1, 0.1])
         self.assertEqual((z2, p2), ({"id": "trucizna", "rzadkosc": "common"}, z1))
         self.assertEqual(LK.egzemplarz(d2, "K1")["zaklecie"], z2)
@@ -909,7 +909,7 @@ class TestSprzedazy(unittest.TestCase):
 # ------------------------------------------------------------------------------------------------ 6. sety za Robuxy
 @unittest.skipIf(LM is None, "brak tools/walka/luau_mini.py — Luau nie wykonany")
 class TestSetowSklepu(unittest.TestCase):
-    """D-333, D-336 (Paweł 24.12.2026): legendarne sety klas za 499 R$ — stała zawartość, raz na konto, do ulepszania."""
+    """D-333, D-336 (Paweł 24.12.2026): legendarne sety klas za 449 R$ — stała zawartość, raz na konto, do ulepszania."""
     KLASY = {"Warrior": "wojownik", "Scout": "zwiadowca", "Mage": "mag"}
 
     @classmethod
@@ -940,7 +940,7 @@ class TestSetowSklepu(unittest.TestCase):
             self.assertEqual(sorted(s["przedmioty"]), sorted(c["id"] for c in S["przedmioty"]), s["id"])
             self.assertEqual(s["oceny"], S["ocena"], s["id"])
             self.assertEqual(s["rozrzut"], math.floor((RB["min"] + RB["max"]) / 2 * 100 + 0.5) / 100, s["id"])
-            self.assertEqual((s["cena"], s["rodzaj"]), (499, "pass"))
+            self.assertEqual((s["cena"], s["rodzaj"]), (449, "pass"))
             self.assertGreater(s.get("silnyDo") or 99, s["poziom"])  # pole nieobowiązkowe: bez niego sklep nie podaje poziomu
             for pid in s["przedmioty"]:
                 P = D["przedmioty"][pid]

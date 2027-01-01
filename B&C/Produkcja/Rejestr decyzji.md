@@ -2723,3 +2723,36 @@ Gra: bc
 - **Trzeci dzień nagród:** coś unikatowego, czego nie da się zdobyć inaczej. Co dokładnie, rozstrzyga pytanie 303.
 - **Publikacja:** nie teraz. Poprawki wyjdą razem z większą aktualizacją.
 - Uwaga agenta (D-114): **zgadzam się.** Z 31 nowych graczy 15 dotarło do pierwszej walki. Zmienię zdanie, jeśli po aktualizacji dalej będzie to mniej więcej połowa.
+
+### D-373 CatCraftia: pojedynki graczy i ranking tygodnia na tablicy honoru
+✅ zatwierdzona · walka / gra z innymi · 2027-01-01 · źródło: Paweł na czacie 1.01: „klikanie e na graczy wyzwyanei na poejdynki” oraz „gdzie bedzie tablica honoru… gracze bijac sie miedzy soba dostaja rybki oraz punkty… co tydzien za miejsca rankingowe sa przyznawane nagrody” · zdecydował: Paweł 2027-01-01
+Gra: bc
+- **Wyzwanie:** E przy graczu, drugi gracz przyjmuje albo odmawia. Kotami kieruje gra, obaj widzą tę samą walkę.
+- **Za walkę:** Rybki i punkty rankingu.
+- **Co tydzień:** nagrody za miejsce (Rybki, diamenty, przedmioty). Największa za pierwsze, mniejsza za drugie i trzecie, potem progi 4–10, 11–50, 51–100, 101–500 i dalej.
+- **Propozycja agenta, do zmiany w każdej chwili:** wszystkie liczby, próg punktów dla czołówki, trzy płatne walki dziennie z tą samą osobą. Opis: [[Arena (PvP)]].
+- Rozstrzyga pytanie 304. Zmienia plan Karola z 30.12 (PvP dopiero z gildiami).
+- Uwaga agenta (D-114): **zgadzam się z poprawką.** Dwóch graczy samo prosiło o PvP. Przy kilku osobach w grze trudno jednak o rywala, więc następnym krokiem powinna być walka z zapisanym kotem nieobecnego gracza.
+
+### D-374 CatCraftia: przedmiot trzeciego dnia i jajko siódmego dnia w nagrodach dziennych
+✅ zatwierdzona · nagrody dzienne · 2027-01-01 · źródło: Paweł na czacie 1.01: „lepsze daily reward (atrakcyjniejsze jakieś, np. jajko petów, przedmiot losowy) np 3 i 7 dzień” · zdecydował: Paweł 2027-01-01
+Gra: bc
+- **Dzień 3:** losowy przedmiot dla klasy gracza, co najmniej Rare.
+- **Dzień 7:** STARCANDY EGG, obok diamentów i Rybek.
+- Zmienia D-354 i rozstrzyga pytanie 303. Korona Króla Żołędzia zostaje modelem do użycia gdzie indziej.
+- Uwaga agenta (D-114): **zgadzam się.** Darmowe jajko raz w tygodniu trochę konkuruje ze sklepem, ale pokazuje graczom, co w nim jest.
+
+### D-375 CatCraftia: lekko niższe ceny w sklepie za Robuxy, mikstura 2X DIAMONDS
+✅ zatwierdzona · sklep · 2027-01-01 · źródło: Paweł na czacie 1.01: „lekko tansze przedmioty w sklepie za robux”, „2x diamenty na potce w sklepie za robux zamiast +” · zdecydował: Paweł 2027-01-01
+Gra: bc
+- **Ceny:** niższe o 10–25%, tabela w [[Sklep za Robuxy — lista i ceny (propozycja)]]. Dokładne kwoty dobrał agent. Działają w Roblox od 1.01.
+- **Mikstura diamentów:** podwaja diamenty z walk i awansów, zamiast dodawać 3 za walkę. Po publikacji.
+- Uwaga agenta (D-114): **zgadzam się z zastrzeżeniem.** Na początku gry ×2 daje mniej niż +3, bo z walki wypada mało diamentów. Zmienię zdanie, jeśli nowi gracze będą ją kupować tak samo często.
+
+### D-376 CatCraftia: sześć działających zaklęć zamiast dwóch
+✅ zatwierdzona · enchanter · 2027-01-01 · źródło: Paweł na czacie 1.01: „enchanty leci tylko flame i poison” · zdecydował: Paweł 2027-01-01
+Gra: bc
+- **Losują się po równo:** VENOM, FLAME, FROST, BLEED, THUNDER i PIERCING.
+- **Okno** pokazuje tylko zaklęcia, które naprawdę są w grze, i prawdziwe szanse.
+- Siłę zaklęć dobrał agent w symulacji: każde wygrywa ok. 52–56% walk z takim samym kotem bez zaklęcia.
+- Uwaga agenta (D-114): **zgadzam się.** Wcześniej okno wymieniało 11 zaklęć, a silnik znał dwa.
