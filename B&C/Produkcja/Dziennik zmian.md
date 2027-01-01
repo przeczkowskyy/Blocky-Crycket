@@ -6,6 +6,13 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2027-01-01 14:00 · Claude Code u Karola (marketing: wszystkie gotowe filmy do niedzieli)
+- **Od Karola (czat, 1.01):** wrzuca teraz Day 4; seria na TikToku nie chwyciła tak jak na Instagramie, więc Day 3 tam nie trafił; godzina postów podobno nie ma znaczenia; pyta o odcinki anime Pawła i chce wypuścić wszystko.
+- **Nowy harmonogram:** 16 gotowych filmów i zaległy Day 3 na TikToku wychodzą od 1.01 do 3.01 wieczorem, zamiast do 10.01. Trzy odcinki Pawła (siedem części) idą częściami jedna po drugiej.
+- **Na czym to stoi:** badanie Buffera (ok. 11 mln filmów z TikToka) łączy więcej postów w tygodniu z większą liczbą wyświetleń na post, a na Instagramie więcej postów nie obniżało zasięgu. Badania nie mówią, co się dzieje przy sześciu filmach jednego dnia, więc to próba.
+- **Otwarte:** czy reklama One Hit poszła na Instagram; „LV 7 vs LV 999” zostaje bez zmian, bo jego datę ustawił ktoś inny.
+- **Pliki:** terminy w zakładce Marketing i lista w folderze filmów Karola (poza repo).
+
 ## 2027-01-01 13:50 · Claude Code u Karola (marketing: Day 4 po uwagach)
 - **Uwagi Karola (czat, 1.01, 13:35):** bez zdania o koszulkach na końcu, na ostatnim ujęciu wszystkie 20 kotów na jednym ekranie, a lektor ma powiedzieć, że każdy dostanie model kota.
 - **Poprawione:** nowe zakończenie lektora, wspólne zdjęcie 20 kotów z imionami (osoby z Day 3 i Day 4) i nowa okładka z tym kadrem. Film ma teraz 21,9 s. Zmienił się też komentarz do przypięcia.
