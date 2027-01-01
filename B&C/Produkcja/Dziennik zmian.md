@@ -11,6 +11,7 @@ Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i n
 - **Opublikowane:** wersja 2443, potwierdzona odczytem z Roblox (oznaczona jako opublikowana). Poprzednia dla graczy: 2438 z 27.12. W wydaniu są wszystkie zmiany przygotowane w Studio od tamtej pory, między innymi pojedynki i HALL OF HONOR (D-373–D-376), nowe nagrody dzienne, lista 11 poprawek i szyld RANKING.
 - **Mikstura:** nazwa w Roblox zmieniona na „2X DIAMONDS 15 MIN”, cena 35 R$.
 - **Gracze:** kto był w grze przed publikacją, musi wejść ponownie.
+- **Studio po publikacji:** przywrócona wersja do prób, zapisana jako 2444 (nieopublikowana). Przed następną publikacją trzeba znów uruchomić `publikacja_bc.py --wydanie`.
 - **Niesprawdzone:** pojedynek dwóch prawdziwych osób, tygodniowy ranking na żywym serwerze i gra na prawdziwym telefonie.
 - **Pliki:** [[Zadania]]; kod bez zmian.
 
