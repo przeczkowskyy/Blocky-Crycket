@@ -95,7 +95,7 @@ for i, n in ipairs(Dane.NAGRODY) do
 		obraz(tlo, "Icon", ikona, w / 2, 138, 142, 4)
 		local ile = napis(tlo, "Value", w / 2, 238, w - 20, if n.boost or n.przedmiot then 42 else 54, 5)
 		if n.przedmiot then -- 1.01.2027: losowy przedmiot klasy gracza
-			ile.Text = string.upper(n.przedmiot) .. " ITEM"
+			ile.Text = string.upper(n.przedmiot) -- bez „ITEM”: nie mieści się w kafelku
 			for _, rz in ipairs(Kuznia.Rzadkosci) do
 				if string.lower(rz.id) == n.przedmiot then
 					ile.TextColor3 = rz.kolor
