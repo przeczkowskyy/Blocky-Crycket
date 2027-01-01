@@ -7,7 +7,7 @@
     python tools/marketing/komentarze.py czytaj --co 10   # powtarza co 10 minut, aż do Ctrl+C
 
 Działa przez oficjalne API Instagrama, z kluczem z „Unified login” (nowe aplikacje w Meta, potrzebne darmowe portfolio
-firmy) albo ze starszego „Instagram login”; rodzaj klucza rozpoznaje samo. Tylko czyta: niczego nie publikuje, nie lubi
+firmy), z „Facebook login” (strona na Facebooku połączona z Instagramem) albo ze starszego „Instagram login”; rodzaj klucza rozpoznaje samo. Tylko czyta: niczego nie publikuje, nie lubi
 i nie usuwa. Odpowiada i usuwa człowiek.
 
 Prywatność (repo jest publiczne, a wśród widzów są dzieci):
@@ -153,7 +153,18 @@ def zapisz_klucz(klucz, konto=None):
 
 def _konta(k):
     if k["rodzaj"] == "wspolny":
-        return [(x["id"], x.get("username", "?")) for x in _ig(k, WERSJA + "/me/assigned_instagram_accounts", fields="id,username").get("data", [])]
+        try:
+            konta = [(x["id"], x.get("username", "?")) for x in _ig(k, WERSJA + "/me/assigned_instagram_accounts", fields="id,username").get("data", [])]
+        except Blad:
+            konta = []
+        if konta:
+            return konta
+        # klucz z „Facebook login”: konto na Instagramie jest podpięte do strony na Facebooku
+        strony = _ig(k, WERSJA + "/me/accounts", fields="name,instagram_business_account{id,username}", limit=100).get("data", [])
+        konta = [(x["instagram_business_account"]["id"], x["instagram_business_account"].get("username", "?")) for x in strony if x.get("instagram_business_account")]
+        if strony and not konta:
+            raise Blad("klucz widzi stronę na Facebooku, ale nie jest do niej podłączony profesjonalny profil na Instagramie")
+        return konta
     d = _ig(k, WERSJA + "/me", fields="user_id,username")
     d = d["data"][0] if isinstance(d.get("data"), list) and d["data"] else d
     return [(str(d["user_id"]), d.get("username", "?"))] if d.get("user_id") else []

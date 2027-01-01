@@ -15,6 +15,7 @@ from urllib.parse import parse_qs, urlparse
 
 KLUCZ = "IGtestowy" + "x" * 60
 KLUCZ_WSPOLNY = "EAAtestowy" + "z" * 90
+KLUCZ_STRONY = "EAAstrona" + "s" * 90
 KONTA = {"kotek_77": "Kotek_77", "testkostka": "TestKostka", "lamacz99": "Lamacz99", "zrobiony5": "Zrobiony5", "burek": "Burek", "bro": "bro"}
 
 
@@ -52,9 +53,13 @@ class Serwer(BaseHTTPRequestHandler):
         u = urlparse(self.path)
         q = {a: b[0] for a, b in parse_qs(u.query).items()}
         wspolny = u.path.startswith("/fb/")
-        if q.get("access_token") != (KLUCZ_WSPOLNY if wspolny else KLUCZ):
+        if q.get("access_token") not in ((KLUCZ_WSPOLNY, KLUCZ_STRONY) if wspolny else (KLUCZ,)):
             return self._json({"error": {"message": "Invalid token " + q.get("access_token", ""), "code": 190}}, 400)
         cz = u.path.strip("/").split("/")[1:]
+        if cz[-1] == "assigned_instagram_accounts" and q["access_token"] == KLUCZ_STRONY:
+            return self._json({"error": {"message": "nonexisting field", "code": 100}}, 400)
+        if cz[-1] == "accounts":
+            return self._json({"data": [{"name": "Inna", "id": "8"}, {"name": "Studio", "id": "9", "instagram_business_account": {"id": "1", "username": "studio"}}]})
         if cz[-1] == "assigned_instagram_accounts":
             return self._json({"data": [{"id": "1", "username": "studio"}]})
         if cz[-1] == "me":
@@ -95,6 +100,7 @@ def main():
         assert m.zapisz_klucz(KLUCZ_WSPOLNY) == "studio" and m.wez_klucz()["rodzaj"] == "wspolny"
         k2 = m.zbierz(m.wez_klucz())
         assert [x["id"] for x in k1[0]] == [x["id"] for x in k2[0]] and len(k2[0]) == 72, "oba rodzaje klucza czytają to samo"
+        assert m.zapisz_klucz(KLUCZ_STRONY) == "studio" and len(m.zbierz(m.wez_klucz())[0]) == 72, "klucz przez stronę na Facebooku"
         tekst, nowych = m.jedno_czytanie()
         print(tekst)
         stan = json.load(open(m.STAN, encoding="utf-8"))
