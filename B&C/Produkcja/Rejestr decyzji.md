@@ -2762,6 +2762,17 @@ Gra: bc
 Gra: wspolne
 - **Co wysyła:** z naszego konta jeden rodzaj odpowiedzi, „You're on the list!” w kilku wersjach. Dostaje ją tylko osoba, która sama podała istniejący nick z Roblox i czeka w kolejce na kota.
 - **Hamulce (dobrał agent):** jedna odpowiedź na osobę na dobę, przerwy po 2–3,5 minuty, najwyżej 120 na dobę. Gdy Instagram odmówi, narzędzie przestaje.
-- **Zostaje człowiekowi:** pytania, pomyłki w nickach, oznaczone osoby, możliwe dane osobowe i usuwanie komentarzy.
+- **Rozszerzenie tego samego dnia (Karol: „insta jest całe twoje. Wyślij tym ludziom komentarz”):** narzędzie pisze też do osób, które są już w filmie („You're in Day N”). Na pytania i pomyłki w nickach agent odpisuje po przejrzeniu każdej treści.
+- **Zostaje człowiekowi:** możliwe dane osobowe i usuwanie komentarzy.
 - **Wyłączenie:** plik „Komentarze - zatrzymaj odpowiedzi” w folderze z filmami.
 - Uwaga agenta (D-114): **zgadzam się.** Odpowiedź jest prawdziwa, bo każda z tych osób jest na liście. Zmienię zdanie, jeśli Instagram ograniczy konto albo ludzie zaczną narzekać na powtarzalne teksty.
+
+### D-378 Instagram: filmy publikuje agent według harmonogramu z panelu
+✅ zatwierdzona · marketing · 2027-01-01 · źródło: Karol na czacie 1.01: „Okej insta jest całe twoje” · zdecydował: Karol 2027-01-01
+Gra: wspolne
+- **Co wychodzi samo:** na razie 13 gotowych filmów do niedzieli 3.01, z opisem, okładką, pierwszym komentarzem i oznaczeniem AI z panelu. Każdy następny film trafia na listę dopiero po tym, jak Karol go zobaczy.
+- **TikTok bez zmian:** wrzuca człowiek, bo zasady TikToka zabraniają własnych narzędzi do wrzucania na swoje konto.
+- **Czego tak nie zrobimy:** nie dodamy popularnej piosenki z biblioteki Instagrama i nie przypniemy komentarza.
+- **Wyłączenie:** plik „Instagram - zatrzymaj posty” w folderze z filmami.
+- Zmienia zasadę „publikuje człowiek” z [[00 Marketing]], tylko dla Instagrama.
+- Uwaga agenta (D-114): **zgadzam się.** Terminy przestaną zależeć od tego, czy ktoś ma czas. Zmienię zdanie, jeśli filmy wrzucone w ten sposób będą miały wyraźnie mniej wyświetleń niż wrzucane ręcznie.

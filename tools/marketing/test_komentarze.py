@@ -115,7 +115,7 @@ class Serwer(BaseHTTPRequestHandler):
 
 def probuj_odpowiadac(m):
     kom = m.jedno_czytanie(z_komentarzami=True)[2]
-    ma_isc = {"k10", "k3", "k11", "k15", "k22", "k23", "k18"}  # k21 za niepewny; k18: odpowiedź w wątku idzie pod główny komentarz
+    ma_isc = {"k17", "k10", "k3", "k11", "k15", "k22", "k23", "k18"}  # k21 za niepewny; k18: odpowiedź w wątku idzie pod główny komentarz
     p = m.plan(kom, {})
     assert {x["rodzic"] for x in p} == ma_isc, {x["rodzic"] for x in p} ^ ma_isc
     k15 = next(x for x in FILMY["m2"] if x["id"] == "k15")
@@ -130,12 +130,13 @@ def probuj_odpowiadac(m):
     assert m.odpowiadaj(najwyzej=1, czekaj=czekaj).startswith("wysłano tyle") and len(WYSLANE) == 1 and not przerwy
     assert "ODPISZE SIĘ SAMO" not in open(m.WYNIK, encoding="utf-8-sig").read().split("KOGO JESZCZE")[1]
     assert m.odpowiadaj(najwyzej=99, czekaj=czekaj).startswith("nie ma więcej")
-    assert {x[0] for x in WYSLANE} == ma_isc - {"k15", "k11"} and len(WYSLANE) == 5, WYSLANE
-    assert all(120 <= s <= 210 for s in przerwy) and len(przerwy) == 4, przerwy
+    assert {x[0] for x in WYSLANE} == ma_isc - {"k15", "k11"} and len(WYSLANE) == 6, WYSLANE
+    assert all(120 <= s <= 210 for s in przerwy) and len(przerwy) == 5, przerwy
+    assert WYSLANE[0][0] == "k17" and "Day 7" in WYSLANE[0][1], "najpierw osoby, które są w filmie"
     assert dict(WYSLANE)["k18"].startswith("@osoba_o ") and not any("@" in x for n, x in WYSLANE if n != "k18")
     assert all(a[1] != b[1] for a, b in zip(WYSLANE, WYSLANE[1:])), "dwa razy z rzędu ten sam tekst"
     assert "osoba_" not in open(m.WYSLANE, encoding="utf-8").read(), "nazwa konta z Instagrama w zapisie"
-    assert m.odpowiadaj(najwyzej=9, czekaj=czekaj).startswith("nie ma więcej") and len(WYSLANE) == 5, "druga odpowiedź do tej samej osoby"
+    assert m.odpowiadaj(najwyzej=9, czekaj=czekaj).startswith("nie ma więcej") and len(WYSLANE) == 6, "druga odpowiedź do tej samej osoby"
     FILMY["m2"] += [k(40, "Kotek_77 again pls", "osoba_a", 1), k(41, "Tajny_Kot8 pls", "osoba_y", 1), k(42, "Tajny_Kot9", "osoba_z", 1)]
     KONTA.update(tajny_kot8="Tajny_Kot8", tajny_kot9="Tajny_Kot9")
     ROBLOX_ZAJETY.append(1)
@@ -144,14 +145,18 @@ def probuj_odpowiadac(m):
         ROBLOX_ZAJETY.clear()
         ODMOWA.append(368)
     w = m.odpowiadaj(czekaj=odetkaj)  # Roblox chwilowo odmawia → próbuje dalej; Instagram odmawia → koniec
-    assert w.startswith("STOP, Instagram odmówił") and len(WYSLANE) == 5 and not os.path.exists(m.DZIALA), w
+    assert w.startswith("STOP, Instagram odmówił") and len(WYSLANE) == 6, w
     ODMOWA.clear()
     open(m.STOP, "w").close()
-    assert m.odpowiadaj(czekaj=czekaj).startswith("zatrzymane") and len(WYSLANE) == 5
+    assert m.odpowiadaj(czekaj=czekaj).startswith("zatrzymane") and len(WYSLANE) == 6
     os.remove(m.STOP)
-    assert m.odpowiadaj(najwyzej=99, czekaj=czekaj).startswith("nie ma więcej") and {x[0] for x in WYSLANE[5:]} == {"k41", "k42"}, "ta sama osoba dwa razy w ciągu doby"
-    open(m.DZIALA, "w").close()
-    assert "już działa" in m.odpowiadaj(czekaj=czekaj)
+    assert m.odpowiadaj(najwyzej=99, czekaj=czekaj).startswith("nie ma więcej") and {x[0] for x in WYSLANE[6:]} == {"k41", "k42"}, "ta sama osoba dwa razy w ciągu doby"
+    with open(m.RECZNE, "w", encoding="utf-8") as f:
+        json.dump({"k12": "Can you check?", "k14": "Name?", "k17": "drugi raz"}, f)
+    assert m.odpowiadaj(najwyzej=9, czekaj=czekaj).startswith("nie ma więcej") and WYSLANE[8:] == [("k12", "Can you check?"), ("k14", "Name?")], WYSLANE[8:]
+    drugi = m.zamek(m.DZIALA)
+    assert drugi and "już działa" in m.odpowiadaj(czekaj=czekaj)
+    drugi.close()
 
 
 def main():

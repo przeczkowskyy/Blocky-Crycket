@@ -6,6 +6,16 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2027-01-01 21:45 · Claude Code u Karola (marketing: Instagram publikuje się sam)
+- **Od Karola (czat, 1.01):** „Okej insta jest całe twoje. Wyślij tym ludziom komentarz”. Zapisane jako D-378 i dopisek do D-377.
+- **Nowe narzędzie:** `tools/marketing/publikuj_ig.py` bierze film, opis, okładkę, pierwszy komentarz i termin z harmonogramu w panelu, publikuje o czasie i wpisuje link do panelu. Wychodzą tylko filmy z listy zgody. Przed publikacją sprawdza, czy filmu nie ma już na koncie.
+- **Plan:** 13 filmów do niedzieli 3.01. Dwa dzisiejsze, które nie zdążyły wyjść, przesunięte: odcinek 6 serialu na 21:50, One Hit na 22:50.
+- **Lekcja z prawdziwych prób:** wgrywanie wprost z dysku odrzucało odcinek 6 (66 sekund) w każdej wersji, nawet jako plik 18 MB, a jego pierwsze 30 sekund przechodziło. Gdy Instagram sam pobiera film z adresu w internecie, przeszły filmy o długości 66 i 76 sekund. Narzędzie używa więc tylko tej drogi; pliki idą najpierw na konto Higgsfield, bez kosztu. Filmy powyżej 20 Mb/s dostają lżejszą kopię (Instagram przyjmuje do 25 Mb/s), oryginał zostaje.
+- **Odpowiedzi:** jako pierwsze dostają je osoby, które są już w Day 3 i Day 4, potem przejrzane odpowiedzi na pytania i pomyłki w nickach, na końcu kolejka.
+- **Sprawdzone liczby w filmach z weekendu:** 0,5% na najrzadszy przedmiot z kuźni i 2% na najrzadszego peta z Leśnego Jajka zgadzają się z danymi gry po dzisiejszej aktualizacji.
+- **TikTok:** druga część odcinka 3 (1.01, 14:14) wpisana do panelu, 251 wyświetleń po siedmiu godzinach. Lista do ręcznego wrzucania dotyczy teraz tylko TikToka.
+- **Pliki:** `tools/marketing/publikuj_ig.py`, `tools/marketing/test_publikuj_ig.py`, `tools/marketing/komentarze.py`, `tools/marketing/test_komentarze.py`, skill `marketing`, [[Rejestr decyzji]], [[00 Marketing]].
+
 ## 2027-01-01 21:20 · Claude Code u Karola (marketing: odpowiedzi na Instagramie wychodzą same, próba automatycznego postowania)
 - **Od Karola (czat, 1.01):** „Tak wysyłaj te odpowiedzi sam automatycznie. Czy skoro mamy takie API podpięcie, to czy możemy również automatycznie postować?”. Zapisane jako D-377.
 - **Odpowiadanie:** w kolejce było 95 osób. Pierwsza odpowiedź sprawdzona na Instagramie: jest pod właściwym komentarzem i nie jest ukryta. Reszta wychodzi po jednej co 2–3,5 minuty, dopóki działa sesja marketingu.

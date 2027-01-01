@@ -13,10 +13,11 @@ firmy), z „Facebook login” (strona na Facebooku połączona z Instagramem) a
 
 Co robi samo, a co człowiek:
 - „czytaj” tylko czyta
-- „odpowiadaj” (zgoda Karola, 1.01.2027) wysyła z naszego konta jeden rodzaj odpowiedzi: „jesteś na liście”, i tylko do osób,
-  które same podały istniejący nick z Roblox i naprawdę czekają w kolejce. Jedna odpowiedź na osobę na dobę, kilka wersji
-  tekstu, przerwy po 2–3,5 minuty, najwyżej 120 na dobę; przy pierwszym sprzeciwie Instagrama przestaje
-- wszystko inne (pytania, pomyłki w nickach, oznaczone osoby, możliwe dane osobowe, usuwanie) zostaje człowiekowi
+- „odpowiadaj” (zgoda Karola, 1.01.2027) wysyła z naszego konta dwa rodzaje odpowiedzi: „jesteś na liście” i „jesteś w Day N”,
+  tylko do osób, które same podały istniejący nick z Roblox. Jedna odpowiedź na osobę na dobę, kilka wersji tekstu, przerwy
+  po 2–3,5 minuty, najwyżej 120 na dobę; przy pierwszym sprzeciwie Instagrama przestaje
+- inne odpowiedzi (pytania, pomyłki w nickach) wychodzą dopiero wtedy, gdy ktoś je przejrzał i wpisał do reczne.json
+  ({numer komentarza: tekst}); możliwych danych osobowych narzędzie nie rusza, a usuwa tylko człowiek
 - stop: plik STOP.txt w folderze danych, czyli „Komentarze - zatrzymaj odpowiedzi.cmd” w folderze z filmami
 
 Prywatność (repo jest publiczne, a wśród widzów są dzieci):
@@ -52,6 +53,7 @@ KLUCZ = os.path.join(FOLDER, "klucz.json")
 STAN = os.path.join(FOLDER, "stan.json")
 WYNIK = os.path.join(FOLDER, "KOMENTARZE - do odpowiedzi.txt")
 WYSLANE = os.path.join(FOLDER, "wyslane.json")
+RECZNE = os.path.join(FOLDER, "reczne.json")
 STOP = os.path.join(FOLDER, "STOP.txt")
 DZIALA = os.path.join(FOLDER, "odpowiada.txt")
 NICKI = os.path.join(DANE, "seria_kot_nicki")
@@ -63,6 +65,7 @@ ZNOWU = "We see you! You're on the list 🐱"
 WERSJE = {NA_LISCIE: [NA_LISCIE, "Got it, you're on the list 🐱", "Added you to the list! 🐱", "Your username is on the list now 🐱", "Yep, you're on the list! 🐱"],
           ZNOWU: [ZNOWU, "Not forgotten, you're on the list 🐱", "You're already on the list, promise 🐱", "Yes! You're on the list 🐱"]}
 ZROBIONY = "You're in Day %s 🐱 Look closely!"
+WERSJE_ZROBIONY = [ZROBIONY, "Look closely, you're in Day %s 🐱", "Your cat is in Day %s 🐱 Did you spot it?", "You made it into Day %s 🐱 Look closely!"]
 BRAK_KONTA = "I can't find that username on Roblox 😭 Can you check the spelling?"
 O_GRE = "It's CatCraftia on Roblox 🐱 (16+ for now)"
 CZY_NICK = "Is that your Roblox username? 🐱"
@@ -158,6 +161,24 @@ def _zapisz(plik, dane):
     with open(plik + ".tmp", "w", encoding="utf-8") as f:
         json.dump(dane, f, ensure_ascii=False, indent=1)
     os.replace(plik + ".tmp", plik)
+
+
+def zamek(plik):
+    """Jedno narzędzie naraz. Zwraca uchwyt albo None, gdy działa drugie; system zwalnia zamek nawet po zabiciu procesu."""
+    os.makedirs(os.path.dirname(plik), exist_ok=True)
+    f = open(plik, "a+")
+    try:
+        if os.name == "nt":
+            import msvcrt
+            f.seek(0)
+            msvcrt.locking(f.fileno(), msvcrt.LK_NBLCK, 1)
+        else:
+            import fcntl
+            fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except OSError:
+        f.close()
+        return None
+    return f
 
 
 def _teraz():
@@ -366,9 +387,15 @@ def opracuj(kom, stan):
             k["odp"] = ""
         slow = len(set(re.findall(r"\w+", k["tekst"].lower())))
         pewny = k["nick"] in {konta.get(n.lower()) for n in k["pewne"]} or slow <= 3 or "username" in k["tekst"].lower()
-        k["samo"] = bool(k["odp"] in WERSJE and not k["uwaga"] and "@" not in k["tekst"] and (pewny if k["nick"] else znany))
+        k["samo"] = bool(_wersje(k["odp"]) and not k["uwaga"] and "@" not in k["tekst"] and (pewny if k["nick"] else znany))
     stan["widziane"] = sorted(widziane | {k["id"] for k in kom})
     return kom, gotowe
+
+
+def _wersje(odp):
+    """Wersje tekstu odpowiedzi, którą narzędzie może wysłać samo; pusta lista = zostaje człowiekowi."""
+    dzien = re.fullmatch(re.escape(ZROBIONY).replace("%s", r"(\d+)"), odp)
+    return [w % dzien.group(1) for w in WERSJE_ZROBIONY] if dzien else WERSJE.get(odp, [])
 
 
 def _temu(s):
@@ -447,11 +474,16 @@ def jedno_czytanie(filmow=30, z_komentarzami=False):
 # ------------------------------------------------------------------ odpowiadanie
 
 def plan(kom, wyslane):
-    """Komentarze, na które można teraz odpisać samemu, od najnowszego; najwyżej jeden na osobę na dobę."""
+    """Komentarze, na które można teraz odpisać samemu: najpierw osoby z filmów, potem teksty przejrzane, potem kolejka od
+    najnowszych; najwyżej jeden na osobę na dobę."""
+    reczne = _czytaj(RECZNE, {})
+    gotowe = [dict(k, tekst_reczny=reczne[k["id"]]) for k in kom if k["id"] in reczne and k["id"] not in wyslane and not k["odpowiedziane"]]
     doba = (_teraz() - dt.timedelta(hours=20)).isoformat()
     byly = {w["osoba"] for w in wyslane.values() if w["kiedy"] > doba}
-    return [k for k in _po_jednym([k for k in reversed(kom) if not k["odpowiedziane"] and k["odp"]])
-            if k["samo"] and k["id"] not in wyslane and k["osoba"] not in byly]
+    byly |= {k["osoba"] for k in gotowe}
+    z = [k for k in _po_jednym([k for k in reversed(kom) if not k["odpowiedziane"] and k["odp"]])
+         if k["samo"] and k["id"] not in wyslane and k["osoba"] not in byly]
+    return [k for k in z if k["odp"] not in WERSJE] + gotowe + [k for k in z if k["odp"] in WERSJE]
 
 
 def _juz_odpisane(klucz, k):
@@ -469,7 +501,7 @@ def odpisz(klucz, k, wyslane):
             wyslane[k["id"]] = dict(zapis, co="pominięte, już odpisane")
             return None
         ostatnie = [w.get("co") for w in list(wyslane.values())[-2:]]
-        tresc = random.choice([t for t in WERSJE[k["odp"]] if t not in ostatnie])
+        tresc = k.get("tekst_reczny") or random.choice([t for t in _wersje(k["odp"]) if t not in ostatnie])
         if k["w_watku"]:  # Instagram przyjmuje odpowiedzi tylko pod głównym komentarzem, więc wskazujemy osobę
             tresc = "@%s %s" % (k["konto"], tresc)
         nr = _wyslij(klucz, "%s/%s/replies" % (WERSJA, k["rodzic"]), message=tresc).get("id")
@@ -484,7 +516,8 @@ def odpisz(klucz, k, wyslane):
 
 def odpowiadaj(co=10, najwyzej=None, czekaj=time.sleep):
     """Pętla: co `co` minut czyta, a między czytaniami odpisuje po jednej osobie. Zwraca powód zakończenia."""
-    if os.path.exists(DZIALA) and time.time() - os.path.getmtime(DZIALA) < 600:
+    zamkniete = zamek(DZIALA)
+    if not zamkniete:
         return "odpowiadanie już działa w innym oknie"
     def mow(t):
         print("%s %s" % (dt.datetime.now().strftime("%H:%M"), t), flush=True)
@@ -493,8 +526,6 @@ def odpowiadaj(co=10, najwyzej=None, czekaj=time.sleep):
         while True:
             if os.path.exists(STOP):
                 return "zatrzymane plikiem STOP.txt; wysłano %d" % razem
-            with open(DZIALA, "w") as f:
-                f.write("odpowiada")
             wyslane = _czytaj(WYSLANE, {})
             if not os.path.exists(WYSLANE):
                 _zapisz(WYSLANE, wyslane)
@@ -510,7 +541,7 @@ def odpowiadaj(co=10, najwyzej=None, czekaj=time.sleep):
                     _zapisz(WYSLANE, wyslane)
                     if tresc:
                         razem += 1
-                        mow("wysłane (%d): %s → %s" % (razem, kolej[0]["znany"], tresc))
+                        mow("wysłane (%d): %s → %s" % (razem, kolej[0]["znany"] or "bez nicku", tresc))
                         if najwyzej and razem >= najwyzej:
                             return "wysłano tyle, ile było trzeba: %d" % razem
                     else:
@@ -527,8 +558,7 @@ def odpowiadaj(co=10, najwyzej=None, czekaj=time.sleep):
                 mow("%s, próbuję dalej" % e)
             czekaj(random.uniform(*PRZERWA))
     finally:
-        if os.path.exists(DZIALA):
-            os.remove(DZIALA)
+        zamkniete.close()
 
 
 def main():
@@ -541,7 +571,7 @@ def main():
     c = sub.add_parser("czytaj", help="przeczytaj komentarze pod ostatnimi filmami")
     c.add_argument("--filmow", type=int, default=30)
     c.add_argument("--co", type=int, metavar="MINUT", help="powtarzaj co tyle minut (najmniej 5)")
-    o = sub.add_parser("odpowiadaj", help="czytaj i samo odpisuj „jesteś na liście” osobom z kolejki")
+    o = sub.add_parser("odpowiadaj", help="czytaj i samo odpisuj osobom z kolejki i z filmów")
     o.add_argument("--probnie", action="store_true", help="tylko pokaż, komu i co by wysłało")
     o.add_argument("--najwyzej", type=int, metavar="N", help="wyślij najwyżej tyle i skończ")
     a = ap.parse_args()
@@ -554,7 +584,7 @@ def main():
             if a.probnie:
                 p = plan(jedno_czytanie(z_komentarzami=True)[2], _czytaj(WYSLANE, {}))
                 for k in p:
-                    print("%s%s ← „%s” → %s" % ("[w wątku] " if k["w_watku"] else "", k["znany"], _skrot(k["tekst"], 80), k["odp"]))
+                    print("%s%s ← „%s” → %s" % ("[w wątku] " if k["w_watku"] else "", k["znany"], _skrot(k["tekst"], 80), k.get("tekst_reczny") or k["odp"]))
                 print("Razem: %d. Nic nie wysłano." % len(p))
                 return 0
             powod = odpowiadaj(najwyzej=a.najwyzej)
