@@ -16,7 +16,9 @@ from urllib.parse import parse_qs, urlparse
 KLUCZ = "IGtestowy" + "x" * 60
 KLUCZ_WSPOLNY = "EAAtestowy" + "z" * 90
 KLUCZ_STRONY = "EAAstrona" + "s" * 90
-KONTA = {"kotek_77": "Kotek_77", "testkostka": "TestKostka", "lamacz99": "Lamacz99", "zrobiony5": "Zrobiony5", "burek": "Burek", "bro": "bro"}
+KLUCZ_NOWEJ_STRONY = "EAAnowa" + "n" * 90
+KLUCZ_BEZ_KONTA = "EAAbez" + "b" * 90
+KONTA = {"kotek_77": "Kotek_77", "testkostka": "TestKostka", "lamacz99": "Lamacz99", "zrobiony5": "Zrobiony5", "burek": "Burek", "bro": "bro", "pls": "pls", "plssss": "plssss", "uhhh": "UHHH", "malykotek": "MalyKotek", "pijany": "Pijany", "cicha_mysz9": "Cicha_Mysz9", "wrong": "wrong", "nocny_kot3": "Nocny_Kot3", "osoba_s": "osoba_s", "k1234567890": "K1234567890"}
 
 
 def t(minut):
@@ -25,7 +27,7 @@ def t(minut):
 
 def k(i, tekst, kto, minut, odp=()):
     return {"id": "k%d" % i, "text": tekst, "timestamp": t(minut), "username": kto, "from": {"id": "id_" + kto},
-            "replies": {"data": [{"id": "r%d%s" % (i, o), "username": o} for o in odp]}}
+            "replies": {"data": [dict(zip(("username", "text"), o if isinstance(o, tuple) else (o, "ok")), id="r%d%d" % (i, n), timestamp=t(minut - 1 - n / 60)) for n, o in enumerate(odp)]}}
 
 
 FILMY = {
@@ -34,7 +36,11 @@ FILMY = {
     "m2": [k(10, "Aww man im not there :[", "osoba_a", 50), k(11, "Can you add me my username TestKostka can I have a rpg", "osoba_c", 30),
            k(12, "Yo, do NieMaTakiego8 rq", "osoba_d", 20), k(13, "cool game bro", "osoba_e", 10), k(14, "where is mine??", "osoba_f", 9),
            k(15, "Burek", "osoba_g", 8), k(16, "my number is 600 700 800 call me", "osoba_h", 7), k(17, "ZROBIONY5 pls", "osoba_i", 6),
-           k(18, "thanks for watching", "studio", 5), k(19, "67", "osoba_j", 4)] + [k(100 + n, "wow", "tlum%d" % n, 2000 + n) for n in range(60)],
+           k(18, "thanks for watching", "studio", 5, [("osoba_o", "@studio Cicha_Mysz9")]), k(19, "67", "osoba_j", 4),
+           k(20, "Me plssss", "osoba_k", 3), k(21, "Can you do uhhh malykotek please?", "osoba_l", 3), k(22, "* Pijany\n" * 90, "osoba_m", 3),
+           k(23, "Me K1234567890", "osoba_n", 3),
+           k(24, "You got my shirt wrong", "osoba_p", 30, ["studio", ("osoba_p", "Btw game name?")]),
+           k(25, "Me @burek", "osoba_r", 2), k(26, "nice", "osoba_s", 2, [("osoba_t", "@osoba_s Nocny_Kot3 next pls")])] + [k(100 + n, "wow", "tlum%d" % n, 2000 + n) for n in range(60)],
 }
 
 
@@ -53,11 +59,20 @@ class Serwer(BaseHTTPRequestHandler):
         u = urlparse(self.path)
         q = {a: b[0] for a, b in parse_qs(u.query).items()}
         wspolny = u.path.startswith("/fb/")
-        if q.get("access_token") not in ((KLUCZ_WSPOLNY, KLUCZ_STRONY) if wspolny else (KLUCZ,)):
+        if q.get("access_token") not in ((KLUCZ_WSPOLNY, KLUCZ_STRONY, KLUCZ_NOWEJ_STRONY, KLUCZ_BEZ_KONTA) if wspolny else (KLUCZ,)):
             return self._json({"error": {"message": "Invalid token " + q.get("access_token", ""), "code": 190}}, 400)
         cz = u.path.strip("/").split("/")[1:]
-        if cz[-1] == "assigned_instagram_accounts" and q["access_token"] == KLUCZ_STRONY:
+        if cz[-1] == "assigned_instagram_accounts" and q["access_token"] != KLUCZ_WSPOLNY:
             return self._json({"error": {"message": "nonexisting field", "code": 100}}, 400)
+        if cz[-1] == "debug_token":
+            cel = {"target_ids": ["1"]} if q["access_token"] == KLUCZ_NOWEJ_STRONY else {}
+            return self._json({"data": {"granular_scopes": [{"scope": "pages_show_list", "target_ids": ["9"]}, dict(cel, scope="instagram_manage_comments")]}})
+        if cz[-1] == "1":
+            return self._json({"id": "1", "username": "studio"})
+        if cz[-1] == "accounts" and q["access_token"] == KLUCZ_NOWEJ_STRONY:
+            return self._json({"data": []})
+        if cz[-1] == "accounts" and q["access_token"] == KLUCZ_BEZ_KONTA:
+            return self._json({"data": [{"name": "Inna", "id": "8"}]})
         if cz[-1] == "accounts":
             return self._json({"data": [{"name": "Inna", "id": "8"}, {"name": "Studio", "id": "9", "instagram_business_account": {"id": "1", "username": "studio"}}]})
         if cz[-1] == "assigned_instagram_accounts":
@@ -99,15 +114,21 @@ def main():
         k1 = m.zbierz(m.wez_klucz())
         assert m.zapisz_klucz(KLUCZ_WSPOLNY) == "studio" and m.wez_klucz()["rodzaj"] == "wspolny"
         k2 = m.zbierz(m.wez_klucz())
-        assert [x["id"] for x in k1[0]] == [x["id"] for x in k2[0]] and len(k2[0]) == 72, "oba rodzaje klucza czytają to samo"
-        assert m.zapisz_klucz(KLUCZ_STRONY) == "studio" and len(m.zbierz(m.wez_klucz())[0]) == 72, "klucz przez stronę na Facebooku"
+        assert [x["id"] for x in k1[0]] == [x["id"] for x in k2[0]] and len(k2[0]) == 82, "oba rodzaje klucza czytają to samo"
+        assert m.zapisz_klucz(KLUCZ_STRONY) == "studio" and len(m.zbierz(m.wez_klucz())[0]) == 82, "klucz przez stronę na Facebooku"
+        assert m.zapisz_klucz(KLUCZ_NOWEJ_STRONY) == "studio" and len(m.zbierz(m.wez_klucz())[0]) == 82, "strona, której nie ma na liście"
+        try:
+            m.zapisz_klucz(KLUCZ_BEZ_KONTA)
+            raise AssertionError("klucz bez Instagrama przeszedł")
+        except m.Blad as e:
+            assert "tylko: Inna" in str(e), e
         tekst, nowych = m.jedno_czytanie()
         print(tekst)
         stan = json.load(open(m.STAN, encoding="utf-8"))
         calosc = json.dumps(stan) + tekst
-        assert "osoba_" not in calosc and "id_osoba" not in calosc, "nazwa konta z Instagrama w zapisie"
-        assert nowych == 72, nowych
-        assert set(stan["nicki"]) == {"Kotek_77", "Lamacz99", "TestKostka", "Burek", "Zrobiony5"}, set(stan["nicki"])
+        assert "osoba_" not in calosc.replace("@osoba_s Nocny", "") and "id_osoba" not in calosc, "nazwa konta z Instagrama w zapisie"
+        assert nowych == 82, nowych
+        assert set(stan["nicki"]) == {"Kotek_77", "Lamacz99", "TestKostka", "Burek", "Zrobiony5", "MalyKotek", "Pijany", "Cicha_Mysz9", "Nocny_Kot3", "K1234567890"}, set(stan["nicki"])
 
         def odp(fragment):
             return tekst.split("„" + fragment)[1].split("odpisz: ")[1].split("\n")[0]
@@ -115,6 +136,11 @@ def main():
         assert odp("Can you add me") == m.NA_LISCIE and odp("Burek") == m.NA_LISCIE
         assert odp("Yo, do Nie") == m.BRAK_KONTA and odp("where is mine") == m.BEZ_NICKA
         assert odp("ZROBIONY5") == m.ZROBIONY % "7"
+        assert odp("Me plssss") == m.BEZ_NICKA and odp("Can you do uhhh") == m.NA_LISCIE and odp("Me K1234567890") == m.NA_LISCIE
+        assert odp("Btw game name?") == m.O_GRE and odp("Cicha_Mysz9") == m.NA_LISCIE and "You got my shirt" not in tekst
+        assert odp("Me @burek") == m.CZY_NICK and "nick: Nocny_Kot3" in tekst
+        assert "* Pijany" in tekst and tekst.count("Pijany") < 30, "długi komentarz ma być skrócony"
+        assert tekst.index("ZROBIONY5 pls") < tekst.index("Burek"), "najpierw osoby, które już są w filmie"
         assert "NAJPIERW TO\n- „my number" in tekst and "Plllls" not in tekst and "thanks for" not in tekst
         kol = tekst.split("KOGO JESZCZE")[1]
         assert kol.index("Kotek_77") < kol.index("Lamacz99") < kol.index("TestKostka") and "prosi 2 razy" in kol and "Zrobiony5" not in kol.split("=====")[0]

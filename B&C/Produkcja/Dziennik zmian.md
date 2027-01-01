@@ -6,12 +6,20 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2027-01-01 16:30 · Claude Code u Karola (marketing: komentarze z Instagrama czytają się same)
+- **Działa na prawdziwym koncie:** Karol założył aplikację w Meta i dał klucz (ważny do 2.03.2027). Narzędzie przeczytało 160 komentarzy i odpowiedzi pod 18 filmami; 143 nie miały naszej odpowiedzi.
+- **Kolejka do serii „Day N”:** 90 osób czeka na kota, dotąd na liście było 14. Przy 10 osobach na film to dziewięć filmów, a każdy nowy film dokłada następne prośby. Propozycja agenta: 10 osób z własnym ujęciem i ok. 20 następnych z podpisami we wspólnym kadrze. Decyduje Karol.
+- **Poprawki narzędzia:** czyta też odpowiedzi pod naszym komentarzem (tam były nowe nicki i pytanie o nazwę gry), daje jedną odpowiedź na osobę, nie myli „plssss” z nickiem, a przy „@nazwa” najpierw każe zapytać. Obsługuje strony na Facebooku, których Meta nie pokazuje na liście.
+- **Co niesie komentarze:** Day 2, 3 i 4 zebrały 60, 78 i 35 komentarzy (Day 4 po dwóch i pół godziny), a pozostałe filmy po 0–3.
+- **Publikacje na Instagramie** (Day 3, Day 4 i odcinek 3 Pawła w dwóch częściach) wpisane do panelu z linkami.
+- **Pliki:** `tools/marketing/komentarze.py`, `tools/marketing/test_komentarze.py`, skill `marketing`, [[Zadania]]. Nicki i komentarze zostają poza repozytorium.
+
 ## 2027-01-01 15:30 · Claude Code u Karola (marketing: automatyczne czytanie komentarzy)
 - **Od Karola (czat, 1.01):** „Musimy mieć większą kontrolę nad komentarzami. Trzeba je automatycznie czytać jakoś”. Dwie osoby prosiły o kota już dzień wcześniej i zostały przeoczone.
 - **Nowe narzędzie:** `tools/marketing/komentarze.py` czyta komentarze pod naszymi filmami na Instagramie, wyłapuje nicki, sprawdza je w Roblox, podpowiada odpowiedzi i układa listę osób w kolejności próśb. Osobno pokazuje komentarze, w których dziecko mogło podać dane, żeby je usunąć.
 - **Zasady:** narzędzie tylko czyta. Odpowiada i usuwa człowiek. Klucz i komentarze leżą poza repozytorium, a nazw kont z Instagrama nie zapisujemy.
 - **Sprawdzone:** próba na udawanym Instagramie i dwanaście prawdziwych komentarzy ze zrzutów; wszystkie istniejące nicki rozpoznane.
-- **Niesprawdzone:** prawdziwy Instagram, bo brakuje klucza od Karola. Według dokumentacji Meta do własnego konta nie trzeba weryfikacji aplikacji. Nowe aplikacje w Meta wymagają darmowego portfolio firmy („Unified login”); narzędzie obsługuje oba rodzaje klucza.
+- **Niesprawdzone w chwili wpisu (działa od 16:30, wpis wyżej):** prawdziwy Instagram, bo brakuje klucza od Karola. Według dokumentacji Meta do własnego konta nie trzeba weryfikacji aplikacji. Nowe aplikacje w Meta wymagają darmowego portfolio firmy („Unified login”); narzędzie obsługuje oba rodzaje klucza.
 - **TikTok:** oficjalny dostęp do komentarzy znaleźliśmy tylko dla badaczy, więc tam dalej czyta człowiek.
 - **Pliki:** `tools/marketing/komentarze.py`, `tools/marketing/test_komentarze.py`, skill `marketing`, [[Zadania]].
 

@@ -17,6 +17,7 @@ Prywatność (repo jest publiczne, a wśród widzów są dzieci):
 - zapisujemy wyłącznie nick z Roblox, który ktoś sam podał, i to, kiedy o niego poprosił
 """
 import argparse
+import concurrent.futures
 import datetime as dt
 import getpass
 import glob
@@ -46,6 +47,8 @@ NA_LISCIE = "You're on the list! 🐱"
 ZNOWU = "We see you! You're on the list 🐱"
 ZROBIONY = "You're in Day %s 🐱 Look closely!"
 BRAK_KONTA = "I can't find that username on Roblox 😭 Can you check the spelling?"
+O_GRE = "It's CatCraftia on Roblox 🐱 (16+ for now)"
+CZY_NICK = "Is that your Roblox username? 🐱"
 BEZ_NICKA = "What's your Roblox username? 🐱"
 
 # zwykłe słowa, które też bywają kontami w Roblox
@@ -54,10 +57,21 @@ me my mine pls please plz yo bro bruh sis hey hello hii hi omg lol lmao wow cool
 add do turn into cat cats next one now when where wheres what whats who how why yes no ok okay user username name is its im
 i'm am in on of to at be so too add ask asking game roblox blox insta tiktok video film part rq rn fr ong ngl tbh him her his
 she he they them we us our there here man dude guy guys girl boy someone everyone anyone more again still wait want need get
-got give head hair shirt evil larry first second third real fake""".split())
+got give head hair shirt evil larry first second third real fake uh um hm ah aw haha all any yay finally thanks thank watching video amazing awesome
+beautiful funny perfect followed follow next also then much very really cute lovely part hope never always picked pick wrong right find found btw head guess favorite""".split())
+
+
+def _zwin(s):
+    """„Plsssss” i „meeee” to dalej „pls” i „me”."""
+    return re.sub(r"(.)\1+", r"\1", s.lower())
+
+
+ZWINIETE = {_zwin(s) for s in SLOWA}
 WSKAZUJE = {"user", "username", "name", "me", "do", "add", "for", "is", "im", "turn", "make", "try"}
 TOKEN = re.compile(r"(?<![A-Za-z0-9_@.#/])@?([A-Za-z0-9_]{3,20})(?![A-Za-z0-9_])")
-DANE_OSOBOWE = re.compile(r"(\+?\d[\d \-]{8,}\d)|([\w.+-]+@[\w-]+\.\w{2,})|\b(years? old|my school|my address|i live (in|at)|my phone|my number)\b", re.I)
+DANE_OSOBOWE = re.compile(r"(?<!\w)(\+?\d[\d \-]{8,}\d)|([\w.+-]+@[\w-]+\.\w{2,})|\b(years? old|my school|my address|i live (in|at)|my phone|my number)\b", re.I)
+PYTA_O_GRE = re.compile(r"(?i)((what|which|whats|what's|wich).{0,12}\bgame\b|\bgame.{0,6}(name|called|link)|name of (the|this) game|link (to|of) (the|this) game)")
+SAMO_MNIE = re.compile(r"(?i)\W*((pl+e*a*s+e*|yo|ok)\W+)*me+(\W+(pl+e*a*s+e*|too|next))*\W*")
 SZUKA = re.compile(r"(not there|where('?s| is)? (mine|me|am i)|where am i|you forgot|forgot me|me next|can i be|do me|add me|make me|turn me|pls me|im not|i'm not)", re.I)
 
 
@@ -162,6 +176,12 @@ def _konta(k):
         # klucz z „Facebook login”: konto na Instagramie jest podpięte do strony na Facebooku
         strony = _ig(k, WERSJA + "/me/accounts", fields="name,instagram_business_account{id,username}", limit=100).get("data", [])
         konta = [(x["instagram_business_account"]["id"], x["instagram_business_account"].get("username", "?")) for x in strony if x.get("instagram_business_account")]
+        if konta:
+            return konta
+        # nowsze strony nie trafiają na listę „accounts”; wtedy numery kont z Instagrama są w opisie samego klucza
+        zakresy = _ig(k, WERSJA + "/debug_token", input_token=k["klucz"]).get("data", {}).get("granular_scopes", [])
+        for nr in [i for z in zakresy if z.get("scope") == "instagram_manage_comments" for i in z.get("target_ids", [])]:
+            konta.append((str(nr), _ig(k, WERSJA + "/" + str(nr), fields="username").get("username", "?")))
         if strony and not konta:
             raise Blad("klucz widzi na Facebooku tylko: %s, a do żadnej z tych stron nie jest podłączony profesjonalny profil na Instagramie; "
                        "przy wydawaniu klucza trzeba zaznaczyć stronę połączoną z Instagramem" % ", ".join(x.get("name", "?") for x in strony))
@@ -194,8 +214,11 @@ def kandydaci(tekst):
     """Słowa, które mogą być nickiem: (pewne, możliwe)."""
     pewne, mozliwe = [], []
     slowa = list(TOKEN.finditer(tekst))
+    obce = {m.group(1).lower() for m in slowa if not m.group(0).startswith("@") and _zwin(m.group(1)) not in ZWINIETE}
     for i, m in enumerate(slowa):
         s = m.group(1)
+        if m.group(0).startswith("@"):  # to może być znajomy z Instagrama, więc najpierw pytamy
+            continue
         if s.isdigit() or s.startswith("_") or s.endswith("_") or s.count("_") > 1:
             continue
         if re.search(r"\d|_", s) or re.search(r"[a-z][A-Z]", s):
@@ -203,9 +226,9 @@ def kandydaci(tekst):
                 pewne.append(s)
             continue
         poprz = re.findall(r"[A-Za-z']+", tekst[:m.start()])
-        if s.lower() in SLOWA or len(s) < 4:
+        if _zwin(s) in ZWINIETE or len(s) < 4:
             continue
-        if len(slowa) == 1 or (poprz and poprz[-1].lower() in WSKAZUJE):
+        if len(obce) == 1 or (poprz and poprz[-1].lower() in WSKAZUJE):
             mozliwe.append(s)
     return pewne, mozliwe
 
@@ -235,22 +258,32 @@ def zrobieni():
 
 def zbierz(klucz, filmow=30):
     nasz = klucz["nazwa"].lower()
-    kom = []
-    filmy = []
+    kom, filmy, czytac = [], [], []
     for m in _strony(klucz, "%s/%s/media" % (WERSJA, klucz["konto"]), najwyzej=1, fields="id,caption,timestamp,permalink,comments_count", limit=filmow):
         podpis = (m.get("caption") or "bez podpisu").split("\n")[0][:60]
         filmy.append({"podpis": podpis, "ile": m.get("comments_count", 0)})
         if not m.get("comments_count"):
             continue
-        for k in _strony(klucz, "%s/%s/comments" % (WERSJA, m["id"]), limit=50,
-                         fields="id,text,timestamp,username,from,replies{id,username,timestamp}"):
-            autor = (k.get("username") or (k.get("from") or {}).get("username") or "").lower()
-            if autor and autor == nasz:
-                continue
-            odp = [(r.get("username") or "").lower() for r in (k.get("replies") or {}).get("data", [])]
-            kom.append({"id": k["id"], "film": podpis, "link": m.get("permalink", ""), "tekst": (k.get("text") or "").strip(),
-                        "kiedy": k["timestamp"], "odpowiedziane": nasz in odp,
-                        "osoba": str((k.get("from") or {}).get("id") or autor or k["id"])})
+        czytac.append((m["id"], podpis, m.get("permalink", "")))
+
+    def film(co):
+        nr, podpis, link = co
+        w = []
+        for k in _strony(klucz, "%s/%s/comments" % (WERSJA, nr), limit=50,
+                         fields="id,text,timestamp,username,from,replies{id,text,username,timestamp,from}"):
+            watek = [k] + sorted((k.get("replies") or {}).get("data", []), key=lambda r: r.get("timestamp", ""))
+            kto = [(x.get("username") or (x.get("from") or {}).get("username") or "").lower() for x in watek]
+            for i, x in enumerate(watek):  # odpowiedzi w wątku też czytamy: ludzie podają nicki pod naszym komentarzem
+                if kto[i] == nasz and nasz:
+                    continue
+                w.append({"id": x["id"], "film": podpis, "link": link, "tekst": re.sub(r"(?i)^(@%s\s*)+" % re.escape(nasz), "", (x.get("text") or "").strip()),
+                          "kiedy": x.get("timestamp") or k["timestamp"], "odpowiedziane": nasz in kto[i + 1:], "w_watku": i > 0,
+                          "osoba": str(kto[i] or (x.get("from") or {}).get("id") or x["id"])})
+        return w
+
+    with concurrent.futures.ThreadPoolExecutor(6) as p:
+        for w in p.map(film, czytac):
+            kom += w
     return kom, filmy
 
 
@@ -279,15 +312,19 @@ def opracuj(kom, stan):
         znany = k["nick"] or osoby.get(k["osoba"])
         k["znany"] = znany
         k["uwaga"] = "SPRAWDŹ: może zawierać dane osobowe; jeśli tak, usuń komentarz" if DANE_OSOBOWE.search(k["tekst"]) else ""
-        if k["nick"]:
+        if PYTA_O_GRE.search(k["tekst"]) and not k["nick"]:
+            k["odp"] = O_GRE
+        elif k["nick"]:
             d = gotowe.get(k["nick"].lower())
             k["odp"] = ZROBIONY % d if d else (ZNOWU if len(nicki[k["nick"]]["prosby"]) > 1 else NA_LISCIE)
-        elif SZUKA.search(k["tekst"]) and znany:
+        elif (SZUKA.search(k["tekst"]) or SAMO_MNIE.fullmatch(k["tekst"])) and znany:
             d = gotowe.get(znany.lower())
             k["odp"] = ZROBIONY % d if d else ZNOWU
         elif k["pewne"] or (k["mozliwe"] and (SZUKA.search(k["tekst"]) or "username" in k["tekst"].lower())):
             k["odp"] = BRAK_KONTA
-        elif SZUKA.search(k["tekst"]):
+        elif not k["w_watku"] and re.search(r"(^|\s)@[A-Za-z0-9_]{3,20}(?![\w.])", k["tekst"]):
+            k["odp"] = CZY_NICK
+        elif SZUKA.search(k["tekst"]) or SAMO_MNIE.fullmatch(k["tekst"]):
             k["odp"] = BEZ_NICKA
         else:
             k["odp"] = ""
@@ -300,6 +337,25 @@ def _temu(s):
     return "%d min temu" % m if m < 60 else "%d godz. temu" % (m // 60) if m < 2880 else "%d dni temu" % (m // 1440)
 
 
+def _skrot(s, ile=110):
+    s = " ".join(s.split())
+    return s if len(s) <= ile else s[:ile].rstrip() + "…"
+
+
+def _po_jednym(kom):
+    """Jedna odpowiedź na osobę: zostaje jej najnowszy komentarz. `kom` od najnowszego."""
+    byly, w = {}, []
+    for k in kom:
+        kto = (k["znany"] or k["osoba"]).lower()
+        if kto in byly:
+            byly[kto]["razem"] += 1
+            continue
+        byly[kto] = k
+        k["razem"] = 1
+        w.append(k)
+    return w
+
+
 def raport(kom, gotowe, stan, filmy):
     l = ["KOMENTARZE Z INSTAGRAMA — stan %s" % dt.datetime.now().strftime("%d.%m.%Y, %H:%M"), ""]
     czekaja = [k for k in kom if not k["odpowiedziane"]]
@@ -308,12 +364,13 @@ def raport(kom, gotowe, stan, filmy):
     pilne = [k for k in czekaja if k["uwaga"]]
     if pilne:
         l += ["", "=" * 60, "NAJPIERW TO"]
-        l += ["- „%s” (%s, %s)\n  %s" % (k["tekst"], k["film"], _temu(k["kiedy"]), k["uwaga"]) for k in pilne]
-    l += ["", "=" * 60, "DO ODPOWIEDZI (od najnowszego)"]
-    z = [k for k in reversed(czekaja) if k["odp"] and not k["uwaga"]]
+        l += ["- „%s” (%s, %s)\n  %s" % (_skrot(k["tekst"]), k["film"], _temu(k["kiedy"]), k["uwaga"]) for k in pilne]
+    z = _po_jednym([k for k in reversed(czekaja) if k["odp"] and not k["uwaga"]])
+    z.sort(key=lambda k: (k["odp"] != O_GRE, not k["odp"].startswith(ZROBIONY[:12])))  # pytania o grę, potem ci, którzy są już w filmie
+    l += ["", "=" * 60, "DO ODPOWIEDZI (%d osób, jedna odpowiedź na osobę; najpierw pytania o grę i ci, którzy są już w filmie)" % len(z)]
     for k in z:
-        l += ["", "%s „%s”" % ("[NOWY]" if k["nowy"] else "[ ]", k["tekst"]),
-              "  pod: %s · %s%s" % (k["film"], _temu(k["kiedy"]), " · nick: " + k["znany"] if k["znany"] else ""),
+        l += ["", "%s „%s”" % ("[NOWY]" if k["nowy"] else "[ ]", _skrot(k["tekst"])),
+              "  pod: %s%s · %s%s" % (k["film"], " (w odpowiedziach)" if k["w_watku"] else "", _temu(k["kiedy"]), (" · nick: " + k["znany"] if k["znany"] else "") + (" · komentarzy: %d" % k["razem"] if k["razem"] > 1 else "")),
               "  odpisz: %s" % k["odp"]]
     if not z:
         l.append("nic")
@@ -323,7 +380,7 @@ def raport(kom, gotowe, stan, filmy):
           for i, (od, n, ile) in enumerate(kol)]
     r = [k for k in reversed(czekaja) if not k["odp"] and not k["uwaga"]]
     l += ["", "=" * 60, "POZOSTAŁE, bez podpowiedzi (%d)" % len(r)]
-    l += ["- „%s” (%s, %s)" % (k["tekst"], k["film"], _temu(k["kiedy"])) for k in r]
+    l += ["- „%s” (%s, %s)" % (_skrot(k["tekst"]), k["film"], _temu(k["kiedy"])) for k in r]
     return "\n".join(l) + "\n"
 
 
