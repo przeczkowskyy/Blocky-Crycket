@@ -6,6 +6,14 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2027-01-01 13:25 · Claude Code u Karola (CatCraftia: pierwsza sprzedaż)
+- **Zrzut od Karola (1.01):** na liście transakcji jest pierwszy zakup, **SKIP PASS** za 399 R$, z 1.01 o 2:45. Status „Oczekująca”. Nazwy kupującego tu nie zapisujemy.
+- **Nie wiadomo jeszcze,** czy kupił ktoś z zewnątrz, czy znajomy albo tester. Karol ma to potwierdzić.
+- **Kiedy pieniądze:** według dokumentacji Roblox blokada trwa do 30 dni, czasem dłużej, bo Roblox sprawdza w tym czasie zakup.
+- **Sprawdzone w kodzie:** darmowe pomijanie animacji z przygotowanej aktualizacji (kuźnia, enchanter, sakwa, scena z królem) nie obejmuje walk. SKIP PASS dalej daje coś, czego za darmo nie ma, więc kupujący nic nie traci.
+- **Wniosek ostrożny:** 30.12 jeden gracz prosił o pomijanie animacji, a pierwszy zakup to pomijanie walk. Oba sygnały mówią, że gracze chcą szybszego tempa. To nadal pojedyncze osoby.
+- **Pliki:** bez zmian w grze; tylko ten wpis.
+
 ## 2026-12-31 14:05 · Claude Code u Karola (serial, odcinek 6: poprawiony koniec)
 - **Uwaga Karola (31.12, 13:35):** w odcinku 6 niektóre kwestie są niedokończone, na przykład głos babci na końcu się urywa.
 - **Przyczyna:** generator uciął ostatnie słowo („father”) na pełnej głośności. Rozpoznanie mowy i tak je wpisało, więc kontrola przed oddaniem filmu tego nie wykryła.
