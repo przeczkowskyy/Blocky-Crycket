@@ -50,6 +50,9 @@ python -B swiat/seria_kot/montuj.py <prywatny>/plan.json
 Od Day 4 (1.01.2027) koszulki kotów mają szczegóły, bo widz napisał „You got my shirt wrong”. Wszystko siedzi w opisie osoby (`kot` w prywatnym pliku):
 - `detale` = paski i łatki na piersi `[x, y, szerokość, wysokość, kolor, obrót]` (układ widza, pierś 1,42 × 0,91), `nadruk` = napisy `[tekst, x, y, wysokość, kolor, obrót]`, `kaptur` = kolor kaptura. Napis prawdziwej marki zamieniamy na nasz („MEOW”), a nie zdejmujemy całej koszulki.
 - `poprawka: true` przy pierwszej osobie: film zaczyna smutny kot z poprzedniego dnia w złej koszulce, Crycket spada mu na głowę i kot wychodzi w dobrej. Czasy lądowań zmieniają się wtedy same w obu plikach (11 lądowań, 20,1 s).
+- **Wspólne zdjęcie wszystkich (Karol 1.01.2027: „w finalnym zestawieniu dawaj wszystkich 20 kotów na jednym ekranie”):** `wdroz.py … --dawni <osoby.json z wcześniejszych dni>` (można podać kilka razy) dokłada szablony `Awatar_w01…`, a scenka 3 sama ustawia tłum w siatkę i trwa 6 s. Do `plan_dnia.py` dodaj `--wszyscy <liczba kotów na zdjęciu>` i `--tempo-konca 1.13`. Liczba w głosie, napisie i na okładce musi się zgadzać z liczbą kotów w kadrze.
+- Zakończenie lektora: liczba kotów, „Every one of you gets your own cat model” i prośba o nick. Bez wracania do reklamacji z początku filmu.
+- Zminimalizowane okno Studio nie rysuje sceny (na stopklatce widać same imiona na ciemnym tle). Przywróć okno i powtórz ujęcie.
 - `spada: true` = kot z górnego rzędu, który na końcu spada z trybuny; `spokojny: true` = nie macha w kolejce (gdy ręka sięga sąsiada).
 - Nowe żarty (`gag`): `bluza`, `kapelusz`, `moda`, `skrzydla`, `myje`, `ciezka`, `drzemka`, `glodny` (ryba). Żart dobieramy do stroju albo nicka. `drzemka` najlepiej na koniec: kamera zostaje na śpiącym kocie.
 - Duże czapki i gogle podnosimy polem `zmiany` nad oczy kota, inaczej zasłaniają pyszczek.

@@ -41,7 +41,7 @@ GAGI = {
 
 
 def main():
-    global LAD, PODZIAL, KONIEC
+    global LAD, PODZIAL, KONIEC, GRUPA
     ap = argparse.ArgumentParser()
     ap.add_argument("--dzien", type=int, required=True)
     ap.add_argument("--osoby", required=True)
@@ -52,6 +52,7 @@ def main():
     ap.add_argument("--tempo-konca", type=float, default=1.08)
     ap.add_argument("--start", default="you asked in the comments 💬")
     ap.add_argument("--y", type=int, default=424, help="linia pisma napisów pod tytułem")
+    ap.add_argument("--wszyscy", type=int, default=0, help="ile kotów jest na wspólnym zdjęciu, gdy stoją na nim też poprzednie dni")
     ap.add_argument("--wyj", required=True)
     a = ap.parse_args()
     osoby = json.load(open(a.osoby, encoding="utf-8"))
@@ -59,6 +60,8 @@ def main():
     poprawka = bool((osoby[0].get("kot") or {}).get("poprawka"))
     if poprawka:
         LAD, PODZIAL, KONIEC = LAD_POPRAWKA, PODZIAL_POPRAWKA, KONIEC_POPRAWKA
+    if a.wszyscy:
+        GRUPA = 6.0  # U.czasy[3] przy U.tlum
     ile = n - 1 if poprawka else n  # tylu nowych osób pokazuje licznik
 
     def chwila(t):
@@ -117,18 +120,19 @@ def main():
         nap(t, (LAD[i + 1] if not ost else KONIEC) - 0.04, "%d / %d" % (nr, ile) + (" 😼" if ost else ""), 92, x=272 if ost else 190, y=400)
     d("chlap", LAD[n - 1] + 0.72, -8, 3)
     # zdjęcie klasowe: skoki na każde uderzenie
-    for k in range(7):
+    for k in range(round(GRUPA / 0.6)):
         d("stopa", round(0.6 * k + 0.02, 3), -9, 0, .4, u=3)
     d("p_mew2", 0.62, -9, 2, u=3)
     d("p_mew3", 1.22, -8, 4, u=3)
     d("p_mew2", 1.84, -10, -2, u=3)
-    d("skrzyp", 3.0, -9, 2, .35, u=3)
-    d("swist", 3.3, -8, -4, u=3)
-    d("bonk", 3.86, -9, -2, .3, u=3)
-    napisy.append({"u": 3, "od": 0.1, "do": GRUPA, "tekst": "comment your username 👇", "rozmiar": 66, "y": 338})
+    d("skrzyp", GRUPA - 1.2, -9, 2, .35, u=3)
+    d("swist", GRUPA - 0.9, -8, -4, u=3)
+    d("bonk", GRUPA - 0.34, -9, -2, .3, u=3)
+    napisy.append({"u": 3, "od": 0.1, "do": GRUPA, "tekst": ("%d cats! comment your username 👇" % a.wszyscy) if a.wszyscy else "comment your username 👇",
+                   "rozmiar": 62 if a.wszyscy else 66, "y": 338})
     plan = {"tytul": ["Day %d of turning you" % a.dzien, "into a cat 🐱"], "folder": a.folder, "tytul_do": round(LAD[0] - 0.06, 3),
             "ujecia": [{"n": 1, "czas": PODZIAL}, {"n": 2, "czas": round(KONIEC - PODZIAL, 3)}, {"n": 3, "czas": GRUPA}],
-            "napisy": napisy, "okladka": {"n": 4, "t": 1.05, "tekst": ["Day %d" % a.dzien, "%d of you → cats 🐱" % ile], "rozmiar": 120, "y": 345},
+            "napisy": napisy, "okladka": {"n": 4, "t": 1.05, "tekst": ["Day %d" % a.dzien, "%d of you → cats 🐱" % (a.wszyscy or ile)], "rozmiar": 120, "y": 345},
             "glosnosc_lufs": -14, "dzwieki": dz}
     json.dump(plan, open(a.wyj, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print("plan: %d osób, %d napisów, %d dźwięków, %.1f s" % (n, len(napisy), len(dz), cz))

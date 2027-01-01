@@ -6,6 +6,13 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2027-01-01 13:50 · Claude Code u Karola (marketing: Day 4 po uwagach)
+- **Uwagi Karola (czat, 1.01, 13:35):** bez zdania o koszulkach na końcu, na ostatnim ujęciu wszystkie 20 kotów na jednym ekranie, a lektor ma powiedzieć, że każdy dostanie model kota.
+- **Poprawione:** nowe zakończenie lektora, wspólne zdjęcie 20 kotów z imionami (osoby z Day 3 i Day 4) i nowa okładka z tym kadrem. Film ma teraz 21,9 s. Zmienił się też komentarz do przypięcia.
+- **Do wiedzy:** na zdjęciu nie ma osoby z Day 2, bo Karol podał liczbę 20. Model kota to na razie kot w filmie, a nie przedmiot w grze; gotowa odpowiedź dla widzów jest w opisach.
+- **Sprawdzone:** −14,0 LUFS, wszystkie słowa czytelne, błyski najwyżej 1 na sekundę, bez powtórzonych klatek, bez migotania ścianek.
+- **Pliki:** `swiat/seria_kot/` (`zrodla/UjeciaDzien.luau`, `wdroz.py`, `plan_dnia.py`, README), [[Viral — co niesie filmy i nowa seria (propozycja)]], [[Zadania]].
+
 ## 2027-01-01 13:40 · Claude Code u Karola (marketing: Day 4, lista osób)
 - **Od Karola (czat, 1.01):** liczby są coraz lepsze i jest ogrom komentarzy; prośba o odczytanie komentarzy spod Day 2 i Day 3 oraz listę osób, których jeszcze nie zrobiliśmy; pytanie, co dziś wrzucamy.
 - **Komentarze:** Instagram pokazuje je tylko po zalogowaniu, więc agent ich nie odczyta. Karol wklei je na czat. Lista osób (poza repo) powstała na razie z wcześniejszych zrzutów.

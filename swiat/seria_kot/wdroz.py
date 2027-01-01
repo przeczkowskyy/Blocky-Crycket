@@ -75,6 +75,8 @@ def main():
     ap.add_argument("--awatary", action="store_true")
     ap.add_argument("--nick", action="append", default=[])
     ap.add_argument("--osoby", help="plik JSON z osobami filmu (poza repo)")
+    ap.add_argument("--dawni", action="append", default=[], help="plik z osobami z wcześniejszego dnia: ich koty stoją na wspólnym "
+                    "zdjęciu (szablony Awatar_w01, …); kto jest też w --osoby, nie dubluje się")
     ap.add_argument("--bez-bazy", action="store_true", help="nie wdrażaj ponownie modułów filmu zapowiedzi")
     ap.add_argument("--zapisz", action="store_true")
     a = ap.parse_args()
@@ -115,6 +117,21 @@ def main():
                     print("osoba %s: nie ma takiego konta" % o["id"])
                     continue
                 o["kot"] = json.dumps(o.get("kot") or {}, ensure_ascii=False)
+                lista.append(o)
+    nr = 0
+    for plik in a.dawni:
+        with open(plik, encoding="utf-8") as f:
+            for o in json.load(f):
+                if any(x.get("nick") == o["nick"] for x in lista):
+                    continue
+                nr += 1
+                o = dict(o, id="w%02d" % nr)
+                k = dict(o.get("kot") or {})
+                for p in ("poprawka", "spada"):
+                    k.pop(p, None)
+                if k.get("gag") == "miecz":  # na wspólnym zdjęciu spada tylko kot z dzisiejszego filmu
+                    k["gag"] = "kiwa"
+                o["kot"] = json.dumps(k, ensure_ascii=False)
                 lista.append(o)
     if lista:
         with open(os.path.join(TU, "awatary.luau"), encoding="utf-8") as f:

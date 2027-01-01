@@ -30,7 +30,10 @@ if U.poprawka then
 	U.podzial, U.koniec = 8.1, 15.9
 	U.odst = 4.1 -- szersze awatary (rozłożone ręce) nie stykają się dłońmi
 end
-U.czasy = { U.podzial, U.koniec - U.podzial, 4.2, 1.6 }
+-- wspólne zdjęcie wszystkich dotychczasowych kotów (szablony Awatar_w01, … = osoby z poprzednich dni, wdroz.py --dawni):
+-- tłum potrzebuje dłuższego ujęcia, żeby każdy znalazł swojego
+U.tlum = RS.FilmAktorzy:FindFirstChild("Awatar_w01") ~= nil
+U.czasy = { U.podzial, U.koniec - U.podzial, if U.tlum then 6.0 else 4.2, 1.6 }
 
 local sin, cos, rad, clamp, floor = math.sin, math.cos, math.rad, math.clamp, math.floor
 local V, CF, ANG = Vector3.new, CFrame.new, CFrame.Angles
@@ -45,10 +48,10 @@ U.p = { x0 = -1.5, odst = U.odst or 3.85, z = -0.6, przod = V(-0.06, 0, 1), skal
 	dal = 12.2, oko = 4.8, cel = 4.3, fov = 42, podpisY = 0.55, podpisZ = 1.5, podpis = 3.0,
 	trybuna = { odst = 3.35, stopien = 2.75, glab = 2.5, z = -1.4 } }
 
-local function osoby(): { string }
+local function osoby(litera: string?): { string }
 	local l = {}
-	for i = 1, 20 do
-		local id = string.format("d%02d", i)
+	for i = 1, 90 do
+		local id = string.format("%s%02d", litera or "d", i)
 		if not RS.FilmAktorzy:FindFirstChild("Awatar_" .. id) then
 			break
 		end
@@ -637,28 +640,63 @@ zrob[3] = function()
 			nr += 1
 		end
 	end
+	-- tłum: siatka kolumn i rzędów dobrana do pionowego kadru, Crycket na samym przodzie pośrodku
+	local stopien, glab, szer, kolumn, podpis = r.stopien, r.glab, 3 * r.odst + 0.5, 3, 3.2
+	local pierwszy0 = 2 -- rząd, od którego zaczynają się stopnie
+	if U.tlum then
+		local wszyscy = osoby("w")
+		for _, id in kolej do
+			table.insert(wszyscy, id)
+		end
+		for i, id in wszyscy do
+			if spadaZ(id) then -- spadający stoi w lewym górnym rogu, z tyłu
+				table.insert(wszyscy, 1, table.remove(wszyscy, i) :: string)
+			end
+		end
+		local N = #wszyscy
+		kolumn = math.ceil(math.sqrt(N * 0.8))
+		rzedow = math.ceil(N / kolumn)
+		stopien, glab, podpis = 2.4, 1.9, 2.65
+		local odst = 2.76
+		szer = kolumn * odst + 0.4
+		miejsca = {}
+		for i, id in wszyscy do
+			local rz = rzedow - (i - 1) // kolumn
+			local wRzedzie = if rz == 1 then N - (rzedow - 1) * kolumn else kolumn
+			local k = (i - 1) % kolumn + 1
+			table.insert(miejsca, { id = id, rz = rz, k = k, p = V(gr.X + (k - (wRzedzie + 1) / 2) * odst, gr.Y + (rz - 1) * stopien, gr.Z - (rz - 1) * glab) })
+		end
+	end
 	chowaj(gr + V(0, 3, -4), V(13, 6.4, 11), 0.25) -- kwiatki pod trybuną
-	for rz = 2, rzedow do
-		local wys = (rz - 1) * r.stopien
-		local sz = 3 * r.odst + 0.5
-		H.blok(A.scena(), "Trybuna", V(sz, wys - 0.3, r.glab), CF(gr + V(0, (wys - 0.3) / 2, -(rz - 1) * r.glab)), if rz % 2 == 0 then "C98A50" else "B97A44", Enum.Material.SmoothPlastic)
-		H.blok(A.scena(), "Trybuna", V(sz + 0.3, 0.3, r.glab + 0.14), CF(gr + V(0, wys - 0.15, -(rz - 1) * r.glab + 0.07)), "F0C489", Enum.Material.SmoothPlastic)
+	if U.tlum then
+		chowaj(gr + V(0, 7, 12), V(16, 14, 20), 1.2) -- i wszystko między kamerą a trybuną
+	end
+	for rz = pierwszy0, rzedow do
+		local wys = (rz - 1) * stopien
+		local sz = szer
+		H.blok(A.scena(), "Trybuna", V(sz, wys - 0.3, glab), CF(gr + V(0, (wys - 0.3) / 2, -(rz - 1) * glab)), if rz % 2 == 0 then "C98A50" else "B97A44", Enum.Material.SmoothPlastic)
+		H.blok(A.scena(), "Trybuna", V(sz + 0.3, 0.3, glab + 0.14), CF(gr + V(0, wys - 0.15, -(rz - 1) * glab + 0.07)), "F0C489", Enum.Material.SmoothPlastic)
 	end
 	local koty = {}
 	for i, s in miejsca do
 		local kb = Z.kot(s.id, s.p, s.p + V(0, 0, 1))
 		local o: any = { k = kb, p = s.p, i = i, rz = s.rz, x = s.p.X - gr.X, spada = spadaZ(s.id), oczy = H.oczyKota(kb), buzia = Z.buzia(kb) }
-		o.lab = H.tabliczka(kb:czesc("Head"), nick(s.id), ZOLTY, 1.5, 3.2)
+		o.lab = H.tabliczka(kb:czesc("Head"), nick(s.id), ZOLTY, if U.tlum then 1.35 else 1.5, podpis)
 		table.insert(koty, o)
 	end
-	local pc = V(gr.X - (if dwa then 0 else r.odst * 0.62), gr.Y, gr.Z + 0.3)
+	local pc = V(gr.X - (if dwa or U.tlum then 0 else r.odst * 0.62), gr.Y, gr.Z + (if U.tlum then 1.9 else 0.3))
+	local Ts = U.czasy[3] - 1.2 -- chwila upadku z trybuny
 	local cr = malyKot(pc, pc + V(0.15, 0, 1), q.skala)
 	local oczyC, buziaC = H.oczyKota(cr), Z.buzia(cr)
 	local srod = V(gr.X, gr.Y, gr.Z)
 	return {
 		czas = U.czasy[3],
 		gladko = true,
-		kamera = {
+		kamera = if U.tlum then {
+			{ t = 0, poz = srod + V(-0.5, 9.6, 15.2), cel = srod + V(0, 5.9, -3), fov = 52 },
+			{ t = 1.6, poz = srod + V(-0.2, 9.4, 14.7), cel = srod + V(0, 5.9, -3), fov = 52 },
+			{ t = 6.0, poz = srod + V(0.3, 9.3, 14.1), cel = srod + V(0, 5.9, -3), fov = 52 },
+		} else {
 			{ t = 0, poz = srod + V(-0.5, 8.6, 14.6), cel = srod + V(0, 6.4, -2), fov = 42 },
 			{ t = 1.2, poz = srod + V(-0.2, 8.2, 13.6), cel = srod + V(0, 6.2, -2), fov = 42 },
 			{ t = 4.2, poz = srod + V(0.2, 8.0, 12.9), cel = srod + V(0, 6.1, -2), fov = 42 },
@@ -673,8 +711,8 @@ zrob[3] = function()
 				local sila = if t < 2.4 then 0.55 else 0.8
 				local h = if gra then sila * math.max(0, 4 * u * 1.6 * (1 - u * 1.6)) else 0
 				local lec = clamp(h / sila, 0, 1)
-				local spada = if o.spada then wej(przedz(t, 3.0, 3.42)) else 0
-				local zerka = if not o.spada and o.rz >= 3 then g(przedz(t, 3.3, 3.5)) else 0
+				local spada = if o.spada then wej(przedz(t, Ts, Ts + 0.42)) else 0
+				local zerka = if not o.spada and o.rz >= 3 then g(przedz(t, Ts + 0.3, Ts + 0.5)) else 0
 				o.k.podpora = h <= 0.001 and spada <= 0.001
 				o.k:ustaw(o.p, o.p + V(-0.08 * o.x, 0, 1), h * (1 - spada))
 				o.k:poza(A.dodaj(H.zycieKota(t + o.i * 0.37), H.ugiecie(16 * (1 - lec) * (if gra then 1 else 0)), {
@@ -728,7 +766,7 @@ function U.zrob(n: number): any
 	end
 	table.clear(schowane)
 	UF.swiatlo("seria_las")
-	Z.glebia(GLEBIA[n] or GLEBIA[3])
+	Z.glebia(if U.tlum and n >= 3 then { 17, 13, 0.4 } else GLEBIA[n] or GLEBIA[3])
 	local u = zrob[n]()
 	u.numer = n
 	Z.zgasLampki()
