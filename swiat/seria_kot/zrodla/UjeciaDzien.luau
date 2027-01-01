@@ -21,6 +21,15 @@ local U = {}
 -- chwile lądowań na kolejnych głowach (czas całego filmu) i podział ujęcia na dwie części
 U.lad = { 1.5, 3.0, 4.5, 5.7, 6.9, 8.1, 9.3, 10.5, 11.7, 12.9 }
 U.podzial, U.koniec = 6.3, 14.1
+-- Day 4: pierwsza osoba z polem `poprawka` to kot z poprzedniego filmu (reklamacja z komentarza): zaczyna jako smutny kot
+-- w złej koszulce, Crycket spada mu na głowę i kot wychodzi z obłoku w dobrej; potem normalna kolejka
+local pierwszy = Z.postac("d01")
+U.poprawka = pierwszy ~= nil and pierwszy.poprawka == true
+if U.poprawka then
+	U.lad = { 2.1, 3.9, 5.1, 6.3, 7.5, 8.7, 9.9, 11.1, 12.3, 13.5, 14.7 }
+	U.podzial, U.koniec = 8.1, 15.9
+	U.odst = 4.1 -- szersze awatary (rozłożone ręce) nie stykają się dłońmi
+end
 U.czasy = { U.podzial, U.koniec - U.podzial, 4.2, 1.6 }
 
 local sin, cos, rad, clamp, floor = math.sin, math.cos, math.rad, math.clamp, math.floor
@@ -32,7 +41,7 @@ local zrob: { [number]: () -> any } = {}
 local GLEBIA: { [number]: { number } } = { { 12, 6, 0.4 }, { 12, 6, 0.4 }, { 18, 10, 0.4 } }
 local ZOLTY = Color3.fromRGB(255, 214, 92)
 
-U.p = { x0 = -1.5, odst = 3.85, z = -0.6, przod = V(-0.06, 0, 1), skala = 0.8, luk = 0.72, -- rząd graczy; skala Crycketa; wysokość łuku
+U.p = { x0 = -1.5, odst = U.odst or 3.85, z = -0.6, przod = V(-0.06, 0, 1), skala = 0.8, luk = 0.72, -- rząd graczy; skala Crycketa; wysokość łuku
 	dal = 12.2, oko = 4.8, cel = 4.3, fov = 42, podpisY = 0.55, podpisZ = 1.5, podpis = 3.0,
 	trybuna = { odst = 3.35, stopien = 2.75, glab = 2.5, z = -1.4 } }
 
@@ -172,7 +181,120 @@ function GAGI.taniec(s, d)
 		Tail = { 24 * tada, 0, 0 } }, 0.7 * lec, H.mruganie(d, { 1.15 }), 1.15, 0.5 * tada, 0
 end
 
+-- poprawiona koszulka: spojrzenie na pierś i dumne „ta-da” z łapami na boki, żeby było widać nadruk
+function GAGI.bluza(_s, d)
+	local patrzy = g(przedz(d, 0.4, 0.52)) * (1 - g(przedz(d, 0.74, 0.84)))
+	local tada = back(clamp((d - 0.8) / 0.16, 0, 1), 1.3)
+	return { Head = { -15 * patrzy + 5 * tada, 0, 7 * tada }, UpperTorso = { 5 * tada, 0, 0 }, RightUpperArm = { 0, 0, 22 * patrzy + 74 * tada },
+		LeftUpperArm = { 0, 0, -22 * patrzy - 74 * tada }, Tail = { 26 * tada, 20 * sin(d * 16) * tada, 0 } },
+		0.34 * sin(math.pi * przedz(d, 0.8, 1.06)) + 0.22 * sin(math.pi * przedz(d, 1.12, 1.34)), H.mruganie(d, { 1.5 }), 1.12 + 0.24 * patrzy + 0.1 * tada, 0.55 * math.max(patrzy * 0.6, tada), 0
+end
+-- uchyla kapelusza i kłania się
+function GAGI.kapelusz(s, d)
+	local u = g(przedz(d, 0.42, 0.66)) * (1 - g(przedz(d, 1.08, 1.3)))
+	s.przes(CF(0.42 * u, 0.62 * u, 0) * ANG(0, 0, rad(-24 * u)), function(x)
+		return string.find(x.rzecz, "Hat", 1, true) ~= nil or string.find(x.rzecz, "Cowboy", 1, true) ~= nil
+	end)
+	return { UpperTorso = { -15 * u, 0, 0 }, Head = { -9 * u, 0, -7 * u }, RightUpperArm = { 0, 0, 104 * u }, Tail = { 22 * u, 0, 0 } },
+		0, math.max(0.85 * g(przedz(d, 0.6, 0.7)) * (1 - g(przedz(d, 1.02, 1.12))), 0), 1.05, 0, 0
+end
+-- model: powolne spojrzenie przez ramię, zarzut grzywką
+function GAGI.moda(s, d)
+	local bok = g(przedz(d, 0.4, 0.6)) * (1 - g(przedz(d, 0.84, 0.98)))
+	local zarz = imp(d, 0.86, 0.3)
+	s.obrot = -42 * bok
+	s.przes(ANG(rad(-9 * zarz), rad(12 * zarz), 0) * CF(0, 0.06 * zarz, 0), nil)
+	return { Head = { 12 * zarz - 4 * bok, 30 * bok, -8 * bok }, UpperTorso = { 4 * zarz, 0, 0 }, LeftUpperArm = { 0, 0, -36 * bok }, Tail = { 20, 26 * sin(d * 9), 0 } },
+		0, math.max(0.48 * bok, H.mruganie(d, { 1.3 })), 1.08, 0, 0
+end
+-- anielskie skrzydła: kot unosi się i macha łapami
+function GAGI.skrzydla(_s, d)
+	local u = g(przedz(d, 0.42, 0.72)) * (1 - wej(przedz(d, 1.5, 1.75)))
+	local mach = sin(d * 26) * u
+	return { RightUpperArm = { 0, 0, 62 * u + 24 * mach }, LeftUpperArm = { 0, 0, -62 * u - 24 * mach }, Head = { 9 * u, 0, 4 * sin(d * 5) },
+		RightUpperLeg = { -12 * u + 7 * sin(d * 12) * u, 0, 0 }, LeftUpperLeg = { -12 * u - 7 * sin(d * 12) * u, 0, 0 }, Tail = { -12 * u, 0, 0 } },
+		1.05 * u + 0.07 * sin(d * 13) * u, 0.9 * g(przedz(d, 0.7, 0.8)) * (1 - g(przedz(d, 1.2, 1.3))), 1.1, 0.35 * u, 0
+end
+-- pierwsza rzecz po zamianie: mycie łapy; potem przyłapany zerka na widza
+function GAGI.myje(_s, d)
+	local u = g(przedz(d, 0.42, 0.56))
+	local liz = math.max(0, sin((d - 0.5) * 21)) * u * (1 - g(przedz(d, 1.0, 1.06)))
+	local zerk = g(przedz(d, 1.02, 1.1))
+	return { RightUpperArm = { 31 * u, 0, -26 * u }, RightLowerArm = { 50 * u, 0, 0 }, RightHand = { 14 * u, 0, 0 },
+		Head = { -5 * u + 7 * liz + 5 * zerk, -13 * u * (1 - zerk), 6 * u * (1 - zerk) }, Tail = { 14, 22 * sin(d * 8), 0 } }, 0,
+		math.max(0.7 * u * (1 - zerk), 0), 1 + 0.3 * zerk, 0, 0.95 * liz
+end
+-- za ciężka głowa: nogi się uginają i drżą, aż wszystko zjeżdża na oczy
+function GAGI.ciezka(s, d)
+	local u = g(przedz(d, 0.42, 0.7))
+	local plop = wyj(przedz(d, 0.96, 1.06))
+	local drz = sin(d * 46) * u * (1 - plop)
+	s.przes(CF(0, -0.34 * plop, -0.04 * plop) * ANG(0, 0, rad(9 * sin(d * 12) * u * (1 - plop))), nil)
+	return A.dodaj(H.ugiecie(30 * u - 12 * plop), { Head = { -6 * u, 0, 5 * sin(d * 12) * u * (1 - plop) }, UpperTorso = { 0, 0, 1.6 * drz },
+		RightUpperArm = { 0, 0, (44 + 7 * drz) * u }, LeftUpperArm = { 0, 0, -(44 - 7 * drz) * u } }), 0, 0, 1.15 + 0.2 * u, 0.5 * u * (1 - plop), 0
+end
+-- przewraca się na bok i od razu śpi (na boku widać twarz)
+function GAGI.drzemka(s, d)
+	local u = wej(przedz(d, 0.38, 0.66)) - 0.05 * sin(math.pi * przedz(d, 0.66, 0.84))
+	s.bokiem = u
+	if s.zetki then
+		s.zetki(d - 0.66)
+	end
+	local nogi = g(przedz(d, 0.55, 0.9))
+	return { Head = { -4 * u, 0, 3 * sin(d * 3.5) * u }, RightUpperArm = { 30 * u, 0, -6 * u }, LeftUpperArm = { 24 * u, 0, 8 * u },
+		RightUpperLeg = { 26 * nogi, 0, 0 }, LeftUpperLeg = { 12 * nogi, 0, 0 }, RightLowerLeg = { -20 * nogi, 0, 0 }, LeftLowerLeg = { -12 * nogi, 0, 0 },
+		Tail = { 20 * u, 24 * u, 0 } }, 0, g(przedz(d, 0.34, 0.5)), 1, (0.3 + 0.14 * sin(d * 7)) * g(przedz(d, 0.72, 0.84)), 0
+end
+-- wiecznie głodny: ryba spada prosto do buzi, chrup, chrup, oblizuje się
+function GAGI.glodny(s, d)
+	local pat = g(przedz(d, 0.1, 0.3)) * (1 - g(przedz(d, 0.66, 0.72)))
+	local gl = H.fk(s.k, "Head") :: CFrame
+	local pysk = gl * CF(0, -0.3, -0.95)
+	local u = przedz(d, 0.3, 0.64)
+	local zj = przedz(d, 0.62, 0.74)
+	if s.ryba then
+		s.ryba(if d < 0.3 or d > 0.74 then nil else CF(pysk.Position + V(0, 4.6 * (1 - wej(u)), 0.15 * (1 - zj))) * ANG(0, 0, rad(90 + 14 * sin(d * 30) * (1 - zj))), 1 - 0.75 * zj)
+	end
+	local zuje = g(przedz(d, 0.74, 0.78)) * (1 - g(przedz(d, 1.06, 1.1)))
+	local liz = imp(d, 1.08, 0.5)
+	return { Head = { 20 * pat + 5 * sin(d * 40) * zuje, 0, 5 * zuje * sin(d * 20) }, UpperTorso = { 3 * pat, 0, 0 }, RightUpperArm = { 0, 0, 34 * pat + 12 * zuje }, LeftUpperArm = { 0, 0, -34 * pat - 12 * zuje },
+		Tail = { 22 * (1 - pat), 34 * sin(d * 18) * (1 - pat), 0 } }, 0.16 * imp(d, 0.64, 0.2), math.max(0.85 * zuje, 0), 1.1 + 0.3 * pat,
+		if d < 0.74 then pat else 0.3 * math.max(0, sin(d * 40)) * zuje, 0.9 * liz
+end
+
+-- ryba z kilku brył: tułów, ogon, oko; nil = schowana
+local function ryba(): (CFrame?, number?) -> ()
+	local cz = {
+		{ b = H.blok(A.scena(), "Ryba", V(1, 1, 1), Z.SCHOWEK, "5FA8E6", Enum.Material.SmoothPlastic), r = V(1.05, 0.5, 0.34), c = CF(), m = Enum.MeshType.Sphere },
+		{ b = H.blok(A.scena(), "Ryba", V(1, 1, 1), Z.SCHOWEK, "3F83C4", Enum.Material.SmoothPlastic), r = V(0.34, 0.34, 0.1), c = CF(0.56, 0, 0) * ANG(0, 0, rad(45)), m = Enum.MeshType.Brick },
+		{ b = H.blok(A.scena(), "Ryba", V(1, 1, 1), Z.SCHOWEK, "FFFFFF", Enum.Material.SmoothPlastic), r = V(0.14, 0.14, 0.08), c = CF(-0.3, 0.08, 0.16), m = Enum.MeshType.Sphere },
+		{ b = H.blok(A.scena(), "Ryba", V(1, 1, 1), Z.SCHOWEK, "1B1B22", Enum.Material.SmoothPlastic), r = V(0.07, 0.07, 0.06), c = CF(-0.31, 0.08, 0.19), m = Enum.MeshType.Sphere },
+	}
+	for _, q in cz do
+		q.b.CastShadow = false
+		local m = Instance.new("SpecialMesh")
+		m.MeshType, m.Parent = q.m, q.b
+	end
+	return function(cf: CFrame?, skala: number?)
+		local sk = skala or 1
+		for _, q in cz do
+			if cf then
+				q.b.Size = q.r * sk
+				q.b.CFrame = cf * CF(q.c.Position * sk) * q.c.Rotation
+			else
+				q.b.CFrame = Z.SCHOWEK
+			end
+		end
+	end
+end
+
 -- kot leży na plecach: obrót wokół pięt (u 0..1)
+-- to samo na bok (w stronę już zamienionych kotów), twarz zostaje do widza
+local function naBoku(k: any, u: number)
+	if u > 0.001 then
+		k.korzen.CFrame = k.baza * CF(-1.35 * u, -k.wys + 0.9 * u, 0) * ANG(0, 0, rad(-86 * u)) * CF(0, k.wys, 0)
+	end
+end
 local function polozony(k: any, u: number)
 	if u > 0.001 then
 		k.korzen.CFrame = k.baza * CF(0, -k.wys + 0.8 * u, 0.5) * ANG(rad(80 * u), 0, 0) * CF(0, k.wys, -0.5)
@@ -188,11 +310,37 @@ local function osoba(id: string, i: number, poz: Vector3): any
 	s.aw:poza({})
 	local gl = s.aw:czesc("Head") :: BasePart
 	s.szczyt = (H.fk(s.aw, "Head") :: CFrame).Position.Y + gl.Size.Y / 2
+	if U.poprawka and i == 1 then
+		-- poprawka: przed obłokiem stoi kot z poprzedniego filmu, a nie awatar
+		Z.schowaj(s.aw)
+		s.szczyt = vp.Y + 2.62
+		s.przed = Z.kot(id, vp, vp + q.przod, true)
+		s.oczyP, s.buziaP = H.oczyKota(s.przed), Z.buzia(s.przed)
+	end
 	s.kb = Z.kot(id, vp, vp + q.przod)
 	s.oczy, s.buzia = H.oczyKota(s.kb), Z.buzia(s.kb)
 	s.obl = Z.oblok(vp + V(0, 0.4, 0.45), s.szczyt - vp.Y - 0.5, 1.14, 30 + i, 28)
 	s.gw = H.gwiazdka(1.0, "FFE08A")
 	s.st = { k = s.kb, w = Z.wlosy(s.kb), obrot = 0, lezy = 0 } :: any
+	local gag = Z.postac(id).gag
+	if gag == "glodny" then
+		s.st.ryba = ryba()
+	elseif gag == "drzemka" then
+		local z = H.zetki(s.kb:czesc("Head"), 0.9, V(0.5, 0, 0.4), 1.5)
+		local litery = table.move(H.tabliczki, #H.tabliczki - 2, #H.tabliczki, 1, {})
+		s.st.zetki = function(czas: number)
+			if czas > 0 then
+				z(czas)
+			end
+			for _, l in litery do -- obrys litery ma własną przezroczystość: bez tego widać puste „Z” przed zaśnięciem
+				local ob = l.lab:FindFirstChildOfClass("UIStroke")
+				if ob then
+					ob.Transparency = l.lab.TextTransparency
+				end
+			end
+		end
+		s.st.zetki(0)
+	end
 	s.st.przes = function(cf: CFrame, ktora: any)
 		for j, x in s.st.w do
 			if not ktora or ktora(x, j) then
@@ -209,12 +357,28 @@ end
 local function klatkaOsoby(s: any, t: number)
 	local q = U.p
 	local d = t - s.L
-	if d < 0.05 then
+	if d < 0.05 and s.przed then
+		-- smutny kot w złej koszulce: patrzy na pierś, na widza, na końcu w górę na spadającego kota
+		local naPiers = g(przedz(t, 0.05, 0.3)) * (1 - g(przedz(t, 0.78, 0.98)))
+		local gora = g(przedz(d, -0.42, -0.12))
+		local ug = wyj(przedz(d, -0.02, 0.05))
+		local sm = 1 - gora
+		s.przed:ustaw(s.vp, s.vp + q.przod, 0)
+		s.przed:poza(A.dodaj(H.zycieKota(t, 0.2), H.ugiecie(22 * ug), {
+			Head = { -15 * naPiers - 3 * sm + 24 * gora - 12 * ug, 3.5 * sin(t * 9) * naPiers, -7 * sm * (1 - naPiers) },
+			LeftEar = { 0, 0, 34 * sm }, RightEar = { 0, 0, -34 * sm }, Tail = { -14 * sm, 0, 0 },
+			RightUpperArm = { 0, 0, 20 * naPiers + 30 * gora }, LeftUpperArm = { 0, 0, -20 * naPiers - 30 * gora },
+		}))
+		s.oczyP(H.mruganie(t, { 0.9, 1.22 }), 1.16 + 0.3 * g(przedz(t, 0.96, 1.12)))
+		s.buziaP(0.16 * sm + 0.7 * gora)
+		Z.schowaj(s.kb)
+		s.lab.TextColor3 = Color3.new(1, 1, 1)
+	elseif d < 0.05 then
 		-- czeka w kolejce: patrzy na skaczącego kota, przed samym lądowaniem w górę, macha albo podskakuje
 		local pat = g(przedz(d, -2.2, -1.7))
 		local gora = g(przedz(d, -0.6, -0.25))
 		local ug = wyj(przedz(d, -0.02, 0.05))
-		local mach = (1 - gora) * (if s.i % 3 == 0 then 1 else 0)
+		local mach = (1 - gora) * (if s.i % 3 == 0 and not Z.postac(s.id).spokojny then 1 else 0)
 		local rad1 = (1 - gora) * (if s.i % 3 == 2 then math.abs(sin(t * 7 + s.i)) else 0)
 		s.aw:ustaw(s.vp, s.vp + q.przod, 0)
 		s.aw:poza(A.dodaj(H.ugiecie(5 * rad1 + 20 * ug), {
@@ -226,26 +390,27 @@ local function klatkaOsoby(s: any, t: number)
 		Z.schowaj(s.kb)
 		s.lab.TextColor3 = Color3.new(1, 1, 1)
 	else
-		Z.schowaj(s.aw)
+		Z.schowaj(s.przed or s.aw)
 		s.lab.TextColor3 = ZOLTY
 		local st = s.st
-		st.obrot, st.lezy = 0, 0
+		st.obrot, st.lezy, st.bokiem = 0, 0, 0
 		local p = Z.postac(s.id)
 		local pz, h, zam, sk, o, j = (GAGI[p.gag or "kiwa"] or GAGI.kiwa)(st, d)
 		local h0, pp = K.podskok(d, 0.05, 0.42)
 		local kat = rad(st.obrot)
 		local pr = CFrame.Angles(0, kat, 0) * q.przod
-		s.kb.podpora = st.lezy <= 0.001 and h0 + h <= 0.001
+		s.kb.podpora = st.lezy <= 0.001 and math.abs(st.bokiem) <= 0.001 and h0 + h <= 0.001
 		s.kb:ustaw(s.vp, s.vp + pr, h0 + h)
 		s.kb:poza(A.dodaj(H.zycieKota(t + s.i * 0.7, 1 - st.lezy), pp, pz))
 		polozony(s.kb, st.lezy)
+		naBoku(s.kb, st.bokiem)
 		s.oczy(zam, sk)
 		s.buzia(o, j)
 	end
 	s.obl(d + 0.13)
 	s.gw((d + 0.02) / 0.4, V(s.vp.X, s.szczyt + 0.4, s.vp.Z + 1.2))
 	-- podpis pojawia się, gdy przychodzi kolej, i drga przy zamianie
-	local wid = back(clamp((d + math.min(2.4, s.L - 0.75)) / 0.16, 0, 1), 1)
+	local wid = back(clamp((d + (if s.przed then s.L + 0.2 else math.min(2.4, s.L - 0.75))) / 0.16, 0, 1), 1)
 	s.lab.TextTransparency = 1 - clamp(wid, 0, 1)
 	local ob = s.lab:FindFirstChildOfClass("UIStroke")
 	if ob then
@@ -268,7 +433,7 @@ local function poGlowach(od: number, czas: number): any
 	local n = #ids
 	local L = U.lad
 	local function x(i: number): number
-		return q.x0 + (i - 1) * q.odst
+		return q.x0 + (i - 1) * q.odst - (if U.poprawka and i == 1 then 1.1 else 0) -- poprawiany kot stoi sam, z boku
 	end
 	local lista = {}
 	for i = 1, n do
@@ -294,7 +459,8 @@ local function poGlowach(od: number, czas: number): any
 	local cr = malyKot(start, start + V(1, 0, 0.8), q.skala)
 	local oczyC, buziaC = H.oczyKota(cr), Z.buzia(cr)
 	-- kolejne odbicia: {czas, punkt}
-	local odb = { { t = L[1] - 0.6, p = start } }
+	-- przy poprawce spada z góry zza kadru, żeby na początku widać było samego smutnego kota
+	local odb = { if U.poprawka then { t = L[1] - 0.72, p = szczyt[1] + V(-1.6, 7.5, 1.2) } else { t = L[1] - 0.6, p = start } }
 	for i = 1, n do
 		table.insert(odb, { t = L[i], p = szczyt[i] })
 	end
@@ -304,21 +470,34 @@ local function poGlowach(od: number, czas: number): any
 	local function klucz(t: number, xk: number, dx: number?, dal: number?, oko: number?, celX: number?, celY: number?)
 		table.insert(kam, { t = t - od, poz = W + V(xk + (dx or 0), oko or q.oko, q.z + (dal or q.dal)), cel = W + V(celX or xk, celY or q.cel, q.z), fov = q.fov })
 	end
+	if U.poprawka then
+		klucz(0, x(1), 0.55, 6.9, 3.4, x(1), 2.36) -- z bliska na smutnego kota, powolny najazd
+		klucz(1.4, x(1), 0.3, 6.5, 3.2, x(1), 2.3)
+		klucz(L[1] - 0.05, x(1), 0.25, 8.8, 3.8, x(1), 2.6) -- odjazd, żeby zmieścił się lądujący kot
+		klucz(L[1] + 0.5, x(1), 0.2, 7.2, 3.2, x(1), 2.15) -- i znów blisko na nową bluzę
+		klucz(L[1] + 0.95, x(1), 0.3, 7.1, 3.2, x(1) + 0.1, 2.15)
+	else
 	klucz(0, x(1) - 6.6, 0, 5.4, 5.5, x(1) + 6.2, 0.95) -- najpierw wzdłuż kolejki: widać, ilu ich czeka, a kot jest nad opisem TikToka
 	klucz(0.4, x(1) - 6.0, 0, 6.8, 5.4, x(1) + 3.2, 1.7) -- skręt równy, ok. 35 stopni na sekundę: szybszy przejazd na tle jasnych drzew miga
 	klucz(0.95, x(1) - 3.7, 0, 9.6, 5.1, x(1) + 2.8, 3.4)
 	klucz(L[1], x(1) - 2.0, 0, 12, nil, x(1) + 1.1)
+	end
 	for i = 1, n do
 		if i > 1 then
 			klucz(L[i], x(i) + 0.15)
 		end
 		local T = (L[i + 1] or U.koniec) - L[i]
-		if i < n then
+		if i < n and not (U.poprawka and i == 1) then
 			klucz(L[i] + 0.55 * T, x(i) + 0.75)
 		end
 	end
-	klucz(L[n] + 0.7, x(n) + 1.3)
-	klucz(U.koniec, x(n) + 1.45, 0, q.dal - 0.6)
+	if Z.postac(ids[n]).gag == "drzemka" then
+		klucz(L[n] + 0.7, x(n) + 0.85, 0, q.dal + 0.2) -- śpiący kot leży w poprzek kadru, więc szerzej i mniej w prawo
+		klucz(U.koniec, x(n) + 0.95, 0, q.dal + 0.1)
+	else
+		klucz(L[n] + 0.7, x(n) + 1.3)
+		klucz(U.koniec, x(n) + 1.45, 0, q.dal - 0.6)
+	end
 
 	return {
 		czas = czas,
@@ -343,7 +522,7 @@ local function poGlowach(od: number, czas: number): any
 				local i = table.find(odb, a) :: number
 				local T = b.t - a.t
 				local u = (t - a.t) / T
-				local luk = q.luk + (if i == 1 or i == #odb - 1 then 0.5 elseif i % 4 == 0 then 1.35 else 0) -- salto wyżej, żeby głowa nie zahaczyła o uszy
+				local luk = if U.poprawka and i == 1 then 0 else q.luk + (if i == 1 or i == #odb - 1 then 0.5 elseif i % 4 == 0 then 1.35 else 0) -- salto wyżej, żeby głowa nie zahaczyła o uszy
 				local p = a.p:Lerp(b.p, u)
 				local h = luk * 4 * u * (1 - u)
 				local ku = V(0.94, 0, 0.35):Lerp(V(0.8, 0, 0.62), if i == 1 then g(u) else 1):Lerp(V(-0.1, 0, 1), if i == #odb - 1 then g(u) else 0)
@@ -357,6 +536,10 @@ local function poGlowach(od: number, czas: number): any
 				end
 				o = 0.5 * g(przedz(u, 0.15, 0.3)) * (1 - g(przedz(u, 0.75, 0.9)))
 				pz = A.dodaj(pz, { Head = { 0, -22 * sin(math.pi * u), 0 } })
+			elseif t < odb[1].t and U.poprawka then
+				pz = LOT -- czeka wysoko nad kadrem
+				cr:ustaw(odb[1].p, odb[1].p + V(0.94, 0, 0.35), 0)
+				cr.korzen.CFrame = Z.SCHOWEK
 			elseif t < odb[1].t then
 				-- przed startem: macha do widza, odwraca się podskokiem do kolejki, przysiad i skok
 				cr.podpora = true
@@ -375,6 +558,9 @@ local function poGlowach(od: number, czas: number): any
 				pz = A.dodaj(pz, H.zycieKota(t, 1.2), { Head = { 0, 0, 8 * g(przedz(te, 0.1, 0.3)) } })
 			end
 			cr:poza(pz)
+			if U.poprawka and t < odb[1].t then
+				Z.schowaj(cr)
+			end
 			oczyC(zam, 1.08)
 			buziaC(o)
 		end,
@@ -397,6 +583,11 @@ end
 
 -- ===== 3 · zdjęcie klasowe: trybuna, wszystkie koty, Crycket z przodu =====
 -- rzędy od dołu: 1 kot i Crycket, potem po trzy (ostatni rząd ma to, co zostało)
+-- na samej górze z tyłu stoi kot, który na końcu spada z trybuny: ten z mieczem albo z polem `spada`
+local function spadaZ(id: string): boolean
+	local p = Z.postac(id)
+	return p.gag == "miecz" or p.spada == true
+end
 zrob[3] = function()
 	local q = U.p
 	local r = q.trybuna
@@ -408,20 +599,28 @@ zrob[3] = function()
 	-- kot z mieczem stoi na samej górze z tyłu: na końcu spada z trybuny na plecy
 	local kolej = {}
 	for _, id in ids do
-		if Z.postac(id).gag ~= "miecz" then
+		if not spadaZ(id) then
 			table.insert(kolej, id)
 		end
 	end
 	for _, id in ids do
-		if Z.postac(id).gag == "miecz" then
+		if spadaZ(id) then
 			table.insert(kolej, 1, id)
 		end
 	end
-	local rzedow = math.ceil((n - 1) / 3) + 1
+	if U.poprawka then
+		-- kot w poprawionej bluzie stoi w pierwszym rzędzie
+		table.insert(kolej, table.remove(kolej, table.find(kolej, "d01") :: number) :: string)
+	end
+	-- na dole jeden kot obok Crycketa albo (gdy trzema nie da się podzielić) dwa po jego bokach
+	local dwa = (n - 1) % 3 == 1
+	local rzedow = if dwa then (n - 2) // 3 + 1 else math.ceil((n - 1) / 3) + 1
 	local nr = 1
 	for rz = rzedow, 1, -1 do
 		local ile = math.min(3, n - nr + 1)
-		if rz == rzedow then
+		if dwa then
+			ile = if rz == 1 then 2 else 3
+		elseif rz == rzedow then
 			ile = n - (rzedow - 2) * 3 - 1 -- górny rząd bierze resztę, żeby na dole był jeden kot i Crycket
 		elseif rz == 1 then
 			ile = 1
@@ -429,7 +628,7 @@ zrob[3] = function()
 		for k = 1, ile do
 			local x = (k - (ile + 1) / 2) * r.odst
 			if rz == 1 then
-				x = r.odst * 0.62
+				x = if dwa then (k * 2 - 3) * r.odst * 0.92 else r.odst * 0.62
 			end
 			local id = kolej[nr]
 			if id then
@@ -448,11 +647,11 @@ zrob[3] = function()
 	local koty = {}
 	for i, s in miejsca do
 		local kb = Z.kot(s.id, s.p, s.p + V(0, 0, 1))
-		local o: any = { k = kb, p = s.p, i = i, rz = s.rz, x = s.p.X - gr.X, gag = Z.postac(s.id).gag, oczy = H.oczyKota(kb), buzia = Z.buzia(kb) }
+		local o: any = { k = kb, p = s.p, i = i, rz = s.rz, x = s.p.X - gr.X, spada = spadaZ(s.id), oczy = H.oczyKota(kb), buzia = Z.buzia(kb) }
 		o.lab = H.tabliczka(kb:czesc("Head"), nick(s.id), ZOLTY, 1.5, 3.2)
 		table.insert(koty, o)
 	end
-	local pc = V(gr.X - r.odst * 0.62, gr.Y, gr.Z + 0.3)
+	local pc = V(gr.X - (if dwa then 0 else r.odst * 0.62), gr.Y, gr.Z + 0.3)
 	local cr = malyKot(pc, pc + V(0.15, 0, 1), q.skala)
 	local oczyC, buziaC = H.oczyKota(cr), Z.buzia(cr)
 	local srod = V(gr.X, gr.Y, gr.Z)
@@ -474,8 +673,8 @@ zrob[3] = function()
 				local sila = if t < 2.4 then 0.55 else 0.8
 				local h = if gra then sila * math.max(0, 4 * u * 1.6 * (1 - u * 1.6)) else 0
 				local lec = clamp(h / sila, 0, 1)
-				local spada = if o.gag == "miecz" then wej(przedz(t, 3.0, 3.42)) else 0
-				local zerka = if o.gag ~= "miecz" and o.rz >= 3 then g(przedz(t, 3.3, 3.5)) else 0
+				local spada = if o.spada then wej(przedz(t, 3.0, 3.42)) else 0
+				local zerka = if not o.spada and o.rz >= 3 then g(przedz(t, 3.3, 3.5)) else 0
 				o.k.podpora = h <= 0.001 and spada <= 0.001
 				o.k:ustaw(o.p, o.p + V(-0.08 * o.x, 0, 1), h * (1 - spada))
 				o.k:poza(A.dodaj(H.zycieKota(t + o.i * 0.37), H.ugiecie(16 * (1 - lec) * (if gra then 1 else 0)), {

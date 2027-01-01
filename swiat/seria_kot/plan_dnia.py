@@ -13,7 +13,9 @@ import json
 
 LAD = [1.5, 3.0, 4.5, 5.7, 6.9, 8.1, 9.3, 10.5, 11.7, 12.9]
 PODZIAL, KONIEC, GRUPA = 6.3, 14.1, 4.2
-GAMA = [0, 2, 4, 5, 7, 9, 11, 12, 14, 16]
+# pierwsza osoba z polem `poprawka` (reklamacja z komentarza): dłuższy początek, potem kolejka
+LAD_POPRAWKA, PODZIAL_POPRAWKA, KONIEC_POPRAWKA = [2.1, 3.9, 5.1, 6.3, 7.5, 8.7, 9.9, 11.1, 12.3, 13.5, 14.7], 8.1, 15.9
+GAMA = [0, 2, 4, 5, 7, 9, 11, 12, 14, 16, 17]
 E = "efekty/kot1/"
 # gag → [(plik, chwila od lądowania, głośność, ton, czas)]
 GAGI = {
@@ -27,10 +29,19 @@ GAGI = {
     "helm": [("swist", .44, -7, 0, 0), ("swist", .66, -8, 4, 0), ("p_mew2", .98, -9, 2, 0)],
     "fryzura": [("szsz", .40, -5, 0, .5), ("pop", .92, -6, 2, 0)],
     "taniec": [("swist", .44, -7, 2, 0), ("p_mew3", .90, -4, 1, 0)],
+    "bluza": [("blik", .44, -6, 0, 0), ("p_mew3", .82, -4, 2, 0), ("blik", .84, -5, 7, 0), ("krok", 1.06, -8, 2, 0)],
+    "kapelusz": [("swist", .42, -9, 2, 0), ("p_mew2", .62, -6, -5, 0), ("krok", 1.28, -7, 0, 0)],
+    "moda": [("blik", .50, -6, 3, 0), ("swist", .86, -9, 5, 0), ("blik", 1.02, -8, 8, 0)],
+    "skrzydla": [("swist", .42, -9, -2, 0), ("szsz", .50, -11, 4, .3), ("szsz", .82, -11, 6, .3), ("blik", .74, -8, 9, 0)],
+    "myje": [("glup", .50, -8, 5, 0), ("glup", .80, -8, 7, 0), ("p_mew2", 1.04, -7, 3, 0)],
+    "ciezka": [("skrzyp", .44, -7, -2, .5), ("glup", .96, -3, -5, 0), ("bonk", 1.0, -10, -3, .3)],
+    "drzemka": [("szsz", .40, -10, -4, .3), ("stopa", .66, -4, 0, 0), ("p_chrap", .72, -3, 0, .55)],
+    "glodny": [("swist", .30, -8, -3, 0), ("glup", .64, -2, 0, 0), ("krok", .78, -4, -6, 0), ("krok", .90, -4, -4, 0), ("krok", 1.02, -4, -6, 0), ("p_mew3", 1.10, -8, 3, 0)],
 }
 
 
 def main():
+    global LAD, PODZIAL, KONIEC
     ap = argparse.ArgumentParser()
     ap.add_argument("--dzien", type=int, required=True)
     ap.add_argument("--osoby", required=True)
@@ -45,6 +56,10 @@ def main():
     a = ap.parse_args()
     osoby = json.load(open(a.osoby, encoding="utf-8"))
     n = len(osoby)
+    poprawka = bool((osoby[0].get("kot") or {}).get("poprawka"))
+    if poprawka:
+        LAD, PODZIAL, KONIEC = LAD_POPRAWKA, PODZIAL_POPRAWKA, KONIEC_POPRAWKA
+    ile = n - 1 if poprawka else n  # tylu nowych osób pokazuje licznik
 
     def chwila(t):
         return (1, round(t, 3)) if t < PODZIAL else (2, round(t - PODZIAL, 3))
@@ -78,7 +93,11 @@ def main():
                "czas": cz, "wejscie": 0.01, "wyjscie": 0.12, "glosnosc_db": -10, "sciszaj_pod": "lektor", "o_db": 5})
     nap(0.1, LAD[0] - 0.06, a.start, y=424)
     d("swist", 0.05, -16, 4)
-    d("hop", LAD[0] - 0.6, -8, 0, .35)
+    if poprawka:
+        d("p_mew2", 0.98, -7, -7)  # smutne miauknięcie
+        d("swist", LAD[0] - 0.55, -7, -5)
+    else:
+        d("hop", LAD[0] - 0.6, -8, 0, .35)
     krotki = "Day %d of turning you into a cat 🐱" % a.dzien
     nap(LAD[0] - 0.06, KONIEC, krotki, 56, y=236)
     napisy.append({"u": 3, "od": 0, "do": GRUPA, "tekst": krotki, "rozmiar": 56, "y": 236})
@@ -91,7 +110,11 @@ def main():
         d("hop", t + 0.12, -13, ton, .3)
         for p, dt, db, to, c in GAGI.get((o.get("kot") or {}).get("gag"), GAGI["kiwa"]):
             d(p, t + dt, db - 2, to, c)
-        nap(t, (LAD[i + 1] if i + 1 < n else KONIEC) - 0.04, "%d / %d" % (i + 1, n) + (" 😼" if i + 1 == n else ""), 92, x=272 if i + 1 == n else 190, y=400)
+        if poprawka and i == 0:
+            nap(t + 0.05, LAD[1] - 0.25, "FIXED ✅", 104, y=410)
+            continue
+        nr, ost = i + 1 - (n - ile), i + 1 == n
+        nap(t, (LAD[i + 1] if not ost else KONIEC) - 0.04, "%d / %d" % (nr, ile) + (" 😼" if ost else ""), 92, x=272 if ost else 190, y=400)
     d("chlap", LAD[n - 1] + 0.72, -8, 3)
     # zdjęcie klasowe: skoki na każde uderzenie
     for k in range(7):
@@ -105,7 +128,7 @@ def main():
     napisy.append({"u": 3, "od": 0.1, "do": GRUPA, "tekst": "comment your username 👇", "rozmiar": 66, "y": 338})
     plan = {"tytul": ["Day %d of turning you" % a.dzien, "into a cat 🐱"], "folder": a.folder, "tytul_do": round(LAD[0] - 0.06, 3),
             "ujecia": [{"n": 1, "czas": PODZIAL}, {"n": 2, "czas": round(KONIEC - PODZIAL, 3)}, {"n": 3, "czas": GRUPA}],
-            "napisy": napisy, "okladka": {"n": 4, "t": 1.05, "tekst": ["Day %d" % a.dzien, "%d of you → cats 🐱" % n], "rozmiar": 120, "y": 345},
+            "napisy": napisy, "okladka": {"n": 4, "t": 1.05, "tekst": ["Day %d" % a.dzien, "%d of you → cats 🐱" % ile], "rozmiar": 120, "y": 345},
             "glosnosc_lufs": -14, "dzwieki": dz}
     json.dump(plan, open(a.wyj, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print("plan: %d osób, %d napisów, %d dźwięków, %.1f s" % (n, len(napisy), len(dz), cz))

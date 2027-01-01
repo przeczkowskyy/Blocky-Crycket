@@ -6,6 +6,15 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2027-01-01 13:40 · Claude Code u Karola (marketing: Day 4, lista osób)
+- **Od Karola (czat, 1.01):** liczby są coraz lepsze i jest ogrom komentarzy; prośba o odczytanie komentarzy spod Day 2 i Day 3 oraz listę osób, których jeszcze nie zrobiliśmy; pytanie, co dziś wrzucamy.
+- **Komentarze:** Instagram pokazuje je tylko po zalogowaniu, więc agent ich nie odczyta. Karol wklei je na czat. Lista osób (poza repo) powstała na razie z wcześniejszych zrzutów.
+- **Day 4 gotowy (20 s), dwa dni wcześniej niż w planie.** Zaczyna się od reklamacji widza „You got my shirt wrong”: kot wychodzi z obłoku w poprawionej bluzie. Potem dziesięć nowych osób z kolejki, każda z własnym żartem, i wspólne zdjęcie.
+- **Nowe w narzędziu:** szczegóły koszulek kotów (paski, nadruk, kaptur), początek z poprawką, osiem nowych żartów, wspólne zdjęcie dla jedenastu kotów.
+- **Sprawdzone:** głośność −14,1 LUFS, wszystkie słowa czytelne, błyski w normie (najwyżej 1,5 na sekundę przy granicy 3), bez powtórzonych klatek; widoczne kolizje poprawione.
+- **Propozycja na dziś, czeka na Karola:** 17:00 Day 4, 21:00 serial, odcinek 6. Odcinek 3 Pawła, część 2, wraca na 2.01 o 17:00.
+- **Pliki:** `swiat/seria_kot/` (`zrodla/UjeciaDzien.luau`, `zrodla/Zmiana.luau`, `plan_dnia.py`, README), [[Viral — co niesie filmy i nowa seria (propozycja)]], [[Wyniki klipów]], [[Zadania]].
+
 ## 2027-01-01 13:25 · Claude Code u Karola (CatCraftia: pierwsza sprzedaż)
 - **Zrzut od Karola (1.01):** na liście transakcji jest pierwszy zakup, **SKIP PASS** za 399 R$, z 1.01 o 2:45. Status „Oczekująca”. Nazwy kupującego tu nie zapisujemy.
 - **Nie wiadomo jeszcze,** czy kupił ktoś z zewnątrz, czy znajomy albo tester. Karol ma to potwierdzić.

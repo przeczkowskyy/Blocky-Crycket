@@ -161,10 +161,59 @@ function Z.postac(id: string): any
 	return p
 end
 
--- kot postaci `id`: przemalowany, z włosami albo czapką awatara
-function Z.kot(id: string, poz: Vector3, patrz: Vector3): any
+-- szczegóły koszulki kota (od Day 4: „You got my shirt wrong”), wszystko z opisu osoby:
+-- `detale` = {{x, y, szerokość, wysokość, kolor, obrót}} cienkie paski i łatki na piersi (układ widza: x w prawo, y w górę,
+-- środek piersi 0, 0; pierś 1,42 × 0,91), `nadruk` = {{tekst, x, y, wysokość liter, kolor, obrót}}, `kaptur` = kolor kaptura
+function Z.koszulka(k: any, p: any)
+	local tors = k:czesc("UpperTorso") :: BasePart
+	local PRZOD = -0.535
+	local function czesc(roz: Vector3, c0: CFrame, kolor: string): Part
+		local b = H.blok(k.model, "Nadruk", roz, tors.CFrame * c0, kolor, Enum.Material.SmoothPlastic)
+		b.Anchored, b.Massless, b.CastShadow = false, true, false
+		local w = Instance.new("Weld")
+		w.Part0, w.Part1, w.C0 = tors, b, c0
+		w.Parent = b
+		return b
+	end
+	if p.kaptur then
+		-- kaptur leży na karku, kołnierz obejmuje szyję
+		local b = czesc(V(1.3, 0.62, 0.62), CF(0, 0.24, 0.6), p.kaptur)
+		local m = Instance.new("SpecialMesh")
+		m.MeshType, m.Parent = Enum.MeshType.Sphere, b
+		czesc(V(1.5, 0.13, 1.15), CF(0, 0.415, 0), p.kaptur)
+	end
+	for i, q in p.detale or {} do
+		-- każda kolejna łatka ciut bliżej widza: bez migotania nakładających się ścianek
+		local g = 0.03 + 0.012 * i
+		czesc(V(q[3], q[4], g), CF(-q[1], q[2], PRZOD - g / 2 + 0.01) * CFrame.Angles(0, 0, rad(q[6] or 0)), q[5])
+	end
+	if p.nadruk then
+		local b = czesc(V(1.4, 0.9, 0.02), CF(0, 0, PRZOD - 0.05 - 0.012 * #(p.detale or {})), "FFFFFF")
+		b.Transparency = 1
+		local s = Instance.new("SurfaceGui")
+		s.Face, s.SizingMode, s.PixelsPerStud = Enum.NormalId.Front, Enum.SurfaceGuiSizingMode.PixelsPerStud, 300
+		s.LightInfluence, s.Parent = 1, b
+		for _, q in p.nadruk do
+			local l = Instance.new("TextLabel")
+			l.BackgroundTransparency, l.AnchorPoint = 1, Vector2.new(0.5, 0.5)
+			l.Position = UDim2.fromScale(0.5 + q[2] / 1.4, 0.5 - q[3] / 0.9)
+			l.Size = UDim2.fromOffset(420, q[4] * 300)
+			l.Text, l.TextScaled, l.TextColor3, l.Rotation = q[1], true, Color3.fromHex(q[5]), q[6] or 0
+			l.FontFace = Font.new("rbxasset://fonts/families/LuckiestGuy.json")
+			local o = Instance.new("UIStroke")
+			o.Thickness, o.Color, o.Parent = 7, Color3.fromHex(q[7] or "26201C"), l
+			l.Parent = s
+		end
+	end
+end
+
+-- kot postaci `id`: przemalowany, z włosami albo czapką awatara; `gola` = jeszcze bez szczegółów koszulki
+function Z.kot(id: string, poz: Vector3, patrz: Vector3, gola: boolean?): any
 	local k = H.kot(poz, patrz, "brak")
 	local p = Z.postac(id)
+	if p and not gola then
+		Z.koszulka(k, p)
+	end
 	if p then
 		k.przemalowane = Z.przemaluj(k, p.kolory)
 		local aw = RS.FilmAktorzy:FindFirstChild("Awatar_" .. id) :: Model?

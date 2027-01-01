@@ -51,6 +51,8 @@ Rozebrałem na klatki i spisałem z głosu 13 filmów, a liczby zebrałem z 13 k
 ## Seria „Day N of turning you into a cat”
 
 > **Od Day 3 (31.12.2026) w jednym filmie jest ok. 10 osób** (polecenie Karola: „Musimy na jednym filmiku zrobić więcej niż jedną osobę, około 10”). Powód: Day 2 zebrał na Instagramie 40 komentarzy, w tym 27 różnych nicków z Roblox. Bierzemy je w kolejności komentarzy, a kto nie zmieści się dziś, trafia do następnego dnia.
+>
+> **Day 4 (1.01.2027) zaczyna się od reklamacji widza.** Pod Day 3 ktoś napisał „You got my shirt wrong”: kot miał gładką koszulkę, bo bluza w Roblox ma napis prawdziwej marki. Film otwiera smutny kot w złej koszulce, a po obłoku ma bluzę z naszym napisem „MEOW”. Komentarz widza w pierwszej sekundzie to gotowy hak i pokazuje, że czytamy komentarze. Od tego dnia koszulki kotów odtwarzają ubranie gracza, a cudzy napis zamieniamy na własny.
 **Dlaczego akurat ta:** najwięcej komentarzy w całym porównaniu, koty są naszą marką, a widz wraca sprawdzić, czy go wybraliśmy. Dalej to droga do gry: koty widzów mogą stać w miasteczku CatCraftii i można pójść poszukać swojego.
 
 ### Film 1, bez komentarzy na start (ok. 20 s)

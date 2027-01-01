@@ -47,6 +47,13 @@ python -B swiat/seria_kot/plan_dnia.py --dzien N --osoby <prywatny>/osoby.json -
 python -B swiat/seria_kot/montuj.py <prywatny>/plan.json
 ```
 
+Od Day 4 (1.01.2027) koszulki kotów mają szczegóły, bo widz napisał „You got my shirt wrong”. Wszystko siedzi w opisie osoby (`kot` w prywatnym pliku):
+- `detale` = paski i łatki na piersi `[x, y, szerokość, wysokość, kolor, obrót]` (układ widza, pierś 1,42 × 0,91), `nadruk` = napisy `[tekst, x, y, wysokość, kolor, obrót]`, `kaptur` = kolor kaptura. Napis prawdziwej marki zamieniamy na nasz („MEOW”), a nie zdejmujemy całej koszulki.
+- `poprawka: true` przy pierwszej osobie: film zaczyna smutny kot z poprzedniego dnia w złej koszulce, Crycket spada mu na głowę i kot wychodzi w dobrej. Czasy lądowań zmieniają się wtedy same w obu plikach (11 lądowań, 20,1 s).
+- `spada: true` = kot z górnego rzędu, który na końcu spada z trybuny; `spokojny: true` = nie macha w kolejce (gdy ręka sięga sąsiada).
+- Nowe żarty (`gag`): `bluza`, `kapelusz`, `moda`, `skrzydla`, `myje`, `ciezka`, `drzemka`, `glodny` (ryba). Żart dobieramy do stroju albo nicka. `drzemka` najlepiej na koniec: kamera zostaje na śpiącym kocie.
+- Duże czapki i gogle podnosimy polem `zmiany` nad oczy kota, inaczej zasłaniają pyszczek.
+
 Czego pilnować:
 - **Obejrzyj każde nagranie, zanim zmontujesz.** 31.12 Studio przestało rysować świat w połowie nagrywania: ostatnie ujęcie było czarne, a napisy zostały, więc licznik powtórzonych klatek nic nie zgłosił. Pomaga zatrzymanie i ponowne włączenie Play.
 - Najpierw obejrzyj awatary: broń, krew, logo firm i zdjęcia prawdziwych osób zdejmuje pole `usun`.
