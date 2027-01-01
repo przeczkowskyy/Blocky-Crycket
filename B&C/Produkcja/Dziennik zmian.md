@@ -6,6 +6,15 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2027-01-01 14:50 · Claude Code u Karola (CatCraftia: koniec pierwszej reklamy, wynik i rada)
+- **Zrzut od Karola (1.01, kampania zakończona):** wydane 30,00 USD, 45 107 wyświetleń, klikalność 1,1%, 498 kliknięć, 47 wejść do gry, 0,64 USD za wejście, 7 godzin gry, średnio 9 minut na sesję, zarobki 0. Liczby o grze i zarobkach mogą się jeszcze zmienić, bo Roblox podaje je z opóźnieniem do 48 godzin.
+- **Gdzie giną ludzie:** z 498 kliknięć weszło 47, czyli mniej niż co dziesiąte. Potem z 31 nowych graczy (dane do 30.12) do pierwszej walki doszło 15.
+- **Strona gry dziś:** 143 wejścia od początku, 4 łapki w górę i 1 w dół, w chwili sprawdzenia 0 osób w grze. Pierwszy obrazek na stronie jest ten sam co w reklamie, więc to nie on myli ludzi. Przyczyny małej liczby wejść nie znamy.
+- **Poprawka wcześniejszej rady:** 28.12 agent napisał, że do setki zaangażowanych graczy liczy się samo wejście, nawet krótkie. To nieprawda. Według [dokumentacji Roblox](https://create.roblox.com/docs/production/publishing/kids-and-select) liczą się też czas spędzony w grze, wiek konta i zakup gdziekolwiek na Roblox w ostatnich 60 dniach. Krótszy początek gry pomaga więc także w otwarciu jej dla młodszych.
+- **Rada agenta (propozycja, decyduje Karol):** nie uruchamiać teraz drugiej kampanii. Najpierw aktualizacja z krótszym startem, potem druga próba za 30 USD z tym samym celem i porównanie. [Roblox radzi to samo](https://create.roblox.com/docs/production/promotion/ads-manager): bez postępu po 3–5 dniach najpierw poprawić początek gry.
+- **Brakuje:** ile ze 100 zaangażowanych graczy już mamy. Widać to tylko w ustawieniach publikacji gry, w zakładce o odbiorcach.
+- **Pliki:** [[Zadania]]; w grze bez zmian.
+
 ## 2027-01-01 14:00 · Claude Code u Karola (marketing: wszystkie gotowe filmy do niedzieli)
 - **Od Karola (czat, 1.01):** wrzuca teraz Day 4; seria na TikToku nie chwyciła tak jak na Instagramie, więc Day 3 tam nie trafił; godzina postów podobno nie ma znaczenia; pyta o odcinki anime Pawła i chce wypuścić wszystko.
 - **Nowy harmonogram:** 16 gotowych filmów i zaległy Day 3 na TikToku wychodzą od 1.01 do 3.01 wieczorem, zamiast do 10.01. Trzy odcinki Pawła (siedem części) idą częściami jedna po drugiej.
