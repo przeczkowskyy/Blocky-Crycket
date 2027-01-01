@@ -6,6 +6,15 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2027-01-01 15:30 · Claude Code u Karola (marketing: automatyczne czytanie komentarzy)
+- **Od Karola (czat, 1.01):** „Musimy mieć większą kontrolę nad komentarzami. Trzeba je automatycznie czytać jakoś”. Dwie osoby prosiły o kota już dzień wcześniej i zostały przeoczone.
+- **Nowe narzędzie:** `tools/marketing/komentarze.py` czyta komentarze pod naszymi filmami na Instagramie, wyłapuje nicki, sprawdza je w Roblox, podpowiada odpowiedzi i układa listę osób w kolejności próśb. Osobno pokazuje komentarze, w których dziecko mogło podać dane, żeby je usunąć.
+- **Zasady:** narzędzie tylko czyta. Odpowiada i usuwa człowiek. Klucz i komentarze leżą poza repozytorium, a nazw kont z Instagrama nie zapisujemy.
+- **Sprawdzone:** próba na udawanym Instagramie i dwanaście prawdziwych komentarzy ze zrzutów; wszystkie istniejące nicki rozpoznane.
+- **Niesprawdzone:** prawdziwy Instagram, bo brakuje klucza od Karola. Według dokumentacji Meta do własnego konta nie trzeba weryfikacji aplikacji.
+- **TikTok:** oficjalny dostęp do komentarzy znaleźliśmy tylko dla badaczy, więc tam dalej czyta człowiek.
+- **Pliki:** `tools/marketing/komentarze.py`, `tools/marketing/test_komentarze.py`, skill `marketing`, [[Zadania]].
+
 ## 2027-01-01 14:50 · Claude Code u Karola (CatCraftia: koniec pierwszej reklamy, wynik i rada)
 - **Zrzut od Karola (1.01, kampania zakończona):** wydane 30,00 USD, 45 107 wyświetleń, klikalność 1,1%, 498 kliknięć, 47 wejść do gry, 0,64 USD za wejście, 7 godzin gry, średnio 9 minut na sesję, zarobki 0. Liczby o grze i zarobkach mogą się jeszcze zmienić, bo Roblox podaje je z opóźnieniem do 48 godzin.
 - **Gdzie giną ludzie:** z 498 kliknięć weszło 47, czyli mniej niż co dziesiąte. Potem z 31 nowych graczy (dane do 30.12) do pierwszej walki doszło 15.

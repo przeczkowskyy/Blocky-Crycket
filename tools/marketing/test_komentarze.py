@@ -1,0 +1,112 @@
+# -*- coding: utf-8 -*-
+"""Próba tools/marketing/komentarze.py na udawanym Instagramie i Roblox (bez internetu, bez prawdziwych nicków).
+
+    python tools/marketing/test_komentarze.py
+"""
+import datetime as dt
+import importlib
+import json
+import os
+import sys
+import tempfile
+import threading
+from http.server import BaseHTTPRequestHandler, HTTPServer
+from urllib.parse import parse_qs, urlparse
+
+KLUCZ = "IGtestowy" + "x" * 60
+KONTA = {"kotek_77": "Kotek_77", "testkostka": "TestKostka", "lamacz99": "Lamacz99", "zrobiony5": "Zrobiony5", "burek": "Burek", "bro": "bro"}
+
+
+def t(minut):
+    return (dt.datetime.now(dt.timezone.utc) - dt.timedelta(minutes=minut)).strftime("%Y-%m-%dT%H:%M:%S+0000")
+
+
+def k(i, tekst, kto, minut, odp=()):
+    return {"id": "k%d" % i, "text": tekst, "timestamp": t(minut), "username": kto, "from": {"id": "id_" + kto},
+            "replies": {"data": [{"id": "r%d%s" % (i, o), "username": o} for o in odp]}}
+
+
+FILMY = {
+    "m1": [k(1, "Kotek_77 !! Im the colorful one", "osoba_a", 1200), k(2, "Plllls me lamacz99", "osoba_b", 1100, ["studio"]),
+           k(3, "Day 2 of asking for Lamacz99", "osoba_b", 40)],
+    "m2": [k(10, "Aww man im not there :[", "osoba_a", 50), k(11, "Can you add me my username TestKostka can I have a rpg", "osoba_c", 30),
+           k(12, "Yo, do NieMaTakiego8 rq", "osoba_d", 20), k(13, "cool game bro", "osoba_e", 10), k(14, "where is mine??", "osoba_f", 9),
+           k(15, "Burek", "osoba_g", 8), k(16, "my number is 600 700 800 call me", "osoba_h", 7), k(17, "ZROBIONY5 pls", "osoba_i", 6),
+           k(18, "thanks for watching", "studio", 5), k(19, "67", "osoba_j", 4)] + [k(100 + n, "wow", "tlum%d" % n, 2000 + n) for n in range(60)],
+}
+
+
+class Serwer(BaseHTTPRequestHandler):
+    def log_message(self, *a):
+        pass
+
+    def _json(self, d, kod=200):
+        b = json.dumps(d).encode()
+        self.send_response(kod)
+        self.send_header("Content-Length", str(len(b)))
+        self.end_headers()
+        self.wfile.write(b)
+
+    def do_GET(self):
+        u = urlparse(self.path)
+        q = {a: b[0] for a, b in parse_qs(u.query).items()}
+        if q.get("access_token") != KLUCZ:
+            return self._json({"error": {"message": "Invalid token " + q.get("access_token", ""), "code": 190}}, 400)
+        cz = u.path.strip("/").split("/")
+        if cz[-1] == "me":
+            return self._json({"data": [{"user_id": "1", "username": "studio", "media_count": 2}]})
+        if cz[-1] == "media":
+            return self._json({"data": [{"id": m, "caption": "Film " + m, "timestamp": t(3000), "comments_count": len(x)} for m, x in FILMY.items()]})
+        x = FILMY[cz[1]]
+        od = int(q.get("after", 0))
+        d = {"data": x[od:od + 50]}
+        if od + 50 < len(x):
+            d["paging"] = {"next": "http://127.0.0.1:%d%s?access_token=%s&after=%d" % (self.server.server_port, u.path, KLUCZ, od + 50)}
+        self._json(d)
+
+    def do_POST(self):
+        d = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+        self._json({"data": [{"requestedUsername": n, "name": KONTA[n.lower()]} for n in d["usernames"] if n.lower() in KONTA]})
+
+
+def main():
+    sys.stdout.reconfigure(encoding="utf-8")
+    s = HTTPServer(("127.0.0.1", 0), Serwer)
+    threading.Thread(target=s.serve_forever, daemon=True).start()
+    with tempfile.TemporaryDirectory() as d:
+        adres = "http://127.0.0.1:%d" % s.server_port
+        os.environ.update(BC_IG_ADRES=adres, BC_ROBLOX_ADRES=adres, BC_MARKETING=d)
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        m = importlib.import_module("komentarze")
+        os.makedirs(os.path.join(d, "seria_kot_nicki", "dzien7"))
+        with open(os.path.join(d, "seria_kot_nicki", "dzien7", "osoby.json"), "w", encoding="utf-8") as f:
+            json.dump([{"nick": "Zrobiony5"}], f)
+        try:
+            m.zapisz_klucz("IGzly" + "y" * 60)
+            raise AssertionError("zły klucz przeszedł")
+        except m.Blad as e:
+            assert "yyyy" not in str(e), "klucz w komunikacie błędu"
+        assert m.zapisz_klucz(" %s\n" % KLUCZ)["username"] == "studio"
+        tekst, nowych = m.jedno_czytanie()
+        print(tekst)
+        stan = json.load(open(m.STAN, encoding="utf-8"))
+        calosc = json.dumps(stan) + tekst
+        assert "osoba_" not in calosc and "id_osoba" not in calosc, "nazwa konta z Instagrama w zapisie"
+        assert nowych == 72, nowych
+        assert set(stan["nicki"]) == {"Kotek_77", "Lamacz99", "TestKostka", "Burek", "Zrobiony5"}, set(stan["nicki"])
+
+        def odp(fragment):
+            return tekst.split("„" + fragment)[1].split("odpisz: ")[1].split("\n")[0]
+        assert odp("Aww man") == m.ZNOWU and odp("Day 2 of asking") == m.ZNOWU
+        assert odp("Can you add me") == m.NA_LISCIE and odp("Burek") == m.NA_LISCIE
+        assert odp("Yo, do Nie") == m.BRAK_KONTA and odp("where is mine") == m.BEZ_NICKA
+        assert odp("ZROBIONY5") == m.ZROBIONY % "7"
+        assert "NAJPIERW TO\n- „my number" in tekst and "Plllls" not in tekst and "thanks for" not in tekst
+        kol = tekst.split("KOGO JESZCZE")[1]
+        assert kol.index("Kotek_77") < kol.index("Lamacz99") < kol.index("TestKostka") and "prosi 2 razy" in kol and "Zrobiony5" not in kol.split("=====")[0]
+        assert m.jedno_czytanie()[1] == 0, "drugie czytanie widzi stare jako nowe"
+    print("PRÓBA: wszystko dobrze")
+
+
+if __name__ == "__main__":
+    main()
