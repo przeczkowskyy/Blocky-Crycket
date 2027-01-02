@@ -65,7 +65,7 @@ Czego pilnować:
 - Dolna część kadru (od ok. 1550 px) jest pod opisem aplikacji: kot i nicki muszą być wyżej.
 
 ## Schody ze wszystkimi, czyli seria „100 miejsc” (od Day 5, 2.01.2027, D-379)
-Koty widzów śpią na schodach ze stu miejscami. Kto wpisze w grze kod z filmu, tego kot obudzi się w następnym odcinku. Film ma cztery części: schody i odjazd kamery (scenka 5, 3,4 s), zamiany nowych osób (scenki 1 i 2, 15,3 s przy jedenastu), zakończenie „Me. And my friend.” z padającym kolegą i kodem na niebie (scenka 3, 8,8 s).
+Koty widzów śpią na schodach ze stu miejscami. Kto wpisze w grze kod z filmu, tego kot obudzi się w następnym odcinku. Film ma cztery części: schody i odjazd kamery (scenka 5, 3,9 s; lektor mówi, skąd tyle kotów: „You asked. Ninety-eight of you are cats now.”), zamiany nowych osób (scenki 1 i 2, 15,3 s przy jedenastu), zakończenie „Me. And my friend.” z padającym kolegą i kodem na niebie (scenka 3, 8,8 s).
 
 ```
 python -B swiat/seria_kot/tlum.py <prywatny>/tlum_nicki.txt <prywatny> --ile 66      # lekkie koty z samych nicków → tlum.json i arkusz do obejrzenia

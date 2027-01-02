@@ -40,7 +40,7 @@ if not U.poprawka and RS.FilmAktorzy:FindFirstChild("Awatar_d11") then
 end
 -- „100 miejsc” (D-379): ponad 60 kotów = wielkie schody, na których wszyscy śpią; 3 = zakończenie, 4 = okładka, 5 = początek
 U.plac = RS.FilmAktorzy:FindFirstChild("Awatar_w61") ~= nil
-U.czasy = { U.podzial, U.koniec - U.podzial, if U.plac then 8.8 elseif U.tlum then 6.0 else 4.2, 1.6, 3.4 }
+U.czasy = { U.podzial, U.koniec - U.podzial, if U.plac then 8.8 elseif U.tlum then 6.0 else 4.2, 1.6, 3.9 }
 
 local sin, cos, rad, clamp, floor = math.sin, math.cos, math.rad, math.clamp, math.floor
 local V, CF, ANG = Vector3.new, CFrame.new, CFrame.Angles

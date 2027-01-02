@@ -14,6 +14,8 @@ Kod to sam napis: lektor go nie mówi, więc zmiana kodu nie wymaga nowego głos
 """
 import argparse
 import json
+import os
+import wave
 
 LAD = [1.5, 3.0, 4.5, 5.7, 6.9, 8.1, 9.3, 10.5, 11.7, 12.9]
 PODZIAL, KONIEC, GRUPA = 6.3, 14.1, 4.2
@@ -46,7 +48,7 @@ GAGI = {
 }
 
 # seria „100 miejsc”: długości scenek 5 i 3 oraz chwila upadku kolegi (U.czasy, U.Tf)
-HAK, KONCOWKA, UPADEK = 3.4, 8.8, 2.95
+HAK, KONCOWKA, UPADEK = 3.9, 8.8, 2.95
 MUZYKA = "@assets/audio/muzyka/muzyka_17_bazar_psotny.mp3"
 
 
@@ -57,17 +59,25 @@ def chrapanie(d, u, chwile, db):
             d("p_chrap", round(t + op, 3), db + o, ton, u=u)
 
 
+def dlugosc(plik):
+    with wave.open(os.path.join(os.environ["LOCALAPPDATA"], "BlockyCrycket", "marketing", plik)) as w:
+        return w.getnframes() / w.getframerate()
+
+
 def plac_hak(a, d, napisy, dz, tempo):
-    """Scenka 5: twarze z bliska, odjazd na wszystkich."""
-    d(a.glosy + "/hak1.wav", 0.05, 0, u=1, grupa="lektor", tempo=tempo)
-    d(a.glosy + "/hak2.wav", 2.05, 0, u=1, grupa="lektor", tempo=tempo)
+    """Scenka 5: twarze z bliska, odjazd na wszystkich. Dwie kwestie muszą się zmieścić w `HAK`, w razie czego ciut szybciej."""
+    l1, l2 = dlugosc(a.glosy + "/hak1.wav"), dlugosc(a.glosy + "/hak2.wav")
+    tempo = round(max(tempo, (l1 + l2) / (HAK - .12)), 3)
+    spia = round(.03 + l1 / tempo + .04, 3)  # chwila „But you're all asleep”
+    d(a.glosy + "/hak1.wav", 0.03, 0, u=1, grupa="lektor", tempo=tempo)
+    d(a.glosy + "/hak2.wav", spia, 0, u=1, grupa="lektor", tempo=tempo)
     chrapanie(d, 1, (0.0, 1.7), -8)
     d("swist", 1.2, -12, -5, u=1)
-    d("glup", 2.1, -9, -4, u=1)
+    d("glup", spia + .05, -9, -4, u=1)
     dz.append({"plik": MUZYKA, "grupa": "muzyka", "u": 1, "t": 0.0, "od": 10.229, "czas": HAK, "wejscie": 0.01, "wyjscie": 0.05,
                "glosnosc_db": -19, "sciszaj_pod": "lektor", "o_db": 4})
-    # bez dźwięku też ma być jasne, o co chodzi; „find yours” zatrzymuje na nickach
-    for od, do, tekst, r, y in ((0, HAK, "%d of you are cats now 🐱" % a.plac, 80, 232), (0, 2.02, "find yours 👀", 70, 352), (2.02, HAK, "all asleep 😴", 70, 352)):
+    # bez dźwięku też ma być jasne, skąd tyle kotów (Karol 2.01: „Jakim cudem mamy 98 kotów?”)
+    for od, do, tekst, r, y in ((0, HAK, "%d of you are cats now 🐱" % a.plac, 80, 232), (0, spia, "because you asked 👀", 70, 352), (spia, HAK, "all asleep 😴", 70, 352)):
         napisy.append({"u": 1, "od": od, "do": do, "tekst": tekst, "rozmiar": r, "y": y, "tlo": True})
 
 
