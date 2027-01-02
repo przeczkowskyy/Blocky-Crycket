@@ -25,6 +25,8 @@ Warunki (tryb Edit): zbudowane Workspace/Kuznia, StanGracza, KowalProba, LasPasG
   K08 haczyk „wykuj z ziarnem” (Bagno, hełm) → egzemplarz
   K08b litość (D-309, Karol 20.12): licznik bezLegendy w profilu rośnie o 1 przy wykuciu poniżej Legendary
       (zeruje go Legendary albo Unique); od 23.12 (Paweł) okno dostaje go jako pasek postępu, a Legendary = szansa z danych
+  K10 cena rolki według rzadkości (Karol 1.01.2027): pięć broni Lasu, po jednej każdej rzadkości → „ulepszenie” podaje
+      cenę krainy × mnoznikRolki, „ulepsz” epickiej zabiera rolki × cena, a z PoradnikTrwa = true cena podstawowa krainy
   K09 konsola bez błędów skryptów kuźni, stanu i kowala
 Wynik: testy/wynik_play.json.
 """
@@ -205,6 +207,57 @@ local lPo = SK:Invoke("stan", g).dane.bezLegendy
 local zg = SK:Invoke("zgodnosc")
 return js({ zlozenie = z, ziarno = r, litosc = { przed = lPrzed, po = lPo }, zgodnosc = { ok = zg.ok, n = zg.n }, liczniki = { wykuc = workspace.Kuznia:GetAttribute("LicznikWykuc"),
 	odmow = workspace.Kuznia:GetAttribute("LicznikOdmow"), skladnikow = workspace.Kuznia:GetAttribute("LicznikSkladnikow") } })''',
+    # Karol 1.01.2027 („im większe rarity w upgraderze tym droższe powinno być”): po jednej broni każdej rzadkości
+    "ceny_przygotuj": SRV + '''
+local D = require(workspace.Kuznia.Moduly.DaneKuzni)
+local ids = {}
+for id, P in D.przedmioty do if P.slot == "Weapon" and P.kraina == "las" then table.insert(ids, id) end end
+table.sort(ids)
+local wyn = {}
+for i, rz in D.rzadkosci.kolejnosc do
+	local r = SK:Invoke("daj_przedmiot", g, ids[i], rz, "las", 10 + i)
+	wyn[rz] = if r and r.ok then r.przedmiot.uid else "brak: " .. tostring(r and r.powod)
+end
+SG.SterowanieSerwera:Invoke("przyznaj", g, { zloto = 20000, doswiadczenie = 0 })
+local byl = g:GetAttribute("PoradnikTrwa")
+g:SetAttribute("ProbaPoradnikByl", tostring(byl))
+g:SetAttribute("PoradnikTrwa", false)
+task.wait(0.3)
+return js({ uidy = wyn, poradnikByl = tostring(byl), rybki = g:GetAttribute("Gold") })''',
+    "ceny_widok": KL + '''
+local uidy = HS:JSONDecode([[__UIDY__]])
+local r = {}
+for rz, uid in uidy do
+	local p = w("ulepszenie", uid)
+	r[rz] = { ok = p.ok, koszt = p.kosztRolki, powod = p.powod, rzadkosc = p.przedmiot and p.przedmiot.rzadkosc }
+	for _, s in p.statystyki or {} do
+		for _, c in s.cele or {} do
+			if c.kosztMaks ~= c.rolek * p.kosztRolki then r[rz].zlyCel = s.id .. "→" .. c.ocena end
+		end
+	end
+end
+return js(r)''',
+    "ceny_ulepsz": KL + '''
+local g = game:GetService("Players").LocalPlayer
+local uid = "__UID__"
+local p = w("ulepszenie", uid)
+local stat, cel
+for _, s in p.statystyki or {} do if s.cele and #s.cele > 0 then stat = s.id cel = s.cele[#s.cele].ocena break end end
+if not stat then return js({ ok = false, powod = "brak_celu" }) end
+local przed = g:GetAttribute("Gold")
+local u = w("ulepsz", uid, stat, cel)
+task.wait(0.4)
+return js({ ok = u.ok, powod = u.powod, stat = stat, cel = cel, koszt = u.koszt, kosztRolki = u.kosztRolki, rolek = u.przebieg and #u.przebieg,
+	sukces = u.sukces, przed = przed, po = g:GetAttribute("Gold") })''',
+    "ceny_poradnik": SRV + '''
+g:SetAttribute("PoradnikTrwa", true)
+task.wait(0.2)
+return js({ trwa = g:GetAttribute("PoradnikTrwa") })''',
+    "ceny_sprzatnij": SRV + '''
+local byl = g:GetAttribute("ProbaPoradnikByl")
+g:SetAttribute("PoradnikTrwa", if byl == "true" then true elseif byl == "false" then false else nil)
+g:SetAttribute("ProbaPoradnikByl", nil)
+return js({ trwa = g:GetAttribute("PoradnikTrwa") })''',
 }
 
 
@@ -357,6 +410,26 @@ def main():
                  and abs((sz.get("legendary") or 0) - LEGENDARY_BAZA) < 1e-6 and sn.get("licznikWOknie") is True,
                  json.dumps({"licznik": li, "rzadkosc": rz8, "legendaryWOknie": sz.get("legendary"),
                              "licznikWOknie": sn.get("licznikWOknie")}, ensure_ascii=False))
+            # K10 (Karol 1.01.2027): cena rolki = kraina × rzadkość; w poradniku sama kraina
+            cp = luau("ceny_przygotuj", "Server")
+            uidy = cp.get("uidy") or {}
+            KODY["ceny_widok"] = KODY["ceny_widok"].replace("__UIDY__", json.dumps(uidy))
+            KODY["ceny_ulepsz"] = KODY["ceny_ulepsz"].replace("__UID__", str(uidy.get("epic")))
+            cw = luau("ceny_widok", "Client")
+            cu = luau("ceny_ulepsz", "Client")
+            luau("ceny_poradnik", "Server")
+            KODY["ceny_widok_poradnik"] = KODY["ceny_widok"]
+            cpw = luau("ceny_widok_poradnik", "Client")
+            luau("ceny_sprzatnij", "Server")
+            baza, mnoz = _U["oceny"]["kosztRolki"]["las"], _U["oceny"]["mnoznikRolki"]
+            ocen("K10 cena rolki według rzadkości", len(uidy) == 5
+                 and all((cw.get(r) or {}).get("koszt") == baza * mnoz[r] and not (cw.get(r) or {}).get("zlyCel") for r in mnoz)
+                 and cu.get("ok") and cu.get("kosztRolki") == baza * mnoz["epic"]
+                 and cu.get("koszt") == (cu.get("rolek") or 0) * baza * mnoz["epic"]
+                 and (cu.get("przed") or 0) - (cu.get("po") or 0) == cu.get("koszt"),
+                 json.dumps({"ceny": {r: (cw.get(r) or {}).get("koszt") for r in mnoz}, "ulepsz": cu}, ensure_ascii=False))
+            ocen("K10b w poradniku cena podstawowa", all((cpw.get(r) or {}).get("koszt") == baza for r in mnoz),
+                 json.dumps({r: (cpw.get(r) or {}).get("koszt") for r in mnoz}, ensure_ascii=False))
         finally:
             kon = s.call("get_console_output", {"studio_id": sid}, timeout=60)["text"]
             print("Play: stop")

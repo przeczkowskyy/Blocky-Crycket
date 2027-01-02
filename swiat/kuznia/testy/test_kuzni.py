@@ -655,7 +655,8 @@ class TestRegul(unittest.TestCase):
         self.assertEqual(pl["kroki"], ["C", "B"])                    # D-270: od oceny, którą statystyka już ma (C)
         self.assertEqual(pl["szanse"], [G["szansaAwansu"][o] for o in pl["kroki"]])
         self.assertAlmostEqual(pl["szansa"], math.prod(G["szansaAwansu"][o] for o in ["C", "B"]), places=4)
-        self.assertEqual(pl["kosztMaks"], 2 * G["kosztRolki"]["dzungla"])
+        self.assertEqual(pl["kosztMaks"], 2 * G["kosztRolki"]["dzungla"] * G["mnoznikRolki"]["epic"])
+        self.assertEqual(LK.plan_ulepszenia(D, dane, "K1", "bron", "A", True)[1]["kosztMaks"], 2 * G["kosztRolki"]["dzungla"])
         self.assertGreater(pl["potem"], pl["teraz"])
         # komplet trafień
         w, sukces, prz = LK.ulepsz(D, dane, pl, [0.0, G["szansaAwansu"]["B"] - 0.0001])
@@ -819,6 +820,21 @@ class TestSprzedazy(unittest.TestCase):
                 suma += LK.cena_sprzedazy(D, e) / D["koszty"]["wykucie"][kr]
             self.assertLess(suma / n, 1)
             self.assertAlmostEqual(suma / n, zwroty[L], delta=0.04, msg=L)
+
+    def test_5b2_rolka_drozsza_dla_rzadszych(self):
+        """Karol 1.01.2027: „Im większe rarity w upgraderze tym droższe powinno być”. Każda rzadkość droższa od niższej,
+        Common w starej cenie, a w poradniku (podstawowa) cena nie zależy od rzadkości."""
+        G = D["oceny"]
+        for kr in D["kolejnoscKrain"]:
+            ceny = [LK.koszt_rolki(D, {"kraina": kr, "rzadkosc": r}) for r in D["rzadkosci"]["kolejnosc"]]
+            self.assertEqual(ceny[0], G["kosztRolki"][kr])
+            self.assertEqual(ceny, sorted(set(ceny)), kr)
+            self.assertTrue(all(isinstance(c, int) for c in ceny), ceny)
+            for r in D["rzadkosci"]["kolejnosc"]:
+                self.assertEqual(LK.koszt_rolki(D, {"kraina": kr, "rzadkosc": r}, True), G["kosztRolki"][kr])
+        s = open(os.path.join(REPO, "swiat", "kuznia", "zrodla", "SerwerKuzni.server.luau"), encoding="utf-8").read()
+        self.assertIn('return gracz:GetAttribute("PoradnikTrwa") == true', s)
+        self.assertEqual(s.count("cenaPodstawowa(gracz)"), 3)      # definicja, plany w oknie i samo ulepszenie
 
     def test_5c_kolo_ocen_sie_nie_zwraca(self):
         """Podniesienie jednej statystyki o stopień dodaje do ceny mniej niż średni koszt tej rolki (koszt ÷ szansa),
@@ -990,7 +1006,7 @@ class TestSetowSklepu(unittest.TestCase):
                 for st in list(e["statystyki"]):
                     ok, pl = LK.plan_ulepszenia(D, dane, c["uid"], st, "SSS")
                     self.assertTrue(ok, (c, st, pl))
-                    self.assertEqual(pl["kosztRolki"], G["kosztRolki"][S["kraina"]])
+                    self.assertEqual(pl["kosztRolki"], G["kosztRolki"][S["kraina"]] * G["mnoznikRolki"]["legendary"])
                     dane, sukces, _ = LK.ulepsz(D, dane, pl, [0.0] * len(pl["kroki"]))
                     self.assertTrue(sukces)
                     po = LK.egzemplarz(dane, c["uid"])

@@ -398,7 +398,7 @@ def sprzedaz(D, dane, uidy, potwierdzam):
 # ------------------------------------------------------------------ ulepszanie ocen na kole (D-292, Karol 16.12.2026)
 # U maga, w takim samym oknie jak UPGRADE u kowala (swiat/kuznia: planUlepszenia / ulepsz, D-245, D-270): gracz wybiera
 # sztukę, statystykę i ocenę docelową; koło losuje od oceny startowej (D.oceny.start — dziś „obecna”) po jednym stopniu
-# z szansą D.oceny.szansaAwansu[ocena]; każda rolka kosztuje D.oceny.kosztRolki[kraina sztuki] Rybek; pierwsze pudło
+# z szansą D.oceny.szansaAwansu[ocena]; każda rolka kosztuje kosztRolki(kraina × rzadkość) Rybek; pierwsze pudło
 # kończy próbę bez zmian w sztuce. Liczby koła wspólne z kuźnią (dane.py bierze je z swiat/kuznia/ustawienia.json).
 def _zaokr4(x):
     return _floor(x * 10000 + 0.5) / 10000
@@ -412,6 +412,12 @@ def _wartoscStat(D, e, s, o):
         if w["s"] == s:
             return w["wartosc"] + w["plus"]
     return 0
+
+
+def kosztRolki(D, e):
+    """Cena jednej rolki koła: kraina × rzadkość sztuki (Karol 1.01.2027: „im większe rarity w upgraderze, tym droższe”)."""
+    G = D["oceny"]
+    return G["kosztRolki"][e["kraina"]] * G["mnoznikRolki"][D["przedmioty"][e["id"]]["rzadkosc"]]
 
 
 def planUlepszenia(D, dane, uid, stat, cel):
@@ -442,7 +448,7 @@ def planUlepszenia(D, dane, uid, stat, cel):
         kroki.append(o)
         szanse.append(G["szansaAwansu"][o])
         laczna = laczna * G["szansaAwansu"][o]
-    rolka = G["kosztRolki"][e["kraina"]]
+    rolka = kosztRolki(D, e)
     teraz = _wartoscStat(D, e, stat, obecna)
     potem = max(teraz, _wartoscStat(D, e, stat, cel))
     return True, {"uid": uid, "stat": stat, "cel": cel, "obecna": obecna, "kroki": kroki, "szanse": szanse,

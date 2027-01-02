@@ -863,10 +863,17 @@ def szansa_zaklecia(D, r):
     return D["enchanter"]["szansaZadzialania"].get(r, 0) if isinstance(r, str) else 0
 
 
-def plan_ulepszenia(D, dane, uid, stat, cel):
+def koszt_rolki(D, e, podstawowa=False):
+    """Cena jednej rolki koła dla egzemplarza `e`: kraina × rzadkość (Karol 1.01.2027: „im większe rarity w upgraderze,
+    tym droższe”). podstawowa=True (poradnik) → sama cena krainy."""
+    G = D["oceny"]
+    return G["kosztRolki"][e["kraina"]] * (1 if podstawowa is True else G["mnoznikRolki"][e["rzadkosc"]])
+
+
+def plan_ulepszenia(D, dane, uid, stat, cel, podstawowa=False):
     """Czy statystykę `stat` egzemplarza `uid` można podnieść do oceny `cel` → (True, plan) | (False, powód).
     Losowanie idzie od oceny startowej (D.oceny.start: „F” albo „obecna”) po jednym stopniu; każda rolka kosztuje
-    kosztRolki[kraina] Rybek, pierwsze pudło kończy próbę bez zmian. plan = {uid, stat, cel, obecna, kroki, szanse,
+    koszt_rolki(kraina, rzadkość) Rybek, pierwsze pudło kończy próbę bez zmian. plan = {uid, stat, cel, obecna, kroki, szanse,
     szansa (łączna), kosztRolki, kosztMaks, teraz, potem}."""
     G = D["oceny"]
     if not isinstance(uid, str):
@@ -893,7 +900,7 @@ def plan_ulepszenia(D, dane, uid, stat, cel):
         kroki.append(o)
         szanse.append(G["szansaAwansu"][o])
         laczna = laczna * G["szansaAwansu"][o]
-    rolka = G["kosztRolki"][e["kraina"]]
+    rolka = koszt_rolki(D, e, podstawowa)
     teraz = e["statystyki"][stat]
     potem = wartosc_oceny(D, e["id"], e["rzadkosc"], e["kraina"], stat, cel, _jest_dodatkowa(D, e, stat), e.get("bazy"))
     if potem < teraz:

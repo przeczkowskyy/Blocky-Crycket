@@ -129,7 +129,8 @@ def podstawa():
         # D-292 (Karol 16.12.2026): ulepszanie ocen biżuterii u maga — te same liczby koła co u kowala (D-245/D-270)
         "oceny": {"kolejnosc": list(OK["kolejnosc"]), "mnoznik": dict(OK["mnoznik"]), "wagi": dict(OK["wagiWykucia"]),
                   "szansaAwansu": dict(OK["szansaAwansu"]), "start": OK["start"],
-                  "kosztRolki": {k: OK["kosztRolki"][k] for k in U["krainy"]["kolejnosc"] if k in OK["kosztRolki"]}},
+                  "kosztRolki": {k: OK["kosztRolki"][k] for k in U["krainy"]["kolejnosc"] if k in OK["kosztRolki"]},
+                  "mnoznikRolki": {r: OK["mnoznikRolki"][r] for r in R["kolejnosc"] if r in OK["mnoznikRolki"]}},
         "laczenie": {k: v for k, v in U["laczenie"].items() if not k.startswith("_")},
         "statystyki": dict(U["statystyki"]), "typy": dict(U["typy"]), "sloty": ["Amulet", "Ring", "Trinket"],
         "przedmioty": przedmioty, "kolejnoscPrzedmiotow": kolejnosc, "pule": pule,
@@ -151,6 +152,9 @@ def podstawa():
     for k in D["kolejnoscKrain"]:
         if not isinstance(D["oceny"]["kosztRolki"].get(k), (int, float)) or D["oceny"]["kosztRolki"][k] <= 0:
             raise BladDanych("kuźnia oceny.kosztRolki.%s: brak albo ≤ 0 (ulepszanie biżuterii, D-292)" % k)
+    for r in D["rzadkosci"]["kolejnosc"]:
+        if not D["oceny"]["mnoznikRolki"].get(r, 0) >= 1:
+            raise BladDanych("kuźnia oceny.mnoznikRolki.%s: brak albo < 1 (ulepszanie biżuterii)" % r)
     K = D["oceny"]["kolejnosc"]
     for o in K[:-1]:
         if not 0 < D["oceny"]["szansaAwansu"].get(o, 0) <= 1:

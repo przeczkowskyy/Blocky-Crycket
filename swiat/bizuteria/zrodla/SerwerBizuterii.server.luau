@@ -480,7 +480,7 @@ local function planyUlepszenia(gracz, st, uid)
 		table.insert(staty, { id = x.s, ocena = x.ocena, wartosc = x.wartosc + x.plus, cele = cele })
 	end
 	return { ok = true, przedmiot = widokEgzemplarza(st, e), statystyki = staty, oceny = K, szanse = D.oceny.szansaAwansu,
-		kosztRolki = D.oceny.kosztRolki[e.kraina], start = D.oceny.start, rybki = rybki(gracz) }
+		kosztRolki = L.kosztRolki(D, e), start = D.oceny.start, rybki = rybki(gracz) }
 end
 
 local function ulepsz(gracz, st, uid, stat, cel, ziarno)
