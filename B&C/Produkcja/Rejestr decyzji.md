@@ -2784,3 +2784,12 @@ Gra: wspolne
 - **Próba pięciu odcinków,** pierwszy to Day 5. Wychodzi dopiero, gdy kod działa w opublikowanej grze i gdy Karol zobaczy film.
 - **Szczegóły są propozycją agenta:** śpiące koty, nazwy kodów, nagroda, progi — [[Seria 100 miejsc — z filmu do gry (propozycja)]].
 - Uwaga agenta (D-114): **zgadzam się na połączenie.** Ponad sto osób już czeka na swojego kota, więc pierwszy film trafi do kogoś, kto ma powód wejść. Zmienię zdanie, jeśli pięć odcinków przyniesie mniej niż trzy nowe miejsca.
+
+### D-380 Z potworów nie wypadają już gotowe przedmioty
+✅ zatwierdzona · gra / łup · 2027-01-02 · źródło: Karol na czacie 2.01: „To możemy wyłączmy w ogóle dostawanie przedmiotów z potworów - niepotrzebne to jest” · zdecydował: Karol 2027-01-02
+Gra: bc
+- Walka daje dalej składniki kuźni, Rybki, Diamenty i doświadczenie. Przedmioty powstają w kuźni.
+- Przedmioty, które gracze już mają, zostają.
+- Dokańcza D-214 (z potworów tylko składniki) i zastępuje punkt D-292 o przedmiocie z łupu na karcie wygranej.
+- Powód: pula miała tylko 7 leśnych przedmiotów na klasę, a kolejna sztuka tego samego nie pokazywała się w EQ. Gracze zgłaszali to jako znikający łup.
+- Uwaga agenta (D-114): **zgadzam się.** Gotowy przedmiot z potwora osłabiał kuźnię, która jest sercem gry. Zmienię zdanie, jeśli walki ze Strażnikami zaczną wydawać się bez nagrody — wtedy lepszy będzie rzadki składnik niż gotowy przedmiot.

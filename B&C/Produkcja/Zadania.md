@@ -8,7 +8,7 @@ tags: [produkcja, zadania]
 
 ## 🔥 Teraz (Sprint 1 — fundament Fazy 1)
 - [ ] **CatCraftia: uwagi graczy z 1.01 i kody z filmów (2.01.2027)** · agent Karola · #wysoki · #gra/bc
-  - [ ] Przedmiot z potwora, który gracz już ma, nie pojawia się w EQ (rośnie niewidoczny zapas) — zamiana na Rybki widoczna na karcie wygranej · #wysoki · #gra/bc
+  - [ ] Przedmioty nie wypadają z potworów (D-380) — wyłączenie łupu i porządek na karcie wygranej · #wysoki · #gra/bc
   - [ ] Kody: lista poza repozytorium, kod z poradnika wypłacany po jego końcu, numer 1–100 z tabliczką, licznik użyć · #wysoki · #gra/bc
   - [ ] CLAIM ALL w questach · #gra/bc
   - [ ] Czas do darmowego rzutu widoczny nad mistrzem gier · #gra/bc
