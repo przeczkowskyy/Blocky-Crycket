@@ -6,6 +6,11 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2027-01-02 13:05 · Claude Code u Karola (CatCraftia: koniec przedmiotów z potworów)
+- **Karol (czat, 2.01):** „To możemy wyłączmy w ogóle dostawanie przedmiotów z potworów - niepotrzebne to jest”. Zapisane jako D-380.
+- Zastępuje pomysł zamiany duplikatów na Rybki z wpisu niżej. Składniki, Rybki i Diamenty z walk zostają.
+- **Stan:** w budowie razem z pozostałymi poprawkami, jeszcze nie w grze.
+
 ## 2027-01-02 12:55 · Claude Code u Karola (CatCraftia: uwagi graczy i kody — start prac)
 - **Od Karola (czat, 2.01):** lista uwag graczy oraz prośba o nowy poradnik: film po wyborze postaci, prowadzenie za rękę, więcej mechanik, ale krótko.
 - **Znaleziony błąd:** z potworów wypada tylko 7 leśnych przedmiotów na klasę. Gdy gracz już ma dany przedmiot, karta wygranej go pokazuje, a w EQ nic nie przybywa. W naprawie.
