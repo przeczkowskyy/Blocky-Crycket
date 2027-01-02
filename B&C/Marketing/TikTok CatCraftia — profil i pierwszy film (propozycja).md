@@ -122,13 +122,15 @@ Przypięty komentarz: „Kto był winny: Patryk czy ten większy Patryk?”.
 - **„Skąd są frytki”:** Patryk sprzedaje frytki „Papa Fritas, duży”.
 - **„Zdrajca”:** kot sprzedaje kapustkę za legendarny miecz i sam zostaje kapustką.
 
-## Druga seria: „Marek ginie codziennie” (propozycja, niezaakceptowana)
-Prośba Pawła z 2.01: „zupelnie inna serie zwiazana z nasza gra, w tym miescie bez papa frityt i patryka”. Bohater to Marek, mroczny elf z gry. W każdym odcinku ginie inaczej i od razu wstaje w swoim łóżku, tak jak gracz po przegranej walce. Bez krwi i bez cudzych dźwięków.
+## Druga seria: „Marek ginie codziennie” (scenariusz odcinka 1 przyjęty przez Pawła 2.01)
+Prośba Pawła z 2.01: „zupelnie inna serie zwiazana z nasza gra, w tym miescie bez papa frityt i patryka”. Bohater to Marek, mroczny elf z gry. W każdym odcinku ginie inaczej i od razu wstaje w swoim łóżku, tak jak gracz po przegranej walce. Bez krwi i bez cudzych dźwięków. Po scenariuszu odcinka 1 Paweł napisał: „dobra dawaj budujmy to o marku”.
 
 - **Stałe punkty:** „W tym miasteczku Marek ginie codziennie” → licznik → okrzyk MAREEEK → łóżko → puenta. Przypięte pytanie: „Jak ma zginąć Marek jutro?”.
-- **Odcinek 1, „Marek przeżył”:** Marek cały dzień nie ginie, miasteczko się niepokoi, a o północy wszyscy z radości go uściskują i przez to ginie. W łóżku budzi się dwóch Marków.
-- **Odcinek 2, „Trzech Marków”:** trzy takie same łączymy w jednego lepszego (MERGE petów).
-- **Odcinek 3, „Kowal ocenia Marka”:** skala od F do SSS z kuźni.
+- **Odcinek 1, „Marek przeżył” (28,8 s, zbudowany, czeka na ocenę Pawła):** Marek ginie od maczugi trolla, galarety, kowala i jajka, a licznik rośnie. Potem cały dzień nie ginie, miasteczko się niepokoi, a o północy wszyscy z radości go uściskują i przez to ginie. W łóżku budzi się dwóch Marków, a spod kołdry wygląda trzeci.
+- **Skąd obraz i dźwięk:** Marek, koty, kowal, troll, galareta i jajko to modele z gry, a ciosy trolla to jego klip z gry. Ten sam lektor co w pierwszej serii, głos Marka i okrzyk tłumu z tego samego nagrania (ok. 1,2 kredytu). Marsz żałobny Chopina jest w domenie publicznej i gra go nasz syntezator.
+- **Pliki:** `swiat/film_patryk/czasy_m1.py`, `marek1.py`, `lektor_m1.py`, `montaz_m1.py`, `potwory_blend.py`. Gotowy film, okładka i opis leżą poza repo w folderze „MAREK 1 - DO WRZUCENIA”.
+- **Odcinek 2, „Trzech Marków” (pomysł):** trzy takie same łączymy w jednego lepszego (MERGE petów).
+- **Odcinek 3, „Kowal ocenia Marka” (pomysł):** skala od F do SSS z kuźni.
 
 ## Dlaczego teraz
 - Mem z zającem był według opisów z przełomu roku nadal blisko szczytu ([GenZ Decoded](https://genzdecoded.com/blog/patrick-the-rabbit-meme)), a o „In this town” Washington Post pisał jeszcze 30.12.2026. Dźwięk trendu żyje zwykle 7–10 dni, więc film ma sens w najbliższych dniach.

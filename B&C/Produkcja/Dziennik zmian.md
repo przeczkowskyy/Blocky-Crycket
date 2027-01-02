@@ -6,6 +6,13 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2027-01-02 21:45 · Claude Code u Pawła (TikTok: nowa seria „Marek ginie codziennie”, odcinek 1)
+- **Od Pawła (czat, 2.01):** „zupelnie inna serie zwiazana z nasza gra, w tym miescie bez papa frityt i patryka”, a po scenariuszu „dobra dawaj budujmy to o marku”.
+- **Zbudowany cały odcinek „Marek przeżył”, 28,8 s:** Marek, mroczny elf z gry, codziennie ginie i wstaje w łóżku, a na ścianie rośnie licznik. Gdy raz przeżyje dzień, miasteczko udusi go z radości i budzi się dwóch Marków.
+- **Modele i klipy z gry:** troll i galareta grają swoimi prawdziwymi animacjami. Do tego ten sam lektor, głos Marka i okrzyk tłumu (ok. 1,2 kredytu). Bez cudzych dźwięków.
+- **Czeka na ocenę Pawła.** Film wrzuca człowiek. Gra i Studio bez zmian.
+- **Pliki:** `swiat/film_patryk/czasy_m1.py`, `marek1.py`, `lektor_m1.py`, `montaz_m1.py`, `potwory_blend.py`, [[TikTok CatCraftia — profil i pierwszy film (propozycja)]].
+
 ## 2027-01-02 20:15 · Claude Code u Pawła (TikTok: odcinek 3 „Ktoś zjada nam dom”)
 - **Od Pawła (czat, 2.01):** „przygotuj lore jescze jednego filmiku”, a po scenariuszu „dobra dawaj budujmy to”.
 - **Zbudowany cały film, 35,5 s:** miasteczko w kapuście, którą ktoś nocami zjada. Winę dostaje Papa Fritas, a zjada Patryk. Na końcu okazuje się, że jest większy Patryk.
