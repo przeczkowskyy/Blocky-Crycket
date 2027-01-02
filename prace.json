@@ -2,21 +2,8 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2027-01-02T13:04:49+01:00",
+ "aktualizacja": "2027-01-02T13:16:24+01:00",
  "prace": [
-  {
-   "id": "marketing-sto-miejsc",
-   "tytul": "Film: koty widzow, pierwszy odcinek serii 100 miejsc",
-   "stan": "w_toku",
-   "start": "2027-01-02T12:28:44+01:00",
-   "koniec_szacowany": "2027-01-02T15:58:44+01:00",
-   "aktualizacja": "2027-01-02T12:28:44+01:00",
-   "obszary": [
-    "swiat/seria_kot"
-   ],
-   "kto": "Claude (Karol)",
-   "komputer": "3f925810"
-  },
   {
    "id": "poprawki-graczy-0201",
    "tytul": "CatCraftia: poprawki po uwagach graczy i kody w sklepie",
