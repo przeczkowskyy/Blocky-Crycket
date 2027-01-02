@@ -2,8 +2,21 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2027-01-02T13:32:28+01:00",
+ "aktualizacja": "2027-01-02T13:50:49+01:00",
  "prace": [
+  {
+   "id": "marketing-kartony",
+   "tytul": "Film: kartony dla kolejki widzow",
+   "stan": "w_toku",
+   "start": "2027-01-02T13:50:49+01:00",
+   "koniec_szacowany": "2027-01-02T14:35:49+01:00",
+   "aktualizacja": "2027-01-02T13:50:49+01:00",
+   "obszary": [
+    "swiat/seria_kot"
+   ],
+   "kto": "Claude (Karol)",
+   "komputer": "3f925810"
+  },
   {
    "id": "poprawki-graczy-0201",
    "tytul": "CatCraftia: poprawki po uwagach graczy i kody w sklepie",
