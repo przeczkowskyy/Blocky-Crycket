@@ -411,10 +411,25 @@ function K.zbuduj(rodzic: ScreenGui): any
 		return { dx = ddx, dy = ddy, wys = (hy1 - hy0) * px, obr = obr } -- przed obrotem strony: kamera 3D obraca się razem z nią
 	end
 
-	-- czy wszystkie obrazy strony są już na ekranie (sam PreloadAsync nie wystarcza: warstwa potrafi dojść kilka klatek później)
+	-- czy obrazy widoczne w tym kadrze są już na ekranie (warstwa potrafi dojść kilka klatek później). Kadrów spoza ekranu
+	-- Roblox nie rysuje, więc ich IsLoaded nigdy nie byłoby prawdą: liczą się tylko obrazy wchodzące w ekran z zapasem
+	local function widac(d: ImageLabel): boolean
+		local e, p, r = rodzic.AbsoluteSize, d.AbsolutePosition - rodzic.AbsolutePosition, d.AbsoluteSize
+		if d.ImageTransparency > 0.99 or r.X < 1 or r.Y < 1 or p.X > e.X * 0.9 or p.Y > e.Y * 0.9 or p.X + r.X < e.X * 0.1 or p.Y + r.Y < e.Y * 0.1 then
+			return false
+		end
+		local o: Instance? = d
+		while o and o ~= rodzic do
+			if o:IsA("GuiObject") and not o.Visible then
+				return false
+			end
+			o = o.Parent
+		end
+		return true
+	end
 	function k.gotowy(): boolean
 		for _, d in strona:GetDescendants() do
-			if d:IsA("ImageLabel") and not d.IsLoaded then
+			if d:IsA("ImageLabel") and not d.IsLoaded and widac(d) then
 				return false
 			end
 		end
