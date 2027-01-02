@@ -6,6 +6,12 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2027-01-02 17:50 · Claude Code u Karola (marketing: podziękowania to nie nicki)
+- **Poprawione przed wysłaniem:** narzędzie od komentarzy na Instagramie brało „tyyyyyy”, „yeaaa” i „Thxx” za nicki z Roblox i dopisywało je do kolejki. Cztery fałszywe wpisy usunięte z kolejki, nikt nie dostał złej odpowiedzi.
+- **Limit:** narzędzie wysyła najwyżej 120 odpowiedzi na dobę. Dzisiejszy limit skończył się o 12:09, kolejne odpowiedzi ruszą same po ok. 21:30.
+- **Liczby:** na TikToku dzień 4 serii „Day N” ma 246 wyświetleń po dobie, część 2 odcinka piłkarskiego 254, a pozostałe filmy z listy 77–109.
+- **Pliki:** `tools/marketing/komentarze.py`, `test_komentarze.py` (próba przechodzi).
+
 ## 2027-01-02 16:30 · Claude Code u Karola (CatCraftia: włącznik filmu otwarcia)
 - **Gotowe, dla graczy nadal wyłączone:** nowy gracz zobaczy film raz, zaraz po PLAY na wyborze postaci. Gracz z zapisaną postacią go nie zobaczy.
 - **Poprawione przy okazji:** film stał na początku 3 sekundy w czerni, bo czekał na kadry komiksu spoza ekranu, a tych Roblox nie rysuje. Teraz pierwszy obraz jest 0,3 s po PLAY. Pasek gry i cel poradnika, które włączają się w trakcie, czekają do końca filmu.

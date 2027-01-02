@@ -81,6 +81,7 @@ got give head hair shirt evil larry first second third real fake uh um hm ah aw 
 beautiful funny perfect followed follow next also then much very really cute lovely part hope never always picked pick wrong right find found btw head guess favorite
 about remember know think say said tell see look come back time people thing things only other over after before because way well even most every
 going gonna wanna gotta please guys ever since until while who whose which maybe literally actually already account display actual sister brother friend
+ty tysm thx thnx thankyou yeah yea yeh yep yup yaay woo woah woohoo hehe hihi lets heck goat goated plss
 bestie waiting wait tomorrow today tonight yesterday soon later minute minutes hour hours week weeks month asked told comment commented reply answer
 chance happy sad hope miss missed wish sorry welcome color colour black white red blue green pink purple orange brown grey gray""".split())
 
@@ -95,7 +96,7 @@ WSKAZUJE = {"user", "username", "name", "me", "do", "add", "for", "is", "im", "t
 TOKEN = re.compile(r"(?<![A-Za-z0-9_@.#/])@?([A-Za-z0-9_]{3,20})(?![A-Za-z0-9_])")
 DANE_OSOBOWE = re.compile(r"(?<!\w)(\+?\d[\d \-]{8,}\d)|([\w.+-]+@[\w-]+\.\w{2,})|\b(years? old|my school|my address|i live (in|at)|my phone|my number)\b", re.I)
 PYTA_O_GRE = re.compile(r"(?i)((what|which|whats|what's|wich).{0,12}\bgame\b|\bgame.{0,6}(name|called|link)|name of (the|this) game|link (to|of) (the|this) game)")
-SAMO_MNIE = re.compile(r"(?i)\W*((pl+e*a*s+e*|yo|ok)\W+)*me+(\W+(pl+e*a*s+e*|too|next))*\W*")
+SAMO_MNIE = re.compile(r"(?i)\W*((pl+e*a*[sz]+e*|yo|ok)\W+)*me+(\W+(pl+e*a*[sz]+e*|too|next))*\W*")
 SZUKA = re.compile(r"(not there|where('?s| is)? (mine|me|am i)|where am i|you forgot|forgot me|me next|can i be|do me|add me|remember me|about me+\b|make me|turn me|pls me|im not|i'm not)", re.I)
 
 
