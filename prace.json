@@ -2,8 +2,29 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2027-01-02T20:55:34+01:00",
+ "aktualizacja": "2027-01-02T21:34:21+01:00",
  "prace": [
+  {
+   "id": "migotanie-krain",
+   "tytul": "CatCraftia: migotanie podloza w krainach i miasteczku",
+   "stan": "w_toku",
+   "start": "2027-01-02T21:34:21+01:00",
+   "koniec_szacowany": "2027-01-02T23:30:00+01:00",
+   "aktualizacja": "2027-01-02T21:34:21+01:00",
+   "obszary": [
+    "studio:LasPas",
+    "studio:BagnoPas",
+    "studio:DzunglaPas",
+    "studio:PustyniaPas",
+    "studio:GoryPas",
+    "studio:MiasteczkoBazar",
+    "swiat/biomy/**",
+    "swiat/*_pas/krotki/**",
+    "swiat/miasteczko_bazar/**"
+   ],
+   "kto": "Claude (Karol)",
+   "komputer": "3f925810"
+  },
   {
    "id": "poradnik-v3",
    "tytul": "CatCraftia: nowy poradnik, piec krokow za krolem",
