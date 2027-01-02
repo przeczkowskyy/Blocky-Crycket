@@ -2801,3 +2801,13 @@ Gra: bc
 - Dotychczasowy tytuł ustawił Paweł ok. 15.12 (pytanie 97); o zmianie dowiaduje się z dziennika.
 - Nazwę zmienia człowiek w Creator Hub (Configure → Basic Settings); agent nie ma do tego uprawnienia.
 - Uwaga agenta (D-114): **zgadzam się z poprawką.** Dopisek robił wrażenie masowej gry, ale słowa „forge” i „loot” mogły pomagać w wyszukiwarce. Opis gry powinien je mieć w pierwszym zdaniu. Zmienię zdanie, jeśli po tygodniu wejść z wyszukiwarki będzie wyraźnie mniej niż przed zmianą.
+
+### D-382 Ulepszanie kosztuje więcej przy rzadszych rzeczach
+💡 propozycja · gra / kuźnia / ekonomia · 2027-01-02 · źródło: Karol w uwagach z gry 1.01: „Im większe rarity w upgraderze tym droższe powinno być”
+Gra: bc
+- Cena jednej rolki = cena krainy × rzadkość: Common ×1, Rare ×2, Epic ×4, Legendary ×8, Unique ×12.
+- Las: 15, 30, 60, 120, 180 Rybek. Góry: od 180 do 2160.
+- Tak samo u kowala i przy biżuterii u maga. W poradniku ceny zostają po staremu, bo Rybki od Króla są wyliczone na jego kroki.
+- Kierunek dał Karol, mnożniki dobrał agent: rolka kosztuje mniej więcej tyle, za ile rzecz można sprzedać. Zwykła walka daje od 31 Rybek w górę, więc rolka Common to część jednej walki, a rolka Unique to ok. trzech walk.
+- Jest w Studio, sprawdzone w Play, gry nie publikowaliśmy. Liczby zmienia się w jednym miejscu: `swiat/kuznia/ustawienia.json` → `mnoznikRolki`.
+- Uwaga agenta (D-114): **zgadzam się.** Do tej pory rolka kosztowała tyle samo przy kamieniu na kiju i przy legendzie, więc Rybki szybko traciły wartość. Zmienię zdanie, jeśli gracze przestaną ulepszać legendy — wtedy obniżyć ×8 i ×12.

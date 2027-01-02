@@ -21,6 +21,9 @@
 	  z napisem „tap a slot to replace” i dotknięcie slotu podmienia); dotknięcie pustego slotu przy wybranej
 	  umiejętności; przeciąganie z siatki na slot, ze slotu na slot (zamiana — robi ją serwer) i ze slotu poza
 	  sloty (zdjęcie). UNEQUIP ALL zdejmuje wszystko.
+	  Karol 2.01.2027 (uwaga z gry 1.01: „lepsze ekwipowanie skilli, też żeby można było przeciągnąć”): w trakcie
+	  przeciągania otwarte sloty świecą na zielono, a slot pod palcem na złoto; dwuklik (dwa szybkie dotknięcia)
+	  zakłada umiejętność, a założoną zdejmuje — tak samo jak przedmiot w ekwipunku.
 	- Serwer bez zmian: ReplicatedStorage.SkillSloty (RemoteFunction) — "wybierz", slot, id | "" (serwer przyjmuje
 	  jedno wywołanie na 0,2 s, dlatego kolejka). Stan liczony tu z atrybutów gracza SkillTree, Class i SkillLoadout
 	  tym samym sposobem co serwer (sloty z węzłów SkillSlots, umiejętności z gałęzi Skills własnej klasy).
@@ -64,6 +67,7 @@ local FACE_CY = (HEKS.LicoGora + HEKS.LicoDol) / 2 -- środek lica kafla (bez do
 local PROP = HEKS.Obraz[2] / HEKS.Obraz[1]
 local SLOTOW = 3
 local RZYM = { "I", "II", "III" }
+local DWUKLIK = 0.4 -- s: najdłuższa przerwa między kliknięciami (jak w EquipmentPanelClient)
 local SLOT_WEZEL = { "Player_Slot1", "Player_Slot2", "Player_Slot3" }
 local KLASA_NAZWA = { Warrior = "WARRIOR", Scout = "SCOUT", Mage = "MAGE" }
 
@@ -80,6 +84,7 @@ local SUPER = Color3.fromRGB(206, 118, 8) -- Karol 22.12 (D-325): super-umiejęt
 local KOLOR_RODZAJU = { PASSIVE = FIOLET, ULTIMATE = SUPER }
 local ZIELONY = Color3.fromRGB(58, 168, 72)
 local ZIELONA_POSWIATA = Color3.fromRGB(120, 230, 120)
+local ZIELEN_UPUSC = Color3.fromRGB(44, 190, 76) -- Karol 2.01: poświata slotu w trakcie przeciągania (widoczna na jasnym tle)
 local ZLOTY = Color3.fromRGB(255, 214, 64)
 local LV_KOLOR = Color3.fromRGB(255, 226, 90)
 local CZERWONY = Color3.fromRGB(214, 60, 50)
@@ -534,8 +539,8 @@ function Z.nowa(opcje: { rodzic: Instance, pozycja: UDim2, doDrzewa: (string) ->
 	-- dół ramki siatki: podpowiedź po lewej, UNEQUIP ALL po prawej (oba M od krawędzi)
 	local DOL_H = 48
 	local dolY = SIATKA_H - M - DOL_H
-	local podpowiedzSiatki = tresc(boxSiatka, if UIS.TouchEnabled and not UIS.MouseEnabled then "TAP A SKILL, THEN EQUIP  ·  OR DRAG IT ONTO A SLOT"
-		else "CLICK A SKILL, THEN EQUIP  ·  OR DRAG IT ONTO A SLOT", { Position = UDim2.fromOffset(M + 4, dolY + 9),
+	local podpowiedzSiatki = tresc(boxSiatka, if UIS.TouchEnabled and not UIS.MouseEnabled then "TAP A SKILL TWICE OR DRAG IT ONTO A SLOT"
+		else "DOUBLE-CLICK A SKILL OR DRAG IT ONTO A SLOT", { Position = UDim2.fromOffset(M + 4, dolY + 9),
 		Size = UDim2.fromOffset(LEWA_W - 2 * M - 240 - 24, 30), TextXAlignment = Enum.TextXAlignment.Left, TextColor3 = PODPOWIEDZ, ZIndex = 3 }, 22)
 	local zdejmijWszystko = Male.pigulka(boxSiatka, "Niebieska", { Name = "UnequipAll", Position = UDim2.fromOffset(LEWA_W - M - 230, dolY),
 		Size = UDim2.fromOffset(230, DOL_H), ZIndex = 3 }, "ImageButton")
@@ -648,7 +653,8 @@ function Z.nowa(opcje: { rodzic: Instance, pozycja: UDim2, doDrzewa: (string) ->
 		bezSkali(podpowiedzSiatki)
 		ustawTel(podpowiedzSiatki, { Position = UDim2.fromOffset(M + 4, TEL_PAS_Y + TEL_PAS_H + 2),
 			Size = UDim2.fromOffset(TEL_LEWA_W - 2 * M - 8, 40), TextScaled = false,
-			Text = if UIS.TouchEnabled and not UIS.MouseEnabled then "TAP A SKILL, THEN EQUIP" else "CLICK A SKILL, THEN EQUIP" })
+			Text = if UIS.TouchEnabled and not UIS.MouseEnabled then "TAP TWICE OR DRAG IT ONTO A SLOT"
+				else "DOUBLE-CLICK OR DRAG IT ONTO A SLOT" })
 		dopasujTel(podpowiedzSiatki, PX_TEL, PX_TEL_MIN, FR)
 		ustawTel(zdejmijWszystko, { Position = UDim2.fromOffset(TEL_LEWA_W - M - TEL_ZDEJMIJ_W, 10),
 			Size = UDim2.fromOffset(TEL_ZDEJMIJ_W, TEL_WIERSZ_H) })
@@ -1434,12 +1440,30 @@ function Z.nowa(opcje: { rodzic: Instance, pozycja: UDim2, doDrzewa: (string) ->
 	end
 
 	------------------------------------------------ kliknięcia
+	-- Karol 2.01 (zadanie: lepsze ekwipowanie umiejętności): drugie szybkie kliknięcie w to samo = dwuklik, jak w ekwipunku
+	local ostatniKlik, ostatniKlikCzas = "", 0
+	local function dwuklik(co: string): boolean
+		local teraz = os.clock()
+		local tak = ostatniKlik == co and teraz - ostatniKlikCzas <= DWUKLIK
+		ostatniKlik, ostatniKlikCzas = if tak then "" else co, teraz
+		return tak
+	end
+
 	klikKafel = function(id: string)
 		if klikZablokowany() then
 			return
 		end
 		trybZamiany = false
 		wybrany = id
+		if dwuklik(id) and poziom(id) >= 1 then
+			local s = zalozony(id)
+			if s then
+				zdejmij(s)
+			else
+				zalozWybrany() -- pierwszy wolny slot, a gdy go nie ma: „TAP A SLOT TO REPLACE”
+			end
+			return
+		end
 		rysuj()
 	end
 
@@ -1468,6 +1492,8 @@ function Z.nowa(opcje: { rodzic: Instance, pozycja: UDim2, doDrzewa: (string) ->
 					potrzasnij(slotRamki[i])
 				end
 			end
+		elseif dwuklik("slot" .. i) then
+			zdejmij(i) -- Karol 2.01: dwuklik na założonej zdejmuje, jak w ekwipunku
 		else
 			wybrany = id
 			rysuj()
@@ -1528,9 +1554,51 @@ function Z.nowa(opcje: { rodzic: Instance, pozycja: UDim2, doDrzewa: (string) ->
 		return (p - root.AbsolutePosition) / s
 	end
 
+	-- Karol 2.01 (zadanie: lepsze ekwipowanie umiejętności): widać, gdzie puścić — otwarte sloty świecą na zielono, slot pod
+	-- palcem rośnie i świeci na złoto
+	local poswiatySlotow: { [number]: ImageLabel } = {}
+	local slotPodPalcem: number? = nil
+	local function wskazSlot(i: number?)
+		local cel = if i and i <= slotow then i else nil
+		if cel == slotPodPalcem then
+			return
+		end
+		for _, s in { slotPodPalcem or 0, cel or 0 } do
+			local g, p = slotRamki[s], poswiatySlotow[s]
+			local sc = g and g:FindFirstChildOfClass("UIScale")
+			if sc then
+				TS:Create(sc, QUICK, { Scale = if s == cel then 1.14 else 1 }):Play()
+			end
+			if p then
+				p.ImageColor3 = if s == cel then ZLOTY else ZIELEN_UPUSC
+			end
+		end
+		slotPodPalcem = cel
+	end
+	local function podswietlSloty(wlacz: boolean)
+		wskazSlot(nil)
+		for _, p in poswiatySlotow do
+			p:Destroy()
+		end
+		table.clear(poswiatySlotow)
+		if not wlacz then
+			return
+		end
+		for i = 1, slotow do
+			local g = slotRamki[i]
+			if g then
+				local p = poswiata(g, if tel then TEL_SLOT_W else SLOT_W, ZIELEN_UPUSC, 0)
+				p.Name = "DropGlow"
+				TS:Create(p, MIG, { ImageTransparency = 0.35 }):Play()
+				poswiatySlotow[i] = p
+			end
+		end
+	end
+
 	local function zgasDucha()
 		if drag and drag.duch then
 			drag.duch:Destroy()
+			podswietlSloty(false)
 		end
 		drag = nil
 		pasek.ScrollingEnabled = true -- Karol 18.12 (zadanie: SKILLS na telefonie)
@@ -1589,10 +1657,12 @@ function Z.nowa(opcje: { rodzic: Instance, pozycja: UDim2, doDrzewa: (string) ->
 				ZIndex = 20 }, warstwaDucha)
 			trybZamiany = false
 			napisZamiany.Visible = false
+			podswietlSloty(true)
 		end
 		if drag.duch then
 			local q = wPolu(p)
 			drag.duch.Position = UDim2.fromOffset(q.X, q.Y)
+			wskazSlot(slotPod(p))
 		end
 	end)
 

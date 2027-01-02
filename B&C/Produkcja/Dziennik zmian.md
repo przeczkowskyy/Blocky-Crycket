@@ -6,6 +6,15 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2027-01-02 18:15 · Claude Code u Karola (CatCraftia: ceny ulepszania i zakładanie umiejętności)
+- **Od Karola (uwagi z gry, 1.01):** „Im większe rarity w upgraderze tym droższe powinno być” oraz „Lepsze ekwipowanie skilli – też żeby można było przeciągnąć”.
+- **Ulepszanie u kowala i u maga:** cena rolki rośnie z rzadkością. W Lesie 15, 30, 60, 120 i 180 Rybek od Common do Unique, w dalszych krainach odpowiednio więcej. W poradniku bez zmian. Mnożniki dobrał agent, czekają na Karola (propozycja D-382, pytanie 309).
+- **Umiejętności:** przeciąganie na sloty w CatCraftii już działało. Doszły świecące sloty w trakcie przeciągania i podwójne kliknięcie, które zakłada albo zdejmuje. W Blocky Paws przeciągania umiejętności nie ma, więc uwaga mogła dotyczyć tamtej gry.
+- **Sprawdzone w Play:** kuźnia 17 z 17, biżuteria 12 z 12, umiejętności 14 z 14 na komputerze i 14 z 14 na symulowanym telefonie. W próbie biżuterii poprawione dwa stare oczekiwania (stała cena 15 i „Coming soon” przy Górach).
+- **Gra nieopublikowana.** Prawdziwy telefon niesprawdzony.
+- **Dla Pawła:** zmienione zostały paczki kuźni i biżuterii oraz zakładka SKILLS. Nowe ustawienie to `mnoznikRolki` w `swiat/kuznia/ustawienia.json`.
+- **Pliki:** `swiat/kuznia/`, `swiat/bizuteria/`, `src/client/ZakladkaUmiejetnosci.luau`, `tools/studio/proba_dotyku_umiejetnosci.py`, `tools/studio/dotyk_telefon.py`, [[Biżuteria — szkatułki, lista i łączenie duplikatów]], [[Zakładka umiejętności w drzewku (propozycja)]], [[Rejestr decyzji]], [[Pytania otwarte]], [[Zadania]].
+
 ## 2027-01-02 17:55 · Claude Code u Karola (marketing: film z jajkiem zdjęty)
 - **Od Karola (czat, 2.01):** „Tak zdejmij”. „What is inside this egg” nie wyjdzie jutro o 15:00 na Instagramie i nie ma go na liście na TikToka. Plik zostaje.
 - **Plan Instagrama na 3.01:** odcinek 5 gry Pawła (12:00 i 12:15), odcinek 6 (18:00, 18:15, 18:30), Day 5 o 20:00, jeśli kod będzie działał w opublikowanej grze.

@@ -59,6 +59,10 @@ Makieta: `assets/makiety/candy-sky/46_zakladka_umiejetnosci.jpg`, kod: `assets/m
   - serwer `SkillSloty` bez zmian (`wybierz`; kolejka wywołań co 0,22 s, bo serwer przyjmuje jedno na 0,2 s); stan liczony z atrybutów `SkillTree`, `Class`, `SkillLoadout`;
   - sprawdzone: kompilacja obu plików w Studio (OK), podgląd układu z tych samych stałych (poza repo). Nie sprawdzone w Play.
 - [ ] Wdrożenie do Studio i próba w Play: trzy klasy, nowy gracz bez slotów, zakładanie EQUIP / przez slot / przeciąganiem, zamiana slotów, UNEQUIP ALL, skok do drzewka, telefon w symulatorze urządzeń
+- [x] 2027-01-02 (agent Karola; Karol w uwagach z gry 1.01: „Lepsze ekwipowanie skilli – też żeby można było przeciągnąć”): przeciąganie już działało, więc zostało bez zmian, a doszły dwa ułatwienia. W Studio, gry nie publikowaliśmy.
+  - w trakcie przeciągania otwarte sloty świecą na zielono, a ten pod palcem robi się złoty i trochę większy;
+  - podwójne kliknięcie albo dotknięcie zakłada umiejętność w pierwszym wolnym slocie, a na zajętym slocie ją zdejmuje, tak jak w EQ. Mówi o tym nowy napis na dole okna;
+  - próba w Play `tools/studio/proba_dotyku_umiejetnosci.py`: 14 z 14 myszką i 14 z 14 palcem na symulowanym telefonie, na Wojowniku. Nie sprawdzone: Mag, Zwiadowca, nowy gracz bez slotów i prawdziwy telefon.
 - [ ] Usunięcie martwego pasa z `EquipmentPanelClient` (robi to sesja przerabiająca sprzedaż w EQ)
 
 ## Powiązane
