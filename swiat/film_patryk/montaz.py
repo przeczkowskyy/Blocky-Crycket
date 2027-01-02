@@ -31,7 +31,7 @@ NAPISY = [
     (4.85, 6.20, [("PATRYK,", BIALY, 110), ("KAPUSTKA?", ZIEL, 138)], 0.70),
     (6.35, 7.50, [("PATRYYYK?", BIALY, 130)], 0.70),
     (7.60, 9.90, [("TO MOŻE LEGENDARNY", BIALY, 84), ("MIECZ?", ZOLTY, 140)], 0.73),
-    (10.65, 12.20, [("PAPA FRITA!!!", CZERW, 150)], 0.17),
+    (10.65, 12.20, [("PAPA FRITAS!!!", CZERW, 150)], 0.17),
     (12.66, 13.40, [("KAPUSTKA!!!", ZIEL, 140)], 0.77),
     (14.62, 15.30, [("O NIE.", BIALY, 150)], 0.77),
     (15.70, 16.28, [("JEDEN CIOS.", BIALY, 140)], 0.17),
@@ -85,7 +85,7 @@ def klatka(im, t):
         if a <= t < b - 1e-6:
             s = 0.55 + 0.45 * sprez((t - a) / 0.2) if a > 0 else 1.0
             m = n.resize((max(1, int(n.width * s)), max(1, int(n.height * s))), Image.BICUBIC) if abs(s - 1) > .004 else n
-            dx = int(9 * math.sin(t * 70)) if "FRITA" in str([w for w in NAPISY if w[0] == a]) and t < a + .6 else 0
+            dx = int(9 * math.sin(t * 70)) if "FRITAS" in str([w for w in NAPISY if w[0] == a]) and t < a + .6 else 0
             x0, y0 = (W - m.width) // 2 + dx, int(H * y - m.height / 2)
             im.alpha_composite(m, (max(0, x0), max(0, y0)), (max(0, -x0), 0))
     if t >= LOGO_OD:
