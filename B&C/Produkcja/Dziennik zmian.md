@@ -19,6 +19,7 @@ Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i n
 - **Darmowy polski lektor:** `swiat/film_patryk/glos_lokalny.py` (Supertonic 3, działa na komputerze, 0 kredytów). Przyda się też do innych filmów. Trzeba oznaczać, że głos jest z AI.
 - **Uzupełnienie 15:05:** Paweł doładował Higgsfield i wybrał lektora z ElevenLabs. Nagrany cały tekst i własna piosenka o Papa Fritasie, razem z próbkami ok. 5 kredytów. Darmowy lektor zostaje jako zapas.
 - **Uzupełnienie 15:30:** Paweł zaakceptował nowego lektora („idealny”): ciągła opowieść w tempie z filmu, który wskazał. Nowy tekst i napisy w całym filmie. Oryginalne dźwięki z TikToka czekają na wstawienie w CapCucie.
+- **Uzupełnienie 15:55:** Paweł zaakceptował film 2 („ekstra jest”). Dostarczył dwa dźwięki z TikToka (piosenka Papa Fritas i „Brega Do Petryck”) i zdecydował o wstawieniu ich w plik, po ostrzeżeniu, że TikTok może wyciszyć film. Zapas z naszymi dźwiękami jest gotowy. Klatki i próby lektora usunięte.
 - **Oryginalna piosenka i krzyk z mema** nie są wgrane do pliku. Jest druga wersja filmu z pustymi miejscami, żeby dodać je w aplikacji.
 - **Pliki i notatki:** `swiat/film_patryk/` (`czasy2.py`, `film2.py`, `glos_lokalny.py`, `montaz2.py`), [[TikTok CatCraftia — profil i pierwszy film (propozycja)]].
 
