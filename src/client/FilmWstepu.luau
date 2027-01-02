@@ -331,10 +331,6 @@ local function buduj(s: any, co: { [string]: boolean })
 					if w and d.Name:find("^Brew krzak") then
 						local m = w.C0.Position
 						w.C0 = CFrame.new(m + V(0, 0.06, 0)) * CFrame.Angles(0, 0, math.rad(-22) * math.sign(m.X)) * w.C0.Rotation
-					elseif w and d.Name:find("^Ucho [LP]$") then
-						-- bok ucha leży w tej samej płaszczyźnie co włosy i w zbliżeniu migał
-						local m = w.C0.Position
-						w.C0 = CFrame.new(m + V(0.06 * math.sign(m.X), 0, 0)) * w.C0.Rotation
 					elseif d.Name:find("^Berlo") then
 						(d :: any).Transparency = 1 -- ręce wolne: łapie się za głowę i prosi
 					elseif w and d.Name:find("^Oko [LP]$") then

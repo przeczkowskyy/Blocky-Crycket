@@ -103,7 +103,7 @@ def zbuduj():
             s = "L" if zn > 0 else "P"
             p.blok("Brew krzak " + s, (zn * 0.36, 0.42, z + 0.06), (0.5, 0.17, 0.14), "broda", "matowy",
                    rot=(0, 0, -zn * 10), faza=0.04)
-            p.blok("Wlosy bok " + s, (zn * (w / 2 + 0.06), 0.02, -0.18), (0.16, 0.95, d - 0.25), "broda", "matowy")
+            p.blok("Wlosy bok " + s, (zn * (w / 2 + 0.05), 0.02, -0.18), (0.14, 0.95, d - 0.25), "broda", "matowy")  # 0.02 za bokiem ucha, inaczej migają
         p.blok("Wlosy tyl", (0, -0.05, -z - 0.07), (w + 0.12, h - 0.15, 0.18), "broda", "matowy", faza=0.05)
         # korona: obręcz, pięć zębów z kulkami, klejnoty z przodu, aksamit w środku
         with p.uklad(pos=(0, h / 2 + 0.02, 0)):

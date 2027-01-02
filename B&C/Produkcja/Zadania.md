@@ -12,7 +12,7 @@ tags: [produkcja, zadania]
   - [x] Film po wyborze postaci, wersja 2: kinowa, w świecie komiksu „Zero to Hero”, bez walk i mechanik (Karol 2.01: „Intro musi być bardziej kinowe”) — 34 s z lektorem i muzyką, w Studio, wyłączona dla graczy · agent Karola · #gra/bc · ✅ 2027-01-02
   - [ ] Ocena filmu otwarcia, wersja 2, i zgoda na wgranie jego ścieżki dźwiękowej do Roblox · Karol · #wysoki · #gra/bc
   - [ ] Włączenie filmu dla nowych graczy i próba na prawdziwym telefonie — po ocenie Karola · agent Karola · #gra/bc
-  - [ ] Ucho króla przy bramie miga z bliska: bok ucha leży w płaszczyźnie włosów (`swiat/postacie/npc_krol.py`), pakiet bramy do ponownego wgrania · agent Karola · #gra/bc
+  - [x] Ucho króla migało z bliska (bok ucha w płaszczyźnie włosów) — poprawiony model w bramie i poradniku, w Studio · agent Karola · #gra/bc · ✅ 2027-01-02
   - [ ] Zmiana nazwy w Creator Hub na samo „CatCraftia” (D-381), także w przetłumaczonych nazwach · Karol · #gra/bc
   - [x] Przedmioty nie wypadają z potworów (D-380) — wyłączenie łupu i porządek na karcie wygranej; w Studio, sprawdzone w Play, bez publikacji · #wysoki · #gra/bc · ✅ 2027-01-02
   - [x] Kody: lista poza repozytorium, kod z poradnika wypłacany po jego końcu, numer 1–100 z tabliczką, licznik użyć; w Studio, sprawdzone w Play, bez publikacji · #wysoki · #gra/bc · ✅ 2027-01-02

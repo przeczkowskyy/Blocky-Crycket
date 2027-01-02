@@ -12,7 +12,8 @@ Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i n
 - **Sprawdzone w Studio:** cały przebieg w ok. 60 klatkach na sekundę, przerwanie w każdym ujęciu, kliknięcie SKIP i spacja, siedem ras kota. Po filmie wraca kamera, światło, śnieg, okna i muzyka miasteczka.
 - **Nie sprawdzone:** prawdziwy telefon. Dźwięku agent nie słyszy, zmierzył tylko głośność i zgodność słów lektora.
 - **Stan:** wyłączony dla graczy. Ścieżka dźwiękowa nie jest wgrana do Roblox, czeka na zgodę Karola.
-- **Przy okazji:** ucho króla przy bramie miga z bliska także w grze. Zadanie dopisane.
+- **Przy okazji:** ucho króla migało z bliska także w grze. Poprawione w modelu (`swiat/postacie/npc_krol.py`) i wgrane do paczek bramy i poradnika w Studio, wejdzie z następną publikacją.
+- **Przed publikacją:** próbne budowanie wszystkich paczek w trybie wydania przechodzi. Testy Gór i Pustyni zgłaszały „nieaktualne dane” tylko przez końce wierszy Windows; porównywanie poprawione. Jeden test Bagna nie przechodzi: różnica wygranych klas ze Strażnikiem Topieli to 21,5 punktu przy limicie 20 (zwiadowca 45%, wojownik 27,5%, mag 23,5%).
 - **Pliki:** `src/client/FilmWstepu.luau`, `FilmKomiks.luau`, `FilmSala.luau`, `FilmAktorzy.luau`, `FilmWstepuClient.client.luau`, `assets/processed/FilmWstepu/` (17 obrazów), [[Poradnik v3 — film i prowadzenie za rękę (propozycja)]], [[Zadania]], [[Pytania otwarte]].
 
 ## 2027-01-02 15:00 · Claude Code u Karola (marketing: dwa słabe filmy zdjęte z planu)
