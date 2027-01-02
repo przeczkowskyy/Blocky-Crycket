@@ -30,6 +30,7 @@ Okno otwierane przyciskiem **Pets** w [[HUD]]. Zamówił je Paweł 25.11.2026; u
 - [ ] Podobizny 3D w kafelkach obejrzane na ekranie (zrzuty z 25.11 nie łapały widoku 3D).
 - [ ] Telefon (dotyk zamiast najechania).
 - [x] 2026-11-25: elementy w Figmie — strona „HUD Buttons”, grupa „HUD + Pets (2026-11-25)” (okno petów [57:116](https://www.figma.com/design/BbLd4jDnvxAmOWZN1hAZQJ?node-id=57-116), panel questów 57:118, zakładki 57:120 i 57:122, Index 57:124, podpowiedź 57:126). Plan Figmy ma limit 3 stron, więc bez osobnej strony.
+- [x] **Opisy petów przy samym jajku (2.01.2027, uwaga Karola z gry):** na komputerze najechanie na wiersz karty nad jajkiem pokazuje premię i dochód peta, a karta jest o 18% większa. Na telefonie przy jajku sam pojawia się pasek z pięcioma petami, szansami i ceną: stuknięcie w peta rozwija opis, drugie zwija, X chowa pasek do następnego podejścia. Kod: `src/client/OpisPetaJajka.luau`, próba: `tools/studio/proba_dotyku_jajka.py`.
 
 ## Wersja Candy Sky — makieta 8.12.2026 (w grze od 2026-12-09, polecenie Pawła)
 **Makieta przyjęta: D-259 (Paweł 2026-12-08).** Otwarte zostają limit petów i waluta przycisku „+” (pytanie 195).

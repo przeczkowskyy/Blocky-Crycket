@@ -6,6 +6,33 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2027-01-02 19:22 · Claude Code u Karola (CatCraftia: kolory zakładek i drobiazgi w oknach)
+- **Od Karola (uwagi z gry, 1.01):** „Kolory zakładek” i „Tekstury są pobugowane niektóre”.
+- **Ekwipunek:** boczne zakładki miały stałe kolory (broń żółta, pancerz niebieski, biżuteria różowa, reszta szara), więc broń zawsze wyglądała na wybraną. Teraz wybrana jest żółta, a pozostałe niebieskie, jak w innych oknach. Sześć grafik złożyłem z istniejących, bez kosztu.
+- **Index:** kolory krain z makiety zostały, ale niewybrane są wyraźnie przygaszone. Żółta Pustynia wyglądała wcześniej na wybraną.
+- **Skill Tree na telefonie:** przycisk SKILLS stykał się z tytułem i licznikiem Diamentów. Dostał miejsce i szerokość pozostałych zakładek.
+- **Lista zmian w opcjach:** po przeczytaniu wpisu zostawała pusta dziura po znaczku NEW. Tytuł wraca teraz do lewej krawędzi.
+- **Tekstury:** Roblox wyświetla każdą z 1496 grafik wpisanych w kod i każdy z 4319 zasobów użytych w miejscu. Znalazłem za to inną prawdopodobną przyczynę uwagi: w Lesie 42 pary widocznych płytek leżą dokładnie w tej samej płaszczyźnie i migoczą (najbardziej ścieżka). Podobne warstwy są w Bagnie. To następny krok.
+- **Narzędzie:** `tools/candy_kit.py` po uruchomieniu cofało ostre kafle drzewka z 16.12 i zakładkę Gór. Teraz daje dokładnie to, co jest w grze.
+- **Sprawdzone w Play:** przegląd dwunastu widoków okien na komputerze i na symulowanym telefonie (Equipment, Skill Tree, Index, Options), bez błędów.
+- **Gra nieopublikowana.**
+- **Dla Pawła:** okno ekwipunku i Index to twoje okna; zmieniłem tylko kolory zakładek i wielkość wybranej krainy.
+- **Pliki:** `src/client/EquipmentPanelClient.client.luau`, `src/client/OknoIndeksuClient.client.luau`, `src/client/OknoOpcjiClient.client.luau`, `src/client/SkillTreeClient.client.luau`, `src/shared/CandyKit.luau`, `tools/candy_kit.py`, `tools/eq_zakladki_kolory.py`, `assets/processed/CandyEq/`, [[Okno ekwipunku]], [[Okno Index i podpowiedź przedmiotu (propozycja)]], [[Zadania]].
+
+## 2027-01-02 19:22 · Claude Code u Karola (CatCraftia: mniejszy ekran walki, FIGHT! i opisy petów przy jajku)
+- **Od Karola (uwagi z gry, 1.01):** „Mniejsze UI podczas walki”, „napis fight UI” oraz „opisy petów / przy jajku samym”.
+- **Walka:** tabliczki, przyciski, wstęga i baner są mniejsze o 30% na komputerze i o 12% na telefonie. Przyciski na telefonie nadal mają co najmniej 44 punkty.
+- **FIGHT!** to teraz samo słowo z promieniami, bez żółtej wstęgi. VICTORY! i DEFEAT! zostały po staremu.
+- **Jajko na komputerze:** karta z szansami jest o 18% większa, a najechanie na peta pokazuje jego premię i dochód.
+- **Jajko na telefonie:** karty nie dało się tam przeczytać ani w nią trafić. Teraz przy jajku sam pojawia się pasek z petami, szansami i ceną, a stuknięcie w peta rozwija opis.
+- **Tablica HALL OF HONOR** w miasteczku: napisy leżały na namalowanych wierszach deski i się z nimi rozjeżdżały. Teraz pod nimi jest granatowa plansza z pięcioma wierszami (złoty, srebrny, brązowy i dwa niebieskie).
+- **Popsute tekstury:** sprawdziłem wszystkie 1496 grafik wpisanych w kod gry. Roblox wyświetla każdą, żadna nie jest zablokowana. To samo dotyczy 4319 zasobów użytych w samym miejscu.
+- **Porządek:** ze szkicu w Studio zniknął pasek GOAL (kontener `WskazowkiGry`). Karol kazał go usunąć 17.12, a 25.12 wrócił przy przebudowie. Gracze go nie widzieli.
+- **Sprawdzone w Play:** walka w pełnej próbie statów bez błędów, na komputerze i w dwóch rozmiarach telefonu. Jajko: myszka 10/10, symulowany telefon 20/20 (pasek mieści się na ekranie, nie zachodzi na przyciski, chowa się pod oknami Equipment i Skills). Karta z petami czytelna także przy jajkach Bagna, Dżungli, Pustyni i Gór.
+- **Gra nieopublikowana.** Prawdziwy telefon niesprawdzony.
+- **Dla Pawła:** napisy nad walczącymi, które robiłeś 24.12, zostały. Na komputerze mniejsza jest tylko tabliczka stanu („POISON! 5”). Zmieniłem też wygląd twojej tablicy rankingu pojedynków; dane, przycisk i zasady są te same.
+- **Pliki:** `swiat/test_walki2/zrodla/InterfejsWalki2.luau`, `src/client/OpisPetaJajka.luau`, `src/client/JajkoKoroweClient.client.luau`, `src/client/PojedynkiClient.client.luau`, `tools/studio/proba_dotyku_jajka.py`, [[Walka v2 — silnik, klasy i umiejętności]], [[Okno petów (propozycja)]], [[Zadania]].
+
 ## 2027-01-02 19:20 · Claude Code u Pawła (CatCraftia: nowe miniatury strony gry, propozycja)
 - **Od Pawła (czat, 2.01):** „muisimy zaporjektowac lepsze thunbaile takie ktore pokaza co gracz bedzie robil w naszej grze”.
 - **Dlaczego:** z reklamy na stronę gry weszło 498 osób, a zagrało 47. Siedem z ośmiu obecnych obrazków to zrzuty z gry bez wyjaśnienia, co się robi. Czy to one odstraszają, nie wiemy.

@@ -41,6 +41,13 @@ local WYS_ODNIESIENIA = 720
 local ZAPAS_TLA = 400 -- px: o tyle pasy, zasłona i przyciemnienie wychodzą poza obszar bezpieczny (do krawędzi ekranu)
 local MIN_DOTYK = 44 -- pkt: najmniejszy cel dotyku (przyciski rzędu, NEXT / CLOSE)
 local WYS_PRZYCISKOW = 0.115 -- wysokość rzędu przycisków w prawym dolnym rogu (ułamek kadru; opis przy _zbudujRzadPrzyciskow)
+--[[ Karol 2.01.2027 (uwaga z gry 1.01: „Mniejsze UI podczas walki”): karty walczących, VS, licznik tury, przyciski, wstęga
+	umiejętności, zapowiedzi pasywek i baner FIGHT! są mniejsze o współczynnik self.k. Na komputerze 0,7 dawnego rozmiaru,
+	na telefonie 0,88 (mniej się nie da, bo liczba życia zeszłaby poniżej 12 punktów), pomiędzy — płynnie. Wszystkie
+	wymiary i odstępy niżej są zapisane dla k = 1 i mnożone w _przelicz, _ulozStaty i _zakazane. ]]
+local WYS_TABLICZKI = 0.2 -- wysokość karty walczącego (ułamek kadru, dla k = 1)
+local MNIEJ_TELEFON, MNIEJ_KOMPUTER = 0.88, 0.7
+local WYS_TELEFON, WYS_KOMPUTER = 430, 900 -- wysokość kadru w punktach: do tylu telefon, od tylu komputer
 -- okno wyniku (15.12.2026, telefon): najmniejsza wysokość podpisu nagrody (pkt) i jego udział w wysokości okna — podpis
 -- 0,24 kafla, kafel 0,215–0,25 karty, karta 0,86 okna (z przedmiotem za pierwszą wygraną rząd jest niższy: 0,044)
 local MIN_NAPIS_WYNIKU = 14.5
@@ -860,6 +867,10 @@ function Interfejs:_przelicz()
 	if sz / wys < PROPORCJE then
 		kadrWys = sz / PROPORCJE
 	end
+	local duzy = math.clamp((kadrWys / f - WYS_TELEFON) / (WYS_KOMPUTER - WYS_TELEFON), 0, 1)
+	local k = MNIEJ_TELEFON + (MNIEJ_KOMPUTER - MNIEJ_TELEFON) * duzy
+	self.k = k
+	self.mniejStany = 1 - 0.22 * duzy -- tabliczka nałożonego stanu („POISON! 5”): na komputerze też mniejsza; liczby i dymki ciosów bez zmian
 	local pas = (wys - kadrWys) / 2
 	-- pionowy kąt kamery dotyczy całego okna: kadr (na środku okna) ma mieć kąt ujęcia
 	self.wspolczynnikPasa = kadrWys / oknoWys
@@ -877,7 +888,7 @@ function Interfejs:_przelicz()
 	self.zaslona.Size = UDim2.new(1, 2 * zapas, 1, 2 * zapas)
 	-- rząd przycisków (×1 ×2 ×4, dźwięk, SKIP): 0,115 kadru, ale nie niżej niż cel dotyku 44 pkt (mały telefon)
 	if self.rzad then
-		self.rzad.Size = UDim2.new(0.8, 0, 0, math.floor(math.max(WYS_PRZYCISKOW * kadrWys, MIN_DOTYK * f) + 0.5))
+		self.rzad.Size = UDim2.new(0.8, 0, 0, math.floor(math.max(WYS_PRZYCISKOW * k * kadrWys, MIN_DOTYK * f) + 0.5))
 	end
 	for _, m in self.minDotyku or {} do
 		m.ograniczenie.MinSize = Vector2.new(math.ceil(MIN_DOTYK * m.proporcje * f), math.ceil(MIN_DOTYK * f))
@@ -895,13 +906,19 @@ function Interfejs:_przelicz()
 	end
 	-- 10.12: pigułki LV / rangi stoją na górnej krawędzi karty (wystają nad nią) — pod paskiem Roblox karty schodzą
 	-- o tyle niżej, żeby zakładki nie wchodziły na pasek (14.12, #22: 0,041 = 44 z 216 jednostek karty × 0,2)
-	self.gornyMargines = math.max(0.045, (zajete + 4) / kadrWys + (if zajete > 0 then 0.041 else 0))
+	self.gornyMargines = math.max(0.004 + 0.041 * k, (zajete + 4) / kadrWys + (if zajete > 0 then 0.041 * k else 0))
 	for strona, p in self.paski do
 		p.tabliczka.Position = UDim2.fromScale(if strona == "gracz" then 0.025 else 0.975, self.gornyMargines)
+		p.tabliczka.Size = UDim2.fromScale(0.5, WYS_TABLICZKI * k)
+		-- liczba życia: 0,68 toru (60 z 216 jednostek karty), a na małym telefonie więcej, żeby miała co najmniej 12,5 punktu;
+		-- najwyżej 0,8, czyli tyle, ile ma kolorowa część paska (Paweł 23.12.2026: liczba nie wystaje poza kolor)
+		p.liczba.Size = UDim2.fromScale(0.8, math.clamp(12.5 * f / (WYS_TABLICZKI * k * kadrWys * 60 / 216), 0.68, 0.8))
 	end
 	-- zapowiedzi pasywek: pod ikonami efektów (tabliczka 0,2 kadru + kafelki efektów z licznikami do ok. 1,52 tabliczki)
 	for strona, z in self.pasywki or {} do
-		z.ramka.Position = UDim2.fromScale(if strona == "gracz" then 0.025 else 0.975, self.gornyMargines + 0.31)
+		z.ramka.Position = UDim2.fromScale(if strona == "gracz" then 0.025 else 0.975, self.gornyMargines + 0.31 * k)
+		-- druga linia zapowiedzi ma na telefonie tylko ok. 11 punktów, więc tam zostaje dawny rozmiar
+		z.ramka.Size = UDim2.fromScale(0.44 + 0.44 * (MNIEJ_KOMPUTER - 1) * duzy, 0.088 + 0.088 * (MNIEJ_KOMPUTER - 1) * duzy)
 	end
 	-- D-292 (Karol 16.12.2026): „TURN X” na samej górze ekranu, nad VS. Gdy pasek Roblox zachodzi na kadr (telefon) —
 	-- pigułka w pasku, na środku (przyciski Roblox stoją po bokach), VS jak dotąd między kartami; inaczej pigułka tuż
@@ -909,14 +926,19 @@ function Interfejs:_przelicz()
 	if self.vs then
 		local turaGora
 		if zajete > 0 then
-			turaGora = math.max(0.004, (zajete / 2) / kadrWys - 0.03)
-			self.vs.Position = UDim2.fromScale(0.5, self.gornyMargines + 0.07)
+			turaGora = math.max(0.004, (zajete / 2) / kadrWys - 0.03 * k)
+			self.vs.Position = UDim2.fromScale(0.5, self.gornyMargines + 0.07 * k)
 		else
 			turaGora = 0.012
-			self.vs.Position = UDim2.fromScale(0.5, math.max(self.gornyMargines + 0.07, turaGora + 0.06 + 0.075 + 0.006))
+			self.vs.Position = UDim2.fromScale(0.5, math.max(self.gornyMargines + 0.07 * k, turaGora + (0.06 + 0.075) * k + 0.006))
 		end
+		-- pod paskiem Roblox (telefon) romb wisi na wysokości głów postaci, więc jest tam jeszcze mniejszy
+		local bokVs = if zajete > 0 then 0.11 * k else 0.15 * k
+		self.vs.Size = UDim2.fromScale(bokVs, bokVs)
 		self.turaTlo.Position = UDim2.fromScale(0.5, turaGora)
-		self.tura.Position = UDim2.fromScale(0.5, turaGora + 0.03)
+		self.turaTlo.Size = UDim2.fromScale(0.13 * k, 0.06 * k)
+		self.tura.Position = UDim2.fromScale(0.5, turaGora + 0.03 * k)
+		self.tura.Size = UDim2.fromScale(0.115 * k, 0.045 * k)
 	end
 	-- wstęga z nazwą umiejętności: pod licznikiem tury; gdy pasek Roblox u góry (telefon, okno bez pasów) spycha
 	-- tabliczki w dół, wstęga idzie na dół ekranu między przyciski tempa a POMIŃ — inaczej zasłaniała paski życia
@@ -925,15 +947,17 @@ function Interfejs:_przelicz()
 		-- (28.11) przyciski są teraz w prawym dolnym rogu — wstęga na dole idzie w lewy dolny róg
 		self.wstegaNaDole = self.gornyMargines > 0.08
 		-- 10.12: końce wstęgi Candy wystają ok. 0,9 jej wysokości — na dole wstęga węższa, żeby nie sięgała przycisków
-		self.umiejetnosc.Position = UDim2.fromScale(if self.wstegaNaDole then 0.235 else 0.5, if self.wstegaNaDole then 0.905 else 0.3)
-		self.umiejetnosc.Size = UDim2.fromScale(if self.wstegaNaDole then 0.36 else 0.4, if self.wstegaNaDole then 0.08 else 0.07)
+		self:_ustawWstege(self.wstegaNaDole)
+	end
+	if self.baner then
+		self.baner.Size = UDim2.fromScale(0.62 * k, 0.2 * k)
 	end
 	-- 14.12.2026 (Paweł, playtest #22: „napis DEFEAT zakrywa paski życia i znak VS”): okno wyniku zaczyna się pod
 	-- kartami walczących i pigułką TURN (dół kart = górny margines + 0,2 kadru; zmierzone w Play: karty do 168 px, TURN do
 	-- 170 px, wstęga od 179 px przy kadrze 682 px); wstęga tytułu ma górę na 0,04 wysokości okna, dół okna najwyżej
 	-- 0,975 kadru. Gdy miejsca brak (pasek Roblox u góry), okno maleje (z 0,76 kadru).
 	if self.wynik and self.wynik.uchwyt then
-		local gora = self.gornyMargines + 0.215
+		local gora = self.gornyMargines + 0.215 * k
 		local wys = math.min(0.76, (0.975 - gora) / 0.96)
 		-- 15.12.2026 (Karol, telefon: „karta wyniku na małym telefonie”): pod kartami walczących okno na Galaxy A06 miało
 		-- ok. 205 pkt wysokości, a podpisy nagród 9–11 pkt. Gdy tak niskie okno dałoby podpisom mniej niż MIN_NAPIS_WYNIKU,
@@ -952,7 +976,7 @@ function Interfejs:_przelicz()
 		self.wynik.uchwyt:SetAttribute("NaTelefon", self.wynikNaTelefon)
 	end
 	-- napisy nad postaciami nie wchodzą na tabliczki ani na wstęgę
-	self.gornaGranicaNapisow = math.max(0.35, self.gornyMargines + 0.31)
+	self.gornaGranicaNapisow = self.gornyMargines + 0.31 * k
 	self.skalaObrysu = kadrWys / WYS_ODNIESIENIA
 	-- nazwa i pigułki w karcie walczącego zależą od szerokości tekstu przy danej wysokości kadru
 	for strona in self.paski do
@@ -984,6 +1008,13 @@ function Interfejs:_przelicz()
 	self:_ulozStaty()
 end
 
+-- wstęga z nazwą umiejętności: pod rombem VS albo (pasek Roblox u góry, rozwinięte statystyki) na dole po lewej
+function Interfejs:_ustawWstege(naDole: boolean)
+	local k = self.k or 1
+	self.umiejetnosc.Position = if naDole then UDim2.fromScale(0.055 + 0.18 * k, 0.945 - 0.04 * k) else UDim2.fromScale(0.5, 0.3 * k + 0.006)
+	self.umiejetnosc.Size = if naDole then UDim2.fromScale(0.36 * k, 0.08 * k) else UDim2.fromScale(0.4 * k, 0.07 * k)
+end
+
 -- ranga przeciwnika (RARE / BOSS / DUEL, po angielsku jak tabliczki potworów w lesie): od 10.12 napis w pigułce rangi
 local RANGI = {
 	zwykly = { "", "#FFFFFF" },
@@ -1000,7 +1031,6 @@ local KOLOR_RANGI = { rzadki = "Niebieska", straznik = "Fioletowa", pojedynek = 
 	tor paska życia z liczbą; pasek many na dole ramki portretu; pod kartą kafelki efektów. Przeciwnik — odbicie. ]]
 local TAB_W, TAB_H = 778, 216
 local PROPORCJE_TABLICZKI = TAB_W / TAB_H
-local WYS_TABLICZKI = 0.2 -- ułamek wysokości kadru
 -- 14.12.2026 (Paweł, playtest #22: „plakietki LV / BOSS zasłaniają litery GOBLIN WARRIOR, GROVE GUARDIAN”): nazwa
 -- zeszła niżej (y 24 → 32, wysokość 64 → 58, dół 90 — tor paska od 100), pigułki wyżej (yPig −34 → −44, dół 22), między
 -- nimi 10 jednostek odstępu; pigułki wystają teraz 44 z 216 jednostek nad tabliczkę (0,041 kadru)
@@ -1303,6 +1333,9 @@ function Interfejs:_zbudujBaner()
 		Name = "Napis", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromScale(0.62, 0.6),
 		Font = NAGLOWKI, Text = "", TextColor3 = K.bialy, ZIndex = 34,
 	}, 5)
+	self.banerGradient = self:_nowy("UIGradient", {
+		Rotation = 90, Color = ColorSequence.new(Color3.new(1, 1, 1), Color3.fromHex("#FFC93C")), Enabled = false,
+	}, self.banerNapis)
 	self.baner = baner
 end
 -- wstęga z nazwą użytej umiejętności (pod licznikiem tury): pigułka z końcami, ikona w kafelku z lewej, napis
@@ -2093,7 +2126,8 @@ function Interfejs:_ulozStaty()
 	self.gui:SetAttribute("StatyWidoczne", widac)
 	self.gui:SetAttribute("StatyRozwiniete", rozw)
 	-- geometria kart walczących w pikselach kadru (jak UIAspectRatioConstraint tabliczki: najwyżej 0,5 szerokości)
-	local tabW = math.min(0.5 * S, WYS_TABLICZKI * H * PROPORCJE_TABLICZKI)
+	local k = self.k or 1
+	local tabW = math.min(0.5 * S, WYS_TABLICZKI * k * H * PROPORCJE_TABLICZKI)
 	local tabH = tabW / PROPORCJE_TABLICZKI
 	local gora = (self.gornyMargines or 0.045) * H
 	local x0 = math.floor(0.025 * S + 0.5)
@@ -2135,7 +2169,7 @@ function Interfejs:_ulozStaty()
 	local dolAuto = if autoJest then autoGora + math.ceil(autoBok * 1.2) else 0
 
 	local m, odst, pad = px(ST.marg), px(ST.odstep), px(ST.pad)
-	local hR = math.max(WYS_PRZYCISKOW * H, MIN_DOTYK * f)
+	local hR = math.max(WYS_PRZYCISKOW * k * H, MIN_DOTYK * f)
 	local dol = 0.955 * H
 	local goraRzedu = dol - hR
 	local pigH = px(ST.pigH)
@@ -2155,6 +2189,7 @@ function Interfejs:_ulozStaty()
 	local srodek = S / 2
 	local szeroki = xG + wnG + 2 * m <= srodek - px(6) and xW - wnW - 2 * m >= srodek + px(6)
 		and gornaKart + h <= goraRzedu - px(6) and gornaKart + h <= 0.86 * H
+		and H / f > WYS_TELEFON -- 2.01.2027: przy mniejszych kartach życia dwie karty mieszczą się też na telefonie, ale zasłaniają obie postacie
 	self.gui:SetAttribute("StatyUklad", if szeroki then "szeroki" else "telefon")
 	local dolG, dolW = 0, 0 -- dół rozwiniętych kart po stronie gracza i wroga (piksele kadru; 0 = nic)
 	if rozw and szeroki then
@@ -2240,7 +2275,7 @@ function Interfejs:_ulozStaty()
 	end
 	-- zapowiedzi pasywek: pod ikonami efektów, a gdy pod portretem stoi AUTO albo statystyki są rozwinięte — niżej
 	for strona, z in self.pasywki or {} do
-		local yPx = ((self.gornyMargines or 0.045) + 0.31) * H
+		local yPx = ((self.gornyMargines or 0.045) + 0.31 * k) * H
 		if strona == "gracz" then
 			yPx = math.max(yPx, dolAuto + px(4), if dolG > 0 then dolG + tabH * 0.42 else 0)
 		elseif dolW > 0 then
@@ -2251,10 +2286,9 @@ function Interfejs:_ulozStaty()
 	-- wstęga umiejętności: przy rozwiniętych statystykach na dole po lewej (jak na telefonie), żeby nie zasłaniała kart
 	if self.umiejetnosc then
 		local naDole = self.wstegaNaDole or rozw
-		self.umiejetnosc.Position = UDim2.fromScale(if naDole then 0.235 else 0.5, if naDole then 0.905 else 0.3)
-		self.umiejetnosc.Size = UDim2.fromScale(if naDole then 0.36 else 0.4, if naDole then 0.08 else 0.07)
+		self:_ustawWstege(naDole)
 		if naDole then
-			self.wstegaX, self.wstegaY = 0.235, 0.905
+			self.wstegaX, self.wstegaY = self.umiejetnosc.Position.X.Scale, self.umiejetnosc.Position.Y.Scale
 		else
 			self.wstegaX, self.wstegaY = nil, nil
 		end
@@ -2591,7 +2625,7 @@ function Interfejs:napis(punkt: Vector3, tekst: string, styl: string, _przesunie
 			return
 		end
 		stany = { stan }
-		wys, o, zycie = TABLICZKA.rozmiar, 0, TABLICZKA.zycie
+		wys, o, zycie = TABLICZKA.rozmiar * (self.mniejStany or 1), 0, TABLICZKA.zycie
 		szer = wys * szerokoscTabliczki(stany)
 	elseif def.dymek then
 		szer = wys * (def.proporcje or PROPORCJE_DYMKA)
@@ -2916,40 +2950,42 @@ function Interfejs:_zakazane()
 	local function dodaj(x0, y0, x1, y1)
 		table.insert(wynik, { x0 = kadr.x + kadr.sz * x0, y0 = kadr.y + kadr.wys * y0, x1 = kadr.x + kadr.sz * x1, y1 = kadr.y + kadr.wys * y1 })
 	end
-	local g = (self.gornyMargines or 0.045) - 0.045
+	local g, k = self.gornyMargines or 0.045, self.k or 1
 	if self.paski.gracz and self.paski.gracz.tabliczka.Visible then
 		-- v3: tabliczka 0,15 z paskiem many, ikony efektów do ok. 0,30 kadru
 		-- 28.11: tabliczka 0,2 kadru (szerokość 3,6 × wysokość) + rząd ikon efektów do 1,44 jej wysokości
-		local szerT = 0.025 + 0.2 * PROPORCJE_TABLICZKI * kadr.wys / kadr.sz
+		local szerT = 0.025 + WYS_TABLICZKI * k * PROPORCJE_TABLICZKI * kadr.wys / kadr.sz
 		-- 10.12: karta Candy, kafelki efektów z licznikami do ok. 1,52 wysokości tabliczki; pigułka TURN szersza
-		dodaj(0, 0, szerT + 0.01, 0.35 + g) -- tabliczka gracza z maną i ikonami efektów
-		dodaj(1 - szerT - 0.01, 0, 1, 0.35 + g) -- tabliczka przeciwnika
+		dodaj(0, 0, szerT + 0.01, g + 0.305 * k) -- tabliczka gracza z maną i ikonami efektów
+		dodaj(1 - szerT - 0.01, 0, 1, g + 0.305 * k) -- tabliczka przeciwnika
 		-- D-292: licznik tury na samej górze, romb VS pod nim (dół rombu = jego środek + pół boku 0,15 kadru)
-		dodaj(0.43, 0, 0.57, (if self.vs then self.vs.Position.Y.Scale else 0.07 + g) + 0.085)
+		dodaj(0.5 - 0.07 * k, 0, 0.5 + 0.07 * k, (if self.vs then self.vs.Position.Y.Scale else g + 0.025) + 0.075 * k + 0.01)
 	end
 	if self.umiejetnosc and self.umiejetnosc.Visible then
 		if self.wstegaDolnaTeraz then
 			local x, y = self.wstegaX or 0.25, self.wstegaY or 0.905 -- D-287: miejsce zależy od statystyk
-			dodaj(x - 0.22, y - 0.055, x + 0.22, y + 0.095)
+			dodaj(x - 0.22 * k, y - 0.055 * k, x + 0.22 * k, y + 0.095)
 		else
-			dodaj(0.26, 0.255 + g, 0.74, 0.345 + g) -- z końcami wstęgi Candy
+			local y = self.umiejetnosc.Position.Y.Scale
+			dodaj(0.5 - 0.24 * k, y - 0.045 * k, 0.5 + 0.24 * k, y + 0.045 * k) -- z końcami wstęgi Candy
 		end
 	end
 	for strona, z in self.pasywki or {} do
 		if z.ramka.Visible then
 			-- D-292: miejsce zapowiedzi zależy od AUTO i rozwiniętych statystyk (_ulozStaty)
-			local y = z.ramka.Position.Y.Scale
+			local y, r = z.ramka.Position.Y.Scale, z.ramka.Size
 			if strona == "gracz" then
-				dodaj(0, y - 0.01, 0.48, y + 0.105)
+				dodaj(0, y - 0.01, r.X.Scale + 0.04, y + r.Y.Scale + 0.017)
 			else
-				dodaj(0.52, y - 0.01, 1, y + 0.105)
+				dodaj(0.96 - r.X.Scale, y - 0.01, 1, y + r.Y.Scale + 0.017)
 			end
 		end
 	end
 	if self.baner and self.baner.Visible then
-		dodaj(0.08, 0.2, 0.92, 0.44)
+		local y = self.baner.Position.Y.Scale
+		dodaj(0.5 - 0.42 * k, y - 0.12 * k, 0.5 + 0.42 * k, y + 0.12 * k)
 	end
-	dodaj(0, 0.835, 1, 1) -- przyciski tempa, dźwięku i POMIŃ
+	dodaj(0, if self.rzad then 0.95 - self.rzad.Size.Y.Offset / kadr.wys else 0.835, 1, 1) -- przyciski tempa i POMIŃ
 	-- statystyki (D-287): pigułka gracza i rozwinięte karty (piksele GUI, jak kadr)
 	if self.staty then
 		local st = self.staty
@@ -3032,7 +3068,7 @@ function Interfejs:_miejsceStosu(klucz: string, W: number, Hs: number, R, O, prz
 		ocen("pod" .. i, x, R.y1 + odstep, 1, 0.12)
 	end
 	-- ostatni: tuż pod tabliczką z życiem i ikonami stanów (24.12.2026: wyższy stos zawsze o nią zahaczał i stawał na postaci)
-	local ys = { R.y0 + Rh * 0.08, cy - Hs / 2, R.y1 - Hs, R.y0 - Hs * 0.5, kadr.y + kw * (0.355 + (self.gornyMargines or 0.045) - 0.045) + 2 }
+	local ys = { R.y0 + Rh * 0.08, cy - Hs / 2, R.y1 - Hs, R.y0 - Hs * 0.5, kadr.y + kw * ((self.gornyMargines or 0.045) + 0.31 * (self.k or 1)) + 2 }
 	for i, y in ys do
 		ocen("prawo" .. i, R.x1 + odstep, y, 1, if dalej == "prawo" then 0 else 0.06)
 		ocen("lewo" .. i, R.x0 - odstep - W, y, 1, if dalej == "lewo" then 0 else 0.06)
@@ -3061,7 +3097,20 @@ function Interfejs:bezNapisow(): boolean
 end
 
 function Interfejs:pokazBaner(tekst: string, kolorNapisu: Color3, kolorWstegi: Color3, wysokosc: number?)
-	self.baner.Position = UDim2.fromScale(0.5, wysokosc or 0.31)
+	-- Karol 2.01.2027 (uwaga z gry 1.01: „napis fight UI”): FIGHT! na początku walki to samo słowo z promieniami, bez
+	-- pomarańczowej wstęgi przez pół ekranu, i zawsze pod kartami walczących (na telefonie wstęga przykrywała paski życia).
+	-- VICTORY! i DEFEAT! (podana wysokość, dół ekranu) zostają na wstędze
+	local start = wysokosc == nil
+	self.baner.Position = UDim2.fromScale(0.5, wysokosc or math.max(0.31, (self.gornyMargines or 0.045) + 0.31 * (self.k or 1)))
+	self.banerWstega.Visible = not start
+	for _, kon in self.banerKonce do
+		kon.Visible = not start
+	end
+	for _, n in { self.banerNapis, self.banerCien } do
+		n.Size = if start then UDim2.fromScale(1, 0.86) else UDim2.fromScale(0.62, 0.6)
+		n.Rotation = if start then -4 else 0
+	end
+	self.banerGradient.Enabled = start
 	self.banerNapis.Text = tekst
 	self.banerCien.Text = tekst
 	self.banerNapis.TextColor3 = if kolorNapisu == self.K.zolty then self.K.bialy else kolorNapisu

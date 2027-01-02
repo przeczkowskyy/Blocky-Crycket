@@ -332,6 +332,7 @@ local listaZmian = new("ScrollingFrame", { Name = "List", Position = UDim2.fromO
 	CanvasSize = UDim2.fromOffset(0, 0), AutomaticCanvasSize = Enum.AutomaticSize.Y, ZIndex = 3 }, stZmiany)
 new("UIListLayout", { Padding = UDim.new(0, 16), SortOrder = Enum.SortOrder.LayoutOrder }, listaZmian)
 local naklejkaNowe: ImageLabel? = nil
+local tytulNowego: TextLabel? = nil -- tytuł najnowszego wpisu: odsunięty tylko wtedy, gdy obok jest naklejka NEW
 for i, wpis in ipairs(Changelog) do
 	local plyta = plytka(listaZmian, O.Panel, { Name = "Entry_" .. wpis.id, Size = UDim2.fromOffset(SW - 36, 0), AutomaticSize = Enum.AutomaticSize.Y,
 		LayoutOrder = i, ZIndex = 3 }, 40)
@@ -341,7 +342,7 @@ for i, wpis in ipairs(Changelog) do
 	new("UIPadding", { PaddingLeft = UDim.new(0, 34), PaddingRight = UDim.new(0, 34), PaddingTop = UDim.new(0, 22), PaddingBottom = UDim.new(0, 26) }, k)
 	new("UIListLayout", { Padding = UDim.new(0, 8), SortOrder = Enum.SortOrder.LayoutOrder }, k)
 	local glowa = new("Frame", { Name = "Head", Size = UDim2.new(1, 0, 0, 64), BackgroundTransparency = 1, LayoutOrder = 0, ZIndex = 4 }, k)
-	bialy(glowa, wpis.tytul, { Name = "Title", Position = UDim2.fromOffset(if i == 1 then 150 else 0, 0), Size = UDim2.new(1, if i == 1 then -330 else -180, 1, 0),
+	local tytul = bialy(glowa, wpis.tytul, { Name = "Title", Position = UDim2.fromOffset(0, 0), Size = UDim2.new(1, -180, 1, 0),
 		TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 5 }, 48)
 	ciemny(glowa, wpis.data, { Name = "Date", AnchorPoint = Vector2.new(1, 0), Position = UDim2.fromScale(1, 0), Size = UDim2.new(0, 170, 1, 0),
 		TextColor3 = Rama.NIEB_TXT, TextXAlignment = Enum.TextXAlignment.Right, ZIndex = 5 }, 38)
@@ -349,7 +350,7 @@ for i, wpis in ipairs(Changelog) do
 		local n = new("ImageLabel", { Name = "New", BackgroundTransparency = 1, Image = S.Naklejka[1], ScaleType = Enum.ScaleType.Fit, Rotation = -6,
 			Position = UDim2.fromOffset(-14, -4), Size = UDim2.fromOffset(150, 150 * S.Naklejka[3] / S.Naklejka[2]), ZIndex = 6 }, glowa)
 		bialy(n, "NEW", { AnchorPoint = SRODEK, Position = UDim2.fromScale(0.5, 0.46), Size = UDim2.fromScale(0.8, 0.7), ZIndex = 7 }, 38)
-		naklejkaNowe = n
+		naklejkaNowe, tytulNowego = n, tytul
 	end
 	for j, punkt in ipairs(wpis.punkty) do
 		ciemny(k, "•  " .. punkt, { Name = "Point" .. j, Size = UDim2.new(1, 0, 0, 0), AutomaticSize = Enum.AutomaticSize.Y, TextWrapped = true,
@@ -373,8 +374,9 @@ local function odswiezKropki()
 	if kropkaHud then
 		kropkaHud.Visible = n
 	end
-	if naklejkaNowe then
+	if naklejkaNowe and tytulNowego then
 		naklejkaNowe.Visible = n
+		tytulNowego.Position, tytulNowego.Size = UDim2.fromOffset(if n then 150 else 0, 0), UDim2.new(1, if n then -330 else -180, 1, 0)
 	end
 end
 local function oznaczWidziane()

@@ -26,9 +26,14 @@ tags: [produkcja, zadania]
   - [x] Czas do darmowego rzutu widoczny nad mistrzem gier; w Studio, sprawdzone w Play · #gra/bc · ✅ 2027-01-02
   - [x] Przycisk przeniesienia do Lasu przy otwartej bramie znika; w Studio, sprawdzone w Play · #gra/bc · ✅ 2027-01-02
   - [x] Głośnik znika z walki, głośność zostaje w opcjach; w Studio, sprawdzone w Play · #gra/bc · ✅ 2027-01-02
-  - [x] Opisy petów przy jajku; w Studio, sprawdzone myszką w Play, na telefonie jeszcze nie · #gra/bc · ✅ 2027-01-02
+  - [x] Opisy petów przy jajku: większa karta i opis po najechaniu, na telefonie pasek z petami; w Studio, sprawdzone w Play na komputerze i symulowanym telefonie · #gra/bc · ✅ 2027-01-02
+  - [x] Mniejszy ekran walki i słowo FIGHT! bez wstęgi; w Studio, sprawdzone w Play na komputerze i dwóch rozmiarach telefonu · #gra/bc · ✅ 2027-01-02
+  - [x] Tablica HALL OF HONOR w miasteczku: czytelne wiersze zamiast napisów na namalowanej desce; w Studio · #gra/bc · ✅ 2027-01-02
   - [ ] Nowy poradnik: film i pięć kroków — czeka na odpowiedź (pytanie 307) · #wysoki · #gra/bc
-  - [ ] Do doprecyzowania z Karolem: mniejsze UI w walce, napis FIGHT, kolory zakładek, popsute tekstury (które), obniżka cen (jakich), szczegóły krain · #gra/bc
+  - [x] Kolory zakładek: w ekwipunku wybrana żółta, a reszta niebieska, w Indeksie pozostałe krainy przygaszone; w Studio, sprawdzone w Play na komputerze i symulowanym telefonie · #gra/bc · ✅ 2027-01-02
+  - [x] Popsute tekstury: sprawdzony stan wszystkich grafik i siatek używanych w grze · #gra/bc · ✅ 2027-01-02
+  - [ ] Migotanie podłoża w Lesie i Bagnie: płytki w tej samej płaszczyźnie znalezione, do rozsunięcia · #gra/bc
+  - [ ] Do doprecyzowania z Karolem: gdzie widać popsute tekstury (zrzut), obniżka cen (jakich), szczegóły krain · #gra/bc
   - [x] Ulepszanie droższe przy rzadszych rzeczach, u kowala i u maga (propozycja D-382, pytanie 309); w Studio, sprawdzone w Play · #gra/bc · ✅ 2027-01-02
   - [x] Zakładanie umiejętności: przeciąganie już działało, doszły świecące sloty i podwójne kliknięcie; w Studio, sprawdzone w Play na komputerze i symulowanym telefonie · #gra/bc · ✅ 2027-01-02
   - [ ] Do ustalenia, której gry dotyczy uwaga, że bossy i potwory biją za słabo (ołtarz ości z tej samej listy jest tylko w Blocky Paws) · #gra/wspolne

@@ -1534,11 +1534,15 @@ local function ukladOknaTel()
 		local lewo = gui.AbsoluteSize.X / 2 + outer.Position.X.Offset - PW * s / 2
 		bok = math.max(PX0 + 18 - w / 2, PX0 + (4 - lewo) / s + w / 2)
 	end
+	-- Karol 2.01.2027 (zadanie: uwagi graczy): na telefonie SKILLS stykało się z banerem i z licznikiem Diamentów. Licznik
+	-- przesuwa się o 80 px w stronę X, a pigułka SKILLS ma tam szerokość pozostałych zakładek
+	local odsun = if tel then 80 else 0
+	gemBox.Position, gemIcon.Position = P(1546 + odsun, 143), P(1474 + odsun, 143)
 	for i, tab in ipairs(zakladki) do
 		local tb = tabButtons[tab.id]
 		if tb then
-			tb.b.Size = UDim2.fromOffset(if tab.id == "Skills" then (if tel then 144 else TAB_SZER.Skills) else w, h)
-			tb.b.Position = if tel and tab.id ~= "Skills" then P(bok, 300 + (i - 1) * (h + 14))
+			tb.b.Size = UDim2.fromOffset(if tab.id == "Skills" and not tel then TAB_SZER.Skills else w, h)
+			tb.b.Position = if tel then (if tab.id == "Skills" then P(1413, 141) else P(bok, 300 + (i - 1) * (h + 14)))
 				else P(TAB_X[tab.id] or (200 + (i - 1) * (w + 10)), 141)
 			tb.t.Size = if tel then UDim2.fromScale(0.9, 0.5) else UDim2.fromScale(0.8, 0.62)
 		end

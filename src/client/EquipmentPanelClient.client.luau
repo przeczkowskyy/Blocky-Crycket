@@ -105,8 +105,11 @@ local function bounce(btn, onClick)
 end
 
 ------------------------------------------------ zakładki boczne plecaka (makieta 02)
--- Każda zakładka ma swój kolor (obraz). Aktywna leży na ramie okna i dochodzi do karty plecaka (ZIndex 2),
--- pozostałe chowają się pod ramę (ZIndex 0) — tło okna ma ZIndex 1.
+-- Karol 2.01.2027 (zadanie: uwagi z gry, „Kolory zakładek”): wybrana żółta, pozostałe niebieskie, jak w każdym innym
+-- oknie. Wcześniej kolory były stałe (broń żółta, biżuteria różowa…), więc broń zawsze wyglądała na wybraną.
+-- Aktywna leży na ramie okna i dochodzi do karty plecaka (ZIndex 2), pozostałe chowają się pod ramę (ZIndex 0) —
+-- tło okna ma ZIndex 1. Grafiki { żółta, niebieska }: CandyKit.ZakladkiPlecaka (tools/eq_zakladki_kolory.py).
+local OBRAZY_TAB = (require(RS:WaitForChild("Shared"):WaitForChild("CandyKit")) :: any).ZakladkiPlecaka or {}
 local KROPKA_ON, KROPKA_OFF = Color3.fromRGB(255, 210, 62), Color3.fromRGB(111, 174, 221)
 local KROPKA_ON_OBRYS, KROPKA_OFF_OBRYS = Color3.fromRGB(168, 130, 30), Color3.fromRGB(78, 134, 184)
 local TAB_NAZWY = { "TabWeapons", "TabArmor", "TabJewelry", "TabOthers" }
@@ -114,8 +117,12 @@ local TAB_IN = TweenInfo.new(0.18, Enum.EasingStyle.Back, Enum.EasingDirection.O
 local function tabButton(btn: ImageButton, onClick: () -> ()): (boolean) -> ()
 	local sc = btn:FindFirstChildWhichIsA("UIScale")
 	local active, hovering = false, false
+	local obrazy = OBRAZY_TAB[btn.Name]
 	local function apply()
 		btn.ZIndex = if active then 2 else 0
+		if obrazy then
+			btn.Image = if active then obrazy[1] else obrazy[2]
+		end
 		if sc then
 			TS:Create(sc, TAB_IN, { Scale = if hovering and not active then 1.06 else 1 }):Play()
 		end
