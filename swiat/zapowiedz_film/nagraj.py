@@ -171,9 +171,10 @@ def main():
                 czas = czasy[n - 1]
                 s._call("video_capture", {"studio_id": sid, "datamodel_type": "Client", "is_start": True}, 60)
                 time.sleep(0.3)
-                t_start = time.time()
                 wynik = luau(s, sid, 'return tostring(require(game.ReplicatedStorage.FilmZapowiedz.%s).graj(%d, %f, %f))'
                              % (a.modul, n, a.skala, a.rozbieg))
+                # zegar rusza dopiero, gdy scena stoi: budowa 98 kotów trwa ok. 4 s i bez tego uciekał koniec ujęcia
+                t_start = time.time()
                 trwa = a.rozbieg + czas / a.skala + 0.7
                 time.sleep(max(0.0, trwa - (time.time() - t_start)))
                 r = s._call("video_capture", {"studio_id": sid, "datamodel_type": "Client", "is_start": False}, 120)

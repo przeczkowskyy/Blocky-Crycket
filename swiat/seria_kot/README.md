@@ -64,6 +64,25 @@ Czego pilnować:
 - `blyski.py` przy szybkim skręcie kamery na tle jasnych drzew zgłasza błyski, choć jasność kadru stoi. Rozstrzyga średnia jasność ćwiartek kadru; w Day 3 wyszło najwyżej 2 na sekundę przy granicy 3.
 - Dolna część kadru (od ok. 1550 px) jest pod opisem aplikacji: kot i nicki muszą być wyżej.
 
+## Schody ze wszystkimi, czyli seria „100 miejsc” (od Day 5, 2.01.2027, D-379)
+Koty widzów śpią na schodach ze stu miejscami. Kto wpisze w grze kod z filmu, tego kot obudzi się w następnym odcinku. Film ma cztery części: schody i odjazd kamery (scenka 5, 3,9 s; lektor mówi, skąd tyle kotów: „You asked. Ninety-eight of you are cats now.”), zamiany nowych osób (scenki 1 i 2, 15,3 s przy jedenastu), zakończenie „Me. And my friend.” z padającym kolegą i kodem na niebie (scenka 3, 8,8 s).
+
+```
+python -B swiat/seria_kot/tlum.py <prywatny>/tlum_nicki.txt <prywatny> --ile 66      # lekkie koty z samych nicków → tlum.json i arkusz do obejrzenia
+python -B swiat/seria_kot/wdroz.py --studio <id> --bez-bazy --osoby <prywatny>/osoby.json --dawni <prywatny>/tlum.json --dawni <poprzednie dni> …
+python -B swiat/zapowiedz_film/nagraj.py 1-5 --studio <id> --bez-play --modul UjeciaDzien --skala 0.5 --rozbieg 6 --jakosc --wyj <marketing>/ujecia/kotN
+python -B swiat/seria_kot/plan_dnia.py --dzien N --osoby <prywatny>/osoby.json --folder kotN --plac 98 --glosy lektor/kotN --kod "<KOD>" --wyj <prywatny>/plan.json
+python -B swiat/seria_kot/montuj.py <prywatny>/plan.json
+```
+
+- **`tlum.py`** bierze z publicznego awatara kolor skóry (futro), kolory ubrania i jedną rzecz z głowy. Rzeczy z bronią, krwią albo maską odpadają po nazwie, a arkusz `tlum_arkusz.png` i tak trzeba obejrzeć. Lista nicków (`#` = pominięty) i wynik leżą poza repo.
+- Układ schodów to `U.s` (7 w rzędzie); schody włączają się same, gdy w miejscu jest szablon `Awatar_w61`. Powieki rysuje `powieki(k)` w układzie głowy, więc trzymają się przy każdym przechyle.
+- **Kod z filmu to tylko napis** (`--kod`): lektor mówi „type this code”, więc inny kod wymaga samego montażu, ok. 1 min. Prawdziwego kodu nie wpisujemy do repo ani do sejfu.
+- Gdy kolega pada (`U.Tf` i `UPADEK` muszą być równe), muzyka milknie na „Just me.” i wraca razem z zaproszeniem do gry.
+- **Film w budowie ma w prywatnym folderze dnia plik `NIEWYDANY.txt`.** Bez niego `komentarze.py` zaczyna pisać widzom „You're in Day N”, zanim film wyjdzie. Plik usuwamy zaraz po publikacji na Instagramie.
+- **Studio przestaje rysować świat, gdy uzbiera kilkanaście GB pamięci** (2.01: 16 GB po kilku wgraniach 98 kotów; na nagraniu zostały same nicki). Restart Play nie pomaga, trzeba zapisać plik i uruchomić Studio od nowa. Schody nagrywamy osobno: scenka 5 z `--skala 0.35`, scenka 3 z `--skala 0.42`, obie z `--rozbieg 3`.
+- Okładka to klatka scenki 3: schody i oba koty mieszczą się w kadrze 3:4 siatki profilu.
+
 ## Czego pilnować (z filmów 1 i 2, noc 27/28.12.2026)
 - `kier` mówi, gdzie patrzy Crycket, a `kierA`, gdzie patrzy awatar; to dwie różne liczby.
 - **Światło po przeskoku kamery ustala się 2–3 s.** Jasność oceniaj tylko na stopklatce z `--postoj 2.5`; w nagraniu załatwia to `--rozbieg 6`.

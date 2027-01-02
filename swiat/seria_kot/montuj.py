@@ -66,15 +66,18 @@ def wiersz(tekst, rozmiar, obrys=None):
     return im.crop((40 - o - 2, 0, int(x) + o + 4, im.height))
 
 
-def napis(wiersze, rozmiar, y, max_szer=1000, x=W // 2):
-    """Wiersze wyśrodkowane na `x`, od linii pisma `y`; za szeroki wiersz dostaje mniejszą czcionkę."""
+def napis(wiersze, rozmiar, y, max_szer=1000, x=W // 2, tlo=False):
+    """Wiersze wyśrodkowane na `x`, od linii pisma `y`; za szeroki wiersz dostaje mniejszą czcionkę. `tlo` = ciemna plakietka."""
     pl = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     r = rozmiar
     while max(wiersz(t, r).width for t in wiersze) > max_szer and r > 30:
         r -= 2
     for i, t in enumerate(wiersze):
         w = wiersz(t, r)
-        pl.alpha_composite(w, (max(0, min(W - w.width, x - w.width // 2)), int(y + i * r * 1.2 - 20 - r * 1.25)))
+        lewy, pismo = max(0, min(W - w.width, x - w.width // 2)), int(y + i * r * 1.2)
+        if tlo:
+            ImageDraw.Draw(pl).rounded_rectangle((lewy - r * .28, pismo - r * 1.02, lewy + w.width + r * .28, pismo + r * .36), r * .34, fill=(14, 14, 20, 205))
+        pl.alpha_composite(w, (lewy, int(pismo - 20 - r * 1.25)))
     return pl, r
 
 
@@ -121,13 +124,13 @@ def main():
         return 0
     # napisy
     warstwy = []
-    im, r = napis(p["tytul"], 76, 236)
+    im, r = napis(p["tytul"] or [""], 76, 236)  # pusty tytuł = wszystkie napisy są w `napisy`
     im.save(os.path.join(rob, "n00.png"))
     # `tytul_do`: duży tytuł tylko na początku (dalej krótki tytuł wpisany w `napisy`, żeby nie zasłaniał postaci)
     warstwy.append(("n00.png", 0, p.get("tytul_do", calosc)))
     print("tytuł: czcionka %d" % r)
     for i, n in enumerate(p["napisy"], 1):
-        im, r = napis(n["tekst"].split("\n"), n.get("rozmiar", 62), n.get("y", 1390), x=n.get("x", W // 2))
+        im, r = napis(n["tekst"].split("\n"), n.get("rozmiar", 62), n.get("y", 1390), x=n.get("x", W // 2), tlo=n.get("tlo", False))
         im.save(os.path.join(rob, "n%02d.png" % i))
         warstwy.append(("n%02d.png" % i, pocz[n["u"] - 1] + n["od"], pocz[n["u"] - 1] + n["do"]))
     # obraz: scenki jedna po drugiej, twarde cięcia

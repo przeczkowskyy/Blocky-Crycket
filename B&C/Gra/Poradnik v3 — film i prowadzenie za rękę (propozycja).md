@@ -23,6 +23,8 @@ tags: [poradnik, pierwsze-minuty, retencja]
 
 Film powstaje w silniku gry, z kotem i klasą gracza. Bez pliku wideo i bez nowych nagrań.
 
+**Stan 2.01.2027:** wersja 1 gotowa w Studio (`src/client/FilmWstepu.luau`), wyłączona dla graczy, Karol dostał nagranie. Dwie różnice: zamiast przelotu nad mapą są areny ze Strażnikami, a król nie rzuca klucza (klucz gracz dostaje od niego w poradniku).
+
 ## Pięć rzeczy, które gracz robi sam
 1. **Walka ze slime'em** — pierwsza najpóźniej 45 s po wyborze postaci.
 2. **Wykucie broni** u kowala.

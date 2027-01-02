@@ -6,6 +6,22 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2027-01-02 13:40 · Claude Code u Karola (CatCraftia: film po wyborze postaci, wersja 1)
+- **Od Karola (czat, 2.01):** „Rób filmik wdł planu. Chce go zobaczyć”.
+- **Gotowe do obejrzenia:** 20 sekund, sześć ujęć: porwanie kotki króla, pięciu Strażników, walka, kucie, wyklucie i kot gracza. Film leci na żywo w grze, z rasą gracza i bronią jego klasy. Od drugiej sekundy można go pominąć.
+- **Różnica względem planu:** krainy pokazują areny ze Strażnikami zamiast przelotu nad mapą, bo mapa może nie być jeszcze wczytana na telefonie.
+- **Stan:** w Studio, wyłączony dla graczy. Włączenie razem z nowym poradnikiem dopiero po zgodzie Karola (pytanie 307). Nie sprawdzony na prawdziwym telefonie.
+- **Nazwa gry (D-381):** Karol zdecydował o samym „CatCraftia”, bez dopisku. Zmienia ją człowiek w Creator Hub. Paweł: to zastępuje tytuł z grudnia. Trzeba też sprawdzić przetłumaczone nazwy, bo polska nadal ma dopisek.
+- **Pliki:** `src/client/FilmWstepu.luau`, `src/client/FilmWstepuClient.client.luau`, [[Rejestr decyzji]], [[Pytania otwarte]], [[Poradnik v3 — film i prowadzenie za rękę (propozycja)]].
+
+## 2027-01-02 13:20 · Claude Code u Karola (marketing: podgląd pierwszego filmu „100 miejsc”)
+- **Day 5 gotowy do obejrzenia:** 98 śpiących kotów widzów na schodach, 11 nowych osób z własną scenką, kolega zasypia i zostaje jeden obudzony kot. Podgląd jest u Karola na czacie.
+- **Uwaga Karola (czat, 2.01):** „Jakim cudem mamy 98 kotów? jak przecież to jest day 5 wcześniej mieliśmy dużo mniej”. Film tego nie tłumaczył: 21 kotów było w Day 2–4, 11 jest nowych, a 66 to osoby z kolejki w komentarzach. Teraz lektor zaczyna od „You asked. Ninety-eight of you are cats now.”
+- **W miejscu kodu są znaki zapytania.** Film wyjdzie po zgodzie Karola i po potwierdzeniu, że kod działa w opublikowanej grze. Termin w panelu: niedziela 3.01, 20:00.
+- **Odpowiedzi na Instagramie:** program nie napisze nikomu „You're in Day N”, dopóki film nie jest opublikowany. Dotąd żadna taka wiadomość nie wyszła.
+- **Lekcja:** Studio po uzbieraniu 16 GB pamięci przestaje rysować świat i trzeba je uruchomić od nowa. Opis w `swiat/seria_kot/README.md`.
+- **Pliki:** `swiat/seria_kot/` (w tym nowy `tlum.py`), `swiat/zapowiedz_film/nagraj.py`, `tools/marketing/komentarze.py` i jego test.
+
 ## 2027-01-02 13:15 · Claude Code u Pawła (marketing: profil TikTok CatCraftii i film z zającem Patrykiem)
 - **Od Pawła (czat, 2.01):** profil TikTok dla samej CatCraftii i jeden krótki film po polsku w trendzie „In this town” z Patrykiem i Papa Fritasem, w naszym stylu („zrob pod nasz styl zeby pasowalo wszysdtko do siebie”).
 - **Profil:** nazwa, bio, nazwa użytkownika i awatar gotowe do wklejenia: [[TikTok CatCraftia — profil i pierwszy film (propozycja)]]. Konto zakłada Paweł.
