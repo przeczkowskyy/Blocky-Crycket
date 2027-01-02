@@ -4,6 +4,7 @@
 
     python tools/marketing/publikuj_ig.py plan                # co i kiedy wyjdzie
     python tools/marketing/publikuj_ig.py zgoda <id> [<id>…]  # dopisz filmy, które człowiek zaakceptował
+    python tools/marketing/publikuj_ig.py wstrzymaj <id> [<id>…]  # człowiek powiedział „stop”; działa do ostatniej chwili
     python tools/marketing/publikuj_ig.py proba <id>          # wgraj bez publikowania i sprawdź, czy Instagram przyjmie
     python tools/marketing/publikuj_ig.py dziala              # pilnuj godzin i publikuj (w tle, jedno naraz)
 
@@ -181,6 +182,19 @@ def wpisz_do_panelu(k, link):
     return w.returncode == 0
 
 
+def zapisz(stan):
+    """Zapis z listą zgód prosto z dysku: człowiek mógł ją zmienić, gdy program czekał na godzinę publikacji."""
+    if os.path.isfile(STAN):
+        stan["zgoda"] = ig._czytaj(STAN, {}).get("zgoda", [])
+    ig._zapisz(STAN, stan)
+
+
+def wycofany(k):
+    """Czy w czasie czekania ktoś cofnął zgodę, skasował termin albo przesunął film na później."""
+    teraz = klipy().get(k["id"])
+    return not teraz or k["id"] not in ig._czytaj(STAN, {}).get("zgoda", []) or not teraz.get("termin") or _termin(teraz) > _termin(k)
+
+
 def zrob(k, kiedy, stan):
     """Cała droga jednego filmu: okładka, wgranie, publikacja o czasie, pierwszy komentarz, wpis w panelu."""
     klucz, media = ig.wez_klucz(), None
@@ -194,17 +208,20 @@ def zrob(k, kiedy, stan):
             czekaj(min(15, max(0.01, kiedy - time.time())))
         if os.path.exists(STOP):
             return
+        if wycofany(k):
+            mow("WSTRZYMANE w ostatniej chwili, nie publikuję: %s" % k["tytul"])
+            return
         media, link = opublikuj(klucz, nr, k)
         mow("OPUBLIKOWANE: %s %s" % (k["tytul"], link))
         stan["ostatni"] = {"kiedy": time.time(), "termin": _termin(k)}
     stan.setdefault("wyszly", {})[k["id"]] = {"link": link, "kiedy": dt.datetime.now().isoformat(timespec="minutes")}
-    ig._zapisz(STAN, stan)  # zaraz po publikacji, żeby nic nie wyszło drugi raz
+    zapisz(stan)  # zaraz po publikacji, żeby nic nie wyszło drugi raz
     if not wpisz_do_panelu(k, link):
         mow("UWAGA: nie udało się wpisać do panelu: %s" % k["id"])
     if k.get("komentarz") and media:
         try:
             stan["wyszly"][k["id"]]["komentarz"] = ig._wyslij(klucz, "%s/%s/comments" % (ig.WERSJA, media), message=k["komentarz"]).get("id")
-            ig._zapisz(STAN, stan)
+            zapisz(stan)
         except ig.Blad as e:
             mow("UWAGA: film wyszedł, ale bez pierwszego komentarza: %s" % e)
 
@@ -226,7 +243,7 @@ def dziala(raz=False):
                     zrob(k, kiedy, stan)
                 except ig.Blad as e:
                     ile = stan.setdefault("bledy", {})[k["id"]] = stan.get("bledy", {}).get(k["id"], 0) + 1
-                    ig._zapisz(STAN, stan)
+                    zapisz(stan)
                     mow("BŁĄD (%d z 3) przy „%s”: %s" % (ile, k["tytul"], e))
                     if e.kod == 190:
                         return "STOP: klucz nie działa, trzeba wkleić nowy"
@@ -248,7 +265,7 @@ def main():
     sub = ap.add_subparsers(dest="polecenie", required=True)
     sub.add_parser("plan")
     sub.add_parser("dziala")
-    for n in ("zgoda", "proba"):
+    for n in ("zgoda", "wstrzymaj", "proba"):
         sub.add_parser(n).add_argument("id", nargs="+")
     a = ap.parse_args()
     stan = ig._czytaj(STAN, {})
@@ -264,6 +281,9 @@ def main():
                     raise ig.Blad("nie ma takiego filmu: %s" % i)
                 if i not in stan.setdefault("zgoda", []):
                     stan["zgoda"].append(i)
+            ig._zapisz(STAN, stan)
+        if a.polecenie == "wstrzymaj":
+            stan["zgoda"] = [i for i in stan.get("zgoda", []) if i not in a.id]
             ig._zapisz(STAN, stan)
         if a.polecenie == "proba":
             for i in a.id:

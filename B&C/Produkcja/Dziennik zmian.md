@@ -6,6 +6,13 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2027-01-02 15:00 · Claude Code u Karola (marketing: dwa słabe filmy zdjęte z planu)
+- **Od Karola (czat, 2.01):** „Filmiki z 3 wilkami i z wykuwaniem unique są bez sensu i słabe.”
+- **Zdjęte przed publikacją:** „3 wolves vs my grandma” (miał wyjść dziś o 18:00) i „What does 0.5% look like” (20:00). Nie ma ich też na liście na TikToka. Pliki zostają.
+- **Wniosek z liczb:** na Instagramie filmy z kotami widzów mają 36–58 polubień, krótkie filmy z samej gry 4–8. Szczegóły: [[Krótkie filmy z gry — jedno pytanie, jeden wynik (propozycja)]].
+- **Narzędzie publikujące:** nowe polecenie `wstrzymaj`; „stop” działa też wtedy, gdy film jest już wgrany i czeka na godzinę. Test przeszedł.
+- **Pliki:** `tools/marketing/publikuj_ig.py`, `test_publikuj_ig.py`.
+
 ## 2027-01-02 14:05 · Claude Code u Karola (marketing: Day 5, wersja 3 z kartonami)
 - **Uwaga Karola (czat, 2.01):** „Ale nikt z tych osób nie zobaczy swojego kota z bliska jak na niego skoczę. Mogą poczuć się pominięci”.
 - **Zmiana w filmie:** na schodach śpią tylko 32 koty, na które Crycket już skoczył. Pozostałe 66 miejsc to kartony z nickami osób z kolejki i wystającymi uszami. Lektor mówi: „Your name's on a box? You're next!”. Z odcinka na odcinek kartony zamieniają się w koty.
