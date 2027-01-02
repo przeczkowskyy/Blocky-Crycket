@@ -7,7 +7,7 @@
 	Od 10.12.2026 wygląd Candy Sky według makiety 25 (Paweł: „musimy jeszcze zrobić tę kartę questów u karczmarza,
 	bo dalej widzę starą”): rama okna z CandyRama (baner QUEST BOARD, X), lewa kolumna z kaflami DAILY / GOALS,
 	TRACKED n/3 i czasem do nowych questów, wiersze questów z medalem, nazwą, opisem, paskiem postępu, nagrodą
-	i przyciskiem TRACK / UNTRACK / CLAIM / DONE. Części: Shared.CandyKit.Questy (tools/questy_candy_czesci.py),
+	i przyciskiem TRACK / UNTRACK / CLAIM / DONE; nad wierszami CLAIM ALL, gdy czekają co najmniej dwie nagrody. Części: Shared.CandyKit.Questy (tools/questy_candy_czesci.py),
 	podgląd złożenia tools/questy_candy_podglad.py (ten sam układ, ekran projektu 1920 × 1080). Okno buduje się
 	tutaj — zawartość src/gui/OknoQuestow jest zastępowana przy starcie.
 
@@ -218,9 +218,32 @@ local function ulozKolumne()
 	end
 end
 
--- położenie elementów wiersza o wysokości h; litery siedzą nieco nad środkiem pola, więc nazwa stoi niżej (22.12: dotykała górnej krawędzi)
-local function ulozWiersz(w: Wiersz, i: number, h: number, krok: number)
-	w.ramka.Position = UDim2.fromOffset(0, (i - 1) * krok)
+-- Karol 2.01.2027 (zadanie: uwagi graczy): CLAIM ALL — pierwszy pas przewijanej listy, widoczny, gdy co najmniej dwa
+-- questy (obie karty razem) czekają na odbiór; w poradniku ukryty (nagród nie da się wtedy odebrać). Nagrody wypłaca
+-- serwer („odbierz_wszystko”), każdą tak jak pojedynczy CLAIM. Na telefonie co najmniej 46 pkt wysokości.
+local wszystko = C.pigulkaCzesc(listaQ, PRZYCISK.claim[1], { Name = "ClaimAll", AnchorPoint = SRODEK, ZIndex = 4, Visible = false },
+	"ImageButton")
+Rama.sprezyna(wszystko, 0.03)
+local wszystkoNapis = Rama.napis(wszystko, "CLAIM ALL", { Name = "Label", AnchorPoint = SRODEK, Position = UDim2.fromScale(0.5, 0.46),
+	Size = UDim2.fromScale(0.84, 0.58), ZIndex = 5 }, 40, 3)
+-- ustawia guzik i zwraca wysokość pasa, o którą schodzą wiersze (0 = guzika nie ma)
+local function ulozWszystko(ile: number): number
+	local widac = ile >= 2 and player:GetAttribute("PoradnikTrwa") ~= true
+	wszystko.Visible = widac
+	if not widac then
+		return 0
+	end
+	local tel = naTelefonie()
+	local h = if tel then math.max(72, 46 / math.max(0.05, skalaPanelu())) else 72
+	wszystko.Position, wszystko.Size = UDim2.fromOffset(WW / 2, h / 2 + 4), UDim2.fromOffset(if tel then 680 else 440, h)
+	wszystkoNapis.Text = string.format("CLAIM ALL (%d)", ile)
+	maksNapisu(wszystkoNapis, if tel then 20 else 40)
+	return h + 16
+end
+
+-- położenie elementów wiersza o wysokości h (gora = pas CLAIM ALL nad wierszami); litery siedzą nieco nad środkiem pola, więc nazwa stoi niżej (22.12: dotykała górnej krawędzi)
+local function ulozWiersz(w: Wiersz, i: number, h: number, krok: number, gora: number)
+	w.ramka.Position = UDim2.fromOffset(0, gora + (i - 1) * krok)
 	w.ramka.Size = UDim2.fromOffset(WW, h)
 	local cy = h / 2
 	if naTelefonie() then -- Karol 15.12, telefon (opis wyżej)
@@ -326,14 +349,18 @@ local function widoczne(): { any }
 	return w
 end
 
--- D-292: czy w liście jest zadanie wykonane, a nieodebrane
-local function czekaNaOdbior(lista: { any }?): boolean
+-- D-292: ile zadań z listy jest wykonanych, a nieodebranych (liczba: CLAIM ALL, 2.01.2027)
+local function ileCzeka(lista: { any }?): number
+	local n = 0
 	for _, q in ipairs(lista or {}) do
 		if q.gotowe and not q.odebrane then
-			return true
+			n += 1
 		end
 	end
-	return false
+	return n
+end
+local function czekaNaOdbior(lista: { any }?): boolean
+	return ileCzeka(lista) > 0
 end
 
 local function rysuj()
@@ -345,6 +372,7 @@ local function rysuj()
 		for _, w in ipairs(wiersze) do
 			w.ramka.Visible = false
 		end
+		wszystko.Visible = false
 		return
 	end
 	local lista = widoczne()
@@ -356,12 +384,13 @@ local function rysuj()
 	for i = 1, #lista do
 		wierszNr(i)
 	end
-	listaQ.CanvasSize = UDim2.fromOffset(0, #lista * krok)
+	local gora = ulozWszystko(ileCzeka(stan.dzienne) + ileCzeka(stan.osiagniecia))
+	listaQ.CanvasSize = UDim2.fromOffset(0, gora + #lista * krok)
 	for i, w in ipairs(wiersze) do
 		local q = lista[i]
 		w.ramka.Visible = q ~= nil
 		if q then
-			ulozWiersz(w, i, h, krok)
+			ulozWiersz(w, i, h, krok, gora)
 			w.medal.Image = if karta == "dzienne" then Q.Medal[1] else Q.Puchar[1]
 			w.medal.ImageColor3 = if q.odebrane then Color3.fromRGB(175, 180, 190) else Color3.new(1, 1, 1)
 			w.ramka.BackgroundColor3 = if q.odebrane then TLO_ODEBRANE else TLO_WIERSZA
@@ -430,7 +459,12 @@ local function ustawWykrzyknik()
 	end
 end
 -- Karol 20.12 (zadanie: kropki alertów / strzałki poradnika): koniec poradnika — przelicz od razu
-player:GetAttributeChangedSignal("PoradnikTrwa"):Connect(ustawWykrzyknik)
+player:GetAttributeChangedSignal("PoradnikTrwa"):Connect(function()
+	ustawWykrzyknik()
+	if otwarte then
+		rysuj() -- CLAIM ALL pojawia się dopiero po poradniku
+	end
+end)
 
 local function przyjmij(w: any)
 	if type(w) == "table" and w.ok then
@@ -476,6 +510,18 @@ klik = function(i: number)
 	end
 	czeka = false
 end
+
+-- Karol 2.01.2027 (zadanie: uwagi graczy): CLAIM ALL — jedno zapytanie, jeden komunikat z sumą nagród
+wszystko.Activated:Connect(function()
+	if czeka or not stan then
+		return
+	end
+	czeka = true
+	komunikat("")
+	zapytaj("odbierz_wszystko")
+	listaQ.CanvasPosition = Vector2.zero
+	czeka = false
+end)
 
 -- Karol 18.12 (zadanie: Tablica questów na telefonie): rama okna na telefonie (wzór: kuźnia i okno maga) — X 112 px
 -- projektu (ok. 37 px ekranu), większy licznik Rybek z „+” ok. 34 px, komunikat pod listą stałym rozmiarem ≥ 11 px

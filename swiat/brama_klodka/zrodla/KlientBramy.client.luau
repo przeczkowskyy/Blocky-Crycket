@@ -4,7 +4,9 @@
 		• brama zamknięta (nowy gracz, stary profil): na wrotach łańcuchy z kłódką (lokalne części, ScenkaBramy);
 		• gracz z kluczem: przy kłódce lokalna podpowiedź „Forest Gate — Unlock” (przytrzymaj E); dopóki jest, podpowiedź
 		  teleportu do Lasu (punkt E „Brama Leśna — do Lasu”) jest u tego gracza wyłączona lokalnie — serwer ani jego
-		  skrypt się nie zmieniają, a po otwarciu teleport wraca tak jak dotąd;
+		  skrypt się nie zmieniają. Karol 2.01.2027 (zadanie: uwagi graczy): po otwarciu bramy zostaje wyłączona na stałe,
+		  bo do Lasu wchodzi się pieszo przez otwarte wrota (część punktu E zostaje — korzystają z niej napis FOREST
+		  i poradnik);
 		• brama zamknięta, gracz bez klucza: przy bramie stoi król z wykrzyknikiem (KrolBramy); gdy gracz podejdzie,
 		  gra scenka „król daje klucz” — król rzuca klucz, kot łapie (klient prosi serwer „kluczOdKrola”), wbiega pod
 		  kłódkę, wbija klucz i wisi na nim; po „otworz” → „scenka” dalszy ciąg scenki bramy od przekręcenia, potem król
@@ -237,7 +239,7 @@ local function graj()
 		stan.zamek = nil
 		stan.scena = false
 		kontener:SetAttribute("ScenkaZagrana", os.clock())
-		przywrocTeleport()
+		wylaczTeleport() -- brama otwarta: przejście pieszo, bez punktu E
 	end)
 end
 
@@ -313,7 +315,7 @@ local function odswiez()
 		usunKrola()
 		usunPrompt()
 		S.ustawOtwarta(b, true)
-		przywrocTeleport()
+		wylaczTeleport() -- co 1,5 s, więc także po ponownym wczytaniu okolicy bramy
 		return
 	end
 	-- król stoi przy zamkniętej bramie, dopóki gracz nie ma klucza (scenka „król daje klucz”)
@@ -433,7 +435,7 @@ local function scenkaKrola()
 		stan.krol = nil
 		stan.zamek = nil -- ScenkaBramy sprząta szczątki kłódki sama
 		kontener:SetAttribute("ScenkaZagrana", os.clock())
-		przywrocTeleport()
+		wylaczTeleport()
 	end
 	odswiez()
 end

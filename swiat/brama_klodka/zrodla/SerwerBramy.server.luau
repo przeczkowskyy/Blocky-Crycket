@@ -19,7 +19,8 @@
 		   14.12.2026 (swiat/poradnik, prototyp u Karola): to samo dla jednego gracza — atrybut gracza
 		   D.tryb_proby.atrybut_gracza (BramaOdNowa = true; ustawia go serwer poradnika przy „poradnik od nowa”, zanim
 		   wczyta się profil) daje mu zamkniętą bramę bez klucza tylko w pamięci, a zapis bramy w jego profilu zostaje.
-	Teleport do Lasu (punkt E „Brama Leśna — do Lasu” w swiat/miasteczko_bazar_gra) działa bez zmian i od bramy nie zależy.
+	Teleport do Lasu (punkt E „Brama Leśna — do Lasu” w swiat/miasteczko_bazar_gra) po stronie serwera bez zmian; podpowiedź
+	wyłącza lokalnie klient (KlientBramy): gdy gracz ma klucz i — od 2.01.2027 — gdy brama jest już otwarta.
 ]]
 if not game:GetService("RunService"):IsStudio() then
 	-- poza Studio (opublikowane miejsce) pakiet usuwa cały kontener, zanim ktokolwiek dołączy

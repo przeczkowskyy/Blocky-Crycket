@@ -8,7 +8,7 @@ Dwa Play jeden po drugim na tym samym magazynie próby (BC_StanGracza_v1_Studio_
           wybór klasy i rasy zdalnymi zdarzeniami jak z ekranu wyboru (ChooseClass, ChooseRace) → klucz po kilku sekundach, wyskok z ikoną klucza, podpowiedź
           „Unlock” przy kłódce, podpowiedź teleportu do Lasu u tego gracza wyłączona lokalnie → przytrzymanie E (InputHoldBegin)
           → cała scenka (zegar scenki zatrzymywany atrybutem ScenaPauza na zrzuty: 01 kłódka z łańcuchami, 02 dymek OPEN!
-          z kluczem przy kłódce, 03 otwarta brama) → po scence: brama otwarta, bez łańcuchów, teleport znów włączony,
+          z kluczem przy kłódce, 03 otwarta brama) → po scence: brama otwarta, bez łańcuchów, punkt E teleportu wyłączony na stałe (2.01.2027),
           w profilu pakiety.brama_lesna = { klucz, otwarta }, drugie „otworz” serwer odrzuca („juz_otwarta”).
   Stop  → rekord w magazynie próby ma wpis bramy.
   Play 2: ponowne wejście z tym samym magazynem → brama od razu otwarta, bez łańcuchów, klucz nie dany ponownie.
@@ -16,7 +16,7 @@ Wyniki (wyniki.json, lista.txt, zrzuty jpg) idą do folderu poza repo. Przed zrz
 Lista kontrolna: P01 serwer i klient gotowe, zgodność logiki; P02 nowy profil zamknięta bez klucza; P03 łańcuchy (30 ogniw)
 i brak podpowiedzi bez klucza, teleport włączony; P04 klucz po wyborze rasy, wyskok; P05 podpowiedź kłódki jest, teleport
 wyłączony; P06 scenka zagrana (zegar doszedł do końca, kamera wróciła); P07 po scence: otwarta, bez łańcuchów, teleport
-włączony, skrzydła obrócone; P08 profil w Play 1 ma wpis; P09 drugie otwarcie odrzucone; P10 rekord po Stop; P11 Play 2:
+wyłączony (2.01.2027), skrzydła obrócone; P08 profil w Play 1 ma wpis; P09 drugie otwarcie odrzucone; P10 rekord po Stop; P11 Play 2:
 otwarta od razu, bez łańcuchów, klucz nie dany ponownie; P12 konsola bez błędów BramaKlodka;
 P13 (28.11) podejście do bramy: na osi z = -700 od x = 1048 pokazana tylko podpowiedź kłódki, przy kuźni jej własna (pomiar przed
 i po przesunięciu punktu E kuźni, podpowiedzi_e w wyniki.json); P14 mapa Teleportu z miniaturami (zrzuty 04–07, rezygnacja wraca do gry).
@@ -416,9 +416,9 @@ def main():
         zapisz("p1_po_scence_klient", kl)
         punkt("P06", bool(koniec) and kl.get("czas") is None and st.get("scena") is False and "Custom" in str(kl.get("kamera")),
               "scenka zagrana %s, zegar scenki wyczyszczony %s, kamera %s" % (bool(koniec), kl.get("czas") is None, kl.get("kamera")))
-        punkt("P07", sv.get("otwarta") is True and st.get("zamek") is False and st.get("prompt") is False and st.get("teleportWlaczony") is True
+        punkt("P07", sv.get("otwarta") is True and st.get("zamek") is False and st.get("prompt") is False and st.get("teleportWlaczony") is False
               and kl.get("leweX", 0) > 1060 and kl.get("praweX", 0) > 1060 and not kl.get("zamekLokalny"),
-              "otwarta %s (serwer) / %s (klient), łańcuchów lokalnych %s, podpowiedź kłódki %s, teleport do Lasu znów włączony %s, skrzydła x=%.1f i %.1f (otwarte do środka)" % (
+              "otwarta %s (serwer) / %s (klient), łańcuchów lokalnych %s, podpowiedź kłódki %s, punkt E teleportu do Lasu włączony %s (ma być False), skrzydła x=%.1f i %.1f (otwarte do środka)" % (
                   sv.get("otwarta"), st.get("otwarta"), kl.get("zamekLokalny"), st.get("prompt"), st.get("teleportWlaczony"), kl.get("leweX", 0), kl.get("praweX", 0)))
         luau(KOD["otworz_drugi_raz"], "Client")
         czekaj_na(lambda: js(KOD["serwer"]).get("odmowa") == "juz_otwarta", 10, 0.5)
@@ -482,7 +482,7 @@ def main():
                   "tryb próby Studio — " + opis11 + "; profil z Play 1 w Play 2: %s" % pr2)
         else:
             punkt("P11", sv.get("otwarta") is True and sv.get("klucz") is True and not sv.get("klucze") and st.get("zamek") is False
-                  and st.get("prompt") is False and kl.get("leweX", 0) > 1060 and kl.get("praweX", 0) > 1060 and st.get("teleportWlaczony") is True,
+                  and st.get("prompt") is False and kl.get("leweX", 0) > 1060 and kl.get("praweX", 0) > 1060 and st.get("teleportWlaczony") is False,
                   opis11)
         r = call("get_console_output", {}, timeout=60)
         txt = r.get("text", "") if isinstance(r, dict) else str(r)

@@ -39,8 +39,8 @@
  },
  "rozbiorka": {"materialy": 3},
  "lup": {
-  "wlaczony": true,
-  "_wlaczony": "D-214 (1.12.2026): przełącznik dawnego łupu przedmiotów z walk — false wyłącza losowanie (z potworów zostają składniki kuźni swiat/kuznia, tokeny i Rybki); potem python -B swiat/kowal_proba/dane.py i zbuduj.py --skrypty. Wyłączenie razem z wygaszeniem sklepów (krok 6 planu kuźni).",
+  "wlaczony": false,
+  "_wlaczony": "Karol 2.01.2027 (D-380, zadanie: uwagi graczy): wyłączone — z potworów nie wypadają gotowe przedmioty; składniki kuźni, Rybki, Diamenty i doświadczenie bez zmian, nagroda „przedmiot” mistrza gier (haczyk „lup”) działa dalej. D-214 (1.12.2026): przełącznik dawnego łupu przedmiotów z walk — false wyłącza losowanie (z potworów zostają składniki kuźni swiat/kuznia, tokeny i Rybki); potem python -B swiat/kowal_proba/dane.py i zbuduj.py --skrypty. Wyłączenie razem z wygaszeniem sklepów (krok 6 planu kuźni).",
   "opis": "Przedmiot z łupu: serwer kowala liczy wygraną z przyrostu atrybutu gracza TokenyKrainy_<kraina> (każda wygrana daje tokeny: zwykły potwór 1–2, rzadki 3–4, strażnik 5–6 — tools/walka/silnik.py). Przyrost spoza 1..maks = wczytanie / zbiór kilku walk — bez losowania.",
   "atrybut_tokenow": "TokenyKrainy_",
   "progi": {"rzadki": 3, "straznik": 5, "maks": 6},
@@ -140,7 +140,7 @@
   "ok_ulepsz": "Upgraded: %s +%d!",
   "ok_rozbierz": "Spare broken down: +%s.",
   "za_malo_zlota": "You need %s more.",
-  "za_malo_materialow": "You need %s more — break down spare items from fights.",
+  "za_malo_materialow": "You need %s more — break down spare items.",
   "formy_materialu": ["material", "materials", "materials"],
   "formy_materialu_dopelniacz": ["material", "materials", "materials"],
   "formy_rybki": ["fish", "fish", "fish"],
@@ -155,6 +155,7 @@
   "lup_nowy": "New item: %s! Equipped.",
   "lup_nowy_eq": "New item: %s! It's in your Equipment.",
   "lup_zapas": "Spare item: %s. You can sell it in your backpack.",
-  "wskazowka": "Items drop from fights. Break down spares into materials, then spend materials and fish to upgrade your gear."
+  "lup_rybki": "Duplicate: %s. Sold for %s fish!",
+  "wskazowka": "Break down spares into materials, then spend materials and fish to upgrade your gear."
  }
 }

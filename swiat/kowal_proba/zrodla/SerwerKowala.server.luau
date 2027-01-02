@@ -18,7 +18,10 @@
 	tylko, gdy żaden sygnał wyniku nie jest podłączony (testy offline, miejsce bez krain); inaczej tokeny są tylko śledzone.
 	D.lup.wlaczony = false (ustawienia.json → lup.wlaczony, D-214) wyłącza ten łup.
 	Atrybut gracza D.lup.wstrzymanie (PoradnikTrwa) = true wstrzymuje łup z walk (start bez przedmiotów, 14.12.2026).
-	Nowy przedmiot od razu zakładamy w przymierzalni (gdy jest), zapas czeka na rozbiórkę.
+	Od 2.01.2027 jest false (D-380, Karol: z potworów nie wypadają gotowe przedmioty) — zostaje nagroda „przedmiot”
+	mistrza gier (haczyk „lup”).
+	Nowy przedmiot od razu zakładamy w przymierzalni (gdy jest), zapas czeka na rozbiórkę. Powtórzony przedmiot z haczyka
+	„lup” zamienia się od razu na Rybki (zaplacDuplikat), bo zapasu gracz nigdzie nie widzi.
 
 	Zdalne/Kuznia (RemoteFunction): InvokeServer(akcja, id?) → { ok, powod?, tekst?, widok? }
 		"widok"            okno (teksty i liczby liczy serwer; klient tylko pokazuje)
@@ -26,9 +29,10 @@
 		"ulepsz", id       Złoto przez WydajZloto + materiały → poziom +1 (gracz przy kowalu)
 	Klient wysyła tylko nazwę akcji i id z katalogu; serwer sprawdza typy, długość, klasę, posiadanie, odległość od
 	punktu E kowala (D.kuznia.zasieg + zapasSerwera), limit jednego zapytania na D.limit s i blokadę na czas ulepszania.
-	Zdalne/ZdarzeniaKowala (RemoteEvent, serwer → klient): "lup", nazwa, nowy, zalozony · "ulepszono", id, poziom.
+	Zdalne/ZdarzeniaKowala (RemoteEvent, serwer → klient): "lup", nazwa, nowy, zalozony, rybki (za powtórzony przedmiot,
+		0 = poszedł do zapasu) · "ulepszono", id, poziom.
 	Sygnaly/SterowanieSerwera (BindableFunction, haczyk testowy): "stan" | "widok" | "przelicz", gracz ·
-		"lup", gracz, ranga, los2 (pewny łup) · "daj", gracz, id · "materialy", gracz, n · "zgodnosc".
+		"lup", gracz, ranga, los2 (pewny łup; powtórzony przedmiot → Rybki w lup.rybki) · "daj", gracz, id · "materialy", gracz, n · "zgodnosc".
 
 	Sygnaly/Sklep (BindableFunction, D-106) — wejście dla pakietu sklepu (swiat/sklep_proba); kowal jest właścicielem
 	posiadanych przedmiotów i to on płaci (źródło wydatku D.stan.zrodloWydatku, cel D.sklep.celWydatku):
@@ -63,7 +67,7 @@ local stany = {}       -- [gracz] = { dane, klasa, tokeny = { [atrybut] = n }, z
 local polaczenia = {}  -- [gracz] = { połączenia zdarzeń }
 local ostatnie = {}
 local liczniki = { LicznikLupow = 0, LicznikUlepszen = 0, LicznikRozbiorek = 0, LicznikOdmow = 0, LicznikKupna = 0,
-	LicznikWygranych = 0, LicznikSprzedazy = 0 }
+	LicznikWygranych = 0, LicznikSprzedazy = 0, LicznikDuplikatow = 0 }
 local AKCJE = { widok = true, rozbierz = true, ulepsz = true }
 
 local function dolicz(nazwa)
@@ -247,7 +251,44 @@ local function czyZalozony(gracz, st, id)
 	return table.find(L.zalozone(D, st.klasa, st.dane, napisStroju(gracz, st.klasa)), id) ~= nil
 end
 
-local function losuj(gracz, ranga, los1, los2)
+-- cena sprzedaży jednej sztuki (D-292): UDZIAL_SPRZEDAZY ceny sklepu, co najmniej 1; przedmiot bez ceny → nil
+local UDZIAL_SPRZEDAZY = 0.25
+local function cenaSprzedazy(id)
+	local P = D.przedmioty[id]
+	if P == nil or type(P.cena) ~= "number" or P.cena <= 0 then
+		return nil
+	end
+	return math.max(1, math.floor(P.cena * UDZIAL_SPRZEDAZY + 1e-6))
+end
+
+-- Karol 2.01.2027 (zadanie: uwagi graczy, „łup nie dodaje się do EQ”): nagroda, którą gracz już ma, zamiast leżeć
+-- w niewidocznym zapasie zamienia się na Rybki — tyle co za sprzedaż jednej sztuki w ekwipunku i tą samą drogą
+-- (StanGracza, Sygnaly/Pety „przychod”). Sztukę dopisał już L.lup: najpierw schodzi z zapasu, potem wypłata; odmowa
+-- (trwa poradnik, brak stanu gracza) zostawia ją w zapasie. Dawnych zapasów nie rusza. Zwraca kwotę (0 = zapas).
+local function zaplacDuplikat(gracz, st, id)
+	local cena = cenaSprzedazy(id)
+	if cena == nil or gracz:GetAttribute("PoradnikTrwa") == true then
+		return 0
+	end
+	local przed = st.dane
+	local w = L.kopia(przed)
+	w.przedmioty[id].zapas -= 1
+	if not zapisz(gracz, st, w) then
+		return 0
+	end
+	local ok, p = wolaj(sygnalStanu("Pety"), "przychod", gracz, { ile = cena, zrodlo = "Kuznia", cel = "duplikat_kowala" })
+	if ok and type(p) == "table" and p.ok == true then
+		dolicz("LicznikDuplikatow")
+		return cena
+	end
+	if not zapisz(gracz, st, przed) then
+		st.dane = przed -- zapis spróbuje przy następnej zmianie
+	end
+	return 0
+end
+
+-- naRybki = powtórzony przedmiot zamienia się na Rybki (nagroda mistrza gier); łup z walk (wyłączony) zostawia zapas
+local function losuj(gracz, ranga, los1, los2, naRybki)
 	local st = stany[gracz]
 	if not st then
 		return nil
@@ -260,14 +301,17 @@ local function losuj(gracz, ranga, los1, los2)
 		dolicz("LicznikLupow")
 		if lup.nowy then
 			zalozNowy(gracz, st, lup.id)
+		elseif naRybki then
+			lup.rybki = zaplacDuplikat(gracz, st, lup.id)
 		end
+		local rybki = lup.rybki or 0
 		publikuj(gracz)
 		kontener:SetAttribute("OstatniLup", string.format("%s:%s:%s:%s", gracz.Name, ranga, lup.id,
-			if lup.nowy then "nowy" else "zapas"))
+			if lup.nowy then "nowy" elseif rybki > 0 then "rybki" else "zapas"))
 		-- 7.12.2026: nowy przedmiot zakłada się tylko w pusty slot albo w miejsce słabszego (zalozNowy) — klient pisze
 		-- „Equipped.” tylko wtedy (Kamień na Kijku Lv 1 zostaje w slocie przy pierwszym mieczu Lv 1 z łupu, D-240)
 		zdarzenia:FireClient(gracz, "lup", D.przedmioty[lup.id].nazwa, lup.nowy,
-			if lup.nowy then czyZalozony(gracz, st, lup.id) else false)
+			if lup.nowy then czyZalozony(gracz, st, lup.id) else false, rybki)
 	end
 	return lup
 end
@@ -616,7 +660,7 @@ sterowanie.OnInvoke = function(polecenie, gracz, a, b)
 		publikuj(gracz)
 		return { ok = true }
 	elseif polecenie == "lup" then
-		local lup = losuj(gracz, if type(a) == "string" then a else "zwykly", 0, if type(b) == "number" then b else 0)
+		local lup = losuj(gracz, if type(a) == "string" then a else "zwykly", 0, if type(b) == "number" then b else 0, true)
 		return { ok = lup ~= nil, lup = lup }
 	elseif polecenie == "daj" and type(a) == "string" and D.przedmioty[a] ~= nil then
 		local dane = L.kopia(st.dane)
@@ -702,15 +746,7 @@ end
 -- UDZIAL_SPRZEDAZY ceny sklepu za sztukę (Soup Pot Helmet 60 → 15 Rybek, tyle co zwykły przedmiot kuźni w Lesie).
 -- Nie sprzedaje się: założonego, broni podstawowej (cena 0), w trakcie poradnika. Rybki przez StanGracza
 -- (Sygnaly/Pety „przychod”, źródło „Kuznia” z listy przychodów stanu gracza — kowal to ta sama kuźnia).
-local UDZIAL_SPRZEDAZY = 0.25
-local function cenaSprzedazy(id)
-	local P = D.przedmioty[id]
-	if P == nil or type(P.cena) ~= "number" or P.cena <= 0 then
-		return nil
-	end
-	return math.max(1, math.floor(P.cena * UDZIAL_SPRZEDAZY + 1e-6))
-end
-
+-- Cena jednej sztuki: cenaSprzedazy (wyżej, przy łupie — od 2.01.2027 wycenia też powtórzoną nagrodę mistrza gier).
 local function sprzedajPrzedmiot(gracz, st, id)
 	local zloto = zlotoGracza(gracz)
 	local P = D.przedmioty[id]

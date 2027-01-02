@@ -55,6 +55,10 @@ D.Teksty = {
 	kod_wygasl = "Code expired",
 	kod_szybko = "Wait a moment...",
 	kod_blad = "Try again later",
+	-- Karol 2.01.2027 (zadanie: kody z filmów): kod wpisany w poradniku czeka na jego koniec (src/server/Opcje)
+	kod_czeka = "Saved! Your reward comes after the tutorial.",
+	kod_wdrodze = "Your reward is on its way!",
+	kod_poradnik = "Finish the tutorial first!",
 }
 
 return D

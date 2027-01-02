@@ -233,9 +233,14 @@ RunService.Heartbeat:Connect(function(dt)
 	end
 end)
 
-zdarzenia.OnClientEvent:Connect(function(polecenie, a, b, c)
+zdarzenia.OnClientEvent:Connect(function(polecenie, a, b, c, d)
 	if polecenie == "lup" and type(a) == "string" then
 		-- c = czy nowy przedmiot się założył (7.12.2026); nil = starszy serwer, napis jak dawniej
+		-- d = Rybki za przedmiot, który gracz już miał (Karol 2.01.2027, zadanie: uwagi graczy); 0 = poszedł do zapasu
+		if b ~= true and type(d) == "number" and d > 0 and T.lup_rybki then
+			pokazNapis(string.format(T.lup_rybki, a, tostring(d)))
+			return
+		end
 		local tekst = if b ~= true then T.lup_zapas elseif c == false then (T.lup_nowy_eq or T.lup_nowy) else T.lup_nowy
 		pokazNapis(string.format(tekst, a))
 	elseif polecenie == "ulepszono" then

@@ -129,7 +129,6 @@ local Odtwarzacz = {}
 local sesja = nil
 local wolnaOd = 0
 local zapamietaneTempo = 1 -- wybór gracza (przycisk ×N) do końca sesji gry; walka gra najwyżej tempoMaks
-local zapamietaneWyciszenie = false -- przycisk dźwięku: wybór gracza zostaje do końca sesji gry
 
 -- D-291 (Karol 16.12.2026): tempo walki ×2 / ×3 / ×4 odblokowuje drzewko (węzły SPEED, atrybut gracza ST_BattleSpeed
 -- = 0…3 od serwera drzewka). Najszybsze dozwolone = 1 + ST_BattleSpeed; serwer krain liczy blokadę sesji dla tego
@@ -809,7 +808,7 @@ function Sesja:grajOdcinek(efekt: string, od: number?, info: any?): boolean
 	if not e then
 		return false
 	end
-	if zapamietaneWyciszenie or self.zakonczona or (self.pominieto and efekt ~= (ark.kat.zdarzenia.przycisk or {}).efekt) then
+	if self.zakonczona or (self.pominieto and efekt ~= (ark.kat.zdarzenia.przycisk or {}).efekt) then
 		return true
 	end
 	local k = ark.skala
@@ -965,7 +964,7 @@ end
 function Sesja:dzwiek(nazwa: string, szybkosc: number?, wymus: boolean?)
 	local pula = self.dzwieki and self.dzwieki[nazwa]
 	local def = U.DZWIEKI[nazwa]
-	if not pula or not def or (self.pominieto and nazwa ~= "przycisk") or zapamietaneWyciszenie or self.zakonczona then
+	if not pula or not def or (self.pominieto and nazwa ~= "przycisk") or self.zakonczona then
 		return
 	end
 	local st = self.statDzwiekow
@@ -1029,24 +1028,6 @@ function Sesja:melodia(nazwa: string)
 			end
 		end)
 	end
-end
-
-function Sesja:przelaczDzwiek()
-	zapamietaneWyciszenie = not zapamietaneWyciszenie
-	if zapamietaneWyciszenie then
-		for _, pula in self.dzwieki or {} do
-			for _, s in pula do
-				s:Stop()
-			end
-		end
-		for _, s in (self.arkusz and self.arkusz.pula) or {} do
-			s:Stop()
-		end
-	else
-		self:dzwiekZdarzenia("przycisk", "przycisk")
-	end
-	self.ui:ustawDzwiek(zapamietaneWyciszenie)
-	self:atrybut("OstatnieWyciszenie", zapamietaneWyciszenie)
 end
 
 -- punkt sceny (x, y, z) → świat
@@ -3719,9 +3700,6 @@ function Sesja:rozpocznij(walka)
 		self:dzwiekZdarzenia("przycisk", "przycisk", 1.2)
 	end, tempoMaks(self.kontener))
 	self.ui.skalaZycia = if self.tempo >= 4 then 0.7 elseif self.tempo >= 2 then 0.85 else 1
-	self.ui:pokazDzwiek(zapamietaneWyciszenie, function()
-		self:przelaczDzwiek()
-	end)
 	self.zaslonaCel = 0
 	self.faza = "odtwarzanie"
 	-- D-078: przycisk POMIŃ tylko ze zgodą serwera (odpowiedź z walką albo — walka z lasu — zapytanie prototypu)
@@ -3840,7 +3818,6 @@ function Sesja:krokSceny(d: number, dt: number)
 		self.ui:ukryjInfoPominiecia()
 		self.ui:ukryjPasywki()
 		self.ui:ukryjTempo()
-		self.ui:ukryjDzwiek()
 		self.ui:ukryjUmiejetnosc()
 		if self.zwyciezca == "gracz" then
 			self.ui:pokazBaner("VICTORY!", K.zolty, K.czerwony, 0.83)
@@ -4225,7 +4202,6 @@ function Sesja:pokazWynik()
 	ui:ukryjInfoPominiecia()
 	ui:ukryjPasywki()
 	ui:ukryjTempo()
-	ui:ukryjDzwiek()
 	-- pomiary poprawek z 15.11 (D1, D3, D4, D5)
 	self:atrybut("OstatnieUjeciePokonanego", if self.czasUjeciaPokonanego then math.floor(self.czasUjeciaPokonanego * 100 + 0.5) / 100 else -1)
 	self:atrybut("OstatniUpadekWUjeciu", self.upadekWUjeciu == true)

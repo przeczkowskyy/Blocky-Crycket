@@ -510,22 +510,14 @@ def test_dzwiek(s, Z):
     pliki = sorted({d["id"].split("/")[-1] for d in r.values()})
     wynik("D4 dźwięki wbudowane wczytują się (%d nazw, %d plików)" % (len(r), len(pliki)), not zle,
           ("nie wczytane: %s" % zle) if zle else "pliki: %s" % ", ".join(pliki))
-    # przycisk wyciszenia: klik → wyciszone (atrybut i ikona), drugi klik → z powrotem
+    # Karol 2.01.2027 (zadanie: uwagi graczy): przycisku dźwięku w walce nie ma (głośność w opcjach), rząd bez dziury
     p = Z["krotka"]
     if start(s, p, "{ reczny = true, tempo = 1 }"):
         s.steruj('"przewinDo", 0.5')
         time.sleep(0.3)
-        s.klik("TestWalki2Cutscenka.Kadr.Przyciski.Dzwiek.Przycisk")
-        time.sleep(1.0)  # 10.12.2026: drugi klik po 0,4 s narzędzie myszy gubiło (ręcznie przy 1 s przełącza w obie strony)
-        a = s.stan()
-        wyc1 = a.get("OstatnieWyciszenie")
-        ik1 = s.luau('local p = game:GetService("Players").LocalPlayer.PlayerGui.TestWalki2Cutscenka.Kadr.Przyciski.Dzwiek.Przycisk '
-                     'return tostring(p:GetAttribute("Wyciszone"))').strip()
-        s.klik("TestWalki2Cutscenka.Kadr.Przyciski.Dzwiek.Przycisk")
-        time.sleep(1.0)
-        b = s.stan()
-        wynik("D4 przycisk wyciszenia w interfejsie walki", wyc1 is True and ik1 == "true" and b.get("OstatnieWyciszenie") is False,
-              "po 1. kliknięciu: wyciszone=%s (ikona %s), po 2.: %s" % (wyc1, ik1, b.get("OstatnieWyciszenie")))
+        jest = s.luau('local r = game:GetService("Players").LocalPlayer.PlayerGui.TestWalki2Cutscenka.Kadr.Przyciski '
+                      'return tostring(r:FindFirstChild("Dzwiek") ~= nil)').strip()
+        wynik("D4 bez przycisku dźwięku w interfejsie walki", jest == "false", "Kadr.Przyciski.Dzwiek istnieje: %s" % jest)
 
 
 # ---------------------------------------------------------------------------------------------------- D6 slime

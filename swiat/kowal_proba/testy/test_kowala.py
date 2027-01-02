@@ -287,7 +287,7 @@ class TestDanych(unittest.TestCase):
             self.assertEqual(LK.ile_materialow(D, n), "%d %s" % (n, m))
             self.assertEqual(LK.ile_materialow_dop(D, n), "%d %s" % (n, d))
         self.assertEqual(LK.komunikat(D, "za_malo_materialow", 1),
-                         "You need 1 material more — break down spare items from fights.")
+                         "You need 1 material more — break down spare items.")
         # w oknie: koszt i rozbiórka z odmianą, bez skrótu „mat.”
         s = _zestaw("wojownik", 0)
         s["przedmioty"][D["klasy"]["wojownik"]["przedmioty"][0]]["zapas"] = 1
@@ -661,9 +661,14 @@ class SerweryOffline:
     """Prawdziwe SerwerKowala, SerwerStanu i SerwerStrojow w jednym interpreterze z atrapą Roblox (sama atrapa, bez
     testów — używają jej też testy sklepu swiat/sklep_proba)."""
 
-    def uruchom(self, stan_gracza=True, stroje=True, zloto=0, klasa="Warrior"):
+    def uruchom(self, stan_gracza=True, stroje=True, zloto=0, klasa="Warrior", lup_z_walk=False):
+        """lup_z_walk=True: przełącznik lup.wlaczony włączony na próbę (od 2.01.2027 w grze jest wyłączony, D-380)."""
         import atrapa_roblox as AR
         self.AR = AR
+        self.dane_luau = DANE_LUAU
+        if lup_z_walk:
+            self.assertEqual(DANE_LUAU.count("\t\twlaczony = false,"), 1)
+            self.dane_luau = DANE_LUAU.replace("\t\twlaczony = false,", "\t\twlaczony = true,")
         sw = AR.Swiat()
         g = sw.it.globalne.z
         g["task"].set("wait", lambda *a: None)
@@ -756,7 +761,7 @@ class SerweryOffline:
         kp = AR.Inst(self.sw, "KowalProba", "Folder", self.sw.workspace)
         kp.ustaw("Wygenerowane", True)
         f = {n: AR.Inst(self.sw, n, "Folder", kp) for n in ("Moduly", "Zdalne", "Sygnaly", "Kuznia")}
-        self.sw.modul(f["Moduly"], "DaneKowala", DANE_LUAU)
+        self.sw.modul(f["Moduly"], "DaneKowala", getattr(self, "dane_luau", DANE_LUAU))
         self.sw.modul(f["Moduly"], "LogikaKowala", LOGIKA)
         self.kuznia = AR.Inst(self.sw, "Kuznia", "RemoteFunction", f["Zdalne"])
         self.ev = AR.Inst(self.sw, "ZdarzeniaKowala", "RemoteEvent", f["Zdalne"])
@@ -911,7 +916,7 @@ class TestSerweraOffline(SerweryOffline, unittest.TestCase):
         self.assertTrue(oferta["ok"], oferta)
 
     def test_5b_lup_z_tokenow_nowy_przedmiot_zalozony(self):
-        self.uruchom()
+        self.uruchom(lup_z_walk=True)
         przed = self.bohater_stanu()
         self.losy = [0.0, 0.5]                       # szansa trafiona, przedmiot ze środka listy klasy
         self.wygrana(1)
@@ -923,8 +928,8 @@ class TestSerweraOffline(SerweryOffline, unittest.TestCase):
         self.assertIn(pid, self.atr("StrojProba_wojownik").split(","), "nowy przedmiot od razu założony")
         self.assertIn(pid, self.atr("KowalDostepne").split(","))
         lup = self.od_serwera("lup")
-        # zdarzenie "lup", nazwa, nowy, zalozony (SerwerKowala, nagłówek) — nowy przedmiot od razu założony
-        self.assertEqual(lup[-1], ["lup", D["przedmioty"][pid]["nazwa"], True, True])
+        # zdarzenie "lup", nazwa, nowy, zalozony, rybki (SerwerKowala, nagłówek) — nowy przedmiot od razu założony
+        self.assertEqual(lup[-1], ["lup", D["przedmioty"][pid]["nazwa"], True, True, 0])
         po = self.bohater_stanu()
         self.assertNotEqual(przed, po, "przedmiot z łupu zmienia bohatera walki")
         # wygrana bez trafienia: licznik ochrony rośnie, nic nie wypada
@@ -938,7 +943,7 @@ class TestSerweraOffline(SerweryOffline, unittest.TestCase):
         self.assertEqual(len(self.od_serwera("lup")), 1)
 
     def test_5c_rozbiorka_i_zasieg(self):
-        self.uruchom()
+        self.uruchom(lup_z_walk=True)
         # przedmiot z listy łupu, który gracz już ma (tarcza z zestawu podstawowego; od D-240 bronią startową jest
         # Kamień na Kijku spoza łupu, więc pierwszy na liście Miecz ze Sztachety nie jest posiadany) → zapas
         lista = D["klasy"]["wojownik"]["przedmioty"]
@@ -962,6 +967,75 @@ class TestSerweraOffline(SerweryOffline, unittest.TestCase):
         self.assertEqual(self.kuznia_("rozbierz", "kot_mag_kostur")["powod"], "nieznany_przedmiot", "przedmiot innej klasy")
         self.assertEqual(self.kuznia_("cos")["powod"], "zla_akcja")
         self.assertEqual(self.kuznia_("rozbierz", "x" * 80)["powod"], "zly_argument")
+
+    def _nagroda(self, pid):
+        """Nagroda „przedmiot” mistrza gier (src/server/MistrzGier.server.luau → haczyk „lup”)."""
+        lista = D["klasy"]["wojownik"]["przedmioty"]
+        return self.hak("lup", self.gracz.t, "zwykly", (lista.index(pid) + 0.5) / len(lista))
+
+    def test_5r_z_potworow_nie_wypadaja_przedmioty(self):
+        """Karol 2.01.2027 (D-380): lup.wlaczony = false — wygrana (też strażnik, też po ochronie) nie losuje przedmiotu."""
+        self.assertIs(D["lup"]["wlaczony"], False)
+        self.uruchom()
+        for _ in range(D["lup"]["ochrona"] + 2):
+            self.losy = [0.0, 0.5]
+            self.wygrana(6)
+        self.assertEqual(self.od_serwera("lup"), [])
+        dane = self.hak("stan", self.gracz.t)["dane"]
+        self.assertEqual((dane["bezLupu"], [p for p in dane["przedmioty"] if not D["przedmioty"][p]["podstawowy"]]), (0, []))
+        # nagroda „przedmiot” mistrza gier działa dalej
+        self.assertTrue(self._nagroda(TARCZA_W)["ok"])
+        self.assertEqual(self.od_serwera("lup")[-1], ["lup", D["przedmioty"][TARCZA_W]["nazwa"], True, True, 0])
+
+    def test_5o_powtorzona_nagroda_to_od_razu_rybki(self):
+        """Karol 2.01.2027 (uwagi graczy: „łup nie dodaje się do EQ”): nagroda, którą gracz już ma, zamienia się na Rybki —
+        cena sprzedaży sztuki (ćwierć ceny sklepu), wypłata przez StanGracza; dawny zapas z profilu zostaje nietknięty."""
+        self.uruchom(zloto=100)
+        pid = TARCZA_W
+        cena = max(1, int(D["przedmioty"][pid]["cena"] * 0.25))
+        self._nagroda(pid)                                       # pierwsza sztuka: nowy przedmiot, bez Rybek
+        self.assertEqual(self.od_serwera("lup")[-1], ["lup", D["przedmioty"][pid]["nazwa"], True, True, 0])
+        self.assertEqual(self.atr("Gold"), 100)
+        w = self._nagroda(pid)                                   # druga: Rybki, bez zapasu
+        self.assertEqual((w["ok"], w["lup"]["nowy"], w["lup"]["rybki"]), (True, False, cena))
+        self.assertEqual(self.od_serwera("lup")[-1], ["lup", D["przedmioty"][pid]["nazwa"], False, False, cena])
+        self.assertEqual(self.atr("Gold"), 100 + cena)
+        self.assertEqual(self.atr("KowalZapasy"), 0)
+        dane = self.hak("stan", self.gracz.t)["dane"]
+        self.assertEqual(dane["przedmioty"][pid], {"poziom": 0, "zapas": 0})
+        self.assertEqual(dane["bezLupu"], 0)
+        self.assertTrue(self.kp.atrybuty["OstatniLup"].endswith(":%s:rybki" % pid), self.kp.atrybuty["OstatniLup"])
+        self.assertEqual(self.kstan.atrybuty["OstatniPrzychod"], "Gracz1:Kuznia:duplikat_kowala:+%dz" % cena)
+        # ta sama kwota, którą ekwipunek pokazuje na guziku SELL
+        oferta = {o["id"]: o for o in self.sklep("oferta")["oferta"]}
+        self.assertEqual(oferta[pid]["cenaSprzedazy"], cena)
+        # zapas z dawnego profilu (tu z haczyka „daj”) zostaje i dalej liczy się przy sprzedaży
+        self.assertTrue(self.hak("daj", self.gracz.t, pid)["ok"])
+        self._nagroda(pid)
+        self.assertEqual(self.atr("KowalZapasy"), 1)
+        self.assertEqual(self.atr("Gold"), 100 + 2 * cena)
+        oferta = {o["id"]: o for o in self.sklep("oferta")["oferta"]}
+        self.assertEqual(oferta[pid]["cenaSprzedazy"], 2 * cena)
+
+    def test_5p_odmowa_wyplaty_daje_zapas(self):
+        """Poradnik (sprzedaż zablokowana) albo odmowa stanu gracza: powtórzony przedmiot nie przepada — idzie do zapasu."""
+        self.uruchom(zloto=100)
+        pid = TARCZA_W
+        self.assertTrue(self.hak("daj", self.gracz.t, pid)["ok"])
+        self.gracz.ustaw("PoradnikTrwa", True)                   # nagroda mistrza gier w poradniku idzie haczykiem „lup”
+        self.assertTrue(self._nagroda(pid)["ok"])
+        self.assertEqual(self.od_serwera("lup")[-1][2:], [False, False, 0])
+        self.assertEqual((self.atr("Gold"), self.atr("KowalZapasy")), (100, 1))
+        self.gracz.ustaw("PoradnikTrwa", None)
+        pety = self.inne["Pety"]
+        stare = pety.t.get("OnInvoke")
+        pety.t.set("OnInvoke", lambda *_a: LM.do_luau({"ok": False, "powod": "proba"}))
+        self.assertTrue(self._nagroda(pid)["ok"])
+        self.assertEqual((self.atr("Gold"), self.atr("KowalZapasy")), (100, 2))
+        pety.t.set("OnInvoke", stare)
+        self.assertTrue(self._nagroda(pid)["ok"])
+        self.assertGreater(self.atr("Gold"), 100)
+        self.assertEqual(self.atr("KowalZapasy"), 2)
 
     def test_5d_ulepszenie_zloto_i_materialy(self):
         self.uruchom(zloto=0)

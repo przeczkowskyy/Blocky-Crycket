@@ -40,6 +40,8 @@
 	    "stan"        → { ok, dzienne = { wiersz… }, osiagniecia = { wiersz… }, sledzone = { id… }, maks, doPolnocy }
 	    "sledz", id   → przypina / odpina quest (ten sam kształt odpowiedzi + tekst przy odmowie)
 	    "odbierz", id → wypłaca nagrodę
+	    "odbierz_wszystko" → wypłaca nagrody wszystkich gotowych questów (obie karty), każdą tą samą drogą co "odbierz";
+	                     tekst = suma nagród (Karol 2.01.2027, zadanie: uwagi graczy)
 	  wiersz = { id, nazwa, opis, postep, cel, nagroda, waluta = "fish" | "gems", gotowe, odebrane, sledzone }
 	ReplicatedStorage.QuestyZdarzenia (RemoteEvent, serwer → klient): "stan", ta sama tabela — po zmianie postępu.
 ]]
@@ -47,6 +49,7 @@
 local Players = game:GetService("Players")
 local RS = game:GetService("ReplicatedStorage")
 local ServerStorage = game:GetService("ServerStorage")
+local Liczby = require(RS:WaitForChild("Shared"):WaitForChild("Liczby")) -- suma nagród CLAIM ALL (D-252)
 
 local MAKS_SLEDZONYCH = 3
 local LIMIT = 0.25 -- s między zapytaniami gracza
@@ -505,6 +508,67 @@ local function wyplac(gracz: Player, d: Def): boolean
 	return ok and type(w) == "table" and w.ok == true
 end
 
+-- Odbiór jednego questa: wszystkie sprawdzenia, rezerwacja, wypłata i zapis — wspólne dla CLAIM i CLAIM ALL
+-- (Karol 2.01.2027, zadanie: uwagi graczy). Zwraca nil po wypłacie albo powód odmowy (tekst dla gracza).
+local function odbierzJeden(gracz: Player, s: Stan, d: Def): string?
+	if not s.wczytane then
+		return "Loading your progress - try again in a moment"
+	elseif wPoradniku(gracz) then
+		return "Finish the tutorial first!" -- D-330: nagroda z poradnika i tak zniknęłaby na jego końcu
+	elseif s.odebrane[d.id] then
+		return "Already claimed"
+	elseif licznik(gracz, s, d) < d.cel then
+		return "Not finished yet"
+	end
+	-- rezerwacja przed wypłatą: drugie kliknięcie w trakcie nie wypłaci drugi raz
+	s.odebrane[d.id] = true
+	if not wyplac(gracz, d) then
+		s.odebrane[d.id] = nil
+		return "Your reward is not ready. Try again in a moment."
+	end
+	local i = table.find(s.sledzone, d.id)
+	if i then
+		table.remove(s.sledzone, i)
+	end
+	s.zmiany = true
+	zapisz(gracz, s) -- odebrane od razu w profilu (wyjście zaraz po odbiorze nie zwróci nagrody)
+	return nil
+end
+
+-- CLAIM ALL: po kolei każdy gotowy, nieodebrany quest (dzienne, potem cele); pierwsza odmowa wypłaty kończy (reszta
+-- zostaje do odebrania). Zwraca jeden tekst z sumą wypłaconych nagród, np. „+645 FISH  +18 GEMS  (5 QUESTS)”.
+local function odbierzWszystko(gracz: Player, s: Stan): string
+	local ryby, gemy, ile = 0, 0, 0
+	local powod: string? = nil
+	for _, lista in ipairs({ DZIENNE, OSIAGNIECIA }) do
+		for _, d in ipairs(lista) do
+			if powod == nil and not s.odebrane[d.id] and licznik(gracz, s, d) >= d.cel then
+				powod = odbierzJeden(gracz, s, d)
+				if powod == nil then
+					ile += 1
+					if d.waluta == "gems" then
+						gemy += d.nagroda
+					else
+						ryby += d.nagroda
+					end
+				end
+			end
+		end
+	end
+	if ile == 0 then
+		return powod or "Nothing to claim yet"
+	end
+	local czesci = {}
+	if ryby > 0 then
+		table.insert(czesci, "+" .. Liczby.skrot(ryby) .. " FISH")
+	end
+	if gemy > 0 then
+		table.insert(czesci, "+" .. Liczby.skrot(gemy) .. " GEMS")
+	end
+	table.insert(czesci, string.format("(%d %s)", ile, if ile == 1 then "QUEST" else "QUESTS"))
+	return table.concat(czesci, "  ")
+end
+
 F.OnServerInvoke = function(gracz: Player, akcja: any, id: any)
 	local s = stan(gracz)
 	local t = os.clock()
@@ -514,6 +578,12 @@ F.OnServerInvoke = function(gracz: Player, akcja: any, id: any)
 	s.ostatnie = t
 	if akcja == "stan" then
 		return widok(gracz, s)
+	elseif akcja == "odbierz_wszystko" then
+		local suma = odbierzWszystko(gracz, s)
+		local wszystko = widok(gracz, s) :: any
+		wszystko.tekst = suma
+		s.brudny = false
+		return wszystko
 	end
 	local d = if type(id) == "string" and #id <= 32 then DEF[id] else nil
 	if not d then
@@ -536,30 +606,8 @@ F.OnServerInvoke = function(gracz: Player, akcja: any, id: any)
 		end
 		s.zmiany = true
 	elseif akcja == "odbierz" then
-		if not s.wczytane then
-			tekst = "Loading your progress - try again in a moment"
-		elseif wPoradniku(gracz) then
-			tekst = "Finish the tutorial first!" -- D-330: nagroda z poradnika i tak zniknęłaby na jego końcu
-		elseif s.odebrane[d.id] then
-			tekst = "Already claimed"
-		elseif licznik(gracz, s, d) < d.cel then
-			tekst = "Not finished yet"
-		else
-			-- rezerwacja przed wypłatą: drugie kliknięcie w trakcie nie wypłaci drugi raz
-			s.odebrane[d.id] = true
-			if wyplac(gracz, d) then
-				local i = table.find(s.sledzone, d.id)
-				if i then
-					table.remove(s.sledzone, i)
-				end
-				tekst = string.format("+%d %s", d.nagroda, if d.waluta == "gems" then "GEMS" else "FISH")
-				s.zmiany = true
-				zapisz(gracz, s) -- odebrane od razu w profilu (wyjście zaraz po odbiorze nie zwróci nagrody)
-			else
-				s.odebrane[d.id] = nil
-				tekst = "Your reward is not ready. Try again in a moment."
-			end
-		end
+		tekst = odbierzJeden(gracz, s, d)
+			or string.format("+%d %s", d.nagroda, if d.waluta == "gems" then "GEMS" else "FISH")
 	else
 		return { ok = false, tekst = "?" }
 	end

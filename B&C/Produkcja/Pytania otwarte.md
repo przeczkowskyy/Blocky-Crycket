@@ -3266,6 +3266,7 @@ Gra: bc
 
 Szczegóły: [[Poradnik v3 — film i prowadzenie za rękę (propozycja)]] — plan ujęć, kroki, pomiar i ryzyko.
 **Odpowiedź:** (Karol, 2.01.2027, czat) „Rób filmik wdł planu. Chce go zobaczyć” — najpierw sam film; pięć kroków poradnika czeka, aż Karol go obejrzy.
+(Karol, 2.01.2027, czat, po wersji 1) „Naaah. Intro musi być bardziej kinowe. I nawiązywać do filmu komikwosego którego mamy na insta. jednak w tej cut scence nie pokazuj walk i innych mechanik bo to będzie w tutorialu.” — wersja 1 odrzucona, powstaje wersja 2.
 
 ## 308. Karol, Paweł: osobne polskie konto TikTok dla CatCraftii?
 - Paweł chce 2.01 profil TikTok samej CatCraftii z filmem po polsku. Konta studia są ogólne i po angielsku (D-318).

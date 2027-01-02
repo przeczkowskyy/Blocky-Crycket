@@ -1785,6 +1785,11 @@ local function rzuc()
 			pokazNagrode(t, "STAR! +" .. Liczby.skrot(w.nagroda), "rybki")
 			komunikat(string.format("Board %d done! New, better board.", w.planszaRzutu))
 			ulepszPola(w)
+		elseif w.typ == "przedmiot" and (w.rybkiZaDuplikat or 0) > 0 then
+			-- Karol 2.01.2027 (zadanie: uwagi graczy): gracz już ma ten przedmiot — serwer zamienił go na Rybki
+			pokazNagrode(t, "+" .. Liczby.skrot(w.rybkiZaDuplikat), "rybki")
+			komunikat("You already have this item: +" .. Liczby.skrot(w.rybkiZaDuplikat) .. " fish")
+			task.wait(0.35)
 		elseif w.typ == "przedmiot" then
 			pokazNagrode(t, "ITEM!", "przedmiot")
 			task.wait(0.35)

@@ -205,6 +205,10 @@ local function rzuc()
 		pokazNagrode(w.nagroda, "STAR! +" .. w.nagroda, "rybki")
 		komunikat(string.format("Board %d done! New, better board.", w.planszaRzutu))
 		task.wait(1.2)
+	elseif w.typ == "przedmiot" and (w.rybkiZaDuplikat or 0) > 0 then
+		-- Karol 2.01.2027 (zadanie: uwagi graczy): gracz już ma ten przedmiot — serwer zamienił go na Rybki
+		pokazNagrode(w.rybkiZaDuplikat, nil, "rybki")
+		komunikat("You already have this item: +" .. w.rybkiZaDuplikat .. " fish")
 	elseif w.typ == "przedmiot" then
 		pokazNagrode(0, "ITEM!", "przedmiot")
 	else
