@@ -7,7 +7,7 @@ tags: [produkcja, dziennik]
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
 ## 2027-01-02 13:15 · Claude Code u Pawła (marketing: profil TikTok CatCraftii i film z zającem Patrykiem)
-- **Od Pawła (czat, 2.01):** profil TikTok dla samej CatCraftii i jeden krótki film po polsku w trendzie „In this town” z Patrykiem i Papa Fritą, w naszym stylu („zrob pod nasz styl zeby pasowalo wszysdtko do siebie”).
+- **Od Pawła (czat, 2.01):** profil TikTok dla samej CatCraftii i jeden krótki film po polsku w trendzie „In this town” z Patrykiem i Papa Fritasem, w naszym stylu („zrob pod nasz styl zeby pasowalo wszysdtko do siebie”).
 - **Profil:** nazwa, bio, nazwa użytkownika i awatar gotowe do wklejenia: [[TikTok CatCraftia — profil i pierwszy film (propozycja)]]. Konto zakłada Paweł.
 - **Film:** 20 sekund, pion, polskie napisy, nasze miasteczko i koty. Cały z kodu w Blenderze, bez generatorów i bez kredytów. Czeka na ocenę Pawła, nigdzie nie wrzucony. Plik jest u Pawła poza repozytorium.
 - **Pytanie 308:** czy polskie konto CatCraftii ma działać obok angielskiego konta studia (D-318).

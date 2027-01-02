@@ -1,7 +1,7 @@
 ---
 status: propozycja
 tags: [marketing, konta, tiktok, film]
-źródło: "Paweł 2.01.2027 na czacie: profil TikTok dla CatCraftii i jeden krótki film po polsku w trendzie „In this town” z Patrykiem i Papa Fritą; „zrob pod nasz styl zeby pasowalo wszysdtko do siebie”"
+źródło: "Paweł 2.01.2027 na czacie: profil TikTok dla CatCraftii i jeden krótki film po polsku w trendzie „In this town” z Patrykiem i Papa Fritasem; „zrob pod nasz styl zeby pasowalo wszysdtko do siebie”"
 ---
 # TikTok CatCraftia — profil i pierwszy film (propozycja)
 
@@ -25,18 +25,18 @@ Konto twórcy, nie firmowe: firmowe nie ma dostępu do popularnych dźwięków. 
 | 2,7–4,7 s | Patryk myje futerko | OPRÓCZ PATRYKA |
 | 4,7–7,5 s | kot podaje kapustkę, Patryk się odwraca | PATRYK, KAPUSTKA? / PATRYYYK? |
 | 7,5–9,9 s | kot pokazuje miecz, Patryk dalej nic | TO MOŻE LEGENDARNY / MIECZ? |
-| 9,9–13,4 s | z portalu wyskakuje ziemniak i rozgniata kapustkę | PAPA FRITA!!! / KAPUSTKA!!! |
+| 9,9–13,4 s | z portalu wyskakuje ziemniak i rozgniata kapustkę | PAPA FRITAS!!! / KAPUSTKA!!! |
 | 13,4–15,3 s | Patryk powoli odwraca głowę, czerwone oczy | O NIE. |
 | 15,3–16,7 s | jedno uderzenie | JEDEN CIOS. |
 | 16,7–20,0 s | deszcz frytek, Patryk znów się myje; od 18,1 s logo | NIGDY NIE RUSZAJ KAPUSTKI PATRYKA / GRAJ ZA DARMO NA ROBLOX |
 
-- **Opis posta:** „Nigdy nie ruszaj kapustki Patryka 🥬 Gra: CatCraftia, za darmo na Roblox”, hashtagi: `#patryk #papafrita #roblox #robloxpolska #catcraftia`.
-- **Przypięty komentarz:** „Kto wygra rewanż: Patryk czy Papa Frita? 🥬🍟 (Gra jest na razie od 16 lat, ze sprawdzonym wiekiem w Roblox)”.
+- **Opis posta:** „Nigdy nie ruszaj kapustki Patryka 🥬 Gra: CatCraftia, za darmo na Roblox”, hashtagi: `#patryk #papafritas #roblox #robloxpolska #catcraftia`.
+- **Przypięty komentarz:** „Kto wygra rewanż: Patryk czy Papa Fritas? 🥬🍟 (Gra jest na razie od 16 lat, ze sprawdzonym wiekiem w Roblox)”.
 - **Dźwięk:** w pliku są tylko nasze efekty. Dźwięk trendu („Patrick Kapustochka”) dodaje człowiek w aplikacji.
-- **Patryk i Papa Frita to postacie z memów, nie z gry.** Film ich nie obiecuje: w opisie jest tylko nazwa gry. Nie pokazujemy chłopca z oryginalnego nagrania.
+- **Patryk i Papa Fritas to postacie z memów, nie z gry.** Film ich nie obiecuje: w opisie jest tylko nazwa gry. Nie pokazujemy chłopca z oryginalnego nagrania.
 
 ## Jak powstał film
-Całość jest kodem w `swiat/film_patryk/`: miasteczko z `swiat/miasteczko_bazar/czesci.json`, koty i miecz z modeli gry, Patryk i Papa Frita z brył. Bez generatorów, 0 kredytów.
+Całość jest kodem w `swiat/film_patryk/`: miasteczko z `swiat/miasteczko_bazar/czesci.json`, koty i miecz z modeli gry, Patryk i Papa Fritas z brył. Bez generatorów, 0 kredytów.
 - Klatki: `blender -b --factory-startup --python swiat/film_patryk/film.py -- <repo> <folder klatek>` (gotowe klatki pomija, więc poprawka = skasować klatki ujęcia i puścić ponownie).
 - Montaż: `python -B swiat/film_patryk/montaz.py <folder klatek> <film.mp4> --okladka <okladka.jpg>`. Napisy są w jednym miejscu, więc wersja angielska to podmiana tekstów, bez renderowania.
 - Prawy pas (ok. 140 px) i dół kadru (ok. 360 px) zostają wolne: tam telefon pokazuje ikony i opis.
