@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2027-01-02T22:05:10+01:00",
+ "aktualizacja": "2027-01-02T22:05:13+01:00",
  "prace": [
   {
    "id": "migotanie-krain",
@@ -22,21 +22,6 @@
     "swiat/biomy/**",
     "swiat/*_pas/krotki/**",
     "swiat/miasteczko_bazar/**"
-   ],
-   "kto": "Claude (Karol)",
-   "komputer": "3f925810"
-  },
-  {
-   "id": "poradnik-v3-obok",
-   "tytul": "Poradnik v3: lejek wejscia i przelot Lasu",
-   "stan": "w_toku",
-   "start": "2027-01-02T20:15:39+01:00",
-   "koniec_szacowany": "2027-01-02T23:40:00+01:00",
-   "aktualizacja": "2027-01-02T20:15:39+01:00",
-   "obszary": [
-    "studio:CutscenkaBiomu",
-    "swiat/cutscenka_biomu/**",
-    "src/server/TelemetriaStart.server.luau"
    ],
    "kto": "Claude (Karol)",
    "komputer": "3f925810"
