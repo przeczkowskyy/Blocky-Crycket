@@ -1,0 +1,24 @@
+{
+ "id": "r-20270102-174436-62f1",
+ "tytul": "CatCraftia: film otwarcia i poprawki po uwagach graczy",
+ "opis_md": "**Film otwarcia, wersja 2 (34 sekundy).** Nowy gracz zobaczy go raz, zaraz po PLAY na wyborze postaci.\n\n- Zaczyna się komiksem z odcinka „Zero to Hero”: czarnoksiężnik porywa kotkę króla.\n- Kamera wpada w kadr i dalej gra już kot gracza: staje przed czarnoksiężnikiem, wpada w portal i ląduje w miasteczku na poziomie 1.\n- Król prosi go o pomoc i od razu rusza poradnik.\n- Walk i innych mechanik w filmie nie ma, pokaże je poradnik.\n- Od drugiej sekundy działa SKIP.\n\nDla graczy film jest jeszcze wyłączony.\n\n**Poprawki po uwagach graczy (druga plansza)**\n\n- **Questy:** przycisk CLAIM ALL odbiera wszystkie gotowe nagrody naraz.\n- **Jajka:** po najechaniu albo stuknięciu w kartę widać, co pet daje w walce i ile rybek zarabia w zagrodzie.\n- **Mistrz Gier:** nad nim jest napis FREE ROLL! albo czas do następnego darmowego rzutu.\n- **Walka:** zniknął przycisk głośnika, głośność zmienia się w ustawieniach.\n- **Potwory nie dają już przedmiotów.** Zostają rybki, diamenty, doświadczenie i składniki.\n- **Brama do Lasu:** zniknął zbędny przycisk, przez otwartą bramę po prostu się przechodzi.\n- **Kody z filmów:** gracz wpisuje je w sklepie, w zakładce CODES. Każdy kod działa raz na osobę.\n- **Ucho króla** nie miga już z bliska.\n\n**Stan:** wszystko jest w Studio i czeka na publikację. Gracze mają nadal wersję 2443 z 1 stycznia.\n\n**Sprawdzone:** próby w Studio, film także na ekranie wielkości telefonu. Na prawdziwym telefonie jeszcze nie.\n\n**Znany problem:** w Bagnie klasy wygrywają za nierówno ze Strażnikiem Topieli (zwiadowca 45%, wojownik 27,5%, mag 23,5%).",
+ "kto": "Claude (Karol)",
+ "czas": "2027-01-02T17:44:36+01:00",
+ "rodzaj": "pytanie",
+ "komponenty": [
+  {
+   "typ": "notatka",
+   "cel": "B&C/Gra/Poradnik v3 — film i prowadzenie za rękę (propozycja).md",
+   "etykieta": "Plan filmu i poradnika"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg",
+  "zrzut_2.jpg"
+ ],
+ "filmy": [
+  "film_1.mp4"
+ ],
+ "pytanie": "Czy film otwarcia w tej wersji może wejść do gry?",
+ "gra": "bc"
+}

@@ -25,7 +25,9 @@ tags: [produkcja, zadania]
   - [x] Opisy petów przy jajku; w Studio, sprawdzone myszką w Play, na telefonie jeszcze nie · #gra/bc · ✅ 2027-01-02
   - [ ] Nowy poradnik: film i pięć kroków — czeka na odpowiedź (pytanie 307) · #wysoki · #gra/bc
   - [ ] Do doprecyzowania z Karolem: mniejsze UI w walce, napis FIGHT, kolory zakładek, popsute tekstury (które), obniżka cen (jakich), szczegóły krain · #gra/bc
-  - [ ] Do ustalenia, której gry dotyczą: przeciąganie umiejętności, droższe ulepszanie rzadszych przedmiotów, bossy i potwory biją za słabo · #gra/wspolne
+  - [x] Ulepszanie droższe przy rzadszych rzeczach, u kowala i u maga (propozycja D-382, pytanie 309); w Studio, sprawdzone w Play · #gra/bc · ✅ 2027-01-02
+  - [x] Zakładanie umiejętności: przeciąganie już działało, doszły świecące sloty i podwójne kliknięcie; w Studio, sprawdzone w Play na komputerze i symulowanym telefonie · #gra/bc · ✅ 2027-01-02
+  - [ ] Do ustalenia, której gry dotyczy uwaga, że bossy i potwory biją za słabo (ołtarz ości z tej samej listy jest tylko w Blocky Paws) · #gra/wspolne
 - [ ] **CatCraftia: lista 11 poprawek Pawła i pojedynki (1.01.2027)** · agent Pawła · #wysoki · #gra/bc
   - [x] Przewijana lista petów, zamknięte przejście za portalem, nick i poziom nad graczem, portrety pięciu potworów Gór — w Studio, sprawdzone w Play · #gra/bc · ✅ 2027-01-01
   - [x] Pojedynki, tablica honoru i ranking tygodnia (D-373) — w Studio, sprawdzone na własnym odbiciu · #gra/bc · ✅ 2027-01-01

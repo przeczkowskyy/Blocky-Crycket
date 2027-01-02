@@ -14,7 +14,7 @@ u maga i kuźnia bez podglądu „LIKELY”, pigułki szans w jednym wierszu (z 
 B11 Pustynia (Karol 18.12, zadanie „biżuteria Pustyni”): cztery krainy w stanie, cena 900, otwarcie sakwy daje sztuki
 Pustyni tylko z krainą Pustynia (i odwrotnie), każda z ikoną · B12 okno JEWELRY z katalogiem 44 sztuk, ikoną i poświatą
 sakwy Pustyni (z --zrzuty także zrzut) · 21.12.2026 (biżuteria Gór): piąta kraina Góry w stanie, ale zamknięta
-(„Coming soon”), katalog 55 sztuk z 11 sztukami Gór · B07 konsola bez błędów. Wynik: testy/wynik_play.json.
+(od 23.12 w grze: „Defeat the Desert Guardian”), katalog 55 sztuk z 11 sztukami Gór · B07 konsola bez błędów. Wynik: testy/wynik_play.json.
 
     python -B swiat/bizuteria/testy/proba_play.py [--studio <id>] [--zrzuty <folder>]
 """
@@ -118,8 +118,9 @@ SGs:Invoke("nagroda", g, { zloto = 3000 }, "Questy")
 task.wait(0.3)
 -- jedna sztuka na id przedmiotu (L.czyste odrzuca drugą o tym samym id) — bierzemy id, którego gracz jeszcze nie ma
 local DB = require(workspace.Bizuteria.Moduly.DaneBizuterii)
-local uid, stat, d, traf, przed, po1
+local uid, stat, d, traf, przed, po1, rz
 for id, P in DB.przedmioty do
+	rz = P.rzadkosc
 	uid = "U" .. tostring(math.random(100000, 999999))
 	stat = P.stat[1]
 	d = B:Invoke("dodaj_sztuke", g, { uid = uid, id = id, kraina = "las", oceny = { [stat] = "F" } })
@@ -136,7 +137,8 @@ for z = 2, 40 do
 	if r and r.ok and not r.sukces then break end
 	task.wait(0.35)
 end
-return js({ dodaj = d, traf = traf, przed = przed, po1 = po1, seria = wyn, po = g:GetAttribute("Gold") })''',
+return js({ dodaj = d, traf = traf, przed = przed, po1 = po1, seria = wyn, po = g:GetAttribute("Gold"), rzadkosc = rz,
+	cenaRolki = DB.oceny.kosztRolki.las * (DB.oceny.mnoznikRolki[rz] or 0) })''',
     "okno_maga": '''local HS = game:GetService("HttpService") local RS = game:GetService("ReplicatedStorage")
 local lp = game:GetService("Players").LocalPlayer
 local pg = lp.PlayerGui
@@ -435,9 +437,11 @@ def main():
                 z = luau("ulepsz_ziarno", "Server")
                 tr = z.get("traf") or {}
                 seria = z.get("seria") or []
-                ocen("B09 ulepsz z ziarnem", (z.get("dodaj") or {}).get("ok") and tr.get("ok") and tr.get("koszt") == 15
+                ocen("B09 ulepsz z ziarnem", (z.get("dodaj") or {}).get("ok") and tr.get("ok") and tr.get("koszt") == z.get("cenaRolki")
+                     and all(x.get("koszt") == (x.get("rolek") or 0) * (z.get("cenaRolki") or 0) for x in seria if x.get("ok"))
                      and (z.get("przed") or 0) - (z.get("po1") or 0) == tr.get("koszt") and any(x.get("ok") for x in seria),
                      json.dumps({"traf": {k: tr.get(k) for k in ("ok", "sukces", "koszt", "przebieg", "powod")}, "seria": seria[:6],
+                                 "rzadkosc": z.get("rzadkosc"), "cenaRolki": z.get("cenaRolki"),
                                  "dodaj": z.get("dodaj")}, ensure_ascii=False))
                 om = luau("okno_maga", "Client")
                 zrzut(s, sid, a.zrzuty, "okno_maga_upgrade")
@@ -456,7 +460,7 @@ def main():
             wp = [w.split(":") for w in po.get("wyniki") or []]
             ocen("B11 Pustynia: pula, sztuki, ikony",
                  po.get("ok") and po.get("krainy") == ["las", "bagno", "dzungla", "pustynia", "gory"]
-                 and po.get("otwarte") == ["las", "bagno", "dzungla", "pustynia"] and po.get("zamkniete") == {"gory": "Coming soon"}
+                 and po.get("otwarte") == ["las", "bagno", "dzungla", "pustynia"] and po.get("zamkniete") == {"gory": "Defeat the Desert Guardian"}
                  and po.get("cena") == 900 and po.get("najwyzsza") == "pustynia" and po.get("katalog") == 55
                  and (po.get("pustynskie") or 0) >= 1 and all((x[0] in PUST) == (x[1] == "pustynia") for x in wp)
                  and not po.get("bezIkony") and str(po.get("sakwaIkona", "")).startswith("rbxassetid://"),

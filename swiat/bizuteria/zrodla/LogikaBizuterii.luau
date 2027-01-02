@@ -501,7 +501,7 @@ end
 ------------------------------------------------------------------ ulepszanie ocen na kole (D-292, Karol 16.12.2026)
 -- U maga, w takim samym oknie jak UPGRADE u kowala (swiat/kuznia: L.planUlepszenia / L.ulepsz, D-245, D-270): gracz
 -- wybiera sztukę, statystykę i ocenę docelową; koło losuje od oceny startowej (D.oceny.start — dziś „obecna”) po jednym
--- stopniu z szansą D.oceny.szansaAwansu[ocena]; każda rolka kosztuje D.oceny.kosztRolki[kraina sztuki] Rybek; pierwsze
+-- stopniu z szansą D.oceny.szansaAwansu[ocena]; każda rolka kosztuje L.kosztRolki (kraina × rzadkość) Rybek; pierwsze
 -- pudło kończy próbę bez zmian w sztuce. Liczby koła wspólne z kuźnią (dane.py bierze je z swiat/kuznia/ustawienia.json).
 local function zaokr4(x: number): number
 	return math.floor(x * 10000 + 0.5) / 10000
@@ -517,6 +517,12 @@ local function wartoscStat(D: any, e: any, s: string, o: string): number
 		end
 	end
 	return 0
+end
+
+-- cena jednej rolki: kraina × rzadkość sztuki (Karol 1.01.2027: „im większe rarity w upgraderze, tym droższe”)
+function L.kosztRolki(D: any, e: any): number
+	local G = D.oceny
+	return G.kosztRolki[e.kraina] * G.mnoznikRolki[D.przedmioty[e.id].rzadkosc]
 end
 
 -- → true, plan = { uid, stat, cel, obecna, kroki, szanse, szansa, kosztRolki, kosztMaks, teraz, potem } | false, powód
@@ -554,7 +560,7 @@ function L.planUlepszenia(D: any, dane: any, uid: any, stat: any, cel: any): (bo
 		table.insert(szanse, G.szansaAwansu[o])
 		laczna = laczna * G.szansaAwansu[o]
 	end
-	local rolka = G.kosztRolki[e.kraina]
+	local rolka = L.kosztRolki(D, e)
 	local teraz = wartoscStat(D, e, stat, obecna)
 	local potem = math.max(teraz, wartoscStat(D, e, stat, cel))
 	return true, { uid = uid, stat = stat, cel = cel, obecna = obecna, kroki = kroki, szanse = szanse, szansa = zaokr4(laczna),

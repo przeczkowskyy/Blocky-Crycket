@@ -6,12 +6,32 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
-## 2027-01-02 19:05 · Claude Code u Pawła (TikTok CatCraftii: odcinek 2 „Nigdy powyżej +9”)
+## 2027-01-02 19:00 · Claude Code u Pawła (TikTok CatCraftii: odcinek 2 „Nigdy powyżej +9”)
 - **Od Pawła (czat, 2.01):** stopklatki przyjęte, „dobra dawaj film lektor niech bedzie taki jak poprzednio”.
 - **Gotowe do obejrzenia:** 33 sekundy, 14 ujęć, ten sam lektor co w odcinku 1, napisy słowo po słowie, okładka i opis. Czeka na ocenę Pawła, nic nie jest opublikowane.
 - **Dwie wersje:** z dźwiękami z TikToka, które dostarczył Paweł (TikTok może film wyciszyć), i zapas z naszą piosenką i okrzykiem.
 - **Sprawdzone:** obraz 1080 × 1920, 30 klatek na sekundę, bez czarnych klatek, głośność −14 LUFS. Dźwięku agent nie słyszy, tylko go mierzy.
 - **Pliki i notatki:** `swiat/film_patryk/` (`czasy3.py`, `film3.py`, `lektor3.py`, `montaz3.py`), [[TikTok CatCraftia — profil i pierwszy film (propozycja)]]. Film i okładka leżą poza repozytorium.
+
+## 2027-01-02 18:15 · Claude Code u Karola (CatCraftia: ceny ulepszania i zakładanie umiejętności)
+- **Od Karola (uwagi z gry, 1.01):** „Im większe rarity w upgraderze tym droższe powinno być” oraz „Lepsze ekwipowanie skilli – też żeby można było przeciągnąć”.
+- **Ulepszanie u kowala i u maga:** cena rolki rośnie z rzadkością. W Lesie 15, 30, 60, 120 i 180 Rybek od Common do Unique, w dalszych krainach odpowiednio więcej. W poradniku bez zmian. Mnożniki dobrał agent, czekają na Karola (propozycja D-382, pytanie 309).
+- **Umiejętności:** przeciąganie na sloty w CatCraftii już działało. Doszły świecące sloty w trakcie przeciągania i podwójne kliknięcie, które zakłada albo zdejmuje. W Blocky Paws przeciągania umiejętności nie ma, więc uwaga mogła dotyczyć tamtej gry.
+- **Sprawdzone w Play:** kuźnia 17 z 17, biżuteria 12 z 12, umiejętności 14 z 14 na komputerze i 14 z 14 na symulowanym telefonie. W próbie biżuterii poprawione dwa stare oczekiwania (stała cena 15 i „Coming soon” przy Górach).
+- **Gra nieopublikowana.** Prawdziwy telefon niesprawdzony.
+- **Dla Pawła:** zmienione zostały paczki kuźni i biżuterii oraz zakładka SKILLS. Nowe ustawienie to `mnoznikRolki` w `swiat/kuznia/ustawienia.json`.
+- **Pliki:** `swiat/kuznia/`, `swiat/bizuteria/`, `src/client/ZakladkaUmiejetnosci.luau`, `tools/studio/proba_dotyku_umiejetnosci.py`, `tools/studio/dotyk_telefon.py`, [[Biżuteria — szkatułki, lista i łączenie duplikatów]], [[Zakładka umiejętności w drzewku (propozycja)]], [[Rejestr decyzji]], [[Pytania otwarte]], [[Zadania]].
+
+## 2027-01-02 17:55 · Claude Code u Karola (marketing: film z jajkiem zdjęty)
+- **Od Karola (czat, 2.01):** „Tak zdejmij”. „What is inside this egg” nie wyjdzie jutro o 15:00 na Instagramie i nie ma go na liście na TikToka. Plik zostaje.
+- **Plan Instagrama na 3.01:** odcinek 5 gry Pawła (12:00 i 12:15), odcinek 6 (18:00, 18:15, 18:30), Day 5 o 20:00, jeśli kod będzie działał w opublikowanej grze.
+- **TikTok:** w panelu dopisane dwa filmy, które już tam są: Day 4 i część 2 odcinka 3.
+
+## 2027-01-02 17:50 · Claude Code u Karola (marketing: podziękowania to nie nicki)
+- **Poprawione przed wysłaniem:** narzędzie od komentarzy na Instagramie brało „tyyyyyy”, „yeaaa” i „Thxx” za nicki z Roblox i dopisywało je do kolejki. Cztery fałszywe wpisy usunięte z kolejki, nikt nie dostał złej odpowiedzi.
+- **Limit:** narzędzie wysyła najwyżej 120 odpowiedzi na dobę. Dzisiejszy limit skończył się o 12:09, kolejne odpowiedzi ruszą same po ok. 21:30.
+- **Liczby:** na TikToku dzień 4 serii „Day N” ma 246 wyświetleń po dobie, część 2 odcinka piłkarskiego 254, a pozostałe filmy z listy 77–109.
+- **Pliki:** `tools/marketing/komentarze.py`, `test_komentarze.py` (próba przechodzi).
 
 ## 2027-01-02 16:30 · Claude Code u Karola (CatCraftia: włącznik filmu otwarcia)
 - **Gotowe, dla graczy nadal wyłączone:** nowy gracz zobaczy film raz, zaraz po PLAY na wyborze postaci. Gracz z zapisaną postacią go nie zobaczy.

@@ -574,6 +574,15 @@ class TestUlepszania(unittest.TestCase):
         self.assertEqual(D["oceny"]["start"], OK["start"])
         for k in KR:
             self.assertEqual(D["oceny"]["kosztRolki"][k], OK["kosztRolki"][k])
+        self.assertEqual(D["oceny"]["mnoznikRolki"], OK["mnoznikRolki"])
+
+    def test_rolka_drozsza_dla_rzadszych(self):
+        """Karol 1.01.2027: „Im większe rarity w upgraderze tym droższe powinno być” — także u maga."""
+        M = D["oceny"]["mnoznikRolki"]
+        for pid, P in D["przedmioty"].items():
+            for k in KR:
+                self.assertEqual(L.kosztRolki(D, {"id": pid, "kraina": k}), D["oceny"]["kosztRolki"][k] * M[P["rzadkosc"]])
+        self.assertEqual([M[r] for r in D["rzadkosci"]["kolejnosc"]], sorted(set(M.values())))
 
     def test_plan(self):
         ok, pl = L.planUlepszenia(D, self.dane, "u1", "LUCK", "A")

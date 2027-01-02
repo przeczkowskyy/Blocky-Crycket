@@ -9,7 +9,7 @@ tags: [marketing, klipy, tiktok, trendy, formaty]
 > Serial sam nie niesie zasięgu. Profil gry „Fishing Deeper!” ma 5 dni i zebrał 4,85 mln wyświetleń czterema filmami, które powtarzają jeden pomysł: „jakie mam szczęście?”. W naszej grze to samo robi bęben w kuźni (0,5% szansy na Unique). Propozycja: codziennie jeden krótki film z gry, a serial jako dodatek raz w tygodniu. **Karol 27.12 przyjął próbę: pięć filmów w pięć dni (D-360).** O zasadzie na stałe zdecyduje po liczbach, 1 stycznia. Od 27.12 obok próby rusza codzienna seria „Day N of turning you into a cat” (D-362, [[Viral — co niesie filmy i nowa seria (propozycja)]]).
 
 > [!warning] Uwaga Karola (czat, 2.01.2027)
-> „Filmiki z 3 wilkami i z wykuwaniem unique są bez sensu i słabe.” Oba zdjęte z harmonogramu i z listy na TikToka. Nowych filmów tego typu nie robimy, dopóki Karol nie zdecyduje inaczej.
+> „Filmiki z 3 wilkami i z wykuwaniem unique są bez sensu i słabe.” Oba zdjęte z harmonogramu i z listy na TikToka. Tego samego dnia, po pytaniu agenta, Karol zdjął też „What is inside this egg” („Tak zdejmij”). Nowych filmów tego typu nie robimy, dopóki Karol nie zdecyduje inaczej.
 > - **Liczby mówią to samo:** na Instagramie filmy, w których widz szuka siebie (Day 2, 3 i 4), mają 36–58 polubień. „Pause to hatch your pet” ma 8, a „LV 7 vs LV 999” 4 (odczyt 2.01, 14:53).
 > - **Dlaczego (ocena agenta):** obcy człowiek nie wie, co to za hełm i dlaczego ma go cieszyć, a żart z wilkami potrzebuje znajomości odcinka 4. Nikt w tych filmach nie gra o nic, co dotyczy widza.
 > - **Pytanie przed każdym następnym filmem:** co ma z tego ktoś, kto nigdy nie słyszał o naszej grze?
@@ -69,7 +69,7 @@ Liczby w tytułach muszą być prawdziwe. W filmie 1 wynik Unique jest ustawiony
 | niedziela 27.12, ok. 21:00 | odcinek 4 serialu, My Grandma Is Level 99 (poza próbą) | gotowy, czeka na słowo Karola |
 | środa 30.12 (było 28.12) | LV 7 vs LV 999, same boss... | wysłany Karolowi |
 | czwartek 31.12, ok. 17:00 (było 29.12) | What does 0.5% look like... | wysłany Karolowi |
-| piątek 1.01 (było 30.12) | What is inside this egg... | wysłany Karolowi |
+| zdjęty (było 3.01) | What is inside this egg... | zdjęty przez Karola 2.01, niewrzucony |
 | sobota 2.01 (było 31.12) | 3 wolves vs my grandma...; sprawdzi, czy serialowi szkodzi obraz, czy długość | wysłany Karolowi |
 | poniedziałek 4.01 (było 1.01) | podsumowanie: który pomysł powtarzamy | agent |
 

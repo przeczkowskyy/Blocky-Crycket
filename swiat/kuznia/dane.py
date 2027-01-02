@@ -466,6 +466,12 @@ def oceny(U, krainy):
     for k in krainy:
         if G["kosztRolki"].get(k, 0) < 1 or int(G["kosztRolki"][k]) != G["kosztRolki"][k]:
             raise BladDanych("oceny.kosztRolki.%s: liczba całkowita ≥ 1" % k)
+    poprzedni = 1
+    for r in U["rzadkosci"]["kolejnosc"]:
+        m = G["mnoznikRolki"].get(r, 0)
+        if int(m) != m or m < poprzedni:
+            raise BladDanych("oceny.mnoznikRolki.%s: liczba całkowita ≥ 1 i nie mniejsza niż przy niższej rzadkości" % r)
+        poprzedni = m
     if G["start"] != "obecna" and G["start"] not in K:
         raise BladDanych("oceny.start: ocena z kolejnosc albo „obecna”")
     MC = G.get("mnoznikCiosu") or {o: 1 for o in K}
@@ -481,7 +487,9 @@ def oceny(U, krainy):
     return {"kolejnosc": list(K), "mnoznik": {o: G["mnoznik"][o] for o in K},
             "wagiWykucia": {o: G["wagiWykucia"][o] for o in K},
             "szansaAwansu": {o: G["szansaAwansu"][o] for o in K[:-1]},
-            "kosztRolki": {k: G["kosztRolki"][k] for k in krainy}, "start": G["start"], "celWydatku": G["celWydatku"],
+            "kosztRolki": {k: G["kosztRolki"][k] for k in krainy},
+            "mnoznikRolki": {r: G["mnoznikRolki"][r] for r in U["rzadkosci"]["kolejnosc"]},
+            "start": G["start"], "celWydatku": G["celWydatku"],
             "losoweStatystyki": bool(G.get("losoweStatystyki", False)),
             "mnoznikCiosu": {o: MC[o] for o in K}, "rozrzutBroni": {"min": RB["min"], "max": RB["max"]}}
 
@@ -544,7 +552,7 @@ FUNKCJE = {
     "zaloz": LK.zaloz, "zdejmij": LK.zdejmij, "mod": LK.mod,
     "planZaklecia": LK.plan_zaklecia, "losujZaklecie": LK.losuj_zaklecie, "zaklnij": LK.zaklnij,
     "szansaZaklecia": LK.szansa_zaklecia,
-    "planUlepszenia": LK.plan_ulepszenia, "ulepsz": LK.ulepsz,
+    "planUlepszenia": LK.plan_ulepszenia, "ulepsz": LK.ulepsz, "kosztRolki": LK.koszt_rolki,
     "indeksOceny": LK.indeks_oceny, "wartoscOceny": LK.wartosc_oceny, "ocenaZLosu": LK.ocena_z_losu,
     "ocenaStatystyki": LK.ocena_statystyki, "ocenyEgzemplarza": LK.oceny_egzemplarza,
     "nadajSet": LK.nadaj_set,   # D-333: legendarny set za Robuxy
@@ -769,6 +777,10 @@ def przypadki(D):
             dodaj("planUlepszenia", z1, e1["uid"], s, cel)
     for cel in D["oceny"]["kolejnosc"] + ["E", None, 7]:
         dodaj("planUlepszenia", z1, e1["uid"], s1, cel)
+    dodaj("planUlepszenia", z1, e1["uid"], s1, "SSS", True)      # poradnik: sama cena krainy
+    for i, r in enumerate(D["rzadkosci"]["kolejnosc"]):           # cena rolki wg rzadkości (Karol 1.01.2027)
+        for podst in (False, True):
+            dodaj("kosztRolki", {"kraina": D["kolejnoscKrain"][i % len(D["kolejnoscKrain"])], "rzadkosc": r}, podst)
     dodaj("planUlepszenia", z1, "K999", s1, "A")
     dodaj("planUlepszenia", z1, None, s1, "A")
     ostatnia = D["oceny"]["kolejnosc"][-1]

@@ -206,6 +206,9 @@ def main():
         assert odp("Btw game name?") == m.O_GRE and odp("Cicha_Mysz9") == m.NA_LISCIE and "You got my shirt" not in tekst
         assert odp("Me @burek") == m.CZY_NICK and "nick: Nocny_Kot3" in tekst
         assert "* Pijany" in tekst and tekst.count("Pijany") < 30, "długi komentarz ma być skrócony"
+        for dzieki in ("@osoba_x tyyyyyyy", "yeeaahhh", "yeaaa", "Thxx", "yaaaaay ty", "TYSM!!!"):
+            assert m.kandydaci(dzieki) == ([], []), "podziękowanie to nie nick: " + dzieki
+        assert m.SAMO_MNIE.fullmatch("Plz me") and not m.SAMO_MNIE.fullmatch("Plz Burek")
         assert tekst.index("ZROBIONY5 pls") < tekst.index("Burek"), "najpierw osoby, które już są w filmie"
         assert "NAJPIERW TO\n- „my number" in tekst and "Plllls" not in tekst and "thanks for" not in tekst
         kol = tekst.split("KOGO JESZCZE")[1]

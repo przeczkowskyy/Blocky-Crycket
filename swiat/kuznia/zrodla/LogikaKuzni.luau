@@ -36,7 +36,8 @@
 	Oceny statystyk (D-245, 7.12.2026): L.indeksOceny(D, ocena) · L.wartoscOceny(D, id, rzadkosc, kraina, statystyka,
 	  ocena, dodatkowa) · L.ocenaZLosu(D, los) · L.ocenaStatystyki(D, e, statystyka) · L.ocenyEgzemplarza(D, e)
 	L.rzutStatystyk(…) → { statystyki, oceny, dod? }
-	L.planUlepszenia(D, dane, uid, statystyka, cel) → true, { uid, stat, cel, obecna, kroki, szanse, szansa, kosztRolki,
+	L.kosztRolki(D, egzemplarz, podstawowa?) → Rybki za jedną rolkę (kraina × rzadkość; podstawowa = sama kraina)
+	L.planUlepszenia(D, dane, uid, statystyka, cel, podstawowa?) → true, { uid, stat, cel, obecna, kroki, szanse, szansa, kosztRolki,
 	  kosztMaks, teraz, potem } | false, powod · L.ulepsz(D, dane, plan, losy) → dane, sukces, przebieg
 	Sprzedaż (D-277): L.cenaSprzedazy(D, e) → Rybki · L.potwierdzSprzedaz(D, e) → bool
 	L.sprzedaz(D, dane, klasa, uidy, potwierdzam, broniKowala) → { dane, sprzedane, odmowy = { [uid] = powód }, suma }
@@ -1150,10 +1151,17 @@ end
 ------------------------------------------------------------------ ulepszanie ocen na kole (D-245, Paweł 7.12.2026)
 -- Gracz wybiera egzemplarz, statystykę i ocenę docelową (wyższą od obecnej). Losowanie idzie od oceny startowej
 -- (D.oceny.start: „F” albo „obecna”) po jednym stopniu: każda rolka ma szansę D.oceny.szansaAwansu[ocena] i kosztuje
--- kosztRolki[kraina] Rybek. Pierwsze pudło kończy próbę — przedmiot zostaje taki, jaki był (nic nie przepada poza
+-- L.kosztRolki Rybek. Pierwsze pudło kończy próbę — przedmiot zostaje taki, jaki był (nic nie przepada poza
 -- Rybkami). Komplet trafień daje ocenę docelową. Gracz musi mieć Rybki na wszystkie rolki (kosztMaks); płaci za te,
 -- które się odbyły.
-function L.planUlepszenia(D, dane, uid, stat, cel)
+-- Karol 1.01.2027 (uwagi z gry): „Im większe rarity w upgraderze tym droższe powinno być” — cena krainy ×
+-- D.oceny.mnoznikRolki[rzadkość]. podstawowa = true (poradnik: Rybki są odliczone na próby) → sama cena krainy.
+function L.kosztRolki(D, e, podstawowa)
+	local G = D.oceny
+	return G.kosztRolki[e.kraina] * (if podstawowa == true then 1 else G.mnoznikRolki[e.rzadkosc])
+end
+
+function L.planUlepszenia(D, dane, uid, stat, cel, podstawowa)
 	local G = D.oceny
 	if type(uid) ~= "string" then
 		return false, "nie_masz"
@@ -1186,7 +1194,7 @@ function L.planUlepszenia(D, dane, uid, stat, cel)
 		szanse[#szanse + 1] = G.szansaAwansu[o]
 		laczna = laczna * G.szansaAwansu[o]
 	end
-	local rolka = G.kosztRolki[e.kraina]
+	local rolka = L.kosztRolki(D, e, podstawowa)
 	local teraz = e.statystyki[stat]
 	local potem = L.wartoscOceny(D, e.id, e.rzadkosc, e.kraina, stat, cel, jestDodatkowa(D, e, stat), e.bazy)
 	if potem < teraz then

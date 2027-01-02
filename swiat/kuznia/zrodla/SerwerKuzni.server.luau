@@ -837,14 +837,20 @@ end
 -- Kolejność: plan → gracz ma Rybki na wszystkie rolki → przebieg z Random serwera (jeszcze nikomu nie pokazany) →
 -- Rybki za rolki, które się odbyły → zapis → Modyfikatory, gdy egzemplarz był założony. Nieudana płatność = odmowa
 -- i przebieg przepada.
-local function planyUlepszenia(st, e)
+-- Cena rolki zależy od rzadkości (Karol 1.01.2027); w poradniku zostaje sama cena krainy, bo gracz ma Rybki odliczone
+-- na próby, a pierwsze wykucie bywa Epic albo lepsze
+local function cenaPodstawowa(gracz)
+	return gracz:GetAttribute("PoradnikTrwa") == true
+end
+
+local function planyUlepszenia(st, e, podstawowa)
 	local wynik = {}
 	for _, s in D.statystyki do
 		if e.statystyki[s] ~= nil then
 			local obecna = L.ocenaStatystyki(D, e, s)
 			local cele = {}
 			for _, o in D.oceny.kolejnosc do
-				local ok, pl = L.planUlepszenia(D, st.dane, e.uid, s, o)
+				local ok, pl = L.planUlepszenia(D, st.dane, e.uid, s, o, podstawowa)
 				if ok then
 					table.insert(cele, { ocena = o, szansa = pl.szansa, rolek = #pl.kroki, kosztMaks = pl.kosztMaks,
 						potem = pl.potem, kroki = pl.kroki, szanse = pl.szanse })
@@ -858,7 +864,7 @@ end
 
 local nrUlepszenia = 0
 local function ulepsz(gracz, st, uid, stat, cel, ziarno)
-	local ok, pl = L.planUlepszenia(D, st.dane, uid, stat, cel)
+	local ok, pl = L.planUlepszenia(D, st.dane, uid, stat, cel, cenaPodstawowa(gracz))
 	if not ok then
 		return odmowa(pl)
 	end
@@ -1154,9 +1160,10 @@ local function prosba(gracz, akcja, a, b, c)
 		if not e then
 			return odmowa("nie_masz")
 		end
-		return { ok = true, uid = a, przedmiot = widokEgzemplarza(st, e), statystyki = planyUlepszenia(st, e),
+		local podst = cenaPodstawowa(gracz)
+		return { ok = true, uid = a, przedmiot = widokEgzemplarza(st, e), statystyki = planyUlepszenia(st, e, podst),
 			rybki = liczbaAtrybutu(gracz, S.atrybutZlota, 0), oceny = D.oceny.kolejnosc, szanse = D.oceny.szansaAwansu,
-			kosztRolki = D.oceny.kosztRolki[e.kraina], start = D.oceny.start }
+			kosztRolki = L.kosztRolki(D, e, podst), start = D.oceny.start }
 	elseif akcja == "ulepsz" then
 		if not napisOk(a, 16) then
 			return odmowa("nie_masz")

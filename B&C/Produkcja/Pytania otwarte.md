@@ -3277,3 +3277,14 @@ Gra: wspolne
 
 Szczegóły: mieszanie języków na jednym koncie myli widzów, więc polskie filmy potrzebują własnego miejsca. Koszt (a) to drugie konto do prowadzenia. Teksty i scenariusz są w [[TikTok CatCraftia — profil i pierwszy film (propozycja)]]. Zmienię zdanie, jeśli po pięciu filmach polskie konto będzie miało mniej wyświetleń niż konto studia.
 **Odpowiedź:**
+
+## 309. Karol: ceny ulepszania według rzadkości — takie?
+- W szkicu gry jedna rolka w Lesie kosztuje 15 Rybek przy zwykłej rzeczy, 30 przy Rare, 60 przy Epic, 120 przy Legendary i 180 przy Unique.
+- (a) zostają — poleca agent
+- (b) łagodniej: 15, 20, 30, 45 i 60
+- (c) ostrzej: Unique za 300
+Gra: bc
+
+Szczegóły: w dalszych krainach ceny rosną tak samo, w Górach od 180 do 2160 Rybek. Rolka Unique to zarobek z ok. trzech walk. W poradniku nic się nie zmienia.
+Rozstrzyga: D-382
+**Odpowiedź:**

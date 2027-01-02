@@ -69,7 +69,7 @@ class Telefon:
     def zmierz(self, x, y):
         self.dotknij(x, y)
         t = self.lu('local t=_G.ProbaDotyk return t and (t[1].." "..t[2].." "..t[3]) or ""').split()
-        self.punkt("dotyk dochodzi jako Touch", len(t) == 3 and t[0] == "Touch", t)
+        self.punkt("dotyk dochodzi jako Touch" if self.urzadzenie else "myszka dochodzi", len(t) == 3 and (t[0] == "Touch") == bool(self.urzadzenie), t)
         self.dx = round(x - float(t[1])) if len(t) == 3 else 0
 
     def otworz(self, przycisk):
@@ -83,8 +83,9 @@ class Telefon:
         try:
             if "Current Studio Mode: Edit" not in self.call("get_studio_state")["text"]:
                 raise SystemExit("Studio nie jest w trybie Edit — przerywam")
-            self.lu('local s=game:GetService("StudioDeviceSimulatorService") s:SetDeviceAsync("%s") task.wait(.3) '
-                    's:SetOrientationAsync(Enum.ScreenOrientation.LandscapeLeft) task.wait(.4) return "ok"' % self.urzadzenie, "Edit")
+            if self.urzadzenie:  # None = zwykłe okno komputera i myszka
+                self.lu('local s=game:GetService("StudioDeviceSimulatorService") s:SetDeviceAsync("%s") task.wait(.3) '
+                        's:SetOrientationAsync(Enum.ScreenOrientation.LandscapeLeft) task.wait(.4) return "ok"' % self.urzadzenie, "Edit")
             self.gra = True
             self.call("start_stop_play", {"is_start": True})
             for _ in range(60):
