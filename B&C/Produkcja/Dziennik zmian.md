@@ -6,6 +6,13 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2027-01-02 20:15 · Claude Code u Pawła (TikTok: odcinek 3 „Ktoś zjada nam dom”)
+- **Od Pawła (czat, 2.01):** „przygotuj lore jescze jednego filmiku”, a po scenariuszu „dobra dawaj budujmy to”.
+- **Zbudowany cały film, 35,5 s:** miasteczko w kapuście, którą ktoś nocami zjada. Winę dostaje Papa Fritas, a zjada Patryk. Na końcu okazuje się, że jest większy Patryk.
+- **Ten sam lektor, piosenka i okrzyk** co w odcinkach 1 i 2, do tego zapas z naszymi dźwiękami. Koszt lektora: ok. 1,1 kredytu.
+- **Film czeka na ocenę Pawła.** Nie był publikowany. Gra i Studio bez zmian.
+- **Pliki:** `swiat/film_patryk/czasy4.py`, `film4.py`, `lektor4.py`, `montaz4.py`, [[TikTok CatCraftia — profil i pierwszy film (propozycja)]].
+
 ## 2027-01-02 19:22 · Claude Code u Karola (CatCraftia: kolory zakładek i drobiazgi w oknach)
 - **Od Karola (uwagi z gry, 1.01):** „Kolory zakładek” i „Tekstury są pobugowane niektóre”.
 - **Ekwipunek:** boczne zakładki miały stałe kolory (broń żółta, pancerz niebieski, biżuteria różowa, reszta szara), więc broń zawsze wyglądała na wybraną. Teraz wybrana jest żółta, a pozostałe niebieskie, jak w innych oknach. Sześć grafik złożyłem z istniejących, bez kosztu.

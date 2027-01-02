@@ -93,6 +93,29 @@ Przypięty komentarz: „Co TY byś ulepszył do +11?”.
 - **+9 to żart z filmu, nie zasada gry:** kowal w grze podnosi oceny statystyk od F do SSS, plusów nie ma. Opis i komentarze nie obiecują ulepszania do +9 ani wyżej.
 - **Dźwięki:** te same co w odcinku 1. Jeśli TikTok go wyciszy, seria dostaje nasze zamienniki.
 
+### Odcinek 3: „Ktoś zjada nam dom” (ok. 35 s)
+Dalszy ciąg zakończenia odcinka 2: miasteczko mieszka w kapuście i ktoś ją zjada. Scenariusz przyjęty przez Pawła 2.01 („dobra dawaj budujmy to”). Pełny film zbudowany 2.01, czeka na jego ocenę.
+
+| Obraz | Lektor |
+|---|---|
+| wnętrze kapusty z wielką dziurą, za dziurą widać uszy | W tym miasteczku mieszkamy w kapuście. I ktoś ją w nocy zjada. |
+| trzy razy CHRUP: ściana za kowalem, dach nad kowalem, pół łóżka z Markiem (zostaje szlafmyca) | W poniedziałek zniknęła ściana. We wtorek dach. W środę Marek. |
+| tłum z widłami, z tyłu Patryk z pełnymi policzkami | Zwołaliśmy zebranie. Patryk nie powiedział nic. |
+| kopniak w drzwi, Papa Fritas wchodzi tanecznie | PIOSENKA, która nagle staje |
+| widły dookoła, kot odgryza mu frytkę | Papa Fritas był nowy. I podejrzanie chrupiący. |
+| deska nad frytkownicą, plusk, fontanna frytek | Więc był winny. |
+| noc, wszyscy jedzą frytki, coś chrupie | Tej nocy znowu coś chrupało. |
+| kot z lampą, przyłapany Patryk, pół domu nie ma | PATRYYYK! |
+| Patryk przełyka, oczy mu się żarzą | Patryk nie przeprosił. |
+| ostatni gryz, ściana pada, za nią wielkie oczy | cisza, huk |
+| mały Patryk i Patryk wielki jak góra żują w tym samym rytmie | W tym miasteczku każdy Patryk ma większego Patryka. |
+| paszcza łyka kamerę; pole kapust, piosenka gra z brzucha, za olbrzymem wschodzi jeszcze większy Patryk, logo | CHRUP |
+
+Przypięty komentarz: „Kto był winny: Patryk czy ten większy Patryk?”.
+
+- **Pliki:** `czasy4.py` (ujęcia i kwestie), `film4.py` (klatki), `lektor4.py` (cięcie lektora), `montaz4.py` (napisy, dźwięk, okładka). Marek to mroczny elf z gry, kowal i koty też są z gry. Frytkownica, łóżko, drzwi i ogryzki ścian to nowe bryły.
+- **Dwie wersje:** z oryginalnymi dźwiękami od Pawła i zapas z naszą piosenką oraz okrzykiem.
+
 ### Pomysły na dalsze odcinki (niezaakceptowane)
 - **„Skąd są frytki”:** Patryk sprzedaje frytki „Papa Fritas, duży”.
 - **„Zdrajca”:** kot sprzedaje kapustkę za legendarny miecz i sam zostaje kapustką.
