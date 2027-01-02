@@ -6,6 +6,13 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2027-01-02 12:55 · Claude Code u Karola (CatCraftia: uwagi graczy i kody — start prac)
+- **Od Karola (czat, 2.01):** lista uwag graczy oraz prośba o nowy poradnik: film po wyborze postaci, prowadzenie za rękę, więcej mechanik, ale krótko.
+- **Znaleziony błąd:** z potworów wypada tylko 7 leśnych przedmiotów na klasę. Gdy gracz już ma dany przedmiot, karta wygranej go pokazuje, a w EQ nic nie przybywa. W naprawie.
+- **W budowie (jeszcze nie w grze):** kody z filmów, CLAIM ALL w questach, czas do rzutu nad mistrzem gier, przycisk przy bramie, głośnik w walce, opisy petów przy jajku.
+- **Propozycja (czeka na decyzję):** [[Poradnik v3 — film i prowadzenie za rękę (propozycja)]], pytanie 307.
+- **Pliki:** nowa notatka, [[Pytania otwarte]], [[Zadania]].
+
 ## 2027-01-02 12:32 · Claude Code u Karola (marketing: seria „100 miejsc” przyjęta, pierwszy film w budowie)
 - **Od Karola (czat, 2.01):** „Leć z tą serią. Może połączymy ją z zamienianiem graczy w koty?”. Zapisane jako D-379.
 - **Jedna seria:** koty widzów śpią na placu ze 100 miejscami. Kto wpisze w grze kod z filmu, tego kot budzi się w następnym odcinku.

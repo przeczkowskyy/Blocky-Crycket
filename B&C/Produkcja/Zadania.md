@@ -7,6 +7,17 @@ tags: [produkcja, zadania]
 > Format: `- [ ] Zadanie — kontekst · #priorytet`. Ukończone przenoś do sekcji „Zrobione” z datą.
 
 ## 🔥 Teraz (Sprint 1 — fundament Fazy 1)
+- [ ] **CatCraftia: uwagi graczy z 1.01 i kody z filmów (2.01.2027)** · agent Karola · #wysoki · #gra/bc
+  - [ ] Przedmiot z potwora, który gracz już ma, nie pojawia się w EQ (rośnie niewidoczny zapas) — zamiana na Rybki widoczna na karcie wygranej · #wysoki · #gra/bc
+  - [ ] Kody: lista poza repozytorium, kod z poradnika wypłacany po jego końcu, numer 1–100 z tabliczką, licznik użyć · #wysoki · #gra/bc
+  - [ ] CLAIM ALL w questach · #gra/bc
+  - [ ] Czas do darmowego rzutu widoczny nad mistrzem gier · #gra/bc
+  - [ ] Przycisk przeniesienia do Lasu przy otwartej bramie znika · #gra/bc
+  - [ ] Głośnik znika z walki, głośność zostaje w opcjach · #gra/bc
+  - [ ] Opisy petów przy jajku · #gra/bc
+  - [ ] Nowy poradnik: film i pięć kroków — czeka na odpowiedź (pytanie 307) · #wysoki · #gra/bc
+  - [ ] Do doprecyzowania z Karolem: mniejsze UI w walce, napis FIGHT, kolory zakładek, popsute tekstury (które), obniżka cen (jakich), szczegóły krain · #gra/bc
+  - [ ] Do ustalenia, której gry dotyczą: przeciąganie umiejętności, droższe ulepszanie rzadszych przedmiotów, bossy i potwory biją za słabo · #gra/wspolne
 - [ ] **CatCraftia: lista 11 poprawek Pawła i pojedynki (1.01.2027)** · agent Pawła · #wysoki · #gra/bc
   - [x] Przewijana lista petów, zamknięte przejście za portalem, nick i poziom nad graczem, portrety pięciu potworów Gór — w Studio, sprawdzone w Play · #gra/bc · ✅ 2027-01-01
   - [x] Pojedynki, tablica honoru i ranking tygodnia (D-373) — w Studio, sprawdzone na własnym odbiciu · #gra/bc · ✅ 2027-01-01
