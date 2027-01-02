@@ -114,6 +114,25 @@ def main():
         m.ig._zapisz(m.STAN, {"zgoda": [c]})
         m.dziala(raz=True)
         assert len(S["filmy"]) == 3 and panel[-1] == (c, "https://www.instagram.com/reel/m2/"), panel
+        # „stop” człowieka, gdy film jest już wgrany i czeka na godzinę: nie wychodzi, a zmiana zgód nie ginie przy zapisie
+        zwykle = m.czekaj
+        for jak in ("zgoda", "termin"):
+            g, h = klip("g" + jak, 0, "Cofnięty " + jak), klip("h" + jak, 90000, "Jutro")
+            m.ig._zapisz(m.STAN, {"zgoda": [g, h]})
+            film, stary, ile = m.klipy()[g], m.ig._czytaj(m.STAN, {}), len(S["filmy"])
+
+            def cofnij(s, jak=jak, h=h):
+                if jak == "zgoda":
+                    m.ig._zapisz(m.STAN, {"zgoda": [h]})
+                else:
+                    klip("gtermin", 0, "Cofnięty termin", termin=None)
+                time.sleep(0.05)
+            m.czekaj = cofnij
+            m.zrob(film, time.time() + 1, stary)
+            m.czekaj = zwykle
+            assert len(S["filmy"]) == ile and panel[-1][0] == c, "wyszedł mimo cofnięcia: " + jak
+        m.zapisz({"zgoda": [c, e], "bledy": {"x": 1}})
+        assert m.ig._czytaj(m.STAN, {}) == {"zgoda": ["klip-gtermin", "klip-htermin"], "bledy": {"x": 1}}, "zapis cofnął zmianę zgód"
         open(m.STOP, "w").close()
         assert m.dziala().startswith("zatrzymane")
         zam = m.ig.zamek(m.ZAMEK)
