@@ -10,7 +10,10 @@ Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i n
 - **Od Pawła (czat, 2.01):** „muisimy zaporjektowac lepsze thunbaile takie ktore pokaza co gracz bedzie robil w naszej grze”.
 - **Dlaczego:** z reklamy na stronę gry weszło 498 osób, a zagrało 47. Siedem z ośmiu obecnych obrazków to zrzuty z gry bez wyjaśnienia, co się robi. Czy to one odstraszają, nie wiemy.
 - **Gotowe do oceny, sześć obrazków:** FIGHT → FORGE → LEVEL UP (okładka), FIGHT MONSTERS, FORGE YOUR GEAR, UPGRADE TO SSS, HATCH PETS, BEAT THE BOSS. Modele, areny i ikony z gry, 0 kredytów.
-- **Nic nie jest wgrane na stronę gry.** Czeka na „tak”.
+- **Paweł przyjął (czat, 2.01):** „to dawaj zmien nasze akutalne thunbiale na te sa zajebiste”.
+- **Jeszcze niewgrane.** Roblox odmawia agentowi zapisu w zasobach grupy (sprawdzone dwa razy: wgranie obrazka i zmiana listy). Wgrywa Paweł na stronie dla twórców. Strona gry jest bez zmian.
+- **Liczby przed zmianą (2.01, ok. 19:30):** 171 wejść, 7 łapek w górę i 3 w dół, 4 osoby w ulubionych.
+- **Kopia starych obrazków i ich numery:** `assets/makiety/miniatura/strona_v1_kopia/`. Na liście jest też film z rozgrywki, zatwierdzony; zostaje.
 - **Pliki:** `assets/makiety/miniatura/strona_v2/` (podgląd: `_plansza.jpg`), `swiat/miniatury_strony/`, [[Zadania]].
 
 ## 2027-01-02 19:00 · Claude Code u Pawła (TikTok CatCraftii: odcinek 2 „Nigdy powyżej +9”)

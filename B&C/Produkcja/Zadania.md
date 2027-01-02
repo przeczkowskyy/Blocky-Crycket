@@ -9,8 +9,9 @@ tags: [produkcja, zadania]
 ## 🔥 Teraz (Sprint 1 — fundament Fazy 1)
 - [ ] **CatCraftia: nowe miniatury strony gry (2.01.2027)** · #gra/bc
   - [x] Sześć obrazków „co robi gracz” do oceny: `assets/makiety/miniatura/strona_v2/` · agent Pawła · #gra/bc · ✅ 2027-01-02
-  - [ ] Paweł albo Karol: ocena i „tak” na wgranie · #gra/bc
-  - [ ] Wgranie na stronę gry w miejsce obecnych obrazków 2–8, zapis liczb przed zmianą i po tygodniu · #gra/bc
+  - [x] Ocena: Paweł przyjął wszystkie sześć („sa zajebiste”) · #gra/bc · ✅ 2027-01-02
+  - [ ] **Paweł:** wgrać sześć obrazków i usunąć siedem zrzutów na stronie dla twórców (agent nie ma zapisu w grupie); film i „LVL 1 → LVL 999” zostają · #gra/bc
+  - [ ] Agent: sprawdzić stronę po wgraniu, a 9.01 porównać liczby (przed zmianą: 171 wejść, 7 łapek w górę, 3 w dół) · #gra/bc
 - [ ] **CatCraftia: uwagi graczy z 1.01 i kody z filmów (2.01.2027)** · agent Karola · #wysoki · #gra/bc
   - [x] Film po wyborze postaci, wersja 1 do obejrzenia (20 s, w Studio, wyłączony dla graczy) · agent Karola · #gra/bc · ✅ 2027-01-02
   - [x] Film po wyborze postaci, wersja 2: kinowa, w świecie komiksu „Zero to Hero”, bez walk i mechanik (Karol 2.01: „Intro musi być bardziej kinowe”) — 34 s z lektorem i muzyką, w Studio, wyłączona dla graczy · agent Karola · #gra/bc · ✅ 2027-01-02
