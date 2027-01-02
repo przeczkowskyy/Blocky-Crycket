@@ -6,6 +6,11 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2027-01-02 17:55 · Claude Code u Karola (marketing: film z jajkiem zdjęty)
+- **Od Karola (czat, 2.01):** „Tak zdejmij”. „What is inside this egg” nie wyjdzie jutro o 15:00 na Instagramie i nie ma go na liście na TikToka. Plik zostaje.
+- **Plan Instagrama na 3.01:** odcinek 5 gry Pawła (12:00 i 12:15), odcinek 6 (18:00, 18:15, 18:30), Day 5 o 20:00, jeśli kod będzie działał w opublikowanej grze.
+- **TikTok:** w panelu dopisane dwa filmy, które już tam są: Day 4 i część 2 odcinka 3.
+
 ## 2027-01-02 17:50 · Claude Code u Karola (marketing: podziękowania to nie nicki)
 - **Poprawione przed wysłaniem:** narzędzie od komentarzy na Instagramie brało „tyyyyyy”, „yeaaa” i „Thxx” za nicki z Roblox i dopisywało je do kolejki. Cztery fałszywe wpisy usunięte z kolejki, nikt nie dostał złej odpowiedzi.
 - **Limit:** narzędzie wysyła najwyżej 120 odpowiedzi na dobę. Dzisiejszy limit skończył się o 12:09, kolejne odpowiedzi ruszą same po ok. 21:30.
