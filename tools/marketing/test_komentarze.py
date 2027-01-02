@@ -214,6 +214,16 @@ def main():
         assert m.jedno_czytanie()[1] == 0, "drugie czytanie widzi stare jako nowe"
         assert not PYTANIA, "drugi raz pyta Roblox o te same nicki"
         probuj_odpowiadac(m)
+        # film w budowie: osób z jego listy nie uznajemy za zrobione, dopóki leży znacznik
+        folder = os.path.join(m.NICKI, "dzien9")
+        os.makedirs(folder, exist_ok=True)
+        with open(os.path.join(folder, "osoby.json"), "w", encoding="utf-8") as f:
+            f.write('[{"nick": "Burek"}]')
+        znacznik = os.path.join(folder, m.NIEWYDANY)
+        open(znacznik, "w").close()
+        assert "burek" not in m.zrobieni(), "film bez premiery liczy się jak wydany"
+        os.remove(znacznik)
+        assert m.zrobieni()["burek"] == "9"
     print("PRÓBA: wszystko dobrze")
 
 

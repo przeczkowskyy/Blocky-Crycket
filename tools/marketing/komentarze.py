@@ -299,10 +299,15 @@ def konta_roblox(nicki, pamiec):
     return wynik
 
 
+NIEWYDANY = "NIEWYDANY.txt"  # taki plik w folderze dnia = film jeszcze nie jest opublikowany
+
+
 def zrobieni():
     """Nick małymi literami → numer dnia serii, z prywatnych list osób."""
     w = {}
     for p in glob.glob(os.path.join(NICKI, "dzien*", "osoby.json")):
+        if os.path.exists(os.path.join(os.path.dirname(p), NIEWYDANY)):
+            continue  # film jest w budowie: nikomu nie piszemy „You're in Day N”, dopóki nie wyjdzie
         dzien = re.search(r"dzien(\d+)", p).group(1)
         for o in re.findall(r'"nick"\s*:\s*"([^"]+)"', open(p, encoding="utf-8").read()):
             w[o.lower()] = dzien

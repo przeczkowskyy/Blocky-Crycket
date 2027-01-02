@@ -33,7 +33,14 @@ end
 -- wspólne zdjęcie wszystkich dotychczasowych kotów (szablony Awatar_w01, … = osoby z poprzednich dni, wdroz.py --dawni):
 -- tłum potrzebuje dłuższego ujęcia, żeby każdy znalazł swojego
 U.tlum = RS.FilmAktorzy:FindFirstChild("Awatar_w01") ~= nil
-U.czasy = { U.podzial, U.koniec - U.podzial, if U.tlum then 6.0 else 4.2, 1.6 }
+-- 11 osób bez poprawki (Day 5): jedno lądowanie więcej
+if not U.poprawka and RS.FilmAktorzy:FindFirstChild("Awatar_d11") then
+	table.insert(U.lad, 14.1)
+	U.koniec = 15.3
+end
+-- „100 miejsc” (D-379): ponad 60 kotów = wielkie schody, na których wszyscy śpią; 3 = zakończenie, 4 = okładka, 5 = początek
+U.plac = RS.FilmAktorzy:FindFirstChild("Awatar_w61") ~= nil
+U.czasy = { U.podzial, U.koniec - U.podzial, if U.plac then 8.8 elseif U.tlum then 6.0 else 4.2, 1.6, 3.4 }
 
 local sin, cos, rad, clamp, floor = math.sin, math.cos, math.rad, math.clamp, math.floor
 local V, CF, ANG = Vector3.new, CFrame.new, CFrame.Angles
@@ -182,6 +189,14 @@ function GAGI.taniec(s, d)
 	local tada = back(clamp((d - 0.88) / 0.16, 0, 1), 1.3)
 	return { UpperTorso = { -5 * tada, 0, 0 }, Head = { 6 * tada, 0, 8 * tada }, RightUpperArm = { 0, 0, 40 * lec + 72 * tada }, LeftUpperArm = { 0, 0, -40 * lec - 72 * tada },
 		Tail = { 24 * tada, 0, 0 } }, 0.7 * lec, H.mruganie(d, { 1.15 }), 1.15, 0.5 * tada, 0
+end
+
+-- „Evil Larry”: kamienna twarz, powoli nachyla się prosto do kamery i patrzy bez mrugnięcia
+function GAGI.larry(s, d)
+	local u = g(przedz(d, 0.42, 1.0))
+	s.naprzod = 2.1 * u
+	return { UpperTorso = { -13 * u, 0, 0 }, Head = { 9 * u, 0, 5 * u }, RightUpperArm = { -16 * u, 0, 4 }, LeftUpperArm = { -16 * u, 0, -4 },
+		LeftEar = { 0, 0, 12 * u }, RightEar = { 0, 0, -12 * u }, Tail = { 30 * u, 0, 0 } }, 0, 0.34 * u, 1.22, 0, 0
 end
 
 -- poprawiona koszulka: spojrzenie na pierś i dumne „ta-da” z łapami na boki, żeby było widać nadruk
@@ -396,14 +411,15 @@ local function klatkaOsoby(s: any, t: number)
 		Z.schowaj(s.przed or s.aw)
 		s.lab.TextColor3 = ZOLTY
 		local st = s.st
-		st.obrot, st.lezy, st.bokiem = 0, 0, 0
+		st.obrot, st.lezy, st.bokiem, st.naprzod = 0, 0, 0, 0
 		local p = Z.postac(s.id)
 		local pz, h, zam, sk, o, j = (GAGI[p.gag or "kiwa"] or GAGI.kiwa)(st, d)
 		local h0, pp = K.podskok(d, 0.05, 0.42)
 		local kat = rad(st.obrot)
 		local pr = CFrame.Angles(0, kat, 0) * q.przod
 		s.kb.podpora = st.lezy <= 0.001 and math.abs(st.bokiem) <= 0.001 and h0 + h <= 0.001
-		s.kb:ustaw(s.vp, s.vp + pr, h0 + h)
+		local pn = s.vp + q.przod * st.naprzod
+		s.kb:ustaw(pn, pn + pr, h0 + h)
 		s.kb:poza(A.dodaj(H.zycieKota(t + s.i * 0.7, 1 - st.lezy), pp, pz))
 		polozony(s.kb, st.lezy)
 		naBoku(s.kb, st.bokiem)
@@ -584,6 +600,237 @@ zrob[2] = function()
 	return poGlowach(U.podzial, U.czasy[2])
 end
 
+-- ===== schody ze śpiącymi kotami (ponad 60 osób) =====
+U.s = { kolumn = 7, odst = 2.76, stopien = 1.9, glab = 2.15, podpis = 2.6, z = -3.2, ja = 1.95, kolega = -0.95, przod = 3.6 }
+-- zamknięte powieki: kreska w miejscu oka, na ciemnym futrze jasna; zwraca przełącznik (true = śpi)
+local function powieki(k: any): (boolean) -> ()
+	local gl = k:czesc("Head") :: BasePart
+	local c = gl.Color
+	local kolor = if c.R * 0.3 + c.G * 0.59 + c.B * 0.11 < 0.36 then "E9E4F0" else "2B1B14"
+	local kreski, oczy = {}, {}
+	for _, d in k.model:GetDescendants() do
+		if d:IsA("BasePart") and (string.sub(d.Name, 1, 3) == "Oko" or string.sub(d.Name, 1, 5) == "Blysk" or string.sub(d.Name, 1, 7) == "Zrenica"
+			or string.sub(d.Name, 1, 8) == "Teczowka") then
+			table.insert(oczy, { d = d, t = d.Transparency })
+			if string.sub(d.Name, 1, 9) == "Oko obrys" then
+				-- bryła oka jest obrócona, więc kreskę mierzę w układzie głowy
+				local w0 = gl.CFrame:ToObjectSpace(d.CFrame)
+				local function os(x: number, y: number, z: number): number
+					return math.abs(x) * d.Size.X + math.abs(y) * d.Size.Y + math.abs(z) * d.Size.Z
+				end
+				local szer = os(w0.XVector.X, w0.YVector.X, w0.ZVector.X)
+				local gl2 = os(w0.XVector.Z, w0.YVector.Z, w0.ZVector.Z)
+				local b = H.blok(k.model, "Powieka", V(szer * 1.05, 0.09, gl2 + 0.03), gl.CFrame * CF(w0.Position - V(0, 0.06, 0)), kolor, Enum.Material.SmoothPlastic)
+				b.Anchored, b.Massless, b.CastShadow = false, true, false
+				local w = Instance.new("Weld")
+				w.Part0, w.Part1, w.C0 = gl, b, gl.CFrame:ToObjectSpace(b.CFrame)
+				w.Parent = b
+				table.insert(kreski, b)
+			end
+		end
+	end
+	return function(spi: boolean)
+		for _, o in oczy do
+			o.d.Transparency = if spi then 1 else o.t
+		end
+		for _, b in kreski do
+			b.Transparency = if spi then 0 else 1
+		end
+	end
+end
+local function schody(): any
+	local q = U.s
+	local gr = H.grunt(P.walka + V(0, 0, q.z))
+	-- dzisiejsze koty na dole z przodu (dopiero co je było widać), wyżej wszyscy poprzedni i kolejka
+	local wszyscy = osoby("w")
+	for _, id in osoby() do
+		table.insert(wszyscy, id)
+	end
+	local N = #wszyscy
+	local rzedow = math.ceil(N / q.kolumn)
+	local szer = q.kolumn * q.odst + 0.5
+	-- drzewa, płoty i kwiatki w bryle schodów i między nimi a kamerą
+	chowaj(gr + V(0, 13, -rzedow * q.glab / 2), V(szer + 5, 30, rzedow * q.glab + 5), 0.25)
+	chowaj(gr + V(0, 14, 18), V(szer + 8, 30, 34), 0.9)
+	chowaj(gr + V(0, 2, 5), V(14, 5, 8), 0.25)
+	chowaj(gr + V(0, 6, -3), V(szer + 11, 13, 15), 0.1) -- latarnie, lampiony i trawa przy samych schodach
+	for rz = 1, rzedow do
+		local wys = rz * q.stopien
+		local z = -(rz - 1) * q.glab
+		H.blok(A.scena(), "Trybuna", V(szer, wys - 0.3, q.glab), CF(gr + V(0, (wys - 0.3) / 2, z)), if rz % 2 == 0 then "C98A50" else "B97A44", Enum.Material.SmoothPlastic)
+		H.blok(A.scena(), "Trybuna", V(szer + 0.3, 0.3, q.glab + 0.14), CF(gr + V(0, wys - 0.15, z + 0.07)), "F0C489", Enum.Material.SmoothPlastic)
+	end
+	local koty = {}
+	for i, id in wszyscy do
+		local rz = rzedow - (i - 1) // q.kolumn
+		local wRzedzie = if rz == 1 then N - (rzedow - 1) * q.kolumn else q.kolumn
+		local k = (i - 1) % q.kolumn + 1
+		local poz = V(gr.X + (k - (wRzedzie + 1) / 2) * q.odst, gr.Y + rz * q.stopien, gr.Z - (rz - 1) * q.glab)
+		local kb = Z.kot(id, poz, poz + V(0, 0, 1))
+		-- w tłumie bez skrzydeł i rzeczy na plecach: wchodziłyby w sąsiada
+		for _, x in kb.model:GetChildren() do
+			local w = x.Name == "Dodatek" and x:FindFirstChildOfClass("Weld")
+			if w and w.Part0 ~= kb:czesc("Head") then
+				x:Destroy()
+			end
+		end
+		powieki(kb)(true)
+		local o: any = { k = kb, p = poz, i = i, rz = rz, kol = k, buzia = Z.buzia(kb) }
+		H.tabliczka(kb:czesc("Head"), nick(id), ZOLTY, 1.3, q.podpis)
+		-- „Z” tylko nad co którymś kotem, żeby nie zasłaniały imion
+		if rz <= 9 and (k + rz * 3) % 7 == 0 then
+			o.zetki = H.zetki(kb:czesc("Head"), 1.5, V(0.6, 0, 0.3), 1.25)
+		end
+		kb.podpora = true
+		kb:ustaw(poz, poz + V(-0.02 * (poz.X - gr.X), 0, 1), 0)
+		table.insert(koty, o)
+	end
+	-- śpią na stojąco: głowa w dół, wszyscy oddychają razem, każdy trochę inaczej się kiwa
+	-- (na zmianę co drugi kot: nagranie jest w zwolnieniu, więc każdy i tak rusza się w każdej klatce filmu)
+	local pol = -1
+	local function spia(t: number)
+		local od = sin(t * 2 * math.pi / 1.7)
+		pol += 1
+		for _, o in koty do
+			if pol > 1 and (pol + o.i) % 2 == 0 then
+				continue
+			end
+			local bok = if (o.i * 7) % 3 == 0 then -1 elseif (o.i * 7) % 3 == 1 then 1 else 0.3
+			local wl = sin(t * 1.9 + o.i * 1.3)
+			o.k:poza({ Head = { -5 + 3.5 * od, 0, 8 * bok + 2 * wl }, UpperTorso = { -2 + 2.2 * od, 0, 1.2 * wl }, LeftEar = { 0, 0, 13 }, RightEar = { 0, 0, -13 },
+				RightUpperArm = { 3, 0, 3 + 2 * od }, LeftUpperArm = { 3, 0, -3 - 2 * od }, Tail = { -10, 6 * wl, 0 } })
+			o.buzia(0.1 + 0.26 * math.max(0, od))
+			if o.zetki then
+				o.zetki(t + o.i * 0.37 + 3)
+			end
+		end
+	end
+	return { gr = gr, rzedow = rzedow, szer = szer, koty = koty, spia = spia, N = N }
+end
+-- dwa koty, które nie śpią: rudy („me”) i szary kolega („my friend”)
+local function dwaNaNogach(s: any): (any, any)
+	local q = U.s
+	local pj, pk = H.grunt(s.gr + V(q.ja, 0, q.przod)), H.grunt(s.gr + V(q.kolega, 0, q.przod))
+	local ja, kolega = H.kot(pj, pj + V(0, 0, 1), "brak"), Z.kot("szary", pk, pk + V(0, 0, 1))
+	local function aktor(k: any, poz: Vector3): any
+		return { k = k, p = poz, oczy = H.oczyKota(k), buzia = Z.buzia(k) }
+	end
+	return aktor(ja, pj), aktor(kolega, pk)
+end
+U.Tf = 2.95 -- chwila, w której kolega pada (głos kończy „and my friend” w 2.5)
+
+-- 3 · zakończenie: „Only two of us are awake. Me. And my friend.” — kolega zasypia i pada; odjazd na wszystkich
+local function koniecPlacu(): any
+	local s = schody()
+	local ja, kolega = dwaNaNogach(s)
+	local gr = s.gr
+	local Tf = U.Tf
+	local w = Tf - 2.55 -- cała scenka przesuwa się razem z upadkiem
+	local zk = H.zetki(kolega.k:czesc("Head"), 1.1, V(0.5, 0, 0.5), 1.7)
+	local litery = table.move(H.tabliczki, #H.tabliczki - 2, #H.tabliczki, 1, {})
+	local pod1 = H.tabliczka(ja.k:czesc("Head"), "me", Color3.new(1, 1, 1), 1.4, 2.4)
+	local pod2 = H.tabliczka(kolega.k:czesc("Head"), "my friend", Color3.new(1, 1, 1), 1.4, 3.2)
+	local function przezr(l: TextLabel, w: number)
+		l.TextTransparency = w
+		local ob = l:FindFirstChildOfClass("UIStroke")
+		if ob then
+			ob.Transparency = w
+		end
+	end
+	local przodZ = U.s.przod
+	local spij, zasnal = powieki(kolega.k), false
+	spij(false)
+	return {
+		czas = U.czasy[3],
+		gladko = true,
+		kamera = {
+			{ t = 0, poz = gr + V(0.5, 4.4, przodZ + 10.4), cel = gr + V(0.3, 3.1, przodZ), fov = 42 },
+			{ t = 2.4 + w, poz = gr + V(0.1, 4.2, przodZ + 9.8), cel = gr + V(0, 3.0, przodZ), fov = 42 },
+			{ t = 3.5 + w, poz = gr + V(-0.2, 4.6, przodZ + 12.2), cel = gr + V(-0.2, 3.1, przodZ), fov = 42 },
+			{ t = 5.3 + w, poz = gr + V(0, 20.6, 32.6), cel = gr + V(0, 12.5, -9), fov = 44 },
+			{ t = U.czasy[3], poz = gr + V(0, 20.4, 31.6), cel = gr + V(0, 12.5, -9), fov = 44 },
+		},
+		klatka = function(t: number)
+			s.spia(t)
+			-- rudy: macha łapą do widza, patrzy na kolegę, po upadku wytrzeszcza oczy, rozkłada łapy, wskazuje widza
+			local mach = g(przedz(t, 1.12, 1.3)) * (1 - g(przedz(t, 1.62, 1.8)))
+			local na = g(przedz(t, 1.7, 1.95)) * (1 - g(przedz(t, 3.0 + w, 3.25 + w)))
+			local rozk = g(przedz(t, 3.0 + w, 3.25 + w)) * (1 - g(przedz(t, 3.95 + w, 4.2 + w)))
+			local wsk = g(przedz(t, 4.2 + w, 4.5 + w))
+			local skok = imp(t, Tf + 0.1, 0.3)
+			ja.k.podpora = skok < 0.01
+			ja.k:ustaw(ja.p, ja.p + V(0, 0, 1), 0.35 * skok)
+			ja.k:poza(A.dodaj(H.zycieKota(t, 1.1), {
+				Head = { 4 * mach - 9 * na, -42 * na, 7 * mach - 9 * rozk }, UpperTorso = { 0, -12 * na, 0 },
+				RightUpperArm = { 84 * wsk + 5 * sin(t * 9) * wsk, 0, 130 * mach + 16 * sin(t * 24) * mach + 58 * rozk },
+				LeftUpperArm = { 0, 0, -58 * rozk }, RightLowerArm = { 30 * rozk, 0, 0 }, LeftLowerArm = { 30 * rozk, 0, 0 },
+			}))
+			ja.oczy(H.mruganie(t, { 0.5, 1.8, 4.1, 5.9, 7.4 }), 1.06 + 0.34 * g(przedz(t, Tf, Tf + 0.12)) * (1 - g(przedz(t, 3.5 + w, 3.9 + w))))
+			ja.buzia(0.5 * math.max(mach, skok) + 0.18 * rozk)
+			-- kolega: dumny, potem oczy się kleją, kiwnięcie, drugie kiwnięcie i upada na bok
+			local senny = g(przedz(t, 1.55 + w, 2.2 + w))
+			local kiw = imp(t, 1.72 + w, 0.34) + 1.3 * imp(t, 2.1 + w, 0.36)
+			local u = wej(przedz(t, Tf - 0.28, Tf)) - 0.07 * sin(math.pi * przedz(t, Tf, Tf + 0.2)) - 0.02 * sin(math.pi * przedz(t, Tf + 0.2, Tf + 0.32))
+			local nogi = g(przedz(t, Tf - 0.1, Tf + 0.3))
+			kolega.k.podpora = u < 0.001
+			kolega.k:ustaw(kolega.p, kolega.p + V(0, 0, 1), 0)
+			kolega.k:poza(A.dodaj(H.zycieKota(t + 0.6, 1 - 0.8 * senny), {
+				Head = { -13 * kiw + 5 * (1 - senny), 0, 6 * (1 - senny) }, UpperTorso = { -3 * kiw, 0, 3 * sin(t * 6) * senny * (1 - u) },
+				RightUpperArm = { 26 * nogi, 0, 24 * (1 - senny) }, LeftUpperArm = { 22 * nogi, 0, -24 * (1 - senny) },
+				RightUpperLeg = { 24 * nogi, 0, 0 }, LeftUpperLeg = { 12 * nogi, 0, 0 }, RightLowerLeg = { -18 * nogi, 0, 0 }, LeftLowerLeg = { -12 * nogi, 0, 0 },
+			}))
+			naBoku(kolega.k, u)
+			kolega.oczy(math.clamp(0.62 * senny + 0.38 * g(przedz(t, 2.05 + w, 2.25 + w)), 0, 1), 1.05)
+			kolega.buzia(if t > Tf then 0.24 + 0.16 * sin(t * 3.7) else 0.3 * imp(t, 1.55, 0.5))
+			if (t > 2.24 + w) ~= zasnal then
+				zasnal = t > 2.24 + w
+				spij(zasnal)
+			end
+			zk(math.max(0, t - Tf))
+			for _, l in litery do
+				if t < Tf + 0.05 then
+					l.lab.TextTransparency = 1
+				end
+				local ob = l.lab:FindFirstChildOfClass("UIStroke")
+				if ob then
+					ob.Transparency = l.lab.TextTransparency
+				end
+			end
+			przezr(pod1, 1 - back(clamp((t - 1.2) / 0.14, 0, 1), 1) * (1 - g(przedz(t, 3.5 + w, 3.8 + w))))
+			przezr(pod2, 1 - back(clamp((t - 1.74) / 0.14, 0, 1), 1) * (1 - g(przedz(t, Tf - 0.3, Tf - 0.1))))
+		end,
+		wstrzasy = { { Tf, 0.09, 0.22 } },
+	}
+end
+-- 5 · początek: z bliska twarze i nicki, kamera odjeżdża, aż widać wszystkich
+zrob[5] = function()
+	local s = schody()
+	local ja, kolega = dwaNaNogach(s)
+	local gr = s.gr
+	return {
+		czas = U.czasy[5],
+		gladko = true,
+		kamera = {
+			{ t = 0, poz = gr + V(-1.0, 15.2, 2.2), cel = gr + V(-0.6, 12.2, -10.7), fov = 44 },
+			{ t = 0.6, poz = gr + V(-0.9, 15.6, 3.8), cel = gr + V(-0.5, 12.2, -10.5), fov = 44 },
+			{ t = 2.6, poz = gr + V(0, 19.9, 28.3), cel = gr + V(0, 11.8, -9), fov = 44 },
+			{ t = U.czasy[5], poz = gr + V(0, 20, 29), cel = gr + V(0, 11.8, -9), fov = 44 },
+		},
+		klatka = function(t: number)
+			s.spia(t)
+			for i, o in { ja, kolega } do
+				o.k.podpora = true
+				o.k:ustaw(o.p, o.p + V(0, 0, 1), 0)
+				-- rozglądają się: jedyni, którzy nie śpią
+				o.k:poza(A.dodaj(H.zycieKota(t + i, 1.2), { Head = { 6, 24 * sin(t * 2.6 + i * 2), 0 } }))
+				o.oczy(H.mruganie(t, { 0.8 + 0.4 * i, 2.6 }), 1.12)
+				o.buzia(0.1)
+			end
+		end,
+		wstrzasy = {},
+	}
+end
+
 -- ===== 3 · zdjęcie klasowe: trybuna, wszystkie koty, Crycket z przodu =====
 -- rzędy od dołu: 1 kot i Crycket, potem po trzy (ostatni rząd ma to, co zostało)
 -- na samej górze z tyłu stoi kot, który na końcu spada z trybuny: ten z mieczem albo z polem `spada`
@@ -592,6 +839,9 @@ local function spadaZ(id: string): boolean
 	return p.gag == "miecz" or p.spada == true
 end
 zrob[3] = function()
+	if U.plac then
+		return koniecPlacu()
+	end
 	local q = U.p
 	local r = q.trybuna
 	local W = P.walka
@@ -747,6 +997,14 @@ end
 
 -- ===== 4 · to samo zdjęcie na okładkę: kamera wyżej celuje, żeby tytuł nie zasłaniał nicków =====
 zrob[4] = function()
+	if U.plac then
+		-- okładka: wszyscy naraz; siatka profilu obcina kadr do 3:4, więc schody i oba koty mieszczą się w y = 440–1650
+		local u = zrob[5]()
+		u.czas = U.czasy[4]
+		local gr = H.grunt(P.walka + V(0, 0, U.s.z))
+		u.kamera = { { t = 0, poz = gr + V(0, 20.4, 31.6), cel = gr + V(0, 12.5, -9), fov = 44 }, { t = U.czasy[4], poz = gr + V(0, 20.4, 31.6), cel = gr + V(0, 12.5, -9), fov = 44 } }
+		return u
+	end
 	local u = zrob[3]()
 	u.czas = U.czasy[4]
 	for _, k in u.kamera do
@@ -766,7 +1024,7 @@ function U.zrob(n: number): any
 	end
 	table.clear(schowane)
 	UF.swiatlo("seria_las")
-	Z.glebia(if U.tlum and n >= 3 then { 17, 13, 0.4 } else GLEBIA[n] or GLEBIA[3])
+	Z.glebia(if U.plac and n >= 3 then { 30, 40, 0.25 } elseif U.tlum and n >= 3 then { 17, 13, 0.4 } else GLEBIA[n] or GLEBIA[3])
 	local u = zrob[n]()
 	u.numer = n
 	Z.zgasLampki()
@@ -774,6 +1032,20 @@ function U.zrob(n: number): any
 	u.klatka = function(t: number)
 		k(t)
 		H.ustawTabliczki()
+		if U.plac and n >= 3 then
+			-- prawie sto nicków: obrys i wielkość skokami, inaczej czcionka co klatkę rysuje się od nowa i wypadają litery
+			for _, tb in H.tabliczki do
+				local ob = tb.lab:FindFirstChildOfClass("UIStroke")
+				if ob then
+					ob.Thickness = math.max(1.5, math.round(ob.Thickness))
+				end
+				local px = tb.lab.Size.X.Offset
+				if px > 1 then
+					px = math.round(1.05 ^ math.round(math.log(px, 1.05)))
+					tb.lab.Size = UDim2.fromOffset(px, px * (tb.aspekt or 0.38))
+				end
+			end
+		end
 	end
 	return u
 end
