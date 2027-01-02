@@ -2793,3 +2793,11 @@ Gra: bc
 - Dokańcza D-214 (z potworów tylko składniki) i zastępuje punkt D-292 o przedmiocie z łupu na karcie wygranej.
 - Powód: pula miała tylko 7 leśnych przedmiotów na klasę, a kolejna sztuka tego samego nie pokazywała się w EQ. Gracze zgłaszali to jako znikający łup.
 - Uwaga agenta (D-114): **zgadzam się.** Gotowy przedmiot z potwora osłabiał kuźnię, która jest sercem gry. Zmienię zdanie, jeśli walki ze Strażnikami zaczną wydawać się bez nagrody — wtedy lepszy będzie rzadki składnik niż gotowy przedmiot.
+
+### D-381 Nazwa gry w Roblox: samo „CatCraftia”
+✅ zatwierdzona · marketing / strona gry · 2027-01-02 · źródło: Karol na czacie 2.01: „Trzeba jeszcze koniećznie zmienić nazwe gry bez tego 🐾 Forge SSS Loot! Gracze mówili ze to slop i niepotrzebne.” · zdecydował: Karol 2027-01-02
+Gra: bc
+- Z tytułu znika dopisek „🐾 Forge SSS Loot!”. Zostaje sama nazwa „CatCraftia”.
+- Dotychczasowy tytuł ustawił Paweł ok. 15.12 (pytanie 97); o zmianie dowiaduje się z dziennika.
+- Nazwę zmienia człowiek w Creator Hub (Configure → Basic Settings); agent nie ma do tego uprawnienia.
+- Uwaga agenta (D-114): **zgadzam się z poprawką.** Dopisek robił wrażenie masowej gry, ale słowa „forge” i „loot” mogły pomagać w wyszukiwarce. Opis gry powinien je mieć w pierwszym zdaniu. Zmienię zdanie, jeśli po tygodniu wejść z wyszukiwarki będzie wyraźnie mniej niż przed zmianą.

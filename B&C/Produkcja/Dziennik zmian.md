@@ -6,6 +6,14 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2027-01-02 13:40 · Claude Code u Karola (CatCraftia: film po wyborze postaci, wersja 1)
+- **Od Karola (czat, 2.01):** „Rób filmik wdł planu. Chce go zobaczyć”.
+- **Gotowe do obejrzenia:** 20 sekund, sześć ujęć: porwanie kotki króla, pięciu Strażników, walka, kucie, wyklucie i kot gracza. Film leci na żywo w grze, z rasą gracza i bronią jego klasy. Od drugiej sekundy można go pominąć.
+- **Różnica względem planu:** krainy pokazują areny ze Strażnikami zamiast przelotu nad mapą, bo mapa może nie być jeszcze wczytana na telefonie.
+- **Stan:** w Studio, wyłączony dla graczy. Włączenie razem z nowym poradnikiem dopiero po zgodzie Karola (pytanie 307). Nie sprawdzony na prawdziwym telefonie.
+- **Nazwa gry (D-381):** Karol zdecydował o samym „CatCraftia”, bez dopisku. Zmienia ją człowiek w Creator Hub. Paweł: to zastępuje tytuł z grudnia. Trzeba też sprawdzić przetłumaczone nazwy, bo polska nadal ma dopisek.
+- **Pliki:** `src/client/FilmWstepu.luau`, `src/client/FilmWstepuClient.client.luau`, [[Rejestr decyzji]], [[Pytania otwarte]], [[Poradnik v3 — film i prowadzenie za rękę (propozycja)]].
+
 ## 2027-01-02 13:05 · Claude Code u Karola (CatCraftia: koniec przedmiotów z potworów)
 - **Karol (czat, 2.01):** „To możemy wyłączmy w ogóle dostawanie przedmiotów z potworów - niepotrzebne to jest”. Zapisane jako D-380.
 - Zastępuje pomysł zamiany duplikatów na Rybki z wpisu niżej. Składniki, Rybki i Diamenty z walk zostają.

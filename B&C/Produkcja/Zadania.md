@@ -8,6 +8,8 @@ tags: [produkcja, zadania]
 
 ## 🔥 Teraz (Sprint 1 — fundament Fazy 1)
 - [ ] **CatCraftia: uwagi graczy z 1.01 i kody z filmów (2.01.2027)** · agent Karola · #wysoki · #gra/bc
+  - [x] Film po wyborze postaci, wersja 1 do obejrzenia (20 s, w Studio, wyłączony dla graczy) · agent Karola · #gra/bc · ✅ 2027-01-02
+  - [ ] Zmiana nazwy w Creator Hub na samo „CatCraftia” (D-381), także w przetłumaczonych nazwach · Karol · #gra/bc
   - [ ] Przedmioty nie wypadają z potworów (D-380) — wyłączenie łupu i porządek na karcie wygranej · #wysoki · #gra/bc
   - [ ] Kody: lista poza repozytorium, kod z poradnika wypłacany po jego końcu, numer 1–100 z tabliczką, licznik użyć · #wysoki · #gra/bc
   - [ ] CLAIM ALL w questach · #gra/bc
