@@ -63,6 +63,47 @@ Prośba Pawła z 2.01: większa historia, pojedynek Papa Fritasa z Patrykiem, ko
 - **Pliki:** `czasy2.py` (ujęcia i kwestie), `film2.py` (klatki), `lektor2.py` (cięcie i przyspieszenie lektora), `montaz2.py` (napisy i dźwięk).
 - **Przy publikacji** włączyć etykietę treści z AI.
 
+## Seria „W tym miasteczku” (propozycja)
+Prośba Pawła z 2.01: każdy odcinek ma wstęp „W tym miasteczku…”, okrzyk PATRYYYK i piosenkę Papa Fritasa. Film 2 już tak wygląda, więc jest odcinkiem 1. Scenariusze czekają na akceptację Pawła.
+
+**Stałe punkty:** wstęp z dziwną zasadą miasteczka (0–3 s) → kłopot → piosenka przy wejściu Papa Fritasa (3 s) → okrzyk kota (ok. 2 s) → reakcja Patryka → morał i logo.
+
+### Odcinek 2: „Kapustka +10” (ok. 28 s)
+| Czas | Obraz | Lektor |
+|---|---|---|
+| 0–3 s | kuźnia, kowal wali młotem | W tym miasteczku kowal potrafi ulepszyć wszystko. |
+| 3–6 s | kot odbiera lepszy miecz, Patryk kładzie kapustkę na kowadle | Kot przyniósł miecz i dostał lepszy miecz. A Patryk przyniósł kapustkę. |
+| 6–9 s | uderzenie, napis +1 | Kowal się zaśmiał, ale uderzył młotem i kapustka urosła. |
+| 9–12 s | +5, blask, +10, paszcza | Patryk chciał jeszcze i jeszcze, aż kapustce wyrosły zęby. |
+| 12–15 s | portal, Papa Fritas wchodzi tanecznie z workiem | PIOSENKA |
+| 15–18 s | pakuje kapustkę do worka | Papa Fritas przyszedł ją ukraść i nie zauważył zębów. |
+| 18–20 s | kot ostrzega na całe gardło | PATRYYYK! |
+| 20–22 s | Patryk dalej myje ucho | Ale Patryk nawet nie wstał. |
+| 22–23 s | ciemny ekran | CHRUP |
+| 23–28 s | kapustka wypluwa frytki, Patryk śpi na niej, logo | Od tej pory to nie Patryk pilnuje kapustki. To kapustka pilnuje Patryka. |
+
+Komentarz: „Co ulepszamy następne do +10? Napisz jedno słowo”.
+
+### Odcinek 3: „Mama Fritas” (ok. 30 s)
+| Czas | Obraz | Lektor |
+|---|---|---|
+| 0–4 s | koty bez strachu biją glutki, w oddali trzęsie się ziemia | W tym miasteczku nikt nie boi się potworów. Wszyscy boją się mamy. |
+| 4–6 s | Papa Fritas z plastrem na głowie staje w portalu | Patryk pokonał Papa Fritasa, ale on wrócił. |
+| 6–9 s | taniec pewnego siebie Papa Fritasa | PIOSENKA |
+| 9–13 s | ogromny cień, Mama Fritas w wałkach i z torebką | I tym razem przyprowadził mamę. Była trzy razy większa i miała torebkę. |
+| 13–15 s | koty za ławką, kot krzyczy | PATRYYYK! |
+| 15–17 s | Patryk łapie miecz | Patryk złapał miecz, bo wiedział, że to już koniec. |
+| 17–20 s | trzy zbliżenia, cisza | Mama spojrzała na Patryka. Na kapustkę. I na syna. |
+| 20–22 s | mama łapie syna za frytkę | UKRADŁEŚ ZAJĄCZKOWI KAPUSTKĘ?! |
+| 22–26 s | Papa Fritas sadzi kapustki, mama pilnuje z torebką | Papa Fritas przepraszał cztery godziny i posadził sto nowych. |
+| 26–30 s | Patryk i mama razem jedzą frytki, logo | Więc nigdy nie zaczynaj z Patrykiem. Bo powie twojej mamie. |
+
+Komentarz: „Kto przyjdzie następny: Dziadek Fritas czy Ciocia Frytka?”
+
+- **Do zbudowania:** kowal z kowadłem, kapustka z zębami, Mama Fritas. Reszta jest z filmu 2.
+- **Do sprawdzenia przed renderem:** czy przedmiot w grze da się ulepszyć aż do +10 (ulepszenie o +1 jest w D-187).
+- **Dźwięki:** te same co w filmie 2. Jeśli TikTok wyciszy film 2, seria dostaje nasze zamienniki.
+
 ## Dlaczego teraz
 - Mem z zającem był według opisów z przełomu roku nadal blisko szczytu ([GenZ Decoded](https://genzdecoded.com/blog/patrick-the-rabbit-meme)), a o „In this town” Washington Post pisał jeszcze 30.12.2026. Dźwięk trendu żyje zwykle 7–10 dni, więc film ma sens w najbliższych dniach.
 - Danych o popularności tego memu w Polsce nie znaleźliśmy.
