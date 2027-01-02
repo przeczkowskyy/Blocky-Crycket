@@ -70,6 +70,8 @@ Prośba Pawła z 2.01: każdy odcinek ma wstęp „W tym miasteczku…”, okrzy
 
 **Ton:** absurd i czarny humor bez krwi. Paweł 2.01: „ma nie być takie grzeczne”. Odrzucone: pomysł z mamą („Mama Fritas”) i grzeczna „Kapustka +10”.
 
+**Hashtagi od odcinka 2 (2.01):** `#patryk #papafrita #inthistown #roblox #robloxpolska`. Dobrane po tym, co powtarza się pod filmami z tego mema; zwykła pisownia to „papa frita”, bez S ([przykład](https://www.youtube.com/shorts/S00kIqVcl-M), [GenZ Decoded](https://genzdecoded.com/blog/papa-frita-meme/)). W filmach zostaje „Papa Fritas”. Liczb wyszukiwań TikTok poza aplikacją nie pokazuje.
+
 ### Odcinek 2: „Nigdy powyżej +9” (ok. 33 s)
 Scenariusz przyjęty przez Pawła 2.01 ze zmianą zakończenia: „wszyscy mieszkamy w wielkiej kapuście”. Stopklatki przyjęte 2.01 („dobra dawaj film lektor niech bedzie taki jak poprzednio”). Pełny film zbudowany 2.01, czeka na jego ocenę.
 
