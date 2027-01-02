@@ -6,6 +6,13 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2027-01-02 19:20 · Claude Code u Pawła (CatCraftia: nowe miniatury strony gry, propozycja)
+- **Od Pawła (czat, 2.01):** „muisimy zaporjektowac lepsze thunbaile takie ktore pokaza co gracz bedzie robil w naszej grze”.
+- **Dlaczego:** z reklamy na stronę gry weszło 498 osób, a zagrało 47. Siedem z ośmiu obecnych obrazków to zrzuty z gry bez wyjaśnienia, co się robi. Czy to one odstraszają, nie wiemy.
+- **Gotowe do oceny, sześć obrazków:** FIGHT → FORGE → LEVEL UP (okładka), FIGHT MONSTERS, FORGE YOUR GEAR, UPGRADE TO SSS, HATCH PETS, BEAT THE BOSS. Modele, areny i ikony z gry, 0 kredytów.
+- **Nic nie jest wgrane na stronę gry.** Czeka na „tak”.
+- **Pliki:** `assets/makiety/miniatura/strona_v2/` (podgląd: `_plansza.jpg`), `swiat/miniatury_strony/`, [[Zadania]].
+
 ## 2027-01-02 19:00 · Claude Code u Pawła (TikTok CatCraftii: odcinek 2 „Nigdy powyżej +9”)
 - **Od Pawła (czat, 2.01):** stopklatki przyjęte, „dobra dawaj film lektor niech bedzie taki jak poprzednio”.
 - **Gotowe do obejrzenia:** 33 sekundy, 14 ujęć, ten sam lektor co w odcinku 1, napisy słowo po słowie, okładka i opis. Czeka na ocenę Pawła, nic nie jest opublikowane.

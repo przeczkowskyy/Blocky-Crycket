@@ -7,6 +7,10 @@ tags: [produkcja, zadania]
 > Format: `- [ ] Zadanie — kontekst · #priorytet`. Ukończone przenoś do sekcji „Zrobione” z datą.
 
 ## 🔥 Teraz (Sprint 1 — fundament Fazy 1)
+- [ ] **CatCraftia: nowe miniatury strony gry (2.01.2027)** · #gra/bc
+  - [x] Sześć obrazków „co robi gracz” do oceny: `assets/makiety/miniatura/strona_v2/` · agent Pawła · #gra/bc · ✅ 2027-01-02
+  - [ ] Paweł albo Karol: ocena i „tak” na wgranie · #gra/bc
+  - [ ] Wgranie na stronę gry w miejsce obecnych obrazków 2–8, zapis liczb przed zmianą i po tygodniu · #gra/bc
 - [ ] **CatCraftia: uwagi graczy z 1.01 i kody z filmów (2.01.2027)** · agent Karola · #wysoki · #gra/bc
   - [x] Film po wyborze postaci, wersja 1 do obejrzenia (20 s, w Studio, wyłączony dla graczy) · agent Karola · #gra/bc · ✅ 2027-01-02
   - [x] Film po wyborze postaci, wersja 2: kinowa, w świecie komiksu „Zero to Hero”, bez walk i mechanik (Karol 2.01: „Intro musi być bardziej kinowe”) — 34 s z lektorem i muzyką, w Studio, wyłączona dla graczy · agent Karola · #gra/bc · ✅ 2027-01-02
