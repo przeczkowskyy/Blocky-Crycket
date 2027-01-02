@@ -2,21 +2,8 @@
  "wersja": 1,
  "osoba": "pawel",
  "nazwa": "Paweł",
- "aktualizacja": "2027-01-02T18:50:53+01:00",
+ "aktualizacja": "2027-01-02T18:59:18+01:00",
  "prace": [
-  {
-   "id": "film-kapustka9",
-   "tytul": "Film TikTok: odcinek 2",
-   "stan": "w_toku",
-   "start": "2027-01-02T18:50:53+01:00",
-   "koniec_szacowany": "2027-01-02T19:30:53+01:00",
-   "aktualizacja": "2027-01-02T18:50:53+01:00",
-   "obszary": [
-    "swiat/film_patryk"
-   ],
-   "kto": "Claude (przeczkowskyy)",
-   "komputer": "0c03c4ec"
-  },
   {
    "id": "koty-rasy-dopracowanie",
    "tytul": "Koty ras: dopracowanie modeli do referencji",
