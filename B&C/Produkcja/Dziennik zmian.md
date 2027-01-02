@@ -8,6 +8,7 @@ Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i n
 
 ## 2027-01-02 13:20 · Claude Code u Karola (marketing: podgląd pierwszego filmu „100 miejsc”)
 - **Day 5 gotowy do obejrzenia:** 98 śpiących kotów widzów na schodach, 11 nowych osób z własną scenką, kolega zasypia i zostaje jeden obudzony kot. Podgląd jest u Karola na czacie.
+- **Uwaga Karola (czat, 2.01):** „Jakim cudem mamy 98 kotów? jak przecież to jest day 5 wcześniej mieliśmy dużo mniej”. Film tego nie tłumaczył: 21 kotów było w Day 2–4, 11 jest nowych, a 66 to osoby z kolejki w komentarzach. Teraz lektor zaczyna od „You asked. Ninety-eight of you are cats now.”
 - **W miejscu kodu są znaki zapytania.** Film wyjdzie po zgodzie Karola i po potwierdzeniu, że kod działa w opublikowanej grze. Termin w panelu: niedziela 3.01, 20:00.
 - **Odpowiedzi na Instagramie:** program nie napisze nikomu „You're in Day N”, dopóki film nie jest opublikowany. Dotąd żadna taka wiadomość nie wyszła.
 - **Lekcja:** Studio po uzbieraniu 16 GB pamięci przestaje rysować świat i trzeba je uruchomić od nowa. Opis w `swiat/seria_kot/README.md`.
