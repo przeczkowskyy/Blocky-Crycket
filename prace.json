@@ -2,7 +2,7 @@
  "wersja": 1,
  "osoba": "pawel",
  "nazwa": "Paweł",
- "aktualizacja": "2027-01-02T19:12:38+01:00",
+ "aktualizacja": "2027-01-02T19:17:46+01:00",
  "prace": [
   {
    "id": "koty-rasy-dopracowanie",
@@ -16,20 +16,6 @@
     "swiat/postacie/kot_demon.py",
     "studio:KotRasyPodglad",
     "studio:KotDemonPodglad"
-   ],
-   "kto": "Claude (przeczkowskyy)",
-   "komputer": "0c03c4ec"
-  },
-  {
-   "id": "miniatury-strony",
-   "tytul": "CatCraftia: nowe miniatury strony gry",
-   "stan": "w_toku",
-   "start": "2027-01-02T19:12:38+01:00",
-   "koniec_szacowany": "2027-01-02T20:42:38+01:00",
-   "aktualizacja": "2027-01-02T19:12:38+01:00",
-   "obszary": [
-    "swiat/miniatury_strony",
-    "assets/makiety/miniatura"
    ],
    "kto": "Claude (przeczkowskyy)",
    "komputer": "0c03c4ec"
