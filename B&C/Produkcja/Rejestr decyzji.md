@@ -2776,3 +2776,11 @@ Gra: wspolne
 - **Wyłączenie:** plik „Instagram - zatrzymaj posty” w folderze z filmami.
 - Zmienia zasadę „publikuje człowiek” z [[00 Marketing]], tylko dla Instagrama.
 - Uwaga agenta (D-114): **zgadzam się.** Terminy przestaną zależeć od tego, czy ktoś ma czas. Zmienię zdanie, jeśli filmy wrzucone w ten sposób będą miały wyraźnie mniej wyświetleń niż wrzucane ręcznie.
+
+### D-379 Seria „100 miejsc” razem z zamienianiem graczy w koty
+✅ zatwierdzona · marketing · 2027-01-02 · źródło: Karol na czacie 2.01: „Leć z tą serią. Może połączymy ją z zamienianiem graczy w koty?” · zdecydował: Karol 2027-01-02
+Gra: wspolne
+- **Jedna seria zamiast dwóch:** codzienny film dalej zamienia widzów w koty, a ich koty stają na placu ze 100 miejscami. Kto wpisze w grze kod z filmu, zajmuje miejsce.
+- **Próba pięciu odcinków,** pierwszy to Day 5. Wychodzi dopiero, gdy kod działa w opublikowanej grze i gdy Karol zobaczy film.
+- **Szczegóły są propozycją agenta:** śpiące koty, nazwy kodów, nagroda, progi — [[Seria 100 miejsc — z filmu do gry (propozycja)]].
+- Uwaga agenta (D-114): **zgadzam się na połączenie.** Ponad sto osób już czeka na swojego kota, więc pierwszy film trafi do kogoś, kto ma powód wejść. Zmienię zdanie, jeśli pięć odcinków przyniesie mniej niż trzy nowe miejsca.

@@ -6,6 +6,13 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2027-01-02 12:32 · Claude Code u Karola (marketing: seria „100 miejsc” przyjęta, pierwszy film w budowie)
+- **Od Karola (czat, 2.01):** „Leć z tą serią. Może połączymy ją z zamienianiem graczy w koty?”. Zapisane jako D-379.
+- **Jedna seria:** koty widzów śpią na placu ze 100 miejscami. Kto wpisze w grze kod z filmu, tego kot budzi się w następnym odcinku.
+- **Pierwszy film to Day 5:** 98 kotów widzów w jednym kadrze, w tym 11 nowych z własną scenką. Nicki są poza repo.
+- **Kody w grze:** główna sesja Karola dostała listę zmian i je buduje. Film nie wyjdzie, dopóki kod nie zadziała w opublikowanej grze.
+- **Pliki:** [[Rejestr decyzji]], [[Pytania otwarte]], [[Seria 100 miejsc — z filmu do gry (propozycja)]], [[00 Marketing]], `swiat/seria_kot/tlum.py`.
+
 ## 2027-01-02 12:21 · Claude Code u Karola (marketing: pomysł na serię, która prowadzi do gry)
 - **Od Karola (czat, 2.01):** potrzebna nowa seria, która wprost zaciąga ludzi do gry, na wzór „Day 1 of getting 100 players”, z dobrym hakiem i kodami na start. Poprawki zgłoszone przez graczy Karol przekazuje oknu gry.
 - **Propozycja (czeka na decyzję):** [[Seria 100 miejsc — z filmu do gry (propozycja)]]. Kod z filmu zajmuje jedno ze 100 miejsc w grze, a kot gracza trafia do następnego odcinka.

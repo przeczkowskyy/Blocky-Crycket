@@ -3254,4 +3254,15 @@ Szczegóły: w wersji 78 działa wariant Pawła, agent niczego tu nie zmienił. 
 Gra: wspolne
 
 Szczegóły: scenariusze pierwszych odcinków, nagroda, zasady, koszt i progi są w [[Seria 100 miejsc — z filmu do gry (propozycja)]]. Wariant (a) wymaga odpowiedzi na pytanie o miejsce na listę kodów (262). Zmienię zdanie, jeśli pięć odcinków przyniesie mniej niż trzy nowe miejsca.
+**Odpowiedź:** (a), połączone z zamienianiem graczy w koty. Karol na czacie 2.01.2027: „Leć z tą serią. Może połączymy ją z zamienianiem graczy w koty?”
+Rozstrzyga: D-379
+
+## 307. Karol, Paweł: nowy poradnik — film i pięć kroków?
+- Gracze nie rozumieli poradnika ani przenoszenia między miejscami.
+- (a) **zdanie agenta:** film 20 s po wyborze postaci, potem pięć rzeczy robionych samemu, kot biegnie za królem zamiast teleportu, reszta mechanik w krótkim przelocie przez miasto
+- (b) sam film, bez poradnika
+- (c) dzisiejsze 11 kroków, tylko film na początku i bieg zamiast teleportu
+Gra: bc
+
+Szczegóły: [[Poradnik v3 — film i prowadzenie za rękę (propozycja)]] — plan ujęć, kroki, pomiar i ryzyko.
 **Odpowiedź:**

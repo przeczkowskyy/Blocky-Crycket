@@ -6,7 +6,7 @@ tags: [marketing, seria, kody, pozyskiwanie-graczy]
 # Seria „100 miejsc” — z filmu do gry (propozycja)
 
 > [!info] W skrócie
-> W grze jest 100 miejsc dla pierwszych graczy. Dwa są zajęte: „ja i mój kolega”. Kto wejdzie do gry i wpisze kod z filmu, zajmuje następne miejsce, a jego kot pojawia się w kolejnym odcinku. Seria „zmieniam cię w kota” idzie dalej obok.
+> W grze jest 100 miejsc dla pierwszych graczy. Dwa są zajęte: „ja i mój kolega”. Kto wejdzie do gry i wpisze kod z filmu, zajmuje następne miejsce, a jego kot pojawia się w kolejnym odcinku. **Karol przyjął serię 2.01.2027 i połączył ją z zamienianiem widzów w koty (D-379);** szczegóły poniżej są propozycją agenta.
 
 ## Dlaczego tak, a nie samo „Day 1 of getting 100 players”
 - **Widz musi coś dostać.** Na naszym Instagramie filmy z nickami widzów mają 75–138 komentarzy (razem z naszymi odpowiedziami), a wszystkie pozostałe od 0 do 3 (odczyt 2.01, ok. 12:20).
@@ -14,29 +14,27 @@ tags: [marketing, seria, kody, pozyskiwanie-graczy]
 - **Dziś film nie prowadzi do gry.** W 155 komentarzach widzów pod ośmioma ostatnimi filmami jest tylko jedno pytanie o nazwę gry (szukane po angielskich słowach). W chwili sprawdzenia w CatCraftii było 0 osób, a wszystkich wejść od początku 165.
 - **Kod mierzy skutek.** Pierwszy raz zobaczymy, który film przyprowadził graczy, a nie tylko wyświetlenia.
 
-## Co widać w każdym odcinku (12–18 s)
-1. **Pierwsza klatka:** plac ze stoma świecącymi polami w kształcie łapy, prawie wszystkie puste, na środku dwa małe koty. Duży licznik „2 / 100”.
-2. **Jedna prawdziwa rzecz z dziś:** nowy gracz, poprawka po uwadze gracza, pojedynek, wpadka.
-3. **Dwie sekundy prawdziwej gry.**
-4. **Kod na ekranie** i nazwa gry do wpisania w wyszukiwarkę Roblox.
-5. **Koniec na pustym polu** z numerem następnej osoby. Przechodzi w pierwszą klatkę.
+## Jedna seria: koty śpią, dopóki ich właściciel nie wejdzie do gry
+**Stały napis:** „Turning you into cats until 100 of you play our game” i numer dnia. Liczenie dni idzie dalej, pierwszy taki odcinek to Day 5.
 
-## Pierwsze odcinki
-| Dzień | Hak (napis i głos) | Co się dzieje |
-|---|---|---|
-| 1 | „100 spots. 2 are taken.” Głos: „Me. And my friend.” | Kamera pokazuje ogromny pusty plac. Jeden kot macha, kolega śpi na stojąco i przewraca się na pole obok. Puste pole nr 3 zaczyna świecić: „Who is number 3?” |
-| 2 | „A player said our game is broken. They were right.” | Uwaga gracza na ekranie, ta sama scena w grze przed poprawką i po niej. Licznik dnia |
-| 3 | „Someone we don't know just joined.” | Pierwsza obca osoba dostaje przesadnie huczne powitanie: dywan, fajerwerki, kolega płacze. Tylko gdy to się naprawdę stanie |
-| dalej | „Still 7. Nobody came today.” | Gorszy dzień też jest odcinkiem. Zastój pokazujemy uczciwie i z żartem |
+1. **Pierwsze dwie sekundy:** plac ze stoma polami w kształcie łapy. Na polach śpią koty widzów: z poprzednich dni i z kolejki komentarzy, razem 98. Dwa nie śpią: „me and my friend”. Licznik „2 / 100 awake”.
+2. **Zamiana** ok. 10 nowych osób, jak w Day 3 i Day 4.
+3. **Nowe koty lądują na swoich polach i zasypiają.**
+4. **Kod i nazwa gry:** „Wake yours up” i kod z tego odcinka. Kod dopisujemy do filmu na samym końcu.
+5. **Następny odcinek zaczyna się od pobudki:** koty osób, które wpisały kod, otwierają oczy, a licznik rośnie.
 
-Lista poprawek od graczy, którą Karol przekazuje oknu gry, to gotowe tematy na odcinki „ktoś napisał, poprawiliśmy”.
+- **Spanie jest tylko w filmie.** W grze widz dostaje nagrodę i numer miejsca. Nie mówimy, że jego kot już tam stoi.
+- **Młodsi niż 16 lat** nie wejdą do gry. Ich koty zostają na placu i nikt ich nie pomija. Odpowiedź w komentarzu: „The game is 16+ for now, so your cat gets a longer nap 😴”. Nie namawiamy do podawania fałszywego wieku.
+- **Uwagi graczy** („A player said our game is broken. They were right.”) to drugi rodzaj odcinka, na dni bez nowych miejsc.
+- **Zastój pokazujemy uczciwie:** „Still 7 awake. Nobody came today.”
 
 ## Nagroda
 - **Kod daje Rybki i Diamenty.** Ten mechanizm już działa w sklepie, w zakładce CODES; lista kodów jest pusta.
 - **Numer miejsca:** tabliczka „FIRST 100 · #37” nad kotem. Nie da się jej kupić ani zdobyć później. To powód, żeby wejść dziś, i coś, co gracz sam pokaże kolegom.
-- **Każdy film ma swój kod,** a kody nie wygasają w trakcie serii. Liczba miejsc wystarcza za zachętę, bez straszenia zegarem.
+- **Każdy film ma swój kod.** Prawdziwych kodów nie wpisujemy do sejfu ani do repo, bo repo jest publiczne. Kody nie wygasają w trakcie serii. Liczba miejsc wystarcza za zachętę, bez straszenia zegarem.
 
 ## Czego potrzeba w grze
+Listę dostała 2.01 główna sesja Karola i tego samego dnia zaczęła budowę: lista kodów w magazynie danych gry, odświeżana co ok. minutę. Kwota nagrody i termin publikacji czekają na Karola.
 - [ ] Miejsce na listę kodów poza repozytorium (pytanie 262) i pierwszy kod.
 - [ ] Kod wpisany w poradniku ma zostać przyjęty i wypłacony po jego końcu. Dziś jest odrzucany, a widz z filmu spróbuje go wpisać od razu.
 - [ ] Kolejny numer miejsca (1–100) zapisany na stałe i tabliczka nad kotem.
