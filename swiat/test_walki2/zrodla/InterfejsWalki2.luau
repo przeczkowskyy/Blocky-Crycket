@@ -824,7 +824,6 @@ function Interfejs.nowy(playerGui: Instance, Ustawienia: any)
 	self:_zbudujRzadPrzyciskow()
 	self:_zbudujPomin()
 	self:_zbudujTempo()
-	self:_zbudujDzwiek()
 	self:_zbudujWynik()
 	self:_zbudujPasywki()
 	self:_zbudujStaty() -- D-287: statystyki pod kartą życia
@@ -1383,7 +1382,7 @@ function Interfejs:_przycisk(rodzic: Instance, nazwa: string, tekst: string, gra
 	return uchwyt, p
 end
 
---[[ Dolny prawy róg (makieta Pawła): ×1 ×2 ×4, dźwięk, SKIP w jednym rzędzie (UIListLayout od prawej). Każdy element
+--[[ Dolny prawy róg (makieta Pawła): ×1 ×2 ×4, SKIP w jednym rzędzie (UIListLayout od prawej). Każdy element
 	jest osobnym dzieckiem rzędu, więc ukryty (np. SKIP przy pierwszej walce z gatunkiem, D-078) nie zostawia dziury.
 	Wysokość 0,115 kadru (telefon 390 pkt: ok. 45 pkt — wygodnie pod kciuk). ]]
 function Interfejs:_zbudujRzadPrzyciskow()
@@ -1465,42 +1464,7 @@ function Interfejs:_ulozTempo(maks: number)
 	self.tempoMaks = maks
 end
 
--- przycisk dźwięku (WalkaBtnDzwiek z głośnikiem w grafice); wyciszone = przygaszony i przekreślony
-function Interfejs:_zbudujDzwiek()
-	local uchwyt, p = self:_przycisk(self.rzad, "Dzwiek", "", "BtnDzwiek", {
-		Size = UDim2.fromScale(1, 1), SizeConstraint = Enum.SizeConstraint.RelativeYY, LayoutOrder = 2, ZIndex = 40,
-	})
-	local kreska = self:_nowy("Frame", {
-		Name = "Kreska", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromScale(0.86, 0.13),
-		Rotation = -45, BackgroundColor3 = Color3.fromHex("#E8452C"), BorderSizePixel = 0, ZIndex = 43, Visible = false,
-	}, p)
-	self:_rog(kreska, 0.5)
-	self:_obrys(kreska, 2.5)
-	uchwyt.Visible = false
-	self.dzwiek = uchwyt
-	self.dzwiekPrzycisk = p
-	self.dzwiekKreska = kreska
-	self:ustawDzwiek(false)
-end
-
-function Interfejs:ustawDzwiek(wyciszone: boolean)
-	local p = self.dzwiekPrzycisk
-	p.ImageColor3 = if wyciszone then Color3.fromRGB(150, 150, 160) else Color3.new(1, 1, 1)
-	self.dzwiekKreska.Visible = wyciszone
-	p:SetAttribute("Wyciszone", wyciszone)
-end
-function Interfejs:pokazDzwiek(wyciszone: boolean, naZmiane: () -> ())
-	self.dzwiek.Visible = true
-	if self.polaczenieDzwieku then
-		self.polaczenieDzwieku:Disconnect()
-	end
-	self.polaczenieDzwieku = self.dzwiekPrzycisk.Activated:Connect(naZmiane)
-	self:ustawDzwiek(wyciszone)
-end
-
-function Interfejs:ukryjDzwiek()
-	self.dzwiek.Visible = false
-end
+-- Karol 2.01.2027 (zadanie: uwagi graczy): przycisku dźwięku w walce nie ma — głośność jest w opcjach (suwaki)
 
 --[[ Zapowiedzi pasywek (v3): krótka karteczka pod tabliczką strony na starcie walki — „PASYWKA: KOLOS” i premie
 	z danych silnika („+4% życia · +2% obrażeń”), po kolei, każda ok. 1,2 s. Pasywki działają w liczbach (bez
@@ -3789,9 +3753,6 @@ function Interfejs:zniszcz()
 	end
 	if self.polaczeniePomin then
 		self.polaczeniePomin:Disconnect()
-	end
-	if self.polaczenieDzwieku then
-		self.polaczenieDzwieku:Disconnect()
 	end
 	for _, c in self.polaczeniaTempa or {} do
 		c:Disconnect()

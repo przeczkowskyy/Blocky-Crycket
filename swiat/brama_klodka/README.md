@@ -48,7 +48,7 @@ nie powtarza); kamerę za gracza oddaje przelot. To samo po samodzielnym otwarci
 5. Scenka (jedna oś czasu, ok. 10,9 s, czasy w `dane.py`): kamera kinowa najeżdża z widoku gracza na bramę → dymek „OPEN!” (ta sama grafika Pawła `DymekKomiks` co przy wykluciu jajka, wzór `dymek()` skopiowany, plik Pawła nietknięty) → klucz wlatuje w kłódkę, wsuwa się i przekręca → kłódka pęka (kabłąk strzela w górę, korpus z kluczem spada i odbija się, iskry) → łańcuchy zsuwają się z wrót i opadają na ziemię → wrota otwierają się do środka (88°), kamera zbliża się do przejścia → kamera wraca do gracza, sterowanie wraca.
 6. Brama zostaje otwarta: po ponownym wejściu skrzydła od razu stoją otwarte, bez łańcuchów (serwer czyta stan z profilu).
 
-**Teleport do Lasu** (punkt E „Brama Leśna — do Lasu”, `swiat/miasteczko_bazar_gra`) nie ma żadnej zmiany po stronie serwera ani w jego danych — działa jak dotąd, od bramy nie zależy. Jedyny wyjątek jest lokalny: dopóki gracz ma klucz, a brama jest zamknięta, klient chowa u niego tę jedną podpowiedź (`Enabled = false` tylko u niego; w tym miejscu stoją dwie podpowiedzi na E, więc inaczej E zrobiłoby teleport zamiast przytrzymania). Po otwarciu wraca. Bez klucza (pierwsze sekundy) podpowiedź teleportu działa normalnie. Jeśli ma być inaczej — jedno miejsce: `KlientBramy.client.luau`, funkcje `wylaczTeleport` / `przywrocTeleport`.
+**Teleport do Lasu** (punkt E „Brama Leśna — do Lasu”, `swiat/miasteczko_bazar_gra`) nie ma żadnej zmiany po stronie serwera ani w jego danych — działa jak dotąd, od bramy nie zależy. Jedyny wyjątek jest lokalny: dopóki gracz ma klucz, a brama jest zamknięta, klient chowa u niego tę jedną podpowiedź (`Enabled = false` tylko u niego; w tym miejscu stoją dwie podpowiedzi na E, więc inaczej E zrobiłoby teleport zamiast przytrzymania). Od 2.01.2027 (uwagi graczy) po otwarciu bramy **zostaje wyłączona na stałe** — przez otwarte wrota wchodzi się pieszo, więc punkt E był zbędny; sama część punktu E zostaje na mapie (korzystają z niej napis FOREST i poradnik). Bez klucza (pierwsze sekundy) podpowiedź teleportu działa normalnie. Jeśli ma być inaczej — jedno miejsce: `KlientBramy.client.luau`, funkcje `wylaczTeleport` / `przywrocTeleport`.
 
 ## Przejście pieszo do Lasu (29.11.2026, D-170)
 
@@ -73,7 +73,7 @@ las); przeszkadzały tylko ściany.
   zamkniętej bramy. Teraz zaczyna się na X 1061,5, za wrotami i filarami (`swiat/las_pas_gra/generuj_dane.py`:
   `wejscie_od_u` = −38,5; Bagno i Dżungla mają własne `wejscie_u`). Wejście pieszo = cutscenka zaraz za bramą
   (wybór 5 w `swiat/cutscenka_biomu/PROJEKT.md`), Teleport — jak dotąd na Polanie.
-- **Teleport** do Lasu (punkt E bramy, mapa Teleportu, uchwyt `PrzeniesDoLasu`) bez zmian.
+- **Teleport** do Lasu (mapa Teleportu, uchwyt `PrzeniesDoLasu`) bez zmian; punkt E bramy znika po jej otwarciu (2.01.2027).
 - **Koszt na telefonie:** wszystkie krainy i tak stoją w Workspace (StreamingEnabled, cel 1024 st), więc przejście nie
   dokłada pamięci; części: miasteczko +3 (niewidzialne), Las +4 netto.
 - **Studio:** `przejscie_studio.py` łata tylko zmienione części (miasteczko: 1 → 4 niewidzialne; Las: 30 usuniętych,

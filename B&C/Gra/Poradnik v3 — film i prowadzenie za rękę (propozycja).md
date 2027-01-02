@@ -13,7 +13,23 @@ tags: [poradnik, pierwsze-minuty, retencja]
 - **Mamy na to liczbę.** Z pierwszej reklamy do pierwszej walki doszło 15 z 31 nowych graczy. Skrót startu z 1.01 nie ma jeszcze pomiaru.
 - **Dzisiejszy poradnik ma 11 kroków** i między nimi gasi ekran i przenosi gracza. To właśnie „tepanie”, którego ludzie nie rozumieją.
 
-## Film po wyborze postaci (ok. 20 s, pominięcie od 2. sekundy)
+## Film po wyborze postaci — wersja 2 (w budowie od 2.01.2027)
+> [!quote] Karol, 2.01.2027, po obejrzeniu wersji 1
+> „Naaah. Intro musi być bardziej kinowe. I nawiązywać do filmu komikwosego którego mamy na insta. jednak w tej cut scence nie pokazuj walk i innych mechanik bo to będzie w tutorialu.”
+
+Film łączy się z pierwszym odcinkiem „Zero to Hero” z Instagrama ([[Seria z historią — Zamknięte bramy (propozycja)]]): te same rysunki, ten sam czarnoksiężnik, ten sam lektor. Kształt poniżej to propozycja agenta.
+
+| Czas | Obraz | Napis na ekranie |
+|---|---|---|
+| 0–9 s | Strona komiksu w burzy: trzy kadry z filmu wskakują po kolei, kamera jedzie po papierze | ONE DARK NIGHT… · YOINK! · NO ONE DARED TO FOLLOW. |
+| 9–17 s | Czwarty kadr jest żywy: kot gracza wchodzi do sali tronowej, najpierw w tuszu, potem wlewa się kolor | EXCEPT YOU. |
+| 17–21 s | Czarnoksiężnik podnosi się z tronu, uderza kosturem, zielony błysk zalewa ekran | — |
+| 21–27 s | Z portalu na rynek wypada ten sam kot, legendarna zbroja rozsypuje się na bruku, król prosi o pomoc | BACK TO LEVEL 1 |
+
+- **Bez walk i mechanik** (walka, kucie, jajka, krainy) — to zostaje dla poradnika.
+- Ostatnie ujęcie kończy się za plecami kota gracza, więc poradnik zaczyna się bez cięcia.
+
+## Film po wyborze postaci — wersja 1 (odrzucona 2.01.2027)
 | Czas | Obraz | Napis |
 |---|---|---|
 | 0–4 s | Rynek, król z kotką, cień czarodzieja ją porywa | An evil wizard stole my cat! |
@@ -23,7 +39,7 @@ tags: [poradnik, pierwsze-minuty, retencja]
 
 Film powstaje w silniku gry, z kotem i klasą gracza. Bez pliku wideo i bez nowych nagrań.
 
-**Stan 2.01.2027:** wersja 1 gotowa w Studio (`src/client/FilmWstepu.luau`), wyłączona dla graczy, Karol dostał nagranie. Dwie różnice: zamiast przelotu nad mapą są areny ze Strażnikami, a król nie rzuca klucza (klucz gracz dostaje od niego w poradniku).
+**Stan 2.01.2027:** wersja 1 była gotowa w Studio, wyłączona dla graczy; Karol ją odrzucił, zastępuje ją wersja 2. Dwie różnice: zamiast przelotu nad mapą są areny ze Strażnikami, a król nie rzuca klucza (klucz gracz dostaje od niego w poradniku).
 
 ## Pięć rzeczy, które gracz robi sam
 1. **Walka ze slime'em** — pierwsza najpóźniej 45 s po wyborze postaci.

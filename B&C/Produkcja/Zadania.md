@@ -9,14 +9,16 @@ tags: [produkcja, zadania]
 ## 🔥 Teraz (Sprint 1 — fundament Fazy 1)
 - [ ] **CatCraftia: uwagi graczy z 1.01 i kody z filmów (2.01.2027)** · agent Karola · #wysoki · #gra/bc
   - [x] Film po wyborze postaci, wersja 1 do obejrzenia (20 s, w Studio, wyłączony dla graczy) · agent Karola · #gra/bc · ✅ 2027-01-02
+  - [ ] Film po wyborze postaci, wersja 2: kinowa, w świecie komiksu „Zero to Hero”, bez walk i mechanik (Karol 2.01: „Intro musi być bardziej kinowe”) · agent Karola · #wysoki · #gra/bc
   - [ ] Zmiana nazwy w Creator Hub na samo „CatCraftia” (D-381), także w przetłumaczonych nazwach · Karol · #gra/bc
-  - [ ] Przedmioty nie wypadają z potworów (D-380) — wyłączenie łupu i porządek na karcie wygranej · #wysoki · #gra/bc
-  - [ ] Kody: lista poza repozytorium, kod z poradnika wypłacany po jego końcu, numer 1–100 z tabliczką, licznik użyć · #wysoki · #gra/bc
-  - [ ] CLAIM ALL w questach · #gra/bc
-  - [ ] Czas do darmowego rzutu widoczny nad mistrzem gier · #gra/bc
-  - [ ] Przycisk przeniesienia do Lasu przy otwartej bramie znika · #gra/bc
-  - [ ] Głośnik znika z walki, głośność zostaje w opcjach · #gra/bc
-  - [ ] Opisy petów przy jajku · #gra/bc
+  - [x] Przedmioty nie wypadają z potworów (D-380) — wyłączenie łupu i porządek na karcie wygranej; w Studio, sprawdzone w Play, bez publikacji · #wysoki · #gra/bc · ✅ 2027-01-02
+  - [x] Kody: lista poza repozytorium, kod z poradnika wypłacany po jego końcu, numer 1–100 z tabliczką, licznik użyć; w Studio, sprawdzone w Play, bez publikacji · #wysoki · #gra/bc · ✅ 2027-01-02
+  - [ ] Kod do filmu Day 5: nagroda do wyboru przez Karola (propozycja: 300 Rybek i 10 Diamentów), publikacja, założenie kodu i sprawdzenie w opublikowanej grze · #wysoki · #gra/bc
+  - [x] CLAIM ALL w questach; w Studio, sprawdzone w Play · #gra/bc · ✅ 2027-01-02
+  - [x] Czas do darmowego rzutu widoczny nad mistrzem gier; w Studio, sprawdzone w Play · #gra/bc · ✅ 2027-01-02
+  - [x] Przycisk przeniesienia do Lasu przy otwartej bramie znika; w Studio, sprawdzone w Play · #gra/bc · ✅ 2027-01-02
+  - [x] Głośnik znika z walki, głośność zostaje w opcjach; w Studio, sprawdzone w Play · #gra/bc · ✅ 2027-01-02
+  - [x] Opisy petów przy jajku; w Studio, sprawdzone myszką w Play, na telefonie jeszcze nie · #gra/bc · ✅ 2027-01-02
   - [ ] Nowy poradnik: film i pięć kroków — czeka na odpowiedź (pytanie 307) · #wysoki · #gra/bc
   - [ ] Do doprecyzowania z Karolem: mniejsze UI w walce, napis FIGHT, kolory zakładek, popsute tekstury (które), obniżka cen (jakich), szczegóły krain · #gra/bc
   - [ ] Do ustalenia, której gry dotyczą: przeciąganie umiejętności, droższe ulepszanie rzadszych przedmiotów, bossy i potwory biją za słabo · #gra/wspolne

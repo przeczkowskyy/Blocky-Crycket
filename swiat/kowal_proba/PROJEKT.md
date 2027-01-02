@@ -32,6 +32,11 @@ Działa tylko w Studio (strażnik `RunService:IsStudio()`; poza Studio serwer us
    najpóźniej co 10. wygrana daje przedmiot na pewno).
 3. Przedmiot, który gracz już ma, wypada jako **zapas** — u kowala rozbiera się go na **3 materiały**; własnego
    przedmiotu nie da się rozebrać ani stracić.
+   **Od 2.01.2027 (D-380) z potworów nie wypadają gotowe przedmioty** (`ustawienia.json` → `lup.wlaczony: false`;
+   mechanizm i testy zostają). Przedmiot kowala daje już tylko nagroda „przedmiot” mistrza gier (haczyk `lup`); gdy
+   gracz go ma, serwer od razu wypłaca Rybki — cenę sprzedaży jednej sztuki (ćwierć ceny sklepu, jak SELL
+   w ekwipunku), przez StanGracza (`Pety` „przychod”, cel `duplikat_kowala`). Odmowa wypłaty (trwa poradnik, brak stanu
+   gracza) = sztuka idzie do zapasu. Zapasy z dawnych profili zostają i sprzedają się razem z przedmiotem.
 4. **Ulepszenie** kosztuje Złoto (przez `WydajZloto`, nigdy poniżej zera) i materiały, rośnie z poziomem i dodaje stały
    przyrost do statystyk przedmiotu; decyduje wyłącznie serwer (klient wysyła tylko akcję i id).
 5. Kuźnia z kowalem stoi w bazarze naprzeciw zbrojowni; **E przy kowalu** otwiera tymczasowe okno „KUŹNIA · PRÓBA”
@@ -51,7 +56,8 @@ Działa tylko w Studio (strażnik `RunService:IsStudio()`; poza Studio serwer us
   Tokeny krain nie są już potrzebne, więc mogą zniknąć z łupu. Dawna droga z przyrostu `TokenyKrainy_<kraina>`
   (1–2 zwykły, 3–4 rzadki, 5–6 strażnik) działa tylko bez podłączonego sygnału (testy offline, miejsce bez krain).
   Licznik `LicznikWygranych` i `OstatniaWygrana` na kontenerze. Nowy przedmiot od razu zakładamy w przymierzalni, gracz
-  widzi napis „Nowy przedmiot: …! Założony.” albo „Zapasowy przedmiot: … — rozbierz go u kowala w bazarze.”.
+  widzi napis „New item: …! Equipped.”, za zapas „Spare item: ….”, a za powtórzoną nagrodę mistrza gier „Duplicate: ….
+  Sold for 10 fish!” (2.01.2027).
 - **Przymierzalnia:** przy działającym kowalu (kontener `KowalProba` i atrybut gracza `KowalDostepne`) pokazuje
   i zakłada tylko posiadane przedmioty, a „Dawny wygląd” znika. Bez kowala — wszystko jak dawniej.
 - **Bez `StanGracza`:** okno odpowiada „Kuźnia nieczynna — brak stanu gracza (próba).”, atrybutów kowala nie ma,

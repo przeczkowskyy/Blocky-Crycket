@@ -13,6 +13,22 @@ Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i n
 - **Oryginalna piosenka i krzyk z mema** nie są wgrane do pliku. Jest druga wersja filmu z pustymi miejscami, żeby dodać je w aplikacji.
 - **Pliki i notatki:** `swiat/film_patryk/` (`czasy2.py`, `film2.py`, `glos_lokalny.py`, `montaz2.py`), [[TikTok CatCraftia — profil i pierwszy film (propozycja)]].
 
+## 2027-01-02 14:05 · Claude Code u Karola (marketing: Day 5, wersja 3 z kartonami)
+- **Uwaga Karola (czat, 2.01):** „Ale nikt z tych osób nie zobaczy swojego kota z bliska jak na niego skoczę. Mogą poczuć się pominięci”.
+- **Zmiana w filmie:** na schodach śpią tylko 32 koty, na które Crycket już skoczył. Pozostałe 66 miejsc to kartony z nickami osób z kolejki i wystającymi uszami. Lektor mówi: „Your name's on a box? You're next!”. Z odcinka na odcinek kartony zamieniają się w koty.
+- **Sprawdzone:** każdy nick ma widocznego kota albo karton, głos zgadza się z tekstem, błyski i głośność w normie. Podgląd, okładka i opisy wysłane Karolowi.
+- **Bez zmian:** w miejscu kodu są znaki zapytania. Film zaakceptowany: „Super podoba mi się ta wersja. Można to opublikować” (Karol, czat, 2.01 14:35). Na Instagramie wyjdzie w niedzielę 3.01 o 20:00, jeśli kod będzie już działał w opublikowanej grze; inaczej przesuwamy film.
+- **Pliki:** `swiat/seria_kot/zrodla/UjeciaDzien.luau`, `plan_dnia.py`, `tlum.py`, `README.md`.
+
+## 2027-01-02 14:00 · Claude Code u Karola (CatCraftia: poprawki po uwagach graczy i kody — sprawdzone w Studio)
+- **Gotowe w Studio, jeszcze nieopublikowane:** kody z filmów, CLAIM ALL w questach, czas do darmowego rzutu nad mistrzem gier, przejście do Lasu bez zbędnego przycisku, głośnik tylko w opcjach, opisy petów przy jajku, koniec przedmiotów z potworów (D-380).
+- **Sprawdzone w Play na koncie próbnym:** dobry, zły, powtórzony i stary kod, kod wpisany w trakcie poradnika, odbiór wszystkich questów naraz, 40 wygranych walk bez przedmiotu, przejście przez bramę. Nie sprawdzone: opis peta na telefonie i wyjście z gry w połowie poradnika z zapisanym kodem.
+- **Dwa błędy znalezione przy próbach i naprawione:** czerwony wykrzyknik nad mistrzem gier zasłaniał pół ekranu z bliska, a opis peta zostawał na ekranie po odejściu od jajka.
+- **Film po wyborze postaci:** Karol odrzucił wersję 1 („Intro musi być bardziej kinowe. I nawiązywać do filmu komikwosego którego mamy na insta”). Wersja 2 powstaje według planu w [[Poradnik v3 — film i prowadzenie za rękę (propozycja)]].
+- **Kod z filmu Day 5 jeszcze nie działa w opublikowanej grze.** Czeka na wybór nagrody i publikację.
+- **Dla Pawła:** zmienione też jego pliki: `src/server/MistrzGier.server.luau`, `src/client/OknoMistrzaGierClient.client.luau`, `swiat/kowal_proba` (łup) i `swiat/brama_klodka`.
+- **Pliki:** `src/server/KodyGry.luau`, `src/server/OpisPetow.luau`, `src/client/OpisPetaJajka.luau`, `tools/kody_gry.py`, zmiany w `src/`, `swiat/brama_klodka`, `swiat/kowal_proba`, `swiat/test_walki2`, testy w `swiat/stan_gracza/testy`.
+
 ## 2027-01-02 13:40 · Claude Code u Karola (CatCraftia: film po wyborze postaci, wersja 1)
 - **Od Karola (czat, 2.01):** „Rób filmik wdł planu. Chce go zobaczyć”.
 - **Gotowe do obejrzenia:** 20 sekund, sześć ujęć: porwanie kotki króla, pięciu Strażników, walka, kucie, wyklucie i kot gracza. Film leci na żywo w grze, z rasą gracza i bronią jego klasy. Od drugiej sekundy można go pominąć.

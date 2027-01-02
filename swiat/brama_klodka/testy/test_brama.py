@@ -296,6 +296,12 @@ class TestZrodel(unittest.TestCase):
         self.assertEqual(set(re.findall(r"pp\.(\w+)\s*=[^=]", fragment)), {"Enabled"})
         self.assertNotIn("FireServer", fragment)           # nic nie idzie do serwera z tej części
         self.assertNotIn(":Destroy()", fragment)
+        # Karol 2.01.2027 (uwagi graczy): po otwarciu bramy podpowiedź teleportu nie wraca — jedyne przywrócenie to gałąź
+        # „brama zamknięta, gracz bez klucza” w odswiez()
+        reszta = kod[b:]
+        self.assertEqual(reszta.count("przywrocTeleport()"), 1)
+        self.assertRegex(reszta, r"usunPrompt\(\)\s+przywrocTeleport\(\)")
+        self.assertRegex(reszta, r"S\.ustawOtwarta\(b, true\)\s+wylaczTeleport\(\)")
 
     def test_4f_scenka_ma_wszystkie_kroki_z_zadania(self):
         kod = bez_komentarzy(czytaj(ZR, "ScenkaBramy.luau"))

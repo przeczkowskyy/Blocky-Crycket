@@ -13,7 +13,7 @@
 	  Oceny: pole `oceny` setu — litera dla całego setu, { [id przedmiotu] = litera albo { [statystyka] = litera } }
 	  albo { [statystyka] = litera }; bez pola „F”. Pole `staty` setu ({ [id] = { [statystyka] = liczba } }, liczby
 	  egzemplarza z kuźni) zastępuje liczby z katalogu.
-	  `silnyDo` = poziom, do którego set jest mocny (napis „Strong until Lv N, then loot wins”).
+	  `silnyDo` = poziom, do którego set jest mocny (napis „Strong until Lv N, then forged gear wins”).
 
 	K (od SklepRobuxClient): gracz, tel, kup(p), powiedz(tekst), wSprzedazy(p) -> boolean,
 		guzikCeny(rodzic, p, x, y, w, h, px, przed?, z), naklejka(rodzic, tekst, cx, cy, w, px, z), pokazSzanse()
@@ -456,8 +456,8 @@ function M.set(rodzic: Instance, x: number, y: number, w: number, K: any): numbe
 		-- uwaga, gdy set jest dla innej klasy niż klasa gracza (kupiony nie da się założyć tym kotem)
 		local obca = type(klasaGracza) == "string" and klasaGracza ~= s.klasa
 		local uwaga = if obca then "Only a " .. nazwaKlasy(s.klasa) .. " can wear it"
-			elseif type(s.silnyDo) == "number" then "Strong until Lv " .. s.silnyDo .. ", then loot wins"
-			else "Strong early, then loot wins" -- bez pola `silnyDo` w Dane.Sety (poziom z balansu setu) nie podajemy liczby
+			elseif type(s.silnyDo) == "number" then "Strong until Lv " .. s.silnyDo .. ", then forged gear wins" -- 2.01.2027: z potworów nie wypadają przedmioty
+			else "Strong early, then forged gear wins" -- bez pola `silnyDo` w Dane.Sety (poziom z balansu setu) nie podajemy liczby
 		local kolorUwagi = if obca then ZLOTY else nil
 		if tel then
 			napis(b, "LEGENDARY SET", 38, 140, 700, 48, 46, { nazwa = "Nad", kolor = ZLOTY, obrys = 3.5 })

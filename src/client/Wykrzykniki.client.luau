@@ -11,7 +11,8 @@
 	  Wykrzyknik_Skills — Karol 20.12 (zadanie: kropki alertów / strzałki poradnika): przycisk Skills w lewej kolumnie HUD;
 	                      ustawia ten skrypt (niżej) — Diamentów starcza na węzeł, który serwer drzewka teraz by sprzedał
 	  Wykrzyknik_Mistrz — Karol 26.12.2026 (zadanie: uwagi z telefonu, „gdy mistrz gier ma darmową rolkę to pokazuj
-	                      wykrzyknik”): znak nad Mistrzem Gier w karczmie (niżej) i na szyldzie DICE (SzyldyMiastaClient)
+	                      wykrzyknik”): znak nad Mistrzem Gier w karczmie (niżej) i na szyldzie DICE (SzyldyMiastaClient);
+	                      pod znakiem napis z czasem: „NEXT ROLL 12:34” / „FREE ROLL!” (Karol 2.01.2027)
 	  Wykrzyknik_<inna> — przycisk HUD o tej nazwie w lewej kolumnie (np. Wykrzyknik_Shop → HUD/LeftColumn/ShopSlot/Shop)
 
 	Atrybut może ustawić serwer albo klient. HUD bywa budowany od nowa (odrodzenie), więc stan jest odświeżany także
@@ -182,15 +183,19 @@ end)
 -- Karol 26.12.2026 (zadanie: uwagi z telefonu): Mistrz Gier ma dla gracza darmowy rzut. Stan z atrybutów, które serwer
 -- (MistrzGier, MistrzGierZapis) i tak trzyma na graczu: MistrzDarmowy = czas następnego darmowego rzutu (brak = od razu),
 -- MistrzGotowy = zapis licznika wczytany. W trakcie poradnika bez znaku — prowadzi strzałka poradnika.
-local function darmowyRzut(): boolean
+-- Zwraca sekundy do darmowego rzutu (0 = już jest); nil = nic nie pokazujemy (poradnik, brak klasy, zapis się wczytuje).
+local function doRzutu(): number?
 	if player:GetAttribute("PoradnikTrwa") == true or player:GetAttribute("Class") == nil then
-		return false
+		return nil
 	end
 	if player:GetAttribute("StanGraczaWczytany") ~= nil and player:GetAttribute("MistrzGotowy") ~= true then
-		return false
+		return nil
 	end
 	local kiedy = player:GetAttribute("MistrzDarmowy")
-	return (if type(kiedy) == "number" then kiedy else 0) <= workspace:GetServerTimeNow()
+	return math.max(0, (if type(kiedy) == "number" then kiedy else 0) - workspace:GetServerTimeNow())
+end
+local function darmowyRzut(): boolean
+	return doRzutu() == 0
 end
 -- Karol 27.12.2026 („dawaj alert jak mamy otwarte”): gdy podczas gry mija czas do rzutu, u góry ekranu pojawia się
 -- komunikat z kostką. Czeka na HUD (koniec walki, scenki, okna planszy); gdy gracz w tym czasie rzucił — bez komunikatu.
@@ -246,7 +251,7 @@ task.spawn(function()
 	bb.Adornee = e :: BasePart
 	punkty.ChildAdded:Connect(function(c) -- po powrocie z dalekiej krainy punkt jest nową częścią
 		if c.Name == "E mistrz_gier" and c:IsA("BasePart") then
-			bb.Adornee = c
+			bb.Adornee = c -- napis z czasem bierze zaczep stąd (pętla niżej)
 		end
 	end)
 	bb.StudsOffsetWorldSpace = Vector3.new(0, GORA, PRZOD)
@@ -267,15 +272,73 @@ task.spawn(function()
 	znak.Parent = kolo
 	kolo.Parent = bb
 	bb.Parent = playerGui
+
+	-- Karol 2.01.2027 (zadanie: uwagi graczy): czas do darmowego rzutu widać nad mistrzem bez otwierania okna. Dół tablicy
+	-- jest 3,6 studa nad punktem E; przy gotowym rzucie napis zajmuje tylko jej dolną część, bo wyżej (od 5 studów) wisi „!”
+	local CZAS_Z = 90 -- z tylu studów widać napis; dalej nic się nie liczy
+	local tablica = Instance.new("BillboardGui")
+	tablica.Name = "CzasMistrza"
+	tablica.Size = UDim2.fromScale(8, 3)
+	tablica.LightInfluence, tablica.MaxDistance, tablica.AlwaysOnTop = 0, CZAS_Z, false
+	tablica.ResetOnSpawn, tablica.Enabled = false, false
+	tablica.Adornee = bb.Adornee
+	tablica.StudsOffsetWorldSpace = Vector3.new(0, 5.1, PRZOD)
+	local napis = Instance.new("TextLabel")
+	napis.Name = "Napis"
+	napis.BackgroundTransparency, napis.TextScaled = 1, true
+	napis.FontFace = Font.new("rbxasset://fonts/families/LuckiestGuy.json")
+	local obrysNapisu = Instance.new("UIStroke")
+	obrysNapisu.Color, obrysNapisu.LineJoinMode = Color3.fromRGB(26, 20, 16), Enum.LineJoinMode.Round
+	obrysNapisu.StrokeSizingMode, obrysNapisu.Thickness = Enum.StrokeSizingMode.ScaledSize, 0.09 -- maleje razem z napisem
+	obrysNapisu.Parent = napis
+	napis.Parent = tablica
+	tablica.Parent = playerGui
+	local czasWidac, czasGotowy = false, false
+	task.spawn(function()
+		while tablica.Parent do
+			local zostalo = doRzutu()
+			local kam = workspace.CurrentCamera
+			local punkt = bb.Adornee :: BasePart?
+			if zostalo and kam and punkt and (kam.CFrame.Position - punkt.Position).Magnitude <= CZAS_Z then
+				czasGotowy = zostalo == 0
+				if czasGotowy then
+					napis.Text, napis.TextColor3 = "FREE ROLL!", Color3.fromRGB(255, 214, 90)
+					napis.Position, napis.Size = UDim2.fromScale(0, 0.55), UDim2.fromScale(1, 0.45)
+				else
+					local s = math.ceil(zostalo)
+					napis.Text = if s >= 3600 then string.format("NEXT ROLL\n%d:%02d:%02d", s // 3600, s // 60 % 60, s % 60)
+						else string.format("NEXT ROLL\n%d:%02d", s // 60, s % 60)
+					napis.TextColor3 = Color3.new(1, 1, 1)
+					napis.Position, napis.Size = UDim2.fromScale(0, 0), UDim2.fromScale(1, 1)
+				end
+				czasWidac = true
+			else
+				czasWidac = false
+			end
+			task.wait(1)
+		end
+	end)
+
+	-- 2.01.2027: znaki wiszą w karczmie tam, gdzie gracz ma kamerę — z bliska „!” zakrywał pół ekranu, więc tuż przy
+	-- kamerze znikają (obok jest wtedy i tak przycisk E, a czas do rzutu stoi w oknie planszy)
+	local function blisko(kam: Camera?, wys: number, studow: number): boolean
+		local punkt = bb.Adornee :: BasePart?
+		return kam ~= nil and punkt ~= nil
+			and (kam.CFrame.Position - (punkt.Position + Vector3.new(0, wys, PRZOD))).Magnitude < studow
+	end
 	local t = 0
 	while bb.Parent do
 		t += task.wait(0.05)
 		local kam = workspace.CurrentCamera
 		bb.Enabled = player:GetAttribute("Wykrzyknik_Mistrz") == true and kam ~= nil
-			and kam.CameraType ~= Enum.CameraType.Scriptable
+			and kam.CameraType ~= Enum.CameraType.Scriptable and not blisko(kam, GORA, 8)
 		if bb.Enabled then
 			bb.StudsOffsetWorldSpace = Vector3.new(0, GORA + math.abs(math.sin(t * 3)) * 0.5, PRZOD)
 		end
+		-- „!” i napis liczą osobne pętle co sekundę: duży napis odliczania nigdy nie świeci razem z „!”
+		tablica.Adornee = bb.Adornee
+		tablica.Enabled = czasWidac and czasGotowy == (player:GetAttribute("Wykrzyknik_Mistrz") == true) and kam ~= nil
+			and kam.CameraType ~= Enum.CameraType.Scriptable and not blisko(kam, 5.1, 9)
 	end
 end)
 

@@ -255,10 +255,10 @@ kamera i logika odtwarzacza bez zmian.
   kafel `WalkaKafel` z portretem z Blendera, nazwa z tabeli angielskich nazw (jak w Bonk), „LV n · RARE / BOSS / DUEL”,
   pasek many pod kafelkiem. Ikony efektów pod tabliczkami jak dotąd. Tabliczka ma stałe proporcje (3,6 : 1).
 - **Środek u góry:** plakietka `WalkaVs` z napisem VS, pod nią „TURN n”.
-- **Prawy dolny róg:** ×1 / ×2 / ×4 (`WalkaBtnZolty` aktywny, `WalkaBtnSzary`), dźwięk (`WalkaBtnDzwiek`; wyciszony —
-  przygaszony i przekreślony), SKIP (`WalkaBtnSzerokiZolty`; przy pierwszej walce z gatunkiem w jego miejscu
+- **Prawy dolny róg:** ×1 / ×2 / ×4 (`WalkaBtnZolty` aktywny, `WalkaBtnSzary`), SKIP (`WalkaBtnSzerokiZolty`; przy pierwszej walce z gatunkiem w jego miejscu
   „FIRST ENCOUNTER — NO SKIP”, D-078) — jeden rząd (UIListLayout), ukryty przycisk nie zostawia dziury. Wstęga nazwy
-  umiejętności, gdy spada na dół ekranu (telefon), idzie w lewy dolny róg.
+  umiejętności, gdy spada na dół ekranu (telefon), idzie w lewy dolny róg. Przycisku dźwięku w walce nie ma od
+  2.01.2027 (uwagi graczy) — głośność ustawia się suwakami w opcjach.
 - **Dymki komiksowe** (od 24.12.2026 obłok z zaokrąglonych ramek, `Interfejs:_oblok`; słowo zależy od broni; krytyk to
   „CRITICAL!” z liczbą w środku — patrz „Zwykły cios i dymki (24.12.2026)”): POW! przy trafieniu
   (`E8452C`), CRITICAL! (`F0801D`), MISS! (unik przeciwnika) / DODGE! (unik gracza) (`2F9BE8`), BLOCK! (szary), REVIVE!
@@ -656,7 +656,7 @@ kadrze), `uderzenie_z_gory` (wyższa kamera krytyka), `uscisk_korzeni` (Mag w kl
    (np. za daleko od tablicy), gracz dostaje komunikat z powodem: przy tablicy w panelu, dalej w dymku na ekranie.
 5. Walka: paski życia z nazwą, poziomem i rangą, pod nimi paski many (v3), ikony efektów z licznikiem tur (i znaczkiem
    stosów albo procentu tarczy), licznik tury, wstęga z nazwą umiejętności, na starcie karteczki pasywek. Na dole
-   **×1 / ×2 / ×4** (tempo, wybór gracza), przycisk **dźwięku** (głośnik / wyciszone) i **POMIŃ** (albo spacja) —
+   **×1 / ×2 / ×4** (tempo, wybór gracza) i **POMIŃ** (albo spacja) —
    od v3 tylko przy gatunku, z którym gracz już walczył (D-078, decyduje serwer). Na końcu panel wyniku
    z łupem z dziennika i przyciskami **JESZCZE RAZ** (ten sam wybór, nowe ziarno) i **ZAMKNIJ**.
 6. Zatrzymaj Play (Shift+F5).

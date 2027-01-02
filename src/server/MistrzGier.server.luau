@@ -181,6 +181,7 @@ local function rzut(gracz: Player)
 	local na = math.min(POL, z + kostka)
 	local n = nagroda(plansza, na, gracz:GetAttribute("Level"))
 	local wyplacono = false
+	local rybkiZaDuplikat = 0
 	local przyznaj = sygnal("SterowanieSerwera")
 	if n.typ == "przedmiot" then
 		-- przedmiot: pewny łup kowala Karola (jego haczyk testowy „lup”, ranga zwykła)
@@ -191,7 +192,11 @@ local function rzut(gracz: Player)
 			local okL, w = pcall(function()
 				return hk:Invoke("lup", gracz, "zwykly")
 			end)
-			wyplacono = okL and w ~= nil and w ~= false
+			wyplacono = okL and type(w) == "table" and w.ok == true
+			-- Karol 2.01.2027 (zadanie: uwagi graczy): przedmiot, który gracz już ma, kowal od razu sprzedał za Rybki
+			if wyplacono and type(w.lup) == "table" and type(w.lup.rybki) == "number" then
+				rybkiZaDuplikat = w.lup.rybki
+			end
 		end
 	elseif przyznaj then
 		local lup = { zloto = 0, gemy = 0, doswiadczenie = 0, tokeny_krainy = 0, kraina = "" }
@@ -219,7 +224,7 @@ local function rzut(gracz: Player)
 	w.kostka, w.z, w.na, w.nagroda, w.wyplacono, w.nowaPlansza = kostka, z, na, ile, wyplacono, nowaPlansza
 	w.planszaRzutu = plansza
 	w.darmowyZa = math.max(0, math.ceil(s.nastepnyDarmowy - os.time())) -- po rzucie zawsze czas do następnego
-	w.typ, w.gemy = n.typ, n.gemy
+	w.typ, w.gemy, w.rybkiZaDuplikat = n.typ, n.gemy, rybkiZaDuplikat
 	return w
 end
 

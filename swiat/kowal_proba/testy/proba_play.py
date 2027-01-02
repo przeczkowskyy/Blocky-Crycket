@@ -499,6 +499,9 @@ def main(argv):
             droga = "sygnał wyniku walki" if sygnal else "przyrost tokenów"
             tok = "TokenyKrainy_las"
             ile = 0
+            # Karol 2.01.2027 (zadanie: uwagi graczy, D-380): lup.wlaczony = false → po tylu wygranych, po ilu dawniej
+            # przedmiot wypadał na pewno, licznik łupów ma stać w miejscu
+            lup_wl = D["lup"]["wlaczony"] is not False
             for ile in range(1, D["lup"]["ochrona"] + 2):
                 if sygnal:
                     sp.luau(KOD["wygrana_sygnalem"], "Server")
@@ -509,12 +512,12 @@ def main(argv):
                 if (js(KOD["atr_kowala"], "Server").get("LicznikLupow") or 0) > sv0:
                     break
             ak1 = js(KOD["atr_kowala"], "Server")
-            ok2 = (ak1.get("LicznikLupow") or 0) > sv0 and (not sygnal or (ak1.get("LicznikWygranych") or 0) > wyg0)
+            ok2 = ((ak1.get("LicznikLupow") or 0) > sv0) == lup_wl and (not sygnal or (ak1.get("LicznikWygranych") or 0) > wyg0)
             # 7.12.2026: w opisie też części warunku (diagnoza bez zmiany warunku): nowy przedmiot w dostępnych i w stroju,
             # licznik łupów serwera
-            punkt("K05", bool(ok1 and ok2 and napis), "haczyk: %s, napis „%s”; prawdziwa droga: przedmiot po %d wygranych"
-                  " (%s); %s w dostępnych %s, w stroju %s; licznik łupów rośnie %s"
-                  % (w, napis, ile, droga, nowy, nowy in (g1.get("dostepne") or "").split(","),
+            punkt("K05", bool(ok1 and ok2 and napis), "haczyk: %s, napis „%s”; prawdziwa droga (łup z walk %s): %d wygranych"
+                  " (%s); %s w dostępnych %s, w stroju %s; licznik łupów zgodny %s"
+                  % (w, napis, "włączony" if lup_wl else "wyłączony", ile, droga, nowy, nowy in (g1.get("dostepne") or "").split(","),
                      nowy in (g1.get("stroj") or "").split(","), ok2))
         # ------------------------------------------------------------------ K06 walka z nowymi liczbami
         if chce("K06"):
@@ -554,7 +557,9 @@ def main(argv):
             podst = nowy
             if podst not in ((js(KOD["stan_kowala"], "Server").get("dane") or {}).get("przedmioty") or {}):
                 hak("daj", json.dumps(podst))
-            hak("lup", '"zwykly"', "%.4f" % ((lista.index(podst) + 0.5) / len(lista)))
+            # Karol 2.01.2027 (zadanie: uwagi graczy): powtórzony przedmiot z haczyka „lup” to od razu Rybki, więc zapas
+            # robi drugie „daj”
+            hak("daj", json.dumps(podst))
             przy_kowalu()
             # wskazówka celu „kowal” (swiat/wskazowki_gry, krok g): po wygranej (K06), z zapasem, przed 1. ulepszeniem
             kamera_za()

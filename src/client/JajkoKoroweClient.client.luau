@@ -502,7 +502,7 @@ end
 ------------------------------------------------------------------ karta petów (układ tablicy Karola)
 -- jedna karta na jajko w świecie (id jajka → karta nad jego punktem E)
 type Karta = { id: string, gui: BillboardGui, etykiety: { [string]: TextLabel }, ikony: { ImageLabel },
-	ramki: { ImageLabel }, szanse: any, cena: number?, ile: number }
+	ramki: { ImageLabel }, szanse: any, cena: number?, ile: number, opisy: { [number]: any } }
 local karty: { [string]: Karta } = {}
 
 --[[ Karta szans nad jajkiem w stylu Candy Sky (makieta 29_jajko_karta, playtest Pawła #2, 14.12): złożona z części
@@ -514,6 +514,7 @@ local IkonyPetow = require(RS:WaitForChild("Shared"):WaitForChild("IkonyPetow"))
 local Liczby = require(RS:WaitForChild("Shared"):WaitForChild("Liczby")) :: any
 local Male = require(script.Parent:WaitForChild("CandyMale")) :: any
 local Rama = require(script.Parent:WaitForChild("CandyRama")) :: any
+local OpisPetaJajka = require(script.Parent:WaitForChild("OpisPetaJajka")) :: any -- opis peta po stuknięciu (2.01.2027)
 local KW, KH = 640, 900 -- projekt karty
 local RZ_KIT = { pospolity = "common", zwykly = "uncommon", rzadki = "rare", epicki = "epic", legendarny = "legendary" }
 local RZEDY_Y = { 126, 240, 354, 468, 582 } -- góra każdego rzędu
@@ -567,7 +568,7 @@ end
 
 local function zbudujTablice(punkt: BasePart, id: string, tytul: string): Karta
 	local b = Instance.new("BillboardGui")
-	local k: Karta = { id = id, gui = b, etykiety = {}, ikony = {}, ramki = {}, ile = 1 }
+	local k: Karta = { id = id, gui = b, etykiety = {}, ikony = {}, ramki = {}, ile = 1, opisy = {} }
 	b.Name = "SzanseJajka"
 	b.Size = UDim2.fromScale(4.4, 4.4 * KH / KW)
 	b.StudsOffset = Vector3.new(4.6, 1.5, 0)
@@ -646,6 +647,8 @@ local function zbudujTablice(punkt: BasePart, id: string, tytul: string): Karta
 	ryb.Position, ryb.Size = UDim2.fromOffset(318, 13), UDim2.fromOffset(62, 60)
 	ryb.ZIndex = 5
 	ryb.Parent = guz
+	-- Karol 2.01.2027 (zadanie: uwagi graczy): najechanie na peta (telefon: stuknięcie) pokazuje, co daje
+	OpisPetaJajka.podepnij(b, f, RZEDY_Y, RZAD_H, k.opisy)
 	b.Parent = player:WaitForChild("PlayerGui")
 	karty[id] = k
 	return k
@@ -699,9 +702,11 @@ local function odswiezTablice(k: Karta)
 			etykiety["Szansa" .. i].Text = string.format("%g%%", math.floor(sz.szansa * 1000 + 0.5) / 10)
 			etykiety["Pet" .. i].Text = wielkie(sz.nazwa or "")
 			etykiety["Pet" .. i].TextColor3 = Color3.fromHex(Kit.Kolor[rz] or "808A98")
-			etykiety["Skill" .. i].Text = (string.gsub(string.gsub(sz.skill or "", "Złota", "Rybek"), "Złoto", "Rybki"))
+			etykiety["Skill" .. i].Text = sz.krotko or ""
 			k.ramki[i].Image = Kit.Ramka[rz] or Kit.Ramka.common
 			k.ikony[i].Image = IkonyPetow[sz.pet] or ""
+			k.opisy[i] = { rz = rz, nazwa = etykiety["Pet" .. i].Text, szansa = etykiety["Szansa" .. i].Text,
+				ikona = k.ikony[i].Image, skill = sz.skill or "", rybki = sz.rybki or "" }
 		end
 	end
 	k.cena = if type(w.cena) == "number" then w.cena else nil
@@ -725,7 +730,7 @@ local function odswiezWszystkie()
 		end
 	end)
 end
-for _, atrybut in { "ST_EggLuck", "ST_EggNest", "ST_EggTwin", "ST_EggMulti", "ST_EggDiscount" } do
+for _, atrybut in { "ST_EggLuck", "ST_EggNest", "ST_EggTwin", "ST_EggMulti", "ST_EggDiscount", "ST_PetBond" } do
 	player:GetAttributeChangedSignal(atrybut):Connect(odswiezWszystkie)
 end
 player:GetAttributeChangedSignal("Gold"):Connect(function()

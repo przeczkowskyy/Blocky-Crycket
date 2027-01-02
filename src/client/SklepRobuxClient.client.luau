@@ -12,7 +12,8 @@
 	  przyznaje tylko serwer; handlarz odpowiada napisem (dziękuje po zakupie: SklepRobuxZdarzenie „przyznano”).
 	  Cena na guziku z Roblox (GetProductInfoAsync — ceny regionalne), zapas: `cena` z danych. Kupiony karnet: „OWNED”.
 	- Otwieranie: przycisk „Shop” w HUD (ReplicatedStorage.HUDButtonPressed). Zamykanie: X, tło, Esc, znów „Shop”.
-	- Paweł 20.12 (D-312): guzik CODES i karta z polem na kod (serwer: src/server/Opcje, lista kodów na razie pusta).
+	- Paweł 20.12 (D-312): guzik CODES i karta z polem na kod (serwer: src/server/Opcje; od 2.01.2027 lista kodów
+	  w DataStore — tools/kody_gry.py, kod wpisany w poradniku czeka na jego koniec, numer miejsca 1–100).
 	  Paweł 23.12.2026: „zakładka kody zamiast napisu pssst” — CODES stoi pod handlarzem w nagłówku (dawniej na dolnej
 	  ramie), a plakietka handlarza pokazuje się w tym miejscu tylko wtedy, gdy handlarz odpowiada (powiedz).
 	- Paweł 24.12.2026 (makiety 48a–48h; D-332, D-333, D-334, D-336): okno jest przewijaną listą: jajko premium
@@ -753,8 +754,7 @@ end)
 ------------------------------------------------------------ CODES (D-312, Paweł 20.12.2026)
 -- Miejsce na kody (np. z Discorda) według makiety 47: różowa zakładka CODES pod handlarzem (Paweł 23.12.2026) otwiera kartę z polem
 -- na kod i guzikiem REDEEM. Kod sprawdza i nagradza tylko serwer (ReplicatedStorage/Opcje „kod”, src/server/Opcje);
--- lista kodów jest dziś pusta, więc każdy kod kończy się napisem „Invalid code”. Jedna droga wysyłki (guzik i Enter),
--- bez drugiego żądania, dopóki pierwsze trwa.
+-- odpowiedź w w.tekst. Jedna droga wysyłki (guzik i Enter), bez drugiego żądania, dopóki pierwsze trwa.
 do
 	local OpcjeDane = require(Shared:WaitForChild("OpcjeDane")) :: any
 	local ROZ = Color3.fromHex("F0569E")
@@ -850,6 +850,8 @@ do
 		wykupNapis.Text = "REDEEM"
 		local dobrze = w ~= nil and w.ok == true
 		wynik.Text = if w and type(w.tekst) == "string" then w.tekst else OpcjeDane.Teksty.kod_blad
+		-- Karol 2.01.2027 (zadanie: kody z filmów): „Saved! Your reward comes after…” w 44 px wychodziło poza kartę
+		wynik.TextSize = math.min(44, math.floor(44 * (KW - 90) / math.max(1, szerNapisu(wynik.Text, 44))))
 		wynik.TextColor3 = if dobrze then Color3.fromRGB(92, 214, 84) else Color3.fromRGB(255, 110, 90)
 		if dobrze then
 			pole.Text = ""
@@ -861,6 +863,31 @@ do
 		if enter then
 			wyslijKod()
 		end
+	end)
+
+	-- Karol 2.01.2027 (zadanie: kody z filmów): nagroda za kod wpisany w poradniku przychodzi sama po jego końcu (także przy
+	-- następnym wejściu), a numer miejsca chwilę po kodzie. Pigułka czeka na HUD: wybór klasy i scenki ją by zjadły
+	task.spawn(function()
+		local e = RS:WaitForChild("OpcjeZdarzenie", 120)
+		if not (e and e:IsA("RemoteEvent")) then
+			return
+		end
+		e.OnClientEvent:Connect(function(rodzaj: any, v: any)
+			local hud = czekajNa(czekajNa(player, "PlayerGui"), "HUD") :: ScreenGui
+			while not hud.Enabled do
+				task.wait(0.5)
+			end
+			if rodzaj == "nagroda" and type(v) == "table" then
+				if type(v.rybki) == "number" and v.rybki > 0 then
+					Kom.pokaz("CODE REWARD! +" .. Liczby.skrot(v.rybki) .. " FISH", { rodzaj = "ryby", czas = 6, klucz = "kod_ryby" })
+				end
+				if type(v.diamenty) == "number" and v.diamenty > 0 then
+					Kom.pokaz("CODE REWARD! +" .. Liczby.skrot(v.diamenty) .. " DIAMONDS", { rodzaj = "diamenty", czas = 6, klucz = "kod_diamenty" })
+				end
+			elseif rodzaj == "miejsce" and type(v) == "number" then
+				Kom.pokaz("YOU ARE #" .. v .. " OF THE FIRST 100!", { rodzaj = "nagroda", czas = 6, klucz = "kod_miejsce" })
+			end
+		end)
 	end)
 
 	-- telefon: większe napisy; układ wybierany przy otwarciu sklepu (Paweł 24.12: 104 px wysokości wchodziło na ramę okna)

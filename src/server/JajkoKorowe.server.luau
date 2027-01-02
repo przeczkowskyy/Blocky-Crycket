@@ -21,7 +21,8 @@
 	jajka z atrybutu. Bez modelu jajka biomu nic się nie dzieje (stanowisko po prostu nie powstaje).
 
 	Zdalne: ReplicatedStorage.JajkoKorowe (RemoteFunction) — "info", idJajka? (bez id — leśne) → { ok, cena,
-	        szanse = { { pet, nazwa, rzadkosc, rzadkoscNazwa, kolor, szansa } }, ile (ile jajek otwiera jeden zakup),
+	        szanse = { { pet, nazwa, rzadkosc, rzadkoscNazwa, kolor, szansa, skill, krotko, rybki } }, ile (ile jajek
+	        otwiera jeden zakup); skill / krotko / rybki = premia i dochód w zagrodzie jak w oknie petów (2.01.2027),
 	        premie = { szczescie = %, gniazdo = { za, co }?, blizniak = % } }
 	        ReplicatedStorage.JajkoKoroweZdarzenia (RemoteEvent, serwer → klienci) — "wyklucie", userId kupującego, wynik
 	        { pet, nazwa, rzadkosc, rzadkoscNazwa, kolor, nowy, kopie, jajko, nr, ile } (do wszystkich: jajko w świecie pęka
@@ -36,6 +37,7 @@
 ]]
 local Players = game:GetService("Players")
 local RS = game:GetService("ReplicatedStorage")
+local OpisPetow = require(script.Parent:WaitForChild("OpisPetow") :: any) :: any
 
 local JAJKO = "jajko_lesne" -- leśne jajo Pawła (jajka biomów: id z atrybutu JajkoId modelu)
 local BIOMY = "JajkaBiomowPodglad" -- kontener jajek Bagna i Dżungli (swiat/jajka_biomow)
@@ -342,8 +344,11 @@ F.OnServerInvoke = function(gracz: Player, akcja: any, idJajka: any)
 	local cena = gracz:GetAttribute(j.atrybuty.cena)
 	if akcja == "info" then
 		local szanse = {}
-		-- opis umiejętności jak na tablicy Karola (LogikaPetow.opisSkilla)
+		-- Karol 2.01.2027 (zadanie: uwagi graczy): opis peta taki sam jak w oknie petów (premia z PET BOND gracza i Rybki
+		-- na sekundę w zagrodzie), zamiast LogikaPetow.opisSkilla z nazwami żywiołów
 		local L: any = nil
+		local wiez = gracz:GetAttribute("ST_PetBond")
+		wiez = if type(wiez) == "number" then wiez else 0
 		local k = workspace:FindFirstChild("PetyProba")
 		local mod = k and k:FindFirstChild("Moduly")
 		local lm = mod and mod:FindFirstChild("LogikaPetow")
@@ -362,12 +367,11 @@ F.OnServerInvoke = function(gracz: Player, akcja: any, idJajka: any)
 		for _, s in ipairs(if moje then moje.szanse else j.szanse) do
 			local o = opisPeta(D, s.pet)
 			o.szansa = s.szansa
-			if L and L.opisSkilla and L.pet then
-				local okS, opis = pcall(function()
-					return L.opisSkilla(D, L.pet(D, s.pet))
-				end)
-				o.skill = if okS and type(opis) == "string" then opis else ""
-			end
+			pcall(function()
+				local p = L.pet(D, s.pet)
+				o.skill, o.krotko = OpisPetow.premia(p, false, wiez), OpisPetow.premia(p, true, wiez)
+				o.rybki = L.rybkiTekst(p.rybki_s)
+			end)
 			table.insert(szanse, o)
 		end
 		return { ok = true, cena = cena, szanse = szanse, ile = ileNaraz(gracz),
