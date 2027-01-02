@@ -89,7 +89,7 @@ Scenariusz przyjęty przez Pawła 2.01 ze zmianą zakończenia: „wszyscy miesz
 Przypięty komentarz: „Co TY byś ulepszył do +11?”.
 
 - **Pliki:** `czasy3.py` (ujęcia i kwestie), `film3.py` (klatki). Kuźnia, kowal, ławka i latarnia pochodzą z gry. Kapustka z zębami i wnętrze kapusty to nowe bryły.
-- **+9 to żart z filmu, nie zasada gry:** opis i komentarze nie obiecują ulepszania do +9 ani wyżej.
+- **+9 to żart z filmu, nie zasada gry:** kowal w grze podnosi oceny statystyk od F do SSS, plusów nie ma. Opis i komentarze nie obiecują ulepszania do +9 ani wyżej.
 - **Dźwięki:** te same co w odcinku 1. Jeśli TikTok go wyciszy, seria dostaje nasze zamienniki.
 
 ### Pomysły na dalsze odcinki (niezaakceptowane)
