@@ -1,6 +1,6 @@
 --[[
-	SerwerPoradnika — poradnik v2 (przebieg Karola z 14.12.2026 + jego dopisek tego dnia: ulepszanie oceny, biżuteria,
-	drzewko; Script, RunContext = Server, w kontenerze Workspace/Poradnik; budowa: swiat/poradnik/zbuduj.py).
+	SerwerPoradnika — poradnik v3 (film i prowadzenie za rękę, Karol 2.01.2027; do tego dnia v2 z 14.12.2026: 11 kroków
+	z teleportem; Script, RunContext = Server, w kontenerze Workspace/Poradnik; budowa: swiat/poradnik/zbuduj.py).
 	OD 15.12.2026 (D-280) DO WYDANIA: poradnik dostaje każdy nowy gracz (kto — L.czyUruchomic: bez wpisu poradnika
 	w profilu i bez postępu; nie po ukończeniu ani po SKIP TUTORIAL z wersji 1365; nie w próbach gry ze znacznikiem próby
 	StanGracza ZapisProbaDo, chyba że kontener ma PoradnikWProbie = true). D-282 (Karol 15.12): poradnik obowiązkowy —
@@ -8,42 +8,42 @@
 	w wersji do wydania. Kuźnia: tylko jej wydawalny sygnał Sygnaly/Poradnik ("stan", "dar" — plik Pawła, D-280), bez
 	haczyków testowych; pierwszą broń (slot broni, założona) daje sama kuźnia każdemu graczowi bez broni w ręku.
 	Ponowne wejście: krok z profilu (pakiet poradnika), dary (składniki, Diamenty) najwyżej raz na profil; pierwsza
-	wiadomość "krok" po starcie ma wejscie = true (klient zaczyna krok od nowa — także przeniesienie do celu).
+	wiadomość "krok" po starcie ma wejscie = true (klient zaczyna krok od nowa — król znów prowadzi do celu).
 
 	JEDNA mechanika kroku (D.etapy[krok]): cel w świecie (D.cele), wydatek kroku (Karol 16.12, D-292: „nic za darmo” —
 	blokada Sygnaly/SterowanieSerwera StanGracza „poradnik”: do końca poradnika wolno wydać Rybki tylko na akcję kroku, po
-	pełnej cenie, opcjonalnie do ceny jednej sakwy; sprzedaż zablokowana; Rybki na to = D.rybki.na_start, dar raz na profil
-	po kroku króla), dar (Diamenty dokładnie na pierwszy węzeł drzewka — drzewko Pawła płaci z atrybutu Gems),
+	pełnej cenie; sprzedaż zablokowana; Rybki na to = D.rybki.na_start, dar raz na profil po kroku króla), dar (Diamenty dokładnie na pierwszy węzeł drzewka — drzewko Pawła płaci z atrybutu Gems),
 	przygotowanie (nazwany haczyk niżej) i warunek końca:
 		atrybut_gracza        — atrybut gracza = true (BramaOtwarta);
 		atrybut_gracza_rosnie — liczba rośnie względem wejścia w krok (PetyLiczba);
 		atrybut_gracza_zmiana — wartość inna niż przy wejściu w krok (MistrzPole);
 		atrybut_gracza_wezly  — gracz ma wszystkie węzły drzewka z listy (SkillTree; D-297: SKILL SLOT I i pierwsza
 		                        umiejętność klasy — „klasa” = SkillTreeData.FIRST_CLASS_SKILL[Class]);
-		atrybut_kontenera     — atrybut „<gracz>:…” kontenera innego pakietu (Kuznia.OstatnieWykucie / OstatnieUlepszenie /
-		                        OstatnieZaklecie, Bizuteria.OstatnieOtwarcie); „ponow” (pudło koła) = jeszcze raz,
-	                        najwyżej D.rybki.proby_ulepszenia prób;
-		walka                 — wygrana z gatunkiem D.walka.gatunek (LasPasGra/Sygnaly/WynikWalki); po niej składniki
-		                        do D.kuznia.ile_skladnika i token (kuźnia, Sygnaly/Poradnik "dar" — raz na profil);
+		atrybut_kontenera     — atrybut „<gracz>:…” kontenera innego pakietu (Kuznia.OstatnieWykucie); „ponow” = akcja bez
+		                        sukcesu, gracz próbuje jeszcze raz;
+		walka                 — wygrana z gatunkiem D.walka.gatunek (LasPasGra/Sygnaly/WynikWalki); z „po = skladniki”
+		                        (pierwsza walka) składniki do D.kuznia.ile_skladnika i token (kuźnia, Sygnaly/Poradnik
+		                        "dar" — raz na profil); przegrana nic nie zmienia, krok trwa;
 		pakiet                — zmiana podpisu pól pakietu profilu (questy: śledzone i odebrane; sprawdzane co obieg pętli);
 		klient                — zgłoszenie klienta („plansza”, „pozegnanie”).
 	„bez_nil” przy atrybut_gracza_zmiana: liczy się tylko zmiana jednej wartości na inną (MistrzPole nil → 1 to nie rzut).
 	„potem” = nazwany haczyk po końcu kroku (pierwsza_bron: wyskok „WEAPON EQUIPPED!”, gdy kuźnia założyła pierwszą broń).
 	Ciche zabezpieczenie (D-282, D.samo): serwer liczy czas w grze w bieżącym kroku (w.st.sek, do profilu co
 	D.samo.zapis_s); po L.limitKroku krok kończy się sam — najpierw nazwana akcja (SAMO niżej: broń klasy w ręku z kuźni,
-	sztuka biżuterii, pet z jajka; dar najwyżej raz — dary w profilu, kuźnia nic nie robi, gdy broń już w ręku), potem
+	pet z jajka; dar najwyżej raz — dary w profilu, kuźnia nic nie robi, gdy broń już w ręku), potem
 	zdarzenie końca kroku. Który krok skończył się sam: profil „samo”, atrybut gracza D.samo.atrybut, licznik kontenera
 	Samoczynnych. Gracz nie widzi przycisku ani napisu.
-	Przeniesienie (D.skok, Karol 14.12: „żebym się teleportował… zamiast chodzić”): klient po kroku czeka na koniec
-	scenek, okien i wyskoków, ściemnia ekran i wysyła "skok"; serwer stawia postać przy celu kroku przodem do niego
-	(RequestStreamAroundAsync, potem PivotTo — jak swiat/teleport_chmury), raz na wejście w krok, tylko gdy gracz jest
-	dalej niż D.skok.min_odl. Krok „krol”: położenie króla od klienta, przyjęte tylko blisko bramy.
+	Przeniesienie (D.skok) jest od v3 tylko w pierwszym kroku („krol”; Karol 2.01.2027: „to tepanie było niejasne dla
+	ludzi”): klient ściemnia ekran i wysyła "skok" z położeniem króla bramy (przyjęte tylko blisko bramy), serwer stawia
+	postać D.skok.krol_przed studów przed nim (RequestStreamAroundAsync, potem PivotTo), raz na wejście w krok. Do
+	następnych celów kot biegnie za królem — to robi klient (moduł Prowadzenie), serwer podaje tylko miejsce przy celu
+	(pole „bieg” wiadomości "krok").
 	Stan w profilu: Sygnaly/DanePakietu StanGracza, pakiet D.pakiet = { v, krok, koniec, pominiety, dary, sek, samo }. Atrybut
 	kontenera PoradnikOdNowa = true: w Studio konto z atrybutu D.atrybuty.konto zaczyna od zera przy każdym wejściu
 	(brama zamknięta tylko w pamięci serwera bramy — atrybut gracza BramaOdNowa); poza Studio nic nie znaczy. Na czas
 	poradnika atrybut gracza PoradnikTrwa = true (wskazówki celu swiat/wskazowki_gry milkną, łup kowala czeka, kuźnia
 	przyjmuje "dar").
-	Zdalne/ZdarzeniaPoradnika: serwer → klient "krok", { id, nr, razem, cel, krol, skok, skokDo, wejscie } · "nagroda",
+	Zdalne/ZdarzeniaPoradnika: serwer → klient "krok", { id, nr, razem, cel, krol, skok, bieg, wejscie } · "nagroda",
 	{ ile } | { rybki } · "rada", id · "skok", { ok, powod?, krok } · "koniec", { pominiety }; klient → serwer "gotowy" · "plansza" ·
 	"pozegnanie" (każde najwyżej co D.czasy.odstep_zdarzen_s) · "skok", położenie króla? (raz na krok). Innych zdarzeń
 	klienta serwer nie przyjmuje (D-282: także "pomin" — przycisku już nie ma).
@@ -142,15 +142,23 @@ end
 
 -- miejsce króla obok celu: pierwsze z kandydatów (bok z danych, potem drugi bok, potem prosto przed celem), do którego
 -- od miejsca gracza nic nie zasłania na wysokości piersi i pod którym jest ziemia na wysokości stoiska (nie dach)
-local function miejsceKrola(st, kier, bok, przod)
+-- wolne = true: król musi się tam jeszcze zmieścić (lampion, stos drewna przy jajku)
+local function miejsceKrola(st, kier, bok, przod, wolne)
 	local par = parametryPromienia()
 	local prawo = kier:Cross(UP)
-	for _, k in { { bok, przod }, { -bok, przod }, { 0, przod + 3 } } do
+	local function ciasno(m)
+		local op = OverlapParams.new()
+		op.FilterType = Enum.RaycastFilterType.Exclude
+		op.FilterDescendantsInstances = par.FilterDescendantsInstances
+		op.RespectCanCollide = true
+		return #workspace:GetPartBoundsInBox(CFrame.new(m + UP * 2.6), Vector3.new(3, 3.6, 3), op) > 0
+	end
+	for _, k in { { bok, przod }, { -bok, przod }, { 0, math.abs(przod) + 3 } } do
 		local m = st + prawo * k[1] + kier * k[2]
 		local a, b = st + UP * 3, m + UP * 3
 		local zaslona = workspace:Raycast(a, b - a, par)
 		local g = workspace:Raycast(m + UP * 4, -UP * 12, par)
-		if not zaslona and g and math.abs(g.Position.Y - st.Y) < 2 then
+		if not zaslona and g and math.abs(g.Position.Y - st.Y) < 2 and not (wolne and ciasno(g.Position)) then
 			return g.Position
 		end
 	end
@@ -158,7 +166,7 @@ local function miejsceKrola(st, kier, bok, przod)
 	return if g then g.Position else st + prawo * bok + kier * przod
 end
 
--- moduł danych innego pakietu (tylko odczyt, np. cena sakwy, koszt węzła drzewka)
+-- moduł danych innego pakietu (tylko odczyt, np. koszt węzła drzewka)
 local function modul(korzen, nazwa)
 	local m = korzen and korzen:FindFirstChild(nazwa, true)
 	if not (m and m:IsA("ModuleScript")) then
@@ -185,7 +193,7 @@ local function wezlyGotowe(gracz, k)
 end
 
 ------------------------------------------------------------------ stan graczy
-local stany = {} -- [gracz] = { st = { krok, koniec, pominiety, dary, sek, samo }, aktywny, odNowa, przed, pudla, ostatnie,
+local stany = {} -- [gracz] = { st = { krok, koniec, pominiety, dary, sek, samo }, aktywny, odNowa, przed, ostatnie,
 -- skoki, zapisSek, samoTrwa }
 local SG = D.stan_gracza
 
@@ -218,34 +226,12 @@ local function kuznia(a, b, c)
 end
 
 -- Karol 16.12 (D-292): w poradniku nic nie jest „za darmo” — blokada w stanie gracza: do końca poradnika wolno wydać
--- Rybki tylko na akcję bieżącego kroku (pełna cena), sprzedaż zablokowana; maks_sakwa = cena jednej sakwy krainy
+-- Rybki tylko na akcję bieżącego kroku (pełna cena), sprzedaż zablokowana
 local function ustawBlokade(gracz, krok)
 	local f = sygnal(SG.kontener, SG.sterowanie)
 	local e = D.etapy[krok]
 	local b = e and e.wydatek
-	local wolno = {}
-	if b then
-		local poz = { zrodlo = b.zrodlo, cel = b.cel }
-		if b.maks_sakwa then
-			local DB = modul(workspace:FindFirstChild(D.bizuteria.kontener), D.bizuteria.dane)
-			local k = DB and DB.krainy and DB.krainy[b.maks_sakwa]
-			poz.maks = if k and type(k.cena) == "number" then k.cena else nil
-			-- Karol 18.12 (zgłoszenie: „Nie mogę ukończyć tutorialu, bo paczka nie chce się otworzyć”): sakwa kosztuje
-			-- cenę najwyższej odblokowanej krainy (D-281), więc gracz z Bagnem płaci 300, a limit był ceną leśnej (120)
-			-- i serwer odrzucał x1. Limit = cena jednej sakwy tego gracza (ta sama reguła co SerwerBizuterii.krainyGracza)
-			if DB and type(DB.kolejnoscKrain) == "table" and type(DB.krainy) == "table" then
-				for _, nazwa in DB.kolejnoscKrain do
-					local kr = DB.krainy[nazwa]
-					local a = kr and kr.atrybut
-					local otwarta = a == nil or (type(a) == "string" and gracz:GetAttribute(a) == true)
-					if otwarta and type(kr.cena) == "number" then
-						poz.maks = math.max(poz.maks or 0, kr.cena)
-					end
-				end
-			end
-		end
-		table.insert(wolno, poz)
-	end
+	local wolno = if b then { { zrodlo = b.zrodlo, cel = b.cel } } else {}
 	local r = wolaj(f, "poradnik", gracz, { wolno = wolno })
 	if type(r) ~= "table" or r.ok ~= true then
 		warn(P .. "blokada poradnika (" .. tostring(krok) .. ") nie weszła: " .. tostring(type(r) == "table" and r.powod or r))
@@ -256,81 +242,84 @@ local function zdejmijBlokade(gracz)
 	wolaj(sygnal(SG.kontener, SG.sterowanie), "poradnik", gracz, nil)
 end
 
+-- kierunek od celu bez stoiska (jajko) do gracza: kot zatrzymuje się po swojej stronie i nie biegnie przez cel. Zapamiętany
+-- (w.strony), żeby król nie przeskakiwał w następnych krokach; od nowa, gdy gracz jest daleko (np. wrócił do gry w mieście)
+local function stronaGracza(gracz, w, klucz, p)
+	local C = D.cele[klucz]
+	w.strony = w.strony or {}
+	local hrp = gracz.Character and gracz.Character:FindFirstChild("HumanoidRootPart")
+	local v = if hrp then Vector3.new(hrp.Position.X - p.X, 0, hrp.Position.Z - p.Z) else Vector3.zero
+	if v.Magnitude > (C.strona_odl or 12) then
+		w.strony[klucz] = v.Unit
+	end
+	if w.strony[klucz] then
+		return w.strony[klucz]
+	end
+	local q = punkt(sciezka(C.od))
+	return if q then poziomo(q - p) else Vector3.xAxis
+end
+
 -- cel kroku (położenie z instancji) i miejsce króla obok celu (znacznik miasteczka: stoisko i front budynku)
-local function cel(klucz)
+local function cel(klucz, gracz, w)
 	local C = klucz and D.cele[klucz]
 	if not C then
 		return nil, nil
 	end
 	local p = punkt(sciezka(C.sciezka))
 	local krolCf = nil
-	if C.krol_jak then
-		-- król stoi tam, gdzie przy innym celu (karczma: karczmarz i mistrz gier) — zostaje na miejscu
-		local _, k = cel(C.krol_jak)
-		krolCf = k
-		if not p and C.stoisko then
-			p = Vector3.new(C.stoisko[1], C.stoisko[2], C.stoisko[3])
-		end
-	elseif C.stoisko and C.kier then
+	if C.stoisko and C.kier then
 		local st = Vector3.new(C.stoisko[1], C.stoisko[2], C.stoisko[3])
 		local kier = poziomo(Vector3.new(C.kier[1], 0, C.kier[3]))
-		local baza = if C.baza then Vector3.new(C.baza[1], C.baza[2], C.baza[3]) else st
-		local g = miejsceKrola(baza, kier, C.krol_bok, C.krol_przod)
+		local g = miejsceKrola(st, kier, C.krol_bok, C.krol_przod)
 		krolCf = CFrame.lookAt(g, g + kier)
 		p = p or st
 	elseif C.od and p then
-		local q = punkt(sciezka(C.od))
-		local kier = if q then poziomo(q - p) else Vector3.xAxis
+		local kier = stronaGracza(gracz, w, klucz, p)
 		local podstawa = Vector3.new(p.X, p.Y, p.Z)
-		local g = miejsceKrola(podstawa, kier, C.krol_bok, C.krol_odl)
+		local g = miejsceKrola(podstawa, kier, C.krol_bok, C.krol_odl, true)
 		krolCf = CFrame.lookAt(g, g + kier)
 	end
 	return p, krolCf
 end
 
--- miejsce przeniesienia przy celu: stoisko ze znacznika miasteczka (tam staje gracz przy E) albo skok_odl przed celem
--- od strony „od” (jajko: od bramy); → punkt, na co patrzeć | nil
-local function miejsceSkoku(klucz)
+-- miejsce gracza przy celu (tu kończy się bieg za królem): stoisko ze znacznika miasteczka (tam staje gracz przy E) albo
+-- skok_odl przed celem od strony gracza (jajko)
+local function miejscePrzyCelu(klucz, gracz, w)
 	local C = klucz and D.cele[klucz]
 	if not C then
-		return nil, nil
+		return nil
+	end
+	if C.stoisko then
+		return Vector3.new(C.stoisko[1], C.stoisko[2], C.stoisko[3])
 	end
 	local p = punkt(sciezka(C.sciezka))
-	if C.stoisko then
-		local st = Vector3.new(C.stoisko[1], C.stoisko[2], C.stoisko[3])
-		local patrz = p or (if C.kier then st - Vector3.new(C.kier[1], 0, C.kier[3]) else st + Vector3.zAxis)
-		return st, patrz
-	elseif C.od and p then
-		local q = punkt(sciezka(C.od))
-		local kier = if q then poziomo(q - p) else Vector3.xAxis
-		return p + kier * (C.skok_odl or 6), p
+	if C.od and p then
+		return p + stronaGracza(gracz, w, klucz, p) * (C.skok_odl or 6)
 	end
-	return nil, nil
+	return nil
 end
 
+-- v3 (Karol 2.01.2027: „to tepanie było niejasne dla ludzi”): przeniesienie tylko w krokach z D.skok.kroki (pod króla)
 local function czySkok(krok)
-	if krok == D.kroki[1] then
-		return true -- krok „krol”: klient sam ocenia odległość od króla
-	end
-	local e = D.etapy[krok]
-	return e ~= nil and e.cel ~= nil and e.swiat ~= false
+	return table.find(D.skok.kroki, krok) ~= nil
 end
 
 local function wyslij(gracz, w)
 	local e = D.etapy[w.st.krok] or {}
-	local p, krolCf = cel(e.cel)
+	local p, krolCf = cel(e.cel, gracz, w)
 	if e.swiat == false then
 		p = nil
 	end
 	local skok = czySkok(w.st.krok) and not (w.skoki and w.skoki[w.st.krok])
-	local skokDo = if skok and e.cel then miejsceSkoku(e.cel) else nil
+	-- bieg: dokąd kot biegnie za królem (krok z celem w świecie; cel walki liczy klient — slime się rusza)
+	local bieg = if e.swiat ~= false then miejscePrzyCelu(e.cel, gracz, w) else nil
 	-- wejscie: pierwsza wiadomość po starcie poradnika (ponowne wejście) — klient zaczyna krok od nowa
 	zdarzenia:FireClient(gracz, "krok", { id = w.st.krok, nr = L.numer(D, w.st.krok), razem = D.widoczne, cel = p, krol = krolCf,
-		skok = skok, skokDo = skokDo, wejscie = w.wejscie == true })
+		skok = skok, bieg = bieg, wejscie = w.wejscie == true })
 	w.wejscie = false
 end
 
------------------------------------------------------------------- przeniesienie (D.skok)
+------------------------------------------------------------------ przeniesienie pod króla (D.skok)
 local function wolneMiejsce(poz, korzen)
 	local op = OverlapParams.new()
 	op.FilterType = Enum.RaycastFilterType.Exclude
@@ -377,6 +366,9 @@ local function przenies(gracz, w, krolPoz)
 	if w.skoki[krok] then
 		return { ok = false, powod = "juz" }
 	end
+	if not czySkok(krok) then
+		return { ok = false, powod = "bez_celu" }
+	end
 	local postac = gracz.Character
 	local hum = postac and postac:FindFirstChildOfClass("Humanoid")
 	local korzen = postac and postac:FindFirstChild("HumanoidRootPart")
@@ -386,43 +378,32 @@ local function przenies(gracz, w, krolPoz)
 	if korzen.Anchored then
 		return { ok = false, powod = "postac_zajeta" } -- scenka innego pakietu
 	end
-	local cel, patrz
-	if krok == D.kroki[1] then
-		local brama = punkt(sciezka(D.brama.punkt))
-		if typeof(krolPoz) ~= "Vector3" or not brama or (krolPoz - brama).Magnitude > S.krol_od_bramy then
-			return { ok = false, powod = "zly_krol" }
+	local brama = punkt(sciezka(D.brama.punkt))
+	if typeof(krolPoz) ~= "Vector3" or not brama or (krolPoz - brama).Magnitude > S.krol_od_bramy then
+		return { ok = false, powod = "zly_krol" }
+	end
+	if (korzen.Position - krolPoz).Magnitude <= S.krol_min then
+		w.skoki[krok] = true
+		return { ok = false, powod = "blisko" }
+	end
+	if S.krol_obrot then
+		-- Karol 16.12 (D-292): poradnik zaczyna się dopiero, gdy gracz sam podejdzie do króla — bez przeniesienia pod
+		-- króla (stało w zasięgu scenki bramy), tylko obrót w miejscu przodem do króla
+		w.skoki[krok] = true
+		if hum.SeatPart then
+			return { ok = false, powod = "siedzi" }
 		end
-		if (korzen.Position - krolPoz).Magnitude <= S.krol_min then
-			w.skoki[krok] = true
+		local p = postac:GetPivot().Position
+		local na = Vector3.new(krolPoz.X, p.Y, krolPoz.Z)
+		if (na - p).Magnitude < 0.1 then
 			return { ok = false, powod = "blisko" }
 		end
-		if S.krol_obrot then
-			-- Karol 16.12 (D-292): poradnik zaczyna się dopiero, gdy gracz sam podejdzie do króla — bez przeniesienia pod
-			-- króla (stało w zasięgu scenki bramy), tylko obrót w miejscu przodem do króla
-			w.skoki[krok] = true
-			if hum.SeatPart then
-				return { ok = false, powod = "siedzi" }
-			end
-			local p = postac:GetPivot().Position
-			local na = Vector3.new(krolPoz.X, p.Y, krolPoz.Z)
-			if (na - p).Magnitude < 0.1 then
-				return { ok = false, powod = "blisko" }
-			end
-			postac:PivotTo(CFrame.lookAt(p, na))
-			korzen.AssemblyAngularVelocity = Vector3.zero
-			kontener:SetAttribute("OstatniSkok", krok .. ":obrot")
-			return { ok = true, obrot = true }
-		end
-		cel, patrz = krolPoz + poziomo(korzen.Position - krolPoz) * S.krol_przed, krolPoz
-	else
-		if not czySkok(krok) then
-			return { ok = false, powod = "bez_celu" }
-		end
-		cel, patrz = miejsceSkoku(D.etapy[krok].cel)
-		if not cel then
-			return { ok = false, powod = "brak_miejsca" }
-		end
+		postac:PivotTo(CFrame.lookAt(p, na))
+		korzen.AssemblyAngularVelocity = Vector3.zero
+		kontener:SetAttribute("OstatniSkok", krok .. ":obrot")
+		return { ok = true, obrot = true }
 	end
+	local cel, patrz = krolPoz + poziomo(korzen.Position - krolPoz) * S.krol_przed, krolPoz
 	local p0 = korzen.Position
 	if Vector3.new(p0.X - cel.X, 0, p0.Z - cel.Z).Magnitude <= S.min_odl then
 		w.skoki[krok] = true
@@ -490,40 +471,13 @@ function PRZYGOTUJ.skladniki(gracz, w)
 	return false
 end
 
--- ulepszenie: bez wykutego przedmiotu nie ma czego ulepszać — krok przechodzi sam
-function PRZYGOTUJ.przedmiot_kuzni(gracz)
-	local s = kuznia("stan", gracz)
-	if type(s) == "table" and s.ok == true and s.egzemplarzy == 0 then
-		task.defer(zdarzenie, gracz, "pominiety")
-	end
-	-- koło ocen kuźni sprawdza Rybki na rolkę (pełna cena, D-292) — zapisujemy, gdy gracz ich nie ma
-	local DK = modul(workspace:FindFirstChild(D.kuznia.kontener), "DaneKuzni")
-	local rolka = DK and DK.oceny and DK.oceny.kosztRolki and DK.oceny.kosztRolki[D.kuznia.kraina]
-	local zloto = gracz:GetAttribute(SG.zloto)
-	if type(zloto) == "number" and type(rolka) == "number" and zloto < rolka then
-		kontener:SetAttribute("UwagaUlepszenia", string.format("za mało Rybek na sprawdzenie koła: %d < %d", zloto, rolka))
-	end
-end
-
--- mag: bez broni do zaklęcia (tarcze i zbroje zaklęć nie biorą) krok przechodzi sam; od D-280 kuźnia daje broń przy
--- pierwszym wykuciu, więc to tylko zabezpieczenie (np. gracz wykuł z zakładki ARMOR)
-function PRZYGOTUJ.bron_maga(gracz)
-	local s = kuznia("stan", gracz)
-	if type(s) ~= "table" or s.ok ~= true then
-		return -- nie wiadomo — krok zostaje (lepiej czekać niż pominąć)
-	end
-	if s.bronDoZaklecia ~= true then
-		task.defer(zdarzenie, gracz, "pominiety")
-	end
-end
-
 ------------------------------------------------------------------ haczyki po końcu kroku (nazwane w D.etapy[krok].potem)
 local PO = {}
 
 -- pierwsze wykucie daje broń klasy (Karol 14.12: „pierwszy item po pierwszym forge'u… pierwszą broń tylko”) — od D-280
 -- robi to sama kuźnia dla każdego gracza bez broni w ręku (slot broni, broń założona); tu tylko wyskok
 function PO.pierwsza_bron(gracz, w)
-	task.wait(0.4) -- wejście w następny krok (blokada ulepszenia) najpierw
+	task.wait(0.4) -- wejście w następny krok najpierw
 	local s = kuznia("stan", gracz)
 	if type(s) ~= "table" or s.ok ~= true or s.bronWReku ~= true or w.bronPrzed then
 		return
@@ -625,10 +579,28 @@ local function wyzerujWaluty(gracz, w)
 end
 
 -- wejście w krok: blokada wydatków, dar, przygotowanie, wartość „przed” dla warunków rosnie / zmiana
+-- v3: pożegnanie zaczyna przelot przez miasteczko (D.przelot, u gracza), a gracz stoi wtedy przy jajku w Lesie — na
+-- słabszym telefonie ulica mogła się już wyładować, więc prosimy o nią zawczasu
+local function wczytajMiasteczko(gracz)
+	task.spawn(function()
+		for _, k in D.przelot.kadry do
+			if gracz.Parent ~= Players then
+				return
+			end
+			pcall(function()
+				gracz:RequestStreamAroundAsync(Vector3.new(k.stoisko[1], k.stoisko[2], k.stoisko[3]), D.skok.strumien_s)
+			end)
+		end
+	end)
+end
+
 local function wejscie(gracz, w)
 	local krok = w.st.krok
 	local e = D.etapy[krok] or {}
 	ustawBlokade(gracz, krok)
+	if krok == D.przelot.krok then
+		wczytajMiasteczko(gracz)
+	end
 	if D.rybki and krok ~= D.rybki.po_kroku then -- każdy krok po królu (łańcuch jest liniowy); raz na profil
 		darRybek(gracz, w)
 	end
@@ -662,7 +634,6 @@ local function ustawKrok(gracz, w, nowy)
 	w.st.krok = nowy
 	w.st.sek = 0 -- D-282: czas w nowym kroku od zera
 	w.skoki[nowy] = nil
-	w.pudla = 0
 	if nowy == D.kroki[#D.kroki] then
 		w.st.koniec = true
 	end
@@ -767,17 +738,8 @@ local function podlaczKontenery()
 					for g in stany do
 						local _, kw = warunek(g)
 						if kw and kw.rodzaj == "atrybut_kontenera" and kw.kontener == k.kontener and kw.atrybut == k.atrybut then
-							local r = L.koniecZAtrybutu(kw, v, g.Name)
-							if r == "koniec" then
+							if L.koniecZAtrybutu(kw, v, g.Name) == "koniec" then
 								zdarzenie(g, kw.zdarzenie)
-							elseif r == "ponow" then
-								-- Karol 16.12 (D-292): pudło koła kosztuje rolkę (pełna cena); po rybki.proby_ulepszenia
-								-- próbach krok i tak idzie dalej — Rybki ze startu wystarczą na następne kroki
-								local sw = stany[g]
-								sw.pudla = (sw.pudla or 0) + 1
-								if sw.pudla >= (D.rybki and D.rybki.proby_ulepszenia or 3) then
-									zdarzenie(g, kw.zdarzenie)
-								end
 							end
 						end
 					end
@@ -930,40 +892,6 @@ function SAMO.bron(gracz)
 		return if r.juz then "juz" else "dano"
 	end
 	return if r.powod == "zajety" then "czekaj" else "blad:" .. tostring(r.powod)
-end
-
--- biżuteria: jedna sztuka jak z sakwy pierwszej krainy (losowa z rzadkości D.samo.sztuka.rzadkosc) — Bizuteria/Sygnaly/Dar
--- (haczyk gry, zostaje w wydaniu); raz na profil (dary.sztuka zapisane przed wywołaniem)
-function SAMO.sztuka(gracz, w)
-	if w.st.dary.sztuka then
-		return "juz"
-	end
-	local B, S = D.bizuteria, D.samo.sztuka
-	local f = sygnal(B.kontener, B.dar)
-	local DB = modul(workspace:FindFirstChild(B.kontener), B.dane)
-	if not (f and DB and type(DB.przedmioty) == "table" and type(DB.kolejnoscPrzedmiotow) == "table") then
-		return "blad:brak_bizuterii"
-	end
-	local lista = {}
-	for _, id in DB.kolejnoscPrzedmiotow do
-		local p = DB.przedmioty[id]
-		if type(p) == "table" and p.rzadkosc == S.rzadkosc then
-			table.insert(lista, id)
-		end
-	end
-	if #lista == 0 then
-		return "blad:pusta_pula"
-	end
-	w.st.dary.sztuka = true
-	zapiszProfil(gracz, w)
-	local r = wolaj(f, "sztuka", gracz, { id = lista[Random.new():NextInteger(1, #lista)], kraina = S.kraina,
-		zrodlo = SG.zrodlo_daru })
-	if type(r) == "table" and r.ok == true then
-		return "dano"
-	end
-	w.st.dary.sztuka = nil
-	zapiszProfil(gracz, w)
-	return "blad:" .. tostring(type(r) == "table" and r.powod or r)
 end
 
 -- jajko: pet z jajka kroku (PetyProba/Sygnaly/SterowanieSerwera "kup" — haczyk gry, zostaje w wydaniu; pełna cena z Rybek

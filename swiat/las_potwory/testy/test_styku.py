@@ -192,7 +192,7 @@ class TestZdalnej(unittest.TestCase):
         progi = dict(re.findall(r'(\w+PasGra) = \{ poziom = (\d+), pokonany = "PokonalStraznika\w+" \}', STALE))
         self.assertEqual(progi, {"LasPasGra": "7", "BagnoPasGra": "20", "DzunglaPasGra": "40", "PustyniaPasGra": "55", "GoryPasGra": "75"})
         cialo = bez_komentarzy(SERWER).split("zdalna.OnServerInvoke = function", 1)[1].split("\nend\n", 1)[0]
-        self.assertLess(cialo.find("Stale.brakPoziomu(gracz)"), cialo.find("Silnik.symuluj"))
+        self.assertLess(cialo.find("Stale.brakPoziomu(gracz)"), cialo.find("pcall(policzWalke"))
         self.assertGreater(cialo.find("Stale.brakPoziomu(gracz)"), 0)
         self.assertEqual(KLIENT.count("Stale.brakPoziomu(gracz)"), 2)
 
@@ -208,12 +208,17 @@ class TestZdalnej(unittest.TestCase):
         # liczby z ładunku nie są używane: poziom to napis z listy, przeciwnik to klucz rejestru
         for kontrola in ("Stale.ODSTEP_PROSB", "potwory[id]", "hum.Health <= 0", "walkaDo[gracz]", "p.zajety",
                          "Stale.ZASIEG_E + promien + Stale.ZAPAS_E_SERWER", "Stale.MAKS_ROZNICA_WYSOKOSCI",
-                         "Silnik.symuluj", "p.poziom"):
+                         "pcall(policzWalke", "p.poziom"):
             self.assertIn(kontrola, cialo, kontrola)
+        # 2.01.2027: walkę liczy jedno miejsce (policzWalke); kilka przebiegów tylko z planem poradnika, nigdy Strażnik i AUTO
+        self.assertEqual(kod.count("Silnik.symuluj("), 1)
+        plan = kod.split("local function planPoradnika(", 1)[1].split("\nend\n", 1)[0]
+        self.assertIn("if auto or p.strefa.d.straznik == true or gracz:GetAttribute(Stale.ATRYBUT_PORADNIKA) ~= true then", plan)
+        self.assertIn("for _ = 1, if plan then plan.proby else 1 do", kod)
         # kolejność kontroli jak w rozdz. 5.1 (1 → 9)
         kolejnosc = [cialo.find(k) for k in ("Stale.ODSTEP_PROSB", "sprawdzWybor(wybor)", "hum.Health <= 0",
                                                "walkaDo[gracz]", "p.zajety and", "Stale.ZASIEG_E", "Wzorcowe.postac",
-                                               "pcall(Silnik.symuluj", "dodajWalke(p, {")]
+                                               "pcall(policzWalke", "dodajWalke(p, {")]
         self.assertNotIn(-1, kolejnosc)
         self.assertEqual(kolejnosc, sorted(kolejnosc))
         self.assertIn('string.match(przeciwnik, "^[%w_]+%-%d+$")', cialo + kod)

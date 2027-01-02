@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Buduje w Roblox Studio kontener Workspace/Poradnik — poradnik v2 (przebieg Karola z 14.12.2026).
+"""Buduje w Roblox Studio kontener Workspace/Poradnik — poradnik v3 (prowadzenie za rękę, Karol 2.01.2027).
 Od 15.12.2026 (D-280) do wydania: poradnik dostaje każdy nowy gracz; konto, na którym otwarte jest Studio przy budowie,
 dostaje tylko „od nowa” w Studio (PoradnikOdNowa).
 
@@ -15,6 +15,7 @@ dostaje tylko „od nowa” w Studio (PoradnikOdNowa).
 
 Co powstaje (tylko Workspace/Poradnik z atrybutem Wygenerowane = true; cudzych obiektów budowa NIE zmienia):
   Moduly/DanePoradnika, Moduly/LogikaPoradnika      ModuleScript (DanePoradnika wygenerowany przez dane.py)
+  Moduly/Prowadzenie                                ModuleScript (v3: bieg za królem, przelot przez miasteczko; u gracza)
   Moduly/RigKrola, Moduly/RigNpc, Moduly/LogikaNpc  kopie z swiat/brama_klodka i swiat/npc_gra (król przy celach)
   SerwerPoradnika (RunContext = Server), KlientPoradnika (RunContext = Client)
   Zdalne/ZdarzeniaPoradnika (RemoteEvent), Sygnaly/SterowanieProby i SterowanieProbyKlienta (BindableFunction — próby;
@@ -64,6 +65,7 @@ LIMIT_ZRODLA = 199000
 SKRYPTY = [
     ("DanePoradnika.luau", "ModuleScript", "Moduly/DanePoradnika", None),
     ("LogikaPoradnika.luau", "ModuleScript", "Moduly/LogikaPoradnika", None),
+    ("Prowadzenie.luau", "ModuleScript", "Moduly/Prowadzenie", None),  # v3: bieg za królem i przelot (u gracza)
     ("swiat/brama_klodka/zrodla/RigKrola.luau", "ModuleScript", "Moduly/RigKrola", None),
     ("swiat/npc_gra/zrodla/LogikaNpc.luau", "ModuleScript", "Moduly/LogikaNpc", None),
     ("swiat/npc_gra/zrodla/RigNpc.luau", "ModuleScript", "Moduly/RigNpc", None),

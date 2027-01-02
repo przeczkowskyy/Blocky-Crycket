@@ -1,25 +1,27 @@
 --[[
-	KlientPoradnika — poradnik v2 u gracza (przebieg Karola z 14.12.2026; Script, RunContext = Client, w kontenerze
-	Workspace/Poradnik; od 15.12.2026, D-280, do wydania — każdy nowy gracz). Nic nie pokazuje, dopóki serwer poradnika
+	KlientPoradnika — poradnik v3 u gracza (film i prowadzenie za rękę, Karol 2.01.2027; do tego dnia v2 z 14.12.2026;
+	Script, RunContext = Client, w kontenerze Workspace/Poradnik). Nic nie pokazuje, dopóki serwer poradnika
 	nie przyśle kroku (serwer decyduje, kto dostaje poradnik). Cudze ekrany (okna Pawła, HUD) tylko CZYTA: położenie
 	przycisków i ich napisy; niczego w nich nie zmienia.
 
 	Co rysuje (styl Candy Sky: LuckiestGuy, gruby ciemny obrys, strzałka z Shared.CandyKit.Male.StrzalkaDol):
-		1. linijka celu u góry ekranu: numer kroku „STEP n/6” i cel jednym zdaniem (D-292, Karol 16.12: „nic za darmo” —
+		1. linijka celu u góry ekranu: numer kroku „STEP n/5” i cel jednym zdaniem (D-292, Karol 16.12: „nic za darmo” —
 		   plakietki FREE nie ma; Rybki na kroki daje król po pierwszej rozmowie, wyskok „+N FISH”);
 		2. żółty „!” nad celem w świecie (Karol 17.12.2026: „Wywal tą strzałkę. Wystarczy żółty wykrzyknik” — jak nad
 		   królem bramy; w kroku „krol” bez znaku, bo król bramy ma swój), a cel walki (slime) zamiast znaku dostaje
 		   migającą żółtą obwódkę (Highlight na widoku potwora); strzałka przy krawędzi ekranu, gdy cel jest poza kadrem;
 		3. w oknach (kuźnia, mag, pety, HUD) strzałka i ramka na właściwym przycisku z krótkim podpisem;
-		4. król (rig NPC z pakietu bramy) czeka przy kolejnym celu — macha, gdy gracz podchodzi, i mówi jedno zdanie
-		   w dymku; nie chodzi za graczem; po kroku zagrody żegna się i znika w iskrach;
+		4. król (rig NPC z pakietu bramy) prowadzi gracza: po scence bramy przejmuje go od pakietu bramy (atrybut
+		   D.brama.oddany), biegnie przed kotem do celu kroku, tam macha i mówi jedno zdanie w dymku; na końcu żegna się
+		   i znika w iskrach;
 		5. po wygranej ze slime'em wyskok „+6 SLIME GOO”; krok zagrody (Karol 17.12.2026: „po prostu pokaż, jak się
 		   zakłada, i tyle. Zrób w oknie UI petów ruch muszką”): strzałka na PETS, a w oknie petów kursor przeciąga peta
 		   z plecaka na EQUIPPED (bez planszy kart); pokaz trwa, aż gracz założy peta (Paweł 22.12), najwyżej D.pokaz.maks_s;
-		6. przejście do następnego celu (druga runda 14.12, Karol: „żebym się teleportował… zamiast chodzić”): po kroku,
-		   gdy nie ma scenek, okien ani wyskoków, zasłona się ściemnia, serwer stawia postać przy celu (przodem do niego),
-		   kamera staje za plecami, zasłona się rozjaśnia. Krok „krol” (D-292, Karol 16.12: poradnik rusza dopiero, gdy
-		   gracz sam podejdzie do króla): bez zasłony, serwer tylko obraca postać przodem do króla, kamera za plecami;
+		6. bieg do celu (v3, Karol 2.01.2027: „to tepanie było niejasne dla ludzi”): po kroku, gdy nie ma scenek ani okien,
+		   kot sam biegnie za królem z kamerą za plecami (moduł Prowadzenie), a u celu gracz dostaje sterowanie. Zasłona
+		   i przeniesienie zostały tylko w pierwszym kroku (pod króla bramy); gdy gracz tam stoi bez ruchu, kot sam
+		   podchodzi. Gracz daleko od celu i bez ruchu → król wraca i prowadzi jeszcze raz;
+		7. na końcu krótki przelot kamery przez miasteczko (D.przelot): przy każdym budynku jedno zdanie;
 		8. dymek odmowy, gdy serwer stanu gracza nie pozwolił wydać ani sprzedać Rybek przed końcem poradnika (atrybut
 		   gracza D.odmowa.atrybut).
 	Bez SKIP TUTORIAL (D-282, Karol 15.12: „Poradnik jest obowiązowy, nie da się go pominąć”); krok, który bardzo długo
@@ -44,6 +46,8 @@ local moduly = kontener:WaitForChild("Moduly")
 local D = require(moduly:WaitForChild("DanePoradnika"))
 local RigNpc = require(moduly:WaitForChild("RigNpc"))
 local RIG = require(moduly:WaitForChild("RigKrola"))
+local L = require(moduly:WaitForChild("LogikaPoradnika"))
+local Prowadzenie = require(moduly:WaitForChild("Prowadzenie"))
 local zdarzenia = kontener:WaitForChild("Zdalne"):WaitForChild("ZdarzeniaPoradnika")
 -- @proby: haczyk testowy, w wydaniu wycięty (tools/publikacja_bc.py)
 local sterowanie = kontener:WaitForChild("Sygnaly"):WaitForChild("SterowanieProbyKlienta") -- = dane.py → proby.klient
@@ -91,6 +95,9 @@ local STRZALKA = Kit and Kit.Male and Kit.Male.StrzalkaDol
 local STRZALKA_OBRAZ = STRZALKA and STRZALKA[1] or ""
 local STRZALKA_PROP = if STRZALKA then STRZALKA[3] / STRZALKA[2] else 0.84
 
+-- v3: nasza kamera — "bieg" (za królem) albo "przelot" (miasteczko); w biegu linijka celu, dymek króla i wyskoki zostają
+local prowadzi = nil
+
 ------------------------------------------------------------------ pomocnicze GUI
 local function nowy(klasa, wlasciwosci, rodzic)
 	local o = Instance.new(klasa)
@@ -132,6 +139,33 @@ end
 ------------------------------------------------------------------ ekran
 local gui = nowy("ScreenGui", { Name = "Poradnik", IgnoreGuiInset = true, ResetOnSpawn = false, DisplayOrder = U.kolejnosc,
 	ZIndexBehavior = Enum.ZIndexBehavior.Sibling, Enabled = false }, ekrany)
+-- czarne pasy na czas biegu za królem (v3: „tutorial jako filmik”), od krawędzi do krawędzi, pod napisami poradnika
+local pasy = nowy("ScreenGui", { Name = "PoradnikPasy", IgnoreGuiInset = true, ResetOnSpawn = false, DisplayOrder = U.kolejnosc - 1,
+	Enabled = false }, ekrany)
+pcall(function()
+	pasy.ScreenInsets = Enum.ScreenInsets.None
+end)
+for i = 0, 1 do
+	nowy("Frame", { Name = if i == 0 then "Gora" else "Dol", BackgroundColor3 = Color3.new(0, 0, 0), BorderSizePixel = 0,
+		AnchorPoint = Vector2.new(0, i), Position = UDim2.fromScale(0, i), Size = UDim2.fromScale(1, 0) }, pasy)
+end
+local pasyNr = 0
+local function wysunPasy(widac)
+	pasyNr += 1
+	local moj = pasyNr
+	pasy.Enabled = true
+	for _, f in pasy:GetChildren() do
+		TweenService:Create(f, TweenInfo.new(U.pasy_s, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),
+			{ Size = UDim2.fromScale(1, if widac then U.pasy else 0) }):Play()
+	end
+	if not widac then
+		task.delay(U.pasy_s + 0.05, function()
+			if pasyNr == moj then
+				pasy.Enabled = false
+			end
+		end)
+	end
+end
 local skale = {} -- UIScale elementów: telefon mniejszy
 local function skala(o)
 	local s = nowy("UIScale", {}, o)
@@ -295,7 +329,7 @@ local function iskry(cf, ile, kol)
 end
 
 -- król: rig NPC (moduły skopiowane z pakietów npc_gra i brama_klodka), dymek nad głową, wzrok ku graczowi
-local krol = nil -- { folder, model, u, cf, dymek, tekst, powital, tulow, glowa, znika }
+local krol = nil -- { folder, model, u, cf, dymek, tekst, powital, tulow, glowa, znika, bieg (krok biegu), slychacDo }
 
 local function usunKrola(efekt)
 	local k = krol
@@ -305,6 +339,9 @@ local function usunKrola(efekt)
 	end
 	if efekt and k.model and k.model.Parent then
 		iskry(k.cf + UP * 3, 26)
+	end
+	if k.model then
+		k.model:Destroy() -- w czasie cudzej scenki model jest poza folderem
 	end
 	if k.folder then
 		k.folder:Destroy()
@@ -345,7 +382,19 @@ local function dymek(k, tekst)
 	return bb
 end
 
-local function postawKrola(cf, tekst)
+-- nowe zdanie króla; przez `s` sekund widać je także z bliska (potem przy samym królu dymek znika)
+local function mow(k, tekst, s)
+	if k.dymek then
+		k.dymek:Destroy()
+		k.dymek = nil
+	end
+	if tekst then
+		dymek(k, tekst)
+	end
+	k.slychacDo = os.clock() + (s or 0)
+end
+
+local function postawKrola(cf, tekst, cicho)
 	usunKrola(false)
 	if typeof(cf) ~= "CFrame" then
 		return
@@ -362,7 +411,9 @@ local function postawKrola(cf, tekst)
 	end
 	folder.Parent = lokalne
 	krol = k
-	iskry(cf + UP * 3, 18)
+	if not cicho then
+		iskry(cf + UP * 3, 18)
+	end
 end
 
 local function wzrok(k, cel)
@@ -417,11 +468,25 @@ local function prostokat(o)
 	return o.AbsolutePosition - gui.AbsolutePosition, o.AbsoluteSize
 end
 
+-- karta wyniku (NEW! i OK po kuciu albo zaklęciu): okno jest wtedy schowane, a karta leży na jego warstwie O.warstwa_karty —
+-- król czeka, aż gracz ją zamknie (próba 2.01.2027: po 40 s kamera wracała sama i kot biegł z kartą na ekranie)
+local function kartaWyniku(g)
+	for _, s in g:GetChildren() do
+		if s.Name == O.warstwa_karty and s:IsA("Frame") and s.Visible then
+			local ok = s:FindFirstChild(O.guzik_karty, true)
+			if ok and ok:IsA("GuiObject") and widoczny(ok) then
+				return true
+			end
+		end
+	end
+	return false
+end
+
 local function oknoOtwarte()
 	for _, n in O.lista do
 		local g = ekran(n)
 		local h = g and g:FindFirstChild(O.holder)
-		if g and (not h or not h:IsA("GuiObject") or h.Visible) then
+		if g and (not h or not h:IsA("GuiObject") or h.Visible or kartaWyniku(g)) then
 			return g
 		end
 	end
@@ -435,6 +500,9 @@ local function zajety()
 	if not hum or hum.Health <= 0 then
 		return true
 	end
+	if prowadzi == "bieg" then
+		return false
+	end
 	local kam = workspace.CurrentCamera
 	if not kam or kam.CameraType ~= Enum.CameraType.Custom then
 		return true
@@ -447,6 +515,9 @@ end
 
 -- wyskoki (nagroda, rada) czekają tylko na scenki i walki — przy otwartym oknie (HUD schowany) mogą się pokazać
 local function scenka()
+	if prowadzi == "bieg" then
+		return false
+	end
 	local kam = workspace.CurrentCamera
 	return not kam or kam.CameraType ~= Enum.CameraType.Custom or ekran(W.ekran) ~= nil or ekran("ClassSelect") ~= nil
 		or ekrany:FindFirstChild(D.brama.kino) ~= nil
@@ -458,7 +529,9 @@ end
 -- celu, SKIP i wyskoki czekały bez końca. Wąsko: tylko gdy Scriptable wraca najpóźniej 0,25 s po Custom, kadr stoi
 -- 0,4 s i nie trzyma kamery żadna znana scenka — wtedy oddajemy ją postaci (jak strażnik teleportu).
 local function kameraTrzymana(k)
-	if k:GetAttribute("PrzelotPoBramie") ~= nil then
+	-- bieg i przelot trzymają kamerę tylko do chwili oddania (Prowadzenie.kamera); „prowadzi” trwa dłużej (zasłona po
+	-- przelocie), a strażnik ma działać właśnie wtedy (próba na telefonie 2.01.2027: kadr stał po przelocie)
+	if Prowadzenie.kamera or k:GetAttribute("PrzelotPoBramie") ~= nil then
 		return true
 	end
 	local cb = workspace:FindFirstChild("CutscenkaBiomu")
@@ -559,30 +632,48 @@ local function korzen()
 	return c and c:FindFirstChild("HumanoidRootPart")
 end
 
+-- slime do walki: najniższy poziom, potem najbliższy; pokonany przed chwilą jest dla gracza schowany, więc odpada.
+-- v3: raz wybrany zostaje celem, dopóki żyje i inny nie jest dużo bliżej — w biegu cel nie przeskakuje między potworami
+local slimeStaly = nil
 local function najblizszySlime(od)
 	local k = workspace:FindFirstChild(W.kontener)
 	local st = k and k:FindFirstChild(W.stan)
 	if not st then
-		return nil, nil
+		return nil
 	end
-	local naj, najPoz, najLv, najD = nil, nil, math.huge, math.huge
+	local teraz = workspace:GetServerTimeNow()
+	local naj, najLv, najD, lvStalego, dStalego = nil, math.huge, math.huge, nil, nil
 	for _, c in st:GetChildren() do
 		local p = c:GetAttribute(W.pozycja)
-		if c:GetAttribute(W.atr_gatunku) == W.gatunek and c:GetAttribute(W.straznik) ~= true and typeof(p) == "Vector3" then
+		local pokonany = c:GetAttribute(W.pokonany .. tostring(gracz.UserId))
+		if c:GetAttribute(W.atr_gatunku) == W.gatunek and c:GetAttribute(W.straznik) ~= true and typeof(p) == "Vector3"
+			and not (type(pokonany) == "number" and pokonany + W.pokonany_zapas_s > teraz) then
 			local lv = c:GetAttribute(W.poziom) or 99
 			local d = if od then (p - od).Magnitude else 0
 			if lv < najLv or (lv == najLv and d < najD) then
-				naj, najPoz, najLv, najD = c, p, lv, d
+				naj, najLv, najD = c, lv, d
+			end
+			if c == slimeStaly then
+				lvStalego, dStalego = lv, d
 			end
 		end
 	end
-	return naj, najLv
+	if lvStalego and (prowadzi == "bieg" or (lvStalego <= najLv and dStalego - najD < W.przeskok_st)) then
+		return slimeStaly
+	end
+	slimeStaly = naj
+	return naj
 end
 
--- cel w świecie: (punkt, rodzaj znaku — "znak" | "obrys" | nil, —, tekst celu); krok „krol” i „slime” liczone tutaj,
+-- cel w świecie: (punkt, rodzaj znaku — "znak" | "obrys" | nil, —, tekst celu); krok „krol” i walki liczone tutaj,
 -- reszta z serwera (trzecie pole zostało po plakietce FREE — D-292: zawsze false). Rodzaj nil = bez znaku (król bramy
 -- ma własny „!”), ale strzałka przy krawędzi ekranu nadal prowadzi do celu poza kadrem
 local slimeCel = nil
+-- krok walki (slime i druga walka nową bronią): cel to najbliższy slime, nie punkt z serwera
+local function walkaKroku(id)
+	local e = id and D.etapy[id]
+	return e ~= nil and e.koniec.rodzaj == "walka"
+end
 local function rodzajZnaku(id)
 	if table.find(T.znak_bez, id) then
 		return nil
@@ -602,13 +693,13 @@ local function celSwiata(r)
 		local m = f and f:FindFirstChildWhichIsA("Model")
 		local p = if m then m:GetPivot().Position + UP * 5.5 else punkt(sciezka(D.brama.punkt))
 		return p, rodzajZnaku(id), false, T.cel.krol
-	elseif id == "slime" then
+	elseif walkaKroku(id) then
 		local c = najblizszySlime(r and r.Position)
 		slimeCel = c
 		if c then
-			return c:GetAttribute(W.pozycja), rodzajZnaku(id), false, T.cel.slime
+			return c:GetAttribute(W.pozycja), rodzajZnaku(id), false, T.cel[id]
 		end
-		return punkt(sciezka(D.brama.punkt)), "znak", false, T.cel.slime
+		return punkt(sciezka(D.brama.punkt)), "znak", false, T.cel[id]
 	elseif id == "koniec" then
 		return nil, nil, false, T.cel.koniec
 	end
@@ -932,8 +1023,8 @@ local function odswiez()
 	local p, rodzaj, _, tekst = celSwiata(r)
 	-- linijka celu; przy otwartym oknie gry schowana (15.12.2026, próba na telefonie: zasłaniała baner i nagłówek okna,
 	-- a podpis strzałki w oknie wchodził na nią) — w oknie prowadzi strzałka z podpisem
-	if schowaj or okno ~= nil then
-		pasek.Visible = false
+	if schowaj or okno ~= nil or baner.Visible then
+		pasek.Visible = false -- także pod banerem końca (2.01.2027, zdjęcia z telefonu: linijka wracała i wchodziła na niego)
 	else
 		pokazPasek(tekst or "", biezacy.nr, biezacy.razem)
 	end
@@ -990,7 +1081,7 @@ local function rysujWskazniki(dt)
 	-- znacznik w świecie
 	if wyswietlane.cel and kam then
 		local p = wyswietlane.cel
-		if biezacy and biezacy.id == "slime" and slimeCel and slimeCel.Parent then
+		if biezacy and walkaKroku(biezacy.id) and slimeCel and slimeCel.Parent then
 			-- lokalny widok slime'a (rysuje go klient potworów płynnie), a bez niego położenie z serwera
 			local m = wyswietlane.obrys
 			local q = if m and m.Parent then m:GetPivot().Position else slimeCel:GetAttribute(W.pozycja)
@@ -1003,7 +1094,7 @@ local function rysujWskazniki(dt)
 		local v, naEkranie = kam:WorldToViewportPoint(kotwica.Position)
 		local vp = kam.ViewportSize
 		local wKadrze = naEkranie and v.Z > 0 and v.X > 0 and v.X < vp.X and v.Y > 0 and v.Y < vp.Y
-		if not wKadrze and vp.X > 0 then
+		if not wKadrze and vp.X > 0 and not prowadzi then -- w biegu drogę pokazuje król
 			local srodek = vp / 2
 			local kier = Vector2.new(v.X, v.Y) - srodek
 			if v.Z < 0 then
@@ -1048,6 +1139,8 @@ local function rysujWskazniki(dt)
 		-- podpis z lewej strony strzałki, a gdy się tam nie mieści — pod nią (albo nad nią przy dolnej krawędzi ekranu).
 		-- Nad FORGE strzałka i podpis zasłaniały pigułki stałych szans kuźni.
 		local szerStrz = U.strzalka_px * s
+		-- strzałka też w całości na ekranie (telefon 2.01.2027: nad X przy prawym brzegu była ucięta)
+		local strzX = if ekranX > szerStrz + 8 then math.clamp(srodekX, szerStrz / 2 + 2, ekranX - szerStrz / 2 - 2) else srodekX
 		local zLewej = wyswietlane.oknoDymek == "lewo" and poz.X - hStrz - 8 * s > 0
 		if zLewej then
 			local srodekY = poz.Y + roz.Y / 2
@@ -1076,13 +1169,13 @@ local function rysujWskazniki(dt)
 			local spod = poz.Y + roz.Y * 0.7
 			wskazStrzalka.AnchorPoint = Vector2.new(0.5, 0)
 			wskazStrzalka.Rotation = 180
-			wskazStrzalka.Position = UDim2.fromOffset(srodekX, spod + ruch)
+			wskazStrzalka.Position = UDim2.fromOffset(strzX, spod + ruch)
 			wskazPodpis.AnchorPoint = Vector2.new(0.5, 0)
 			wskazPodpis.Position = UDim2.fromOffset(podpisX, spod + hStrz + 6 * s)
 		else
 			wskazStrzalka.AnchorPoint = Vector2.new(0.5, 1)
 			wskazStrzalka.Rotation = 0
-			wskazStrzalka.Position = UDim2.fromOffset(srodekX, gora - ruch)
+			wskazStrzalka.Position = UDim2.fromOffset(strzX, gora - ruch)
 			wskazPodpis.AnchorPoint = Vector2.new(0.5, 1)
 			wskazPodpis.Position = UDim2.fromOffset(podpisX, gora - hStrz - 6 * s)
 		end
@@ -1129,8 +1222,20 @@ RunService.Heartbeat:Connect(function(dt)
 	local k = krol
 	if k and k.folder and k.folder.Parent and not k.znika then
 		local r = korzen()
+		-- cudza scenka (pękanie jajka, kucie, przelot): króla nie ma w kadrze — stał między kamerą a jajkiem (próba 2.01)
+		local gdzie = if scenka() then nil else k.folder
+		if k.model.Parent ~= gdzie then
+			k.model.Parent = gdzie
+		end
+		if k.bieg then
+			local ok, blad = pcall(k.bieg, dt) -- v3: prowadzi do celu (Prowadzenie.biegKrola)
+			if not ok then
+				k.bieg = nil
+				warn(D.prefiks .. "bieg króla: " .. tostring(blad))
+			end
+		end
 		local d = if r then (r.Position - k.cf.Position).Magnitude else math.huge
-		if d < D.krol.widac_z then
+		if not k.bieg and d < D.krol.widac_z then
 			local tl, gl = wzrok(k, if r and d < 28 then r.Position else nil)
 			k.tulow += (tl - k.tulow) * math.min(1, dt * 4)
 			k.glowa += (gl - k.glowa) * math.min(1, dt * 4)
@@ -1148,7 +1253,9 @@ RunService.Heartbeat:Connect(function(dt)
 		if k.dymek and not k.zegna then
 			-- Karol 19.12: przy samym królu (i celu kroku obok niego) dymek znika — wtedy liczy się napis i przycisk celu
 			-- (na zrzucie z kroku 11 dymek, GAME MASTER i PLAY nachodziły na siebie)
-			local mowi = d < D.krol.mowi_z and d > (D.krol.cisza_z or 11) and not zajety() and oknoOtwarte() == nil
+			-- v3: w biegu i zaraz po nim (slychacDo) słychać go także z bliska
+			local zBliska = k.bieg ~= nil or t < (k.slychacDo or 0)
+			local mowi = d < D.krol.mowi_z and (zBliska or d > (D.krol.cisza_z or 11)) and not zajety() and oknoOtwarte() == nil
 			if mowi and not k.dymek.Enabled then
 				k.dymek.Enabled = true
 				k.dymekSkala.Scale = 0.2
@@ -1162,11 +1269,17 @@ end)
 
 ------------------------------------------------------------------ wyskok nagrody i pożegnanie
 -- wyskok: nagroda po slime'ie (ikona składnika) albo rada po kroku (T.rady[id], bez ikony, niżej na ekranie)
-local function pokazNagrode(info)
+-- obok: kot biegnie za królem — wyskok z prawej strony ekranu, żeby nie nachodził na dymek króla pośrodku
+local function pokazNagrode(info, obok)
 	local rada = info.rada and T.rady[info.rada]
 	local rybki = if type(info.rybki) == "number" then info.rybki else nil -- D-292: dar Rybek od króla (bez ikony składnika)
 	blask.Visible = rada == nil and rybki == nil
-	nagroda.Position = UDim2.new(0.5, 0, 0, if rada or rybki then 40 else 84)
+	if obok then -- w całości na ekranie (telefon 2.01.2027: prawy brzeg napisu był ucięty)
+		local szer = gui.AbsoluteSize.X
+		nagroda.Position = UDim2.new(0, math.min(szer * 0.79, szer - nagroda.Size.X.Offset * skalaEkranu() / 2 - 10), 0.3, 0)
+	else
+		nagroda.Position = UDim2.new(0.5, 0, 0, if rada or rybki then 40 else 84)
+	end
 	nagrodaTytul.Text = if rada then rada.tytul
 		elseif rybki then string.format(T.rybki_tytul, rybki)
 		else string.format(T.nagroda_tytul, info.ile or D.kuznia.ile_skladnika)
@@ -1183,6 +1296,57 @@ local function pokazNagrode(info)
 	nagroda.Visible = false
 end
 
+-- podpis budynku w przelocie przez miasteczko: żółta nazwa i jedno zdanie, na dole ekranu
+local podpisBudynku = nowy("Frame", { Name = "PodpisBudynku", AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.new(0.5, 0, 0.94, 0),
+	Size = UDim2.fromOffset(620, 104), BackgroundColor3 = GRANAT, BackgroundTransparency = 0.08, Visible = false, ZIndex = 40 }, gui)
+rog(podpisBudynku, UDim.new(0, 22))
+obrys(podpisBudynku, 4)
+local skalaBudynku = skala(podpisBudynku)
+local budynekNazwa = napis(podpisBudynku, "", { AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.fromScale(0.5, 0.1),
+	Size = UDim2.fromScale(0.94, 0.44), TextColor3 = ZOLTY, ZIndex = 41 }, 3)
+local budynekNapis = napis(podpisBudynku, "", { AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.fromScale(0.5, 0.57),
+	Size = UDim2.fromScale(0.92, 0.3), TextColor3 = BIALY, ZIndex = 41 }, 2)
+
+local function zaslon(do_, czas)
+	zaslona.Visible = true
+	local tw = TweenService:Create(zaslona, TweenInfo.new(czas, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),
+		{ BackgroundTransparency = do_ })
+	tw:Play()
+	tw.Completed:Wait()
+	if do_ >= 1 then
+		zaslona.Visible = false
+	end
+end
+
+-- v3: krótki przelot przez miasteczko przed pożegnaniem — mechaniki, których poradnik już nie ćwiczy, po jednym zdaniu
+local function przelotMiasteczka()
+	prowadzi = "przelot"
+	zaslona.BackgroundTransparency = 1
+	local ok, wynik = pcall(Prowadzenie.przelot, {
+		D = D, zostaw = { [gui] = true, [pasy] = true }, zaslon = zaslon,
+		przerwij = function()
+			return koniec or korzen() == nil
+		end,
+		podpis = function(i)
+			local kadr = i and D.przelot.kadry[i]
+			podpisBudynku.Visible = kadr ~= nil
+			if kadr then
+				budynekNazwa.Text, budynekNapis.Text = kadr.nazwa, string.upper(kadr.napis)
+				skalaBudynku.Scale = skalaEkranu() * 0.7
+				TweenService:Create(skalaBudynku, TweenInfo.new(0.25, Enum.EasingStyle.Back, Enum.EasingDirection.Out),
+					{ Scale = skalaEkranu() }):Play()
+				kontener:SetAttribute("KlientPrzelotKadr", i)
+			end
+		end,
+	})
+	prowadzi = nil
+	kontener:SetAttribute("KlientPrzelotMiasta", if ok then tostring(wynik) else "blad")
+	if not ok then
+		warn(D.prefiks .. "przelot: " .. tostring(wynik))
+		podpisBudynku.Visible, zaslona.Visible = false, false
+	end
+end
+
 local function pozegnanie()
 	if pozegnanieTrwa then
 		return
@@ -1192,6 +1356,7 @@ local function pozegnanie()
 	while zajety() or oknoOtwarte() ~= nil or #nagrody > 0 or nagroda.Visible do
 		task.wait(0.25)
 	end
+	przelotMiasteczka()
 	local r = korzen()
 	if not krol and biezacy and typeof(biezacy.krol) == "CFrame" then
 		postawKrola(biezacy.krol, nil)
@@ -1237,9 +1402,14 @@ local function pozegnanie()
 	end
 	-- baner końca
 	pasek.Visible = false
+	-- telefon: baner niżej i mniejszy, między gałką a skokiem — wyżej zasłaniał liczniki Rybek i Diamentów oraz AUTO
+	local kam = workspace.CurrentCamera
+	local maly = kam ~= nil and kam.ViewportSize.Y < U.telefon_wys
+	baner.Position = UDim2.fromScale(0.5, if maly then 0.76 else 0.3)
 	baner.Visible = true
 	skalaBanera.Scale = 0.2
-	TweenService:Create(skalaBanera, TweenInfo.new(0.4, Enum.EasingStyle.Back, Enum.EasingDirection.Out), { Scale = skalaEkranu() }):Play()
+	TweenService:Create(skalaBanera, TweenInfo.new(0.4, Enum.EasingStyle.Back, Enum.EasingDirection.Out),
+		{ Scale = skalaEkranu() * (if maly then 0.82 else 1) }):Play()
 	task.wait(3)
 	zdarzenia:FireServer("pozegnanie")
 	task.wait(0.4)
@@ -1288,12 +1458,13 @@ gracz:GetAttributeChangedSignal(D.odmowa.atrybut):Connect(function()
 	end)
 end)
 
------------------------------------------------------------------- przeniesienie do celu kroku (D.skok)
+------------------------------------------------------------------ przeniesienie pod króla (D.skok — tylko pierwszy krok)
 local SK = D.skok
 local skokCzeka = nil -- id kroku, po którym czeka przeniesienie
 local skokTrwa = false
 local skokOdp = nil -- odpowiedź serwera { ok, powod, krok }
 local skokow = 0
+local bezRuchuOd = os.clock() -- od kiedy kot stoi
 
 local function krolBramy()
 	local f = workspace:FindFirstChild(D.brama.krol)
@@ -1301,21 +1472,12 @@ local function krolBramy()
 	return if m then m:GetPivot().Position else nil
 end
 
--- spokój: bez scenek i walk, bez otwartych okien, wyskoków i pożegnania
-local function gotowyDoSkoku()
-	return not zajety() and oknoOtwarte() == nil and #nagrody == 0 and not nagroda.Visible and not pozegnanieTrwa
-		and korzen() ~= nil
+-- spokój: bez scenek i walk, bez otwartych okien i pożegnania (wyskoki nagród czekają tylko na przeniesienie)
+local function spokoj()
+	return not zajety() and oknoOtwarte() == nil and not pozegnanieTrwa and prowadzi == nil and korzen() ~= nil
 end
-
-local function zaslon(do_, czas)
-	zaslona.Visible = true
-	local tw = TweenService:Create(zaslona, TweenInfo.new(czas, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),
-		{ BackgroundTransparency = do_ })
-	tw:Play()
-	tw.Completed:Wait()
-	if do_ >= 1 then
-		zaslona.Visible = false
-	end
+local function gotowyDoSkoku()
+	return spokoj() and #nagrody == 0 and not nagroda.Visible
 end
 
 local function przejscie()
@@ -1325,27 +1487,18 @@ local function przejscie()
 		skokCzeka = nil
 		return
 	end
-	-- najpierw sprawdzamy odległość (bez zasłony, gdy gracz już stoi przy celu)
-	local arg = nil
-	if id == D.kroki[1] then
-		arg = krolBramy()
-		if not arg then
-			return -- król jeszcze nie stanął — spróbujemy w następnym obiegu
-		end
-		if (r.Position - arg).Magnitude <= SK.krol_min then
-			skokCzeka = nil
-			return
-		end
-	else
-		local cel = biezacy.skokDo
-		if typeof(cel) ~= "Vector3" or Vector3.new(r.Position.X - cel.X, 0, r.Position.Z - cel.Z).Magnitude <= SK.min_odl then
-			skokCzeka = nil
-			return
-		end
+	-- najpierw sprawdzamy odległość (bez zasłony, gdy gracz już stoi przy królu)
+	local arg = krolBramy()
+	if not arg then
+		return -- król jeszcze nie stanął — spróbujemy w następnym obiegu
+	end
+	if (r.Position - arg).Magnitude <= SK.krol_min then
+		skokCzeka = nil
+		return
 	end
 	skokTrwa = true
 	-- krok „krol” (D-292): tylko obrót przodem do króla — bez zasłony
-	local obrot = id == D.kroki[1] and SK.krol_obrot == true
+	local obrot = SK.krol_obrot == true
 	zaslona.BackgroundTransparency = 1
 	if not obrot then
 		zaslon(0, SK.ciemno_s)
@@ -1379,8 +1532,176 @@ local function przejscie()
 	if not obrot then
 		zaslon(1, SK.jasno_s)
 	end
+	bezRuchuOd = os.clock() -- gracz ma SK.auto_s sekund, żeby zobaczyć króla i sam do niego podejść
 	skokTrwa = false
 end
+
+------------------------------------------------------------------ bieg za królem do celu kroku (D.bieg, moduł Prowadzenie)
+local BG = D.bieg
+local biegCzeka = nil -- id kroku, do którego celu król ma jeszcze zaprowadzić
+local biegow = 0
+
+local function poziomo(v)
+	return Vector3.new(v.X, 0, v.Z)
+end
+
+local function celBiegu(id)
+	if walkaKroku(id) then
+		local r = korzen()
+		local c = najblizszySlime(r and r.Position)
+		return c and c:GetAttribute(W.pozycja)
+	end
+	return biezacy and biezacy.id == id and biezacy.bieg or nil
+end
+
+-- grunt pod punktem (król staje na ziemi, nie na postaciach)
+local function grunt(p)
+	local par = RaycastParams.new()
+	par.FilterType = Enum.RaycastFilterType.Exclude
+	local bezNich = { lokalne }
+	for _, g in Players:GetPlayers() do
+		if g.Character then
+			table.insert(bezNich, g.Character)
+		end
+	end
+	par.FilterDescendantsInstances = bezNich
+	par.RespectCanCollide = true
+	local g = workspace:Raycast(p + UP * 5, -UP * 16, par)
+	return if g then g.Position else p - UP * 3
+end
+
+local function prowadz()
+	local id = biegCzeka
+	local r = korzen()
+	local cel = id and celBiegu(id)
+	if not r or typeof(cel) ~= "Vector3" then
+		return -- slime jeszcze nie przyszedł z serwera — w następnym obiegu
+	end
+	local doCelu = poziomo(cel - r.Position)
+	local kier = if doCelu.Magnitude > 1 then doCelu.Unit else poziomo(r.CFrame.LookVector)
+	-- król: ten, który stoi blisko; gdy go nie ma albo został daleko, staje tuż przed kotem
+	if not krol or (krol.cf.Position - r.Position).Magnitude > 40 then
+		local g = grunt(r.Position + kier * 7 + kier:Cross(UP) * BG.krol_bok)
+		postawKrola(CFrame.lookAt(g, g + kier), nil)
+	end
+	local k = krol
+	local walka = walkaKroku(id)
+	local function zostaje()
+		return biezacy ~= nil and biezacy.id == id
+	end
+	local function krolStanal(kto)
+		if krol ~= kto then
+			return
+		end
+		kto.powital = true
+		RigNpc.graj(kto.u, if walka then "gest" else "powitanie", 0.2)
+		task.delay(RigNpc.dlugosc(RIG, if walka then "gest" else "powitanie"), function()
+			if krol == kto and not kto.znika and not kto.bieg then
+				RigNpc.graj(kto.u, "spoczynek", 0.3)
+			end
+		end)
+		if zostaje() then
+			mow(kto, T.krol_mowi[id], CZ.krol_mowi_s)
+		end
+	end
+	local o = {
+		D = D, L = L, RigNpc = RigNpc, RIG = RIG, krol = k, lokalne = lokalne, brama = punkt(sciezka(D.brama.punkt)),
+		skos = if BG.kamera.skos[id] then math.rad(BG.kamera.skos[id]) else nil,
+		stopOdl = if walka then BG.slime_odl else BG.cel_odl,
+		cel = function()
+			return if zostaje() then celBiegu(id) or cel else cel
+		end,
+		patrz = function()
+			local p = if walka then celBiegu(id) else biezacy and biezacy.cel
+			return if typeof(p) == "Vector3" then p else cel
+		end,
+		-- miejsce króla u celu: z serwera (obok lady, jajka), a przy slime'ie — z boku, przodem do niego
+		krolKoniec = function(P, bok)
+			if not walka and biezacy and typeof(biezacy.krol) == "CFrame" then
+				return biezacy.krol
+			end
+			local b = P[#P]
+			local f = poziomo(b - P[#P - 1])
+			f = if f.Magnitude > 1e-3 then f.Unit else kier
+			local p = b - f * BG.slime_krol[1] + f:Cross(UP) * (bok * BG.slime_krol[2])
+			return CFrame.lookAt(p, b)
+		end,
+		krolStanal = krolStanal,
+		przerwij = function()
+			return koniec or not zostaje() or ekran(W.ekran) ~= nil or ekran("ClassSelect") ~= nil
+				or ekrany:FindFirstChild(D.brama.kino) ~= nil
+		end,
+	}
+	if doCelu.Magnitude <= BG.min_odl then
+		biegCzeka = nil -- kot już jest u celu; król dobiega sam
+		Prowadzenie.samKrol(o)
+		return
+	end
+	mow(k, T.krol_prowadzi[id], 0)
+	prowadzi = "bieg"
+	biegow += 1
+	-- bieg jak w filmie: ekrany gry schowane, czarne pasy, na ekranie tylko król, cel i wyskoki poradnika
+	local pokazEkrany = Prowadzenie.schowajEkrany({ [gui] = true, [pasy] = true }, D.pilnowane_ekrany)
+	wysunPasy(true)
+	local ok, wynik = pcall(Prowadzenie.bieg, o)
+	wysunPasy(false)
+	task.spawn(function()
+		-- walka albo scenka przejęła ekran w biegu: HUD wraca po niej
+		while ekran(W.ekran) or ekran("ClassSelect") or ekrany:FindFirstChild(D.brama.kino) do
+			task.wait(0.2)
+		end
+		pokazEkrany()
+	end)
+	prowadzi = nil
+	bezRuchuOd = os.clock()
+	if not ok then
+		warn(D.prefiks .. "bieg: " .. tostring(wynik))
+	end
+	local m = Prowadzenie.ostatni or {}
+	kontener:SetAttribute("KlientBieg", string.format("%s:%s:%s:%.1f s:%.0f st:%s", id, if ok then wynik else "blad", tostring(m.droga),
+		m.czas or 0, m.dlugosc or 0, tostring(m.przeszkoda or "-")))
+	if biegCzeka == id and wynik ~= "brak" and not (wynik == "przerwany" and zostaje()) then
+		biegCzeka = nil
+	end
+end
+
+-- gracz stoi bez ruchu: w kroku „krol” kot sam podchodzi do króla, a gdy gracz odszedł daleko od celu, król po niego wraca
+local function pilnujPostoju()
+	local stoi = os.clock() - bezRuchuOd
+	local id = biezacy and biezacy.id
+	if not id or biegCzeka or not spokoj() then
+		return
+	end
+	if id == D.kroki[1] then
+		local kb = krolBramy()
+		if kb and stoi > SK.auto_s and not skokCzeka and not skokTrwa and gracz:GetAttribute(D.brama.otwarta) ~= true then
+			local doszedl = Prowadzenie.podejdz(kb, SK.auto_odl, 8, function()
+				return not spokoj()
+			end)
+			kontener:SetAttribute("KlientPodszedl", if doszedl then "doszedl" else "scenka") -- scenka zwykle rusza po drodze
+			bezRuchuOd = os.clock()
+		end
+		return
+	end
+	local r, cel = korzen(), celBiegu(id)
+	if r and typeof(cel) == "Vector3" and stoi > BG.wroc_s and poziomo(cel - r.Position).Magnitude > BG.wroc_odl then
+		biegCzeka = id
+	end
+end
+
+-- król z bramy: po scence pakiet bramy oddaje go w tym samym miejscu (atrybut D.brama.oddany), bez iskier i bez przerwy
+task.spawn(function()
+	local b = workspace:WaitForChild(D.brama.kontener, 120)
+	if not b then
+		return
+	end
+	b:GetAttributeChangedSignal(D.brama.oddany):Connect(function()
+		local cf = b:GetAttribute(D.brama.oddany)
+		if typeof(cf) == "CFrame" and not koniec and gracz:GetAttribute(D.atrybuty.trwa) == true then
+			postawKrola(cf, nil, true)
+		end
+	end)
+end)
 
 ------------------------------------------------------------------ wiadomości z serwera
 zdarzenia.OnClientEvent:Connect(function(rodzaj, dane)
@@ -1391,23 +1712,25 @@ zdarzenia.OnClientEvent:Connect(function(rodzaj, dane)
 		kontener:SetAttribute("KlientKrok", dane.id)
 		if dane.id ~= stary then
 			skokCzeka = if dane.skok == true then dane.id else nil
+			biegCzeka = if walkaKroku(dane.id) or typeof(dane.bieg) == "Vector3" then dane.id else nil
 			puls = os.clock()
 			pokaz = { czas = 0, zmiana = nil, wyslane = false, petPrzed = podpisPeta() }
 			wyswietlane.pokaz = nil
 			schowajPokaz()
-			-- król czeka przy celu kroku; gdy następny krok jest w tym samym miejscu (kuźnia: wykucie → ulepszenie,
-			-- mag: zaklęcie → biżuteria, zagroda → drzewko), zostaje i mówi nowe zdanie; przy pożegnaniu zostaje
+			-- cel w świecie: król zostaje tam, gdzie stoi, i rusza przed kotem, gdy skończą się scenki i okna (prowadz);
+			-- następny krok w tym samym miejscu (jajko → pet → umiejętność): zostaje i mówi nowe zdanie; pożegnanie: zostaje
 			local tuSamo = krol ~= nil and typeof(dane.krol) == "CFrame" and (krol.cf.Position - dane.krol.Position).Magnitude < 1.5
 			if dane.id == "koniec" then
 				if not krol then
 					postawKrola(dane.krol, nil)
 				end
 				task.spawn(pozegnanie)
-			elseif T.krol_mowi[dane.id] and tuSamo then
-				if krol.dymek then
-					krol.dymek:Destroy()
+			elseif biegCzeka then
+				if krol then
+					mow(krol, nil)
 				end
-				dymek(krol, T.krol_mowi[dane.id])
+			elseif T.krol_mowi[dane.id] and tuSamo then
+				mow(krol, T.krol_mowi[dane.id], CZ.krol_mowi_s)
 				krol.powital = false
 			elseif T.krol_mowi[dane.id] and typeof(dane.krol) == "CFrame" then
 				postawKrola(dane.krol, T.krol_mowi[dane.id])
@@ -1431,6 +1754,7 @@ zdarzenia.OnClientEvent:Connect(function(rodzaj, dane)
 		task.delay(4, function()
 			RunService:UnbindFromRenderStep(WSKAZNIKI) -- Karol 20.12: po poradniku bez rysowania co klatkę
 			gui:Destroy()
+			pasy:Destroy()
 			znacznik:Destroy()
 			lokalne:Destroy()
 		end)
@@ -1447,6 +1771,14 @@ task.spawn(function()
 			task.wait(1)
 		end
 		task.wait(CZ.odswiez_s)
+	end
+end)
+
+RunService.Heartbeat:Connect(function()
+	local r = korzen()
+	local v = if r then r.AssemblyLinearVelocity else Vector3.zero
+	if Vector3.new(v.X, 0, v.Z).Magnitude > 1 then
+		bezRuchuOd = os.clock()
 	end
 end)
 
@@ -1480,20 +1812,35 @@ end
 
 task.spawn(function()
 	while kontener.Parent and not koniec do
-		if #nagrody > 0 and not scenka() and not skokTrwa then
+		-- przed biegiem wyskok czeka na zamknięcie okna (wchodził na okno kuźni) i pokazuje się z boku, w biegu
+		if #nagrody > 0 and not scenka() and not skokTrwa and not (biegCzeka ~= nil and oknoOtwarte() ~= nil) then
 			local n = table.remove(nagrody, 1)
-			local okN, bladN = pcall(pokazNagrode, n)
+			local okN, bladN = pcall(pokazNagrode, n, prowadzi == "bieg" or biegCzeka ~= nil)
 			if not okN then
 				warn(D.prefiks .. "wyskok: " .. tostring(bladN))
 				nagroda.Visible = false
 			end
 		end
+		task.wait(CZ.odswiez_s)
+	end
+end)
+
+-- przeniesienie pod króla i biegi: własna pętla, więc wyskok nagrody nie zatrzymuje króla
+task.spawn(function()
+	while kontener.Parent and not koniec do
 		if skokCzeka and not skokTrwa and gotowyDoSkoku() then
 			local okS, bladS = pcall(przejscie)
 			if not okS then
 				warn(D.prefiks .. "przejście: " .. tostring(bladS))
 				skokTrwa, skokCzeka = false, nil
 				zaslona.Visible = false
+			end
+		end
+		if biezacy and not skokTrwa then
+			local okB, bladB = pcall(if biegCzeka and spokoj() then prowadz else pilnujPostoju)
+			if not okB then
+				warn(D.prefiks .. "prowadzenie: " .. tostring(bladB))
+				prowadzi, biegCzeka = nil, nil
 			end
 		end
 		task.wait(CZ.odswiez_s)
@@ -1526,12 +1873,15 @@ sterowanie.OnInvoke = function(polecenie)
 				kursor = pokazKursor.Visible, podpis = pokazPodpis.Visible,
 				zDo = if wyswietlane.pokaz then { wyswietlane.pokaz.z:GetFullName(), wyswietlane.pokaz["do"]:GetFullName() } else nil },
 			krol = krol ~= nil, krolDymek = krol ~= nil and krol.dymek ~= nil and krol.dymek.Enabled,
+			krolWidac = krol ~= nil and krol.model ~= nil and krol.model:IsDescendantOf(workspace),
+			auto = ekran("AutoWalka") ~= nil,
 			nagroda = nagroda.Visible, kolejkaNagrod = #nagrody, baner = baner.Visible, zajety = zajety(),
 			celSwiata = if wyswietlane.cel then { wyswietlane.cel.X, wyswietlane.cel.Y, wyswietlane.cel.Z } else nil,
 			koniec = koniec, krolMiejsce = if krol then { krol.cf.X, krol.cf.Y, krol.cf.Z } else nil,
 			cel = if biezacy and typeof(biezacy.cel) == "Vector3" then { biezacy.cel.X, biezacy.cel.Y, biezacy.cel.Z } else nil,
 			skokCzeka = skokCzeka, skokTrwa = skokTrwa, skokow = skokow, zaslona = zaslona.Visible,
-			gotowyDoSkoku = gotowyDoSkoku(),
+			gotowyDoSkoku = gotowyDoSkoku(), biegCzeka = biegCzeka, prowadzi = prowadzi, biegow = biegow,
+			bieg = kontener:GetAttribute("KlientBieg"), krolBiegnie = krol ~= nil and krol.bieg ~= nil,
 		}
 	elseif polecenie == "plansza" then
 		-- próba: koniec pokazu zakładania peta od razu (jak po dwóch pętlach)

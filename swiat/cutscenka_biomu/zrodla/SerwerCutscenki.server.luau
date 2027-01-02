@@ -241,7 +241,13 @@ local function tyknijGracza(gracz, teraz)
 		local nr = L.biomPunktu(D.biomy, poz.X, poz.Y, poz.Z)
 		local b = D.biomy[nr]
 		if b and aktywne[b.id] and not widzial(gracz, b) and (b.wymaganie == nil or gracz:GetAttribute(b.wymaganie) == true) then
-			cel = b.id
+			-- Karol 2.01.2027 (zadanie: poradnik v3): w poradniku drogę pokazuje król (swiat/poradnik) — przelot krainy nie
+			-- przerywa biegu i liczy się jako obejrzany, więc nie gra też zaraz po poradniku
+			if gracz:GetAttribute("PoradnikTrwa") == true then
+				ustawWidzial(gracz, b, true)
+			else
+				cel = b.id
+			end
 		end
 	end
 	local wymus = nil

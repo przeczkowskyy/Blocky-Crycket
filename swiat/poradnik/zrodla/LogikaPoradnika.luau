@@ -1,5 +1,5 @@
 --[[
-	LogikaPoradnika — czysta logika poradnika v2 (przebieg Karola z 14.12.2026; ModuleScript, swiat/poradnik).
+	LogikaPoradnika — czysta logika poradnika v3 (film i prowadzenie za rękę, Karol 2.01.2027; ModuleScript, swiat/poradnik).
 	Lustro w Pythonie: swiat/poradnik/logika_poradnika.py; przypadki wzorcowe w DanePoradnika.przypadki — serwer przy
 	starcie sprawdza zgodność (atrybut kontenera ZgodnoscLogiki), test offline robi to samo w luau_mini.
 
@@ -15,6 +15,7 @@
 		koniecZAtrybutu(war, napis, nazwa) → "koniec" | "ponow" | nil
 		podpisPakietu(wpis, pola) → napis         koniecZmiany(war, przed, stara, nowa) → bool
 		wezlyKupione(war, poziomy, klasowa) → bool (D-297: krok drzewka — SKILL SLOT I i pierwsza umiejętność klasy)
+		trasaBiegu(B, os, skad, dokad) → { {x, z}, … }  (v3: bieg za królem osią Bramy Leśnej)
 	Bez Roblox API (sprawdza się w luau_mini).
 ]]
 local L = {}
@@ -88,7 +89,13 @@ function L.zProfilu(D, wpis)
 		for _, x in kroki do
 			if x == k then
 				st.krok = k
+				return st
 			end
+		end
+		-- krok z poradnika v2, którego już nie ma → odpowiednik, czas kroku od zera
+		if type(D.dawne[k]) == "string" then
+			st.krok = D.dawne[k]
+			st.sek = 0
 		end
 	end
 	return st
@@ -149,13 +156,10 @@ function L.nastepny(D, krok, zdarzenie)
 	return krok
 end
 
+-- numer na pasku (STEP n/5): kilka kroków może mieć ten sam (D.numery); kroki bez numeru → 0
 function L.numer(D, krok): number
-	for i = 1, D.widoczne do
-		if D.kroki[i] == krok then
-			return i
-		end
-	end
-	return 0
+	local n = if type(krok) == "string" then D.numery[krok] else nil
+	return if liczba(n) then n else 0
 end
 
 -- jedyny dozwolony wydatek kroku (D-292, 16.12.2026: pełna cena — blokada stanu gracza, bez bonu)
@@ -266,6 +270,44 @@ function L.wezlyKupione(war, poziomy, klasowa): boolean
 	return true
 end
 
+-- trasa biegu za królem (v3) w rzucie z góry: punkty { x, z } po punkcie startu. os = { x, z } markera Bramy Leśnej (albo
+-- nie-tabela = prosto). B.osie: odcinki { od, do } studów od markera, na których biegnie się osią bramy (między filarami
+-- i przez bramę z pni, potem przez furtkę płotu na polanie); na oś schodzi się i z niej zbacza po skosie, dalej prosto
+function L.trasaBiegu(B, os, skad, dokad)
+	if type(os) ~= "table" then
+		return { dokad }
+	end
+	local s = if dokad[1] >= skad[1] then 1 else -1
+	local n = #B.osie
+	local P = {}
+	for i = 1, n do
+		local o = B.osie[if s > 0 then i else n + 1 - i]
+		local pocz = os[1] + (if s > 0 then o[1] else o[2])
+		local kon = os[1] + (if s > 0 then o[2] else o[1])
+		if (skad[1] - kon) * s < 0 and (dokad[1] - pocz) * s > 0 then
+			if (skad[1] - pocz) * s < 0 then
+				table.insert(P, { pocz, os[2] })
+			else -- start w środku odcinka: po skosie na oś
+				local wej = skad[1] + s * math.abs(skad[2] - os[2])
+				if (wej - kon) * s < 0 and (wej - dokad[1]) * s < 0 then
+					table.insert(P, { wej, os[2] })
+				end
+			end
+			if (dokad[1] - kon) * s > 0 then
+				table.insert(P, { kon, os[2] })
+			else -- cel w środku odcinka: po skosie z osi
+				local wyj = dokad[1] - s * math.abs(dokad[2] - os[2])
+				local od = if #P > 0 then P[#P][1] else skad[1]
+				if (wyj - od) * s > 0 then
+					table.insert(P, { wyj, os[2] })
+				end
+			end
+		end
+	end
+	table.insert(P, dokad)
+	return P
+end
+
 ------------------------------------------------------------------ zgodność z lustrem
 local function rowne(a, b): boolean
 	if type(a) ~= type(b) then
@@ -321,6 +363,8 @@ function L.wywolaj(D, f, a)
 		return L.koniecZmiany(a[1], a[2], a[3], a[4])
 	elseif f == "wezlyKupione" then
 		return L.wezlyKupione(a[1], a[2], a[3])
+	elseif f == "trasaBiegu" then
+		return L.trasaBiegu(a[1], a[2], a[3], a[4])
 	end
 	return "nieznana funkcja"
 end

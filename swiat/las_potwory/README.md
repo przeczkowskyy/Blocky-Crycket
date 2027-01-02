@@ -228,3 +228,12 @@ Symulacja nowych graczy, którzy wchodzą razem i grają godzinę w Lesie (liczb
 
 Próby w Play: `python -B swiat/las_potwory/testy/proba_wspolnego.py` (jeden gracz, drugiego udaje haczyk `obca_walka`)
 i `python -B swiat/las_potwory/testy/proba_dwoch_graczy.py` (dwóch prawdziwych graczy w osobnych oknach Studio).
+
+## Dwie walki poradnika (v3, 2.01.2027)
+
+W krokach `slime` i `slime2` poradnika serwer liczy 12 przebiegów tej samej walki i gra ten, który gracz wygrywa z co
+najmniej 60% życia: za pierwszym razem najbliższy 18 s, za drugim najkrótszy. Ustawienia: `Stale.WALKI_PORADNIKA`, wybór:
+`planPoradnika` i `ocenaPrzebiegu` w `SerwerPotworow.server.luau`, ślad: atrybut kontenera `SerwerWalkaPoradnika`
+(`krok:sekundy:tury`). Statystyki, ciosy i łup są takie same jak wszędzie; poza poradnikiem walka losuje się raz, jak
+dawniej. Powód: szczęście początkującego kończy się z pierwszą bronią, więc druga walka bywała dłuższa od pierwszej,
+a gracz ma poczuć nową broń. Testy: `testy/test_styku.py`.

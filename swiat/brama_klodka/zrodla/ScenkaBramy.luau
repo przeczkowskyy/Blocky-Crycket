@@ -582,7 +582,8 @@ function S.odtworz(D, b, zamek, opcje)
 	-- przelot przez krainę za bramą zaraz po otwarciu (1.12.2026, Karol 30.11: jedna sekwencja): scenka kończy się bez
 	-- powrotu kamery, a kamerę za gracza oddaje przelot (KotScenki.przelot); bez przelotu — powrót jak dotąd
 	local zPrzelotem = opcje.przelot ~= nil and not opcje.bezPowrotu and Kot.przelotDostepny(opcje.przelot)
-	local koniec = if (opcje.bezPowrotu or zPrzelotem) then KT.koniec else SC.koniec
+	local koniec = if type(opcje.koniec) == "number" then opcje.koniec -- krótka scenka w poradniku (2.01.2027)
+		elseif opcje.bezPowrotu or zPrzelotem then KT.koniec else SC.koniec
 
 	if opcje.przed then
 		opcje.przed()

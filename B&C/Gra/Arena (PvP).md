@@ -38,7 +38,8 @@ tags: [gra, mechanika]
 - Zwykłe potwory biją się jak dziś. W lochach, PvP i walkach gildii ruchy kota wybiera gracz.
 - Propozycja agenta, jak to wygląda na telefonie: w swojej turze gracz wybiera cios, umiejętność albo obronę. Ma na to ok. 8 sekund, potem kot wybiera sam. „Obrona” byłaby nowym ruchem, silnik go nie ma.
 - Propozycja agenta na start PvP: walka z zapisanym kotem innego gracza, którym kieruje gra. Działa także wtedy, gdy w grze jest mało osób.
-- Kiedy i od czego zacząć: [[Pytania otwarte]], pytanie 291. Nic tu nie jest zdecydowane.
+- Kiedy i od czego zacząć: [[Pytania otwarte]], pytanie 291.
+- **Karol 2027-01-02** (czat, pytanie 291): wybieranie przycisków w walce uważa za zbędne i męczące dla gracza, choć część graczy o to prosiła. Walka zostaje automatyczna, ręcznej nie budujemy.
 - **Karol 2026-12-30** (odpowiedź dla gracza, który zapytał o PvP): PvP dojdzie, gdy dodamy gildie. Do tego potrzeba więcej graczy.
 - Ten sam gracz zapytał o grę we dwoje i troje. To jego pomysł, nikt go jeszcze nie ocenił.
 - **Drugi gracz spoza zespołu, 2026-12-31**, po ostatnim bossie: chce grać z innymi, „coś jak bitwa, żeby zobaczyć, kto jest silniejszy”.

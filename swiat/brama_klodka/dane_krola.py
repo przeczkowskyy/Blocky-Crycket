@@ -25,7 +25,7 @@ if REPO not in sys.path:
 ZRODLA = os.path.join(TU, "zrodla")
 PLIK = "RigKrola.luau"
 WPIS = {"id": "krol", "modul": "npc_krol", "postac": "npc_krol",
-        "klipy": {"spoczynek": "spoczynek", "powitanie": "powitanie", "gest": "gest", "rzut": "rzut"}}
+        "klipy": {"spoczynek": "spoczynek", "powitanie": "powitanie", "gest": "gest", "rzut": "rzut", "bieg": "bieg"}}
 
 
 def _npc_dane():

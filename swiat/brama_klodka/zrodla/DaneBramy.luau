@@ -1,4 +1,4 @@
--- WYGENEROWANY przez swiat/brama_klodka/dane.py — nie edytować ręcznie (skrót ed410c25838f).
+-- WYGENEROWANY przez swiat/brama_klodka/dane.py — nie edytować ręcznie (skrót 34f4159069e9).
 -- Ustawienia pakietu Brama Leśna z kłódką i kluczem (D-170) + przypadki wzorcowe logiki.
 return {
 	wersja = 1,
@@ -31,6 +31,10 @@ return {
 		podpowiedz = "Podpowiedz",
 	},
 	przelot = "las",
+	poradnik = {
+		trwa = "PoradnikTrwa",
+		oddany = "KrolOddany",
+	},
 	klucz = {
 		zasieg = 34.0,
 		odstep_s = 2.0,
@@ -199,6 +203,7 @@ return {
 			kamera_s = 0.6,
 			dymek = { 3.8, 5.2 },
 			koniec = 9.0,
+			koniec_krotka = 8.5,
 		},
 	},
 	scena_test = {
@@ -651,5 +656,5 @@ return {
 			},
 		},
 	},
-	skrot = "ed410c25838f",
+	skrot = "34f4159069e9",
 }

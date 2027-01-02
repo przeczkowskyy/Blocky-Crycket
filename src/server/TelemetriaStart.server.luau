@@ -29,14 +29,14 @@ local KROKI = {
 	"Gate opened", -- 5 samouczek: Król otworzył bramę
 	"First fight won", -- 6
 	"First forge", -- 7
-	"First upgrade", -- 8
-	"First spell", -- 9
-	"First jewelry bag", -- 10
+	"Second fight won", -- 8 (do poradnika v3, 2.01.2027: „First upgrade”)
+	"First spell", -- 9 (od poradnika v3 bez własnego zdarzenia: Roblox zalicza go razem z następnym)
+	"First jewelry bag", -- 10 (jw.)
 	"First pet", -- 11
 	"Pet in the Yard", -- 12
 	"First tree skill", -- 13
-	"First quest", -- 14
-	"Game Master roll", -- 15
+	"First quest", -- 14 (jw.)
+	"Game Master roll", -- 15 (jw.)
 	"Tutorial done", -- 16
 	"Level 5", -- 17
 	"Level 10", -- 18
@@ -47,9 +47,10 @@ local KROKI = {
 	"Level 50", -- 23
 }
 -- PoradnikKrok mówi, co gracz ma ZROBIĆ teraz, więc wejście w krok = ukończony krok poprzedni
+-- poradnik v3 (Karol 2.01.2027): te same numery dla tych samych chwil (pierwsza walka 6, kucie 7, pet 11, koniec 16), więc
+-- dni sprzed zmiany i po niej można porównać; ulepszenie, zaklęcie, sakwa, quest i mistrz gier wypadły z poradnika
 local PO_SAMOUCZKU: { [string]: number } = {
-	slime = 5, kowal = 6, ulepszenie = 7, mag = 8, bizuteria = 9, jajko = 10, zagroda = 11, drzewko = 12,
-	karczmarz = 13, mistrz = 14, koniec = 15, gotowe = 16,
+	slime = 5, kowal = 6, slime2 = 7, jajko = 8, zagroda = 11, drzewko = 12, koniec = 13, gotowe = 16,
 }
 local POZIOMY = { { 5, 17 }, { 10, 18 }, { 15, 19 }, { 20, 20 }, { 30, 21 }, { 40, 22 }, { 50, 23 } }
 

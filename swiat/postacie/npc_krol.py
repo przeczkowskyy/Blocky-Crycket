@@ -7,7 +7,8 @@ rekwizytem scenki, nie częścią rigu).
 
     python -B swiat/postacie/przebuduj.py npc_krol --filmy rzut      # plansze, ikona i film klipu rzutu (Blender)
 
-Klipy: spoczynek (oddech), powitanie (macha prawą ręką — w scence: „GOOD LUCK!”), gest (ukłon), rzut — sięga za
+Klipy: spoczynek (oddech), powitanie (macha prawą ręką — w scence: „GOOD LUCK!”), gest (ukłon), bieg (pętla; od
+2.01.2027 król biegnie przed graczem w poradniku i peleryna powiewa — ma własną kość „Plaszcz”), rzut — sięga za
 plecy po klucz (klatka ZDARZENIA["chwyt"]), pokazuje go, bierze zamach z przeniesieniem ciężaru na prawą nogę
 i uniesioną lewą, robi krok lewą i rzuca nad głową (puszczenie: ZDARZENIA["puszczenie"]), przechodzi za rzut na
 palcach prawej nogi i wraca do spoczynku. Klatki zdarzeń czyta swiat/brama_klodka/dane_krola.py (jedno źródło).
@@ -84,6 +85,31 @@ def _rzut(p, start):
     return k
 
 
+def _bieg(p, start):
+    """Bieg przed graczem w poradniku (pętla 0,4 s przy ok. 21 st/s; tempo skaluje gra). Drobne, szybkie kroki
+    starszego pana: uda pracują ±32°, kolano zgina się, gdy noga wraca do przodu (rx > 0 zgina kolano), tułów
+    pochylony, prawa ręka macha w rytm lewej nogi, lewa niesie berło przed sobą, peleryna powiewa za nogami."""
+    k = p.klip("bieg", 12, petla=True, probki=12)
+    k.poza(0, start)
+    for strona, f in (("Left", 0.0), ("Right", 0.5)):
+        k.cykl(strona + "UpperLeg", "obrot", (32, 0, 0), faza=f, srodek=(-7, 0, 0))
+        k.cykl(strona + "LowerLeg", "obrot", (31, 0, 0), faza=f + 0.8, srodek=(34, 0, 0))
+        k.cykl(strona + "Foot", "obrot", (-15, 0, 0), faza=f + 0.1)
+    k.cykl("LowerTorso", "przes", (0, 0.09, 0), czestosc=2, faza=0.75, srodek=(0, 0.09, 0))
+    k.cykl("LowerTorso", "obrot", (0, 6, 3))
+    k.cykl("UpperTorso", "obrot", (0, -9, -4), srodek=(11, 0, 0))
+    k.cykl("UpperTorso", "obrot", (2.5, 0, 0), czestosc=2, faza=0.1)
+    k.cykl("Head", "obrot", (3, 0, 0), czestosc=2, faza=0.4, srodek=(-8, 0, 0))
+    k.cykl("Head", "obrot", (0, 4, 4), faza=0.5)
+    k.cykl("RightUpperArm", "obrot", (42, 0, 0), srodek=(4, 0, -6))
+    k.cykl("RightLowerArm", "obrot", (-14, 0, 0), faza=0.1, srodek=(-52, 0, 0))
+    k.cykl("LeftUpperArm", "obrot", (9, 0, 0), faza=0.5, srodek=(-10, 0, 2))
+    k.cykl("LeftLowerArm", "obrot", (5, 0, 0), czestosc=2, faza=0.3)
+    k.cykl("Plaszcz", "obrot", (6, 0, 0), czestosc=2, faza=0.35, srodek=(32, 0, 0))
+    k.cykl("Plaszcz", "obrot", (0, 5, 4), faza=0.3)
+    return k
+
+
 def _plamki(p, nazwa, punkty, z, kat=0):
     for i, (x, y) in enumerate(punkty):
         p.blok("%s %d" % (nazwa, i), (x, y, z), (0.12, 0.2, 0.05), "plamka", "matowy", rot=(0, 0, kat), faza=0.0)
@@ -133,7 +159,14 @@ def zbuduj():
         _plamki(p, "Plamka przod", ((-0.7, h / 2 - 0.12), (-0.2, h / 2 - 0.3), (0.3, h / 2 - 0.12), (0.78, h / 2 - 0.3)),
                 z + 0.24)
         _plamki(p, "Plamka tyl", ((-0.6, h / 2 - 0.1), (0.1, h / 2 - 0.12), (0.7, h / 2 - 0.1)), -z - 0.23)
-        # peleryna: od barków do łydek, lekko odstaje od pleców, z gronostajowym brzegiem
+    # peleryna: od barków do łydek, lekko odstaje od pleców, z gronostajowym brzegiem; wisi na własnej kości pod
+    # kołnierzem (układ niżej = środek tułowia, więc w spoczynku stoi tam, gdzie dawniej), żeby w biegu powiewała
+    tx, ty, tz = p.staw("UpperTorso")
+    sx, sy, sz = p.srodek("UpperTorso")
+    gora = (0.0, h / 2 - 0.15, -z - 0.15)
+    p.kosc("Plaszcz", "UpperTorso", (tx + sx + gora[0], ty + sy + gora[1], tz + sz + gora[2]), czesc=(w + 0.4, 2.9, 0.2),
+           srodek=(0.0, -1.35, -0.05))
+    with p.na("Plaszcz", pos=(-gora[0], -gora[1], -gora[2])):
         p.blok("Peleryna", (0, -0.75, -z - 0.2), (w + 0.4, 2.9, 0.14), "peleryna", "matowy", rot=(-5, 0, 0), faza=0.04)
         p.blok("Peleryna podszewka", (0, -0.75, -z - 0.12), (w + 0.3, 2.85, 0.04), "peleryna_cien", "matowy",
                rot=(-5, 0, 0), faza=0.0)
@@ -157,6 +190,7 @@ def zbuduj():
         p.blok("Berlo blysk", (0.12, 0.14, 1.96), (0.12, 0.12, 0.05), "bialy", "swiecacy", faza=0.0)
     start = N.klipy(p, BAZA, wolna="Right")
     _rzut(p, start)
+    _bieg(p, start)
     p.ustaw_poze_renderu("rzut", ZDARZENIA["puszczenie"] - 12)
     return [p]
 

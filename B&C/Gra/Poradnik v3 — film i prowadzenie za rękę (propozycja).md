@@ -57,14 +57,23 @@ Film powstaje w silniku gry, z kotem i klasą gracza. Bez pliku wideo i bez nowy
 
 Cel: całość do 4 minut razem z filmem.
 
+**Stan 2.01.2027 wieczorem:** pięć kroków jest gotowych w Studio. Gracze ich nie widzą, czekają na ocenę Karola.
+- **Kolejność:** król i brama → pierwsza walka → wykucie broni → druga walka → jajko i pet → pierwsza umiejętność → przelot przez miasto → pożegnanie króla.
+- **Czas** (próba na symulowanym telefonie, dotyk): pierwsza walka 22 s po wyborze postaci, a całość z filmem 3 min 38 s.
+- **Długość walk:** serwer liczy 12 możliwych przebiegów i bierze wygrany z dużym zapasem życia, za pierwszym razem ok. 18 s, za drugim najkrótszy. Ciosy, życie i łup są prawdziwe. Po poradniku walki losują się jak dawniej.
+- **Waluta:** gracz dostaje 400 Rybek na broń i jajko, a na koniec zaczyna od 0 Rybek i 0 Diamentów (D-330).
+- **Sprawdzone w Play:** symulowany telefon (28 z 28 punktów), komputer, stary zapis, ponowne wejście do gry, gracz bez ruchu, ekran startu, scenka króla i film otwarcia. Konsola bez błędów.
+- **Nie sprawdzone:** prawdziwy telefon i prawdziwi nowi gracze.
+
 ## Zamiast teleportów
-- Kamera pokazuje cel, król rusza, a kot biegnie za nim sam po świecącej ścieżce (3–5 s).
-- Gracz może w każdej chwili przejąć sterowanie.
-- Na dłuższych odcinkach kot biegnie szybciej. Bez czarnego ekranu.
+- Król rusza, a kot biegnie za nim sam (3–7 s). U góry i u dołu są wtedy czarne pasy jak w filmie, a przyciski znikają.
+- Na tych odcinkach kot biegnie szybciej niż zwykle. Sterowanie wraca do gracza u celu.
+- Jedno przeniesienie zostało na samym początku: pod zasłoną gracz staje przy królu.
+- **Inaczej niż w pierwszym planie:** nie ma świecącej ścieżki i nie można przejąć sterowania w połowie biegu. Biegi są na to za krótkie.
 
 ## Reszta mechanik
-- **Przelot przez miasto (10 s), po piątym kroku:** mag, biżuteria, questy, mistrz gier, pojedynki, ranking, portal. Przy każdym jeden napis.
-- **Jedno zdanie i dłoń przy pierwszej wizycie** u maga, przy biżuterii, ulepszaniu, questach i mistrzu gier. Rybki na pierwszą próbę gracz dostaje dopiero tam.
+- **Przelot przez miasto (10 s), po piątym kroku** (gotowy): kowal, mag, portal, mistrz gier i karczmarz. Przy każdym jeden napis.
+- **Jedno zdanie i dłoń przy pierwszej wizycie** u maga, przy biżuterii, ulepszaniu, questach i mistrzu gier. Rybki na pierwszą próbę gracz dostaje dopiero tam. To drugi etap, jeszcze niezrobiony.
 - **Później, gdy jest powód:** łączenie petów (gdy są trzy takie same), portal (po pierwszym Strażniku), pojedynek (gdy w grze jest druga osoba).
 
 ## Koszt i ryzyko

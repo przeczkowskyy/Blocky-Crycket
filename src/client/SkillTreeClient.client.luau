@@ -1814,6 +1814,18 @@ local function refresh()
 		render("new", pendingPulse)
 		pendingPulse = nil
 	end
+	-- Karol 2.01.2027 (zadanie: poradnik v3, zdjęcia z telefonu): po odblokowaniu ostatniego poziomu karta „UNLOCKED” sama
+	-- się zamyka — na telefonie zasłaniała sąsiedni heks, na który pokazuje strzałka poradnika
+	local id = hoverId
+	local node = id and Data.Nodes[id]
+	if node and gui.Enabled and CandyOkno.telefon() and lvl(id) >= node.max and (before[id] or 0) < node.max then
+		task.delay(0.9, function()
+			if hoverId == id then
+				hoverId = nil
+				placeTooltip()
+			end
+		end)
+	end
 end
 player:GetAttributeChangedSignal("SkillTree"):Connect(refresh)
 player:GetAttributeChangedSignal("Class"):Connect(function() -- inna klasa = inne ścieżki i nazwa pierwszej zakładki

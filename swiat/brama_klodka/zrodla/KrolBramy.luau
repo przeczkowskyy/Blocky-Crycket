@@ -455,6 +455,8 @@ function K.graj(D, b, krol, opcje)
 	krol.scena = true
 	krol.wykrzyknik.Enabled = false
 	krol.imie.Enabled = false
+	-- Karol 2.01.2027 (zadanie: poradnik v3): w poradniku scenka bez zdania o kotce, pożegnania i przelotu; król zostaje
+	local krotka = opcje.krotka == true
 	etap(kont, "start")
 	local t0 = os.clock()
 	local czasy = {}
@@ -562,7 +564,7 @@ function K.graj(D, b, krol, opcje)
 		znacz("zwrot")
 		-- 1b. (14.12.2026, D-274) jedno zdanie o porwanej kotce: król z bliska, napis w dolnym pasie kinowym
 		local zdanie = D.teksty.krol_kotka
-		if type(zdanie) == "string" and zdanie ~= "" then
+		if type(zdanie) == "string" and zdanie ~= "" and not krotka then
 			etap(kont, "kotka")
 			local lice0 = poziomo(P - krol.cf.Position)
 			local bok0 = lice0:Cross(UP)
@@ -782,6 +784,7 @@ function K.graj(D, b, krol, opcje)
 		local spadl = false
 		S.odtworz(D, b, zamek, {
 			kontener = kont, start = D.scena.kontynuacja.start, klucz = klucz, bezPowrotu = true,
+			koniec = if krotka then D.scena.kontynuacja.koniec_krotka else nil,
 			przerwij = function() -- SKIP w czasie otwierania wrót: scenka bramy kończy się od razu (wrota otwarte)
 				return biezaca ~= nil and biezaca.pomin
 			end,
@@ -800,6 +803,13 @@ function K.graj(D, b, krol, opcje)
 		if not spadl then
 			hrp.Anchored = false
 			ruch:oddaj()
+		end
+		if krotka then
+			-- kot już wylądował pod otwartą bramą, król patrzy na niego i zaraz poprowadzi dalej (swiat/poradnik)
+			hrp.CFrame = CFrame.lookAt(hrp.Position, hrp.Position + b.las)
+			stan.patrz = hrp.Position
+			wynik = true
+			return
 		end
 		-- 8. pożegnanie: kot odwraca się do króla, król macha (GOOD LUCK!), wiruje i znika w iskrach
 		etap(kont, "pozegnanie")
@@ -873,8 +883,16 @@ function K.graj(D, b, krol, opcje)
 	if not ok and not pominieta then
 		warn("[BramaKlodka] scenka króla: " .. tostring(blad))
 	end
-	for _, c in polaczenia do
-		c:Disconnect()
+	local function rozlacz()
+		for _, c in polaczenia do
+			c:Disconnect()
+		end
+		table.clear(polaczenia)
+	end
+	stan.kamera = false -- dalej kamerę prowadzi ten kod (albo przelot)
+	stan.kluczW = nil
+	if not krotka then
+		rozlacz()
 	end
 	pcall(function()
 		ruch:oddaj()
@@ -922,7 +940,7 @@ function K.graj(D, b, krol, opcje)
 	-- otwarciu bramy przelot przez Las): kamera zostaje na ostatnim ujęciu, przelot gra pakiet cutscenki biomu i oddaje
 	-- kamerę za gracza; bez przelotu (już obejrzany, brak pakietu) kamera wraca jak dotąd
 	local poPrzelocie = false
-	if wynik and opcje.przelot and not pominieta then
+	if wynik and opcje.przelot and not pominieta and not krotka then
 		etap(kont, "przelot")
 		poPrzelocie = Kot.przelot(opcje.przelot)
 	end
@@ -939,6 +957,7 @@ function K.graj(D, b, krol, opcje)
 			kam.FieldOfView = f0 + (stareFov - f0) * e
 		end)
 	end
+	rozlacz() -- w krótkiej scence król oddycha i patrzy na kota do końca powrotu kamery
 	kam.CameraType = Enum.CameraType.Custom
 	kam.FieldOfView = stareFov
 	Kot.pokazGui(schowaneGui)

@@ -398,8 +398,11 @@ local function scenkaKrola()
 	end
 	stan.krolScena = true
 	kontener:SetAttribute("KrolScenaStart", os.clock())
+	-- Karol 2.01.2027 (zadanie: poradnik v3): gracz w poradniku ogląda krótką scenkę, a król prowadzi go potem dalej
+	local krotka = D.poradnik ~= nil and gracz:GetAttribute(D.poradnik.trwa) == true
+	kontener:SetAttribute("KrolScenaKrotka", krotka)
 	local ok, wynik = pcall(KR.graj, D, b, stan.krol, {
-		zamek = stan.zamek, kontener = kontener, sterowanie = sterowaniePostaci, przelot = D.przelot,
+		zamek = stan.zamek, kontener = kontener, sterowanie = sterowaniePostaci, przelot = D.przelot, krotka = krotka,
 		-- 15.12.2026 (Karol, telefon): SKIP przy drugim i kolejnym oglądaniu (atrybut gracza z serwera bramy)
 		-- Karol 30.12 (zadanie: krótszy start): SKIP także przy pierwszym oglądaniu (dane krol.pomin_zawsze)
 		pominiecie = D.krol.pomin_zawsze == true or (A.widzial ~= nil and gracz:GetAttribute(A.widzial) == true),
@@ -431,6 +434,12 @@ local function scenkaKrola()
 	end
 	stan.krolScena = false
 	if ok and wynik then
+		if krotka and stan.krol and stan.krol.cf then
+			-- poradnik stawia swojego króla w tym samym miejscu (w tej samej klatce), dopiero potem ten znika
+			kontener:SetAttribute(D.poradnik.oddany, nil)
+			kontener:SetAttribute(D.poradnik.oddany, stan.krol.cf)
+			task.wait()
+		end
 		KR.usun(stan.krol)
 		stan.krol = nil
 		stan.zamek = nil -- ScenkaBramy sprząta szczątki kłódki sama

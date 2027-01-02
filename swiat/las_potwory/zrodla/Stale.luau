@@ -202,6 +202,19 @@ S.AUTO_BEZ_CELU_S = 12                 -- s bez żadnego celu (z zapasem na odro
 S.AUTO_ZAMKNIJ_WYNIK_S = 1.2           -- s: okno wyniku walki z serii zamyka się samo
 S.AUTO_CO = 0.25                       -- s między krokami serii u klienta
 
+-- Poradnik (agent Karola, 2.01.2027, zadanie: poradnik v3, pytanie 307): w dwóch walkach poradnika serwer liczy kilka
+-- przebiegów tej samej walki i gra ten, który gracz wygrywa z zapasem życia, o długości najbliższej `czas` sekund.
+-- Pierwsza walka jest spokojna, druga krótka. Jeden rzut dawał często drugą walkę dłuższą od pierwszej (premia
+-- początkującego kończy się z pierwszą bronią), choć król mówi, że nowa broń bije mocniej. Statystyki, ciosy i łup bez
+-- zmian, wybierany jest tylko przebieg. Strażnik, AUTO i wszystko poza tymi krokami: jeden rzut jak dotąd.
+-- Symulacja 2.01 (3 klasy × 150 walk): 18 s i 11 tur, potem 10 s i 5 tur, średnio ponad 80% życia na koniec w obu.
+S.ATRYBUT_PORADNIKA = "PoradnikTrwa"   -- atrybuty gracza od swiat/poradnik; klucz niżej = krok poradnika
+S.ATRYBUT_KROKU_PORADNIKA = "PoradnikKrok"
+S.WALKI_PORADNIKA = {
+	slime = { proby = 12, czas = 18, zycie = 0.6 },
+	slime2 = { proby = 12, czas = 0, zycie = 0.6 },
+}
+
 ------------------------------------------------------------------ nadpisania z atrybutów kontenera
 -- Atrybut kontenera „Stale_<NAZWA>” (ustawia zbuduj.py drugiego kontenera) zastępuje istniejącą stałą tego samego
 -- typu: napis, liczbę albo wartość logiczną; listę napisów (np. SZABLONY) podaje się jako napis z przecinkami.

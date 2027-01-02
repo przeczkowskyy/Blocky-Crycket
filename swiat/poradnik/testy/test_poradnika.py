@@ -14,8 +14,10 @@
    Poradnik (stan, dar, bron), a poradnik nie woła jej haczyków testowych;
 6. D-282 (Karol 15.12.2026, poradnik obowiązkowy): bez SKIP TUTORIAL (klient bez przycisku i bez "pomin", serwer nie
    przyjmuje pominięcia od klienta, w wersji do wydania nie ma ani haczyków prób, ani „pomin”); ciche zabezpieczenie —
-   limity kroków, akcje (broń klasy z kuźni, sztuka biżuterii, pet z jajka) przez wydawalne sygnały innych pakietów,
-   przebieg „wszystkie kroki same” w lustrze; plansza petów przy oknie liczona obok panelu okna.
+   limity kroków, akcje (broń klasy z kuźni, pet z jajka) przez wydawalne sygnały innych pakietów, przebieg „wszystkie
+   kroki same” w lustrze; plansza petów przy oknie liczona obok panelu okna;
+7. poradnik v3 (Karol 2.01.2027, prowadzenie za rękę): numery kroków, zapisy z połowy v2, trasa biegu, dane biegu i przelotu,
+   król przekazany przez bramę, krótka scenka i przelot Lasu w poradniku, lejek wejścia zna każdy krok.
 """
 import copy
 import json
@@ -45,7 +47,7 @@ except Exception:  # noqa: BLE001
 
 ZR = os.path.join(PAKIET, "zrodla")
 D = DANE.dane_z_przypadkami()
-SERWER, KLIENT = "SerwerPoradnika.server.luau", "KlientPoradnika.client.luau"
+SERWER, KLIENT, PROWADZENIE = "SerwerPoradnika.server.luau", "KlientPoradnika.client.luau", "Prowadzenie.luau"
 
 
 def czytaj(*czesci):
@@ -83,7 +85,16 @@ class TestDanych(unittest.TestCase):
         kroki = D["kroki"]
         self.assertEqual(kroki[0], "krol")
         self.assertEqual(kroki[-2:], ["koniec", "gotowe"])
-        self.assertEqual(D["widoczne"], len(kroki) - 2)
+        # v3: numer na pasku rośnie co najwyżej o 1, a każdy krok przed pożegnaniem ma numer 1…widoczne
+        nry = [D["numery"][k] for k in kroki[:-2]]
+        self.assertEqual(nry[0], 1)
+        self.assertEqual(nry[-1], D["widoczne"])
+        self.assertTrue(all(b - a in (0, 1) for a, b in zip(nry, nry[1:])), nry)
+        # zapisy graczy z połowy v2: stary krok, którego już nie ma → krok, który jest
+        for stary, nowy in D["dawne"].items():
+            self.assertNotIn(stary, kroki)
+            self.assertIn(nowy, kroki)
+            self.assertEqual(LP.z_profilu(D, {"v": 3, "krok": stary, "sek": 200})["krok"], nowy)
         # przejścia prowadzą krok po kroku przez całą listę (bez skoków wstecz)
         for i, k in enumerate(kroki[:-1]):
             self.assertIn(k, D["przejscia"], k)
@@ -99,8 +110,8 @@ class TestDanych(unittest.TestCase):
                 self.assertIn(e["cel"], D["cele"], k)
         for k in D["okna"]["wskazowki"]:
             self.assertIn(k, kroki)
-        # kolejność z dopisku Karola: ulepszenie zaraz po wykuciu, biżuteria po zaklęciu, drzewko po zagrodzie
-        for a, b in (("kowal", "ulepszenie"), ("mag", "bizuteria"), ("zagroda", "drzewko")):
+        # v3: druga walka zaraz po wykuciu (gracz ma poczuć nową broń), pet zakładany zaraz po jajku, drzewko po petach
+        for a, b in (("kowal", "slime2"), ("jajko", "zagroda"), ("zagroda", "drzewko")):
             self.assertEqual(kroki.index(b), kroki.index(a) + 1)
 
     def test_1c_napisy_po_angielsku_i_krotkie(self):
@@ -120,10 +131,13 @@ class TestDanych(unittest.TestCase):
         for reg in D["okna"]["wskazowki"].values():
             for r in reg:
                 wszystkie.append(r["napis"])
+        for kadr in D["przelot"]["kadry"]:
+            wszystkie += [kadr["nazwa"], kadr["napis"]]
+            self.assertLessEqual(len(kadr["napis"]), 42, "podpis budynku na telefonie: " + kadr["napis"])
         for s in wszystkie:
             self.assertRegex(s, r"^[A-Za-z0-9 !?.,'%/+-]+$", s)
             self.assertLessEqual(len(s), 72, s)
-        for k in D["kroki"][:D["widoczne"]]:
+        for k in D["kroki"][:-2]:
             self.assertIn(k, T["cel"])
             self.assertLessEqual(len(T["cel"][k]), 26, "linijka celu na telefonie: " + T["cel"][k])
 
@@ -132,6 +146,9 @@ class TestDanych(unittest.TestCase):
             if c.get("znacznik"):
                 self.assertIn("stoisko", c, k)
                 self.assertIn("kier", c, k)
+        for kadr in D["przelot"]["kadry"]:
+            self.assertEqual(len(kadr["stoisko"]), 3, kadr["nazwa"])
+            self.assertEqual(len(kadr["kier"]), 3, kadr["nazwa"])
         dane_py = bez_komentarzy(czytaj(PAKIET, "dane.py").replace("#", "--"))
         ust = bez_napisow(dane_py.split("USTAWIENIA = {", 1)[1].split("\n}\n", 1)[0])
         m = re.search(r"\b(9\d\d|1\d\d\d)\.\d", ust)  # współrzędne miasteczka i lasu (X 900–1999)
@@ -168,7 +185,7 @@ class TestLuau(unittest.TestCase):
         los = random.Random(14)
         for _ in range(200):
             krok = los.choice(D["kroki"] + ["x", None])
-            zd = los.choice(["wygrana", "wykucie", "ulepszenie", "pominiety", "sakwa", "plansza", "drzewko", "pozegnanie", None])
+            zd = los.choice(["wygrana", "wykucie", "wyklucie", "brama_otwarta", "pominiety", "plansza", "drzewko", "pozegnanie", None])
             w = self.wolaj("nastepny", D, krok, zd)
             self.assertEqual(w[0] if w else None, LP.nastepny(D, krok, zd), (krok, zd))
             war = {"sukces": los.choice([":ok:", None]), "ponow": los.choice([":pudlo:", None])}
@@ -211,6 +228,44 @@ class TestLuau(unittest.TestCase):
                          [True, "od_nowa"])
 
 
+    def test_2f_trasa_biegu_za_krolem(self):
+        """v3: kot biegnie osią Bramy Leśnej (między filarami, przez bramę z pni i furtkę płotu), a poza nią prosto;
+        lustro = Luau."""
+        B = D["bieg"]
+        os_ = [100.0, -50.0]  # marker bramy w układzie próby
+        konce = sorted(os_[0] + x for o in B["osie"] for x in o)
+        self.assertEqual(konce, [os_[0] + x for o in B["osie"] for x in o], "odcinki osi rosnąco i rozłącznie")
+        x1, x2 = konce[0], konce[-1]
+        los = random.Random(33)
+        for _ in range(150):
+            a = [los.uniform(0, 300), los.uniform(-120, 20)]
+            b = [los.uniform(0, 300), los.uniform(-120, 20)]
+            p = LP.trasa_biegu(B, los.choice([os_, os_, os_, False]), a, b)
+            self.assertEqual(p[-1], b)
+            self.assertLessEqual(len(p), 2 * len(B["osie"]) + 1)
+            # punkty osi idą po kolei w stronę celu i nie wychodzą poza start i cel
+            s = 1 if b[0] >= a[0] else -1
+            xs = [q[0] * s for q in p[:-1]]
+            self.assertEqual(xs, sorted(xs))
+            self.assertTrue(all(a[0] * s - 1e-9 <= x <= b[0] * s + 1e-9 for x in xs), (a, b, p))
+            w = self.wolaj("trasaBiegu", B, os_, a, b)
+            p = LP.trasa_biegu(B, os_, a, b)
+            self.assertEqual([[round(x, 6) for x in q] for q in LM.z_luau(w[0])], [[round(x, 6) for x in q] for q in p])
+        for _ in range(60):
+            # z miasteczka do Lasu i z powrotem: cały odcinek przy bramie na osi
+            a = [los.uniform(x1 - 60, x1 - 1), los.uniform(-90, -10)]
+            b = [los.uniform(x2 + 1, x2 + 90), los.uniform(-90, -10)]
+            for skad, dokad in ((a, b), (b, a)):
+                p = LP.trasa_biegu(B, os_, skad, dokad)
+                self.assertEqual([q[1] for q in p[:-1]], [os_[1]] * len(konce), p)
+                self.assertEqual(sorted(q[0] for q in p[:-1]), konce, p)
+                w = self.wolaj("trasaBiegu", B, os_, skad, dokad)
+                lua = LM.z_luau(w[0])
+                self.assertEqual([[round(x, 6) for x in q] for q in lua], [[round(x, 6) for x in q] for q in p])
+        # obie strony po tej samej stronie bramy → prosto
+        self.assertEqual(LP.trasa_biegu(B, os_, [10.0, 0.0], [60.0, -80.0]), [[60.0, -80.0]])
+        self.assertEqual(LP.trasa_biegu(B, os_, [x2 + 30, 0.0], [x2 + 5, -80.0]), [[x2 + 5, -80.0]])
+
     def test_2e_zabezpieczenie_kazdy_krok_konczy_sie_sam(self):
         """D-282: gracz, który nic nie robi, i tak przechodzi cały poradnik (każdy krok ma limit, czas zapisany
         w profilu przeżywa ponowne wejście, nowy krok liczy od zera)."""
@@ -241,7 +296,7 @@ class TestLuau(unittest.TestCase):
         for k, v in S["limity"].items():
             self.assertIn(k, D["przejscia"])
             self.assertGreaterEqual(v, S["limit_s"])
-        self.assertEqual(S["akcje"], {"kowal": "bron", "bizuteria": "sztuka", "jajko": "jajko"})
+        self.assertEqual(S["akcje"], {"kowal": "bron", "jajko": "jajko"})
         self.assertLess(S["zapis_s"], S["limit_s"] / 4)
         # Luau: to samo co lustro dla losowych czasów
         los = random.Random(282)
@@ -254,7 +309,7 @@ class TestLuau(unittest.TestCase):
 
 # ====================================================================================== 3. źródła
 class TestZrodel(unittest.TestCase):
-    PLIKI = ("DanePoradnika.luau", "LogikaPoradnika.luau", SERWER, KLIENT)
+    PLIKI = ("DanePoradnika.luau", "LogikaPoradnika.luau", SERWER, KLIENT, PROWADZENIE)
 
     def test_3a_parsuja_sie(self):
         if LM is None:
@@ -277,7 +332,7 @@ class TestZrodel(unittest.TestCase):
             self.assertNotRegex(kod, r"(?<![\w.:])(wait|spawn|delay)\(", plik)
 
     def test_3c_bez_liczb_swiata_i_numerow_kont(self):
-        for plik in (SERWER, KLIENT, "LogikaPoradnika.luau"):
+        for plik in (SERWER, KLIENT, PROWADZENIE, "LogikaPoradnika.luau"):
             kod = bez_napisow(bez_komentarzy(czytaj(ZR, plik)))
             for m in re.finditer(r"(?<![\w.])(\d+\.?\d*)(?![\w.])", kod):
                 self.assertLess(float(m.group(1)), 1000.0, "%s: liczba %s" % (plik, m.group(1)))
@@ -302,6 +357,49 @@ class TestZrodel(unittest.TestCase):
         self.assertNotRegex(k, r"\bb\.(Visible|Position|Size|Text|Image)\s*=[^=]")
         for z in set(re.findall(r'FireServer\("(\w+)"', k)):
             self.assertIn(z, ("gotowy", "plansza", "pozegnanie", "skok"), z)
+
+    def test_3h_prowadzenie_oddaje_sterowanie_i_kamere(self):
+        """v3: moduł biegu działa tylko u gracza, niczego nie wysyła, a sterowanie, kamerę i prędkość oddaje w każdym wyjściu."""
+        p = bez_komentarzy(czytaj(ZR, PROWADZENIE))
+        k = bez_komentarzy(czytaj(ZR, KLIENT))
+        for z in ("FireServer", "InvokeServer", "SetAttribute", "Teleport", "PivotTo"):
+            self.assertNotIn(z, p, z)
+        for f in set(re.findall(r"Prowadzenie\.(\w+)\(", k)) | {"bieg", "przelot", "podejdz", "samKrol"}:
+            self.assertIn("function M.%s(" % f, p, f)
+            self.assertRegex(k, r"Prowadzenie\.%s\b" % f, f)
+        bieg = p.split("function M.bieg(", 1)[1].split("\nend\n", 1)[0]
+        self.assertEqual(bieg.count("M.zajmij()"), 1)
+        po = bieg[bieg.index("stan.koniec = true"):]
+        for z in ("oddaj()", "kamera.utnij()", "kamera.koniec()", "hum.WalkSpeed = predkosc"):
+            self.assertIn(z, po, z)
+        przelot = p.split("function M.przelot(", 1)[1].split("\nend\n", 1)[0]
+        po = przelot[przelot.index("if not ok then"):]
+        for z in ("oddaj()", "UnbindFromRenderStep", "pokazEkrany()", "Enum.CameraType.Custom", "o.zaslon(1"):
+            self.assertIn(z, po, z)
+        ekrany = p.split("function M.schowajEkrany(", 1)[1].split("\nend\n", 1)[0]
+        self.assertIn("g.Enabled = true", ekrany)
+        # ekran, który jego skrypt sam włącza (AUTO), zostaje schowany do końca biegu, a potem nikt go już nie pilnuje
+        self.assertIn(":Disconnect()", ekrany.split("return function()", 1)[1])
+        for z in ("}, D.pilnowane_ekrany)", "if k.model.Parent ~= gdzie then", "k.model:Destroy()"):
+            self.assertIn(z, k, z)
+        klienci = "".join(czytaj(REPO, "src", "client", n) for n in os.listdir(os.path.join(REPO, "src", "client")) if n.endswith(".luau"))
+        for n in D["pilnowane_ekrany"]:
+            self.assertRegex(klienci, r'\.Name = "%s"|Name = "%s"' % (n, n), n)
+        # bieg w kliencie: ekrany gry i pasy wracają zawsze po biegu (także po błędzie), a HUD dopiero po walce albo scence
+        pr = k.split("local function prowadz()", 1)[1].split("\nend\n", 1)[0]
+        po = pr[pr.index("pcall(Prowadzenie.bieg, o)"):]
+        for z in ("wysunPasy(false)", "pokazEkrany()", "while ekran(W.ekran)", "prowadzi = nil"):
+            self.assertIn(z, po, z)
+        # karta wyniku (NEW!, OK) liczy się jak otwarte okno — król czeka, aż gracz ją zamknie; nazwy z okna kuźni
+        self.assertIn("or kartaWyniku(g)", k)
+        kuznia = czytaj(REPO, "src", "client", "OknoKuzniClient.client.luau")
+        karta = czytaj(REPO, "src", "client", "OknaLosowania.luau")
+        self.assertIn('local scena = new("Frame", { Name = "%s"' % D["okna"]["warstwa_karty"], kuznia)
+        self.assertIn('M.zielonyGuzik(card, "OK", { Name = "%s"' % D["okna"]["guzik_karty"], karta)
+        # bieg nie rusza w scence, przy oknie ani w walce; w walce i przy wyborze klasy od razu się kończy
+        self.assertIn("if biegCzeka and spokoj() then prowadz else pilnujPostoju", k)
+        for z in ("ekran(W.ekran) ~= nil", 'ekran("ClassSelect") ~= nil', "FindFirstChild(D.brama.kino) ~= nil"):
+            self.assertIn(z, k.split("przerwij = function()", 2)[2].split("end,", 1)[0], z)
 
     def test_3f_bez_skip_tutorial(self):
         """D-282: przycisku SKIP i okna potwierdzenia nie ma, klient nie wysyła "pomin", serwer go nie przyjmuje;
@@ -333,7 +431,7 @@ class TestZrodel(unittest.TestCase):
         self.assertIn("L.czySamo(D, w.st.krok, w.st.sek)", s)
         self.assertIn("w.st.sek = 0", s.split("local function ustawKrok", 1)[1].split("\nend\n", 1)[0])
         # dar najwyżej raz: flaga w profilu zapisana przed wywołaniem cudzego sygnału
-        for akcja, flaga in (("sztuka", "sztuka"), ("jajko", "jajko")):
+        for akcja, flaga in (("jajko", "jajko"),):
             cialo = s.split("function SAMO.%s(" % akcja, 1)[1].split("\nend\n", 1)[0]
             self.assertLess(cialo.index("w.st.dary.%s = true" % flaga), cialo.index("wolaj(f"), akcja)
         # Karol 17.12.2026: zagroda bez planszy kart — kursor w oknie petów (D.pokaz), znak „!” zamiast strzałki nad
@@ -352,7 +450,8 @@ class TestZrodel(unittest.TestCase):
         self.assertEqual(D["etapy"]["zagroda"]["koniec"]["zdarzenie"], "plansza")
         self.assertIn('zdarzenia:FireServer("plansza")', k)
         self.assertIn('Highlight', k)
-        self.assertIn("slime", D["teksty"]["znak_obrys"])
+        # v3: obwódkę dostaje cel każdej walki poradnika
+        self.assertEqual(D["teksty"]["znak_obrys"], [x for x in D["kroki"][:-1] if D["etapy"][x]["koniec"]["rodzaj"] == "walka"])
         self.assertIn("krol", D["teksty"]["znak_bez"])
         self.assertEqual(D["teksty"]["znak"], "!")
         self.assertNotIn("Strzalka", k.split("local znacznik = ", 1)[1].split("local function iskry", 1)[0])
@@ -376,7 +475,6 @@ class TestStykow(unittest.TestCase):
     def test_4a_wydatki_krokow_to_wydatki_innych_pakietow(self):
         stan = czytaj(REPO, "swiat", "stan_gracza", "zrodla", "DaneStanu.luau")
         kuz = czytaj(REPO, "swiat", "kuznia", "zrodla", "DaneKuzni.luau")
-        biz = czytaj(REPO, "swiat", "bizuteria", "zrodla", "DaneBizuterii.luau")
         pety = czytaj(REPO, "swiat", "pety_proba", "zrodla", "SerwerPetow.server.luau")
         for k, e in D["etapy"].items():
             self.assertNotIn("bon", e, k)  # D-292: nic za darmo
@@ -385,9 +483,6 @@ class TestStykow(unittest.TestCase):
                 continue
             self.assertIn('"%s"' % b["zrodlo"], stan, k)
         self.assertIn('celWykucia = "wykucie"', kuz)
-        self.assertIn('celZaklecia = "zaklecie"', kuz)
-        self.assertIn('celWydatku = "ulepszenie"', kuz)
-        self.assertIn('celWydatku = "sakwa"', biz)
         self.assertIn("zrodlo = D.kontener, cel = j.id", pety)
         self.assertIn('"Poradnik"', stan)  # dar Diamentów: źródło nagród stanu gracza
         ss = czytaj(REPO, "swiat", "stan_gracza", "zrodla", "SerwerStanu.server.luau")
@@ -405,19 +500,14 @@ class TestStykow(unittest.TestCase):
     def test_4a2_rybki_na_start_to_ceny_krokow(self):
         # D-292 (Karol 16.12: „Gracz dostaje na start tyle Rybek, ile wymagają kroki poradnika”) — ceny pierwszej krainy
         kuz = json.loads(czytaj(REPO, "swiat", "kuznia", "ustawienia.json"))
-        biz = json.loads(czytaj(REPO, "swiat", "bizuteria", "ustawienia.json"))
         pet = json.loads(czytaj(REPO, "swiat", "pety_proba", "ustawienia.json"))
         R = D["rybki"]
         N = R["na_start"]
         self.assertEqual(N["kowal"], kuz["koszty"]["wykucie"]["las"])
-        self.assertEqual(N["mag"], kuz["koszty"]["zaklecie"]["las"])
-        self.assertEqual(N["ulepszenie"], R["proby_ulepszenia"] * kuz["oceny"]["kosztRolki"]["las"])
-        self.assertEqual(N["bizuteria"], biz["krainy"][D["etapy"]["bizuteria"]["wydatek"]["maks_sakwa"]]["cena"])
+        self.assertEqual(set(N), {k for k, e in D["etapy"].items() if e.get("wydatek")}, "Rybki tylko na kroki poradnika")
         jajko = [j for j in pet["jajka"] if j["id"] == D["etapy"]["jajko"]["wydatek"]["cel"]][0]
         self.assertEqual(jajko["cena"]["tryb"], "stala")
         self.assertEqual(N["jajko"], jajko["cena"]["stala"])
-        self.assertEqual(N["mistrz"], 0)  # pierwszy rzut darmowy z zasad mistrza gier (DARMOWY_CO), nie poradnika
-        self.assertIn("DARMOWY_CO", czytaj(REPO, "src", "server", "MistrzGier.server.luau"))
         # każdy krok z wydatkiem ma swoją pozycję w Rybkach na start
         for k, e in D["etapy"].items():
             if e.get("wydatek"):
@@ -453,16 +543,14 @@ class TestStykow(unittest.TestCase):
         self.assertIn('gracz:GetAttribute("%s") == true' % D["atrybuty"]["trwa"], q)
         self.assertIn("or wPoradniku(gracz) then", q)
         self.assertIn("elseif wPoradniku(gracz) then", q)
-        self.assertNotIn("CLAIM", [r["szukaj"].get("tekst") for r in D["okna"]["wskazowki"]["karczmarz"]])
 
     def test_4b_atrybuty_kontenerow_i_sygnaly(self):
         kuz = czytaj(REPO, "swiat", "kuznia", "zrodla", "SerwerKuzni.server.luau")
-        biz = czytaj(REPO, "swiat", "bizuteria", "zrodla", "SerwerBizuterii.server.luau")
         for e in D["etapy"].values():
             k = e["koniec"]
             if k["rodzaj"] == "atrybut_kontenera":
-                zrodlo = kuz if k["kontener"] == "Kuznia" else biz
-                self.assertIn('SetAttribute("%s", string.format("%%s:' % k["atrybut"], zrodlo, k["atrybut"])
+                self.assertEqual(k["kontener"], "Kuznia")
+                self.assertIn('SetAttribute("%s", string.format("%%s:' % k["atrybut"], kuz, k["atrybut"])
         # D-280: wydawalny sygnał kuźni (plik Pawła) zamiast haczyków testowych
         self.assertIn('sygnalPoradnika.Name = "%s"' % D["kuznia"]["sygnal"], kuz)
         for pol in ('polecenie == "stan"', 'polecenie == "dar"', 'polecenie == "%s"' % D["samo"]["kuznia"]):
@@ -472,17 +560,11 @@ class TestStykow(unittest.TestCase):
         for kawalek in ("GetAttribute(ATR_PORADNIKA) ~= true", "bezBroniWReku(gracz, st)", "juz = true",
                         "zalozSamo(gracz, st, e.uid)", "pcall(wykuj, gracz, st, kraina, SLOT_BRONI, wsad, nil)", "zwolnij(gracz, st)"):
             self.assertIn(kawalek, bron, kawalek)
-        # biżuteria i pety: wydawalne haczyki gry (nie testowe) z tymi poleceniami
+        # pety: wydawalny haczyk gry (nie testowy) z tymi poleceniami
         P = json.loads(czytaj(REPO, "tools", "publikacja_bc.json"))
         wpisy = {p["pakiet"]: p for p in P["pakiety"]}
-        self.assertIn("Sygnaly/%s" % D["bizuteria"]["dar"], wpisy["bizuteria"]["haczyki_gry"])
-        self.assertNotIn("Sygnaly/%s" % D["bizuteria"]["dar"], wpisy["bizuteria"]["haczyki_testowe"])
         self.assertIn("Sygnaly/%s" % D["pety"]["sygnal"], wpisy["pety_proba"]["haczyki_gry"])
         self.assertNotIn("Sygnaly/%s" % D["pety"]["sygnal"], wpisy["pety_proba"]["haczyki_testowe"])
-        biz = czytaj(REPO, "swiat", "bizuteria", "zrodla", "SerwerBizuterii.server.luau")
-        self.assertIn('if polecenie ~= "sztuka" then', biz)
-        dbiz = czytaj(REPO, "swiat", "bizuteria", "zrodla", "DaneBizuterii.luau")
-        self.assertIn('rzadkosc = "%s"' % D["samo"]["sztuka"]["rzadkosc"], dbiz)
         pety = czytaj(REPO, "swiat", "pety_proba", "zrodla", "SerwerPetow.server.luau")
         self.assertIn('if polecenie == "%s" then' % D["pety"]["kup"], pety)
         self.assertIn('"%s"' % D["etapy"]["jajko"]["wydatek"]["cel"], czytaj(REPO, "swiat", "pety_proba", "zrodla", "DanePetow.luau")
@@ -492,8 +574,6 @@ class TestStykow(unittest.TestCase):
         serw = bez_komentarzy(czytaj(ZR, SERWER))
         for h in ("daj_skladniki", "daj_tokeny", "wykuj_ziarno", '"zaloz"'):
             self.assertNotIn(h, serw, h)
-        self.assertIn(":%s:" % "ok", D["etapy"]["ulepszenie"]["koniec"]["sukces"])
-        self.assertIn('if sukces then "ok" else "pudlo"', kuz)
         brama = czytaj(REPO, "swiat", "brama_klodka", "dane.py")
         self.assertIn('"atrybut_gracza": "%s"' % D["atrybuty"]["brama_od_nowa"], brama)
         wsk = json.loads(czytaj(REPO, "swiat", "wskazowki_gry", "ustawienia.json"))
@@ -524,23 +604,57 @@ class TestStykow(unittest.TestCase):
         kl = czytaj(ZR, "KlientPoradnika.client.luau")
         self.assertIn('R.warunek == "wezel_nie_kupiony"', kl)
         self.assertIn("elseif S.wezel then", kl)
-        # druga runda 14.12: questy (pakiet profilu), mistrz gier (atrybut pionka, darmowy rzut),
-        # pierwsza broń (haczyki kuźni), łup kowala wstrzymany na czas poradnika
-        kq = D["etapy"]["karczmarz"]["koniec"]
-        q = czytaj(REPO, "src", "server", "Questy.server.luau")
-        self.assertIn('local PAKIET = "%s"' % kq["pakiet"], q)
-        for pole in kq["pola"]:
-            self.assertIn("%s = " % pole, q, pole)
-        mg = czytaj(REPO, "src", "server", "MistrzGier.server.luau")
-        self.assertIn('SetAttribute("%s"' % D["etapy"]["mistrz"]["koniec"]["atrybut"], mg)
-        # Karol 27.12.2026: rzut tylko darmowy (co 15 min), a w kroku „mistrz” zawsze dostępny — bez opłaty w żadnej walucie
-        self.assertNotIn("WydajZloto", mg)
-        self.assertIn('GetAttribute("%s") == "mistrz"' % D["atrybuty"]["krok"], mg)
+        # druga runda 14.12: pierwsza broń (haczyki kuźni), łup kowala wstrzymany na czas poradnika
         self.assertIn('D.kuznia.sygnal', serw)
         kow = json.loads(czytaj(REPO, "swiat", "kowal_proba", "ustawienia.json"))
         self.assertEqual(kow["lup"]["wstrzymanie_atrybut"], D["atrybuty"]["trwa"])
         self.assertEqual({k: v for k, v in kow["podstawowe"].items() if not k.startswith("_")},
                          {"wojownik": [], "zwiadowca": [], "mag": []}, "start bez przedmiotów (Karol 14.12)")
+
+    def test_4d_brama_oddaje_krola_a_las_nie_przerywa_biegu(self):
+        """v3: w poradniku scenka bramy jest krótka i zostawia króla poradnikowi, przelot Lasu liczy się jako obejrzany,
+        a lejek wejścia (Creator Hub) zna każdy krok."""
+        br = json.loads(subprocess.run([sys.executable, "-B", "-c",
+                                        "import sys, json; sys.path.insert(0, sys.argv[1]); import dane; print(json.dumps(dane.USTAWIENIA))",
+                                        os.path.join(REPO, "swiat", "brama_klodka")], capture_output=True).stdout)
+        self.assertEqual(br["poradnik"], {"trwa": D["atrybuty"]["trwa"], "oddany": D["brama"]["oddany"]})
+        sc = br["scena"]
+        self.assertGreaterEqual(sc["kontynuacja"]["koniec_krotka"], max(sc["wrota"][1], sc["znikanie"][1]),
+                                "krótka scenka kończy się z otwartymi wrotami i bez szczątków na ziemi")
+        kb = bez_komentarzy(czytaj(REPO, "swiat", "brama_klodka", "zrodla", "KlientBramy.client.luau"))
+        kb = kb.split("local function scenkaKrola()", 1)[1]
+        self.assertLess(kb.index("kontener:SetAttribute(D.poradnik.oddany, stan.krol.cf)"), kb.index("KR.usun(stan.krol)\n\t\tstan.krol = nil"),
+                        "nowy król staje, zanim zniknie stary")
+        k = bez_komentarzy(czytaj(ZR, KLIENT))
+        self.assertIn("GetAttributeChangedSignal(D.brama.oddany)", k)
+        cs = bez_komentarzy(czytaj(REPO, "swiat", "cutscenka_biomu", "zrodla", "SerwerCutscenki.server.luau"))
+        self.assertIn('if gracz:GetAttribute("%s") == true then' % D["atrybuty"]["trwa"], cs)
+        tel = bez_komentarzy(czytaj(REPO, "src", "server", "TelemetriaStart.server.luau"))
+        mapa = dict(re.findall(r"(\w+) = (\d+)", tel.split("local PO_SAMOUCZKU", 1)[1].split("}", 2)[1]))
+        self.assertEqual(set(mapa), set(D["kroki"][1:]), "lejek zna dokładnie kroki poradnika po królu")
+        nry = [int(mapa[x]) for x in D["kroki"][1:]]
+        self.assertEqual(nry, sorted(set(nry)))
+        # pokonany potwór jest przez chwilę schowany — poradnik czyta ten sam atrybut co pakiet potworów
+        self.assertIn('S.ATRYBUT_POKONANY = "%s"' % D["walka"]["pokonany"], czytaj(REPO, "swiat", "las_potwory", "zrodla", "Stale.luau"))
+
+    def test_4e_walki_poradnika_maja_dobry_przebieg(self):
+        """v3: w krokach z walką serwer potworów wybiera jeden z kilku przebiegów (Stale.WALKI_PORADNIKA): pierwsza walka
+        spokojna, druga krótsza; poza tymi krokami, ze Strażnikiem i w AUTO — jeden rzut."""
+        st = czytaj(REPO, "swiat", "las_potwory", "zrodla", "Stale.luau")
+        blok = st.split("S.WALKI_PORADNIKA = {", 1)[1].split("\n}", 1)[0]
+        walki = {k: (int(n), float(c), float(z)) for k, n, c, z in
+                 re.findall(r"(\w+) = \{ proby = (\d+), czas = ([\d.]+), zycie = ([\d.]+) \}", blok)}
+        self.assertEqual(set(walki), {k for k, e in D["etapy"].items() if e.get("koniec", {}).get("rodzaj") == "walka"}, "każda walka poradnika i nic więcej")
+        self.assertLess(walki["slime2"][1], walki["slime"][1], "druga walka krótsza")
+        for k, (n, _c, z) in walki.items():
+            self.assertTrue(2 <= n <= 20 and 0.3 <= z <= 0.9, k)
+        self.assertIn('S.ATRYBUT_PORADNIKA = "%s"' % D["atrybuty"]["trwa"], st)
+        self.assertIn('S.ATRYBUT_KROKU_PORADNIKA = "%s"' % D["atrybuty"]["krok"], st)
+        sp = bez_komentarzy(czytaj(REPO, "swiat", "las_potwory", "zrodla", "SerwerPotworow.server.luau"))
+        plan = sp.split("local function planPoradnika(", 1)[1].split("\nend\n", 1)[0]
+        self.assertIn("if auto or p.strefa.d.straznik == true or gracz:GetAttribute(Stale.ATRYBUT_PORADNIKA) ~= true then", plan)
+        self.assertIn("for _ = 1, if plan then plan.proby else 1 do", sp)
+        self.assertEqual(sp.count("Silnik.symuluj("), 1, "jedno miejsce liczenia walki")
 
     def test_4c_okna_pawla_maja_te_nazwy_i_napisy(self):
         src = {n: czytaj(REPO, "src", "client", n) for n in ("OknoKuzniClient.client.luau", "OknoUlepszania.luau",

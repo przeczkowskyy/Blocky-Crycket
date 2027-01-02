@@ -1,11 +1,11 @@
 # -*- coding: utf-8 -*-
-"""Lustro w Pythonie czystej logiki zrodla/LogikaPoradnika.luau (poradnik v2 — przebieg Karola z 14.12.2026).
+"""Lustro w Pythonie czystej logiki zrodla/LogikaPoradnika.luau (poradnik v3 — film i prowadzenie za rękę, Karol 2.01.2027).
 
-Poradnik to łańcuch kroków (D["kroki"]): krol → slime → kowal → ulepszenie → mag → bizuteria → jajko → zagroda →
-drzewko → karczmarz → mistrz → koniec → gotowe (karczmarz i mistrz gier — druga runda 14.12.2026). Każdy krok opisuje ta sama struktura D["etapy"] (cel, wydatek, dar, warunek końca, rada). Krok
-zmienia tylko zdarzenie z tabeli D["przejscia"]; zdarzenie spoza tabeli nic nie zmienia. W profilu gracza leży wpis `pakiety.poradnik = {v, krok, koniec}`
-(Sygnaly/DanePakietu pakietu StanGracza). Przypadki wzorcowe liczy to lustro; serwer przy starcie i test offline
-sprawdzają, że LogikaPoradnika.luau daje to samo.
+Poradnik to łańcuch kroków (D["kroki"]): krol → slime → kowal → slime2 → jajko → zagroda → drzewko → koniec → gotowe.
+Każdy krok opisuje ta sama struktura D["etapy"] (cel, wydatek, dar, warunek końca, rada). Krok zmienia tylko zdarzenie
+z tabeli D["przejscia"]; zdarzenie spoza tabeli nic nie zmienia. W profilu gracza leży wpis `pakiety.poradnik = {v, krok,
+koniec…}` (Sygnaly/DanePakietu pakietu StanGracza); krok z łańcucha v2, którego już nie ma, zamienia tabela D["dawne"].
+Przypadki wzorcowe liczy to lustro; serwer przy starcie i test offline sprawdzają, że LogikaPoradnika.luau daje to samo.
 
 Kto dostaje poradnik (od 15.12.2026, D-280 — poradnik do wydania): każdy nowy gracz. Nie dostaje go: gracz w próbie gry
 ze znacznikiem próby (chyba że próba poradnika sama to zezwoli), gracz, który poradnik ukończył albo pominął (SKIP
@@ -55,7 +55,8 @@ def _flagi(t):
 def z_profilu(D, wpis):
     """Wpis profilu → stan {krok, koniec, pominiety, dary, sek, samo}. Brak wpisu, śmieci i nieznany krok = pierwszy krok;
     koniec albo pominięcie ⇒ krok „gotowe”. dary i samo: tylko klucze z wartością true (dar dany raz na profil; kroki
-    zakończone przez ciche zabezpieczenie, D-282). sek: sekundy czasu w grze w bieżącym kroku (liczba ≥ 0, w dół)."""
+    zakończone przez ciche zabezpieczenie, D-282). sek: sekundy czasu w grze w bieżącym kroku (liczba ≥ 0, w dół).
+    Krok z poradnika v2, którego w łańcuchu już nie ma → odpowiednik z D["dawne"] (licznik czasu kroku od zera)."""
     kroki = D["kroki"]
     st = {"krok": kroki[0], "koniec": False, "pominiety": False, "dary": {}, "sek": 0, "samo": {}}
     if not isinstance(wpis, dict):
@@ -72,6 +73,8 @@ def z_profilu(D, wpis):
     k = wpis.get("krok")
     if isinstance(k, str) and k in kroki:
         st["krok"] = k
+    elif isinstance(k, str) and isinstance(D["dawne"].get(k), str):
+        st["krok"], st["sek"] = D["dawne"][k], 0
     return st
 
 
@@ -120,11 +123,9 @@ def nastepny(D, krok, zdarzenie):
 
 
 def numer(D, krok):
-    """Numer kroku widoczny dla gracza (1…D["widoczne"]); kroki poza listą widocznych → 0."""
-    for i, k in enumerate(D["kroki"][:D["widoczne"]]):
-        if k == krok:
-            return i + 1
-    return 0
+    """Numer kroku widoczny dla gracza (1…D["widoczne"], tabela D["numery"]); kroki bez numeru → 0."""
+    n = D["numery"].get(krok) if isinstance(krok, str) else None
+    return n if _liczba(n) else 0
 
 
 def wydatek(D, krok):
@@ -213,6 +214,34 @@ def wezly_kupione(war, poziomy, klasowa):
     return True
 
 
+def trasa_biegu(B, os, skad, dokad):
+    """Trasa biegu za królem (v3) w rzucie z góry: punkty [x, z] po punkcie startu. os = [x, z] markera Bramy Leśnej (albo
+    nie-lista = prosto). B["osie"]: odcinki [od, do] studów od markera, na których biegnie się osią bramy (między filarami
+    i przez bramę z pni, potem przez furtkę płotu na polanie). Na oś schodzi się i z niej zbacza po skosie, a poza tymi
+    odcinkami biegnie się prosto."""
+    if not isinstance(os, list):
+        return [dokad]
+    s = 1 if dokad[0] >= skad[0] else -1
+    n, P = len(B["osie"]), []
+    for i in range(n):
+        o = B["osie"][i if s > 0 else n - 1 - i]
+        pocz, kon = os[0] + (o[0] if s > 0 else o[1]), os[0] + (o[1] if s > 0 else o[0])
+        if (skad[0] - kon) * s < 0 and (dokad[0] - pocz) * s > 0:
+            if (skad[0] - pocz) * s < 0:
+                P.append([pocz, os[1]])
+            else:  # start w środku odcinka: po skosie na oś
+                wej = skad[0] + s * abs(skad[1] - os[1])
+                if (wej - kon) * s < 0 and (wej - dokad[0]) * s < 0:
+                    P.append([wej, os[1]])
+            if (dokad[0] - kon) * s > 0:
+                P.append([kon, os[1]])
+            else:  # cel w środku odcinka: po skosie z osi
+                wyj = dokad[0] - s * abs(dokad[1] - os[1])
+                if (wyj - (P[-1][0] if P else skad[0])) * s > 0:
+                    P.append([wyj, os[1]])
+    return P + [dokad]
+
+
 def przypadki(D):
     """Przypadki wzorcowe: {f, a: [argumenty po D], w: wynik}. None w wyniku → False (jak u innych pakietów)."""
     def nil(v):
@@ -238,7 +267,10 @@ def przypadki(D):
     dodaj("czyUruchomic", ["x"], czy_uruchomic(D, "x"))
     for wpis in (None, {}, {"krok": "kowal"}, {"krok": "nie_ma"}, {"krok": 5}, {"krok": "mag", "koniec": True}, "x",
                  {"krok": "gotowe"}, {"krok": "jajko", "pominiety": True}, {"krok": "slime", "dary": {"skladniki": True, "x": 1}},
-                 {"krok": "mag", "dary": "x"}, {"koniec": True, "dary": {"gemy": True}},
+                 {"krok": "slime2", "dary": "x"}, {"koniec": True, "dary": {"gemy": True}},
+                 # zapisy z połowy poradnika v2 (13 kroków) → najbliższy krok v3, czas kroku od zera
+                 {"v": 3, "krok": "ulepszenie", "sek": 200, "dary": {"rybki": True}}, {"v": 3, "krok": "mag", "sek": 12},
+                 {"v": 3, "krok": "bizuteria"}, {"v": 3, "krok": "karczmarz", "dary": {"gemy": True}}, {"v": 3, "krok": "mistrz"},
                  {"krok": "kowal", "sek": 125.7, "samo": {"krol": True, "slime": 1}}, {"krok": "kowal", "sek": -4},
                  {"krok": "kowal", "sek": "9", "samo": "x"}, {"krok": "jajko", "koniec": True, "sek": 40, "samo": {"kowal": True}}):
         dodaj("zProfilu", [wpis], z_profilu(D, wpis))
@@ -246,9 +278,9 @@ def przypadki(D):
                {"krok": "kowal", "koniec": False, "dary": {"skladniki": True, "x": False}},
                {"krok": "gotowe", "koniec": True, "pominiety": True, "dary": {}},
                {"krok": "kowal", "koniec": False, "sek": 61.9, "samo": {"slime": True, "x": False}},
-               {"krok": "mag", "koniec": False, "sek": -1}):
+               {"krok": "slime2", "koniec": False, "sek": -1}):
         dodaj("doProfilu", [st], do_profilu(D, st))
-    for st in ({"krok": "mag", "koniec": False, "pominiety": False, "dary": {"skladniki": True}},
+    for st in ({"krok": "slime2", "koniec": False, "pominiety": False, "dary": {"skladniki": True}},
                {"krok": "gotowe", "koniec": True, "pominiety": False, "dary": {}}, {"krok": "krol", "koniec": False},
                {"krok": "jajko", "koniec": False, "dary": {}, "sek": 70, "samo": {"kowal": True}}):
         dodaj("pomin", [st], pomin(D, st))
@@ -256,14 +288,14 @@ def przypadki(D):
         dodaj("limitKroku", [krok], limit_kroku(D, krok))
     lim = D["samo"]["limit_s"]
     for krok, sek in (("kowal", 0), ("kowal", lim - 1), ("kowal", lim), ("kowal", lim + 500), ("slime", lim),
-                      ("slime", D["samo"]["limity"]["slime"]), ("gotowe", 99999), ("nie_ma", 99999), ("kowal", None),
+                      ("slime", D["samo"]["limity"]["slime"]), ("slime2", lim), ("slime2", D["samo"]["limity"]["slime2"]),
+                      ("gotowe", 99999), ("nie_ma", 99999), ("kowal", None),
                       ("kowal", "999"), ("koniec", lim)):
         dodaj("czySamo", [krok, sek], czy_samo(D, krok, sek))
     for krok, z in (("krol", "brama_otwarta"), ("krol", "wygrana"), ("slime", "wygrana"), ("kowal", "wykucie"),
-                    ("kowal", "zaklecie"), ("ulepszenie", "ulepszenie"), ("ulepszenie", "pominiety"), ("mag", "zaklecie"),
-                    ("mag", "pominiety"), ("bizuteria", "sakwa"), ("jajko", "wyklucie"), ("zagroda", "plansza"),
-                    ("drzewko", "drzewko"), ("drzewko", "plansza"), ("karczmarz", "quest"), ("karczmarz", "rzut"),
-                    ("mistrz", "rzut"), ("mistrz", "quest"), ("koniec", "pozegnanie"), ("gotowe", "pozegnanie"),
+                    ("kowal", "zaklecie"), ("kowal", "wygrana"), ("slime2", "wygrana"), ("slime2", "wykucie"),
+                    ("jajko", "wyklucie"), ("jajko", "wygrana"), ("zagroda", "plansza"), ("drzewko", "drzewko"),
+                    ("drzewko", "plansza"), ("koniec", "pozegnanie"), ("gotowe", "pozegnanie"), ("mag", "zaklecie"),
                     ("nie_ma", "wygrana"), ("slime", None), ("slime", 5)):
         dodaj("nastepny", [krok, z], nastepny(D, krok, z))
     for krok in D["kroki"] + ["nie_ma"]:
@@ -274,7 +306,8 @@ def przypadki(D):
     for napis, nazwa in (("Karol:miecz:rare", "Karol"), ("Karolina:x", "Karol"), ("Karol", "Karol"), ("x", ""),
                          (None, "Karol"), ("Gracz1:jajko_lesne:ognik:0z", "Gracz1")):
         dodaj("czyje", [napis, nazwa], czyje(napis, nazwa))
-    war = D["etapy"]["ulepszenie"]["koniec"]
+    # warunki ogólne (łańcuch v3 ich nie używa, silnik kroków je zna): akcja z pudłem, podpis pakietu, zmiana bez nil
+    war = {"sukces": ":ok:", "ponow": ":pudlo:"}
     for napis, nazwa in (("Karol:u1:Strength:F>D:ok:1 rolek:0 rybek", "Karol"), ("Karol:u1:Strength:F>D:pudlo:1 rolek:0 rybek", "Karol"),
                          ("Inny:u1:Strength:F>D:ok:1 rolek:0 rybek", "Karol"), (None, "Karol")):
         dodaj("koniecZAtrybutu", [war, napis, nazwa], koniec_z_atrybutu(war, napis, nazwa))
@@ -283,12 +316,12 @@ def przypadki(D):
     for info in ({"gatunek": "lesny_slime", "wynik": "wygrana"}, {"gatunek": "lesny_slime", "wynik": "przegrana"},
                  {"gatunek": "cierniowy_wilk", "wynik": "wygrana"}, "x"):
         dodaj("wygranaSlime", [info], wygrana_slime(D, info))
-    pola = D["etapy"]["karczmarz"]["koniec"]["pola"]
+    pola = ["sledzone", "odebrane"]
     for wpis in ({"sledzone": ["d_walki", "d_jajka"], "odebrane": {"d_drzewko": True, "x": False}},
                  {"sledzone": ["d_jajka", "d_walki"], "odebrane": {"d_drzewko": True}}, {"sledzone": []}, {}, "x", None,
                  {"sledzone": ["d_kostka", 5], "odebrane": []}):
         dodaj("podpisPakietu", [wpis, pola], podpis_pakietu(wpis, pola))
-    war = D["etapy"]["mistrz"]["koniec"]
+    war = {"bez_nil": True}
     for przed, stara, nowa in ((None, None, 1), (None, 1, 4), (1, 4, 4), (None, 4, None), (3, 3, 9)):
         dodaj("koniecZmiany", [war, przed, stara, nowa], koniec_zmiany(war, przed, stara, nowa))
     war = D["etapy"]["drzewko"]["koniec"]
@@ -302,4 +335,12 @@ def przypadki(D):
                              ({"Player_Slot1": "1", "Player_Slash": 1}, "Player_Slash"), ({"Player_Slot1": 1}, 5), ("x", "Player_Slash")):
         dodaj("wezlyKupione", [war, poziomy, klasowa], wezly_kupione(war, poziomy, klasowa))
     dodaj("wezlyKupione", ["x", {"Player_Slot1": 1}, None], wezly_kupione("x", {"Player_Slot1": 1}, None))
+    # marker bramy w (50, 0): w prawo i w lewo przez bramę, start i cel w środku odcinka, start z boku osi, bez bramy
+    B, os = D["bieg"], [50.0, 0.0]
+    for skad, dokad in (([43.0, 0.0], [170.0, -5.0]), ([170.0, -5.0], [38.0, -21.0]), ([38.0, -21.0], [170.0, 6.0]),
+                        ([170.0, 6.0], [120.0, 20.0]), ([20.0, 4.0], [30.0, -25.0]), ([60.0, 8.0], [170.0, 0.0]),
+                        ([60.0, 8.0], [90.0, 3.0]), ([90.0, 3.0], [38.0, -21.0]), ([100.0, 9.0], [44.0, -9.0]),
+                        ([104.0, 9.0], [170.0, 0.0])):
+        dodaj("trasaBiegu", [B, os, skad, dokad], trasa_biegu(B, os, skad, dokad))
+    dodaj("trasaBiegu", [B, False, [0.0, 0.0], [90.0, 3.0]], trasa_biegu(B, False, [0.0, 0.0], [90.0, 3.0]))
     return P

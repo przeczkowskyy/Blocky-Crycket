@@ -1,0 +1,23 @@
+{
+ "id": "r-20270102-220414-374a",
+ "tytul": "Nowy poradnik: pięć kroków, kot biegnie za królem",
+ "opis_md": "**Nowy poradnik i poprawki z listy uwag graczy są gotowe w wersji roboczej. Gracze jeszcze ich nie widzą.**\n\n## Nowy poradnik (obrazy 1 i 2)\n- Pierwsza walka rusza ok. 22 sekundy po wyborze postaci. Całość z filmem otwarcia trwa 3 min 38 s.\n- Gracz sam robi pięć rzeczy: walczy, wykuwa broń, walczy drugi raz nową bronią, wykluwa i zakłada peta, odblokowuje pierwszą umiejętność.\n- Zamiast teleportów kot biegnie za królem. Ekran nie gaśnie między krokami.\n- Na końcu krótki przelot przez miasto pokazuje kowala, maga, portal, mistrza gier i karczmarza.\n- W dwóch walkach poradnika serwer wybiera spokojny przebieg, a za drugim razem krótki. Dalej walki losują się tak jak dotąd.\n\n## Poprawki (obrazy 3 i 4)\n- Tablica HALL OF HONOR, zakładki ekwipunku, opisy petów przy jajku, miejsca na umiejętności, FIGHT! z mniejszymi paskami.\n- Ziemia i ściany nie migoczą: poprawione 164 miejsca w pięciu krainach i w mieście.\n- Ulepszanie jest droższe przy rzadszych rzeczach: zwykłe bez zmian, Rare ×2, Epic ×4, Legendary ×8, Unique ×12. W poradniku zostaje stara cena.\n\n## Czego jeszcze nie ma\n- Próby na prawdziwym telefonie. Sprawdzone jest na komputerze i na symulowanym telefonie.\n- Podpowiedzi przy pierwszej wizycie u maga, przy biżuterii, questach i mistrzu gier. To następny krok.\n- Film otwarcia czeka na osobną ocenę i jest wyłączony.",
+ "kto": "Claude (Karol)",
+ "czas": "2027-01-02T22:04:14+01:00",
+ "rodzaj": "pytanie",
+ "komponenty": [
+  {
+   "typ": "notatka",
+   "cel": "B&C/Gra/Poradnik v3 — film i prowadzenie za rękę (propozycja).md",
+   "etykieta": "Opis nowego poradnika"
+  }
+ ],
+ "zrzuty": [
+  "zrzut_1.jpg",
+  "zrzut_2.jpg",
+  "zrzut_3.jpg",
+  "zrzut_4.jpg"
+ ],
+ "pytanie": "Czy nowy poradnik może wejść do gry?",
+ "gra": "bc"
+}

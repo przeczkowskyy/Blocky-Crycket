@@ -30,10 +30,11 @@ tags: [produkcja, zadania]
   - [x] Opisy petów przy jajku: większa karta i opis po najechaniu, na telefonie pasek z petami; w Studio, sprawdzone w Play na komputerze i symulowanym telefonie · #gra/bc · ✅ 2027-01-02
   - [x] Mniejszy ekran walki i słowo FIGHT! bez wstęgi; w Studio, sprawdzone w Play na komputerze i dwóch rozmiarach telefonu · #gra/bc · ✅ 2027-01-02
   - [x] Tablica HALL OF HONOR w miasteczku: czytelne wiersze zamiast napisów na namalowanej desce; w Studio · #gra/bc · ✅ 2027-01-02
-  - [ ] Nowy poradnik: film i pięć kroków — czeka na odpowiedź (pytanie 307) · #wysoki · #gra/bc
+  - [ ] Nowy poradnik: film i pięć kroków gotowe w Studio, sprawdzone na komputerze i symulowanym telefonie — czeka na ocenę Karola (pytanie 307) · #wysoki · #gra/bc
+  - [ ] Poradnik, drugi etap: jedno zdanie i dłoń przy pierwszej wizycie u maga, przy biżuterii, ulepszaniu, questach i mistrzu gier · #gra/bc
   - [x] Kolory zakładek: w ekwipunku wybrana żółta, a reszta niebieska, w Indeksie pozostałe krainy przygaszone; w Studio, sprawdzone w Play na komputerze i symulowanym telefonie · #gra/bc · ✅ 2027-01-02
   - [x] Popsute tekstury: sprawdzony stan wszystkich grafik i siatek używanych w grze · #gra/bc · ✅ 2027-01-02
-  - [ ] Migotanie podłoża w Lesie i Bagnie: płytki w tej samej płaszczyźnie znalezione, do rozsunięcia · #gra/bc
+  - [x] Migotanie ziemi i ścian: 164 części powiększone o 0,04 studa w pięciu krainach i miasteczku; w Studio · #gra/bc · ✅ 2027-01-02
   - [ ] Do doprecyzowania z Karolem: gdzie widać popsute tekstury (zrzut), obniżka cen (jakich), szczegóły krain · #gra/bc
   - [x] Ulepszanie droższe przy rzadszych rzeczach, u kowala i u maga (propozycja D-382, pytanie 309); w Studio, sprawdzone w Play · #gra/bc · ✅ 2027-01-02
   - [x] Zakładanie umiejętności: przeciąganie już działało, doszły świecące sloty i podwójne kliknięcie; w Studio, sprawdzone w Play na komputerze i symulowanym telefonie · #gra/bc · ✅ 2027-01-02

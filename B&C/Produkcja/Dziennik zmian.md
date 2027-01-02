@@ -6,6 +6,21 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2027-01-02 22:04 · Claude Code u Karola (CatCraftia: nowy poradnik w Studio, koniec migotania ziemi i ścian)
+- **Uwaga przed publikacją:** wersja robocza w Studio zawiera nowy poradnik, którego Karol jeszcze nie ocenił. Kto opublikuje grę ze Studio, wypuści go do graczy.
+- **Od Karola (czat, 2.01):** „A co z tutorialem?” i lista uwag graczy z rana: „zamiast tutorialu cutscenka… tutorial jako filmik prowadzący gracza za rękę. Tutorial i to tepanie było niejasne dla ludzi”.
+- **Poradnik:** pięć kroków zamiast jedenastu: walka, broń, druga walka z nową bronią, jajko i pet, umiejętność. Kot sam biegnie za królem, bez teleportów i czarnego ekranu. Na końcu krótki przelot przez miasto pokazuje kowala, maga, portal, mistrza gier i karczmarza.
+- **Czas:** pierwsza walka 22 s po wyborze postaci. Całość z filmem trwa 3 min 38 s.
+- **Walki w poradniku:** serwer liczy 12 możliwych przebiegów i wybiera spokojny za pierwszym razem, a krótki za drugim. Poza poradnikiem bez zmian.
+- **Kamera:** w próbach czasem nie wracała do gracza po przelocie. Psuło ją narzędzie próby, a nie gra. Strażnik kamery i tak pilnuje jej teraz także po przelocie.
+- **Skill Tree na telefonie:** po odblokowaniu karta „UNLOCKED” sama się zamyka. Zasłaniała heks, na który pokazywała strzałka.
+- **Migotanie:** lica dwóch kolorów leżały w jednej płaszczyźnie. 164 części w pięciu krainach i miasteczku są teraz o 0,04 studa większe. Poprawka jest też w generatorach map, więc nie zginie przy przebudowie.
+- **Karol (czat, pytanie 291):** ręcznej walki z przyciskami nie robimy, „męczące by to było chyba dla gracza”.
+- **Sprawdzone w Play:** symulowany telefon (28 z 28 punktów), komputer, stary zapis, ponowne wejście do gry, gracz bez ruchu, ekran startu, scenka króla i film otwarcia. Konsola bez błędów. Prawdziwy telefon niesprawdzony.
+- **Gra nieopublikowana.**
+- **Dla Pawła:** w twoich krainach (Pustynia, Góry) zmieniły się tylko rozmiary 61 części, o 0,04 studa. Pomiar nowych graczy zachował numery (pierwsza walka 6, kucie 7, pet 11, koniec 16), więc dni przed zmianą i po niej można porównać.
+- **Pliki:** `swiat/poradnik/`, `swiat/brama_klodka/`, `swiat/cutscenka_biomu/`, `swiat/las_potwory/`, `src/server/TelemetriaStart.server.luau`, `src/client/SkillTreeClient.client.luau`, `swiat/biomy/migotanie_widoczne.py`, `swiat/biomy/migotanie_studio.py`, `swiat/*_pas/krotki/czesci.json`, `swiat/miasteczko_bazar/`, [[Poradnik v3 — film i prowadzenie za rękę (propozycja)]], [[Arena (PvP)]], [[Pytania otwarte]], [[Zadania]].
+
 ## 2027-01-02 21:45 · Claude Code u Pawła (TikTok: nowa seria „Marek ginie codziennie”, odcinek 1)
 - **Od Pawła (czat, 2.01):** „zupelnie inna serie zwiazana z nasza gra, w tym miescie bez papa frityt i patryka”, a po scenariuszu „dobra dawaj budujmy to o marku”.
 - **Zbudowany cały odcinek „Marek przeżył”, 28,8 s:** Marek, mroczny elf z gry, codziennie ginie i wstaje w łóżku, a na ścianie rośnie licznik. Gdy raz przeżyje dzień, miasteczko udusi go z radości i budzi się dwóch Marków.

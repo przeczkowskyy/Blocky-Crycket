@@ -676,6 +676,9 @@ def main():
     d = s.json()
     d["tekstury"] = blok
     bez_kodow(d)
+    # 2.01.2027 (Karol: „tekstury są pobugowane niektóre”): lica dwóch kolorów w jednej płaszczyźnie nie migoczą
+    from swiat.biomy.migotanie_widoczne import popraw
+    print("MIGOTANIE w kadrze: powiększone części %d, migoczących par było %d, zostało %d" % popraw(d))
     with open(a.wyj, "w", encoding="utf-8", newline="\n") as f:
         json.dump(d, f, ensure_ascii=False, separators=(",", ":"))
         f.write("\n")

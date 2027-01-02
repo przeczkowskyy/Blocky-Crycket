@@ -928,6 +928,41 @@ local function wybierzZiarno(): number
 	return generator:NextInteger(1, 2147483646)
 end
 
+-- plan walki poradnika (Stale.WALKI_PORADNIKA) albo nil = jeden rzut jak wszędzie
+local function planPoradnika(gracz: Player, p: any, auto: boolean): any
+	if auto or p.strefa.d.straznik == true or gracz:GetAttribute(Stale.ATRYBUT_PORADNIKA) ~= true then
+		return nil
+	end
+	return Stale.WALKI_PORADNIKA[gracz:GetAttribute(Stale.ATRYBUT_KROKU_PORADNIKA) or ""]
+end
+
+-- najlepszy przebieg dla planu: wygrana z zapasem życia, im bliżej planowanej długości, tym lepiej; gdy takiego nie ma —
+-- wygrana z największym życiem na koniec
+local function ocenaPrzebiegu(walka: any, plan: any): number
+	local ostatnie = walka.dziennik[#walka.dziennik]
+	local zycie = (if ostatnie then ostatnie.hp_gracz or 0 else 0) / math.max(1, walka.strony.gracz.zycie)
+	if walka.wynik ~= "wygrana" then
+		return zycie - 2
+	elseif zycie < plan.zycie then
+		return zycie - 1
+	end
+	return 1000 - math.abs(walka.czas - plan.czas)
+end
+
+-- walka silnikiem v2: jeden rzut, a z planem poradnika najlepszy z plan.proby przebiegów → walka, jej ziarno
+local function policzWalke(bohater: any, przeciwnik: any, plan: any): (any, number)
+	local najlepsza, ziarnoNaj, ocenaNaj = nil, 0, -math.huge
+	for _ = 1, if plan then plan.proby else 1 do
+		local ziarno = wybierzZiarno()
+		local walka = Silnik.symuluj(bohater, przeciwnik, ziarno)
+		local ocena = if plan then ocenaPrzebiegu(walka, plan) else 0
+		if ocena > ocenaNaj then
+			najlepsza, ziarnoNaj, ocenaNaj = walka, ziarno, ocena
+		end
+	end
+	return najlepsza, ziarnoNaj
+end
+
 -- tylko trzy pola, tylko napisy z zamkniętych list (D-016) → (klasa, id potwora, poziom-napis) albo nil
 local function sprawdzWybor(wybor: any): (string?, string?, string?)
 	if type(wybor) ~= "table" then
@@ -1134,11 +1169,11 @@ zdalna.OnServerInvoke = function(gracz: Player, wybor: any)
 	if zeStanu then
 		klasa, poziomBohatera = zeStanu.klasa, zeStanu.poziom
 	end
-	local ziarno = wybierzZiarno()
 
 	-- 8. walka silnikiem v2 (łup liczy silnik w tym samym wywołaniu)
 	-- D-287 (Karol 16.12.2026, pytanie 214): statystyki potwora losowane na serwerze ±10% wokół wartości jego poziomu
-	local udalo, walka = pcall(Silnik.symuluj, bohater, { potwor = p.gatunek, poziom = p.poziom, rozrzut = 0.1 }, ziarno)
+	local plan = planPoradnika(gracz, p, auto)
+	local udalo, walka, ziarno = pcall(policzWalke, bohater, { potwor = p.gatunek, poziom = p.poziom, rozrzut = 0.1 }, plan)
 	if not udalo or type(walka) ~= "table" then
 		warn(P .. "silnik walki zgłosił błąd: " .. tostring(walka))
 		return odmowa("blad_silnika")
@@ -1178,6 +1213,10 @@ zdalna.OnServerInvoke = function(gracz: Player, wybor: any)
 	kontener:SetAttribute("SerwerLicznikWalk", (kontener:GetAttribute("SerwerLicznikWalk") or 0) + 1)
 	kontener:SetAttribute("SerwerOstatniaWalka", opis)
 	kontener:SetAttribute("SerwerOstatnieZiarno", ziarno)
+	if plan then -- (próba poradnika: krok, długość i tury wybranego przebiegu)
+		kontener:SetAttribute("SerwerWalkaPoradnika", string.format("%s:%.1f:%d", gracz:GetAttribute(Stale.ATRYBUT_KROKU_PORADNIKA),
+			walka.czas, walka.tury or 0))
+	end
 	local sekundy = string.gsub(string.format("%.1f", walka.czas), "%.", ",")
 	print(string.format("%swalka %s %s/%s→%d %s %d → %s, %s s", P, p.id, klasa, poziomNapis, poziomBohatera, p.gatunek,
 		p.poziom, walka.wynik, sekundy))

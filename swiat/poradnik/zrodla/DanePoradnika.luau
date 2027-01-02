@@ -1,12 +1,28 @@
--- WYGENEROWANY przez swiat/poradnik/dane.py — nie edytować ręcznie (skrót d483d3369642).
--- Ustawienia poradnika v2 (przebieg Karola z 14.12.2026, propozycja) + przypadki wzorcowe logiki.
+-- WYGENEROWANY przez swiat/poradnik/dane.py — nie edytować ręcznie (skrót 6331ce9c4192).
+-- Ustawienia poradnika v3 (film i prowadzenie za rękę, Karol 2.01.2027) + przypadki wzorcowe logiki.
 return {
-	wersja = 3,
+	wersja = 4,
 	kontener = "Poradnik",
 	prefiks = "[Poradnik] ",
 	pakiet = "poradnik",
-	kroki = { "krol", "slime", "kowal", "ulepszenie", "mag", "bizuteria", "jajko", "zagroda", "drzewko", "karczmarz", "mistrz", "koniec", "gotowe" },
-	widoczne = 11,
+	kroki = { "krol", "slime", "kowal", "slime2", "jajko", "zagroda", "drzewko", "koniec", "gotowe" },
+	numery = {
+		krol = 1,
+		slime = 1,
+		kowal = 2,
+		slime2 = 3,
+		jajko = 4,
+		zagroda = 4,
+		drzewko = 5,
+	},
+	widoczne = 5,
+	dawne = {
+		ulepszenie = "slime2",
+		mag = "jajko",
+		bizuteria = "jajko",
+		karczmarz = "koniec",
+		mistrz = "koniec",
+	},
 	przejscia = {
 		krol = {
 			brama_otwarta = "slime",
@@ -15,18 +31,10 @@ return {
 			wygrana = "kowal",
 		},
 		kowal = {
-			wykucie = "ulepszenie",
+			wykucie = "slime2",
 		},
-		ulepszenie = {
-			ulepszenie = "mag",
-			pominiety = "mag",
-		},
-		mag = {
-			zaklecie = "bizuteria",
-			pominiety = "bizuteria",
-		},
-		bizuteria = {
-			sakwa = "jajko",
+		slime2 = {
+			wygrana = "jajko",
 		},
 		jajko = {
 			wyklucie = "zagroda",
@@ -35,13 +43,7 @@ return {
 			plansza = "drzewko",
 		},
 		drzewko = {
-			drzewko = "karczmarz",
-		},
-		karczmarz = {
-			quest = "mistrz",
-		},
-		mistrz = {
-			rzut = "koniec",
+			drzewko = "koniec",
 		},
 		koniec = {
 			pozegnanie = "gotowe",
@@ -79,50 +81,12 @@ return {
 			},
 			potem = "pierwsza_bron",
 		},
-		ulepszenie = {
-			cel = "kowal",
-			wydatek = {
-				zrodlo = "Kuznia",
-				cel = "ulepszenie",
-			},
-			przygotuj = "przedmiot_kuzni",
+		slime2 = {
+			cel = nil,
 			koniec = {
-				rodzaj = "atrybut_kontenera",
-				kontener = "Kuznia",
-				atrybut = "OstatnieUlepszenie",
-				zdarzenie = "ulepszenie",
-				sukces = ":ok:",
-				ponow = ":pudlo:",
+				rodzaj = "walka",
+				zdarzenie = "wygrana",
 			},
-		},
-		mag = {
-			cel = "mag",
-			wydatek = {
-				zrodlo = "Kuznia",
-				cel = "zaklecie",
-			},
-			przygotuj = "bron_maga",
-			koniec = {
-				rodzaj = "atrybut_kontenera",
-				kontener = "Kuznia",
-				atrybut = "OstatnieZaklecie",
-				zdarzenie = "zaklecie",
-			},
-		},
-		bizuteria = {
-			cel = "mag",
-			wydatek = {
-				zrodlo = "Bizuteria",
-				cel = "sakwa",
-				maks_sakwa = "las",
-			},
-			koniec = {
-				rodzaj = "atrybut_kontenera",
-				kontener = "Bizuteria",
-				atrybut = "OstatnieOtwarcie",
-				zdarzenie = "sakwa",
-			},
-			rada = "bizuteria",
 		},
 		jajko = {
 			cel = "jajko",
@@ -137,7 +101,7 @@ return {
 			},
 		},
 		zagroda = {
-			cel = "zagroda",
+			cel = "jajko",
 			swiat = false,
 			pokaz = true,
 			koniec = {
@@ -147,7 +111,7 @@ return {
 			potem = "zaloz_peta",
 		},
 		drzewko = {
-			cel = "zagroda",
+			cel = "jajko",
 			swiat = false,
 			dar = "gemy_wezla",
 			koniec = {
@@ -158,31 +122,8 @@ return {
 			},
 			rada = "drzewko",
 		},
-		karczmarz = {
-			cel = "karczmarz",
-			koniec = {
-				rodzaj = "pakiet",
-				pakiet = "questy",
-				pola = { "sledzone", "odebrane" },
-				zdarzenie = "quest",
-			},
-			rada = "questy",
-		},
-		mistrz = {
-			cel = "mistrz",
-			wydatek = {
-				zrodlo = "MistrzGier",
-				cel = "rzut",
-			},
-			koniec = {
-				rodzaj = "atrybut_gracza_zmiana",
-				atrybut = "MistrzPole",
-				bez_nil = true,
-				zdarzenie = "rzut",
-			},
-		},
 		koniec = {
-			cel = "mistrz",
+			cel = "jajko",
 			swiat = false,
 			koniec = {
 				rodzaj = "klient",
@@ -191,6 +132,7 @@ return {
 		},
 	},
 	skok = {
+		kroki = { "krol" },
 		min_odl = 9.0,
 		krol_min = 25.0,
 		krol_obrot = false,
@@ -202,6 +144,96 @@ return {
 		strumien_s = 3.0,
 		zapas_y = 0.1,
 		pierscienie = { 2.5, 5.0, 7.5 },
+		auto_s = 2.5,
+		auto_odl = 7.5,
+	},
+	bieg = {
+		predkosc = 25.0,
+		min_odl = 10.0,
+		osie = {
+			{ -9.0, 55.0 },
+			{ 82.0, 90.0 },
+		},
+		punkt_przed = 7.0,
+		odswiez_s = 0.12,
+		krol_przed = 7.5,
+		krol_bok = 2.6,
+		krol_maks = 36.0,
+		krok_st = 9.6,
+		slime_odl = 6.5,
+		cel_odl = 3.0,
+		rusza_st = 3.0,
+		rusza_s = 1.1,
+		krol_mija = 3.6,
+		przelicz_s = 0.4,
+		przelicz_st = 3.0,
+		slime_krol = { 5.0, 6.0 },
+		kamera = {
+			tyl = 13.5,
+			gora = 6.4,
+			bok = 1.5,
+			przed = 9.0,
+			pole = 76.0,
+			wejscie_s = 0.6,
+			wyjscie_s = 0.6,
+			przod = 16.0,
+			obrot = 4.6,
+			skos = {
+				slime = 34.0,
+				slime2 = 34.0,
+				jajko = 24.0,
+			},
+		},
+		utknal_s = 0.9,
+		maks_s = 14.0,
+		wroc_odl = 45.0,
+		wroc_s = 5.0,
+	},
+	pilnowane_ekrany = { "AutoWalka" },
+	przelot = {
+		krok = "koniec",
+		kadr_s = 2.1,
+		odl = 19.0,
+		gora = 7.0,
+		patrz_gora = 5.5,
+		patrz_w_glab = 4.0,
+		pole = 62.0,
+		ciemno_s = 0.3,
+		jasno_s = 0.35,
+		kadry = {
+			{
+				nazwa = "BLACKSMITH",
+				napis = "Come back to forge and upgrade items!",
+				stoisko = { 1045.106, 0.3, -725.355 },
+				kier = { -0.0523, 0.0, 0.9986 },
+			},
+			{
+				nazwa = "WIZARD",
+				napis = "Enchants weapons and opens jewelry!",
+				stoisko = { 1022.303, 0.5, -731.052 },
+				kier = { -0.1045, 0.0, 0.9945 },
+			},
+			{
+				nazwa = "PORTAL",
+				napis = "Beat a boss to open the next land!",
+				stoisko = { 994.0, 0.5, -727.5 },
+				kier = { 0.0, 0.0, 1.0 },
+			},
+			{
+				nazwa = "GAME MASTER",
+				napis = "Roll the dice and win prizes!",
+				oko_od = { -7.1, 6.7, 8.9 },
+				patrz_od = { -1.5, 2.7, -7.6 },
+				stoisko = { 968.125, 0.5, -730.423 },
+				kier = { 0.0698, 0.0, 0.9976 },
+			},
+			{
+				nazwa = "INNKEEPER",
+				napis = "Take quests and claim rewards!",
+				stoisko = { 957.483, 0.5, -732.085 },
+				kier = { 0.0698, 0.0, 0.9976 },
+			},
+		},
 	},
 	atrybuty = {
 		konto = "OdNowaDlaGracza",
@@ -234,6 +266,7 @@ return {
 		krol = "BramaKrol",
 		kino = "BramaKino",
 		punkt = "MiasteczkoBazarGra/Punkty/E brama_lesna",
+		oddany = "KrolOddany",
 	},
 	walka = {
 		kontener = "LasPasGra",
@@ -247,6 +280,9 @@ return {
 		atr_gatunku = "Gatunek",
 		straznik = "Straznik",
 		widoki = "Widoki",
+		pokonany = "Pokonany_",
+		pokonany_zapas_s = 8.0,
+		przeskok_st = 25.0,
 	},
 	kuznia = {
 		kontener = "Kuznia",
@@ -262,11 +298,6 @@ return {
 		wygrane_maks = 0,
 		atrybut_poziomu = "Level",
 	},
-	bizuteria = {
-		kontener = "Bizuteria",
-		dane = "DaneBizuterii",
-		dar = "Dar",
-	},
 	drzewko = {
 		dane = "SkillTreeData",
 		koszt = "TUTORIAL_COST",
@@ -278,14 +309,9 @@ return {
 	rybki = {
 		na_start = {
 			kowal = 100,
-			ulepszenie = 45,
-			mag = 150,
-			bizuteria = 120,
 			jajko = 300,
-			mistrz = 0,
 		},
 		po_kroku = "krol",
-		proby_ulepszenia = 3,
 	},
 	po_poradniku = {
 		polecenie = "po_poradniku",
@@ -298,20 +324,16 @@ return {
 		limit_s = 330,
 		limity = {
 			slime = 450,
+			slime2 = 450,
 		},
 		zapis_s = 30,
 		czekaj_s = 60,
 		atrybut = "PoradnikSamo",
 		akcje = {
 			kowal = "bron",
-			bizuteria = "sztuka",
 			jajko = "jajko",
 		},
 		kuznia = "bron",
-		sztuka = {
-			rzadkosc = "common",
-			kraina = "las",
-		},
 	},
 	pety = {
 		kontener = "PetyProba",
@@ -328,45 +350,13 @@ return {
 			stoisko = { 1045.106, 0.3, -725.355 },
 			kier = { -0.0523, 0.0, 0.9986 },
 		},
-		mag = {
-			sciezka = "MiasteczkoBazarGra/Punkty/E sklep_magiczny",
-			znacznik = "sklep_magiczny",
-			wejscie = "wejscie_SklepMagiczny",
-			krol_bok = 8.5,
-			krol_przod = 2.5,
-			stoisko = { 1022.303, 0.5, -731.052 },
-			kier = { -0.1045, 0.0, 0.9945 },
-			baza = { 1021.257, 0.3, -721.107 },
-		},
 		jajko = {
 			sciezka = "JajkoKorowePodglad/Jajko korowe",
 			od = "MiasteczkoBazarGra/Punkty/E brama_lesna",
-			krol_odl = 7.0,
-			krol_bok = 4.5,
-			skok_odl = 6.0,
-		},
-		zagroda = {
-			sciezka = "MiasteczkoBazarGra/Punkty/E zagroda_petow",
-			znacznik = "zagroda",
-			krol_bok = 5.0,
-			krol_przod = 3.0,
-			stoisko = { 930.8, 0.3, -710.6 },
-			kier = { 0.0, 0.0, 1.0 },
-		},
-		karczmarz = {
-			sciezka = "MiasteczkoBazarGra/Punkty/E karczma",
-			znacznik = "karczma",
-			krol_bok = -5.3,
-			krol_przod = 1.0,
-			stoisko = { 957.483, 0.5, -732.085 },
-			kier = { 0.0698, 0.0, 0.9976 },
-		},
-		mistrz = {
-			sciezka = "MiasteczkoBazarGra/Punkty/E mistrz_gier",
-			znacznik = "mistrz_gier",
-			krol_jak = "karczmarz",
-			stoisko = { 968.125, 0.5, -730.423 },
-			kier = { 0.0698, 0.0, 0.9976 },
+			krol_odl = 0.0,
+			krol_bok = 7.0,
+			skok_odl = 2.5,
+			strona_odl = 12.0,
 		},
 	},
 	krol = {
@@ -415,32 +405,31 @@ return {
 			krol = "Talk to the King",
 			krol_klucz = "Unlock the Forest Gate",
 			slime = "Defeat a Forest Slime",
-			kowal = "Forge your first item",
-			ulepszenie = "Upgrade your item",
-			mag = "Enchant your weapon",
-			bizuteria = "Open a jewelry pouch",
+			kowal = "Forge your first weapon",
+			slime2 = "Try your new weapon!",
 			jajko = "Hatch your first egg",
 			zagroda = "Equip your pet",
 			drzewko = "Unlock your first skill",
-			karczmarz = "Take your first quest",
-			mistrz = "Roll the dice",
 			koniec = "Say goodbye to the King",
 		},
 		znak = "!",
 		znak_bez = { "krol" },
-		znak_obrys = { "slime" },
+		znak_obrys = { "slime", "slime2" },
 		krok = "STEP %d/%d",
 		krol_mowi = {
-			kowal = "Forge your first item here!",
-			ulepszenie = "Now make it stronger. Spin the wheel!",
-			mag = "The Wizard will enchant your weapon!",
-			bizuteria = "Jewelry gives bonuses too. Open a pouch!",
+			slime = "There's a slime. Press FIGHT!",
+			kowal = "Forge your first weapon here!",
+			slime2 = "Hit it again. Feel the difference!",
 			jajko = "Hatch this egg. A friend for the road!",
 			zagroda = "Let me show you how to equip a pet!",
 			drzewko = "Here are Diamonds. Unlock a skill slot, then a skill!",
-			karczmarz = "The Innkeeper has quests. Take one!",
-			mistrz = "Play with the Game Master. Roll!",
 			koniec = "You're ready, hero. Please, save my cat!",
+		},
+		krol_prowadzi = {
+			slime = "Follow me, into the Forest!",
+			kowal = "To the Blacksmith. Follow me!",
+			slime2 = "Back to the Forest. Try it out!",
+			jajko = "Now come and see this egg!",
 		},
 		nagroda_tytul = "+%d SLIME GOO",
 		nagroda_opis = "Take it to the Blacksmith!",
@@ -451,10 +440,6 @@ return {
 			sprzedaz = "You can sell after the tutorial!",
 		},
 		rady = {
-			bizuteria = {
-				tytul = "NEW JEWELRY!",
-				tekst = "Find it in COLLECTION, tap it and press EQUIP.",
-			},
 			drzewko = {
 				tytul = "SKILL UNLOCKED!",
 				tekst = "It is in your skill slot. Level up for more Diamonds!",
@@ -462,10 +447,6 @@ return {
 			pierwsza_bron = {
 				tytul = "WEAPON EQUIPPED!",
 				tekst = "Your first weapon. Now you hit harder!",
-			},
-			questy = {
-				tytul = "QUESTS!",
-				tekst = "Finish quests, then claim rewards here.",
 			},
 		},
 		zamknij = "CLOSE",
@@ -477,6 +458,8 @@ return {
 		holder = "Holder",
 		zamknij = { "CloseButton", "LeaveButton" },
 		hud = "HUD",
+		warstwa_karty = "Scena",
+		guzik_karty = "Ok",
 		licznik_kuzni = "^(%d+) / %d+",
 		minimum_kuzni = 4,
 		rodzaj_kuzni = "FORGING: ",
@@ -518,80 +501,6 @@ return {
 					},
 					napis = "PRESS FORGE!",
 					dymek = "lewo",
-				},
-			},
-			ulepszenie = {
-				{
-					okno = "OknoKuzni",
-					strona = "StronaKuzni",
-					szukaj = {
-						tekst = "UPGRADE",
-						nie_w = "Strony",
-					},
-					napis = "OPEN UPGRADE",
-				},
-				{
-					okno = "OknoKuzni",
-					strona = "StronaUlepszania",
-					warunek = "tekst_widoczny",
-					tekst = "Pick an item",
-					szukaj = {
-						pierwszy_w = "Lista",
-					},
-					napis = "TAP YOUR ITEM",
-				},
-				{
-					okno = "OknoKuzni",
-					strona = "StronaUlepszania",
-					szukaj = {
-						nazwa = "Upgrade",
-					},
-					napis = "PRESS UPGRADE!",
-				},
-			},
-			mag = {
-				{
-					okno = "OknoEnchantera",
-					strona = "StronaBizuterii",
-					szukaj = {
-						tekst = "ENCHANT",
-						nie_w = "Enchant",
-					},
-					napis = "OPEN ENCHANT",
-				},
-				{
-					okno = "OknoEnchantera",
-					warunek = "tekst_widoczny",
-					tekst = "PUT A WEAPON HERE",
-					szukaj = {
-						pierwszy_w = "Przedmioty",
-					},
-					napis = "TAP YOUR WEAPON",
-				},
-				{
-					okno = "OknoEnchantera",
-					szukaj = {
-						nazwa = "Enchant",
-					},
-					napis = "PRESS ENCHANT!",
-				},
-			},
-			bizuteria = {
-				{
-					okno = "OknoEnchantera",
-					nie_strona = "StronaBizuterii",
-					szukaj = {
-						tekst = "JEWELRY",
-					},
-					napis = "OPEN JEWELRY",
-				},
-				{
-					okno = "OknoEnchantera",
-					strona = "StronaBizuterii",
-					szukaj = {
-						nazwa = "X1",
-					},
-					napis = "OPEN ONE!",
 				},
 			},
 			zagroda = {
@@ -639,31 +548,6 @@ return {
 					napis = "OPEN SKILLS",
 				},
 			},
-			karczmarz = {
-				{
-					okno = "OknoQuestow",
-					szukaj = {
-						tekst = "TRACK",
-					},
-					napis = "TRACK A QUEST",
-				},
-				{
-					okno = "OknoQuestow",
-					szukaj = {
-						nazwa = "TabGoals",
-					},
-					napis = "OPEN GOALS",
-				},
-			},
-			mistrz = {
-				{
-					okno = "MistrzGier3D",
-					szukaj = {
-						nazwa = "RollButton",
-					},
-					napis = "ROLL THE DICE!",
-				},
-			},
 		},
 	},
 	ui = {
@@ -681,6 +565,8 @@ return {
 		pasek_maks = 620,
 		telefon_wys = 500,
 		telefon_skala = 0.78,
+		pasy = 0.085,
+		pasy_s = 0.4,
 		strzalka_px = 74,
 		strzalka_ruch = 12,
 		brzeg_px = 70,
@@ -1262,12 +1148,12 @@ return {
 			f = "zProfilu",
 			a = {
 				{
-					krok = "mag",
+					krok = "slime2",
 					dary = "x",
 				},
 			},
 			w = {
-				krok = "mag",
+				krok = "slime2",
 				koniec = false,
 				pominiety = false,
 				dary = {
@@ -1293,6 +1179,111 @@ return {
 				pominiety = false,
 				dary = {
 					gemy = true,
+				},
+				sek = 0,
+				samo = {
+				},
+			},
+		},
+		{
+			f = "zProfilu",
+			a = {
+				{
+					v = 3,
+					krok = "ulepszenie",
+					sek = 200,
+					dary = {
+						rybki = true,
+					},
+				},
+			},
+			w = {
+				krok = "slime2",
+				koniec = false,
+				pominiety = false,
+				dary = {
+					rybki = true,
+				},
+				sek = 0,
+				samo = {
+				},
+			},
+		},
+		{
+			f = "zProfilu",
+			a = {
+				{
+					v = 3,
+					krok = "mag",
+					sek = 12,
+				},
+			},
+			w = {
+				krok = "jajko",
+				koniec = false,
+				pominiety = false,
+				dary = {
+				},
+				sek = 0,
+				samo = {
+				},
+			},
+		},
+		{
+			f = "zProfilu",
+			a = {
+				{
+					v = 3,
+					krok = "bizuteria",
+				},
+			},
+			w = {
+				krok = "jajko",
+				koniec = false,
+				pominiety = false,
+				dary = {
+				},
+				sek = 0,
+				samo = {
+				},
+			},
+		},
+		{
+			f = "zProfilu",
+			a = {
+				{
+					v = 3,
+					krok = "karczmarz",
+					dary = {
+						gemy = true,
+					},
+				},
+			},
+			w = {
+				krok = "koniec",
+				koniec = false,
+				pominiety = false,
+				dary = {
+					gemy = true,
+				},
+				sek = 0,
+				samo = {
+				},
+			},
+		},
+		{
+			f = "zProfilu",
+			a = {
+				{
+					v = 3,
+					krok = "mistrz",
+				},
+			},
+			w = {
+				krok = "koniec",
+				koniec = false,
+				pominiety = false,
+				dary = {
 				},
 				sek = 0,
 				samo = {
@@ -1395,7 +1386,7 @@ return {
 				},
 			},
 			w = {
-				v = 3,
+				v = 4,
 				krok = "jajko",
 				koniec = false,
 				pominiety = false,
@@ -1415,7 +1406,7 @@ return {
 				},
 			},
 			w = {
-				v = 3,
+				v = 4,
 				krok = "gotowe",
 				koniec = true,
 				pominiety = false,
@@ -1439,7 +1430,7 @@ return {
 				},
 			},
 			w = {
-				v = 3,
+				v = 4,
 				krok = "kowal",
 				koniec = false,
 				pominiety = false,
@@ -1463,7 +1454,7 @@ return {
 				},
 			},
 			w = {
-				v = 3,
+				v = 4,
 				krok = "gotowe",
 				koniec = true,
 				pominiety = true,
@@ -1488,7 +1479,7 @@ return {
 				},
 			},
 			w = {
-				v = 3,
+				v = 4,
 				krok = "kowal",
 				koniec = false,
 				pominiety = false,
@@ -1504,14 +1495,14 @@ return {
 			f = "doProfilu",
 			a = {
 				{
-					krok = "mag",
+					krok = "slime2",
 					koniec = false,
 					sek = -1,
 				},
 			},
 			w = {
-				v = 3,
-				krok = "mag",
+				v = 4,
+				krok = "slime2",
 				koniec = false,
 				pominiety = false,
 				dary = {
@@ -1525,7 +1516,7 @@ return {
 			f = "pomin",
 			a = {
 				{
-					krok = "mag",
+					krok = "slime2",
 					koniec = false,
 					pominiety = false,
 					dary = {
@@ -1626,18 +1617,8 @@ return {
 		},
 		{
 			f = "limitKroku",
-			a = { "ulepszenie" },
-			w = 330,
-		},
-		{
-			f = "limitKroku",
-			a = { "mag" },
-			w = 330,
-		},
-		{
-			f = "limitKroku",
-			a = { "bizuteria" },
-			w = 330,
+			a = { "slime2" },
+			w = 450,
 		},
 		{
 			f = "limitKroku",
@@ -1652,16 +1633,6 @@ return {
 		{
 			f = "limitKroku",
 			a = { "drzewko" },
-			w = 330,
-		},
-		{
-			f = "limitKroku",
-			a = { "karczmarz" },
-			w = 330,
-		},
-		{
-			f = "limitKroku",
-			a = { "mistrz" },
 			w = 330,
 		},
 		{
@@ -1723,6 +1694,16 @@ return {
 		},
 		{
 			f = "czySamo",
+			a = { "slime2", 330 },
+			w = false,
+		},
+		{
+			f = "czySamo",
+			a = { "slime2", 450 },
+			w = true,
+		},
+		{
+			f = "czySamo",
 			a = { "gotowe", 99999 },
 			w = false,
 		},
@@ -1767,7 +1748,7 @@ return {
 		{
 			f = "nastepny",
 			a = { "kowal", "wykucie" },
-			w = "ulepszenie",
+			w = "slime2",
 		},
 		{
 			f = "nastepny",
@@ -1776,33 +1757,28 @@ return {
 		},
 		{
 			f = "nastepny",
-			a = { "ulepszenie", "ulepszenie" },
-			w = "mag",
+			a = { "kowal", "wygrana" },
+			w = "kowal",
 		},
 		{
 			f = "nastepny",
-			a = { "ulepszenie", "pominiety" },
-			w = "mag",
-		},
-		{
-			f = "nastepny",
-			a = { "mag", "zaklecie" },
-			w = "bizuteria",
-		},
-		{
-			f = "nastepny",
-			a = { "mag", "pominiety" },
-			w = "bizuteria",
-		},
-		{
-			f = "nastepny",
-			a = { "bizuteria", "sakwa" },
+			a = { "slime2", "wygrana" },
 			w = "jajko",
+		},
+		{
+			f = "nastepny",
+			a = { "slime2", "wykucie" },
+			w = "slime2",
 		},
 		{
 			f = "nastepny",
 			a = { "jajko", "wyklucie" },
 			w = "zagroda",
+		},
+		{
+			f = "nastepny",
+			a = { "jajko", "wygrana" },
+			w = "jajko",
 		},
 		{
 			f = "nastepny",
@@ -1812,32 +1788,12 @@ return {
 		{
 			f = "nastepny",
 			a = { "drzewko", "drzewko" },
-			w = "karczmarz",
+			w = "koniec",
 		},
 		{
 			f = "nastepny",
 			a = { "drzewko", "plansza" },
 			w = "drzewko",
-		},
-		{
-			f = "nastepny",
-			a = { "karczmarz", "quest" },
-			w = "mistrz",
-		},
-		{
-			f = "nastepny",
-			a = { "karczmarz", "rzut" },
-			w = "karczmarz",
-		},
-		{
-			f = "nastepny",
-			a = { "mistrz", "rzut" },
-			w = "koniec",
-		},
-		{
-			f = "nastepny",
-			a = { "mistrz", "quest" },
-			w = "mistrz",
 		},
 		{
 			f = "nastepny",
@@ -1848,6 +1804,11 @@ return {
 			f = "nastepny",
 			a = { "gotowe", "pozegnanie" },
 			w = "gotowe",
+		},
+		{
+			f = "nastepny",
+			a = { "mag", "zaklecie" },
+			w = "mag",
 		},
 		{
 			f = "nastepny",
@@ -1880,7 +1841,7 @@ return {
 		{
 			f = "numer",
 			a = { "slime" },
-			w = 2,
+			w = 1,
 		},
 		{
 			f = "wydatek",
@@ -1890,7 +1851,7 @@ return {
 		{
 			f = "numer",
 			a = { "kowal" },
-			w = 3,
+			w = 2,
 		},
 		{
 			f = "wydatek",
@@ -1902,47 +1863,18 @@ return {
 		},
 		{
 			f = "numer",
-			a = { "ulepszenie" },
-			w = 4,
+			a = { "slime2" },
+			w = 3,
 		},
 		{
 			f = "wydatek",
-			a = { "ulepszenie" },
-			w = {
-				zrodlo = "Kuznia",
-				cel = "ulepszenie",
-			},
-		},
-		{
-			f = "numer",
-			a = { "mag" },
-			w = 5,
-		},
-		{
-			f = "wydatek",
-			a = { "mag" },
-			w = {
-				zrodlo = "Kuznia",
-				cel = "zaklecie",
-			},
-		},
-		{
-			f = "numer",
-			a = { "bizuteria" },
-			w = 6,
-		},
-		{
-			f = "wydatek",
-			a = { "bizuteria" },
-			w = {
-				zrodlo = "Bizuteria",
-				cel = "sakwa",
-			},
+			a = { "slime2" },
+			w = false,
 		},
 		{
 			f = "numer",
 			a = { "jajko" },
-			w = 7,
+			w = 4,
 		},
 		{
 			f = "wydatek",
@@ -1955,7 +1887,7 @@ return {
 		{
 			f = "numer",
 			a = { "zagroda" },
-			w = 8,
+			w = 4,
 		},
 		{
 			f = "wydatek",
@@ -1965,35 +1897,12 @@ return {
 		{
 			f = "numer",
 			a = { "drzewko" },
-			w = 9,
+			w = 5,
 		},
 		{
 			f = "wydatek",
 			a = { "drzewko" },
 			w = false,
-		},
-		{
-			f = "numer",
-			a = { "karczmarz" },
-			w = 10,
-		},
-		{
-			f = "wydatek",
-			a = { "karczmarz" },
-			w = false,
-		},
-		{
-			f = "numer",
-			a = { "mistrz" },
-			w = 11,
-		},
-		{
-			f = "wydatek",
-			a = { "mistrz" },
-			w = {
-				zrodlo = "MistrzGier",
-				cel = "rzut",
-			},
 		},
 		{
 			f = "numer",
@@ -2109,10 +2018,6 @@ return {
 			f = "koniecZAtrybutu",
 			a = {
 				{
-					rodzaj = "atrybut_kontenera",
-					kontener = "Kuznia",
-					atrybut = "OstatnieUlepszenie",
-					zdarzenie = "ulepszenie",
 					sukces = ":ok:",
 					ponow = ":pudlo:",
 				},
@@ -2125,10 +2030,6 @@ return {
 			f = "koniecZAtrybutu",
 			a = {
 				{
-					rodzaj = "atrybut_kontenera",
-					kontener = "Kuznia",
-					atrybut = "OstatnieUlepszenie",
-					zdarzenie = "ulepszenie",
 					sukces = ":ok:",
 					ponow = ":pudlo:",
 				},
@@ -2141,10 +2042,6 @@ return {
 			f = "koniecZAtrybutu",
 			a = {
 				{
-					rodzaj = "atrybut_kontenera",
-					kontener = "Kuznia",
-					atrybut = "OstatnieUlepszenie",
-					zdarzenie = "ulepszenie",
 					sukces = ":ok:",
 					ponow = ":pudlo:",
 				},
@@ -2157,10 +2054,6 @@ return {
 			f = "koniecZAtrybutu",
 			a = {
 				{
-					rodzaj = "atrybut_kontenera",
-					kontener = "Kuznia",
-					atrybut = "OstatnieUlepszenie",
-					zdarzenie = "ulepszenie",
 					sukces = ":ok:",
 					ponow = ":pudlo:",
 				},
@@ -2295,10 +2188,7 @@ return {
 			f = "koniecZmiany",
 			a = {
 				{
-					rodzaj = "atrybut_gracza_zmiana",
-					atrybut = "MistrzPole",
 					bez_nil = true,
-					zdarzenie = "rzut",
 				},
 				nil,
 				nil,
@@ -2310,10 +2200,7 @@ return {
 			f = "koniecZmiany",
 			a = {
 				{
-					rodzaj = "atrybut_gracza_zmiana",
-					atrybut = "MistrzPole",
 					bez_nil = true,
-					zdarzenie = "rzut",
 				},
 				nil,
 				1,
@@ -2325,10 +2212,7 @@ return {
 			f = "koniecZmiany",
 			a = {
 				{
-					rodzaj = "atrybut_gracza_zmiana",
-					atrybut = "MistrzPole",
 					bez_nil = true,
-					zdarzenie = "rzut",
 				},
 				1,
 				4,
@@ -2340,10 +2224,7 @@ return {
 			f = "koniecZmiany",
 			a = {
 				{
-					rodzaj = "atrybut_gracza_zmiana",
-					atrybut = "MistrzPole",
 					bez_nil = true,
-					zdarzenie = "rzut",
 				},
 				nil,
 				4,
@@ -2355,10 +2236,7 @@ return {
 			f = "koniecZmiany",
 			a = {
 				{
-					rodzaj = "atrybut_gracza_zmiana",
-					atrybut = "MistrzPole",
 					bez_nil = true,
-					zdarzenie = "rzut",
 				},
 				3,
 				3,
@@ -2584,6 +2462,616 @@ return {
 			},
 			w = false,
 		},
+		{
+			f = "trasaBiegu",
+			a = {
+				{
+					predkosc = 25.0,
+					min_odl = 10.0,
+					osie = {
+						{ -9.0, 55.0 },
+						{ 82.0, 90.0 },
+					},
+					punkt_przed = 7.0,
+					odswiez_s = 0.12,
+					krol_przed = 7.5,
+					krol_bok = 2.6,
+					krol_maks = 36.0,
+					krok_st = 9.6,
+					slime_odl = 6.5,
+					cel_odl = 3.0,
+					rusza_st = 3.0,
+					rusza_s = 1.1,
+					krol_mija = 3.6,
+					przelicz_s = 0.4,
+					przelicz_st = 3.0,
+					slime_krol = { 5.0, 6.0 },
+					kamera = {
+						tyl = 13.5,
+						gora = 6.4,
+						bok = 1.5,
+						przed = 9.0,
+						pole = 76.0,
+						wejscie_s = 0.6,
+						wyjscie_s = 0.6,
+						przod = 16.0,
+						obrot = 4.6,
+						skos = {
+							slime = 34.0,
+							slime2 = 34.0,
+							jajko = 24.0,
+						},
+					},
+					utknal_s = 0.9,
+					maks_s = 14.0,
+					wroc_odl = 45.0,
+					wroc_s = 5.0,
+				},
+				{ 50.0, 0.0 },
+				{ 43.0, 0.0 },
+				{ 170.0, -5.0 },
+			},
+			w = {
+				{ 43.0, 0.0 },
+				{ 105.0, 0.0 },
+				{ 132.0, 0.0 },
+				{ 140.0, 0.0 },
+				{ 170.0, -5.0 },
+			},
+		},
+		{
+			f = "trasaBiegu",
+			a = {
+				{
+					predkosc = 25.0,
+					min_odl = 10.0,
+					osie = {
+						{ -9.0, 55.0 },
+						{ 82.0, 90.0 },
+					},
+					punkt_przed = 7.0,
+					odswiez_s = 0.12,
+					krol_przed = 7.5,
+					krol_bok = 2.6,
+					krol_maks = 36.0,
+					krok_st = 9.6,
+					slime_odl = 6.5,
+					cel_odl = 3.0,
+					rusza_st = 3.0,
+					rusza_s = 1.1,
+					krol_mija = 3.6,
+					przelicz_s = 0.4,
+					przelicz_st = 3.0,
+					slime_krol = { 5.0, 6.0 },
+					kamera = {
+						tyl = 13.5,
+						gora = 6.4,
+						bok = 1.5,
+						przed = 9.0,
+						pole = 76.0,
+						wejscie_s = 0.6,
+						wyjscie_s = 0.6,
+						przod = 16.0,
+						obrot = 4.6,
+						skos = {
+							slime = 34.0,
+							slime2 = 34.0,
+							jajko = 24.0,
+						},
+					},
+					utknal_s = 0.9,
+					maks_s = 14.0,
+					wroc_odl = 45.0,
+					wroc_s = 5.0,
+				},
+				{ 50.0, 0.0 },
+				{ 170.0, -5.0 },
+				{ 38.0, -21.0 },
+			},
+			w = {
+				{ 140.0, 0.0 },
+				{ 132.0, 0.0 },
+				{ 105.0, 0.0 },
+				{ 41.0, 0.0 },
+				{ 38.0, -21.0 },
+			},
+		},
+		{
+			f = "trasaBiegu",
+			a = {
+				{
+					predkosc = 25.0,
+					min_odl = 10.0,
+					osie = {
+						{ -9.0, 55.0 },
+						{ 82.0, 90.0 },
+					},
+					punkt_przed = 7.0,
+					odswiez_s = 0.12,
+					krol_przed = 7.5,
+					krol_bok = 2.6,
+					krol_maks = 36.0,
+					krok_st = 9.6,
+					slime_odl = 6.5,
+					cel_odl = 3.0,
+					rusza_st = 3.0,
+					rusza_s = 1.1,
+					krol_mija = 3.6,
+					przelicz_s = 0.4,
+					przelicz_st = 3.0,
+					slime_krol = { 5.0, 6.0 },
+					kamera = {
+						tyl = 13.5,
+						gora = 6.4,
+						bok = 1.5,
+						przed = 9.0,
+						pole = 76.0,
+						wejscie_s = 0.6,
+						wyjscie_s = 0.6,
+						przod = 16.0,
+						obrot = 4.6,
+						skos = {
+							slime = 34.0,
+							slime2 = 34.0,
+							jajko = 24.0,
+						},
+					},
+					utknal_s = 0.9,
+					maks_s = 14.0,
+					wroc_odl = 45.0,
+					wroc_s = 5.0,
+				},
+				{ 50.0, 0.0 },
+				{ 38.0, -21.0 },
+				{ 170.0, 6.0 },
+			},
+			w = {
+				{ 41.0, 0.0 },
+				{ 105.0, 0.0 },
+				{ 132.0, 0.0 },
+				{ 140.0, 0.0 },
+				{ 170.0, 6.0 },
+			},
+		},
+		{
+			f = "trasaBiegu",
+			a = {
+				{
+					predkosc = 25.0,
+					min_odl = 10.0,
+					osie = {
+						{ -9.0, 55.0 },
+						{ 82.0, 90.0 },
+					},
+					punkt_przed = 7.0,
+					odswiez_s = 0.12,
+					krol_przed = 7.5,
+					krol_bok = 2.6,
+					krol_maks = 36.0,
+					krok_st = 9.6,
+					slime_odl = 6.5,
+					cel_odl = 3.0,
+					rusza_st = 3.0,
+					rusza_s = 1.1,
+					krol_mija = 3.6,
+					przelicz_s = 0.4,
+					przelicz_st = 3.0,
+					slime_krol = { 5.0, 6.0 },
+					kamera = {
+						tyl = 13.5,
+						gora = 6.4,
+						bok = 1.5,
+						przed = 9.0,
+						pole = 76.0,
+						wejscie_s = 0.6,
+						wyjscie_s = 0.6,
+						przod = 16.0,
+						obrot = 4.6,
+						skos = {
+							slime = 34.0,
+							slime2 = 34.0,
+							jajko = 24.0,
+						},
+					},
+					utknal_s = 0.9,
+					maks_s = 14.0,
+					wroc_odl = 45.0,
+					wroc_s = 5.0,
+				},
+				{ 50.0, 0.0 },
+				{ 170.0, 6.0 },
+				{ 120.0, 20.0 },
+			},
+			w = {
+				{ 140.0, 0.0 },
+				{ 132.0, 0.0 },
+				{ 120.0, 20.0 },
+			},
+		},
+		{
+			f = "trasaBiegu",
+			a = {
+				{
+					predkosc = 25.0,
+					min_odl = 10.0,
+					osie = {
+						{ -9.0, 55.0 },
+						{ 82.0, 90.0 },
+					},
+					punkt_przed = 7.0,
+					odswiez_s = 0.12,
+					krol_przed = 7.5,
+					krol_bok = 2.6,
+					krol_maks = 36.0,
+					krok_st = 9.6,
+					slime_odl = 6.5,
+					cel_odl = 3.0,
+					rusza_st = 3.0,
+					rusza_s = 1.1,
+					krol_mija = 3.6,
+					przelicz_s = 0.4,
+					przelicz_st = 3.0,
+					slime_krol = { 5.0, 6.0 },
+					kamera = {
+						tyl = 13.5,
+						gora = 6.4,
+						bok = 1.5,
+						przed = 9.0,
+						pole = 76.0,
+						wejscie_s = 0.6,
+						wyjscie_s = 0.6,
+						przod = 16.0,
+						obrot = 4.6,
+						skos = {
+							slime = 34.0,
+							slime2 = 34.0,
+							jajko = 24.0,
+						},
+					},
+					utknal_s = 0.9,
+					maks_s = 14.0,
+					wroc_odl = 45.0,
+					wroc_s = 5.0,
+				},
+				{ 50.0, 0.0 },
+				{ 20.0, 4.0 },
+				{ 30.0, -25.0 },
+			},
+			w = {
+				{ 30.0, -25.0 },
+			},
+		},
+		{
+			f = "trasaBiegu",
+			a = {
+				{
+					predkosc = 25.0,
+					min_odl = 10.0,
+					osie = {
+						{ -9.0, 55.0 },
+						{ 82.0, 90.0 },
+					},
+					punkt_przed = 7.0,
+					odswiez_s = 0.12,
+					krol_przed = 7.5,
+					krol_bok = 2.6,
+					krol_maks = 36.0,
+					krok_st = 9.6,
+					slime_odl = 6.5,
+					cel_odl = 3.0,
+					rusza_st = 3.0,
+					rusza_s = 1.1,
+					krol_mija = 3.6,
+					przelicz_s = 0.4,
+					przelicz_st = 3.0,
+					slime_krol = { 5.0, 6.0 },
+					kamera = {
+						tyl = 13.5,
+						gora = 6.4,
+						bok = 1.5,
+						przed = 9.0,
+						pole = 76.0,
+						wejscie_s = 0.6,
+						wyjscie_s = 0.6,
+						przod = 16.0,
+						obrot = 4.6,
+						skos = {
+							slime = 34.0,
+							slime2 = 34.0,
+							jajko = 24.0,
+						},
+					},
+					utknal_s = 0.9,
+					maks_s = 14.0,
+					wroc_odl = 45.0,
+					wroc_s = 5.0,
+				},
+				{ 50.0, 0.0 },
+				{ 60.0, 8.0 },
+				{ 170.0, 0.0 },
+			},
+			w = {
+				{ 68.0, 0.0 },
+				{ 105.0, 0.0 },
+				{ 132.0, 0.0 },
+				{ 140.0, 0.0 },
+				{ 170.0, 0.0 },
+			},
+		},
+		{
+			f = "trasaBiegu",
+			a = {
+				{
+					predkosc = 25.0,
+					min_odl = 10.0,
+					osie = {
+						{ -9.0, 55.0 },
+						{ 82.0, 90.0 },
+					},
+					punkt_przed = 7.0,
+					odswiez_s = 0.12,
+					krol_przed = 7.5,
+					krol_bok = 2.6,
+					krol_maks = 36.0,
+					krok_st = 9.6,
+					slime_odl = 6.5,
+					cel_odl = 3.0,
+					rusza_st = 3.0,
+					rusza_s = 1.1,
+					krol_mija = 3.6,
+					przelicz_s = 0.4,
+					przelicz_st = 3.0,
+					slime_krol = { 5.0, 6.0 },
+					kamera = {
+						tyl = 13.5,
+						gora = 6.4,
+						bok = 1.5,
+						przed = 9.0,
+						pole = 76.0,
+						wejscie_s = 0.6,
+						wyjscie_s = 0.6,
+						przod = 16.0,
+						obrot = 4.6,
+						skos = {
+							slime = 34.0,
+							slime2 = 34.0,
+							jajko = 24.0,
+						},
+					},
+					utknal_s = 0.9,
+					maks_s = 14.0,
+					wroc_odl = 45.0,
+					wroc_s = 5.0,
+				},
+				{ 50.0, 0.0 },
+				{ 60.0, 8.0 },
+				{ 90.0, 3.0 },
+			},
+			w = {
+				{ 68.0, 0.0 },
+				{ 87.0, 0.0 },
+				{ 90.0, 3.0 },
+			},
+		},
+		{
+			f = "trasaBiegu",
+			a = {
+				{
+					predkosc = 25.0,
+					min_odl = 10.0,
+					osie = {
+						{ -9.0, 55.0 },
+						{ 82.0, 90.0 },
+					},
+					punkt_przed = 7.0,
+					odswiez_s = 0.12,
+					krol_przed = 7.5,
+					krol_bok = 2.6,
+					krol_maks = 36.0,
+					krok_st = 9.6,
+					slime_odl = 6.5,
+					cel_odl = 3.0,
+					rusza_st = 3.0,
+					rusza_s = 1.1,
+					krol_mija = 3.6,
+					przelicz_s = 0.4,
+					przelicz_st = 3.0,
+					slime_krol = { 5.0, 6.0 },
+					kamera = {
+						tyl = 13.5,
+						gora = 6.4,
+						bok = 1.5,
+						przed = 9.0,
+						pole = 76.0,
+						wejscie_s = 0.6,
+						wyjscie_s = 0.6,
+						przod = 16.0,
+						obrot = 4.6,
+						skos = {
+							slime = 34.0,
+							slime2 = 34.0,
+							jajko = 24.0,
+						},
+					},
+					utknal_s = 0.9,
+					maks_s = 14.0,
+					wroc_odl = 45.0,
+					wroc_s = 5.0,
+				},
+				{ 50.0, 0.0 },
+				{ 90.0, 3.0 },
+				{ 38.0, -21.0 },
+			},
+			w = {
+				{ 87.0, 0.0 },
+				{ 41.0, 0.0 },
+				{ 38.0, -21.0 },
+			},
+		},
+		{
+			f = "trasaBiegu",
+			a = {
+				{
+					predkosc = 25.0,
+					min_odl = 10.0,
+					osie = {
+						{ -9.0, 55.0 },
+						{ 82.0, 90.0 },
+					},
+					punkt_przed = 7.0,
+					odswiez_s = 0.12,
+					krol_przed = 7.5,
+					krol_bok = 2.6,
+					krol_maks = 36.0,
+					krok_st = 9.6,
+					slime_odl = 6.5,
+					cel_odl = 3.0,
+					rusza_st = 3.0,
+					rusza_s = 1.1,
+					krol_mija = 3.6,
+					przelicz_s = 0.4,
+					przelicz_st = 3.0,
+					slime_krol = { 5.0, 6.0 },
+					kamera = {
+						tyl = 13.5,
+						gora = 6.4,
+						bok = 1.5,
+						przed = 9.0,
+						pole = 76.0,
+						wejscie_s = 0.6,
+						wyjscie_s = 0.6,
+						przod = 16.0,
+						obrot = 4.6,
+						skos = {
+							slime = 34.0,
+							slime2 = 34.0,
+							jajko = 24.0,
+						},
+					},
+					utknal_s = 0.9,
+					maks_s = 14.0,
+					wroc_odl = 45.0,
+					wroc_s = 5.0,
+				},
+				{ 50.0, 0.0 },
+				{ 100.0, 9.0 },
+				{ 44.0, -9.0 },
+			},
+			w = {
+				{ 91.0, 0.0 },
+				{ 53.0, 0.0 },
+				{ 44.0, -9.0 },
+			},
+		},
+		{
+			f = "trasaBiegu",
+			a = {
+				{
+					predkosc = 25.0,
+					min_odl = 10.0,
+					osie = {
+						{ -9.0, 55.0 },
+						{ 82.0, 90.0 },
+					},
+					punkt_przed = 7.0,
+					odswiez_s = 0.12,
+					krol_przed = 7.5,
+					krol_bok = 2.6,
+					krol_maks = 36.0,
+					krok_st = 9.6,
+					slime_odl = 6.5,
+					cel_odl = 3.0,
+					rusza_st = 3.0,
+					rusza_s = 1.1,
+					krol_mija = 3.6,
+					przelicz_s = 0.4,
+					przelicz_st = 3.0,
+					slime_krol = { 5.0, 6.0 },
+					kamera = {
+						tyl = 13.5,
+						gora = 6.4,
+						bok = 1.5,
+						przed = 9.0,
+						pole = 76.0,
+						wejscie_s = 0.6,
+						wyjscie_s = 0.6,
+						przod = 16.0,
+						obrot = 4.6,
+						skos = {
+							slime = 34.0,
+							slime2 = 34.0,
+							jajko = 24.0,
+						},
+					},
+					utknal_s = 0.9,
+					maks_s = 14.0,
+					wroc_odl = 45.0,
+					wroc_s = 5.0,
+				},
+				{ 50.0, 0.0 },
+				{ 104.0, 9.0 },
+				{ 170.0, 0.0 },
+			},
+			w = {
+				{ 105.0, 0.0 },
+				{ 132.0, 0.0 },
+				{ 140.0, 0.0 },
+				{ 170.0, 0.0 },
+			},
+		},
+		{
+			f = "trasaBiegu",
+			a = {
+				{
+					predkosc = 25.0,
+					min_odl = 10.0,
+					osie = {
+						{ -9.0, 55.0 },
+						{ 82.0, 90.0 },
+					},
+					punkt_przed = 7.0,
+					odswiez_s = 0.12,
+					krol_przed = 7.5,
+					krol_bok = 2.6,
+					krol_maks = 36.0,
+					krok_st = 9.6,
+					slime_odl = 6.5,
+					cel_odl = 3.0,
+					rusza_st = 3.0,
+					rusza_s = 1.1,
+					krol_mija = 3.6,
+					przelicz_s = 0.4,
+					przelicz_st = 3.0,
+					slime_krol = { 5.0, 6.0 },
+					kamera = {
+						tyl = 13.5,
+						gora = 6.4,
+						bok = 1.5,
+						przed = 9.0,
+						pole = 76.0,
+						wejscie_s = 0.6,
+						wyjscie_s = 0.6,
+						przod = 16.0,
+						obrot = 4.6,
+						skos = {
+							slime = 34.0,
+							slime2 = 34.0,
+							jajko = 24.0,
+						},
+					},
+					utknal_s = 0.9,
+					maks_s = 14.0,
+					wroc_odl = 45.0,
+					wroc_s = 5.0,
+				},
+				false,
+				{ 0.0, 0.0 },
+				{ 90.0, 3.0 },
+			},
+			w = {
+				{ 90.0, 3.0 },
+			},
+		},
 	},
-	skrot = "d483d3369642",
+	skrot = "6331ce9c4192",
 }

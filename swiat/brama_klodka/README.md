@@ -31,6 +31,10 @@ Pliki: `zrodla/KrolBramy.luau` (król i scenka), `zrodla/KotScenki.luau` (kot gr
 (wygenerowany: `python -B swiat/brama_klodka/dane_krola.py`), `Moduly/RigNpc` i `Moduly/LogikaNpc` (kopie z
 `swiat/npc_gra/zrodla` przy budowie). Próba w Play z filmem: `python -B swiat/brama_klodka/testy/proba_krola.py <folder poza repo> [--kowal] [--bramy-krain]`.
 
+**W poradniku scenka jest krótka (v3, 2.01.2027):** po otwarciu bramy nie ma pożegnania ani przelotu. Scenka oddaje króla
+poradnikowi atrybutem `KrolOddany` i kończy się, a poradnik prowadzi kota dalej. Las jest wtedy oznaczony jako obejrzany
+(`swiat/cutscenka_biomu`). Reszta tego rozdziału opisuje scenkę poza poradnikiem.
+
 **Przelot przez Las w tej samej scence (od 1.12.2026, Karol na sesji 30.11):** ruchy króla bez zmian; po pożegnaniu
 króla kamera nie wraca do gracza, tylko zostaje na ostatnim ujęciu i leci przelot przez Las (`D.przelot = "las"`,
 `KotScenki.przelot` → pakiet `swiat/cutscenka_biomu`, który zapisuje „widział” — przy wejściu do Lasu przelot się już

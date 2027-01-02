@@ -47,6 +47,8 @@ z `BohaterSwiat` i pet zostają przy postaci — pakiet ich nie rusza.
 - **Przełącznik pomijania:** atrybut kontenera `Pomijanie`; od 16.12.2026 domyślnie `true` (`ustawienia.json` →
   `pomijanie.domyslnie`, w Studio ustawione) — po 1 s lotu przelot kończy przycisk, Spacja, **stuknięcie ekranu
   albo klik**; wartość ustawiona w Edit przechodzi na odbudowany kontener.
+- **W poradniku bez przelotu (v3, 2.01.2027):** gdy brama Leśna otwiera się w trakcie poradnika (`PoradnikTrwa`), serwer
+  od razu zapisuje Las jako obejrzany i nie gra przelotu, bo gracz biegnie dalej za królem.
 - **Przelot zaraz po otwarciu bramy (od 1.12.2026, Karol na sesji 30.11: jedna sekwencja):** scenki bram
   (`swiat/bramy_krain` po strażniku, Brama Leśna po scence króla — `KotScenki.przelot` w `swiat/brama_klodka`) zostawiają
   kamerę na ostatnim ujęciu z atrybutem kamery `PrzelotPoBramie` = id krainy i wysyłają `"zamow"` (id krainy). Serwer

@@ -40,6 +40,11 @@ USTAWIENIA = {
     # 1.12.2026 (Karol, sesja 30.11): zaraz po otwarciu bramy — ciąg dalszy tej samej scenki — przelot kamery przez Las
     # (id krainy w pakiecie swiat/cutscenka_biomu; KotScenki.przelot); scenka króla bez zmian
     "przelot": "las",
+    # poradnik v3 (Karol 2.01.2027: „tutorial jako filmik prowadzący gracza za rękę”, „żeby nie był za długi bardzo”): gdy
+    # gracz jest w poradniku (atrybut gracza „trwa”), scenka króla jest krótka — bez zdania o kotce (historię opowiada film),
+    # bez pożegnania i bez przelotu — a król zostaje i prowadzi dalej: jego miejsce (CFrame) idzie do atrybutu kontenera
+    # „oddany”, który czyta swiat/poradnik
+    "poradnik": {"trwa": "PoradnikTrwa", "oddany": "KrolOddany"},
     # klucz daje król przy bramie (29.11, wariant (a) z raportu dla Karola): klient prosi w chwili złapania klucza,
     # serwer sprawdza odległość od bramy i odstęp (nie po 5 s jak dawniej)
     "klucz": {"zasieg": 34.0, "odstep_s": 2.0},
@@ -104,7 +109,8 @@ USTAWIENIA = {
         "sprzatanie_po_s": 4.0,
         # dalszy ciąg scenki króla (29.11): klucz już tkwi w kłódce (wbił go kot), więc zegar startuje od przekręcenia,
         # kamera dojeżdża z ujęcia skoku do K1, dymek OPEN! przy przekręceniu; bez powrotu kamery (pożegnanie króla)
-        "kontynuacja": {"start": 3.7, "kamera_s": 0.6, "dymek": [3.8, 5.2], "koniec": 9.0},
+        # koniec_krotka: w poradniku (v3, Karol 2.01.2027) scenka kończy się, gdy wrota stoją otworem, a szczątki znikły
+        "kontynuacja": {"start": 3.7, "kamera_s": 0.6, "dymek": [3.8, 5.2], "koniec": 9.0, "koniec_krotka": 8.5},
     },
     "scena_test": {"atrybut_pauzy": "ScenaPauza"},     # haczyk próby: zatrzymuje zegar scenki w podanej sekundzie
 }

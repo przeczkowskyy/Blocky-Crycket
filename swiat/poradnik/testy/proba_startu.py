@@ -8,7 +8,8 @@
 Play przez tools/studio_mcp.py (znacznik próby: świeży gracz, bez prawdziwego zapisu). Punkty:
 S01 klasa i rasa na jednym ekranie (tytuł, karta klasy, panel ras, strzałki; nic na siebie nie zachodzi) ·
 S02 dotknięcie rasy i strzałki klasy zmienia koty (rasa u wszystkich trzech, strój i broń zostają) ·
-S03 jedno PLAY: klasa i rasa ustawione, kamera wraca · S04 gracz stoi ok. 16 st od króla, scenka nie rusza sama ·
+S03 jedno PLAY: klasa i rasa ustawione, kamera wraca · S04 gracz stoi ok. 16 st od króla, a gdy nic nie robi, kot sam
+podchodzi i scenka rusza (v3, 2.01.2027) ·
 S05 SKIP przy pierwszym oglądaniu scenki króla → brama otwarta, krok „slime” ·
 S06 kuźnia: pierwszy raz w poradniku bez SKIP, drugi raz dotknięcie skraca · S07 zaklinanie: Spacja skraca ·
 S08 sakwa: przycisk SKIP · S09 konsola bez błędów naszych skryptów.
@@ -216,19 +217,16 @@ def main():
                   "po jednym PLAY: klasa %s, rasa %s, ekran %s, kamera %s (%.1f s z obsługą próby)" % (
                       st.get("klasa"), st.get("rasa"), st.get("ekran"), st.get("kamera"), time.time() - t0))
             # ---------------------------------------------------------- król
-            sk = czekaj(lambda: (lambda t: t if t.startswith("krol:") else None)(luau(KOD["skok_klienta"]).strip('"')), 30) or "brak"
-            time.sleep(1.2)
+            sk = czekaj(lambda: (lambda t: t if t.startswith("krol:") else None)(luau(KOD["skok_klienta"]).strip('"')), 30, 0.2) or "brak"
+            p = js(KOD["poz"], "Server")  # od razu: po ok. 2,5 s bez ruchu gracza kot sam podchodzi do króla
             zrzut("s04_przy_krolu")
-            sama = bool(czekaj(lambda: luau(KOD["etapy_czytaj"]).strip('"') or None, 4))
             kr = js(KOD["krol"])
             m = kr.get("miejsce") or [0, 0, 0]
             m = [m.get("X", 0), m.get("Y", 0), m.get("Z", 0)] if isinstance(m, dict) else m
-            p = js(KOD["poz"], "Server")
             o = math.hypot(p[0] - m[0], p[2] - m[2]) if len(p) == 3 else 999
-            punkt("S04", sk == "krol:ok" and 12 < o < 20 and not sama,
-                  "przeniesienie %s, %.1f st od króla, scenka ruszyła sama: %s" % (sk, o, sama))
-            # gracz robi kilka kroków do króla (MoveTo jak dotknięcie gałki)
-            luau(GR + 'gracz.Character:FindFirstChildOfClass("Humanoid"):MoveTo(Vector3.new(%f, %f, %f)) return "ok"' % (m[0], m[1], m[2]), "Server")
+            sama = bool(czekaj(lambda: luau(KOD["etapy_czytaj"]).strip('"') or None, 14, 0.2))
+            punkt("S04", sk == "krol:ok" and 12 < o < 20 and sama,
+                  "przeniesienie %s, %.1f st od króla; bez ruchu gracza scenka ruszyła: %s" % (sk, o, sama))
             pr = czekaj(lambda: (lambda w: w if w.get("widac") else None)(
                 js(H + 'return H:JSONEncode(workspace.BramaKlodka.Sygnaly.SterowanieKlienta:Invoke("krolPrzycisk") or {})')), 15, 0.2) or {}
             zrzut("s05_skip_krola")

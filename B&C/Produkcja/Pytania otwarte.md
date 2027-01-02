@@ -3097,7 +3097,8 @@ Szczegóły: tabela sezonu, prawda o postaciach i plan są w [[Serial — Dad We
 Gra: bc
 
 Szczegóły: słowa Karola z czatu 25.12.2026: „Myśleliśmy też że tylko gracz będzie się manualnie bił, turówkę, w danegonacj i walkach pvp - gildie”. Zdanie agenta: (a). Podział jest dobry, bo trzy krainy to ok. 720 walk i na telefonie nikt nie chce klikać każdej. Lochy i gildie zobaczy jednak dopiero gracz, który już został, więc nie poprawią pierwszego dnia. Strażnicy mają gotowe areny i zawsze są uruchamiani ręcznie, ale pierwszy wypada po ok. godzinie gry (model), dlatego potrzebna jest też jedna wcześniejsza walka. Przeciw (c): cała trudność pięciu krain jest ustawiona pod walkę automatyczną, a wersja na premierę jest już sprawdzona. Roblox pisze, że słaby start nie jest karą na zawsze i że poprawiona gra dostaje kolejną szansę ([Discovery FAQ](https://create.roblox.com/docs/discovery-faq)). Technika: silnik liczy tury i manę już dziś, a ruch kota wybiera jedna funkcja (`Umiejetnosci.akcja`), więc na serwerze zmiana jest mała. Większa praca to ekran, który odtwarza dziś całą walkę naraz. Gildie po premierze: [[Rejestr decyzji]], D-067. Zob. [[Arena (PvP)]], [[Katakumby — pierwszy loch (propozycja)]].
-**Odpowiedź:**
+**Dopisek 2027-01-02 20:50:** gracze powiedzieli Karolowi, że ręczna walka byłaby lepsza. Agent radził nie przebudowywać walki i zaproponował mały test: jeden wybór z trzech przycisków przed walką.
+**Odpowiedź:** Karol (czat z agentem, 2027-01-02): „Nie no useles jest walka chyba z wybieraniem przycisków. Męczące by to było chyba dla gracza”. Walka zostaje automatyczna, także testu z trzema przyciskami nie ma.
 
 ## 292. Paweł: 2X FISH za Robuxy mimo D-307?
 - Paweł chce karnet 2X FISH i mikstury 2X FISH (D-353). Karol 19.12 zdecydował, że Rybek na czas nie sprzedajemy (D-307).
@@ -3268,6 +3269,7 @@ Szczegóły: [[Poradnik v3 — film i prowadzenie za rękę (propozycja)]] — p
 **Odpowiedź:** (Karol, 2.01.2027, czat) „Rób filmik wdł planu. Chce go zobaczyć” — najpierw sam film; pięć kroków poradnika czeka, aż Karol go obejrzy.
 (Karol, 2.01.2027, czat, po wersji 1) „Naaah. Intro musi być bardziej kinowe. I nawiązywać do filmu komikwosego którego mamy na insta. jednak w tej cut scence nie pokazuj walk i innych mechanik bo to będzie w tutorialu.” — wersja 1 odrzucona, powstaje wersja 2.
 Stan (agent, 2.01.2027): wersja 2 gotowa i wysłana Karolowi na czat, czeka na ocenę. Dla graczy wyłączona.
+Stan (agent, 2.01.2027, 22:04): pięć kroków z wariantu (a) gotowych w Studio na polecenie Karola („A co z tutorialem?”), zdjęcia wysłane na czat. Do graczy trafią dopiero po jego zgodzie.
 
 ## 308. Karol, Paweł: osobne polskie konto TikTok dla CatCraftii?
 - Paweł chce 2.01 profil TikTok samej CatCraftii z filmem po polsku. Konta studia są ogólne i po angielsku (D-318).

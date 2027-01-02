@@ -792,6 +792,10 @@ def wszystko(W=None, styl=True):
             pod = [c for c in pod if c[2] + max(c[8:11]) / 2.0 > x0]      # tylko styk z poprzednią krainą
             uw.append("płaszczyzny gruntu rozsunięte: %d części, najwięcej o %.2f st" % rozwarstw_warstwami(cz, pod=pod))
             uw.append("ściany w jednej płaszczyźnie odsunięte: %d części" % odsun_sciany(cz))
+        # 2.01.2027 (Karol: „tekstury są pobugowane niektóre”): lica dwóch kolorów w jednej płaszczyźnie, które widzi
+        # kamera gracza — jedna z części rośnie o 0,04; zawsze na końcu, po stylach i rozwarstwieniu
+        from swiat.biomy.migotanie_widoczne import popraw
+        popraw(cz)
         wyj = b["wyj"]
         pliki[os.path.join(REPO, wyj, "czesci.json")] = tekst(cz, zwarty=True)
         pliki[os.path.join(REPO, wyj, "znaczniki.json")] = tekst(z)
