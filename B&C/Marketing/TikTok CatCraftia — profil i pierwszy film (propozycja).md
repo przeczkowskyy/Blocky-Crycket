@@ -41,6 +41,26 @@ Całość jest kodem w `swiat/film_patryk/`: miasteczko z `swiat/miasteczko_baza
 - Montaż: `python -B swiat/film_patryk/montaz.py <folder klatek> <film.mp4> --okladka <okladka.jpg>`. Napisy są w jednym miejscu, więc wersja angielska to podmiana tekstów, bez renderowania.
 - Prawy pas (ok. 140 px) i dół kadru (ok. 360 px) zostają wolne: tam telefon pokazuje ikony i opis.
 
+## Film 2 „Ostatnia kapustka” (46 sekund)
+Prośba Pawła z 2.01: większa historia, pojedynek Papa Fritasa z Patrykiem, koty i polski lektor, który czyta wszystkie napisy.
+
+| Czas | Obraz | Lektor i napis |
+|---|---|---|
+| 0,0–4,3 s | koty biją glutki, Patryk myje futerko | W tym miasteczku każdy walczy z potworami. Oprócz Patryka. |
+| 4,3–9,9 s | kot podaje kapustkę, Patryk jej pilnuje | Patryk, kapustka? On jej nie je. On jej pilnuje. |
+| 9,9–15,1 s | legenda w starym, brązowym obrazie | Sto lat temu Papa Fritas ukradł wszystkie kapustki. Została tylko jedna. |
+| 15,1–20,8 s | czerwony portal, wejście i taniec Papa Fritasa | I dzisiaj po nią wrócił. PAPA FRITAS!!! |
+| 20,8–25,6 s | koty przegrywają, ziemniak gniecie kapustkę | Koty próbowały go zatrzymać. Nie wyszło. KAPUSTKA!!! |
+| 25,6–29,4 s | kot krzyczy, Patryk odwraca głowę | PATRYYYYYYK! O nie. |
+| 29,4–40,0 s | pojedynek: frytki, lutnięcie, kot rzuca miecz, jeden cios | Patryk kontra Papa Fritas. Patryk, łap miecz! Jeden cios. |
+| 40,0–46,3 s | deszcz frytek, logo | I tak miasteczko dostało darmowe frytki. Nigdy nie ruszaj kapustki Patryka. |
+
+- **Lektor za 0 kredytów:** głos M1 z [Supertonic 3](https://huggingface.co/Supertone/supertonic-3), liczony na komputerze. Puszczony 1,4 raza szybciej razem z wysokością, bo tak ludzie odtwarzają głos z „In this town” ([StorySpawn](https://storyspawn.com/guides/in-this-town-narrator-voice/), [inthistown.io](https://inthistown.io/in-this-town-ai-voice)). Licencja pozwala na użycie w filmie, ale wymaga oznaczenia, że głos jest z AI.
+- **Dwie wersje pliku:** pełna (nasza muzyka, gotowa do wrzucenia) i `--pod-tiktok` z pustymi miejscami na oryginalne dźwięki: piosenka Papa Fritasa 17,8–20,8 s, krzyk „Patryk” 25,6–27,5 s.
+- **Oryginalne dźwięki** dodaje człowiek w aplikacji albo wgrywamy je do pliku po zgodzie autora. Krzyk to dźwięk „Patrick Kapustochka” muzyka [@artyon444](https://www.tiktok.com/@artyon444) ([dźwięk na TikToku](https://www.tiktok.com/music/original-sound-7714382602555558663), za [SongSeek](https://songseek.com/sound/patrick-kapustochka)). Autora piosenki Papa Fritasa nie ustaliliśmy.
+- **Pliki:** `czasy2.py` (ujęcia i kwestie), `film2.py` (klatki), `glos_lokalny.py` (lektor), `montaz2.py` (napisy i dźwięk).
+- **Przy publikacji** włączyć etykietę treści z AI.
+
 ## Dlaczego teraz
 - Mem z zającem był według opisów z przełomu roku nadal blisko szczytu ([GenZ Decoded](https://genzdecoded.com/blog/patrick-the-rabbit-meme)), a o „In this town” Washington Post pisał jeszcze 30.12.2026. Dźwięk trendu żyje zwykle 7–10 dni, więc film ma sens w najbliższych dniach.
 - Danych o popularności tego memu w Polsce nie znaleźliśmy.
