@@ -199,7 +199,12 @@ def dzwiek(plik):
     t = np.arange(int(2.1 * SR)) / SR
     daj(np.sin(2 * np.pi * (48 * t + 9 * t ** 2)) * (t / 2.1) ** 1.5, P["portal"], .3)
     daj(bum(), P["frita"] + .6, .6)
-    if not TIKTOK:
+    pios = os.path.join(GLOS, "piosenka.wav")                                  # własna piosenka na wejście Papa Fritasa; zastępuje kwestię d1
+    jest = os.path.isfile(pios) and not TIKTOK
+    if jest:
+        r = subprocess.run(["ffmpeg", "-v", "error", "-i", pios, "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], stdout=subprocess.PIPE, check=True).stdout
+        daj(np.frombuffer(r, np.float32).copy(), DZIURY["piosenka Papa Fritasa"][0], 1.0, 3.0)
+    elif not TIKTOK:
         daj(S["ryk_kolos"], P["frita"] + .6, .25, 1.0)
     for t0 in (.1, .6, 1.1):
         daj(S["unik"], P["atak"] + t0, .35); daj(S["blok_tarcza"], P["atak"] + t0 + .38, .45, .6); daj(bum(120, 50, .35), P["atak"] + t0 + .38, .45)
@@ -228,12 +233,12 @@ def dzwiek(plik):
     daj(bum(150, 60, .25), P["final"] + 1.55, .5); daj(S["galareta_plusk"], P["final"] + 1.55, .4, None, .8); daj(S["monety"], P["final"] + 1.8, .3, 1.2)
     szur(P["final"], T.RAZEM - .1)
     for k, g, tekst, uj, t0, dl in kwestie():
-        if not (TIKTOK and k in ("k2", "d1")):                                 # tu człowiek wstawia oryginał
+        if not (TIKTOK and k in ("k2", "d1")) and not (jest and k == "d1"):                                 # tu człowiek wstawia oryginał
             daj(MOWA[k][0], t0, 1.0, na=mw)
     for k, g, tekst, uj, t0, dl in kwestie():                                  # niskie uderzenie pod mocnymi zdaniami
         if k in MOCNE:
             daj(bum(70, 32, .8), t0, .35)
-    f0 = DZIURY["piosenka Papa Fritasa"][1] if TIKTOK else P["frita"] + .6
+    f0 = DZIURY["piosenka Papa Fritasa"][1] if TIKTOK or jest else P["frita"] + .6
     for plik_m, skad, a, b, g in (("muzyka_17_bazar_psotny.mp3", 2, 0, P["lore"], .55), ("muzyka_11_wulkan.mp3", 12, P["lore"], P["frita"], .6), ("muzyka_14_walka_straznik.mp3", 20, f0, P["zgniot"], .8),
                                   ("muzyka_13_walka.mp3", 20, P["vs"], P["cios"] + .1, .85), ("muzyka_17_bazar_psotny.mp3", 20, P["uczta"], T.RAZEM, .65)):
         daj(muzyka(plik_m, skad, b - a), a, g, na=mu)

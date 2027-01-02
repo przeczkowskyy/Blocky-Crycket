@@ -7,9 +7,10 @@ tags: [produkcja, dziennik]
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
 ## 2027-01-02 14:55 · Claude Code u Pawła (TikTok CatCraftii: film 2 z pojedynkiem i polskim lektorem)
-- **Od Pawła (czat, 2.01):** film z większą historią, pojedynek Papa Fritasa z Patrykiem, koty, lektor jak w filmach „In this town”, bez kupowania kredytów.
+- **Od Pawła (czat, 2.01):** film z większą historią, pojedynek Papa Fritasa z Patrykiem, koty, lektor jak w filmach „In this town”, najpierw bez kupowania kredytów.
 - **Gotowe do obejrzenia:** 46 sekund, 21 ujęć, lektor czyta wszystkie napisy. Czeka na ocenę Pawła; nic nie jest opublikowane.
 - **Darmowy polski lektor:** `swiat/film_patryk/glos_lokalny.py` (Supertonic 3, działa na komputerze, 0 kredytów). Przyda się też do innych filmów. Trzeba oznaczać, że głos jest z AI.
+- **Uzupełnienie 15:05:** Paweł doładował Higgsfield i wybrał lektora z ElevenLabs. Nagrany cały tekst i własna piosenka o Papa Fritasie, razem z próbkami ok. 5 kredytów. Darmowy lektor zostaje jako zapas.
 - **Oryginalna piosenka i krzyk z mema** nie są wgrane do pliku. Jest druga wersja filmu z pustymi miejscami, żeby dodać je w aplikacji.
 - **Pliki i notatki:** `swiat/film_patryk/` (`czasy2.py`, `film2.py`, `glos_lokalny.py`, `montaz2.py`), [[TikTok CatCraftia — profil i pierwszy film (propozycja)]].
 
