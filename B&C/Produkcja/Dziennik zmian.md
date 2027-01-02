@@ -6,6 +6,13 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2027-01-02 13:15 · Claude Code u Pawła (marketing: profil TikTok CatCraftii i film z zającem Patrykiem)
+- **Od Pawła (czat, 2.01):** profil TikTok dla samej CatCraftii i jeden krótki film po polsku w trendzie „In this town” z Patrykiem i Papa Fritą, w naszym stylu („zrob pod nasz styl zeby pasowalo wszysdtko do siebie”).
+- **Profil:** nazwa, bio, nazwa użytkownika i awatar gotowe do wklejenia: [[TikTok CatCraftia — profil i pierwszy film (propozycja)]]. Konto zakłada Paweł.
+- **Film:** 20 sekund, pion, polskie napisy, nasze miasteczko i koty. Cały z kodu w Blenderze, bez generatorów i bez kredytów. Czeka na ocenę Pawła, nigdzie nie wrzucony. Plik jest u Pawła poza repozytorium.
+- **Pytanie 308:** czy polskie konto CatCraftii ma działać obok angielskiego konta studia (D-318).
+- **Pliki:** `swiat/film_patryk/film.py`, `swiat/film_patryk/montaz.py`, nowa notatka, [[00 Marketing]], [[Pytania otwarte]]. Gra bez zmian.
+
 ## 2027-01-02 12:55 · Claude Code u Karola (CatCraftia: uwagi graczy i kody — start prac)
 - **Od Karola (czat, 2.01):** lista uwag graczy oraz prośba o nowy poradnik: film po wyborze postaci, prowadzenie za rękę, więcej mechanik, ale krótko.
 - **Znaleziony błąd:** z potworów wypada tylko 7 leśnych przedmiotów na klasę. Gdy gracz już ma dany przedmiot, karta wygranej go pokazuje, a w EQ nic nie przybywa. W naprawie.

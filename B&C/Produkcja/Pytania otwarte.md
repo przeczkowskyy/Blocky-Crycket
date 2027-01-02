@@ -3266,3 +3266,12 @@ Gra: bc
 
 Szczegóły: [[Poradnik v3 — film i prowadzenie za rękę (propozycja)]] — plan ujęć, kroki, pomiar i ryzyko.
 **Odpowiedź:**
+
+## 308. Karol, Paweł: osobne polskie konto TikTok dla CatCraftii?
+- Paweł chce 2.01 profil TikTok samej CatCraftii z filmem po polsku. Konta studia są ogólne i po angielsku (D-318).
+- (a) osobne polskie konto CatCraftii, prowadzi Paweł, a konto studia zostaje po angielsku — poleca agent
+- (b) bez nowego konta: film idzie na konto studia z angielskimi napisami
+Gra: wspolne
+
+Szczegóły: mieszanie języków na jednym koncie myli widzów, więc polskie filmy potrzebują własnego miejsca. Koszt (a) to drugie konto do prowadzenia. Teksty i scenariusz są w [[TikTok CatCraftia — profil i pierwszy film (propozycja)]]. Zmienię zdanie, jeśli po pięciu filmach polskie konto będzie miało mniej wyświetleń niż konto studia.
+**Odpowiedź:**
