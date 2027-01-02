@@ -33,6 +33,7 @@ tags: [marketing, hub]
 - [[Twórcy i streamerzy — plan (propozycja)]] — kogo zapraszamy do zagrania w CatCraftię, kiedy, na jakich zasadach i za ile (24.12.2026; lista osób poza repozytorium).
 - [[Odpowiedzi w komentarzach — ściąga]] — gotowe odpowiedzi pod filmami serialu, w roli Crycketa.
 - [[Konta — zestaw startowy]] — nazwa, uchwyt, bio i zdjęcie profilowe do wklejenia, rozgrzewanie kont.
+- [[TikTok CatCraftia — profil i pierwszy film (propozycja)]] — teksty polskiego profilu samej gry i film z zającem Patrykiem (prośba Pawła z 2.01.2027).
 - [[Plan treści — pierwsze dwa tygodnie]] — kalendarz klipów, lista nagrań z gry, propozycja dziennika twórców.
 - [[Obsada wirtualnych streamerów]] — pula postaci AI i gotowe reakcje.
 - [[Wyniki klipów]] — liczby i decyzje po próbie.
