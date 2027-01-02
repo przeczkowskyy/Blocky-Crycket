@@ -2,30 +2,6 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2027-01-02T18:14:21+01:00",
- "prace": [
-  {
-   "id": "poprawki-graczy-0201",
-   "tytul": "CatCraftia: poprawki po uwagach graczy i kody w sklepie",
-   "stan": "w_toku",
-   "etap": "Domykam niesprawdzone punkty przed wydaniem",
-   "start": "2027-01-02T12:30:16+01:00",
-   "koniec_szacowany": "2027-01-02T20:30:00+01:00",
-   "aktualizacja": "2027-01-02T18:14:21+01:00",
-   "obszary": [
-    "src/server/Opcje.server.luau",
-    "src/shared/OpcjeDane.luau",
-    "src/client/SklepRobuxClient.client.luau",
-    "src/client/NazwyGraczyClient.client.luau",
-    "src/client/OknoQuestowClient.client.luau",
-    "src/server/Questy.server.luau",
-    "src/client/Wykrzykniki.client.luau",
-    "swiat/kowal_proba/**",
-    "swiat/test_walki2/zrodla/**",
-    "swiat/poradnik/**"
-   ],
-   "kto": "Claude (Karol)",
-   "komputer": "3f925810"
-  }
- ]
+ "aktualizacja": "2027-01-02T19:22:51+01:00",
+ "prace": []
 }
