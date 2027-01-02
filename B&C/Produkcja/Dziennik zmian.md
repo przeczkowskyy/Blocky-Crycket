@@ -6,6 +6,15 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2027-01-02 16:30 · Claude Code u Karola (CatCraftia: film otwarcia, wersja 2)
+- **Od Karola (czat, 2.01):** „Intro musi być bardziej kinowe. I nawiązywać do filmu komikwosego którego mamy na insta. jednak w tej cut scence nie pokazuj walk i innych mechanik bo to będzie w tutorialu.”
+- **Gotowe do oceny:** 34 sekundy z lektorem, muzyką i efektami. Komiks z odcinka „Zero to Hero” ożywa, kamera wpada w czwarty kadr i dalej leci scena 3D w grze, z kotem gracza. Film jest u Karola na czacie.
+- **Sprawdzone w Studio:** cały przebieg w ok. 60 klatkach na sekundę, przerwanie w każdym ujęciu, kliknięcie SKIP i spacja, siedem ras kota. Po filmie wraca kamera, światło, śnieg, okna i muzyka miasteczka.
+- **Nie sprawdzone:** prawdziwy telefon. Dźwięku agent nie słyszy, zmierzył tylko głośność i zgodność słów lektora.
+- **Stan:** wyłączony dla graczy. Ścieżka dźwiękowa nie jest wgrana do Roblox, czeka na zgodę Karola.
+- **Przy okazji:** ucho króla przy bramie miga z bliska także w grze. Zadanie dopisane.
+- **Pliki:** `src/client/FilmWstepu.luau`, `FilmKomiks.luau`, `FilmSala.luau`, `FilmAktorzy.luau`, `FilmWstepuClient.client.luau`, `assets/processed/FilmWstepu/` (17 obrazów), [[Poradnik v3 — film i prowadzenie za rękę (propozycja)]], [[Zadania]], [[Pytania otwarte]].
+
 ## 2027-01-02 15:00 · Claude Code u Karola (marketing: dwa słabe filmy zdjęte z planu)
 - **Od Karola (czat, 2.01):** „Filmiki z 3 wilkami i z wykuwaniem unique są bez sensu i słabe.”
 - **Zdjęte przed publikacją:** „3 wolves vs my grandma” (miał wyjść dziś o 18:00) i „What does 0.5% look like” (20:00). Nie ma ich też na liście na TikToka. Pliki zostają.

@@ -4,7 +4,7 @@
 	go zobaczyć” — film czeka na jego ocenę, więc dla graczy jest WYŁĄCZONY (WLACZONY = false). W Studio uruchamia go
 	haczyk prób: BindableFunction „Sterowanie” w tym skrypcie:
 		("graj", opcje)      film od początku; wraca od razu, wynik w ("ostatnie")
-		("pomin") · ("ruszaj", t) · ("czas") · ("trwa") · ("gotowy") · ("ostatnie") · ("ustaw", pole, wartosc)
+		("pomin") · ("ruszaj", t) · ("czas") · ("trwa") · ("gotowy") · ("ostatnie") · ("ustaw", pole, wartosc) · ("przeladuj")
 ]]
 local RunService = game:GetService("RunService")
 
@@ -38,6 +38,20 @@ if RunService:IsStudio() then
 			return Film.ostatnie
 		elseif co == "ustaw" then
 			Film[a] = b
+			return "ok"
+		elseif co == "przeladuj" then
+			-- próby: nowa treść modułów filmu (Source podmienione w trwającym Play) bez ponownego startu gry
+			local stary = script:FindFirstChild("Swieze")
+			if stary then
+				stary:Destroy()
+			end
+			local f = Instance.new("Folder")
+			f.Name = "Swieze"
+			for _, n in { "FilmAktorzy", "FilmSala", "FilmKomiks", "FilmWstepu" } do
+				script.Parent:FindFirstChild(n):Clone().Parent = f
+			end
+			f.Parent = script
+			Film = require(f:FindFirstChild("FilmWstepu")) :: any
 			return "ok"
 		end
 		return nil

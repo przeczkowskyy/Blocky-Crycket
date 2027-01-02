@@ -6,28 +6,34 @@ tags: [poradnik, pierwsze-minuty, retencja]
 # Poradnik v3 — film i prowadzenie za rękę (propozycja)
 
 > [!info] W skrócie
-> Po wyborze postaci gracz ogląda 20-sekundowy film z własnym kotem: o co chodzi i co będzie robić. Potem robi sam tylko pięć rzeczy, a kot biegnie do nich za królem. Ekran nigdzie nie gaśnie. Resztę mechanik widać w krótkim przelocie przez miasto, a każda tłumaczy się jednym zdaniem przy pierwszej wizycie.
+> Po wyborze postaci gracz ogląda 34-sekundowy film z własnym kotem: kto porwał kotkę króla i po co gracz rusza w drogę. Można go pominąć. Potem robi sam tylko pięć rzeczy, a kot biegnie do nich za królem. Ekran nigdzie nie gaśnie. Resztę mechanik widać w krótkim przelocie przez miasto, a każda tłumaczy się jednym zdaniem przy pierwszej wizycie.
 
 ## Dlaczego nie sam film
 - **Film pokazuje, ale nie uczy.** Gracz zapamięta to, co sam zrobił.
 - **Mamy na to liczbę.** Z pierwszej reklamy do pierwszej walki doszło 15 z 31 nowych graczy. Skrót startu z 1.01 nie ma jeszcze pomiaru.
 - **Dzisiejszy poradnik ma 11 kroków** i między nimi gasi ekran i przenosi gracza. To właśnie „tepanie”, którego ludzie nie rozumieją.
 
-## Film po wyborze postaci — wersja 2 (w budowie od 2.01.2027)
+## Film po wyborze postaci — wersja 2 (do oceny od 2.01.2027)
 > [!quote] Karol, 2.01.2027, po obejrzeniu wersji 1
 > „Naaah. Intro musi być bardziej kinowe. I nawiązywać do filmu komikwosego którego mamy na insta. jednak w tej cut scence nie pokazuj walk i innych mechanik bo to będzie w tutorialu.”
 
-Film łączy się z pierwszym odcinkiem „Zero to Hero” z Instagrama ([[Seria z historią — Zamknięte bramy (propozycja)]]): te same rysunki, ten sam czarnoksiężnik, ten sam lektor. Kształt poniżej to propozycja agenta.
+Film łączy się z pierwszym odcinkiem „Zero to Hero” z Instagrama ([[Seria z historią — Zamknięte bramy (propozycja)]]): te same rysunki, ten sam czarnoksiężnik, ten sam lektor i ta sama muzyka. Kształt poniżej to propozycja agenta.
 
 | Czas | Obraz | Napis na ekranie |
 |---|---|---|
-| 0–9 s | Strona komiksu w burzy: trzy kadry z filmu wskakują po kolei, kamera jedzie po papierze | ONE DARK NIGHT… · YOINK! · NO ONE DARED TO FOLLOW. |
-| 9–17 s | Czwarty kadr jest żywy: kot gracza wchodzi do sali tronowej, najpierw w tuszu, potem wlewa się kolor | EXCEPT YOU. |
-| 17–21 s | Czarnoksiężnik podnosi się z tronu, uderza kosturem, zielony błysk zalewa ekran | — |
-| 21–27 s | Z portalu na rynek wypada ten sam kot, legendarna zbroja rozsypuje się na bruku, król prosi o pomoc | BACK TO LEVEL 1 |
+| 0–10 s | Strona komiksu w burzy: czarnoksiężnik porywa kotkę, król płacze, nikt nie ma odwagi iść do zamku. Kamera jeździ po papierze, postacie i chmury się ruszają | ONE DARK NIGHT… · YOINK! · MY CAT!!! · NO ONE DARED TO FOLLOW. |
+| 10–15 s | Czwarty kadr jest żywy. Kamera wpada do środka: kot gracza w legendarnej zbroi podnosi miecz | …EXCEPT YOU. · THE KINGDOM'S BEST HERO |
+| 15–19 s | Kotka w klatce, a obok czarnoksiężnik na tronie śmieje się i uderza kosturem | THE DARK SORCERER |
+| 19–24 s | Pod bohaterem otwiera się zielony portal. Spada, a zbroja i poziomy lecą z niego po kolei | IT DID NOT GO WELL. · LEVEL 100 → LEVEL 1 |
+| 24–29 s | Ląduje na rynku bez niczego, zbroja rozsypuje się po bruku, zapłakany król prosi o pomoc | BACK TO LEVEL 1 · PLEASE… SAVE MY CAT! |
+| 29–34 s | Kot marszczy brwi, wskazuje na zamkniętą bramę, a kamera siada za jego plecami | SAVE THE KING'S CAT! |
 
 - **Bez walk i mechanik** (walka, kucie, jajka, krainy) — to zostaje dla poradnika.
-- Ostatnie ujęcie kończy się za plecami kota gracza, więc poradnik zaczyna się bez cięcia.
+- Film kończy się na żywym kocie gracza, więc poradnik zaczyna się bez cięcia.
+- **SKIP od drugiej sekundy:** przycisk, spacja, Enter albo B na padzie.
+- **Sprawdzone w Studio:** cały przebieg, przerwanie w każdym ujęciu (kamera, światło, okna i muzyka wracają), siedem ras kota.
+- **Nie sprawdzone:** prawdziwy telefon.
+- **Dla graczy wyłączony.** Ścieżka z lektorem jest gotowa, ale nie jest wgrana do Roblox. Włączenie i wgranie dopiero po zgodzie Karola.
 
 ## Film po wyborze postaci — wersja 1 (odrzucona 2.01.2027)
 | Czas | Obraz | Napis |
@@ -39,7 +45,7 @@ Film łączy się z pierwszym odcinkiem „Zero to Hero” z Instagrama ([[Seria
 
 Film powstaje w silniku gry, z kotem i klasą gracza. Bez pliku wideo i bez nowych nagrań.
 
-**Stan 2.01.2027:** wersja 1 była gotowa w Studio, wyłączona dla graczy; Karol ją odrzucił, zastępuje ją wersja 2. Dwie różnice: zamiast przelotu nad mapą są areny ze Strażnikami, a król nie rzuca klucza (klucz gracz dostaje od niego w poradniku).
+**Stan 2.01.2027:** wersja 1 była gotowa w Studio, wyłączona dla graczy; Karol ją odrzucił i zastąpiła ją wersja 2. Dwie różnice: zamiast przelotu nad mapą są areny ze Strażnikami, a król nie rzuca klucza (klucz gracz dostaje od niego w poradniku).
 
 ## Pięć rzeczy, które gracz robi sam
 1. **Walka ze slime'em** — pierwsza najpóźniej 45 s po wyborze postaci.
