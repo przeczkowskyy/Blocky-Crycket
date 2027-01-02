@@ -605,7 +605,7 @@ def main(k=None):
         for cel, nowy in pliki.items():
             try:
                 with open(cel, encoding="utf-8", newline="") as f:
-                    stary = f.read()
+                    stary = f.read().replace("\r\n", "\n")  # git na Windows zapisuje CRLF, generator LF
             except OSError:
                 stary = None
             if stary != nowy:
