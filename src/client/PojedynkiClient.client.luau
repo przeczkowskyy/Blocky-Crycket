@@ -322,19 +322,28 @@ local function zbudujLico(czesc: BasePart)
 	if ranking then
 		ranking.Enabled = false -- dawny ranking poziomów graczy serwera (rysuje go serwer miasteczka)
 	end
+	-- Karol 2.01.2027 (zadanie: uwagi graczy, „dbałość o szczegóły”): napisy leżały na namalowanych wierszach deski i nie
+	-- zgadzały się z nimi. Teraz deskę zakrywa granatowa plansza z pięcioma wierszami; przechył jak u deski (2°).
+	local plansza = new("Frame", { Name = "Board", AnchorPoint = SRODEK, Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromScale(0.985, 0.985),
+		Rotation = -2, BackgroundColor3 = Color3.fromRGB(26, 44, 88), BorderSizePixel = 0 }, sg)
+	rog(plansza, 14)
+	new("UIStroke", { Thickness = 5, Color = Color3.fromRGB(255, 200, 52) }, plansza)
 	local function tekst(nazwa: string, x: number, y: number, w: number, h: number, kolor: Color3, lewo: boolean?): TextLabel
-		local t = Rama.napis(sg, "", { Name = nazwa, Position = UDim2.fromScale(x, y), Size = UDim2.fromScale(w, h), TextColor3 = kolor,
+		local t = Rama.napis(plansza, "", { Name = nazwa, Position = UDim2.fromScale(x, y), Size = UDim2.fromScale(w, h), TextColor3 = kolor, ZIndex = 3,
 			TextXAlignment = if lewo then Enum.TextXAlignment.Left else Enum.TextXAlignment.Center, TextTruncate = Enum.TextTruncate.AtEnd }, 60, 4)
 		return t
 	end
-	tekst("Title", 0.05, 0.02, 0.9, 0.17, ZLOTY).Text = "HALL OF HONOR"
+	tekst("Title", 0.05, 0.03, 0.9, 0.15, ZLOTY).Text = "HALL OF HONOR"
 	licoWiersze = {}
 	for i = 1, 5 do
-		local y, k = 0.2 + (i - 1) * 0.128, PODIUM[i] or BIALY
-		licoWiersze[i] = { m = tekst("Place" .. i, 0.04, y, 0.1, 0.115, k), n = tekst("Player" .. i, 0.16, y, 0.56, 0.115, k, true),
-			p = tekst("Points" .. i, 0.73, y, 0.23, 0.115, k) }
+		local y = 0.2 + (i - 1) * 0.131
+		local tlo = new("Frame", { Name = "Row" .. i, Position = UDim2.fromScale(0.035, y), Size = UDim2.fromScale(0.93, 0.118), BorderSizePixel = 0,
+			BackgroundColor3 = PODIUM[i] or Color3.fromRGB(58, 92, 160), ZIndex = 2 }, plansza)
+		rog(tlo, 9)
+		licoWiersze[i] = { m = tekst("Place" .. i, 0.045, y + 0.012, 0.1, 0.094, BIALY), n = tekst("Player" .. i, 0.16, y + 0.012, 0.55, 0.094, BIALY, true),
+			p = tekst("Points" .. i, 0.73, y + 0.012, 0.22, 0.094, BIALY) }
 	end
-	tekst("Footer", 0.05, 0.86, 0.9, 0.1, BIALY).Text = "WIN DUELS - GET WEEKLY REWARDS!"
+	tekst("Footer", 0.05, 0.872, 0.9, 0.09, BIALY).Text = "WIN DUELS - GET WEEKLY REWARDS!"
 	sg.Parent = czesc
 	lico = sg
 	local pp = new("ProximityPrompt", { Name = "HallOfHonor", ActionText = "Ranking", ObjectText = "Hall of Honor", KeyboardKeyCode = Enum.KeyCode.E,

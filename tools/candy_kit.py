@@ -120,6 +120,11 @@ def luau():
     linie += ["\t},", "\tIkona = {"]
     linie += [f"\t\t{n} = {rid('PetyOkno' + n)}," for n in ("Klodka", "Plecak", "Ptaszek", "Plus", "Strzalka", "Lapa", "Gwiazda", "Metka")]
     linie += ["\t},"]
+    # boczne zakładki plecaka (2.01.2027, tools/eq_zakladki_kolory.py); dwie wersje były już w zestawie makiety 02
+    linie += ["\t-- okno ekwipunku, boczne zakładki plecaka: { żółta = wybrana, niebieska = pozostałe }", "\tZakladkiPlecaka = {"]
+    linie += [f"\t\tTab{k} = {{ {rid('EqZakladka' + k + z)}, {rid('EqZakladka' + k + n)} }}," for k, z, n in
+              (("Weapons", "", "Niebieska"), ("Armor", "Zolta", ""), ("Jewelry", "Zolta", "Niebieska"), ("Others", "Zolta", "Niebieska"))]
+    linie += ["\t},"]
     # karta przedmiotu i menu kołowe (makiety 03 i 04): obrazy i wymiary z tools/karta_candy_czesci.py
     kj = ROOT / "assets/processed/CandyKarta/karta.json"
     if kj.exists():
@@ -155,12 +160,20 @@ def luau():
                   "\tDrzewko = {",
                   "\t\tOkno = { " + ", ".join(rid(f"DrzOkno{i}") for i in range(1, 5)) + " },",
                   f"\t\tPanel = {prost(dd['panel'])},", f"\t\tBaner = {prost(dd['baner'])},", f"\t\tMapa = {prost(dd['mapa'])},",
+                  "\t\t-- Karol 16.12 (D-292, „grafiki w skill tree mają bardzo słabą rozdzielczość”): kafle 512 px zamiast 256 px",
+                  "\t\t-- (assets/processed/CandyDrzewko/ostre, rejestr.json tamże); proporcje i lico bez zmian",
                   "\t\tHeks = {"]
-        linie += [f"\t\t\t{k} = {rid('DrzHeks' + k)}," for k in ("Bialy", "Niebieski", "Zielony", "Fioletowy", "Zloty", "Szary", "Czerwony")]
-        linie += [f"\t\t\tObraz = {{ {hx['obraz'][0]}, {hx['obraz'][1]} }},", f"\t\t\tLicoGora = {hx['lico_gora']},",
+        # 2.01.2027: numery ostrych kafli z ich rejestru — wcześniej generator cofał je do wersji 256 px z manifestu
+        ostre = json.loads((ROOT / "assets/processed/CandyDrzewko/ostre/rejestr.json").read_text(encoding="utf-8"))["obrazy"]
+        linie += [f'\t\t\t{k} = "rbxassetid://{ostre["DrzHeks" + k + "512"]["obraz"]}",'
+                  for k in ("Bialy", "Niebieski", "Zielony", "Fioletowy", "Zloty", "Szary")]
+        linie += [f"\t\t\tCzerwony = {rid('DrzHeksCzerwony')}, -- Karol 22.12 (ścieżki klas)"]  # od razu ostry, numer z manifestu
+        linie += [f"\t\t\tObraz = {{ {2 * hx['obraz'][0]}, {2 * hx['obraz'][1]} }},", f"\t\t\tLicoGora = {hx['lico_gora']},",
                   f"\t\t\tLicoDol = {hx['lico_dol']},", "\t\t},",
                   f"\t\tZakladkaZolta = {rid('DrzZakladkaZolta')},", f"\t\tZakladkaNiebieska = {rid('DrzZakladkaNiebieska')},",
-                  f"\t\tLicznik = {rid('DrzLicznik')},", f"\t\tGroty = {rid('DrzGroty')},", "\t},",
+                  f"\t\tLicznik = {rid('DrzLicznik')},",
+                  "\t\t-- groty strzałek mapy: 4 pola po 128 px (prawo, dół, lewo, góra), kolor przez ImageColor3 (tools/drzewko_sciezki_czesci.py)",
+                  f"\t\tGroty = {rid('DrzGroty')},", "\t},",
                   f"\tX = {rid('CandyX')},"]
     # okna Index (makiety 08–09) i sklepu za Robuxy (11): wspólna płyta okna i części (tools/indeks_sklep_candy_czesci.py)
     oj = ROOT / "assets/processed/CandyOkna/okna.json"
@@ -183,7 +196,9 @@ def luau():
                   "\t\tIndeks = {"]
         linie += [czesc(k, n) for k, n in (
             ("KrainaLas", "IdxKrainaZielona"), ("KrainaBagno", "IdxKrainaTurkusowa"),
-            ("KrainaDzungla", "IdxKrainaPomaranczowa"), ("KrainaPustynia", "IdxKrainaPiaskowa"),
+            ("KrainaDzungla", "IdxKrainaPomaranczowa"), ("KrainaPustynia", "IdxKrainaPiaskowa"))]
+        linie += ["\t\t\tKrainaGory = { \"rbxassetid://92063289635592\", 602, 120 }, -- 23.12.2026: niebieska pigułka z zestawu, bez nowej grafiki"]
+        linie += [czesc(k, n) for k, n in (
             ("KrainaUnique", "IdxKrainaFioletowa"), ("Pasek", "IdxPasek"),
             ("Plakietka", "IdxPlakietka"), ("Panel", "IdxPanel"), ("PanelZloty", "IdxPanelZloty"), ("Slot", "IdxSlot"),
             ("SlotPusty", "IdxSlotPusty"), ("Kafel", "IdxKafel"))]

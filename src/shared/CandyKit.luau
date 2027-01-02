@@ -28,6 +28,13 @@ return {
 		Gwiazda = "rbxassetid://117512348114029",
 		Metka = "rbxassetid://72238831655363",
 	},
+	-- okno ekwipunku, boczne zakładki plecaka: { żółta = wybrana, niebieska = pozostałe }
+	ZakladkiPlecaka = {
+		TabWeapons = { "rbxassetid://127823718486577", "rbxassetid://96732196200415" },
+		TabArmor = { "rbxassetid://132579406267012", "rbxassetid://75447906107777" },
+		TabJewelry = { "rbxassetid://112062419178635", "rbxassetid://85463340345545" },
+		TabOthers = { "rbxassetid://135831091617147", "rbxassetid://125636541783881" },
+	},
 	-- karta przedmiotu (makieta 03): rama rozciągana w pionie (Slice), nagłówek i plakietka oceny barwione kolorem;
 	-- wymiary w pikselach obrazu ramy (tools/karta_candy_czesci.py)
 	Karta = {

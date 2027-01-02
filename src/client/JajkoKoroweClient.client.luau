@@ -502,7 +502,7 @@ end
 ------------------------------------------------------------------ karta petów (układ tablicy Karola)
 -- jedna karta na jajko w świecie (id jajka → karta nad jego punktem E)
 type Karta = { id: string, gui: BillboardGui, etykiety: { [string]: TextLabel }, ikony: { ImageLabel },
-	ramki: { ImageLabel }, szanse: any, cena: number?, ile: number, opisy: { [number]: any } }
+	ramki: { ImageLabel }, szanse: any, cena: number?, ile: number, opisy: any }
 local karty: { [string]: Karta } = {}
 
 --[[ Karta szans nad jajkiem w stylu Candy Sky (makieta 29_jajko_karta, playtest Pawła #2, 14.12): złożona z części
@@ -570,8 +570,9 @@ local function zbudujTablice(punkt: BasePart, id: string, tytul: string): Karta
 	local b = Instance.new("BillboardGui")
 	local k: Karta = { id = id, gui = b, etykiety = {}, ikony = {}, ramki = {}, ile = 1, opisy = {} }
 	b.Name = "SzanseJajka"
-	b.Size = UDim2.fromScale(4.4, 4.4 * KH / KW)
-	b.StudsOffset = Vector3.new(4.6, 1.5, 0)
+	-- Karol 2.01.2027 (zadanie: uwagi graczy): karta większa (było 4,4 studa), dolna krawędź w tym samym miejscu
+	b.Size = UDim2.fromScale(5.2, 5.2 * KH / KW)
+	b.StudsOffset = Vector3.new(5, 2.06, 0)
 	b.MaxDistance = 28
 	b.LightInfluence = 0
 	b.Adornee = punkt
@@ -664,6 +665,7 @@ local function odswiezCene(k: Karta)
 	local zl = player:GetAttribute("Gold")
 	local ile = if typeof(zl) == "number" and cena > 0 then math.clamp(math.floor(zl / cena), 1, k.ile) else k.ile
 	k.etykiety["Cena"].Text = Liczby.skrot(cena * ile)
+	k.opisy.cena = k.etykiety["Cena"].Text -- pasek na telefonie (OpisPetaJajka)
 	k.etykiety["Hatch"].Text = if ile > 1 then "HATCH " .. ile else "HATCH"
 end
 

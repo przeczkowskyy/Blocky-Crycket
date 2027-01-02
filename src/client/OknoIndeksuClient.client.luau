@@ -133,7 +133,7 @@ local podpis = tresc(pasekKrain, "Tap a found piece to try it on your cat", { Na
 local przyciskiKrain: { [string]: any } = {}
 for i, k in ipairs(KRAINY_PASKA) do
 	local cz = I[k.czesc]
-	local b = plytka(pasekKrain, cz, { Name = "Realm_" .. k.id, AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.new(0, (i - 1) * KROK_KRAIN, 0.5, 0),
+	local b = plytka(pasekKrain, cz, { Name = "Realm_" .. k.id, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.new(0, (i - 1) * KROK_KRAIN + 106, 0.5, 0),
 		Size = UDim2.fromOffset(212, 50), ZIndex = 4 }, nil, 50 / cz[3], "ImageButton")
 	local t = napis(b, k.nazwa, { Name = "Label", AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.fromScale(0.09, 0.5), Size = UDim2.fromScale(0.46, 0.56),
 		TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 5 }, 28, 2.5)
@@ -776,7 +776,8 @@ local function rysujPrzedmioty()
 		local pk = przyciskiKrain[k.id]
 		local widoczna = k.id ~= "unique" or unique
 		pk.b.Visible = widoczna
-		pk.b.Position = UDim2.new(0, (i - 1) * krokKrain, 0.5, 0) -- Karol 18.12 (zadanie: Index na telefonie): krok zależny od ekranu
+		-- Karol 18.12 (zadanie: Index na telefonie): krok zależny od ekranu; punkt zaczepienia w środku zakładki (2.01.2027)
+		pk.b.Position = UDim2.new(0, (i - 1) * krokKrain + pk.b.Size.X.Offset / 2, 0.5, 0)
 		if widoczna then
 			local g = grupyKrainy(klasa, k.id)
 			local a, b = policz(g)
@@ -788,8 +789,10 @@ local function rysujPrzedmioty()
 			end
 		end
 		local aktywna = k.id == kraina
-		pk.sc.Scale = if aktywna then 1.08 else 1
-		pk.b.ImageColor3 = if aktywna then Color3.new(1, 1, 1) else Color3.fromRGB(215, 215, 215)
+		-- Karol 2.01.2027 (zadanie: uwagi z gry, „Kolory zakładek”): kolory krain zostają, ale wybrana ma pełny kolor,
+		-- a reszta jest wyraźnie przygaszona (żółta Pustynia wyglądała na wybraną); wybrana nie wchodzi już na sąsiadkę
+		pk.sc.Scale = if aktywna then 1.05 else 1
+		pk.b.ImageColor3 = if aktywna then Color3.new(1, 1, 1) else Color3.fromRGB(160, 160, 160)
 	end
 	if znalezione ~= nil then
 		ustawPostep(mamR, razemR)

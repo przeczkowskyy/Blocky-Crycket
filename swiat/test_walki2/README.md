@@ -11,6 +11,19 @@
 > ekranie. Gracz podchodzi do tablicy, wybiera klasę, przeciwnika i poziom, i ogląda walkę policzoną przez silnik v2.
 > Wzór i punkt odniesienia: prototyp v1 w `swiat/test_walki_roblox/` (zostaje bez zmian, obok).
 
+## Mniejszy ekran walki i słowo FIGHT! (2.01.2027)
+
+Uwagi Karola z gry (1.01): „Mniejsze UI podczas walki” i „napis fight UI”. Zmienia się tylko rozmiar i układ.
+
+- **Jeden mnożnik `k`** (`InterfejsWalki2._przelicz`): telefon (kadr do 430 punktów wysokości) 0,88, komputer (od 900) 0,7,
+  pomiędzy płynnie. Stałe: `MNIEJ_TELEFON`, `MNIEJ_KOMPUTER`, `WYS_TELEFON`, `WYS_KOMPUTER`. Skaluje tabliczki z paskami, VS,
+  licznik tury, rząd przycisków, wstęgę umiejętności, baner i okno wyniku. Przyciski zostają od 44 punktów, liczba życia od 12,5.
+- **Stany przy postaci** („POISON! 5”): na komputerze o 22% mniejsze (`mniejStany`). Liczby obrażeń i dymki Pawła bez zmian.
+- **Statystyki po stuknięciu** na telefonie zostają w układzie jednej karty. Przy mniejszych tabliczkach mieścił się tam szeroki
+  układ z komputera i zakrywał obu walczących.
+- **FIGHT!** to samo słowo z promieniami, biało-złote, lekko pochylone, wyżej niż środek kadru i bez wstęgi.
+  VICTORY! i DEFEAT! zachowują wstęgę.
+
 ## Zwykły cios i dymki (24.12.2026)
 
 Polecenie Pawła z 24.12: „poprawił animacje uników, ataków podstawowych, krytyka (…) dymki”. Zmienia się tylko obraz: chwila

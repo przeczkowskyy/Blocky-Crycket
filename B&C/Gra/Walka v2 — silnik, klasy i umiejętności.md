@@ -166,6 +166,7 @@ Zlecenie Karola z 16.12 (pytanie 214 b), makieta `assets/makiety/candy-sky/42_wa
 - **Gdzie w kodzie:**
   - silnik i jego kopia w Pythonie: `src/server/Walka/{Silnik,Przeciwnicy,Statystyki}.luau`, `tools/walka/silnik.py`;
   - ekran walki: `swiat/test_walki2/zrodla/InterfejsWalki2.luau` i `PlanWalki.luau` (nowe pola strony);
+  - 2.01.2027 (uwagi Karola z gry): elementy ekranu walki mniejsze o 30% na komputerze i o 12% na telefonie, FIGHT! bez wstęgi; szczegóły w `swiat/test_walki2/README.md`;
   - rozpad bossa: `swiat/test_walki2/zrodla/OdtwarzaczWalki2.luau` (`Sesja:rozpadPokonanego`); przycisk AUTO: `src/client/AutoWalkaClient.client.luau`.
 - **Sprawdzone:**
   - testy silnika (`TestRozrzut`) i zgodność Luau z Pythonem na 660 wzorcach, w tym nowe przypadki rozrzutu i złe wejścia;
