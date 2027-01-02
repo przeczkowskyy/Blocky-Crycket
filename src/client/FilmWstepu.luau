@@ -7,7 +7,8 @@
 
 		F.graj(opcje?) → "koniec" | "pominiety" | "blad"   (czeka do końca filmu)
 		F.pomin()                                          przerwij (przycisk SKIP, klawisz, próba)
-		F.wczytaj()                                        pobierz obrazy wcześniej (np. podczas wyboru postaci)
+		F.wczytaj()                                        przygotuj obrazy wcześniej (podczas wyboru postaci)
+		F.zwolnij()                                        obrazy na zapas znikają (film sam to robi na końcu)
 		F.gotowy() → bool, czego brakuje
 	opcje: bezPominiecia, tempo (1 = normalnie), stop (próby: zatrzymaj zegar w tej sekundzie; F.ruszaj(t) puszcza dalej),
 	       tylko ({ [id ujęcia] = true })
@@ -286,6 +287,11 @@ local function buduj(s: any, co: { [string]: boolean })
 				kotkaSiedzi(s, 0, 0, 0)
 				idzie(s, 0)
 				s.gotowe.sala = true
+				task.spawn(function() -- siatki i tekstury sali wczytują się, póki na ekranie jest komiks
+					pcall(function()
+						ContentProvider:PreloadAsync({ s.folder })
+					end)
+				end)
 			end
 			if co.wir or co.krol then
 				s.zwykly = A.zwykly(s.folder, rasa)
@@ -403,7 +409,7 @@ U.komiks = {
 		repeat
 			s.dziura = s.komiks.krok(0)
 			RunService.RenderStepped:Wait()
-		until s.komiks.gotowy() or os.clock() - t0 > 3 or s.pomin
+		until s.komiks.gotowy() or os.clock() - t0 > 1.5 or s.pomin
 	end,
 	krok = function(s, t)
 		s.dziura = s.komiks.krok(t)
@@ -1055,7 +1061,7 @@ local function przyciskSkip(s: any)
 end
 
 ------------------------------------------------------------------ obrazy i dźwięk
-local wczytane = { trwa = false, ok = false }
+local obrazki: any = nil -- { folder, komiks = etykiety kartek komiksu }
 -- ścieżka dźwiękowa we własnej grupie: okno opcji dopisuje dźwięki bez grupy do „efektów”, a te milkną na czas filmu
 local function sciezka(): Sound?
 	if F.SCIEZKA == 0 then
@@ -1072,29 +1078,56 @@ local function sciezka(): Sound?
 	end
 	return (g :: any):FindFirstChild("SciezkaFilmu")
 end
+-- Każdy obraz jest od początku narysowany jako prawie przezroczysty piksel: dopiero wtedy Roblox przygotowuje teksturę,
+-- a PreloadAsync z samymi adresami nie wczytuje w Studio nic (pomiary: PreloadUI 24.11.2026, tutaj 2.01.2027). Ekran leży
+-- w folderze, bo sala wyboru postaci i scenki wyłączają wszystkie ScreenGui leżące wprost w PlayerGui.
 function F.wczytaj()
-	if wczytane.trwa or wczytane.ok then
+	if obrazki then
 		return
 	end
-	wczytane.trwa = true
-	task.spawn(function()
-		local lista: { any }, zle = { sciezka() }, 0
-		for _, id in K.OBRAZY do
-			table.insert(lista, id)
+	local folder = Instance.new("Folder")
+	folder.Name = "FilmObrazy"
+	obrazki = { folder = folder, komiks = {} }
+	local g = Instance.new("ScreenGui")
+	g.Name, g.ResetOnSpawn, g.IgnoreGuiInset, g.DisplayOrder = "FilmObrazy", false, true, -1000
+	g.Parent = folder
+	local wszystkie: { Instance } = { sciezka() :: any }
+	local function dodaj(id: string, komiks: boolean)
+		local i = Instance.new("ImageLabel")
+		i.Size, i.BackgroundTransparency, i.ImageTransparency, i.Image = UDim2.fromOffset(1, 1), 1, 0.99, id
+		i.Parent = g
+		table.insert(wszystkie, i)
+		if komiks then
+			table.insert(obrazki.komiks, i)
 		end
-		for _, id in S.OBRAZY do
-			table.insert(lista, id)
-		end
-		table.insert(lista, A.TWARZE)
+	end
+	for _, id in K.OBRAZY do
+		dodaj(id, true)
+	end
+	for _, id in S.OBRAZY do
+		dodaj(id, false)
+	end
+	dodaj(A.TWARZE, false)
+	folder.Parent = gracz:WaitForChild("PlayerGui")
+	task.spawn(function() -- tylko pierwszeństwo w kolejce; o gotowości mówi IsLoaded
 		pcall(function()
-			ContentProvider:PreloadAsync(lista, function(_, stan)
-				if stan ~= Enum.AssetFetchStatus.Success then
-					zle += 1
-				end
-			end)
+			ContentProvider:PreloadAsync(wszystkie)
 		end)
-		wczytane.trwa, wczytane.ok, wczytane.zle = false, true, zle
 	end)
+end
+function F.zwolnij() -- obrazy na zapas znikają: po filmie albo gdy film się nie odbył
+	if obrazki then
+		obrazki.folder:Destroy()
+		obrazki = nil
+	end
+end
+local function komiksGotowy(): boolean
+	for _, i in obrazki.komiks do
+		if not i.IsLoaded then
+			return false
+		end
+	end
+	return true
 end
 
 ------------------------------------------------------------------ przebieg
@@ -1204,6 +1237,12 @@ function F.graj(opcje: any?): string
 		zbudujEkran(s)
 		naStart()
 		gui = s.m.Kot.schowajGui()
+		-- okna, które gra włącza dopiero w trakcie (HUD pół sekundy po wyborze postaci, cel poradnika), też czekają do końca
+		s.straz = RunService.RenderStepped:Connect(function()
+			for _, g in s.m.Kot.schowajGui() do
+				table.insert(gui :: any, g)
+			end
+		end)
 		-- śnieg świąteczny leci za kamerą: z bliska płatki to wielkie białe kule na obrazie
 		s.snieg = {}
 		for _, d in (znajdz(workspace, "Swieta", "ChmuraSniegu") or s.folder):GetChildren() do
@@ -1239,10 +1278,10 @@ function F.graj(opcje: any?): string
 		F.wczytaj()
 		if plan[1].id == "komiks" then
 			local t0 = os.clock()
-			while not wczytane.ok and os.clock() - t0 < 4 and not s.pomin do
+			while not komiksGotowy() and os.clock() - t0 < 4 and not s.pomin do
 				RunService.RenderStepped:Wait()
 			end
-			if not wczytane.ok and plan[2] then
+			if not komiksGotowy() and plan[2] then
 				table.insert(s.braki, "obrazy komiksu")
 				table.remove(plan, 1)
 			end
@@ -1264,7 +1303,7 @@ function F.graj(opcje: any?): string
 			end
 			TweenService:Create(g, TweenInfo.new(0.5), { Volume = 0 }):Play()
 		end
-		kam.CameraType = Enum.CameraType.Scriptable
+		kam.CameraType, s.oddanaKamera = Enum.CameraType.Scriptable, 0
 		local pocz = 0
 		local reszta = 0 -- ile film wybiegł poza koniec poprzedniego ujęcia; bez tego obraz zostaje w tyle za dźwiękiem
 		for nr, u in plan do
@@ -1314,6 +1353,12 @@ function F.graj(opcje: any?): string
 				cf = cf * CFrame.Angles(math.noise(s.t * 0.6, 1.5) * 0.012 * r, math.noise(s.t * 0.55, 7.5) * 0.012 * r, math.noise(s.t * 0.4, 4.5) * 0.006 * r)
 				if not surowy then
 					cf = cf * drganie(s)
+				end
+				-- zdarza się, że typ kamery zaraz po ustawieniu wraca na poprzedni (ta sama zagadka co w straży kamery
+				-- w swiat/teleport_chmury); kamera gracza i szyldy miasteczka działałyby wtedy w tle przez cały film
+				if kam.CameraType ~= Enum.CameraType.Scriptable then
+					kam.CameraType = Enum.CameraType.Scriptable
+					s.oddanaKamera += 1
 				end
 				kam.CFrame = cf
 				kam.Focus = cf * CFrame.new(0, 0, -10)
@@ -1385,6 +1430,9 @@ function F.graj(opcje: any?): string
 		end
 	end)
 	bezpiecznie(function()
+		if s.straz then
+			s.straz:Disconnect()
+		end
 		if s.m.Kot then
 			s.m.Kot.sterowanie(true)
 			s.m.Kot.pokazGui(gui)
@@ -1415,6 +1463,7 @@ function F.graj(opcje: any?): string
 	for _, x in { s.kartka, s.folder } do
 		x:Destroy()
 	end
+	F.zwolnij()
 	task.delay(0.5, function()
 		for _, x in { s.gui, s.zaslona } do
 			if x then
@@ -1423,7 +1472,7 @@ function F.graj(opcje: any?): string
 		end
 	end)
 	biezacy = nil
-	F.ostatnie = { wynik = wynik, braki = s.braki, blad = if ok then nil else blad }
+	F.ostatnie = { wynik = wynik, braki = s.braki, oddanaKamera = s.oddanaKamera, blad = if ok then nil else blad }
 	return wynik
 end
 

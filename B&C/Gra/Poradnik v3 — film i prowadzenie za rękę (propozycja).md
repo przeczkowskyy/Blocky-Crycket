@@ -31,7 +31,8 @@ Film łączy się z pierwszym odcinkiem „Zero to Hero” z Instagrama ([[Seria
 - **Bez walk i mechanik** (walka, kucie, jajka, krainy) — to zostaje dla poradnika.
 - Film kończy się na żywym kocie gracza, więc poradnik zaczyna się bez cięcia.
 - **SKIP od drugiej sekundy:** przycisk, spacja, Enter albo B na padzie.
-- **Sprawdzone w Studio:** cały przebieg, przerwanie w każdym ujęciu (kamera, światło, okna i muzyka wracają), siedem ras kota.
+- **Kto go zobaczy:** nowy gracz, raz, zaraz po PLAY na wyborze postaci. Pierwszy obraz pojawia się po 0,3 s, a po filmie od razu rusza poradnik. Gdy film nie może ruszyć, po 4 s gra zaczyna się bez niego.
+- **Sprawdzone w Studio:** cały przebieg na komputerze i na ekranie wielkości telefonu, przerwanie w każdym ujęciu (kamera, światło, okna i muzyka wracają), siedem ras kota. Próba do powtarzania: `swiat/poradnik/testy/proba_filmu.py`.
 - **Nie sprawdzone:** prawdziwy telefon.
 - **Dla graczy wyłączony.** Ścieżka z lektorem jest gotowa, ale nie jest wgrana do Roblox. Włączenie i wgranie dopiero po zgodzie Karola.
 

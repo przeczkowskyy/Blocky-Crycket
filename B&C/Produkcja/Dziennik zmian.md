@@ -6,7 +6,15 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
-## 2027-01-02 16:30 · Claude Code u Karola (CatCraftia: film otwarcia, wersja 2)
+## 2027-01-02 16:30 · Claude Code u Karola (CatCraftia: włącznik filmu otwarcia)
+- **Gotowe, dla graczy nadal wyłączone:** nowy gracz zobaczy film raz, zaraz po PLAY na wyborze postaci. Gracz z zapisaną postacią go nie zobaczy.
+- **Poprawione przy okazji:** film stał na początku 3 sekundy w czerni, bo czekał na kadry komiksu spoza ekranu, a tych Roblox nie rysuje. Teraz pierwszy obraz jest 0,3 s po PLAY. Pasek gry i cel poradnika, które włączają się w trakcie, czekają do końca filmu.
+- **Zagadka kamery:** w dwóch z sześciu prób typ kamery zaraz po ustawieniu wracał na poprzedni (to samo opisuje straż kamery w paczce teleportu). Film sam to naprawia w tej samej klatce.
+- **Sprawdzone w Studio:** cały film na komputerze i na ekranie wielkości telefonu, SKIP, a także start gry bez filmu, gdy brakuje modelu króla. Nowa próba: `swiat/poradnik/testy/proba_filmu.py` (6 z 6 punktów).
+- **Nie sprawdzone:** prawdziwy telefon i film z wgraną ścieżką dźwiękową.
+- **Pliki:** `src/client/FilmWstepuClient.client.luau`, `FilmWstepu.luau`, `FilmKomiks.luau`, [[Poradnik v3 — film i prowadzenie za rękę (propozycja)]], [[Zadania]].
+
+## 2027-01-02 16:05 · Claude Code u Karola (CatCraftia: film otwarcia, wersja 2)
 - **Od Karola (czat, 2.01):** „Intro musi być bardziej kinowe. I nawiązywać do filmu komikwosego którego mamy na insta. jednak w tej cut scence nie pokazuj walk i innych mechanik bo to będzie w tutorialu.”
 - **Gotowe do oceny:** 34 sekundy z lektorem, muzyką i efektami. Komiks z odcinka „Zero to Hero” ożywa, kamera wpada w czwarty kadr i dalej leci scena 3D w grze, z kotem gracza. Film jest u Karola na czacie.
 - **Sprawdzone w Studio:** cały przebieg w ok. 60 klatkach na sekundę, przerwanie w każdym ujęciu, kliknięcie SKIP i spacja, siedem ras kota. Po filmie wraca kamera, światło, śnieg, okna i muzyka miasteczka.
