@@ -37,6 +37,21 @@ PLAC, KU, KW = Vector(O), Vector((3000.0, 700.0, 0.3)), Vector((3000.0, 1500.0, 
 PLAN_OB = [o for o in bpy.data.objects if o.name.startswith("plan")]
 
 
+_dzieci = {}
+
+
+def ukryj(o, ile):
+    """Jak w film.py, ale z pamięcią hierarchii i bez zapisów, które nic nie zmieniają: każdy zapis każe Blenderowi liczyć obiekt od nowa."""
+    if o.name not in _dzieci:
+        _dzieci[o.name] = [o] + list(o.children_recursive)
+    for x in _dzieci[o.name]:
+        if x.hide_render != ile:
+            x.hide_render = ile
+
+
+F.ukryj = M2.ukryj = ukryj
+
+
 def pokaz(*P):
     M2.pokaz(*P)
     if PAT in P:
@@ -45,12 +60,10 @@ def pokaz(*P):
 
 def scena(m):
     O[:] = m
-    for o in PLAN_OB:
-        o.hide_render = m is not PLAC
-    for o in KUZNIA:
-        o.hide_render = m is not KU
-    for o in WNETRZE:
-        o.hide_render = m is not KW
+    for L, gdzie in ((PLAN_OB, PLAC), (KUZNIA, KU), (WNETRZE, KW)):
+        for o in L:
+            if o.hide_render != (m is not gdzie):
+                o.hide_render = m is not gdzie
 
 
 # ------------------------------------------------------------------ bryły wprost z danych gry
@@ -548,7 +561,7 @@ def u_kuznia(u, d, t):
     kamera((lin(.1, -.35, gl(u, 1.9, 2.5)), lin(-10.8, -9.8, u / d), lin(3.4, 3.7, wsk)), (lin(.75, .05, wsk), 1, lin(3.7, 4.7, wsk)), 29, .3 * math.exp(-9 * po), t)
 
 
-CIOSY = (1.72, 2.42, 3.12)
+CIOSY = T3.CIOSY
 ROZM = (1.15, 1.6, 2.15, 2.9)
 
 
@@ -655,7 +668,7 @@ def u_kowala(u, d, t):
     if u < h:
         kowal((.35 + .1 * kr, -5.0, 0), 0, strach=1, usta=1.2, mlot_=False, sk=.95)
         rot(KOW, "rekaL", -165, 0, 20 + 8 * kr); rot(KOW, "rekaP", -165, 0, -20 + 8 * kr)
-    elif u < g:                                                               # wystają tylko nogi, podeszwami do kamery
+    elif u < g - .05:                                                         # wystają tylko nogi, podeszwami do kamery
         kowal((.35, lin(-6.35, -4.3, wc), lin(1.35, 1.7, wc)), 0, mlot_=False, sk=1.15, pochyl=-48)
         ukryj(KOW["tulow"], True)
         rot(KOW, "nogaL", 30 * kr); rot(KOW, "nogaP", -30 * kr)
@@ -710,7 +723,7 @@ def u_koty(u, d, t):
 def u_papa(u, d, t):
     """Papa Fritas wchodzi tanecznym krokiem; nad nim wyrasta paszcza i w pół słowa: chrup. Zostaje jedna frytka."""
     scena(PLAC)
-    h = 2.25
+    h = T3.CHRUP
     g = max(0, u - h)
     pokaz(*(() if g else (ZIEM,)))
     zly_portal(1, t)
@@ -728,7 +741,7 @@ def u_papa(u, d, t):
     ud = gl(u, h - .16, h)
     r = 5.0
     zu = max(0, math.sin(g * 15)) * gl(g, .35, .5) * (1 - gl(g, 1.1, 1.2))
-    zar_ust((0, lin(8.6, 3.4, ud), lin(-9.5, 1.2, wy) * (1 - ud) if not g else 0), r, lin(4, 70, gl(u, 1.45, 2.0)) * (1 - gl(u, h - .05, h + .05)) + 6 * zu, 0, 12 * ud * (not g), 0, 1, 1 - .9 * gl(g, .3, .5),
+    zar_ust((0, lin(8.6, 3.4, ud), lin(-13.5, 1.2, wy) * (1 - ud) if not g else 0), r, lin(4, 70, gl(u, 1.45, 2.0)) * (1 - gl(u, h - .05, h + .05)) + 6 * zu, 0, 12 * ud * (not g), 0, 1, 1 - .9 * gl(g, .3, .5),
             (.05 * math.sin(g * 4) * (g > .4), -.07 * (not g)), .13 * math.exp(-7 * g) * (g > 0) * math.cos(14 * g) + .03 * zu)
     sc.view_settings.exposure = -.3 * wy * (1 - gl(g, .1, .3))
     if g:
@@ -812,16 +825,16 @@ def u_rosnie(u, d, t):
     """Cisza, potem kapustka puchnie ponad całe miasteczko, przechyla się i połyka kamerę."""
     scena(PLAC)
     ro = gl(u, .3, 1.35)
-    r = lin(5, 15, ro) * (1 + .02 * math.sin(u * 30) * gl(u, .2, .3) * (1 - gl(u, 1.3, 1.5)))
+    r = lin(5, 19, ro) * (1 + .02 * math.sin(u * 30) * gl(u, .2, .3) * (1 - gl(u, 1.3, 1.5)))
     po, lec = gl(u, 1.4, 1.85), gl(u, 1.8, 2.25) ** 1.5
-    zar_ust((0, lin(5, 24, ro) - 21 * lec, 1.5 * lec), r, 76 * po, 0, 52 * po, 0, 1, .1 + .9 * gl(u, 1.2, 1.4), (0, -.09 * gl(u, .8, 1.2)), .05 * math.sin(u * 9) * (1 - gl(u, 1, 1.3)))
+    zar_ust((0, lin(5, 27, ro) - 24 * lec, 1.5 * lec), r, 76 * po, 0, 52 * po, 0, 1, .1 + .9 * gl(u, 1.2, 1.4), (0, -.09 * gl(u, .8, 1.2)), .05 * math.sin(u * 9) * (1 - gl(u, 1, 1.3)))
     pokaz(PAT)
     ustaw(PAT, (-.5, -7.0, 0), 180)
     patryk_luz(t)
     rot(PAT, "glowa", -22 * gl(u, .5, 1.2))
     mlot_pat(-120)
     sc.view_settings.exposure = -.45 * gl(u, .5, 1.3) - 3.5 * gl(u, 2.12, 2.3)
-    kamera((.15, -14.8, 1.7), (0, 3, lin(4.6, 8.2, gl(u, .3, 1.3))), lin(25, 20, ro), .2 * gl(u, .3, .5) + .4 * lec, t)
+    kamera((.15, -14.8, 1.7), (0, 3, lin(4.2, 9.0, gl(u, .3, 1.3))), 20, .2 * gl(u, .3, .5) + .4 * lec, t)
 
 
 def u_wkapuscie(u, d, t):
@@ -864,7 +877,7 @@ def u_wkapuscie(u, d, t):
         o_.rotation_euler, o_.scale = (0, math.radians(6 * math.sin(u * 6 + fz)), -a), (.7,) * 3
     w = gl(u, 0, 1.6)
     sc.view_settings.exposure = -2.5 * (1 - gl(u, 0, .3))
-    kamera((lin(.3, 0, w), lin(-11.5, -15.6, w), lin(3.0, 4.6, w)), (lin(.6, 0, w), 2, lin(3.0, 5.0, w)), lin(29, 27, w), 0, t)
+    kamera((lin(.3, 0, w) + .35 * gl(u, 1.2, d), lin(-11.5, -15.8, w) + 1.5 * gl(u, 1.2, d), lin(3.0, 4.6, w)), (lin(.6, 0, w), 2, lin(3.0, 5.0, w)), lin(29, 27, w), 0, t)
 
 
 FRY_D = [klocek("drzazga", (.18, .18, 1.3), ("E8AB4C", "BA893D", "6B4220")[i % 3], None, (0, 0, -50), .03) for i in range(14)]

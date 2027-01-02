@@ -71,7 +71,7 @@ Prośba Pawła z 2.01: każdy odcinek ma wstęp „W tym miasteczku…”, okrzy
 **Ton:** absurd i czarny humor bez krwi. Paweł 2.01: „ma nie być takie grzeczne”. Odrzucone: pomysł z mamą („Mama Fritas”) i grzeczna „Kapustka +10”.
 
 ### Odcinek 2: „Nigdy powyżej +9” (ok. 33 s)
-Scenariusz przyjęty przez Pawła 2.01 ze zmianą zakończenia: „wszyscy mieszkamy w wielkiej kapuście”. Stopklatki wysłane mu 2.01, pełny film powstaje po jego akceptacji.
+Scenariusz przyjęty przez Pawła 2.01 ze zmianą zakończenia: „wszyscy mieszkamy w wielkiej kapuście”. Stopklatki przyjęte 2.01 („dobra dawaj film lektor niech bedzie taki jak poprzednio”). Pełny film zbudowany 2.01, czeka na jego ocenę.
 
 | Obraz | Lektor |
 |---|---|
@@ -88,7 +88,8 @@ Scenariusz przyjęty przez Pawła 2.01 ze zmianą zakończenia: „wszyscy miesz
 
 Przypięty komentarz: „Co TY byś ulepszył do +11?”.
 
-- **Pliki:** `czasy3.py` (ujęcia i kwestie), `film3.py` (klatki). Kuźnia, kowal, ławka i latarnia pochodzą z gry. Kapustka z zębami i wnętrze kapusty to nowe bryły.
+- **Lektor:** ten sam głos i to samo przyspieszenie co w odcinku 1. Ostatnie zdanie zaczyna się tym samym nagraniem „W tym miasteczku” co pierwsze, więc film się zapętla.
+- **Pliki:** `czasy3.py` (ujęcia i kwestie), `film3.py` (klatki), `lektor3.py` (cięcie lektora), `montaz3.py` (napisy, dźwięk, okładka). Kuźnia, kowal, ławka i latarnia pochodzą z gry. Kapustka z zębami i wnętrze kapusty to nowe bryły.
 - **+9 to żart z filmu, nie zasada gry:** kowal w grze podnosi oceny statystyk od F do SSS, plusów nie ma. Opis i komentarze nie obiecują ulepszania do +9 ani wyżej.
 - **Dźwięki:** te same co w odcinku 1. Jeśli TikTok go wyciszy, seria dostaje nasze zamienniki.
 

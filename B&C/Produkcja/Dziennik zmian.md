@@ -6,6 +6,13 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2027-01-02 19:05 · Claude Code u Pawła (TikTok CatCraftii: odcinek 2 „Nigdy powyżej +9”)
+- **Od Pawła (czat, 2.01):** stopklatki przyjęte, „dobra dawaj film lektor niech bedzie taki jak poprzednio”.
+- **Gotowe do obejrzenia:** 33 sekundy, 14 ujęć, ten sam lektor co w odcinku 1, napisy słowo po słowie, okładka i opis. Czeka na ocenę Pawła, nic nie jest opublikowane.
+- **Dwie wersje:** z dźwiękami z TikToka, które dostarczył Paweł (TikTok może film wyciszyć), i zapas z naszą piosenką i okrzykiem.
+- **Sprawdzone:** obraz 1080 × 1920, 30 klatek na sekundę, bez czarnych klatek, głośność −14 LUFS. Dźwięku agent nie słyszy, tylko go mierzy.
+- **Pliki i notatki:** `swiat/film_patryk/` (`czasy3.py`, `film3.py`, `lektor3.py`, `montaz3.py`), [[TikTok CatCraftia — profil i pierwszy film (propozycja)]]. Film i okładka leżą poza repozytorium.
+
 ## 2027-01-02 16:30 · Claude Code u Karola (CatCraftia: włącznik filmu otwarcia)
 - **Gotowe, dla graczy nadal wyłączone:** nowy gracz zobaczy film raz, zaraz po PLAY na wyborze postaci. Gracz z zapisaną postacią go nie zobaczy.
 - **Poprawione przy okazji:** film stał na początku 3 sekundy w czerni, bo czekał na kadry komiksu spoza ekranu, a tych Roblox nie rysuje. Teraz pierwszy obraz jest 0,3 s po PLAY. Pasek gry i cel poradnika, które włączają się w trakcie, czekają do końca filmu.
