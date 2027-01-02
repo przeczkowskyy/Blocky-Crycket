@@ -9,8 +9,8 @@ Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i n
 ## 2027-01-02 14:05 · Claude Code u Karola (marketing: Day 5, wersja 3 z kartonami)
 - **Uwaga Karola (czat, 2.01):** „Ale nikt z tych osób nie zobaczy swojego kota z bliska jak na niego skoczę. Mogą poczuć się pominięci”.
 - **Zmiana w filmie:** na schodach śpią tylko 32 koty, na które Crycket już skoczył. Pozostałe 66 miejsc to kartony z nickami osób z kolejki i wystającymi uszami. Lektor mówi: „Your name's on a box? You're next!”. Z odcinka na odcinek kartony zamieniają się w koty.
-- **Sprawdzone:** każdy nick ma widocznego kota albo karton, głos zgadza się z tekstem, błyski i głośność w normie. Podgląd, okładka i opisy czekają na Karola.
-- **Bez zmian:** w miejscu kodu są znaki zapytania. Film wyjdzie po zgodzie Karola i po potwierdzeniu, że kod działa w opublikowanej grze.
+- **Sprawdzone:** każdy nick ma widocznego kota albo karton, głos zgadza się z tekstem, błyski i głośność w normie. Podgląd, okładka i opisy wysłane Karolowi.
+- **Bez zmian:** w miejscu kodu są znaki zapytania. Film zaakceptowany: „Super podoba mi się ta wersja. Można to opublikować” (Karol, czat, 2.01 14:35). Na Instagramie wyjdzie w niedzielę 3.01 o 20:00, jeśli kod będzie już działał w opublikowanej grze; inaczej przesuwamy film.
 - **Pliki:** `swiat/seria_kot/zrodla/UjeciaDzien.luau`, `plan_dnia.py`, `tlum.py`, `README.md`.
 
 ## 2027-01-02 14:00 · Claude Code u Karola (CatCraftia: poprawki po uwagach graczy i kody — sprawdzone w Studio)
