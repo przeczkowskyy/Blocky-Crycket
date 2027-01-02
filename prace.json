@@ -2,16 +2,16 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2027-01-02T20:15:39+01:00",
+ "aktualizacja": "2027-01-02T20:15:42+01:00",
  "prace": [
   {
    "id": "poradnik-v3",
    "tytul": "CatCraftia: nowy poradnik, piec krokow za krolem",
    "stan": "w_toku",
-   "etap": "Dane i logika",
+   "etap": "Proby",
    "start": "2027-01-02T19:22:55+01:00",
-   "koniec_szacowany": "2027-01-02T23:22:55+01:00",
-   "aktualizacja": "2027-01-02T19:22:55+01:00",
+   "koniec_szacowany": "2027-01-02T23:40:00+01:00",
+   "aktualizacja": "2027-01-02T20:15:42+01:00",
    "obszary": [
     "swiat/poradnik/**",
     "swiat/brama_klodka/**",
