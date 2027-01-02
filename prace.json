@@ -2,8 +2,21 @@
  "wersja": 1,
  "osoba": "pawel",
  "nazwa": "Paweł",
- "aktualizacja": "2027-01-02T13:09:31+01:00",
+ "aktualizacja": "2027-01-02T13:13:14+01:00",
  "prace": [
+  {
+   "id": "film-patryk2",
+   "tytul": "TikTok: dluzszy film, pojedynek i lektor",
+   "stan": "w_toku",
+   "start": "2027-01-02T13:13:14+01:00",
+   "koniec_szacowany": "2027-01-02T15:13:14+01:00",
+   "aktualizacja": "2027-01-02T13:13:14+01:00",
+   "obszary": [
+    "swiat/film_patryk/**"
+   ],
+   "kto": "Claude (przeczkowskyy)",
+   "komputer": "0c03c4ec"
+  },
   {
    "id": "koty-rasy-dopracowanie",
    "tytul": "Koty ras: dopracowanie modeli do referencji",
