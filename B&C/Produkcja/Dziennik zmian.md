@@ -6,6 +6,14 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2027-01-02 12:21 · Claude Code u Karola (marketing: pomysł na serię, która prowadzi do gry)
+- **Od Karola (czat, 2.01):** potrzebna nowa seria, która wprost zaciąga ludzi do gry, na wzór „Day 1 of getting 100 players”, z dobrym hakiem i kodami na start. Poprawki zgłoszone przez graczy Karol przekazuje oknu gry.
+- **Propozycja (czeka na decyzję):** [[Seria 100 miejsc — z filmu do gry (propozycja)]]. Kod z filmu zajmuje jedno ze 100 miejsc w grze, a kot gracza trafia do następnego odcinka.
+- **Podstawa z naszego konta:** filmy z nickami widzów mają 75–138 komentarzy, pozostałe najwyżej 3. W 155 komentarzach jest tylko jedno pytanie o nazwę gry.
+- **W grze:** okno CODES działa, ale lista kodów jest pusta, a kod wpisany w poradniku jest odrzucany.
+- **Instagram:** obie części odcinka 4 wyszły same o 12:00 i 12:15.
+- **Pliki:** nowa notatka, [[Pytania otwarte]], [[00 Marketing]]. Kod gry bez zmian.
+
 ## 2027-01-01 21:45 · Claude Code u Karola (marketing: Instagram publikuje się sam)
 - **Od Karola (czat, 1.01):** „Okej insta jest całe twoje. Wyślij tym ludziom komentarz”. Zapisane jako D-378 i dopisek do D-377.
 - **Nowe narzędzie:** `tools/marketing/publikuj_ig.py` bierze film, opis, okładkę, pierwszy komentarz i termin z harmonogramu w panelu, publikuje o czasie i wpisuje link do panelu. Wychodzą tylko filmy z listy zgody. Przed publikacją sprawdza, czy filmu nie ma już na koncie.

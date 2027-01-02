@@ -3245,3 +3245,13 @@ Gra: paws
 
 Szczegóły: w wersji 78 działa wariant Pawła, agent niczego tu nie zmienił. Przycisk pod tabliczką lekcji już pyta drugi raz, ale ten sam przycisk w rozmowie z Mogiem pomija lekcję od razu. Wariant (a) usuwa przypadkowe kliknięcie, które było powodem uwagi Karola, i nie zatrzymuje osób, które grę już znają.
 **Odpowiedź:**
+
+## 306. Karol: nowa seria „100 miejsc” z kodem do gry?
+- W grze jest 100 miejsc dla pierwszych graczy, dwa zajęte. Widz wpisuje kod z filmu, zajmuje miejsce i trafia do następnego odcinka.
+- (a) robimy próbę pięciu odcinków, gdy w grze zadziała pierwszy kod — poleca agent
+- (b) samo „Day N of getting 100 players”, bez miejsc i kodów: można zacząć od razu, ale widz nic nie dostaje
+- (c) zostajemy przy serii z kotami i tylko dopisujemy do niej kod
+Gra: wspolne
+
+Szczegóły: scenariusze pierwszych odcinków, nagroda, zasady, koszt i progi są w [[Seria 100 miejsc — z filmu do gry (propozycja)]]. Wariant (a) wymaga odpowiedzi na pytanie o miejsce na listę kodów (262). Zmienię zdanie, jeśli pięć odcinków przyniesie mniej niż trzy nowe miejsca.
+**Odpowiedź:**
