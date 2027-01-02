@@ -2,16 +2,16 @@
  "wersja": 1,
  "osoba": "karol",
  "nazwa": "Karol",
- "aktualizacja": "2027-01-02T14:35:41+01:00",
+ "aktualizacja": "2027-01-02T16:30:44+01:00",
  "prace": [
   {
    "id": "poprawki-graczy-0201",
    "tytul": "CatCraftia: poprawki po uwagach graczy i kody w sklepie",
    "stan": "w_toku",
-   "etap": "Film otwarcia wersja 2: proby w Studio",
+   "etap": "Film otwarcia i wlacznik gotowe, czeka na odpowiedz Karola",
    "start": "2027-01-02T12:30:16+01:00",
-   "koniec_szacowany": "2027-01-02T18:30:00+01:00",
-   "aktualizacja": "2027-01-02T14:35:41+01:00",
+   "koniec_szacowany": "2027-01-02T20:00:00+01:00",
+   "aktualizacja": "2027-01-02T16:30:44+01:00",
    "obszary": [
     "src/server/Opcje.server.luau",
     "src/shared/OpcjeDane.luau",
