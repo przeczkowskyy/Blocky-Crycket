@@ -10,7 +10,7 @@ Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i n
 - **Od Pawła (czat, 2.01):** „przygotuj lore jescze jednego filmiku”, a po scenariuszu „dobra dawaj budujmy to”.
 - **Zbudowany cały film, 35,5 s:** miasteczko w kapuście, którą ktoś nocami zjada. Winę dostaje Papa Fritas, a zjada Patryk. Na końcu okazuje się, że jest większy Patryk.
 - **Ten sam lektor, piosenka i okrzyk** co w odcinkach 1 i 2, do tego zapas z naszymi dźwiękami. Koszt lektora: ok. 1,1 kredytu.
-- **Film czeka na ocenę Pawła.** Nie był publikowany. Gra i Studio bez zmian.
+- **Paweł przyjął film (czat, 2.01):** „git kasuj to mozesz”. Klatki robocze skasowane, zostają skrypty i gotowe pliki poza repo. Film wrzuca Paweł. Gra i Studio bez zmian.
 - **Pliki:** `swiat/film_patryk/czasy4.py`, `film4.py`, `lektor4.py`, `montaz4.py`, [[TikTok CatCraftia — profil i pierwszy film (propozycja)]].
 
 ## 2027-01-02 19:22 · Claude Code u Karola (CatCraftia: kolory zakładek i drobiazgi w oknach)

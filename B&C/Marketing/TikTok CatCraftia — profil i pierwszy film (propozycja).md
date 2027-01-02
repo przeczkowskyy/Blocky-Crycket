@@ -94,7 +94,7 @@ Przypięty komentarz: „Co TY byś ulepszył do +11?”.
 - **Dźwięki:** te same co w odcinku 1. Jeśli TikTok go wyciszy, seria dostaje nasze zamienniki.
 
 ### Odcinek 3: „Ktoś zjada nam dom” (ok. 35 s)
-Dalszy ciąg zakończenia odcinka 2: miasteczko mieszka w kapuście i ktoś ją zjada. Scenariusz przyjęty przez Pawła 2.01 („dobra dawaj budujmy to”). Pełny film zbudowany 2.01, czeka na jego ocenę.
+Dalszy ciąg zakończenia odcinka 2: miasteczko mieszka w kapuście i ktoś ją zjada. Scenariusz przyjęty przez Pawła 2.01 („dobra dawaj budujmy to”), gotowy film też 2.01 („git”). Wrzuca go Paweł, po odcinku 2.
 
 | Obraz | Lektor |
 |---|---|
