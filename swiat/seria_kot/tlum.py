@@ -81,7 +81,7 @@ def opis(nick, nr, awatar, obraz):
     # „uzytkownik” 0 = lekki szablon (awatary.luau): zwykłe ciało i jedna rzecz na głowie, bez reszty stroju
     return {"id": "t%02d" % nr, "nick": nick, "uzytkownik": 0, "konto": awatar["_id"], "glowa": hexa(futro), "rece": hexa(futro),
             "tulow": hexa(kosz), "nogi": hexa(spod), "wlosy": rodzaj.get("HairAccessory", ""), "czapka": rodzaj.get("Hat", ""),
-            "kot": {"kolory": kolory, "gag": "kiwa"}, "_rzecz": wybor[0]["name"] if wybor else ""}
+            "kot": {"kolory": kolory, "gag": "kiwa", "czeka": True}, "_rzecz": wybor[0]["name"] if wybor else ""}
 
 
 def main():

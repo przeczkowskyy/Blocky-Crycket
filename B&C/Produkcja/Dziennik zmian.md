@@ -6,6 +6,13 @@ tags: [produkcja, dziennik]
 
 Najnowsze na górze. Każdy wpis: data, kto, co się zmieniło, które pliki i notatki.
 
+## 2027-01-02 14:05 · Claude Code u Karola (marketing: Day 5, wersja 3 z kartonami)
+- **Uwaga Karola (czat, 2.01):** „Ale nikt z tych osób nie zobaczy swojego kota z bliska jak na niego skoczę. Mogą poczuć się pominięci”.
+- **Zmiana w filmie:** na schodach śpią tylko 32 koty, na które Crycket już skoczył. Pozostałe 66 miejsc to kartony z nickami osób z kolejki i wystającymi uszami. Lektor mówi: „Your name's on a box? You're next!”. Z odcinka na odcinek kartony zamieniają się w koty.
+- **Sprawdzone:** każdy nick ma widocznego kota albo karton, głos zgadza się z tekstem, błyski i głośność w normie. Podgląd, okładka i opisy czekają na Karola.
+- **Bez zmian:** w miejscu kodu są znaki zapytania. Film wyjdzie po zgodzie Karola i po potwierdzeniu, że kod działa w opublikowanej grze.
+- **Pliki:** `swiat/seria_kot/zrodla/UjeciaDzien.luau`, `plan_dnia.py`, `tlum.py`, `README.md`.
+
 ## 2027-01-02 14:00 · Claude Code u Karola (CatCraftia: poprawki po uwagach graczy i kody — sprawdzone w Studio)
 - **Gotowe w Studio, jeszcze nieopublikowane:** kody z filmów, CLAIM ALL w questach, czas do darmowego rzutu nad mistrzem gier, przejście do Lasu bez zbędnego przycisku, głośnik tylko w opcjach, opisy petów przy jajku, koniec przedmiotów z potworów (D-380).
 - **Sprawdzone w Play na koncie próbnym:** dobry, zły, powtórzony i stary kod, kod wpisany w trakcie poradnika, odbiór wszystkich questów naraz, 40 wygranych walk bez przedmiotu, przejście przez bramę. Nie sprawdzone: opis peta na telefonie i wyjście z gry w połowie poradnika z zapisanym kodem.

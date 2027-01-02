@@ -65,17 +65,18 @@ Czego pilnować:
 - Dolna część kadru (od ok. 1550 px) jest pod opisem aplikacji: kot i nicki muszą być wyżej.
 
 ## Schody ze wszystkimi, czyli seria „100 miejsc” (od Day 5, 2.01.2027, D-379)
-Koty widzów śpią na schodach ze stu miejscami. Kto wpisze w grze kod z filmu, tego kot obudzi się w następnym odcinku. Film ma cztery części: schody i odjazd kamery (scenka 5, 3,9 s; lektor mówi, skąd tyle kotów: „You asked. Ninety-eight of you are cats now.”), zamiany nowych osób (scenki 1 i 2, 15,3 s przy jedenastu), zakończenie „Me. And my friend.” z padającym kolegą i kodem na niebie (scenka 3, 8,8 s).
+Na schodach ze stu miejscami śpią **tylko koty, na które Crycket już skoczył**. Kto podał nick i czeka na swoją kolej, ma tam karton z nickiem i wystającymi uszami (Karol 2.01: „nikt z tych osób nie zobaczy swojego kota z bliska jak na niego skoczę. Mogą poczuć się pominięci”). Z odcinka na odcinek kartony zamieniają się w koty. Kto wpisze w grze kod z filmu, tego kot obudzi się w następnym odcinku. Film ma cztery części: schody i odjazd kamery (scenka 5, 3,9 s; lektor podaje liczbę kotów po skoku, napisy: „find your name 👀”, potem „📦 = you're next”), zamiany nowych osób (scenki 1 i 2, 15,3 s przy jedenastu), zakończenie „Me. And my friend.” z padającym kolegą i kodem na niebie (scenka 3, 8,8 s).
 
 ```
 python -B swiat/seria_kot/tlum.py <prywatny>/tlum_nicki.txt <prywatny> --ile 66      # lekkie koty z samych nicków → tlum.json i arkusz do obejrzenia
 python -B swiat/seria_kot/wdroz.py --studio <id> --bez-bazy --osoby <prywatny>/osoby.json --dawni <prywatny>/tlum.json --dawni <poprzednie dni> …
 python -B swiat/zapowiedz_film/nagraj.py 1-5 --studio <id> --bez-play --modul UjeciaDzien --skala 0.5 --rozbieg 6 --jakosc --wyj <marketing>/ujecia/kotN
-python -B swiat/seria_kot/plan_dnia.py --dzien N --osoby <prywatny>/osoby.json --folder kotN --plac 98 --glosy lektor/kotN --kod "<KOD>" --wyj <prywatny>/plan.json
+python -B swiat/seria_kot/plan_dnia.py --dzien N --osoby <prywatny>/osoby.json --folder kotN --plac 32 --glosy lektor/kotN --kod "<KOD>" --wyj <prywatny>/plan.json
 python -B swiat/seria_kot/montuj.py <prywatny>/plan.json
 ```
 
 - **`tlum.py`** bierze z publicznego awatara kolor skóry (futro), kolory ubrania i jedną rzecz z głowy. Rzeczy z bronią, krwią albo maską odpadają po nazwie, a arkusz `tlum_arkusz.png` i tak trzeba obejrzeć. Lista nicków (`#` = pominięty) i wynik leżą poza repo.
+- Kartony: osoba z kolejki ma w opisie kota pole `"czeka": true` (ustawia je `tlum.py`); po jej odcinku pole znika i na schodach stoi gotowy kot. `--plac` to liczba kotów bez kartonów, razem z dzisiejszymi. W rzędzie, w którym koty stoją obok kartonów, karton stoi na drugim kartonie, inaczej chowa się za czapkami i nick wisi nad pustym miejscem. Po nagraniu sprawdź na zbliżeniu, czy każdy nick ma swojego kota albo karton.
 - Układ schodów to `U.s` (7 w rzędzie); schody włączają się same, gdy w miejscu jest szablon `Awatar_w61`. Powieki rysuje `powieki(k)` w układzie głowy, więc trzymają się przy każdym przechyle.
 - **Kod z filmu to tylko napis** (`--kod`): lektor mówi „type this code”, więc inny kod wymaga samego montażu, ok. 1 min. Prawdziwego kodu nie wpisujemy do repo ani do sejfu.
 - Gdy kolega pada (`U.Tf` i `UPADEK` muszą być równe), muzyka milknie na „Just me.” i wraca razem z zaproszeniem do gry.

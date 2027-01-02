@@ -76,8 +76,8 @@ def plac_hak(a, d, napisy, dz, tempo):
     d("glup", spia + .05, -9, -4, u=1)
     dz.append({"plik": MUZYKA, "grupa": "muzyka", "u": 1, "t": 0.0, "od": 10.229, "czas": HAK, "wejscie": 0.01, "wyjscie": 0.05,
                "glosnosc_db": -19, "sciszaj_pod": "lektor", "o_db": 4})
-    # bez dźwięku też ma być jasne, skąd tyle kotów (Karol 2.01: „Jakim cudem mamy 98 kotów?”)
-    for od, do, tekst, r, y in ((0, HAK, "%d of you are cats now 🐱" % a.plac, 80, 232), (0, spia, "because you asked 👀", 70, 352), (spia, HAK, "all asleep 😴", 70, 352)):
+    # śpią tylko koty, na które Crycket już skoczył; kto czeka, ma swój karton (Karol 2.01: „Mogą poczuć się pominięci”)
+    for od, do, tekst, r, y in ((0, HAK, "%d of you are cats now 🐱" % a.plac, 80, 232), (0, 2.25, "find your name 👀", 70, 352), (2.25, HAK, "📦 = you're next", 70, 352)):
         napisy.append({"u": 1, "od": od, "do": do, "tekst": tekst, "rozmiar": r, "y": y, "tlo": True})
 
 
@@ -98,9 +98,8 @@ def plac_koniec(a, d, napisy, dz, tempo):
     d("blik", 5.3, -6, 5, u=u)
     dz.append({"plik": MUZYKA, "grupa": "muzyka", "u": u, "t": 4.36, "od": 0.629, "czas": round(KONCOWKA - 4.36, 3), "wejscie": 0.01,
                "wyjscie": 0.12, "glosnosc_db": -10, "sciszaj_pod": "lektor", "o_db": 5})
-    wszyscy = a.plac + 2
-    napisy.append({"u": u, "od": 0.1, "do": UPADEK, "tekst": "2 / %d awake" % wszyscy, "rozmiar": 100, "y": 252, "tlo": True})
-    napisy.append({"u": u, "od": UPADEK + .08, "do": 5.2, "tekst": "1 / %d awake 😭" % wszyscy, "rozmiar": 100, "y": 252, "tlo": True})
+    napisy.append({"u": u, "od": 0.1, "do": UPADEK, "tekst": "2 awake, %d asleep 😴" % a.plac, "rozmiar": 88, "y": 252, "tlo": True})
+    napisy.append({"u": u, "od": UPADEK + .08, "do": 5.2, "tekst": "1 awake, %d asleep 😭" % (a.plac + 1), "rozmiar": 88, "y": 252, "tlo": True})
     napisy.append({"u": u, "od": 5.25, "do": KONCOWKA, "tekst": "CODE: " + a.kod, "rozmiar": 124, "y": 262})
     napisy.append({"u": u, "od": 5.25, "do": KONCOWKA, "tekst": "CatCraftia on Roblox 🐱", "rozmiar": 66, "y": 362})
 
@@ -113,7 +112,7 @@ def main():
     ap.add_argument("--folder", required=True)
     ap.add_argument("--lektor")
     ap.add_argument("--koniec")
-    ap.add_argument("--plac", type=int, default=0, help="seria „100 miejsc”: ile kotów śpi na schodach")
+    ap.add_argument("--plac", type=int, default=0, help="seria „100 miejsc”: ile kotów śpi na schodach (bez kartonów)")
     ap.add_argument("--glosy", help="folder z kwestiami hak1, hak2, dzien1, dzien2, kon1, kon2, kon3, kon5, kon6 (.wav)")
     ap.add_argument("--kod", default="", help="kod z tego filmu (tylko napis)")
     ap.add_argument("--tempo", type=float, default=1.13)
@@ -218,7 +217,7 @@ def main():
         cz = HAK + KONIEC + KONCOWKA
         plan = {"tytul": [], "folder": a.folder, "tytul_do": 0,
                 "ujecia": [{"n": 5, "czas": HAK}, *zamiany, {"n": 3, "czas": KONCOWKA}], "napisy": napisy,
-                "okladka": {"n": 3, "t": KONCOWKA - .5, "tekst": ["Day %d: %d cats asleep 😴" % (a.dzien, a.plac)], "rozmiar": 92, "y": 378},
+                "okladka": {"n": 3, "t": KONCOWKA - .5, "tekst": ["Day %d: are you next? 📦" % a.dzien], "rozmiar": 92, "y": 378},
                 "glosnosc_lufs": -14, "dzwieki": dz}
     else:
         plan = {"tytul": ["Day %d of turning you" % a.dzien, "into a cat 🐱"], "folder": a.folder, "tytul_do": round(LAD[0] - 0.06, 3),

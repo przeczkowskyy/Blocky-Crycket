@@ -638,13 +638,59 @@ local function powieki(k: any): (boolean) -> ()
 		end
 	end
 end
+-- karton osoby z kolejki: wystaje czubek głowy i uszy w kolorze jej futra, nick jest na przodzie pudła. Kota z bliska widać dopiero
+-- po skoku Crycketa (Karol 2.01: „nikt z tych osób nie zobaczy swojego kota z bliska jak na niego skoczę”)
+local function karton(id: string, poz: Vector3): any
+	local kol = Z.postac(id).kolory
+	local m = H.model("Karton")
+	local o: any = { cz = {}, baza = CF(poz) }
+	local function b(nazwa: string, roz: Vector3, cf: CFrame, kolor: string): Part
+		local p = H.blok(m, nazwa, roz, o.baza * cf, kolor, Enum.Material.SmoothPlastic)
+		table.insert(o.cz, { p = p, cf = cf })
+		return p
+	end
+	local pudlo = b("Pudlo", V(1.75, 1.25, 1.5), CF(0, 0.625, 0), "C99A5F")
+	b("Wnetrze", V(1.58, 0.04, 1.33), CF(0, 1.255, 0), "6B4A2A")
+	b("Klapa", V(0.5, 0.06, 1.46), CF(-0.87, 1.27, 0) * ANG(0, 0, rad(-32)) * CF(-0.24, 0, 0), "DDB47C")
+	b("Klapa", V(0.5, 0.06, 1.46), CF(0.87, 1.27, 0) * ANG(0, 0, rad(32)) * CF(0.24, 0, 0), "DDB47C")
+	b("Klapa", V(1.7, 0.06, 0.5), CF(0, 1.27, -0.75) * ANG(rad(52), 0, 0) * CF(0, 0, -0.24), "D2A76E")
+	b("Tasma", V(0.34, 1.27, 1.52), CF(0, 0.625, 0), "F1DDB0")
+	b("Glowa", V(1.2, 0.8, 0.9), CF(0, 1.45, 0.04), kol.futro)
+	for _, s in { -1, 1 } do
+		b("Ucho", V(0.44, 0.44, 0.2), CF(s * 0.38, 1.9, 0.02) * ANG(0, 0, rad(45)), kol.futro)
+		b("Ucho", V(0.25, 0.25, 0.04), CF(s * 0.38, 1.92, 0.13) * ANG(0, 0, rad(45)), kol.ucho)
+	end
+	H.tabliczka(pudlo, nick(id), Color3.new(1, 1, 1), 0.33, U.s.podpis)
+	-- od czasu do czasu karton się zakołysze: ktoś w środku czeka
+	function o.ruch(t0: number)
+		local u = (t0 % 3.1) / 0.42
+		if u > 1 and not o.ruszony then
+			return
+		end
+		o.ruszony = u <= 1
+		local k = if u <= 1 then sin(u * 3 * math.pi) * (1 - u) else 0
+		local cf = o.baza * CF(0, 0.1 * math.abs(k), 0) * ANG(0, 0, rad(7 * k))
+		for _, c in o.cz do
+			c.p.CFrame = cf * c.cf
+		end
+	end
+	return o
+end
+
 local function schody(): any
 	local q = U.s
 	local gr = H.grunt(P.walka + V(0, 0, q.z))
 	-- dzisiejsze koty na dole z przodu (dopiero co je było widać), wyżej wszyscy poprzedni i kolejka
-	local wszyscy = osoby("w")
-	for _, id in osoby() do
-		table.insert(wszyscy, id)
+	local wszyscy, zrobione = {}, {}
+	for _, id in osoby("w") do
+		if Z.postac(id).czeka then
+			table.insert(wszyscy, 1, id) -- najdłużej czekający stoją najniżej, tuż nad kotami
+		else
+			table.insert(zrobione, id)
+		end
+	end
+	for _, l in { zrobione, osoby() } do
+		table.move(l, 1, #l, #wszyscy + 1, wszyscy)
 	end
 	local N = #wszyscy
 	local rzedow = math.ceil(N / q.kolumn)
@@ -654,18 +700,38 @@ local function schody(): any
 	chowaj(gr + V(0, 14, 18), V(szer + 8, 30, 34), 0.9)
 	chowaj(gr + V(0, 2, 5), V(14, 5, 8), 0.25)
 	chowaj(gr + V(0, 6, -3), V(szer + 11, 13, 15), 0.1) -- latarnie, lampiony i trawa przy samych schodach
-	for rz = 1, rzedow do
-		local wys = rz * q.stopien
-		local z = -(rz - 1) * q.glab
-		H.blok(A.scena(), "Trybuna", V(szer, wys - 0.3, q.glab), CF(gr + V(0, (wys - 0.3) / 2, z)), if rz % 2 == 0 then "C98A50" else "B97A44", Enum.Material.SmoothPlastic)
-		H.blok(A.scena(), "Trybuna", V(szer + 0.3, 0.3, q.glab + 0.14), CF(gr + V(0, wys - 0.15, z + 0.07)), "F0C489", Enum.Material.SmoothPlastic)
+	-- kartony stoją o cały stopień wyżej niż koty, żeby żółte nicki ostatniego rzędu kotów ich nie zasłaniały
+	local kotow = 0
+	for _, id in wszyscy do
+		kotow += if Z.postac(id).czeka then 0 else 1
 	end
-	local koty = {}
+	local rzKotow = math.ceil(kotow / q.kolumn)
+	local function podest(rz: number): number
+		return rz * q.stopien + (if rz > rzKotow then 1.9 else 0)
+	end
+	for rz = 1, rzedow do
+		local wys = podest(rz)
+		local z = -(rz - 1) * q.glab
+		-- jasny błękit: brązowe kartony i futra odcinają się od schodów
+		H.blok(A.scena(), "Trybuna", V(szer, wys - 0.3, q.glab), CF(gr + V(0, (wys - 0.3) / 2, z)), if rz % 2 == 0 then "7FB6E6" else "6FA6DA", Enum.Material.SmoothPlastic)
+		H.blok(A.scena(), "Trybuna", V(szer + 0.3, 0.3, q.glab + 0.14), CF(gr + V(0, wys - 0.15, z + 0.07)), "DDF1FF", Enum.Material.SmoothPlastic)
+	end
+	local koty, kartony = {}, {}
 	for i, id in wszyscy do
 		local rz = rzedow - (i - 1) // q.kolumn
 		local wRzedzie = if rz == 1 then N - (rzedow - 1) * q.kolumn else q.kolumn
 		local k = (i - 1) % q.kolumn + 1
-		local poz = V(gr.X + (k - (wRzedzie + 1) / 2) * q.odst, gr.Y + rz * q.stopien, gr.Z - (rz - 1) * q.glab)
+		local poz = V(gr.X + (k - (wRzedzie + 1) / 2) * q.odst, gr.Y + podest(rz), gr.Z - (rz - 1) * q.glab)
+		if Z.postac(id).czeka then
+			if rz <= rzKotow then
+				-- w rzędzie z ostatnimi kotami karton stoi na drugim: inaczej chowa się za czapkami i nick wisi nad pustym miejscem
+				H.blok(A.scena(), "Karton dolny", V(1.9, 1.4, 1.62), CF(poz + V(0, 0.7, 0)), "B5854C", Enum.Material.SmoothPlastic)
+				H.blok(A.scena(), "Karton dolny", V(0.34, 1.42, 1.64), CF(poz + V(0, 0.7, 0)), "E3CB99", Enum.Material.SmoothPlastic)
+				poz += V(0, 1.4, 0)
+			end
+			table.insert(kartony, karton(id, poz))
+			continue
+		end
 		local kb = Z.kot(id, poz, poz + V(0, 0, 1))
 		-- w tłumie bez skrzydeł i rzeczy na plecach: wchodziłyby w sąsiada
 		for _, x in kb.model:GetChildren() do
@@ -677,8 +743,8 @@ local function schody(): any
 		powieki(kb)(true)
 		local o: any = { k = kb, p = poz, i = i, rz = rz, kol = k, buzia = Z.buzia(kb) }
 		H.tabliczka(kb:czesc("Head"), nick(id), ZOLTY, 1.3, q.podpis)
-		-- „Z” tylko nad co którymś kotem, żeby nie zasłaniały imion
-		if rz <= 9 and (k + rz * 3) % 7 == 0 then
+		-- „Z” tylko nad co którymś kotem, żeby nie zasłaniały imion (i nie w dwóch górnych rzędach, bo wlatują na kartony)
+		if rz < rzKotow - 1 and (k + rz * 3) % 7 == 0 then
 			o.zetki = H.zetki(kb:czesc("Head"), 1.5, V(0.6, 0, 0.3), 1.25)
 		end
 		kb.podpora = true
@@ -691,6 +757,9 @@ local function schody(): any
 	local function spia(t: number)
 		local od = sin(t * 2 * math.pi / 1.7)
 		pol += 1
+		for i, o in kartony do
+			o.ruch(t + (i * 0.83) % 3.1)
+		end
 		for _, o in koty do
 			if pol > 1 and (pol + o.i) % 2 == 0 then
 				continue
@@ -811,9 +880,9 @@ zrob[5] = function()
 		czas = U.czasy[5],
 		gladko = true,
 		kamera = {
-			{ t = 0, poz = gr + V(-1.0, 15.2, 2.2), cel = gr + V(-0.6, 12.2, -10.7), fov = 44 },
-			{ t = 0.6, poz = gr + V(-0.9, 15.6, 3.8), cel = gr + V(-0.5, 12.2, -10.5), fov = 44 },
-			{ t = 2.6, poz = gr + V(0, 19.9, 28.3), cel = gr + V(0, 11.8, -9), fov = 44 },
+			{ t = 0, poz = gr + V(-0.8, 9.4, 7.2), cel = gr + V(-0.4, 6.3, -4.6), fov = 44 },
+			{ t = 0.9, poz = gr + V(-0.7, 9.8, 8.8), cel = gr + V(-0.3, 6.5, -4.6), fov = 44 },
+			{ t = 2.7, poz = gr + V(0, 19.9, 28.3), cel = gr + V(0, 11.8, -9), fov = 44 },
 			{ t = U.czasy[5], poz = gr + V(0, 20, 29), cel = gr + V(0, 11.8, -9), fov = 44 },
 		},
 		klatka = function(t: number)
