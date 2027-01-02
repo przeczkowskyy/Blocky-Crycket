@@ -24,8 +24,9 @@ A = sys.argv[1:]
 KL, GLOS, FILM = A[0], A[1], A[2]
 TIKTOK = "--pod-tiktok" in A
 DZIURY = {"piosenka Papa Fritasa": (T.POCZ["frita"] + .6, T.POCZ["frita"] + T.DL["frita"]), "krzyk PATRYYYK": (T.POCZ["krzyk"], T.POCZ["krzyk"] + T.DL["krzyk"])}
-GORA = {"walka", "lore", "portal", "atak", "vs", "cios", "uczta", "final"}
-WYROZN = {"PATRYKA.": ZOLTY, "KAPUSTKA?": ZIEL, "KAPUSTKI": ZIEL, "KAPUSTKI.": ZIEL, "JEDNA.": ZIEL, "FRITAS": CZERW, "FRITAS.": CZERW, "PAPA": CZERW, "MIECZ!": ZOLTY}
+GORA = {"walka", "lore", "portal", "atak", "vs", "ostrzal", "cios", "uczta", "final"}
+WYROZN = {"PATRYKA,": ZOLTY, "PATRYKA.": ZOLTY, "KAPUSTKA?": ZIEL, "KAPUSTKĘ.": ZIEL, "KAPUSTKI": ZIEL, "OSTATNIA.": ZIEL, "FRITAS": CZERW, "FRITAS,": CZERW, "PAPA": CZERW,
+          "MIECZ": ZOLTY, "MIECZ!": ZOLTY}
 
 
 MOCNE = {"a6", "a9", "a10", "a11"}                                            # pod tymi zdaniami niskie uderzenie
@@ -120,11 +121,18 @@ def klatka(im, t):
         if k == "a13":
             kon = T.RAZEM
         if t0 <= t + 1e-6 < kon - 1e-6:
-            dlug = np.cumsum([len(s) + 2 for s in tekst.split()])
+            czesci = [c.split() for c in tekst.split("|")]
+            dlug = np.cumsum([len(s) + 2 for c in czesci for s in c])
             akt = int(np.searchsorted(dlug / dlug[-1], min(.999, (t - t0) / dl), side="right")) if t < t0 + dl else -1
+            nr, cz = akt, len(czesci) - 1                                      # część z aktualnym słowem; po ostatnim słowie zostaje ostatnia
+            if akt >= 0:
+                for cz, c in enumerate(czesci):
+                    if nr < len(c):
+                        break
+                    nr -= len(c)
             kl = (k, akt)
             if kl not in _pam:
-                _pam[kl] = napis2(tekst, akt, uj in GORA)
+                _pam[kl] = napis2(" ".join(czesci[cz]), nr, uj in GORA)
             s = (.7 + .3 * sprez((t - t0) / .16)) if t0 > 0 else 1
             trz = int(10 * math.sin(t * 75)) if k == "k2" else 0
             wklej(im, _pam[kl], s * (1.15 if k == "k2" else 1), .165 if uj in GORA else .735, trz)
